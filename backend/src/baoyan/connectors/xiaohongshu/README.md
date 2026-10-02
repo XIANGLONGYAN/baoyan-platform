@@ -1,0 +1,132 @@
+# 小红书 MCP 接入
+
+实现目标：让API模型调用小红书的通用读取能力。没有加入保研关键词、推荐规则、定时采集、数据库或业务Agent编排。
+
+接入链路：用户任务 → 模型function calling → Python连接器 → 官方MCP客户端协议 → 锁定的小红书MCP服务 → 小红书。
+
+## 复用与边界
+
+- 采集服务复用 [xpzouying/xiaohongshu-mcp v2.5.5](https://github.com/xpzouying/xiaohongshu-mcp/tree/v2.5.5)。发布文件的SHA256和源码提交记录在 `upstream.json`；下载的程序及登录状态放入Git忽略目录。
+- MCP传输复用官方Python SDK 2.2.0，不自行实现JSON-RPC、SSE或网页爬取。
+- 示例复用OpenAI Python SDK 3.24.0的Chat Completions/function calling。模型和API地址由调用方配置，不硬编码供应商或型号。
+- 模型获得 `xhs_check_login`、`xhs_search`、`xhs_read_note`。二维码登录是本地操作入口，不在模型工具列表中。
+- 上游本身还包含发布等工具；本项目的模型桥接只开放上述三项读取能力。若直接把上游所有工具交给其他代理，其权限范围不同。
+
+## 首次准备
+
+以下命令从仓库根目录运行。需要Python 3.12或以上、uv和curl。本地服务管理脚本支持macOS ARM64、Linux AMD64；连接器也可连接由其他方式运行的兼容服务。
+
+```bash
+uv sync --project backend --extra model --frozen
+python3 scripts/xhs_service.py install
+python3 scripts/xhs_service.py start
+python3 scripts/xhs_service.py status
+```
+
+若本机Python证书环境影响uv下载，可使用其系统证书选项 `--native-tls`。不要关闭TLS校验。
+
+安装脚本从上游GitHub发布页下载并核对SHA256。上游首次启动还会下载它自己的内置浏览器，保存到系统用户缓存；启动返回 `starting` 时需等待 `status` 中的 `health` 变成true。不要把 `starting` 当成已可用。
+
+启动器只绑定 `127.0.0.1:18060`，生成随机访问令牌并写入私有 `var/xhs-mcp/auth_token`。Cookie显式写入 `var/xhs-mcp/cookies.json`。不会导入用户日常浏览器的Cookie，也不修改全局MCP配置。
+
+## 本机扫码登录
+
+```bash
+uv run --project backend --frozen baoyan-xhs login
+```
+
+命令会将真实二维码保存为私有 `var/xhs-mcp/login.png`，输出文件路径。用小红书App扫码；上游登录会话约4分钟有效。随后检查：
+
+```bash
+uv run --project backend --frozen baoyan-xhs status
+```
+
+状态明确区分logged_in、not_logged_in和unknown。出现验证或登录异常时由操作者处理；连接器不尝试绕过验证，也不自动循环重试。
+
+## 不接模型也可以验证工具
+
+查看工具定义不会访问小红书：
+
+```bash
+uv run --project backend --frozen baoyan-xhs tools
+```
+
+完成登录后，可以自行选择关键词执行一次搜索与首篇详情读取：
+
+```bash
+uv run --project backend --frozen baoyan-xhs search '你的关键词' --limit 3 --read-first
+```
+
+搜索只取上游当前页，limit是本地返回数量限制，不是平台分页。没有取得详情不能视为已读笔记。图片只返回链接，本版本不做OCR或视觉分析；评论按需返回初始页的有限条目，不自动滚动全量加载。
+
+## 让API模型调用
+
+通过环境变量或项目根目录不提交的 `.env` 设置：
+
+```dotenv
+MODEL_API_BASE=https://你的兼容服务地址/v1
+MODEL_API_KEY=你的密钥
+MODEL_NAME=你的模型名称
+```
+
+密钥只保存在本机配置，不在聊天、提交记录或命令参数中填写。若使用 `.env`，可由uv显式加载：
+
+```bash
+uv run --project backend --extra model --frozen --env-file .env python backend/examples/xhs_api_model.py '先检查小红书是否已登录'
+```
+
+如果变量已在环境中，则省略 `--env-file .env`。服务应支持Chat Completions的function calling；其他模型协议需要另加适配，不承诺所有标称兼容接口均已验证。
+
+示例的默认预算为6次模型请求、12次工具请求；工具串行执行。未知工具、写操作、格式错误、超预算或上游错误都会得到明确处理。它只打印最终回答或简短状态，不打印完整对话记录。
+
+模型SDK需要运行环境能够访问其服务；如果本机需要系统证书，配置受信任的CA文件或系统证书支持，不使用不验证证书的客户端。
+
+## Python调用
+
+```python
+import asyncio
+from baoyan.connectors.xiaohongshu import XiaohongshuClient
+
+async def main():
+    async with XiaohongshuClient.from_env() as client:
+        tools = client.tool_definitions()  # Chat Completions工具声明
+        result = await client.call_tool('xhs_search', {'keyword': '你的关键词', 'limit': 3})
+        if result['ok']:
+            for note in result['data']['notes']:
+                if note['can_read_detail']:
+                    detail = await client.call_tool('xhs_read_note', {'note_ref': note['note_ref']})
+                    print(detail)
+                    break
+
+asyncio.run(main())
+```
+
+`note_ref`只在同一个client上下文有效。搜索取得的`xsecToken`保存在连接器内，用于后续详情调用；模型结果与原文链接不含该参数。需要跨会话重新使用时重新搜索，不把临时引用当成永久数据库ID。
+
+远程MCP必须使用HTTPS。若自定义服务，可设置 `XHS_MCP_URL` 和 `XHS_CONNECTOR_TOKEN` 或 `XHS_CONNECTOR_TOKEN_FILE`；本机启动器生成的令牌只对回环地址自动加载，不自动发送给远程服务。`XHS_TIMEOUT_SECONDS`控制调用超时，默认180秒。
+
+## 验证与当前限制
+
+```bash
+uv run --project backend --extra model --frozen pytest
+python3 scripts/check_scaffold.py
+```
+
+测试覆盖真实SDK协议往返、模型function calling序列化、上游响应适配、错误、参数范围与token隔离；测试使用合成数据和内存传输，不消耗真实模型额度。
+
+2026-10-03已在开发机运行锁定的上游服务，真实MCP连接与登录检查成功，站点返回未登录。因此真实笔记搜索、详情和付费模型端到端效果仍待操作者完成登录及模型配置后验证。没有把离线测试数据当作真实小红书结果。
+
+停止本项目启动的服务：
+
+```bash
+python3 scripts/xhs_service.py stop
+```
+
+脚本核对PID与具体程序命令，避免停止无关进程。私有状态和缓存不进入Git。
+
+## 参考
+
+- [锁定版本的MCP工具声明](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.5.5/mcp_server.go)
+- [锁定版本的输出处理](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.5.5/mcp_handlers.go)
+- [官方Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk)
+- [OpenAI function calling文档](https://developers.openai.com/api/docs/guides/function-calling)

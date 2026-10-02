@@ -4,7 +4,13 @@
 
 GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-platform)，私有主仓库，主分支为main。
 
-**当前处于架构研究和初版准备阶段。**业务模块数量与边界尚未确定，之前七模块和多层后台结构保留为候选。当前没有可运行网页、API或业务模块。
+**当前处于架构研究和首个连接器实现阶段。**业务模块数量与边界尚未确定，之前七模块和多层后台结构保留为候选。已实现通用的小红书MCP接入与API模型调用示例；完整网页、业务API与保研工作流仍待开发。
+
+## 已实现的接入
+
+- [小红书MCP连接器](backend/src/baoyan/connectors/xiaohongshu/README.md)：复用锁定的上游服务与官方MCP SDK，开放登录检查、搜索和笔记读取。
+- [API模型调用示例](backend/examples/xhs_api_model.py)：模型和API地址由环境配置，不绑定保研任务。
+- 本地已验证真实MCP连接及未登录状态；真实笔记读取和模型端到端调用需先完成扫码登录与模型配置。
 
 ## 当前文档
 
@@ -30,5 +36,7 @@ python3 scripts/check_scaffold.py
 ```
 
 检查只核对文件、引用、草案一致性和部分约束，不要求固定模块数量，也不替代完整Schema校验、应用测试和效果评测。
+
+连接器的独立测试：`uv run --project backend --extra model --frozen pytest`。
 
 已准备[GitHub Actions模板](docs/automation/check-scaffold.workflow.yml)。当前登录授权缺少workflow权限，远程自动检查尚未启用；可以先在本地运行上述命令。
