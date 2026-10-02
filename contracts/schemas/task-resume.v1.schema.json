@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "恢复等待中的任务",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "action_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "action_id",
+    "input"
+  ]
+}

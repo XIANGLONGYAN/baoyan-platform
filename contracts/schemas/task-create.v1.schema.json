@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "创建后台任务",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "capability": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$",
+      "description": "开放的能力名称格式；实际执行还必须通过服务端已实现能力的允许列表。"
+    },
+    "input": {
+      "type": "object"
+    },
+    "profile_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parent_task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "capability",
+    "input"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "capability": {
+            "const": "xhs_research.search"
+          }
+        },
+        "required": [
+          "capability"
+        ]
+      },
+      "then": {
+        "properties": {
+          "input": {
+            "$ref": "xhs-search-input.v1.schema.json"
+          }
+        }
+      }
+    }
+  ],
+  "description": "讨论草案；小红书条件分支仅作协议样例，当前没有已登记模块。未来优先从后端模型导出OpenAPI。"
+}

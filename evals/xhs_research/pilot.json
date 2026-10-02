@@ -1,0 +1,82 @@
+{
+  "schema_version": "0.1",
+  "created_on": "2026-10-01",
+  "purpose": "比较三个人文社科学科的小红书保研信息质量",
+  "status": "planned_not_executed",
+  "connector": {
+    "mode": "local_readonly_pilot",
+    "preferred_candidates": [
+      "https://github.com/xpzouying/xiaohongshu-mcp",
+      "https://github.com/sinmentis/xiaohongshu-mcp-readonly"
+    ],
+    "allowed_operations": [
+      "check_access",
+      "search_notes",
+      "read_note"
+    ],
+    "require_available_logged_in_session": true,
+    "on_auth_or_challenge": "stop_and_wait_for_user",
+    "on_rate_limit": "pause_follow_connector_policy",
+    "max_automatic_retries_per_operation": 1
+  },
+  "sampling": {
+    "sort": "relevance",
+    "publish_time": "all",
+    "school_filters": [],
+    "max_search_queries_per_discipline": 4,
+    "max_selected_unique_notes_per_discipline": 10,
+    "max_selected_unique_notes_total": 30,
+    "comments_enabled": false,
+    "image_reading": "when_required_and_available",
+    "scope_note": "预算是验证设计，平台与连接器约束优先；不声称全量覆盖"
+  },
+  "disciplines": [
+    {
+      "name": "新闻传播",
+      "aliases": [
+        "新传",
+        "新闻学",
+        "传播学"
+      ],
+      "queries": [
+        "新传 保研 面经",
+        "新闻传播 预推免 复盘",
+        "新传 保研 导师 套磁",
+        "新闻传播 保研 个人陈述"
+      ]
+    },
+    {
+      "name": "法学",
+      "aliases": [
+        "法学"
+      ],
+      "queries": [
+        "法学 保研 面经",
+        "法学 预推免 复盘",
+        "法学 保研 导师 套磁",
+        "法学 保研 科研 文书"
+      ]
+    },
+    {
+      "name": "社会学",
+      "aliases": [
+        "社会学"
+      ],
+      "queries": [
+        "社会学 保研 面经",
+        "社会学 预推免 复盘",
+        "社会学 保研 导师 套磁",
+        "社会学 保研 研究计划"
+      ]
+    }
+  ],
+  "review_dimensions": [
+    "related_independent_experience_notes",
+    "school_department_and_year_extraction",
+    "claim_supported_by_short_source_excerpt",
+    "promotion_or_hearsay_labeling",
+    "official_verification_leads",
+    "acquisition_failures_and_elapsed_time"
+  ],
+  "imported_from": "xhs-research/pilot.json, 2026-10-01"
+}

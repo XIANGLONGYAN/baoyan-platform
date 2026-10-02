@@ -1,0 +1,52 @@
+{
+  "schema_version": "1",
+  "initial": "queued",
+  "terminal": [
+    "succeeded",
+    "partial",
+    "failed",
+    "cancelled"
+  ],
+  "resumable": [
+    "awaiting_input",
+    "awaiting_access"
+  ],
+  "transitions": {
+    "queued": [
+      "running",
+      "cancelled"
+    ],
+    "running": [
+      "awaiting_input",
+      "awaiting_access",
+      "retry_wait",
+      "cancelling",
+      "succeeded",
+      "partial",
+      "failed"
+    ],
+    "awaiting_input": [
+      "queued",
+      "cancelled"
+    ],
+    "awaiting_access": [
+      "queued",
+      "cancelled"
+    ],
+    "retry_wait": [
+      "queued",
+      "cancelled",
+      "partial",
+      "failed"
+    ],
+    "cancelling": [
+      "cancelled",
+      "partial",
+      "failed"
+    ],
+    "succeeded": [],
+    "partial": [],
+    "failed": [],
+    "cancelled": []
+  }
+}

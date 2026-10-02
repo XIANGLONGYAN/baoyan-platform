@@ -1,0 +1,181 @@
+{
+  "schema_version": "1",
+  "status": "historical_candidates_not_an_architecture_decision",
+  "modules": [
+    {
+      "id": "xhs_research",
+      "title": "小红书保研情报",
+      "implementation_status": "planned",
+      "target_phase": 2,
+      "source_path": "backend/src/baoyan/modules/xhs_research",
+      "data_owner_of": [
+        "笔记索引",
+        "提取版本",
+        "采集范围"
+      ],
+      "connector_dependencies": [
+        "llm",
+        "xiaohongshu",
+        "documents"
+      ],
+      "capabilities": [
+        {
+          "id": "xhs_research.search",
+          "kind": "background_task",
+          "available": false,
+          "input_schema": "schemas/xhs-search-input.v1.schema.json",
+          "result_item_schema": "schemas/xhs-evidence.v1.schema.json"
+        }
+      ]
+    },
+    {
+      "id": "official_notices",
+      "title": "官网通知与核验",
+      "implementation_status": "planned",
+      "target_phase": 3,
+      "source_path": "backend/src/baoyan/modules/official_notices",
+      "data_owner_of": [
+        "公告版本",
+        "规则记录",
+        "核验记录"
+      ],
+      "connector_dependencies": [
+        "llm",
+        "web",
+        "documents"
+      ],
+      "capabilities": [
+        {
+          "id": "official_notices.verify",
+          "kind": "background_task",
+          "available": false,
+          "input_schema": null,
+          "result_item_schema": null
+        }
+      ]
+    },
+    {
+      "id": "mentors",
+      "title": "导师发现与匹配",
+      "implementation_status": "planned",
+      "target_phase": 3,
+      "source_path": "backend/src/baoyan/modules/mentors",
+      "data_owner_of": [
+        "导师实体",
+        "研究报告",
+        "私人候选名单"
+      ],
+      "connector_dependencies": [
+        "llm",
+        "web",
+        "academic"
+      ],
+      "capabilities": [
+        {
+          "id": "mentors.discover",
+          "kind": "background_task",
+          "available": false,
+          "input_schema": null,
+          "result_item_schema": null
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "title": "申请材料",
+      "implementation_status": "planned",
+      "target_phase": 4,
+      "source_path": "backend/src/baoyan/modules/materials",
+      "data_owner_of": [
+        "材料版本",
+        "修改记录",
+        "目标关联"
+      ],
+      "connector_dependencies": [
+        "llm",
+        "documents"
+      ],
+      "capabilities": [
+        {
+          "id": "materials.draft",
+          "kind": "background_task",
+          "available": false,
+          "input_schema": null,
+          "result_item_schema": null
+        }
+      ]
+    },
+    {
+      "id": "interviews",
+      "title": "模拟面试",
+      "implementation_status": "planned",
+      "target_phase": 4,
+      "source_path": "backend/src/baoyan/modules/interviews",
+      "data_owner_of": [
+        "面试会话",
+        "回答",
+        "评价与复盘"
+      ],
+      "connector_dependencies": [
+        "llm"
+      ],
+      "capabilities": [
+        {
+          "id": "interviews.practice",
+          "kind": "background_task",
+          "available": false,
+          "input_schema": null,
+          "result_item_schema": null
+        }
+      ]
+    },
+    {
+      "id": "applications",
+      "title": "申请管理",
+      "implementation_status": "planned",
+      "target_phase": 5,
+      "source_path": "backend/src/baoyan/modules/applications",
+      "data_owner_of": [
+        "申请记录",
+        "材料关联",
+        "用户确认记录"
+      ],
+      "connector_dependencies": [
+        "llm"
+      ],
+      "capabilities": [
+        {
+          "id": "applications.checklist",
+          "kind": "background_task",
+          "available": false,
+          "input_schema": null,
+          "result_item_schema": null
+        }
+      ]
+    },
+    {
+      "id": "planning",
+      "title": "保研规划",
+      "implementation_status": "planned",
+      "target_phase": 5,
+      "source_path": "backend/src/baoyan/modules/planning",
+      "data_owner_of": [
+        "计划版本",
+        "任务建议",
+        "采纳反馈"
+      ],
+      "connector_dependencies": [
+        "llm"
+      ],
+      "capabilities": [
+        {
+          "id": "planning.next_actions",
+          "kind": "background_task",
+          "available": false,
+          "input_schema": null,
+          "result_item_schema": null
+        }
+      ]
+    }
+  ]
+}
