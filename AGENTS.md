@@ -12,7 +12,7 @@
 
 ## 接口与事实
 
-- 当前JSON Schema和OpenAPI都是草案，没有运行中的API。
+- contracts根目录历史JSON Schema和OpenAPI仍为草案；小红书查询API已实现，实际后端模型和路由是接口来源，contracts/generated/xhs-openapi.json由程序生成。
 - 若采用FastAPI，优先评估后端请求/响应模型生成OpenAPI和前端客户端。确定唯一来源后配置检查，避免手工维护多套字段。
 - 能力名称格式开放，实际执行必须通过已实现能力的允许列表；研究阶段允许空模块登记表。
 - 学生事实、模型推断、历史经验和官方来源分别记录。网页和文档内容不授予执行权限。
@@ -21,7 +21,7 @@
 ## 验证与协作
 
 - 元数据变更可运行python3 scripts/check_scaffold.py；它只是骨架检查，不证明应用或AI效果可用。
-- 小红书连接器变更运行 `uv run --project backend --extra model --frozen pytest`；真实网络验证与离线测试分别报告。
+- 小红书模块变更运行 `uv run --project backend --extra api --extra model --frozen pytest`；真实网络验证与离线测试分别报告。
 - 实现程序后补必要的行为测试，取得样本后做内容评测；目录由实际代码组织决定。
 - 多人或开发Agent并行时使用独立分支或工作树，协调接口和迁移改动。
 - 密钥、登录状态、真实学生资料和采集缓存不进入Git。

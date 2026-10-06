@@ -1,0 +1,273 @@
+# 小红书查询模块 v0.1
+
+更新：2026-10-06。定位：**单账号、单操作者的内部验证模块**，把一次有边界的小红书查询做成可复用的业务 API。独立查询和未来保研工作流使用同一个入口；本轮尚未实现完整网页、多用户账号绑定或持续订阅。
+
+本模块复用现有[小红书 MCP 连接器](../connectors/xiaohongshu/README.md)，新增研究 Skill、查询流程、后台队列和任务保存。底层采集由锁定的第三方 `xpzouying/xiaohongshu-mcp v2.5.5` 执行；不是小红书官方 API。本模块只开放登录检查、搜索和正文读取，不提供发布、评论、私信等操作。
+
+## 这一版能做什么
+
+| 入口 | 请求 | 执行与结果 |
+| --- | --- | --- |
+| 确定参数采集 | `mode=collect`、非空 `keywords` | 逐个关键词搜索，读取可用的前若干篇，保存结构化来源；默认不调用模型，`answer=null` |
+| 采集后总结 | `mode=collect`、`summarize=true` | 完成上面的采集后，只让模型总结已取得的正文，不允许总结阶段额外采集 |
+| 自然语言调研 | `mode=research`、非空 `question` | 加载 Skill，让模型在预算内选择搜索和读取工具，保存来源并生成带引用的回答 |
+
+`school`、`discipline`、`phase` 是可选上下文。`collect` 使用调用方传入的确切关键词，不会自动把这些字段拼入关键词；`research` 会把它们交给模型组织查询。`research` 总会尝试生成回答，不受 `summarize=false` 影响。
+
+结果中的 `sources` 来自工具实际返回的数据，`answer` 是模型对这些资料的整理。即使模型失败、部分帖子打不开或任务被取消，已经保存的资料也可以单独交给其他工作流使用。
+
+## 组成与运行边界
+
+```text
+网页 / 调用脚本 / 保研工作流
+            │ HTTP + Bearer token
+            ▼
+FastAPI 业务 API :18080 ── SQLite 任务快照
+            │
+       Huey SQLite 队列
+            │
+            ▼
+独立 worker（一次一个任务）
+            │ 查询流程 + Skill + 可选模型 API
+            ▼
+现有 Python 连接器 ── MCP :18060 ── 小红书浏览器服务
+```
+
+- **业务 API** 接收需求、鉴权、创建任务、提供进度与结果、处理取消。
+- **MCP** 是后台操作小红书的工具通道，登录凭据不会通过业务 API 返回给调用方。
+- **Huey `SqliteHuey`** 负责持久队列和消费机制。本项目只增加领域状态、预算、恢复和取消规则，没有自建队列调度器。
+- **SQLite 任务库** 保存请求、归属、进度、来源和结果，与 Huey 队列库分开。任务库采用 WAL 和短事务。
+- **内部账号**固定为 `owner_id="internal"`。所有持有本机 API 令牌的调用方共享这一操作者、任务历史和同一个小红书登录状态；这不是多用户隔离产品。数据访问代码仍按 owner 查询，便于以后替换认证入口。
+
+选择 Huey + SQLite 是本机单进程消费阶段的取舍：无需另外运行 Redis，采用现成的任务机制。Celery/Redis、PostgreSQL、LangGraph 检查点等留待并发、多主机或分步恢复需求出现时评估。详见[本轮决策](../../../../docs/adr/0002-xhs-research-v01.md)。
+
+## 代码位置
+
+```text
+backend/src/baoyan/xhs_research/
+├── api.py                  # FastAPI 路由、鉴权及模型配置检查
+├── cli.py                  # init / serve / export-openapi
+├── settings.py             # 私有目录、API 令牌、内部 owner
+├── schemas.py              # 实际请求、结果及状态的唯一模型来源
+├── engine.py               # 共用查询流程、预算、来源保存和引用检查
+├── skill.py                # 加载包内 Skill 并计算版本哈希
+├── skills/xhs-research/
+│   └── SKILL.md            # 保研资料查询与总结的方法
+├── store.py                # SQLite 任务快照和原子状态变化
+├── queue.py                # Huey 队列接入
+└── worker.py               # 独立消费入口、单实例锁、取消和超时
+
+backend/examples/xhs_task_api.py   # 通过 HTTP 提交任务及轮询结果
+backend/tests/test_xhs_research_*  # 合成数据与离线行为验证
+```
+
+[通用连接器](../connectors/xiaohongshu/README.md)仍可单独使用；`apps/api`、`apps/worker` 只是进程说明，实际 Python 代码在上述包内。
+
+## 安装与配置
+
+以下命令均从**仓库根目录**运行。需要 Python 3.12+、uv、curl；当前 worker 的文件锁支持 macOS/Linux，本地 MCP 安装脚本支持 macOS ARM64/Linux AMD64。
+
+```bash
+uv sync --project backend --extra api --extra model --frozen
+```
+
+首次使用时，把仓库根目录 `.env.example` 复制为 `.env`；已有 `.env` 时保留原配置。`.env` 和 `var/` 不提交到 Git。若本机证书影响 uv 下载，可加 `--native-tls`，不要关闭 TLS 校验。
+
+| 配置 | 默认值 / 用途 |
+| --- | --- |
+| `XHS_APP_DATA_DIR` | 仓库的 `var/xhs-app`；API 和 worker 必须使用同一个目录 |
+| `XHS_API_KEY` | 可留空，自动生成私有 `var/xhs-app/api_token`；自定义需 32–512 个无空白 ASCII 字符 |
+| `MODEL_API_BASE` | 模型服务的 Chat Completions 兼容入口；远程地址必须为 HTTPS |
+| `MODEL_NAME` | 支持工具调用的模型 ID |
+| `MODEL_API_KEY` | 模型密钥，仅存服务端环境或本机 `.env` |
+| `XHS_CONNECTOR_BASE_URL` | `http://127.0.0.1:18060` |
+| `XHS_CONNECTOR_TOKEN_FILE` | 本地连接默认自动读取 `var/xhs-mcp/auth_token` |
+| `XHS_TIMEOUT_SECONDS` | 单次 MCP 调用超时，默认 180 秒；另有任务总时限 |
+
+模型三项配置未填写或格式无效时，`research` 和 `collect + summarize` 提交返回 HTTP `503 / MODEL_NOT_CONFIGURED`。`collect + summarize=false` 不依赖模型，仍可验证真实采集。配置有效只表示形式检查通过，不代表服务额度、模型兼容性或实际响应已经验证。
+
+业务 API 令牌、MCP 令牌、小红书登录 Cookie、模型密钥是四种不同信息，不应互换。`init` 只输出目录和令牌来源路径，不打印令牌内容。
+
+```bash
+uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api init
+```
+
+默认私有数据如下：
+
+```text
+var/xhs-app/
+├── api_token        # 未设置 XHS_API_KEY 时自动创建
+├── tasks.sqlite3    # 请求、任务状态、来源、结果
+├── queue.sqlite3    # Huey 执行队列
+└── worker.lock      # 同一目录仅允许一个 worker
+var/xhs-mcp/          # 原有 MCP 程序、凭据及本地运行状态
+```
+
+这是本地文件持久化，尚无管理页面、数据保留策略、在线迁移或自动备份。不要让不可信进程写入这些文件。
+
+## 启动三个服务进程
+
+**1. 启动 MCP 服务并完成登录。** 该脚本启动受管理的后台进程；已安装则不必重复 install。
+
+```bash
+python3 scripts/xhs_service.py install
+python3 scripts/xhs_service.py start
+python3 scripts/xhs_service.py status
+uv run --project backend --frozen --env-file .env baoyan-xhs login
+uv run --project backend --frozen --env-file .env baoyan-xhs status
+```
+
+`login` 输出二维码文件路径，操作者用小红书 App 扫码确认。需以 `status` 返回 `logged_in` 为准；二维码过期、验证或掉线由操作者处理。首次启动可能下载内置浏览器，`starting` 不是已就绪。
+
+**2. 在一个终端运行业务 API：**
+
+```bash
+uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api serve
+```
+
+默认监听 `127.0.0.1:18080`；当前 CLI 只允许回环绑定。访问 `http://127.0.0.1:18080/health` 只能确认 API 进程响应，不能证明 worker、小红书登录或模型可用。
+
+**3. 在另一个终端运行 worker：**
+
+```bash
+uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-worker
+```
+
+API 与 worker 都需要加载同一份 `.env`。只启动 API 时任务会保持 `queued`。当前一次只执行一个任务，重复启动使用同一数据目录的 worker 会明确报错。API/worker 在各自终端按 Ctrl+C 停止；MCP 使用 `python3 scripts/xhs_service.py stop` 停止。
+
+## 通过 API 使用
+
+打开 `http://127.0.0.1:18080/docs` 查看 Swagger UI。在本地编辑器打开 `var/xhs-app/api_token`，将令牌填入 **Authorize** 的 Bearer 字段；若设置了 `XHS_API_KEY`，使用该值。不要把真实令牌写进 README、聊天或提交记录。所有任务接口均需 `Authorization: Bearer <令牌>`；健康检查与接口文档可直接查看。
+
+| 接口 | 行为 |
+| --- | --- |
+| `POST /api/xhs/tasks` | 创建任务，HTTP 202，返回完整 `TaskRecord` 和 `Location` 响应头 |
+| `GET /api/xhs/tasks?limit=20` | 按新到旧列出当前操作者任务；默认 20，允许 1–100 |
+| `GET /api/xhs/tasks/{id}` | 查询任务快照，包括执行中的已有来源 |
+| `POST /api/xhs/tasks/{id}/cancel` | 请求取消，返回最新任务快照 |
+
+以下为**合成请求示例**，不是已经执行的调研：
+
+```json
+{
+  "mode": "collect",
+  "keywords": ["示例学院 新闻传播 保研 面经"],
+  "school": "示例大学",
+  "discipline": "新闻传播",
+  "phase": "面试准备",
+  "summarize": false,
+  "limits": {"max_searches": 1, "max_notes": 3, "timeout_seconds": 300}
+}
+```
+
+自然语言入口使用 `{"mode":"research","question":"帮我整理示例大学新闻传播的保研面试经验","limits":{"max_notes":3}}`。请求中的额外未知字段会被拒绝。可选 `Idempotency-Key` 请求头允许 1–128 字符：同一操作者、同一键、同一规范化请求返回原任务，不重复入队；键对应不同请求返回 409。首次及重放响应都有 `Idempotency-Replayed` 标记。若要重新执行一个已经结束的任务，应使用新键或不传键。
+
+提交和轮询也可直接用仓库内的 HTTP 调用示例，它会在本地读取 API 令牌，不需要另装专用客户端 SDK：
+
+```bash
+uv run --project backend --extra api --extra model --frozen --env-file .env python backend/examples/xhs_task_api.py --mode collect --keyword '你的关键词' --max-notes 3
+uv run --project backend --extra api --extra model --frozen --env-file .env python backend/examples/xhs_task_api.py --mode research --question '你的调研问题' --max-notes 3
+```
+
+`--keyword` 可以多次指定；另支持 `--school`、`--discipline`、`--phase`、`--summarize`。默认轮询到终态，最长等待本次任务时限加 60 秒；等待结束不取消后台任务。`--no-wait` 只提交并返回任务信息。停止调用脚本或关闭网页不会取消后台任务；需要显式调用取消接口。
+
+下面是**合成返回示例的关键字段摘录**；实际 `TaskRecord` 还包含完整请求、owner、时间戳、错误和取消标记。`example_note_1` 是测试占位值，不对应真实小红书笔记。
+
+```json
+{
+  "id": "synthetic-task-id",
+  "status": "succeeded",
+  "stage": "succeeded",
+  "result": {
+    "answer": null,
+    "sources": [{
+      "note_id": "example_note_1",
+      "title": "合成面经示例",
+      "source_url": "https://www.xiaohongshu.com/explore/example_note_1",
+      "queries": ["示例学院 新闻传播 保研 面经"],
+      "fetched_at": "2026-10-06T06:00:00+00:00",
+      "detail_read": true,
+      "text": "这里是用于说明接口的合成正文。",
+      "text_truncated": false,
+      "image_urls": [],
+      "images_read": false,
+      "published_at_raw": null,
+      "detail_error": null
+    }],
+    "warnings": [],
+    "counts": {"searches": 1, "notes_read": 1, "model_rounds": 0, "tool_calls": 3},
+    "skill": null,
+    "coverage": "仅本次关键词搜索的有限结果；图片内容未识别，不代表平台全部相关信息。"
+  }
+}
+```
+
+## 来源、Skill 与答案
+
+[SKILL.md](skills/xhs-research/SKILL.md)指导关键词拆解、相关性判断、经验与政策区分、年份缺失处理和来源引用。应用从固定包内路径读取它，通过 `skill_instructions` 真正注入模型请求；每个使用模型的任务记录 `result.skill.name` 和 SHA256。该哈希对应本次加载的 Skill 字节，不是模型或结果的质量评分。纯采集任务不运行 Skill，`skill=null`。
+
+模型回答最多接受 32,000 字符。模型使用 `[source:NOTE_ID]` 标记引用，后端仅接受本次实际读取且正文非空的来源，并将标记转成 Markdown 来源链接。引用未知/未读笔记、缺少有效引用或出现本次未核验的网址时，不发布该回答；已经取得的来源仍保留。这个检查验证出处存在，**没有自动证明每句结论被正文支持**；内容质量需要后续人工抽查。
+
+搜索得到的 `note_ref` 与访问 token 只在当前连接内使用，不能作为永久数据库 ID。一个任务在同一连接内完成搜索与详情读取，任务保存稳定 `note_id`、来源链接和实际资料。未来再查新内容需重新搜索，不用旧临时引用恢复。
+
+当前结果边界：
+
+- 只取得当前搜索页中的有限结果，不承诺平台全部信息；按 `note_id` 在本任务内去重，尚无跨任务更新比较。
+- `detail_read=false` 表示仅发现候选，不能据其标题推断完整正文；`detail_error` 记录读取失败代码。
+- `published_at_raw` 保留上游原始发布时间，可能缺失或类型不同；它不等于经历对应的申请年份。抓取时间 `fetched_at` 为 UTC ISO 时间。
+- 每篇正文最多保存 16,000 字符，截断由 `text_truncated` 明示；最多保存 20 个图片链接，尚无 OCR、图片视觉理解或图片归档。
+- `images_read` 始终为 false。本模块不采集评论；连接器的额外能力不会自动成为研究模块的能力。
+- 链接可能随站点权限、访问参数或页面变化而失效；保存成功不等于未来永远可公开访问。
+
+## 状态、预算和恢复
+
+任务状态为 `queued → running → succeeded / partial / failed / cancelled / interrupted`。`stage` 是当前步骤提示，如 `searching`、`reading`、`researching`、`summarizing`，不等于精确百分比。
+
+| 情况 | v0.1 行为 |
+| --- | --- |
+| 取消排队任务 | 立即记为 `cancelled`，worker 不再执行它 |
+| 取消运行任务 | 持久化 `cancel_requested=true`，stage 为 `cancelling`；worker 协作取消并保留已存来源；已发往上游的请求不保证被远端立即中止 |
+| 部分步骤失败 | 已有可用资料时通常为 `partial`，保留 `warnings` / `error`；工具失败或候选不可读且未取得正文时为 `failed` |
+| 搜索合法返回空列表 | `collect` 所有完成的查询均成功但无候选时为 `succeeded` 并带 `NO_RESULTS` 提示（已有其他警告则为 `partial`）；`research` 无候选时为 `partial`，不发布无依据的研究结论 |
+| 登录检查不确定 | 明确 `not_logged_in` 才以 `LOGIN_REQUIRED` 停止；检查超时或 `unknown` 保留 `LOGIN_CHECK_UNAVAILABLE` 警告并继续有限搜索，不据此强行认定掉线 |
+| 达到任务时限 | 有已存来源时 `partial`，否则 `failed`，错误为 `TIME_LIMIT`；候选来源不一定已读正文 |
+| API 进程重启 | 数据不丢失；已启动的独立 worker 可继续执行 |
+| worker 中断后重启 | 原 `running` 记为 `interrupted`，已请求取消的记为 `cancelled`；保留最后快照，不自动重放外部采集或模型调用 |
+| 排队记录尚未入队或队列重复 | worker 启动时重新加入仍为 `queued` 的任务；数据库原子认领防止同一任务重复执行 |
+
+不是逐步骤断点续跑。要继续已中断任务，当前应新建任务；预算和模型请求可能重新发生。启动恢复必须在 worker 独占锁内完成，不能额外开消费者跳过本项目入口。
+
+| `limits` 字段 | 默认 / 允许范围 | 计数规则 |
+| --- | --- | --- |
+| `max_searches` | 3 / 1–5 | 实际关键词搜索尝试；失败也消耗 |
+| `max_notes` | 5 / 1–20 | 全任务详情读取尝试上限；失败也消耗，重复已读笔记复用本任务结果 |
+| `max_model_rounds` | 6 / 1–12 | 模型请求轮次上限；纯采集为 0 次 |
+| `max_tool_calls` | 12 / 1–30 | 包括登录检查、无效工具/参数尝试在内的工具请求上限 |
+| `timeout_seconds` | 300 / 10–900 | worker 开始执行后的总时限，不包含排队等待 |
+
+`counts.notes_read` 只统计成功读取的不同笔记，可能小于已消耗的详情尝试额度。每个搜索最多返回 `max_notes` 个候选，因此 `sources` 数量可能多于已读篇数。预算不保证每个关键词都读满指定篇数；模型额度费用也尚未按 token 或金额精确统计。
+
+## 验证与当前证据
+
+```bash
+uv run --project backend --extra api --extra model --frozen pytest
+python3 scripts/check_scaffold.py
+uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api export-openapi --output contracts/generated/xhs-openapi.json
+```
+
+离线测试使用合成数据、临时数据库和替身工具/模型，覆盖流程、引用、预算、权限、持久化、幂等、取消、重启恢复与队列接入。骨架检查不证明运行或内容质量。实际接口由 Pydantic 模型和 FastAPI 路由生成，`contracts/generated/xhs-openapi.json` 是生成物；旧的 `contracts/openapi.json` 等仍为历史草案，不是本服务契约。
+
+2026-10-06 本轮开发验证：186项测试通过，包含合成资料的API→队列→执行器→结果流程，以及真实本机API/worker进程的连接失败记录和API重启查询。Skill格式校验、OpenAPI生成一致性、独立安装wheel后的Skill资源加载与API启动均通过；没有把这些验证当成真实模型效果验收。
+
+2026-10-06 的既有底层实测完成了登录、3 条搜索结果和 1 篇详情读取（159 字正文、9 张图片链接）。这证明连接器当时可用，**不等于本轮新 API、Skill 和真实模型的闭环已验收**。本轮先完成开发和离线验证；模型尚未配置，后续与操作者一起完成真实 API 闭环和内容抽查。
+
+建议后续联合验收：先用 `collect` 获取 3 篇并核对正文及来源，再配置模型测试自然语言调研与仅总结；另检验取消、退出后查历史、部分读取失败及 worker 重启后的状态。[合成质量评测情境](../../../../evals/xhs_research/v01_cases.json)覆盖目标院校/年份不匹配、经验冲突和来源内嵌指令；这些情境尚未在真实模型上执行，不能视为效果评测已通过。
+
+## 后续迭代
+
+1. **信息质量**：图片 OCR/视觉读取、图片级出处、年份和专业的结构化抽取、人工评测样本；先解决图文面经的关键信息缺口。
+2. **持续关注**：保存关注条件、检查频率、跨任务去重、内容版本与新增变化；按变化触发保研工作流，明确有限搜索的覆盖边界。
+3. **网页工作台**：需求输入、任务进度、来源核验、历史结果和取消；当前仅有 API 文档和调用脚本。
+4. **多用户与账号**：真实身份、资源隔离、账号绑定/账号池、并发与配额、凭据生命周期；当前的共享内部 owner 不能直接作为此能力。
+5. **运行可靠性**：可观测性、数据保留与删除、迁移/备份、按步骤持久恢复及外部调用幂等；再评估 PostgreSQL、独立队列服务或图执行框架。
+6. **平台复用**：导师、材料、面试等需求落地时再提取相同职责，不据此固定整个产品的模块数量。

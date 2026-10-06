@@ -1,42 +1,50 @@
 # 保研网页工作台
 
-更新日期：2026-10-03。目标是国内推免学生的网页工作台和持续任务系统。
+更新日期：2026-10-06。目标是国内推免学生的网页工作台和持续任务系统。
 
-GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-platform)，私有主仓库，主分支为main。
+GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-platform)，私有主仓库，主分支为 main。
 
-**当前处于架构研究和首个连接器实现阶段。**业务模块数量与边界尚未确定，之前七模块和多层后台结构保留为候选。已实现通用的小红书MCP接入与API模型调用示例；完整网页、业务API与保研工作流仍待开发。
+**当前已实现小红书连接器，以及首个查询模块的业务 API、Skill 和后台任务代码。** 这一版用于单操作者内部验证；完整网页、多用户、持续订阅和其他保研流程尚未实现。业务模块数量与边界继续开放，不沿用历史七模块提案作为开发清单。
 
-## 已实现的接入
+## 从小红书模块开始
 
-- [小红书MCP连接器](backend/src/baoyan/connectors/xiaohongshu/README.md)：复用锁定的上游服务与官方MCP SDK，开放登录检查、搜索和笔记读取。
-- [API模型调用示例](backend/examples/xhs_api_model.py)：模型和API地址由环境配置，不绑定保研任务。
-- 本地已验证真实MCP连接及未登录状态；真实笔记读取和模型端到端调用需先完成扫码登录与模型配置。
+- [查询模块 README](backend/src/baoyan/xhs_research/README.md)：安装、三个服务进程、API 请求、Skill、任务保存、预算、限制和后续迭代。
+- [查询 Skill](backend/src/baoyan/xhs_research/skills/xhs-research/SKILL.md)：保研资料查询、筛选、出处和信息缺口的方法。
+- [HTTP API 调用示例](backend/examples/xhs_task_api.py)：提交明确关键词或自然语言任务，轮询结果。
+- [底层 MCP 连接器](backend/src/baoyan/connectors/xiaohongshu/README.md)：复用锁定的上游浏览器服务和官方 MCP SDK，可独立使用。
+- [通用模型调用示例](backend/examples/xhs_api_model.py)：直接连接模型与工具，适合验证底层 function calling。
 
-## 当前文档
+查询模块采用 FastAPI、Huey `SqliteHuey` 队列与 SQLite 任务库。模型用于研究方法和总结，实际工具允许列表、预算、取消、鉴权和来源记录由代码保证。单个小红书账号串行执行任务；默认监听本机业务 API `18080`，MCP `18060`。
 
-- [架构设计完整汇报](docs/architecture-report-2026-10-03.md)：产品、系统、数据、Agent和实施状态汇总。
-- [参考项目与架构修订](docs/architecture.md)：源码依据，解释infra、evals、contracts和后台职责。
-- [用户数据与上传文件](docs/data-and-files.md)：账号、档案、文件、解析、权限、版本和记忆的关系。
-- [接口方案待选项](docs/contracts.md)
-- [下一步验证顺序](docs/roadmap.md)
-- [主仓库决策记录](docs/adr/0001-monorepo.md)
-- [空的模块登记表](contracts/modules.json)
-- [开发规则](AGENTS.md)
-
-## 现有文件
-
-apps、backend、infra等目录保留前次占位说明，具体位置未定案。contracts中的Schema和API是讨论样例；evals/xhs_research/pilot.json是未执行的采样配置。历史候选保存在docs/proposals。
-
-主仓库方向、进程部署方式、接口来源和业务模块划分分别判断。先参考真实项目完成一条实际任务，再决定提取哪些公共结构。
-
-## 离线检查
+从仓库根目录安装及离线验证：
 
 ```bash
+uv sync --project backend --extra api --extra model --frozen
+uv run --project backend --extra api --extra model --frozen pytest
 python3 scripts/check_scaffold.py
 ```
 
-检查只核对文件、引用、草案一致性和部分约束，不要求固定模块数量，也不替代完整Schema校验、应用测试和效果评测。
+实际运行还需启动 MCP、API 和 worker，并由操作者完成小红书登录，详见模块 README。`collect` 采集模式可以不配置模型；自然语言 `research` 或采集后总结需要服务端模型配置。密钥、Cookie、任务数据库和真实采集资料均放在 Git 忽略的私有路径中。
 
-连接器的独立测试：`uv run --project backend --extra model --frozen pytest`。
+## 已验证与尚待验收
 
-已准备[GitHub Actions模板](docs/automation/check-scaffold.workflow.yml)。当前登录授权缺少workflow权限，远程自动检查尚未启用；可以先在本地运行上述命令。
+2026-10-06 已有底层连接器实测完成登录、关键词搜索及一篇正文读取；图片只取得链接。本轮新增 API、Skill 与任务系统按离线测试验证，不把替身模型输出当作真实研究结果。**真实模型尚未配置，新模块完整闭环将与操作者另行验收。**
+
+离线测试和骨架检查不替代小红书站点兼容性、模型服务兼容性或内容质量评测。当前没有对外上线服务。
+
+## 架构与设计文档
+
+- [小红书 v0.1 决策记录](docs/adr/0002-xhs-research-v01.md)：框架选择、职责、单账号边界与恢复取舍。
+- [实际接口与历史草案的关系](docs/contracts.md)
+- [迭代路线和验收顺序](docs/roadmap.md)
+- [参考项目与架构修订](docs/architecture.md)：早期源码调研与候选方案。
+- [用户数据与上传文件](docs/data-and-files.md)：长期账号、档案、文件和记忆设计，尚未完整实现。
+- [2026-10-03 架构汇报](docs/architecture-report-2026-10-03.md)：早期阶段快照，最新实现以代码和本 README 为准。
+- [主仓库决策](docs/adr/0001-monorepo.md)
+- [开发规则](AGENTS.md)
+
+`contracts/generated/xhs-openapi.json` 从实际 FastAPI 路由与 Pydantic 模型生成；其他已有手写接口与 Schema 保留草案身份。`contracts/modules.json` 的空登记不代表当前没有实现小红书查询包，也不是固定模块清单。`evals/xhs_research/pilot.json` 仍为未执行的三学科采样计划，真实数据不存入仓库。
+
+`apps`、`infra` 等尚无实际代码的目录继续保留说明；API 与 worker 的实际入口在 `backend/src/baoyan/xhs_research`。仅在出现明确复用需求时提取公共层。
+
+已准备 [GitHub Actions 模板](docs/automation/check-scaffold.workflow.yml)。此前 GitHub 授权缺少 workflow 权限，尚未启用远程自动检查；验证先在本地执行。

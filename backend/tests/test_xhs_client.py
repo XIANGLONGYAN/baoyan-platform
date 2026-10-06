@@ -1,6 +1,7 @@
 """Offline connector checks using upstream-shaped fixtures, never real notes."""
 
 import base64
+import asyncio
 import json
 import stat
 
@@ -376,3 +377,34 @@ async def test_actual_mcp_sdk_handshake_and_tool_roundtrip_with_inprocess_http(m
     assert all(r["auth"] == f"Bearer {AUTH_TOKEN}" for r in requests)
     assert client._session is None
     assert client._access == {}
+
+
+async def test_transport_failure_during_handshake_is_normalized_after_sdk_cleanup(monkeypatch):
+    async def unavailable(request):
+        raise httpx2.ConnectError("synthetic private transport detail", request=request)
+    real_client = httpx2.AsyncClient
+    monkeypatch.setattr(client_module.httpx2, "AsyncClient", lambda **kwargs:
+        real_client(transport=httpx2.MockTransport(unavailable), **kwargs))
+    client = XiaohongshuClient(token=AUTH_TOKEN)
+    with pytest.raises(ConnectorError) as caught:
+        await client.__aenter__()
+    assert caught.value.code == "CONNECTION_FAILED"
+    assert "synthetic private transport detail" not in str(caught.value)
+    assert client._session is None and client._stack is None
+
+
+async def test_explicit_cancellation_during_sdk_handshake_still_propagates(monkeypatch):
+    entered = asyncio.Event()
+    async def waiting(request):
+        entered.set()
+        await asyncio.Event().wait()
+    real_client = httpx2.AsyncClient
+    monkeypatch.setattr(client_module.httpx2, "AsyncClient", lambda **kwargs:
+        real_client(transport=httpx2.MockTransport(waiting), **kwargs))
+    client = XiaohongshuClient(token=AUTH_TOKEN)
+    task = asyncio.create_task(client.__aenter__())
+    await asyncio.wait_for(entered.wait(), timeout=2)
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await asyncio.wait_for(task, timeout=2)
+    assert client._session is None and client._stack is None

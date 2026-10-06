@@ -7,6 +7,7 @@ extraction, business prompts, posting, or custom MCP implementation lives here.
 from __future__ import annotations
 
 import base64
+import asyncio
 from contextlib import AsyncExitStack
 from dataclasses import dataclass, field
 import json
@@ -97,14 +98,26 @@ class XiaohongshuClient:
                 raise ConnectorError("INCOMPATIBLE_SERVER", "MCP服务缺少所需的小红书读取工具。")
             return self
         except BaseException as exc:
+            cleanup_error = None
             try:
                 await stack.aclose()
+            except Exception as close_exc:
+                cleanup_error = close_exc
             finally:
                 self._stack, self._session = None, None
             if isinstance(exc, ConnectorError):
                 raise
             if not isinstance(exc, Exception):
-                raise
+                # An MCP transport task-group failure temporarily cancels its
+                # caller, then reports the actual ConnectError during cleanup.
+                # Map that internal cancellation only after its scope unwinds;
+                # an outstanding caller cancellation must still propagate.
+                task = asyncio.current_task()
+                internal_cancel = (isinstance(exc, asyncio.CancelledError)
+                                   and cleanup_error is not None
+                                   and task is not None and task.cancelling() == 0)
+                if not internal_cancel:
+                    raise
             raise ConnectorError("CONNECTION_FAILED", "无法连接MCP服务；请检查服务地址、访问令牌及运行状态。") from None
 
     async def __aexit__(self, *args) -> None:

@@ -13,7 +13,7 @@ import json
 import math
 import os
 from dataclasses import dataclass
-from typing import Any, Literal, Mapping, Protocol
+from typing import Any, Awaitable, Callable, Literal, Mapping, Protocol
 from urllib.parse import urlsplit
 
 
@@ -139,6 +139,8 @@ async def run_model(
     model_name: str,
     max_rounds: int = 6,
     max_tool_calls: int = 12,
+    skill_instructions: str | None = None,
+    on_progress: Callable[[int, int], Awaitable[None]] | None = None,
 ) -> ModelRunResult:
     """Run a serial function-calling conversation with explicit finite budgets.
 
@@ -148,6 +150,9 @@ async def run_model(
     When a budget is exhausted, every pending call still receives a tool result
     in ``messages``; no further model request or connector call is performed.
     The returned transcript is for callers, not for unrestricted logging.
+    ``on_progress`` receives attempted model rounds and tool calls before each
+    provider request and after each tool result, including malformed arguments.
+    This lets callers persist usage before a timeout, cancellation or API failure.
     """
     if not isinstance(prompt, str) or not prompt.strip():
         raise ValueError("prompt must not be empty")
@@ -158,8 +163,15 @@ async def run_model(
     if type(max_tool_calls) is not int or max_tool_calls < 0:
         raise ValueError("max_tool_calls must be a non-negative integer")
 
+    if skill_instructions is not None and (
+        not isinstance(skill_instructions, str) or not skill_instructions.strip()
+    ):
+        raise ValueError("skill_instructions must be a non-empty string")
+    system_content = SYSTEM_PROMPT
+    if skill_instructions is not None:
+        system_content += "\nApplication-bundled research skill:\n" + skill_instructions
     messages: list[dict[str, Any]] = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": system_content},
         {"role": "user", "content": prompt},
     ]
     tools = connector.tool_definitions()
@@ -167,12 +179,12 @@ async def run_model(
     seen_ids: set[str] = set()
 
     for round_number in range(1, max_rounds + 1):
-        response = await model_client.chat.completions.create(
-            model=model_name,
-            messages=messages,
-            tools=tools,
-            tool_choice="auto",
-        )
+        if on_progress is not None:
+            await on_progress(round_number, used_calls)
+        request: dict[str, Any] = {"model": model_name, "messages": messages}
+        if tools:
+            request.update(tools=tools, tool_choice="auto")
+        response = await model_client.chat.completions.create(**request)
         if not response.choices:
             raise ModelProtocolError("模型未返回 choices。")
         choice = response.choices[0]
@@ -242,6 +254,8 @@ async def run_model(
                 "tool_call_id": call.id,
                 "content": json.dumps(result, ensure_ascii=False, allow_nan=False),
             })
+            if on_progress is not None:
+                await on_progress(round_number, used_calls)
         if budget_exhausted:
             return ModelRunResult(
                 "budget_exhausted", None, round_number, used_calls, messages,
