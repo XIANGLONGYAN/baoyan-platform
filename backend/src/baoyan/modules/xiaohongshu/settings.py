@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import secrets
 
-from baoyan.connectors.xiaohongshu.client import PROJECT_ROOT
+from .paths import PROJECT_ROOT
 
 
 @dataclass(frozen=True)

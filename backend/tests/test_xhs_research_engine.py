@@ -9,10 +9,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from baoyan.connectors.xiaohongshu.model import ModelConfigurationError, ModelSettings, SYSTEM_PROMPT
-from baoyan.xhs_research.engine import run_research
-from baoyan.xhs_research.schemas import ResearchRequest
-from baoyan.xhs_research.skill import load_research_skill
+from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelSettings, SYSTEM_PROMPT
+from baoyan.modules.xiaohongshu.research.engine import run_research
+from baoyan.modules.xiaohongshu.schemas import ResearchRequest
+from baoyan.modules.xiaohongshu.research.skill import load_research_skill
 
 
 SETTINGS = ModelSettings("https://example.test/v1", "test-key-not-a-secret", "test-model")
@@ -477,7 +477,7 @@ def test_collect_summary_provider_attempt_preserves_existing_tool_counts():
 def test_bundled_skill_is_loaded_from_package_not_current_directory(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     skill = load_research_skill()
-    source = files("baoyan.xhs_research").joinpath("skills/xhs-research/SKILL.md").read_bytes()
+    source = files("baoyan.modules.xiaohongshu").joinpath("skills/xhs-research/SKILL.md").read_bytes()
     assert skill.version.name == "xhs-research"
     assert skill.version.sha256 == sha256(source).hexdigest()
     assert skill.instructions.encode("utf-8") == source

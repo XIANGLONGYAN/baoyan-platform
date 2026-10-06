@@ -24,9 +24,9 @@ from mcp.client.streamable_http import streamable_http_client
 from pydantic import ValidationError
 
 from .schemas import TOOLS, ReadNoteInput, SearchInput, tool_definitions
+from ..paths import PROJECT_ROOT
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[5]
 READ_TOOLS = frozenset({"check_login_status", "search_feeds", "get_feed_detail"})
 NOTE_ID = re.compile(r"^[a-zA-Z0-9_-]{1,128}$")
 

@@ -13,7 +13,7 @@
 - worker 中断后明确标记并保留来源，重新加入仍排队的任务；不实现逐步骤自动恢复。
 - 单操作者、共用小红书账号；本地 API 文档与 HTTP 调用脚本作为验证入口。
 
-完整实现边界和启动方式见[模块 README](../backend/src/baoyan/xhs_research/README.md)，框架取舍见[决策记录](adr/0002-xhs-research-v01.md)。本轮不实现完整网页、OCR、持续关注或多用户。
+完整实现边界和启动方式见[模块 README](../backend/src/baoyan/modules/xiaohongshu/README.md)，框架取舍见[决策记录](adr/0002-xhs-research-v01.md)。本轮不实现完整网页、OCR、持续关注或多用户。
 
 ## 下一步：一起验证完整闭环
 

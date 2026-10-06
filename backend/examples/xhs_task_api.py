@@ -8,8 +8,8 @@ from urllib.parse import urlsplit
 
 import httpx2
 
-from baoyan.xhs_research.schemas import ResearchRequest, TERMINAL_STATUSES
-from baoyan.xhs_research.settings import Settings
+from baoyan.modules.xiaohongshu.schemas import ResearchRequest, TERMINAL_STATUSES
+from baoyan.modules.xiaohongshu.settings import Settings
 
 
 def main():

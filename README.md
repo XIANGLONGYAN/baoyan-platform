@@ -8,10 +8,10 @@ GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-p
 
 ## 从小红书模块开始
 
-- [查询模块 README](backend/src/baoyan/xhs_research/README.md)：安装、三个服务进程、API 请求、Skill、任务保存、预算、限制和后续迭代。
-- [查询 Skill](backend/src/baoyan/xhs_research/skills/xhs-research/SKILL.md)：保研资料查询、筛选、出处和信息缺口的方法。
+- [查询模块 README](backend/src/baoyan/modules/xiaohongshu/README.md)：安装、三个服务进程、API 请求、Skill、任务保存、预算、限制和后续迭代。
+- [查询 Skill](backend/src/baoyan/modules/xiaohongshu/skills/xhs-research/SKILL.md)：保研资料查询、筛选、出处和信息缺口的方法。
 - [HTTP API 调用示例](backend/examples/xhs_task_api.py)：提交明确关键词或自然语言任务，轮询结果。
-- [底层 MCP 连接器](backend/src/baoyan/connectors/xiaohongshu/README.md)：复用锁定的上游浏览器服务和官方 MCP SDK，可独立使用。
+- [底层 MCP 连接器](backend/src/baoyan/modules/xiaohongshu/connector/README.md)：复用锁定的上游浏览器服务和官方 MCP SDK，可独立使用。
 - [通用模型调用示例](backend/examples/xhs_api_model.py)：直接连接模型与工具，适合验证底层 function calling。
 
 查询模块采用 FastAPI、Huey `SqliteHuey` 队列与 SQLite 任务库。模型用于研究方法和总结，实际工具允许列表、预算、取消、鉴权和来源记录由代码保证。单个小红书账号串行执行任务；默认监听本机业务 API `18080`，MCP `18060`。
@@ -45,6 +45,6 @@ python3 scripts/check_scaffold.py
 
 `contracts/generated/xhs-openapi.json` 从实际 FastAPI 路由与 Pydantic 模型生成；其他已有手写接口与 Schema 保留草案身份。`contracts/modules.json` 的空登记不代表当前没有实现小红书查询包，也不是固定模块清单。`evals/xhs_research/pilot.json` 仍为未执行的三学科采样计划，真实数据不存入仓库。
 
-`apps`、`infra` 等尚无实际代码的目录继续保留说明；API 与 worker 的实际入口在 `backend/src/baoyan/xhs_research`。仅在出现明确复用需求时提取公共层。
+`apps`、`infra` 等尚无实际代码的目录继续保留说明；API 与 worker 的实际入口在 `backend/src/baoyan/modules/xiaohongshu`。仅在出现明确复用需求时提取公共层。
 
 已准备 [GitHub Actions 模板](docs/automation/check-scaffold.workflow.yml)。此前 GitHub 授权缺少 workflow 权限，尚未启用远程自动检查；验证先在本地执行。

@@ -76,7 +76,7 @@ async def _execute(record, store, engine):
 
 def execute_task(task_id: str, store: TaskStore, *, engine=None):
     if engine is None:
-        from .engine import run_research
+        from .research.engine import run_research
         engine = run_research
     record = store.claim(task_id)
     if record is not None:

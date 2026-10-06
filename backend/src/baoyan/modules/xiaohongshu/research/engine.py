@@ -15,11 +15,11 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from pydantic import ValidationError
 
-from baoyan.connectors.xiaohongshu import ConnectorError, XiaohongshuClient
-from baoyan.connectors.xiaohongshu.model import ModelConfigurationError, ModelSettings, run_model
-from baoyan.connectors.xiaohongshu.schemas import TOOLS, tool_definitions
+from baoyan.modules.xiaohongshu.connector import ConnectorError, XiaohongshuClient
+from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelSettings, run_model
+from baoyan.modules.xiaohongshu.connector.schemas import TOOLS, tool_definitions
 
-from .schemas import ExecutionOutcome, Issue, ResearchRequest, ResearchResult, SourceRecord
+from ..schemas import ExecutionOutcome, Issue, ResearchRequest, ResearchResult, SourceRecord
 from .skill import load_research_skill
 
 

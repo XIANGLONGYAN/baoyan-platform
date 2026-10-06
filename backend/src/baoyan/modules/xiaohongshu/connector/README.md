@@ -85,7 +85,7 @@ uv run --project backend --extra model --frozen --env-file .env python backend/e
 
 ```python
 import asyncio
-from baoyan.connectors.xiaohongshu import XiaohongshuClient
+from baoyan.modules.xiaohongshu.connector import XiaohongshuClient
 
 async def main():
     async with XiaohongshuClient.from_env() as client:
@@ -108,7 +108,7 @@ asyncio.run(main())
 ## 验证与当前限制
 
 ```bash
-uv run --project backend --extra model --frozen pytest
+uv run --project backend --extra model --frozen pytest backend/tests/test_xhs_client.py backend/tests/test_xhs_model.py
 python3 scripts/check_scaffold.py
 ```
 
@@ -116,7 +116,7 @@ python3 scripts/check_scaffold.py
 
 2026-10-06已完成开发机真实扫码登录、3条关键词搜索结果和1篇笔记详情读取（159字正文、9张图片链接，未识别图片内容）。登录检查首次遇到上游页面加载超时，复测成功。付费模型端到端效果仍待配置后验证；离线测试数据不代表真实小红书结果。
 
-在此连接器之上，现已增加[小红书查询模块 v0.1](../../xhs_research/README.md)，提供业务API、持久任务、Skill加载及带来源的研究流程。本文件只描述底层工具接入。
+在此连接器之上，现已增加[小红书查询模块 v0.1](../README.md)，提供业务API、持久任务、Skill加载及带来源的研究流程。本文件只描述底层工具接入。
 
 停止本项目启动的服务：
 

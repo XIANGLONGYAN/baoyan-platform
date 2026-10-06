@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from baoyan.connectors.xiaohongshu.model import (
+from baoyan.modules.xiaohongshu.connector.model import (
     ModelConfigurationError,
     ModelProtocolError,
     ModelSettings,

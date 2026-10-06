@@ -18,7 +18,7 @@ import argparse
 import asyncio
 import sys
 
-from baoyan.connectors.xiaohongshu.model import (
+from baoyan.modules.xiaohongshu.connector.model import (
     ModelConfigurationError,
     ModelSettings,
     run_model,
@@ -34,7 +34,7 @@ async def run(args: argparse.Namespace) -> int:
         raise ModelConfigurationError("请输入需要模型完成的任务。")
 
     from openai import AsyncOpenAI
-    from baoyan.connectors.xiaohongshu.client import XiaohongshuClient
+    from baoyan.modules.xiaohongshu.connector.client import XiaohongshuClient
 
     async with AsyncOpenAI(
         base_url=settings.api_base,

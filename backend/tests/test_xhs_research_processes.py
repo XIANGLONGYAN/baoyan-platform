@@ -48,7 +48,7 @@ def test_actual_process_queue_failure_and_api_restart(tmp_path):
             process.wait(timeout=5)
 
     try:
-        api = launch("baoyan.xhs_research.cli", "serve", "--port", str(api_port))
+        api = launch("baoyan.modules.xiaohongshu.cli", "serve", "--port", str(api_port))
         with httpx.Client(base_url=f"http://127.0.0.1:{api_port}", timeout=1, trust_env=False,
                           headers={"Authorization": "Bearer " + env["XHS_API_KEY"]}) as client:
             def wait_ready():
@@ -66,7 +66,7 @@ def test_actual_process_queue_failure_and_api_restart(tmp_path):
             assert submitted.status_code == 202
             task = submitted.json()
             assert task["status"] == "queued"
-            worker = launch("baoyan.xhs_research.worker")
+            worker = launch("baoyan.modules.xiaohongshu.worker")
             deadline = time.monotonic() + 10
             url = f'/api/xhs/tasks/{task["id"]}'
             while time.monotonic() < deadline:
@@ -79,7 +79,7 @@ def test_actual_process_queue_failure_and_api_restart(tmp_path):
             assert task["error"]["code"] == "CONNECTION_FAILED"
             assert "synthetic-process-test-mcp-key" not in str(task)
             stop(api)
-            api = launch("baoyan.xhs_research.cli", "serve", "--port", str(api_port))
+            api = launch("baoyan.modules.xiaohongshu.cli", "serve", "--port", str(api_port))
             wait_ready()
             assert client.get(url).json() == task
             assert client.get("/api/xhs/tasks").json()[0]["id"] == task["id"]

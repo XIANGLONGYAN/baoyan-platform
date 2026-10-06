@@ -1,11 +1,11 @@
 # backend
 
-后端已实现两层小红书能力：
+后端当前实现一个小红书模块，工具接入、完整流程与Skill集中在同一目录：
 
-- [通用 MCP 连接器](src/baoyan/connectors/xiaohongshu/README.md)：登录检查、搜索、正文读取和模型工具调用桥接。
-- [小红书查询模块 v0.1](src/baoyan/xhs_research/README.md)：研究 Skill、共用查询流程、业务 API、Huey 后台队列、SQLite 任务快照、取消与执行预算。
+- [模块内部的 MCP 连接器](src/baoyan/modules/xiaohongshu/connector/README.md)：登录检查、搜索、正文读取和模型工具调用桥接。
+- [小红书查询模块 v0.1](src/baoyan/modules/xiaohongshu/README.md)：研究 Skill、共用查询流程、业务 API、Huey 后台队列、SQLite 任务快照、取消与执行预算。
 
-模块为单操作者内部验证版。API 和 worker 是共用 Python 包的两个进程，实际代码位于 `src/baoyan/xhs_research`；底层 MCP 是第三个独立进程。暂时没有完整网页、多用户登录、持续订阅或其他保研流程。
+模块为单操作者内部验证版。API 和 worker 是共用 Python 包的两个进程，实际代码位于 `src/baoyan/modules/xiaohongshu`；底层 MCP 是第三个独立进程。暂时没有完整网页、多用户登录、持续订阅或其他保研流程。
 
 从仓库根目录安装和测试：
 

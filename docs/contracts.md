@@ -4,10 +4,10 @@
 
 ## 小红书 v0.1 的来源
 
-- 数据模型：[`backend/src/baoyan/xhs_research/schemas.py`](../backend/src/baoyan/xhs_research/schemas.py)
-- 路由与认证：[`backend/src/baoyan/xhs_research/api.py`](../backend/src/baoyan/xhs_research/api.py)
+- 数据模型：[`backend/src/baoyan/modules/xiaohongshu/schemas.py`](../backend/src/baoyan/modules/xiaohongshu/schemas.py)
+- 路由与认证：[`backend/src/baoyan/modules/xiaohongshu/api.py`](../backend/src/baoyan/modules/xiaohongshu/api.py)
 - 生成定义：[`contracts/generated/xhs-openapi.json`](../contracts/generated/xhs-openapi.json)
-- 请求示例、状态与限制：[模块 README](../backend/src/baoyan/xhs_research/README.md)
+- 请求示例、状态与限制：[模块 README](../backend/src/baoyan/modules/xiaohongshu/README.md)
 
 从仓库根目录生成：
 

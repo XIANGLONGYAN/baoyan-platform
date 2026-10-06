@@ -9,11 +9,11 @@ import time
 
 import pytest
 
-from baoyan.xhs_research.queue import build_queue
-from baoyan.xhs_research.schemas import ExecutionOutcome, ResearchRequest, ResearchResult, SourceRecord
-from baoyan.xhs_research.settings import Settings
-from baoyan.xhs_research.store import TaskStore
-from baoyan.xhs_research.worker import execute_task, worker_lock
+from baoyan.modules.xiaohongshu.queue import build_queue
+from baoyan.modules.xiaohongshu.schemas import ExecutionOutcome, ResearchRequest, ResearchResult, SourceRecord
+from baoyan.modules.xiaohongshu.settings import Settings
+from baoyan.modules.xiaohongshu.store import TaskStore
+from baoyan.modules.xiaohongshu.worker import execute_task, worker_lock
 
 
 def sample():
@@ -103,7 +103,7 @@ def test_engine_exception_is_redacted(tmp_path):
 
 def test_worker_lock_excludes_second_process(tmp_path):
     with worker_lock(tmp_path):
-        code = "from pathlib import Path; from baoyan.xhs_research.worker import worker_lock\nwith worker_lock(Path(__import__('sys').argv[1])): pass"
+        code = "from pathlib import Path; from baoyan.modules.xiaohongshu.worker import worker_lock\nwith worker_lock(Path(__import__('sys').argv[1])): pass"
         result = subprocess.run([sys.executable, "-c", code, str(tmp_path)], capture_output=True, text=True)
         assert result.returncode != 0
         assert "已有worker" in result.stderr

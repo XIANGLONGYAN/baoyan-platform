@@ -1,6 +1,6 @@
 # 小红书任务 worker
 
-实际代码在 [`backend/src/baoyan/xhs_research/worker.py`](../../backend/src/baoyan/xhs_research/worker.py)，本目录只保留进程说明。复用 Huey `SqliteHuey` 的持久队列与消费者，没有自建调度器。任务请求、状态和来源另存 SQLite 任务库。
+实际代码在 [`backend/src/baoyan/modules/xiaohongshu/worker.py`](../../backend/src/baoyan/modules/xiaohongshu/worker.py)，本目录只保留进程说明。复用 Huey `SqliteHuey` 的持久队列与消费者，没有自建调度器。任务请求、状态和来源另存 SQLite 任务库。
 
 从仓库根目录在独立终端运行：
 
@@ -8,7 +8,7 @@
 uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-worker
 ```
 
-API 和 worker 必须使用相同的 `XHS_APP_DATA_DIR`（默认 `var/xhs-app`）和模型/MCP 配置。底层 MCP 服务及小红书扫码登录需要另外准备，详见[模块 README](../../backend/src/baoyan/xhs_research/README.md)。
+API 和 worker 必须使用相同的 `XHS_APP_DATA_DIR`（默认 `var/xhs-app`）和模型/MCP 配置。底层 MCP 服务及小红书扫码登录需要另外准备，详见[模块 README](../../backend/src/baoyan/modules/xiaohongshu/README.md)。
 
 当前边界：
 

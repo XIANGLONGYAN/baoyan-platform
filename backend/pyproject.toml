@@ -21,9 +21,9 @@ api = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "huey==3.4.0"]
 dev = ["pytest==9.1.1", "pytest-asyncio==1.4.0", "httpx>=0.28,<1"]
 
 [project.scripts]
-baoyan-xhs = "baoyan.connectors.xiaohongshu.cli:main"
-baoyan-xhs-api = "baoyan.xhs_research.cli:main"
-baoyan-xhs-worker = "baoyan.xhs_research.worker:main"
+baoyan-xhs = "baoyan.modules.xiaohongshu.connector.cli:main"
+baoyan-xhs-api = "baoyan.modules.xiaohongshu.cli:main"
+baoyan-xhs-worker = "baoyan.modules.xiaohongshu.worker:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/baoyan"]

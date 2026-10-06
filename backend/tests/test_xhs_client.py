@@ -9,8 +9,8 @@ import httpx2
 from mcp.types import CallToolResult, ImageContent, TextContent
 import pytest
 
-from baoyan.connectors.xiaohongshu import client as client_module
-from baoyan.connectors.xiaohongshu.client import ConnectorError, XiaohongshuClient
+from baoyan.modules.xiaohongshu.connector import client as client_module
+from baoyan.modules.xiaohongshu.connector.client import ConnectorError, XiaohongshuClient
 
 
 NOTE_ID = "synthetic_note_1"

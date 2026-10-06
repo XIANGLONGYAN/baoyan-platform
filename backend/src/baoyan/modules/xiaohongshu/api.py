@@ -9,7 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from baoyan.connectors.xiaohongshu.model import ModelConfigurationError, ModelSettings
+from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelSettings
 from .schemas import ResearchRequest, TaskRecord
 from .settings import Settings
 from .store import IdempotencyConflict, TaskStore

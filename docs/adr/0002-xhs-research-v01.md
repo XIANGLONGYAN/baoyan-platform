@@ -16,7 +16,7 @@
 4. **固定的包内 Skill**：`xhs-research/SKILL.md` 指导关键词、筛选、年份与出处；实际调用时读取并注入模型，记录内容 SHA256。不实现动态 Skill 商店或远程下载。
 5. **复用已有 MCP 与模型桥接**：继续运行锁定的上游 MCP 服务；共用查询流程只开放允许的读取工具，并由代码强制预算、实际来源记录和引用存在校验。
 
-实际代码集中在 `backend/src/baoyan/xhs_research`。`apps/api`、`apps/worker` 保留说明，不复制实现。
+实际代码集中在 `backend/src/baoyan/modules/xiaohongshu`。`apps/api`、`apps/worker` 保留说明，不复制实现。
 
 ## 为什么当前这样选
 

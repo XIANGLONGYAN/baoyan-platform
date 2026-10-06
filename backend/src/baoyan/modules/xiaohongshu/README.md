@@ -2,7 +2,7 @@
 
 更新：2026-10-06。定位：**单账号、单操作者的内部验证模块**，把一次有边界的小红书查询做成可复用的业务 API。独立查询和未来保研工作流使用同一个入口；本轮尚未实现完整网页、多用户账号绑定或持续订阅。
 
-本模块复用现有[小红书 MCP 连接器](../connectors/xiaohongshu/README.md)，新增研究 Skill、查询流程、后台队列和任务保存。底层采集由锁定的第三方 `xpzouying/xiaohongshu-mcp v2.5.5` 执行；不是小红书官方 API。本模块只开放登录检查、搜索和正文读取，不提供发布、评论、私信等操作。
+本模块集中保存[小红书 MCP 连接器](connector/README.md)、研究 Skill、查询流程、后台队列和任务保存代码。底层采集由锁定的第三方 `xpzouying/xiaohongshu-mcp v2.5.5` 执行；不是小红书官方 API。本模块只开放登录检查、搜索和正文读取，不提供发布、评论、私信等操作。
 
 ## 这一版能做什么
 
@@ -39,18 +39,25 @@ FastAPI 业务 API :18080 ── SQLite 任务快照
 - **SQLite 任务库** 保存请求、归属、进度、来源和结果，与 Huey 队列库分开。任务库采用 WAL 和短事务。
 - **内部账号**固定为 `owner_id="internal"`。所有持有本机 API 令牌的调用方共享这一操作者、任务历史和同一个小红书登录状态；这不是多用户隔离产品。数据访问代码仍按 owner 查询，便于以后替换认证入口。
 
-选择 Huey + SQLite 是本机单进程消费阶段的取舍：无需另外运行 Redis，采用现成的任务机制。Celery/Redis、PostgreSQL、LangGraph 检查点等留待并发、多主机或分步恢复需求出现时评估。详见[本轮决策](../../../../docs/adr/0002-xhs-research-v01.md)。
+选择 Huey + SQLite 是本机单进程消费阶段的取舍：无需另外运行 Redis，采用现成的任务机制。Celery/Redis、PostgreSQL、LangGraph 检查点等留待并发、多主机或分步恢复需求出现时评估。详见[本轮决策](../../../../../docs/adr/0002-xhs-research-v01.md)。
 
 ## 代码位置
 
 ```text
-backend/src/baoyan/xhs_research/
+backend/src/baoyan/modules/xiaohongshu/
+├── connector/              # MCP接入、模型工具桥接及上游服务管理
+│   ├── client.py
+│   ├── model.py
+│   ├── service.py
+│   └── upstream.json
+├── research/               # 完整查询流程及Skill加载
+│   ├── engine.py
+│   └── skill.py
 ├── api.py                  # FastAPI 路由、鉴权及模型配置检查
 ├── cli.py                  # init / serve / export-openapi
 ├── settings.py             # 私有目录、API 令牌、内部 owner
+├── paths.py                # 源码目录与运行数据默认位置
 ├── schemas.py              # 实际请求、结果及状态的唯一模型来源
-├── engine.py               # 共用查询流程、预算、来源保存和引用检查
-├── skill.py                # 加载包内 Skill 并计算版本哈希
 ├── skills/xhs-research/
 │   └── SKILL.md            # 保研资料查询与总结的方法
 ├── store.py                # SQLite 任务快照和原子状态变化
@@ -61,7 +68,12 @@ backend/examples/xhs_task_api.py   # 通过 HTTP 提交任务及轮询结果
 backend/tests/test_xhs_research_*  # 合成数据与离线行为验证
 ```
 
-[通用连接器](../connectors/xiaohongshu/README.md)仍可单独使用；`apps/api`、`apps/worker` 只是进程说明，实际 Python 代码在上述包内。
+[通用连接器](connector/README.md)仍可单独使用；`apps/api`、`apps/worker` 只是进程说明，实际 Python 代码在上述包内。
+
+按功能聚合代码，不表示必须启动一个独立微服务。同一模块内部用普通Python调用连接器与查询流程，外部调用者使用业务API。今后只有出现明确的跨模块复用，才将相同代码提取为公共组件。
+
+目录迁移已通过189项回归测试，包括旧队列消息兼容、数据路径与服务启动入口检查。Python导入统一使用 `baoyan.modules.xiaohongshu`。原 `baoyan.xhs_research` 和 `baoyan.connectors.xiaohongshu` 不再保留第二套实现；三个 `baoyan-xhs*` 命令、HTTP接口和 `var/` 数据位置不变。`scripts/xhs_service.py` 是兼容启动入口，服务管理实现位于 `connector/service.py`。Huey消息保留旧的内部序列化标识，已有排队任务仍可读取。升级时停止旧API/worker，更新安装后按下文启动；运行中任务仍按原规则记为中断，不会自动重放。
+
 
 ## 安装与配置
 
@@ -104,6 +116,8 @@ var/xhs-mcp/          # 原有 MCP 程序、凭据及本地运行状态
 ```
 
 这是本地文件持久化，尚无管理页面、数据保留策略、在线迁移或自动备份。不要让不可信进程写入这些文件。
+
+源码开发时默认 `var/` 定位到仓库根，不依赖当前终端目录或Python包的层数。若单独安装wheel且没有源码仓库，默认使用启动时工作目录下的 `var/`；部署时应显式设置 `XHS_APP_DATA_DIR` 和 `XHS_RUNTIME_DIR` 到私有目录。
 
 ## 启动三个服务进程
 
@@ -261,7 +275,7 @@ uv run --project backend --extra api --extra model --frozen --env-file .env baoy
 
 2026-10-06 的既有底层实测完成了登录、3 条搜索结果和 1 篇详情读取（159 字正文、9 张图片链接）。这证明连接器当时可用，**不等于本轮新 API、Skill 和真实模型的闭环已验收**。本轮先完成开发和离线验证；模型尚未配置，后续与操作者一起完成真实 API 闭环和内容抽查。
 
-建议后续联合验收：先用 `collect` 获取 3 篇并核对正文及来源，再配置模型测试自然语言调研与仅总结；另检验取消、退出后查历史、部分读取失败及 worker 重启后的状态。[合成质量评测情境](../../../../evals/xhs_research/v01_cases.json)覆盖目标院校/年份不匹配、经验冲突和来源内嵌指令；这些情境尚未在真实模型上执行，不能视为效果评测已通过。
+建议后续联合验收：先用 `collect` 获取 3 篇并核对正文及来源，再配置模型测试自然语言调研与仅总结；另检验取消、退出后查历史、部分读取失败及 worker 重启后的状态。[合成质量评测情境](../../../../../evals/xhs_research/v01_cases.json)覆盖目标院校/年份不匹配、经验冲突和来源内嵌指令；这些情境尚未在真实模型上执行，不能视为效果评测已通过。
 
 ## 后续迭代
 

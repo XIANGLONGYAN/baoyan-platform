@@ -7,12 +7,12 @@ from types import SimpleNamespace
 from fastapi.testclient import TestClient
 import pytest
 
-from baoyan.connectors.xiaohongshu.model import ModelSettings
-from baoyan.xhs_research import engine as engine_module
-from baoyan.xhs_research.api import create_app
-from baoyan.xhs_research.queue import build_queue
-from baoyan.xhs_research.settings import Settings
-from baoyan.xhs_research.store import TaskStore
+from baoyan.modules.xiaohongshu.connector.model import ModelSettings
+from baoyan.modules.xiaohongshu.research import engine as engine_module
+from baoyan.modules.xiaohongshu.api import create_app
+from baoyan.modules.xiaohongshu.queue import build_queue
+from baoyan.modules.xiaohongshu.settings import Settings
+from baoyan.modules.xiaohongshu.store import TaskStore
 
 
 class SyntheticSite:

@@ -8,13 +8,13 @@ from threading import Barrier
 
 import pytest
 
-from baoyan.xhs_research.schemas import (
+from baoyan.modules.xiaohongshu.schemas import (
     Issue,
     ResearchRequest,
     ResearchResult,
     SourceRecord,
 )
-from baoyan.xhs_research.store import IdempotencyConflict, TaskStore
+from baoyan.modules.xiaohongshu.store import IdempotencyConflict, TaskStore
 
 
 @pytest.fixture

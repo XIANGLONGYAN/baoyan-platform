@@ -3,10 +3,10 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 import pytest
 
-from baoyan.xhs_research.api import create_app
-from baoyan.xhs_research.schemas import ResearchRequest
-from baoyan.xhs_research.settings import Settings
-from baoyan.xhs_research.store import TaskStore
+from baoyan.modules.xiaohongshu.api import create_app
+from baoyan.modules.xiaohongshu.schemas import ResearchRequest
+from baoyan.modules.xiaohongshu.settings import Settings
+from baoyan.modules.xiaohongshu.store import TaskStore
 
 
 KEY = "synthetic-api-key-for-offline-tests-only"
