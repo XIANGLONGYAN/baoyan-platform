@@ -221,6 +221,6 @@ Infra/deploy负责部署配置，初期可能只需Compose；evals负责效果�
 - [接口方案](contracts.md)
 - [迭代顺序](roadmap.md)
 - [模块登记状态](../contracts/modules.json)
-- [三学科采样配置](../evals/xhs_research/pilot.json)
+- [三学科采样配置](../backend/src/baoyan/modules/xiaohongshu/evals/pilot.json)
 
 本汇报归纳已有方向与候选，不新增固定模块或技术选型定案。

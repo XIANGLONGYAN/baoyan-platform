@@ -4,7 +4,7 @@
 
 GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-platform)，私有主仓库，主分支为 main。
 
-**当前已实现小红书连接器，以及首个查询模块的业务 API、Skill 和后台任务代码。** 这一版用于单操作者内部验证；完整网页、多用户、持续订阅和其他保研流程尚未实现。业务模块数量与边界继续开放，不沿用历史七模块提案作为开发清单。
+**当前已实现小红书连接器，以及首个查询模块的业务 API、Skill 和后台任务代码。** 这一版用于单操作者内部验证；网页是已确定的产品入口，代码位置为[frontend](frontend/README.md)，当前仍未实现页面；多用户、持续订阅和其他保研流程也尚未实现。业务模块数量与边界继续开放，不沿用历史七模块提案作为开发清单。
 
 ## 从小红书模块开始
 
@@ -43,8 +43,8 @@ python3 scripts/check_scaffold.py
 - [主仓库决策](docs/adr/0001-monorepo.md)
 - [开发规则](AGENTS.md)
 
-`contracts/generated/xhs-openapi.json` 从实际 FastAPI 路由与 Pydantic 模型生成；其他已有手写接口与 Schema 保留草案身份。`contracts/modules.json` 的空登记不代表当前没有实现小红书查询包，也不是固定模块清单。`evals/xhs_research/pilot.json` 仍为未执行的三学科采样计划，真实数据不存入仓库。
+`contracts/generated/xhs-openapi.json` 从实际 FastAPI 路由与 Pydantic 模型生成；其他已有手写接口与 Schema 保留草案身份。`contracts/modules.json` 的空登记不代表当前没有实现小红书查询包，也不是固定模块清单。`backend/src/baoyan/modules/xiaohongshu/evals/pilot.json` 仍为未执行的三学科采样计划，真实数据不存入仓库。
 
-`apps`、`infra` 等尚无实际代码的目录继续保留说明；API 与 worker 的实际入口在 `backend/src/baoyan/modules/xiaohongshu`。仅在出现明确复用需求时提取公共层。
+顶层 `tests/`、`infra/` 和 `evals/` 占位已清理，实际测试保留在 `backend/tests/`，小红书评测材料归模块内部；API 与 worker 的实际入口在 `backend/src/baoyan/modules/xiaohongshu`。仅在出现明确复用需求时提取公共层。
 
 已准备 [GitHub Actions 模板](docs/automation/check-scaffold.workflow.yml)。此前 GitHub 授权缺少 workflow 权限，尚未启用远程自动检查；验证先在本地执行。

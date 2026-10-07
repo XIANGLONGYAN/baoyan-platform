@@ -143,7 +143,7 @@ def main() -> int:
     check(not re.fullmatch(pattern, "https://www.xiaohongshu.com/explore/synthetic-note?xsec_token=demo"),
           "Source URL pattern admits access parameters")
 
-    pilot = read_json("evals/xhs_research/pilot.json")
+    pilot = read_json("backend/src/baoyan/modules/xiaohongshu/evals/pilot.json")
     check(pilot["status"] == "planned_not_executed", "Pilot incorrectly presented as executed")
     check(bool(pilot["disciplines"]), "Pilot needs at least one discipline")
 
