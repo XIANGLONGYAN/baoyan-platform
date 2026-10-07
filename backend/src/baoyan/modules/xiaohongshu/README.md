@@ -69,7 +69,7 @@ backend/examples/xhs_task_api.py   # 通过 HTTP 提交任务及轮询结果
 backend/tests/test_xhs_research_*  # 合成数据与离线行为验证
 ```
 
-[通用连接器](connector/README.md)仍可单独使用；`apps/api`、`apps/worker` 只是进程说明，实际 Python 代码在上述包内。
+[通用连接器](connector/README.md)仍可单独使用；API与worker的代码和启动说明都在本模块内。
 
 按功能聚合代码，不表示必须启动一个独立微服务。同一模块内部用普通Python调用连接器与查询流程，外部调用者使用业务API。今后只有出现明确的跨模块复用，才将相同代码提取为公共组件。
 
@@ -266,11 +266,10 @@ uv run --project backend --extra api --extra model --frozen --env-file .env pyth
 
 ```bash
 uv run --project backend --extra api --extra model --frozen pytest
-python3 scripts/check_scaffold.py
-uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api export-openapi --output contracts/generated/xhs-openapi.json
+uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api export-openapi --output var/generated/xhs-openapi.json
 ```
 
-离线测试使用合成数据、临时数据库和替身工具/模型，覆盖流程、引用、预算、权限、持久化、幂等、取消、重启恢复与队列接入。骨架检查不证明运行或内容质量。实际接口由 Pydantic 模型和 FastAPI 路由生成，`contracts/generated/xhs-openapi.json` 是生成物；旧的 `contracts/openapi.json` 等仍为历史草案，不是本服务契约。
+离线测试使用合成数据、临时数据库和替身工具/模型，覆盖流程、引用、预算、权限、持久化、幂等、取消、重启恢复与队列接入。实际接口由 Pydantic 模型和 FastAPI 路由生成，可从服务的 `/openapi.json` 获取；`var/generated/xhs-openapi.json` 是按需导出的文件，不提交到Git。旧接口草案已删除。
 
 2026-10-06 本轮开发验证：186项测试通过，包含合成资料的API→队列→执行器→结果流程，以及真实本机API/worker进程的连接失败记录和API重启查询。Skill格式校验、OpenAPI生成一致性、独立安装wheel后的Skill资源加载与API启动均通过；没有把这些验证当成真实模型效果验收。
 

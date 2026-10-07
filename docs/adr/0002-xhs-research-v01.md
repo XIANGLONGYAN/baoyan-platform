@@ -10,13 +10,13 @@
 
 ## 采用的实现
 
-1. **FastAPI + Pydantic**：路由接收任务，提供列表、状态、结果和取消；Pydantic 与实际路由作为接口唯一来源，生成 `contracts/generated/xhs-openapi.json`。现有手写 contracts 保持历史草案身份。
+1. **FastAPI + Pydantic**：路由接收任务，提供列表、状态、结果和取消；Pydantic 与实际路由作为接口唯一来源，生成 `var/generated/xhs-openapi.json`。早期手写草案已清理，生成文件按需导出，不提交副本。
 2. **Huey `SqliteHuey` + 独立 worker**：复用现成的持久队列和消费者；API 和 worker 共用后端 Python 包，独立运行。worker 默认一个消费线程，文件锁限制同一数据目录只启动一个实例。
 3. **SQLite 任务快照**：另存请求、owner、状态、来源、结果、时间与取消标记。短写事务保证幂等提交、原子认领和取消竞争。Huey 自身结果存储关闭，业务可见结果以任务库为准。
 4. **固定的包内 Skill**：`xhs-research/SKILL.md` 指导关键词、筛选、年份与出处；实际调用时读取并注入模型，记录内容 SHA256。不实现动态 Skill 商店或远程下载。
 5. **复用已有 MCP 与模型桥接**：继续运行锁定的上游 MCP 服务；共用查询流程只开放允许的读取工具，并由代码强制预算、实际来源记录和引用存在校验。
 
-实际代码集中在 `backend/src/baoyan/modules/xiaohongshu`。`apps/api`、`apps/worker` 保留说明，不复制实现。
+实际代码集中在 `backend/src/baoyan/modules/xiaohongshu`。API与worker说明集中在模块README，重复的 `apps/` 说明目录已清理。
 
 ## 为什么当前这样选
 

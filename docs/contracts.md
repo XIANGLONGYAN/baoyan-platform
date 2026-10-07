@@ -1,18 +1,18 @@
 # 实际接口与历史草案
 
-更新：2026-10-06。小红书查询 v0.1 已实现业务 API；其实际路由和 Pydantic 模型是接口的唯一来源。其他业务边界仍未固定，不要求所有未来功能采用同一种任务模型。
+更新：2026-10-07。小红书查询 v0.1 已实现业务 API；其实际路由和 Pydantic 模型是接口的唯一来源。其他业务边界仍未固定，不要求所有未来功能采用同一种任务模型。
 
 ## 小红书 v0.1 的来源
 
 - 数据模型：[`backend/src/baoyan/modules/xiaohongshu/schemas.py`](../backend/src/baoyan/modules/xiaohongshu/schemas.py)
 - 路由与认证：[`backend/src/baoyan/modules/xiaohongshu/api.py`](../backend/src/baoyan/modules/xiaohongshu/api.py)
-- 生成定义：[`contracts/generated/xhs-openapi.json`](../contracts/generated/xhs-openapi.json)
+- 生成定义：运行中的服务提供 `/openapi.json`；需要文件时按下面命令导出，不在仓库维护副本。
 - 请求示例、状态与限制：[模块 README](../backend/src/baoyan/modules/xiaohongshu/README.md)
 
 从仓库根目录生成：
 
 ```bash
-uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api export-openapi --output contracts/generated/xhs-openapi.json
+uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api export-openapi --output var/generated/xhs-openapi.json
 ```
 
 该命令不访问小红书或模型，不执行任务；本地配置会初始化私有目录和令牌。输出路径是生成物，不要手动另写一套字段。开发时修改模型/路由、重跑相关测试，再重新导出。前端确定后可根据生成定义接入 TypeScript 客户端，当前尚未交付自动客户端生成链路。参考 [FastAPI 官方 SDK 生成说明](https://fastapi.tiangolo.com/advanced/generate-clients/)。
@@ -34,9 +34,9 @@ uv run --project backend --extra api --extra model --frozen --env-file .env baoy
 
 ## 历史文件如何处理
 
-`contracts/openapi.json`、既有手写 JSON Schema、状态样例与 `contracts/modules.json` 仍是研究草案。空模块登记表不是当前运行时的允许列表，也不意味着查询包没有实现；原七模块候选继续保存在 `docs/proposals`。
+顶层 `contracts/` 的手写草案、空模块登记和提交的生成文件已清理。它们不参与实际服务运行，历史内容仍可从Git记录查看。`docs/proposals/` 中的方案仅供回溯，不驱动当前接口。
 
-这些文件不驱动已实现路由，不应该据其字段调用当前 API。骨架检查只检查历史文件及引用一致性，不能替代实际请求/响应测试。逐项有真实消费者时再迁移或归档，避免为了填满目录而增加功能。
+接口字段修改在Pydantic模型和路由中完成，验证实际请求与响应后按需导出，不同时手工维护多套定义。导出的文件位于忽略目录，不要求每次代码修改都提交一份JSON副本。
 
 ## 继续保留的原则
 

@@ -5,7 +5,9 @@ from pathlib import Path
 
 def project_root() -> Path:
     for directory in Path(__file__).resolve().parents:
-        if (directory / "backend/pyproject.toml").is_file() and (directory / "scripts/check_scaffold.py").is_file():
+        backend = directory / "backend"
+        # Locate the actual Python project, not optional tooling or Git metadata.
+        if (backend / "pyproject.toml").is_file() and (backend / "src/baoyan/__init__.py").is_file():
             return directory
     # An installed wheel has no checkout. Use the operator's working directory;
     # deployments should explicitly set XHS_APP_DATA_DIR and XHS_RUNTIME_DIR.

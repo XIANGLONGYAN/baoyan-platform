@@ -32,7 +32,7 @@ uv run --project backend --extra api --extra model --frozen --env-file .env baoy
 实际接口的唯一来源是查询模块 Pydantic 模型及 FastAPI 路由。修改接口后从仓库根目录导出：
 
 ```bash
-uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api export-openapi --output contracts/generated/xhs-openapi.json
+uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api export-openapi --output var/generated/xhs-openapi.json
 ```
 
 其他分层占位目录不定义必须实现的公共平台或业务模块。已保存来源、持久任务状态与未来学生长期记忆仍是不同责任，按真实需求演进。

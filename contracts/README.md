@@ -1,3 +1,0 @@
-# contracts
-
-此处的JSON Schema与OpenAPI是讨论草案，不是已选定的唯一契约来源。初版优先评估后端Pydantic模型导出OpenAPI，再生成前端客户端；需要独立共享协议时才单列contracts包。当前模块登记为空。

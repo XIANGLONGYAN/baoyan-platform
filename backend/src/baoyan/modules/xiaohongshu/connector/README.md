@@ -109,7 +109,6 @@ asyncio.run(main())
 
 ```bash
 uv run --project backend --extra model --frozen pytest backend/tests/test_xhs_client.py backend/tests/test_xhs_model.py
-python3 scripts/check_scaffold.py
 ```
 
 测试覆盖真实SDK协议往返、模型function calling序列化、上游响应适配、错误、参数范围与token隔离；测试使用合成数据和内存传输，不消耗真实模型额度。
