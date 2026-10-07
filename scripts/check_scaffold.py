@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -10,6 +11,17 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 ERRORS: list[str] = []
+IGNORED_DIRECTORIES = {".git", ".venv", "node_modules", "var", "__pycache__", ".pytest_cache", ".next", "dist", "uploads"}
+
+
+def project_files(suffix: str):
+    """Never inspect installed dependencies or private connector runtime files."""
+    for directory, subdirectories, files in os.walk(ROOT, followlinks=False):
+        subdirectories[:] = [name for name in subdirectories if name not in IGNORED_DIRECTORIES]
+        for name in files:
+            path = Path(directory) / name
+            if path.suffix == suffix and not path.is_symlink():
+                yield path
 
 
 def check(condition: bool, message: str) -> None:
@@ -37,7 +49,7 @@ def within_root(path: Path) -> bool:
 
 def main() -> int:
     documents = {}
-    for path in ROOT.rglob("*.json"):
+    for path in project_files(".json"):
         try:
             documents[path] = json.loads(path.read_text(encoding="utf-8"))
         except (ValueError, OSError) as exc:
@@ -131,11 +143,11 @@ def main() -> int:
     check(not re.fullmatch(pattern, "https://www.xiaohongshu.com/explore/synthetic-note?xsec_token=demo"),
           "Source URL pattern admits access parameters")
 
-    pilot = read_json("evals/xhs_research/pilot.json")
+    pilot = read_json("backend/src/baoyan/modules/xiaohongshu/evals/pilot.json")
     check(pilot["status"] == "planned_not_executed", "Pilot incorrectly presented as executed")
     check(bool(pilot["disciplines"]), "Pilot needs at least one discipline")
 
-    for path in ROOT.rglob("*.md"):
+    for path in project_files(".md"):
         for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
             if target.startswith(("https://", "http://", "#", "mailto:")):
                 continue
@@ -146,7 +158,7 @@ def main() -> int:
         print(f"PASS: {len(module_ids)} registered modules, {len(ids)} draft API operations, "
               f"{len(transitions)} task states and {len(documents)} JSON documents checked.")
         print("Checks cover scaffold consistency, local references and selected invariants only.")
-        print("Applications and connectors are not implemented; full schema validation and integration tests remain pending.")
+        print("This does not verify application behavior, live connectors or full JSON Schema compliance.")
         print("Business boundaries are undecided; an empty module registry is valid at this stage.")
     return finish()
 

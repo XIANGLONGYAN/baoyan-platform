@@ -1,0 +1,108 @@
+"""Single-account worker with durable queue, cooperative cancel and restart reporting."""
+
+from __future__ import annotations
+
+import asyncio
+from contextlib import contextmanager
+import os
+from pathlib import Path
+import sys
+
+from .schemas import Issue, ResearchResult
+from .settings import Settings
+from .store import TaskStore
+
+
+@contextmanager
+def worker_lock(directory: Path):
+    """Only one consumer may use this account/state directory (macOS/Linux v0.1)."""
+    import fcntl
+    path = directory / "worker.lock"
+    descriptor = os.open(path, os.O_RDWR | os.O_CREAT, 0o600)
+    with os.fdopen(descriptor, "w") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("此数据目录已有worker运行；单账号初版只允许一个worker。") from None
+        try:
+            handle.write(str(os.getpid()))
+            handle.flush()
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+
+
+class RequestedCancellation(Exception):
+    pass
+
+
+async def _execute(record, store, engine):
+    async def progress(stage: str, result: ResearchResult):
+        store.progress(record.id, stage, result)
+
+    future = asyncio.create_task(engine(record.request, on_progress=progress))
+
+    def finish_stopped(status: str, code: str, message: str):
+        latest = store.get(record.id)
+        if latest:
+            store.finish(record.id, status, latest.result, Issue(code=code, message=message))
+
+    try:
+        async with asyncio.timeout(record.request.limits.timeout_seconds):
+            while not future.done():
+                if store.is_cancel_requested(record.id):
+                    raise RequestedCancellation
+                await asyncio.wait({future}, timeout=0.2)
+            outcome = await future
+            store.finish(record.id, outcome.status, outcome.result, outcome.error)
+    except RequestedCancellation:
+        finish_stopped("cancelled", "CANCELLED", "操作者取消了任务，已取得的来源仍保留。")
+    except TimeoutError:
+        latest = store.get(record.id)
+        finish_stopped("partial" if latest and latest.result.sources else "failed", "TIME_LIMIT",
+                       "达到任务时间上限，已取得的来源仍保留。")
+    except asyncio.CancelledError:
+        finish_stopped("interrupted", "WORKER_INTERRUPTED", "执行进程中断，未自动重做外部调用。")
+        raise
+    except Exception:
+        latest = store.get(record.id)
+        finish_stopped("partial" if latest and latest.result.sources else "failed", "EXECUTION_ERROR",
+                       "执行失败，请检查模型服务和小红书连接；未记录原始异常或凭据。")
+    finally:
+        if not future.done():
+            future.cancel()
+        await asyncio.gather(future, return_exceptions=True)
+
+
+def execute_task(task_id: str, store: TaskStore, *, engine=None):
+    if engine is None:
+        from .research.engine import run_research
+        engine = run_research
+    record = store.claim(task_id)
+    if record is not None:
+        asyncio.run(_execute(record, store, engine))
+
+
+def main():
+    try:
+        settings = Settings.from_env()
+        with worker_lock(settings.data_dir):
+            from huey.consumer import Consumer
+            from .queue import build_queue
+            store = TaskStore(settings.database)
+            recovered = store.recover_interrupted()
+            huey, enqueue = build_queue(settings)
+            # The DB creation/enqueue boundary can be interrupted. Re-enqueue is safe:
+            # queued->running claim is atomic and terminal records never execute again.
+            for task_id in store.queued_ids():
+                enqueue(task_id)
+            print(f"小红书worker已启动（单任务执行；标记中断任务 {recovered} 个）。", flush=True)
+            Consumer(huey, workers=1, worker_type="thread", periodic=False,
+                     shutdown_timeout=10, max_delay=1).run()
+    except (ValueError, RuntimeError) as exc:
+        print(str(exc), file=sys.stderr)
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()

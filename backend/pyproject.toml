@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baoyan-platform-backend"
+version = "0.1.0"
+description = "Small, reusable connectors for the baoyan workbench"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp==2.2.0",
+    "httpx2>=2.12,<3",
+    "pydantic>=2.12,<3",
+]
+
+[project.optional-dependencies]
+model = ["openai==3.24.0"]
+api = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "huey==3.4.0"]
+
+[dependency-groups]
+dev = ["pytest==9.1.1", "pytest-asyncio==1.4.0", "httpx>=0.28,<1"]
+
+[project.scripts]
+baoyan-xhs = "baoyan.modules.xiaohongshu.connector.cli:main"
+baoyan-xhs-api = "baoyan.modules.xiaohongshu.cli:main"
+baoyan-xhs-worker = "baoyan.modules.xiaohongshu.worker:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baoyan"]
+
+[tool.uv]
+package = true
