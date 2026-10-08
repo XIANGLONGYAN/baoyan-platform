@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelSettings
-from .schemas import ResearchRequest, TaskRecord
+from .schemas import ResearchRequest, TaskRecord, WorkspaceCapabilities
 from .settings import Settings
 from .store import IdempotencyConflict, TaskStore
 
@@ -52,6 +52,15 @@ def create_app(
     @app.get("/health", tags=["service"])
     def health():
         return {"status": "ok", "version": "0.1.0", "scope": "api_process_only"}
+
+    @app.get("/api/xhs/capabilities", response_model=WorkspaceCapabilities, tags=["service"])
+    def capabilities(_owner: Annotated[str, Depends(operator)]):
+        # Configuration presence is not a provider, MCP or worker health check.
+        try:
+            ModelSettings.from_env()
+        except ModelConfigurationError:
+            return WorkspaceCapabilities(model_configured=False)
+        return WorkspaceCapabilities(model_configured=True)
 
     @app.post("/api/xhs/tasks", response_model=TaskRecord, status_code=202, tags=["tasks"])
     def submit(

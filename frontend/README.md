@@ -1,9 +1,120 @@
-# frontend
+# 保研工作台前端
 
-网页是已确认的产品入口。本目录用于前端页面、交互、表单与任务进度，当前尚无可运行页面；前端技术栈在开始实现时确定。
+React + TypeScript + Vite 的本机工作台。首页展示已接入功能；目前只有信息调研，可创建小红书采集或智能调研任务，查看进度、资料、总结、历史记录并停止任务。问卷、导师推荐和其他功能尚未接入。
 
-前端调用后端业务API。导师推荐、问卷保存、小红书查询等业务规则放在后端所属模块；Cookie、模型密钥和数据库凭据留在服务端。
+## 页面与代码
 
-后端模块可以服务多个页面，一个页面也可以组合多个模块的数据。页面数量、业务模块数量和Agent数量不要求一一对应。
+```text
+src/
+├── app/                       # 工作台布局、导航、首页与样式
+├── modules/xiaohongshu/        # 调研页面、请求与轮询、模块样式
+│   └── api.generated.ts       # 从实际后端生成的类型，不能手改
+├── shared/                    # 已复用的请求、弹窗、格式化工具
+└── main.tsx                   # React、路由和查询缓存入口
+```
 
-当前可以对接的小红书内部查询API及限制，见[模块说明](../backend/src/baoyan/modules/xiaohongshu/README.md)。这不表示多用户认证或完整网页已经实现。
+路由：`/` 首页，`/research` 新建调研，`/research/:taskId` 进度与结果。桌面侧栏和窄屏导航共用入口；新建需求暂存到当前浏览器标签页的 `sessionStorage`，任务结果保存在后端。浏览器不保存模型密钥、MCP Cookie 或 API 令牌。
+
+页面通过 TanStack Query 管理服务端状态；活动任务轮询，结束后保留结果。`GET capabilities` 只检查模型配置格式，不检查模型可用性、MCP 登录或 worker 健康。未配置模型时禁用智能调研和采集后总结，关键词采集仍可使用。
+
+## 安装与启动
+
+先在**仓库根目录**安装 Python 依赖：
+
+```bash
+uv sync --project backend --extra api --extra model --frozen
+```
+
+然后进入 `frontend/`：
+
+```bash
+npm ci
+npm run api:check
+npm run build
+```
+
+回到**仓库根目录**，准备本机 `.env`；已有配置保留，没有时参考 `.env.example` 新建。模型服务地址、模型 ID 和密钥只填在服务端 `.env`。
+
+修改 `.env` 后重启网页服务和 worker，让两个进程重新加载配置。
+
+启动网页与 API：
+
+```bash
+uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-web serve
+```
+
+打开 [本机工作台](http://127.0.0.1:18080)。此进程同时服务 `frontend/dist`、网页桥接和原业务 API，**替代** `baoyan-xhs-api serve`；两者不要同时占用 `18080`。未构建网页时首页会明确提示运行 `npm run build`。
+
+另外在仓库根目录的独立终端启动 worker：
+
+```bash
+uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-worker
+```
+
+真实采集还需要 MCP 和小红书登录：
+
+```bash
+python3 scripts/xhs_service.py install
+python3 scripts/xhs_service.py start
+uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs login
+uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs status
+```
+
+`login` 返回二维码文件路径，操作者用小红书 App 确认，以 `status` 返回已登录为准。已安装时无需重复 `install`。只有网页/API，没有 worker，任务会停在排队；只有页面连接成功，也不代表小红书已登录。更多配置见[模块 README](../backend/src/baoyan/modules/xiaohongshu/README.md)。
+
+## 开发模式
+
+保持 Python 网页服务运行，在 `frontend/` 启动：
+
+```bash
+npm run dev
+```
+
+打开 [Vite 开发页面](http://127.0.0.1:5173)。页面热更新，`/web-api` 代理到 `127.0.0.1:18080`；Python 命令默认允许开发来源 `http://127.0.0.1:5173`。请使用此精确地址，`localhost` 或其他端口不是默认允许的开发来源。需要调整时同时修改 Vite 代理和 Python 的 `--dev-origin`。
+
+当前浏览器入口仅供同机单操作者使用：它检查本机连接、Host、来源和请求标记，再在服务端调用已有认证 API。原 `/api/xhs/*` 接口仍要求 Bearer 令牌。**这不是多用户登录系统，不应挂到公开反向代理或端口隧道上。** 以后对外服务先实现真正的用户身份和资源隔离。
+
+不要在 `VITE_*`、前端代码或浏览器存储里放服务端凭据；Vite 环境值可能进入浏览器构建。
+
+## 接口类型与检查
+
+后端 Pydantic 模型和路由是唯一来源。生成脚本使用临时数据目录及假队列，不读取真实任务、不调用模型或小红书，也不创建一份顶层 contracts JSON。
+
+在 `frontend/` 执行：
+
+```bash
+npm run api:generate  # 修改后端接口后重新生成 TypeScript
+npm run api:check     # 检查生成类型是否过期
+npm run typecheck
+npm run build
+```
+
+默认使用 `backend/.venv/bin/python`，也可通过 `BAOYAN_PYTHON` 指定已经安装后端依赖的 Python。后端行为检查在仓库根目录运行：
+
+```bash
+uv run --project backend --extra api --extra model --frozen pytest
+```
+
+浏览器验收分别覆盖桌面/窄屏、键盘焦点、表单错误、空记录、断线、取消和部分失败。合成状态预览与真实小红书/模型验证分开记录；当前没有自动 Playwright 端到端测试。
+
+## 隔离的界面验收
+
+构建前端后，可以在仓库根运行以下入口，用临时数据库验证页面状态：
+
+```bash
+backend/.venv/bin/python backend/tests/web_preview.py
+```
+
+打开 `http://127.0.0.1:18081`。页面始终显示“示例数据”提示，不执行真实小红书或模型请求。查询中包含“部分”“失败”“空结果”“等待”可分别检查对应状态；等待情境可通过页面停止。其他输入返回合成的完成结果，选择总结时可以检查引用、HTML和图片处理。Ctrl+C结束后临时数据自动清理，真实工作台的任务库不受影响。
+
+## 接入下一个功能
+
+1. 在 `src/modules/<功能>/` 增加真实页面、接口调用与必要样式。
+2. 以后端实际接口生成类型；模块的业务规则和凭据仍留在后端。
+3. 在 `app/App.tsx` 增加路由和导航，在 `app/HomePage.tsx` 增加功能入口。
+4. 复用已有按钮样式、弹窗和错误反馈，有实际重复时再提取组件。
+5. 验证加载、空结果、失败、成功和窄屏操作，再接入首页。
+
+目前路由、导航和首页入口显式声明；没有通用插件注册框架，也不预建未来功能卡片。新增 SPA 路由时同步后端 `baoyan.web` 的页面路径允许范围，确保直接刷新可用。
+
+视觉实施参考 [Anthropic frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)；交互、可访问性和响应式验收参考 [Vercel web-design-guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md)。以真实浏览器检查补充类型与代码检查。后续路线见 [roadmap](../docs/roadmap.md)。

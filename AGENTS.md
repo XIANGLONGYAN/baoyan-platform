@@ -24,6 +24,7 @@
 
 - 目录及文档变更检查实际引用；无需为保留历史草案重新增加骨架检查器。
 - 小红书模块变更运行 `uv run --project backend --extra api --extra model --frozen pytest`；真实网络验证与离线测试分别报告。
+- 前端变更在frontend运行 `npm run api:check`、`npm run typecheck`、`npm run build`，并在浏览器核对交互与窄屏。生成的API类型来自实际后端；本机网页桥接不等同于多用户登录。启动与模块接入方式见frontend/README.md。
 - 实现程序后补必要的行为测试，取得样本后做内容评测；目录由实际代码组织决定。
 - 多人或开发Agent并行时使用独立分支或工作树，协调接口和迁移改动。
 - 密钥、登录状态、真实学生资料和采集缓存不进入Git。

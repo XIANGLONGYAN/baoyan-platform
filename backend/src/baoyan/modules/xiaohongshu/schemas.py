@@ -11,6 +11,11 @@ class Model(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
 
+class WorkspaceCapabilities(Model):
+    model_configured: bool
+    scope: Literal["configuration_only"] = "configuration_only"
+
+
 Keyword = Annotated[str, StringConstraints(min_length=1, max_length=200, strip_whitespace=True)]
 
 
