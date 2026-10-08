@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from baoyan.modules.xiaohongshu.paths import PROJECT_ROOT
+from baoyan.paths import PROJECT_ROOT
 
 
 @dataclass(frozen=True)

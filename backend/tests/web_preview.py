@@ -16,7 +16,8 @@ import time
 
 import uvicorn
 
-from baoyan.modules.xiaohongshu.paths import PROJECT_ROOT
+from baoyan.accounts import AccountSettings
+from baoyan.paths import PROJECT_ROOT
 from baoyan.modules.xiaohongshu.schemas import Counts, Issue, ResearchResult, SourceRecord
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.modules.xiaohongshu.store import TaskStore
@@ -79,7 +80,9 @@ def main():
         def enqueue(task_id: str):
             Thread(target=execute, args=(task_id,), daemon=True).start()
 
-        uvicorn.run(create_web_app(settings, store=store, enqueue=enqueue, frontend_dir=frontend),
+        accounts = AccountSettings(root / "accounts", public_origin="http://127.0.0.1:18081")
+        print(f"合成验收账号的本地验证邮件：{accounts.outbox}", flush=True)
+        uvicorn.run(create_web_app(settings, account_settings=accounts, store=store, enqueue=enqueue, frontend_dir=frontend),
                     host="127.0.0.1", port=18081, access_log=False, proxy_headers=False)
 
 

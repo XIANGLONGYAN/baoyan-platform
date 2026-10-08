@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import secrets
 
-from .paths import PROJECT_ROOT
+from baoyan.paths import PROJECT_ROOT
 
 
 @dataclass(frozen=True)

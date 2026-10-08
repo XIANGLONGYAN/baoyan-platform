@@ -7,7 +7,7 @@ import sys
 
 from huey import SqliteHuey
 
-from baoyan.modules.xiaohongshu import paths
+from baoyan import paths
 from baoyan.modules.xiaohongshu.connector import client, service
 from baoyan.modules.xiaohongshu.queue import build_queue
 from baoyan.modules.xiaohongshu.settings import Settings
@@ -57,8 +57,8 @@ def test_project_without_old_scaffold_keeps_runtime_locations(tmp_path, monkeypa
     package.mkdir(parents=True)
     (package / "__init__.py").write_text("")
     (root / "backend/pyproject.toml").write_text('[project]\nname="synthetic-project"\n')
-    source = package / "modules/xiaohongshu/paths.py"
-    source.parent.mkdir(parents=True)
+    source = package / "paths.py"
+    source.parent.mkdir(parents=True, exist_ok=True)
     source.write_text("")
     elsewhere = tmp_path / "elsewhere"
     elsewhere.mkdir()
@@ -85,7 +85,7 @@ def test_project_without_old_scaffold_keeps_runtime_locations(tmp_path, monkeypa
 
 
 def test_installed_package_without_checkout_uses_working_directory(tmp_path, monkeypatch):
-    source = tmp_path / "venv/lib/site-packages/baoyan/modules/xiaohongshu/paths.py"
+    source = tmp_path / "venv/lib/site-packages/baoyan/paths.py"
     source.parent.mkdir(parents=True)
     source.write_text("")
     working = tmp_path / "deployment"

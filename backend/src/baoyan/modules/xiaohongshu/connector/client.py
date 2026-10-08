@@ -24,7 +24,7 @@ from mcp.client.streamable_http import streamable_http_client
 from pydantic import ValidationError
 
 from .schemas import TOOLS, ReadNoteInput, SearchInput, tool_definitions
-from ..paths import PROJECT_ROOT
+from baoyan.paths import PROJECT_ROOT
 
 
 READ_TOOLS = frozenset({"check_login_status", "search_feeds", "get_feed_detail"})
