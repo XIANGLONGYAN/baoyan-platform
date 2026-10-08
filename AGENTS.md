@@ -5,7 +5,7 @@
 ## 当前方向
 
 - 已采用一个私有主仓库，应用进程可以分别运行；业务模块边界继续开放。
-- 网页是已确认的产品入口，目录为frontend；后端业务能力归modules，统一API装配在实际接入多个模块时形成。模块不必对应一个Agent，也不强制包含Skill或所有子目录。
+- 网页是已确认的产品入口，目录为frontend；后端业务能力归modules，公共账号能力在accounts，网页与用户接口由baoyan.web装配。模块不必对应一个Agent，也不强制包含Skill或所有子目录。
 - 按功能聚合：模块的connector、完整流程、Skills、接口和说明放在backend/src/baoyan/modules/<模块名>内；内部按职责分目录，真实跨模块复用出现后再提取公共组件。
 - 技术栈和分层是候选；根据参考项目及首个实际流程判断，不因占位目录存在就冻结。
 - 明确应用入口、领域逻辑、外部工具和数据访问的职责，出现复用需求后再提取公共层。
@@ -24,7 +24,7 @@
 
 - 目录及文档变更检查实际引用；无需为保留历史草案重新增加骨架检查器。
 - 小红书模块变更运行 `uv run --project backend --extra api --extra model --frozen pytest`；真实网络验证与离线测试分别报告。
-- 前端变更在frontend运行 `npm run api:check`、`npm run typecheck`、`npm run build`，并在浏览器核对交互与窄屏。生成的API类型来自实际后端；本机网页桥接不等同于多用户登录。启动与模块接入方式见frontend/README.md。
+- 前端变更在frontend运行 `npm run api:check`、`npm run typecheck`、`npm run build`，并在浏览器核对交互与窄屏。生成的API类型来自实际后端；账号变更需验证登录、退出与切换身份后缓存和草稿清理，业务接口需验证用户隔离。网站账号能力已接入，不代表已部署到公网；启动与模块接入方式见frontend/README.md。
 - 实现程序后补必要的行为测试，取得样本后做内容评测；目录由实际代码组织决定。
 - 多人或开发Agent并行时使用独立分支或工作树，协调接口和迁移改动。
 - 密钥、登录状态、真实学生资料和采集缓存不进入Git。
