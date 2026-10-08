@@ -18,9 +18,9 @@ const stages: Record<string, string> = {
   reading: '读取笔记正文', summarizing: '整理资料与出处', researching: '分析与补充资料', finalizing: '保存结果',
 };
 const issueMessages: Record<string, string> = {
-  LOGIN_REQUIRED: '小红书登录已失效，请先在本机完成扫码登录，再新建调研。',
+  LOGIN_REQUIRED: '小红书登录已失效，请联系工作台管理员完成扫码登录，再新建调研。',
   LOGIN_CHECK_UNAVAILABLE: '未能确认小红书登录状态，部分资料可能无法读取。',
-  MODEL_CONFIGURATION: '智能整理尚未启用，请完成本机模型配置，或先使用关键词采集。',
+  MODEL_CONFIGURATION: '智能整理尚未启用，请联系工作台管理员启用模型，或先使用关键词采集。',
   NO_RESULTS: '这次搜索没有找到资料，可以缩短关键词或换一个说法。',
   NO_READABLE_EVIDENCE: '这次未能读到笔记正文，可以稍后重试或调整关键词。',
   TIME_LIMIT: '本次调研已达到时间上限，已取得的资料保留在下方。',
@@ -55,7 +55,7 @@ function readDraft(): Draft {
 function issueText(code: string) {
   if (issueMessages[code]) return issueMessages[code];
   if (['CONNECTION_FAILED', 'NOT_CONNECTED', 'CONNECTOR_FAILURE', 'UPSTREAM_ERROR', 'UPSTREAM_FAILURE'].includes(code)) {
-    return '小红书采集暂时不可用，请检查本机采集服务与登录状态后重试。';
+    return '小红书采集暂时不可用，请联系工作台管理员检查采集服务与登录状态。';
   }
   return '部分内容未能完成。已取得的资料仍可查看，可以稍后新建调研重试。';
 }
@@ -119,6 +119,7 @@ function ResearchForm() {
     submitRef.current = true;
     try {
       const task = await create.mutateAsync({ body, key });
+      if (!mounted.current) return;
       setDraft(current => ({ ...current, submission: undefined }));
       queryClient.setQueryData(keys.task(task.id), task);
       void queryClient.invalidateQueries({ queryKey: keys.tasks });
@@ -156,7 +157,7 @@ function ResearchForm() {
         {mode === 'collect' && <div className="xhs-summary-option"><label><input type="checkbox" name="summarize" checked={draft.summarize && modelReady} disabled={!modelReady} onChange={event => update({ summarize: event.target.checked })} />采集后生成总结</label>
           {modelUnavailable && <span className="muted">智能整理尚未启用，仍可采集和阅读资料。</span>}</div>}
       </div>
-      {mode === 'research' && modelUnavailable && <div className="inline-notice">智能调研尚未启用。请先使用关键词采集；本机完成模型配置后即可使用智能调研。<button type="button" className="xhs-text-button" onClick={() => void capability.refetch()}>重新检查</button></div>}
+      {mode === 'research' && modelUnavailable && <div className="inline-notice">智能调研尚未启用。请先使用关键词采集；管理员启用模型后即可使用智能调研。<button type="button" className="xhs-text-button" onClick={() => void capability.refetch()}>重新检查</button></div>}
       {capability.isError && <div className="inline-notice">暂时无法确认智能调研是否启用。<button type="button" className="xhs-text-button" onClick={() => void capability.refetch()}>重新检查</button></div>}
       {mode === 'research' && capability.isPending && <p className="muted" role="status">正在确认智能调研是否启用…</p>}
       {create.isError && <div className="inline-notice xhs-error" role="alert"><p>{errorMessage(create.error)}</p><p>如果刚才连接中断，直接重试即可，同一份需求不会重复创建。</p></div>}
