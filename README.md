@@ -4,6 +4,8 @@
 
 GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-platform)。
 
+新 AI 或协作者请从[项目交接入口](docs/handoff.md)和[产品方向与用户决策](docs/product-context.md)开始。2026-10-15 核对：最新前端/账号代码在 `feat/frontend-workbench`，[PR #2](https://github.com/XIANGLONGYAN/baoyan-platform/pull/2) 仍为未合并草稿；接续时先核对实时 Git/PR 状态。
+
 **当前已实现功能入口首页、工作台布局，以及小红书信息调研页面和后端模块。** 页面支持关键词采集、自然语言调研、任务进度、来源、历史和停止任务；模型相关方式需要服务端配置。已加入邮箱注册/验证/登录/找回密码、个人资料保存及按用户隔离的任务。当前完成本地开发验证，尚未对外部署；持续订阅、图片识别、文件上传和其他保研模块尚未实现。
 
 ## 启动工作台
