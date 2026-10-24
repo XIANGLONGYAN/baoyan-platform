@@ -199,3 +199,5 @@ uv run --project backend --extra api --extra model --frozen pytest
 用户纠正当前任务是购买网站域名，不是注册公司或商标。阿里云公开 WHOIS 已确认 `yanlu.cn` 有现有注册记录；实际域名注册搜索页显示 `yanluai.cn` 可注册，首年 38 元、续费 42 元/年，登录优惠和实际结算价仍以用户下单页面为准。
 
 推荐入口：https://wanwang.aliyun.com/domain/searchresult/#/?keyword=yanluai&suffix=.cn 。此为建议域名，尚未得到用户购买完成信息。查询期间没有创建订单、付款、接受协议或提交实名资料；由用户在自己的阿里云账号下选择单域名注册并完成个人信息模板与实名认证。价格截图保存在本机忽略目录 `var/domain-research/yanluai-cn-quote.jpg`。
+
+2026-10-24 用户询问是否可以保留纯 `yanlu` 及 `.cn`/`.com` 的区别。阿里云实际注册搜索页进一步确认 `yanlu.com.cn` 已注册；同页显示 `yanlu.site` 可注册，首年 12 元、续费 125 元/年。它是保留纯拼音的候选，与 `yanluai.cn`（此前页面显示首年 38 元、续费 42 元/年）待用户选择；所有报价以实际结算为准，尚未购买。后缀说明参考 IANA 的 .com/.cn 分类，域名后缀不替代上海服务器公开建站的备案要求。
