@@ -61,14 +61,14 @@ uv run --project backend --extra api --extra model --frozen --env-file .env baoy
 
 ## 当前已有服务器
 
-2026-10-24 用户已提供阿里云 ECS 购买完成截图：上海地域、Ubuntu 24.04 64 位、2 vCPU/2 GiB、40 GiB 系统盘、3 Mbps 公网带宽。当前尚未取得登录方式或检查云机环境。先使用现有机器做受限内测，再依据浏览器采集的真实内存消耗决定容量；前端可以本机构建后部署静态产物。
+2026-10-24 用户已确认购买网站域名 `yanluai.cn`，并提供阿里云 ECS 购买完成截图：上海地域、Ubuntu 24.04 64 位、2 vCPU/2 GiB、40 GiB 系统盘、3 Mbps 公网带宽。当前尚未取得登录方式或检查云机环境。先使用现有机器做受限内测，再依据浏览器采集的真实内存消耗决定容量；前端可以本机构建后部署静态产物。
 
 由于是中国内地节点，公开网站前需完成域名与 ICP 备案。阿里云[备案流程](https://help.aliyun.com/zh/icp-filing/basic-icp-service/user-guide/icp-filing-application-overview)及[直接 IP 访问说明](https://www.alibabacloud.com/help/zh/icp-filing/basic-icp-service/product-overview/icp-filing-requirements-for-a-regular-website)适用。备案准备期间先让应用只监听服务器 loopback，通过受限管理连接验证，不把未备案网站开放公网。
 
 ## 你可以准备什么
 
 1. 云服务器已购；确认是否能通过 SSH 或阿里云控制台登录，并核对服务器是否已有其他用途。域名和服务器继续归你自己的账号管理。
-2. 想两三个域名候选，核对可注册性、首年价格和续费价格。确定后可用 `app.你的域名` 作为工作台地址，服务器以后更换时修改解析即可。
+2. 用户已确认购买 `yanluai.cn`。接下来在域名控制台核对实名、DNS 服务器及解析状态，并按实际网站用途确认备案要求；服务器以后更换时可以保留域名、调整解析。
 3. 使用现有 2 核/2 GiB 服务器先验证基础服务和串行采集；登录后确认 CPU 架构、空闲内存和磁盘。后续升级依据实际监测，不重复购买服务器。
 4. 准备一个可发送验证与找回密码邮件的 SMTP 服务。服务的账号和密钥填入服务器环境配置，不发到聊天或写入代码。
 
