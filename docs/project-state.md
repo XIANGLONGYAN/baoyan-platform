@@ -5,9 +5,9 @@
 ## 当前阶段与本轮工作
 
 - **阶段目标**：在现有网页、账号和小红书模块上完成真实使用流程，推进小范围在线协作试用。
-- **本轮任务**：用户已展示购买完成的阿里云 ECS，核对现有资源并转入部署准备；等待确认登录方式、域名及备案状态。当前只有记录更新，尚未连接或修改服务器。
+- **本轮任务**：服务器已购；用户确认尚未购买域名，要求先共同确定长期产品名与域名。服务器登录方式将向同事确认。当前处于命名讨论和只读排查，尚未连接或修改云机。
 - **2026-10-24 核对**：工作区起初干净，分支与远端同步；PR #2 仍 OPEN/Draft、未合并 main；18080/18060 未发现监听进程。
-- **当前下一步**：确认 ECS 登录方式 → 只读检查架构/内存/磁盘/已有服务 → 准备受限访问的云端内测；域名与备案并行落实，再配置 HTTPS/SMTP 和公开试用。真实采集/模型闭环仍需验收，下一业务模块另行确定。
+- **当前下一步**：共同缩小产品名候选，核对品牌重名、域名注册状态/续费及备案适用性后再确定域名；并行等用户向同事确认 ECS 登录方式。之后只读检查云机环境，准备受限云端内测，再落实备案、HTTPS/SMTP 和公开试用。
 - **需要的外部条件**：ECS 已购，规格见下表；登录账号/方式、CPU 架构、域名/备案和 SMTP 尚未确认。本机模型配置检查未通过（缺失或格式无效，未发送请求）；真实模型总结前需在私有配置中补齐，小红书云端需重新验证登录。
 - **本轮验证范围**：前段只读核对 Git/PR/端口与本地模型配置；后段据用户截图确认 ECS 购买信息，并查阅阿里云官方备案与安全组说明。尚未登录云机或发送模型、采集、邮件请求。
 
@@ -27,9 +27,9 @@
 
 先利用现有机器做基础网页/API与串行任务验证，不据截图断言完整浏览器采集容量，也不预先要求升级。可在本机构建静态前端，降低云端构建内存需求；部署后观察浏览器和 worker 的实际内存。截图中的 IP、实例标识和账号信息不复制进版本化文档；连接参数按实际操作需要在本机/服务器私有配置中管理。
 
-上海属于中国内地节点。根据[阿里云备案流程](https://help.aliyun.com/zh/icp-filing/basic-icp-service/user-guide/icp-filing-application-overview)，公开网站需先落实 ICP 备案；[官方场景说明](https://www.alibabacloud.com/help/zh/icp-filing/basic-icp-service/product-overview/icp-filing-requirements-for-a-regular-website)明确直接用 IP 对外提供网站也需备案。域名与备案尚待用户确认；准备期间可仅在服务器本机运行，通过受限管理连接验收，不先公开网站。
+上海属于中国内地节点。根据[阿里云备案流程](https://help.aliyun.com/zh/icp-filing/basic-icp-service/user-guide/icp-filing-application-overview)，公开网站需先落实 ICP 备案；[官方场景说明](https://www.alibabacloud.com/help/zh/icp-filing/basic-icp-service/product-overview/icp-filing-requirements-for-a-regular-website)明确直接用 IP 对外提供网站也需备案。用户已确认还没有购买域名，产品名与域名需先讨论；准备期间可仅在服务器本机运行，通过受限管理连接验收，不先公开网站。
 
-登录后先只读检查再决定部署方式。SSH 登录与安全组按实际来源配置，参考[阿里云安全组指南](https://help.aliyun.com/zh/ecs/user-guide/start-using-security-groups)。域名、HTTPS、SMTP、持久运行、备份以及云端小红书/模型连通性仍未落实。
+用户将向同事确认登录方式，尚未提供连接权限；登录后先只读检查再决定部署方式。SSH 登录与安全组按实际来源配置，参考[阿里云安全组指南](https://help.aliyun.com/zh/ecs/user-guide/start-using-security-groups)。域名、HTTPS、SMTP、持久运行、备份以及云端小红书/模型连通性仍未落实。
 
 ## 五分钟了解当前状态
 
