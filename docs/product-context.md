@@ -71,7 +71,9 @@
 
 这是已确认的品牌表达方向；正式启用和购买域名前仍需完成同名/商标及域名核验。宠物昵称、英文名、域名和形象设计尚未确定；网页当前仍使用原“保研工作台”文案，没有据此完成品牌界面改造。
 
-当日只读查重发现：App Store 已有名为[研路](https://apps.apple.com/cn/app/%E7%A0%94%E8%B7%AF/id6760326450)的研学采购平台；另有[研路同行](https://twmbavoyage.com/news/voyager-interview-platform/)升学服务公开介绍 AI 模拟口试。它们是已核实的同名/近名线索，不构成商标可用性或侵权结论，但正式采用前应评估辨识度。Verisign RDAP 返回 `yanlu.com`、`yanluai.com` 的现有注册记录；`.cn` 状态未确认，未购买任何域名。
+当日只读查重发现：App Store 已有名为[研路](https://apps.apple.com/cn/app/%E7%A0%94%E8%B7%AF/id6760326450)的研学采购平台；另有[研路同行](https://twmbavoyage.com/news/voyager-interview-platform/)升学服务公开介绍 AI 模拟口试。它们是已核实的同名/近名线索，不构成商标可用性或侵权结论，但正式采用前应评估辨识度。Verisign RDAP 返回 `yanlu.com`、`yanluai.com` 的现有注册记录；随后通过阿里云 WHOIS 核实 `yanlu.cn` 也已注册；`yanluai.cn` 的注册页面显示可注册，推荐作为网站域名候选，尚未收到购买成功确认。
+
+2026-10-24 用户进一步明确当前仅购买网站域名，公司注册和商标办理不是当前任务，不因这些事项阻塞域名选择或要求用户先提供营业执照。先指导用户完成实际域名购买，品牌保护另行按需求讨论。
 
 ## 竞品与参考线索
 
