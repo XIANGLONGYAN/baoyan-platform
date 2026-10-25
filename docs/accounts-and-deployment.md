@@ -134,3 +134,13 @@ uv build --project backend --wheel --out-dir var/releases
 > 我是个人开发者，拟使用 yanluai.cn 提供保研辅助网页工具，具备账号注册、个人资料保存、公开经验信息检索和 AI 整理功能。目前计划先邀请少量合作者内测，没有付费功能。我的证件地址在北京，服务器在阿里云上海。请确认是否适用北京个人性质备案；若适用，网站名称、服务内容和备注应如何如实填写？若不适用，需要哪类实际运营主体和材料？
 
 此文本只供用户审核后自行咨询，助手未代发消息、创建备案订单或提交身份资料。确认口径后，用户在[ICP备案控制台](https://bsn.console.aliyun.com/)按真实主体操作；证件与人脸/短信核验在官方页面完成。后台开发与 SSH 内测继续，不因等待这一步而描述为已经公开上线。
+
+### 快速公开试用的部署路线待对齐
+
+2026-10-25 用户质疑备案复杂度，希望明确能否直接使用域名公开上线。需清楚区分已经完成的云端 SSH 内测与对公众提供域名服务：
+
+- 沿用上海：公开前完成 ICP 备案；期间继续开发和私有内测。直接用 IP、换端口或加域名不能代替这一要求，见[官方场景说明](https://www.alibabacloud.com/help/zh/icp-filing/basic-icp-service/product-overview/icp-filing-requirements-for-a-regular-website)。
+- 香港等非内地节点：可评估将网页和对外 API 的整套服务部署过去，以省去中国内地服务器的 ICP 备案等待；其他适用要求仍按实际业务落实，不能宣传成无需任何手续。不是只把静态前端或代理放到外部、实际网站/API仍由上海提供，见[阿里云备案说明](https://help.aliyun.com/zh/icp-filing/basic-icp-service/user-guide/icp-filing-application-overview)。
+- `yanluai.cn` 可以保留，部署地区调整不要求重新取名或另买域名。现有 ECS 不能直接更改地域，需新资源或迁移并核对费用，见[跨地域 FAQ](https://help.aliyun.com/zh/ecs/cross-region-usage-faqs)。
+
+当前只核实方案，用户尚未选择路线；没有新增购买、退款、释放服务器、修改 DNS 或公开网站。不要因用户追求速度就擅自改变已购资源或宣称完整采集/模型/邮件已就绪。
