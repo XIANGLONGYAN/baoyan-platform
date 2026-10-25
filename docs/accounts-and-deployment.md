@@ -61,9 +61,42 @@ uv run --project backend --extra api --extra model --frozen --env-file .env baoy
 
 ## 当前已有服务器
 
-2026-10-24 用户已确认购买网站域名 `yanluai.cn`，并提供阿里云 ECS 购买完成截图：上海地域、Ubuntu 24.04 64 位、2 vCPU/2 GiB、40 GiB 系统盘、3 Mbps 公网带宽。当前尚未取得登录方式或检查云机环境。先使用现有机器做受限内测，再依据浏览器采集的真实内存消耗决定容量；前端可以本机构建后部署静态产物。
+2026-10-24 用户已确认购买网站域名 `yanluai.cn`，并提供阿里云 ECS 购买完成截图：上海地域、Ubuntu 24.04 64 位、2 vCPU/2 GiB、40 GiB 系统盘、3 Mbps 公网带宽。2026-10-25 已通过用户授权的 SSH 登录核对环境，并完成回环监听的云端内测部署。先使用现有机器做受限内测，再依据浏览器采集的真实内存消耗决定容量；前端可以本机构建后部署静态产物。
 
 由于是中国内地节点，公开网站前需完成域名与 ICP 备案。阿里云[备案流程](https://help.aliyun.com/zh/icp-filing/basic-icp-service/user-guide/icp-filing-application-overview)及[直接 IP 访问说明](https://www.alibabacloud.com/help/zh/icp-filing/basic-icp-service/product-overview/icp-filing-requirements-for-a-regular-website)适用。备案准备期间先让应用只监听服务器 loopback，通过受限管理连接验证，不把未备案网站开放公网。
+
+## 当前云端 SSH 内测版
+
+2026-10-25 已将已有网页/API 和单任务 worker 部署到该 ECS，只通过 SSH 转发访问。账号与资料的真实 HTTP 冒烟检查、服务重启后的资料恢复通过；合成验收账号已清理。当前没有公开网站、真实邮件或完整采集/模型连接。
+
+两项服务配置保存在 [`scripts/systemd/`](../scripts/systemd/)，已通过云机 `systemd-analyze verify` 并实际启动。使用无交互登录的系统用户 `yanluai`；代码在 `/srv/yanluai/current`，状态在 `/var/lib/yanluai`，root 私有环境配置在 `/etc/yanluai/workbench.env`。服务单位不包含任何登录密码或应用密钥。
+
+日常查看和重启（在服务器执行）：
+
+```bash
+systemctl status yanluai-web yanluai-worker --no-pager
+journalctl -u yanluai-web -u yanluai-worker -n 50 --no-pager
+systemctl restart yanluai-web yanluai-worker
+```
+
+当前只监听 `127.0.0.1:18080`。本机建立转发后访问 `http://127.0.0.1:18080/`：
+
+```bash
+ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 127.0.0.1:18080:127.0.0.1:18080 root@<服务器公网IP>
+```
+
+密码在 SSH 提示时由操作者输入，不能写进脚本或仓库。该链接依赖本机隧道；关闭隧道不停止云端 systemd 服务。启动本地开发前先核对端口归属，避免把云端数据集当作本机临时测试库。
+
+前端在本机构建，无需在这台 2 GiB 云机安装 Node/npm。当前依赖由原锁文件导出并校验哈希后安装，构建 pure-Python 应用 wheel：
+
+```bash
+uv export --project backend --frozen --extra api --extra model --no-dev --no-emit-project --format requirements-txt --output-file var/releases/requirements-runtime.txt > /dev/null
+uv build --project backend --wheel --out-dir var/releases
+```
+
+安装时使用 uv 0.11.2 创建 Python 3.12 环境，运行依赖经 `uv pip install --require-hashes -r <requirements>` 安装，必要时选区域镜像，但不改版本或跳过哈希；应用 wheel 单独 `--no-deps` 安装。当前使用 `/srv/yanluai/releases/<版本>/backend/.venv`，后续升级先准备新 release、检查文件/权限与依赖，再切换 current 并重启验收。应用数据留在固定状态目录；涉及 schema 升级时须先备份并设计迁移，不能只切代码目录。
+
+当前环境为 development/local 邮件，注册验证链接留在云端 outbox。转成公开服务前，应按实际网站用途核对备案主体与服务条件，完成 SMTP、固定 HTTPS origin、生产密钥/邀请配置、反向代理及备份恢复验收。域名可由个人购买实名，不意味着任意产品服务都自动符合个人性质备案范围，按[接入商要求](https://help.aliyun.com/zh/icp-filing/basic-icp-service/support/faq-about-icp-filing-preparations)和实际省份规则核对。
 
 ## 你可以准备什么
 

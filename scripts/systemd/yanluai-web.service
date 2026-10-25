@@ -1,0 +1,25 @@
+[Unit]
+Description=Yanlu AI workbench
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=yanluai
+Group=yanluai
+WorkingDirectory=/srv/yanluai/current
+EnvironmentFile=/etc/yanluai/workbench.env
+ExecStart=/srv/yanluai/current/backend/.venv/bin/baoyan-web serve --host 127.0.0.1 --port 18080
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/yanluai
+
+[Install]
+WantedBy=multi-user.target

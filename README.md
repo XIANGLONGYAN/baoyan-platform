@@ -6,7 +6,7 @@ GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-p
 
 日常开发与上下文恢复从[当前项目状态](docs/project-state.md)和[产品方向与用户决策](docs/product-context.md)开始。2026-10-24 核对：最新前端/账号代码在 `feat/frontend-workbench`，[PR #2](https://github.com/XIANGLONGYAN/baoyan-platform/pull/2) 仍为未合并草稿；接续时先核对实时 Git/PR 状态。
 
-**当前已实现功能入口首页、工作台布局，以及小红书信息调研页面和后端模块。** 页面支持关键词采集、自然语言调研、任务进度、来源、历史和停止任务；模型相关方式需要服务端配置。已加入邮箱注册/验证/登录/找回密码、个人资料保存及按用户隔离的任务。当前完成本地开发验证，尚未对外部署；持续订阅、图片识别、文件上传和其他保研模块尚未实现。
+**当前已实现功能入口首页、工作台布局，以及小红书信息调研页面和后端模块。** 页面支持关键词采集、自然语言调研、任务进度、来源、历史和停止任务；模型相关方式需要服务端配置。已加入邮箱注册/验证/登录/找回密码、个人资料保存及按用户隔离的任务。已完成本地验证并部署云端 SSH 内测版，尚未开放公开域名访问；持续订阅、图片识别、文件上传和其他保研模块尚未实现。
 
 ## 启动工作台
 
@@ -71,7 +71,7 @@ backend/tests/               # 后端行为检查与隔离的合成预览入口
 uv run --project backend --extra api --extra model --frozen pytest
 ```
 
-`frontend/` 中运行 `npm run api:check`、`npm run typecheck` 和 `npm run build`。浏览器交互检查与真实服务、研究内容质量分别验收；不能用合成结果代表真实调研质量。目前没有对外上线服务或 GitHub Actions。
+`frontend/` 中运行 `npm run api:check`、`npm run typecheck` 和 `npm run build`。浏览器交互检查与真实服务、研究内容质量分别验收；不能用合成结果代表真实调研质量。2026-10-25 已在云机通过账号/资料 HTTP 冒烟与网页服务重启持久化检查，并经 SSH 转发看到登录页；当前没有公开域名服务或 GitHub Actions。
 
 ## 架构与设计文档
 
@@ -86,4 +86,4 @@ uv run --project backend --extra api --extra model --frozen pytest
 
 实际路由与 Pydantic 模型生成 `/openapi.json`；前端生成 `api.generated.ts` 并实际使用，不维护独立接口草案。顶层 `contracts/`、`apps/`、`tests/`、`infra/`、`evals/` 占位已清理，文档保留，小红书评测材料归模块内部。`pilot.json` 仍是未执行的采样计划。
 
-`.env`、登录状态、任务数据库与真实资料留在 Git 忽略的私有路径中。`scripts/` 只保留小红书服务启动入口；公共代码在确有复用时提取。
+`.env`、登录状态、任务数据库与真实资料留在 Git 忽略的私有路径中。`scripts/` 保存小红书服务启动入口和已实际使用的 systemd 网页/worker 配置；公共代码在确有复用时提取。
