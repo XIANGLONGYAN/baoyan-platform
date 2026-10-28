@@ -121,6 +121,8 @@ uv build --project backend --wheel --out-dir var/releases
 
 ## 备案办理中的当前待确认项
 
+2026-10-28 后续已由用户确认试用开通，进入香港新实例连接准备。已询问公网IPv4与登录方式（密码、密钥对或未设置），没有要求密码/私钥发聊天。推荐截图第二行经济型e、2核4GiB、40GiB，参考0.306元/小时、约980小时；按[官方试用规则](https://help.aliyun.com/zh/ecs/user-guide/ecs-free-trial)，个人额度300元、每小时抵扣上限0.833元，3个月是有效期，连续可用时长按实际消耗计算，公网流量独立计量。Ubuntu22.04也可部署，需要另准备Python3.12；系统、配置和地域仍待SSH实核。现有var/deployment/connection.json属于旧上海实例，新香港连接另记，不能凭旧元数据部署到原机。没有取得新IP、登录成功、开启公网网站或迁移旧数据。
+
 2026-10-28 最新决定：用户已选中国香港新机路线，尚未确认购妥，下面的内地备案和过户记录保留历史背景，不再作为这次部署前置。推荐2核4GB、Ubuntu24.04、x86_64，先按月测本人/同事访问和真实小红书采集，再决定续费。用户询问99元/年优惠后，已通过[官方99计划页面](https://www.aliyun.com/activity/ecs/99program)的活动规则弹窗核实：配置为ECS经济型e、2核2GB、3M固定带宽、40GB ESSD Entry，适用北京、杭州、上海、呼和浩特、深圳、成都、河源、乌兰察布、广州、青岛，不含中国香港/新加坡。截图在本机忽略目录`var/deployment/aliyun-99-plan-rules-2026-10-28.png`。没有核实到香港4GB的99元/年官方活动，不能推断绝对没有其他优惠；[学生权益](https://university.aliyun.com/)及香港ECS新用户试用只是待核对候选，用户资格、抵扣范围和实付价未验证。没有代用户登录或购买。
 
 2026-10-28 最新选购讨论：用户在新加坡轻量套餐页面看到“免备案”，重新比较香港/新加坡路线，未确认购买。按[阿里云说明](https://help.aliyun.com/zh/icp-filing/basic-icp-service/product-overview/faq-about-icp-filing-applications-in-different-scenarios)，非内地服务器整站部署无需ICP备案，仍应区分公安联网备案等适用要求。网页及对外API部署在选定节点，yanluai.cn可保留；若后续迁回内地再按内地备案办理。官方[网络说明](https://help.aliyun.com/zh/simple-application-server/product-overview/regions-and-network-connectivity)提示内地至香港/海外轻量可能高延迟、丢包乃至无法连接，香港与新加坡需实测，不以距离保证线路质量。可先按月购买验证网络与真实小红书登录/采集，再决定续费；该路线不存在为申请内地ICP备案而购买一年套餐的前提。用户尚未选择最终地域，旧机也未授权退订或迁移。
