@@ -121,6 +121,8 @@ uv build --project backend --wheel --out-dir var/releases
 
 ## 备案办理中的当前待确认项
 
+2026-10-28 最新选购讨论：用户在新加坡轻量套餐页面看到“免备案”，重新比较香港/新加坡路线，未确认购买。按[阿里云说明](https://help.aliyun.com/zh/icp-filing/basic-icp-service/product-overview/faq-about-icp-filing-applications-in-different-scenarios)，非内地服务器整站部署无需ICP备案，仍应区分公安联网备案等适用要求。网页及对外API部署在选定节点，yanluai.cn可保留；若后续迁回内地再按内地备案办理。官方[网络说明](https://help.aliyun.com/zh/simple-application-server/product-overview/regions-and-network-connectivity)提示内地至香港/海外轻量可能高延迟、丢包乃至无法连接，香港与新加坡需实测，不以距离保证线路质量。可先按月购买验证网络与真实小红书登录/采集，再决定续费；该路线不存在为申请内地ICP备案而购买一年套餐的前提。用户尚未选择最终地域，旧机也未授权退订或迁移。
+
 2026-10-27 最新资源决定：用户表示现有服务器不好过户，改为本人在阿里云购买新机，当前仅请求推荐，尚未确认付款或实例信息。建议轻量应用服务器通用型2核4GB、x86_64、Ubuntu 24.04系统镜像、50GB以上系统盘、内地地域（优先上海）、包年1年并含公网网络，购买账号与备案账号一致；这是串行内测起步配置的工程判断，完整浏览器容量需实测。官方[创建说明](https://help.aliyun.com/zh/simple-application-server/user-guide/create-a-server)与[可备案资源要求](https://help.aliyun.com/zh/icp-filing/basic-icp-service/user-guide/overview/)应在结算时再核对。账号优惠与续费价格以登录后结算页为准，不把社区报价当实际可购报价。新机尚未部署，旧机未授权停机、退订或释放；下文过户讨论是此前核对过程，已非优先路径。
 
 2026-10-27 后续填写进展：用户正在填写网站名称、用途及接入信息，并明确备案账号和服务器购买账号不同，尚未确认订单提交。已提供“研路助手”作为待审核名称候选及真实的个人开发/受邀内测用途说明，用户未确认最终网站名称或个人备案获批。
