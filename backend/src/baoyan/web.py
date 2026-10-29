@@ -249,7 +249,8 @@ def create_web_app(
         return str(user.id)
 
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
-                                     max_active_per_owner=2, max_active_total=20))
+                                     max_active_per_owner=2, max_active_total=20,
+                                     collection_enabled=settings.collection_enabled))
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(_request, exc):

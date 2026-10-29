@@ -53,7 +53,8 @@ def create_app(
     def health():
         return {"status": "ok", "version": "0.1.0", "scope": "api_process_only"}
 
-    app.include_router(create_router(store, enqueue, operator, prefix="/api/xhs"))
+    app.include_router(create_router(store, enqueue, operator, prefix="/api/xhs",
+                                     collection_enabled=settings.collection_enabled))
     return app
 
 
@@ -65,6 +66,7 @@ def create_router(
     prefix: str,
     max_active_per_owner: int | None = None,
     max_active_total: int | None = None,
+    collection_enabled: bool = True,
 ) -> APIRouter:
     """Share business routes while each application supplies its own identity boundary."""
     router = APIRouter(prefix=prefix)
@@ -75,8 +77,8 @@ def create_router(
         try:
             ModelSettings.from_env()
         except ModelConfigurationError:
-            return WorkspaceCapabilities(model_configured=False)
-        return WorkspaceCapabilities(model_configured=True)
+            return WorkspaceCapabilities(model_configured=False, collection_enabled=collection_enabled)
+        return WorkspaceCapabilities(model_configured=True, collection_enabled=collection_enabled)
 
     @router.post("/tasks", response_model=TaskRecord, status_code=202, tags=["tasks"])
     def submit(
@@ -85,6 +87,9 @@ def create_router(
         owner: Annotated[str, Depends(operator)],
         idempotency_key: Annotated[str | None, Header(min_length=1, max_length=128)] = None,
     ):
+        if not collection_enabled:
+            raise HTTPException(503, detail={"code": "COLLECTION_DISABLED",
+                "message": "小红书采集服务尚未启用，请等待管理员接通服务。"})
         if request.needs_model:
             try:
                 ModelSettings.from_env()

@@ -13,6 +13,7 @@ class Model(BaseModel):
 
 class WorkspaceCapabilities(Model):
     model_configured: bool
+    collection_enabled: bool = True
     scope: Literal["configuration_only"] = "configuration_only"
 
 

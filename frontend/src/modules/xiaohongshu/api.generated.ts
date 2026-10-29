@@ -282,6 +282,11 @@ export interface components {
         };
         /** WorkspaceCapabilities */
         WorkspaceCapabilities: {
+            /**
+             * Collection Enabled
+             * @default true
+             */
+            collection_enabled: boolean;
             /** Model Configured */
             model_configured: boolean;
             /**

@@ -190,7 +190,7 @@ def test_malformed_model_config_reports_false_without_exposing_values(web, monke
     monkeypatch.setenv("MODEL_NAME", "private-model-name")
     monkeypatch.setenv("MODEL_API_KEY", "private-model-secret")
     response = client.get("/web-api/xhs/capabilities", headers=HEADERS)
-    assert response.json() == {"model_configured": False, "scope": "configuration_only"}
+    assert response.json() == {"model_configured": False, "collection_enabled": True, "scope": "configuration_only"}
     assert "private" not in response.text and not queued
     monkeypatch.setenv("MODEL_API_BASE", "https://model.example/v1")
     assert client.get("/web-api/xhs/capabilities", headers=HEADERS).json()["model_configured"] is True

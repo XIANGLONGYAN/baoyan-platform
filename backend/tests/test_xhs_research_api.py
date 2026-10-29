@@ -137,3 +137,13 @@ def test_enqueue_failure_is_saved_without_exception_details(tmp_path):
     assert "credential-that-must-not-leak" not in response.text
     record = store.get(response.json()["detail"]["task_id"])
     assert record.status == "failed" and record.error.code == "QUEUE_UNAVAILABLE"
+def test_disabled_collection_rejects_tasks_without_enqueueing(tmp_path):
+    queued = []
+    settings = Settings(tmp_path / "disabled", "synthetic-service-token-at-least-32-characters", collection_enabled=False)
+    app = create_app(settings, enqueue=queued.append)
+    headers = {"Authorization": "Bearer " + settings.api_key}
+    with TestClient(app) as client:
+        assert client.get("/api/xhs/capabilities", headers=headers).json()["collection_enabled"] is False
+        response = client.post("/api/xhs/tasks", headers=headers, json={"mode": "collect", "keywords": ["合成测试"]})
+        assert response.status_code == 503 and response.json()["detail"]["code"] == "COLLECTION_DISABLED"
+        assert not queued and app.state.store.list("internal") == []

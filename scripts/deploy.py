@@ -182,6 +182,7 @@ def bootstrap():
             'ACCOUNT_REGISTRATION_MODE': 'closed', 'ACCOUNT_MAIL_BACKEND': 'disabled',
             'ACCOUNT_SECRET': secrets.token_urlsafe(48), 'ACCOUNT_DATA_DIR': str(STATE / 'accounts'),
             'XHS_APP_DATA_DIR': str(STATE / 'xhs-app'), 'XHS_RUNTIME_DIR': str(STATE / 'xhs-mcp'),
+            'XHS_COLLECTION_ENABLED': '0',
             'XHS_API_KEY': secrets.token_urlsafe(48),
         }
         fd = os.open(env_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)

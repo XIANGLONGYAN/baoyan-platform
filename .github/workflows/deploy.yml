@@ -74,7 +74,8 @@ jobs:
           import json, os
           from pathlib import Path
           directory = Path.home() / '.workbench'
-          directory.mkdir(mode=0o700)
+          directory.mkdir(mode=0o700, exist_ok=True)
+          directory.chmod(0o700)
           profile = {
               'mode': 'StsToken',
               'access_key_id': os.environ['YANLUAI_TEMP_KEY_ID'],

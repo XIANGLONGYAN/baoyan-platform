@@ -15,6 +15,7 @@ class Settings:
     data_dir: Path
     api_key: str = field(repr=False)
     owner_id: str = "internal"
+    collection_enabled: bool = True
 
     @property
     def database(self) -> Path:
@@ -49,4 +50,7 @@ class Settings:
                     handle.write(token + "\n")
         if not token.isascii() or not 32 <= len(token) <= 512 or any(c.isspace() for c in token):
             raise ValueError("XHS_API_KEY需为32至512个无空白ASCII字符；请在本地配置。")
-        return cls(data_dir=data_dir, api_key=token)
+        enabled = os.environ.get("XHS_COLLECTION_ENABLED", "1")
+        if enabled not in {"0", "1"}:
+            raise ValueError("XHS_COLLECTION_ENABLED 必须为 0 或 1。")
+        return cls(data_dir=data_dir, api_key=token, collection_enabled=enabled == "1")
