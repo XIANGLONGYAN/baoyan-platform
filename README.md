@@ -1,12 +1,14 @@
-# 保研网页工作台
+# 研路 AI · 保研网页工作台
 
-更新日期：2026-10-08。面向国内推免学生，以一个私有主仓库组织网页和后端业务模块。
+更新日期：2026-10-29。面向国内推免学生，以一个私有主仓库组织网页和后端业务模块。
 
 GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-platform)。
 
-日常开发与上下文恢复从[当前项目状态](docs/project-state.md)和[产品方向与用户决策](docs/product-context.md)开始。2026-10-24 核对：最新前端/账号代码在 `feat/frontend-workbench`，[PR #2](https://github.com/XIANGLONGYAN/baoyan-platform/pull/2) 仍为未合并草稿；接续时先核对实时 Git/PR 状态。
+日常开发与上下文恢复从[当前项目状态](docs/project-state.md)和[产品方向与用户决策](docs/product-context.md)开始。当前开发分支 `feat/frontend-workbench`，[PR #2](https://github.com/XIANGLONGYAN/baoyan-platform/pull/2) 仍为未合并草稿。
 
-**当前已实现功能入口首页、工作台布局，以及小红书信息调研页面和后端模块。** 页面支持关键词采集、自然语言调研、任务进度、来源、历史和停止任务；模型相关方式需要服务端配置。已加入邮箱注册/验证/登录/找回密码、个人资料保存及按用户隔离的任务。已完成本地验证并部署云端 SSH 内测版，尚未开放公开域名访问；持续订阅、图片识别、文件上传和其他保研模块尚未实现。
+**团队内测入口：[yanluai.cn](https://yanluai.cn)。** 香港网页/API、worker、HTTPS和GitHub自动发布已完成验收；关闭公开注册，管理员开通账号，用户通过私有一次性链接自行设置密码。登录、个人资料保存及用户隔离可用。
+
+**线上小红书搜索采集与智能调研尚未启用。** 页面和模块代码已接入，香港显式设置 `XHS_COLLECTION_ENABLED=0`，提交会拒绝且不入队；仍需部署MCP/浏览器、扫码登录并配置模型，不能把网站上线当作调研闭环已完成。持续订阅、图片识别、文件上传和其他保研模块尚未实现。
 
 ## 启动工作台
 
@@ -32,7 +34,7 @@ uv run --project backend --extra api --extra model --frozen --env-file .env baoy
 
 打开 [本机工作台](http://127.0.0.1:18080)。此命令替代 `baoyan-xhs-api serve`，不要让两个服务占用同一端口。真实任务还需要独立 worker、MCP 服务及扫码登录，按[前端启动说明](frontend/README.md)操作；开发模式也在该文档中。
 
-打开页面后先注册并验证邮箱。本地开发邮件保存在 `var/accounts/outbox/`，不会发送到真实邮箱；从私有 `.eml` 邮件打开验证链接后登录。上线须配置 SMTP 和 HTTPS，具体操作见[账号与部署指南](docs/accounts-and-deployment.md)。
+本机默认开发配置下，打开页面后先注册并验证邮箱。本地开发邮件保存在 `var/accounts/outbox/`，不会发送到真实邮箱；从私有 `.eml` 邮件打开验证链接后登录。团队内测使用关闭注册/停用邮件，开放邀请注册时另配SMTP；生产使用固定HTTPS地址，具体操作见[账号与部署指南](docs/accounts-and-deployment.md)。
 
 网页 `/web-api/*` 使用 HttpOnly Cookie 会话；后端根据验证后的用户身份访问个人资料和任务。公共网页服务不再挂载内部 Bearer API；脚本需要时另启 `baoyan-xhs-api serve --port 18082`（仅本机）。旧 `internal` 任务保留在数据库，由内部 API 查看，不自动分配给新用户。
 
@@ -63,7 +65,9 @@ backend/tests/               # 后端行为检查与隔离的合成预览入口
 
 ## 验证范围
 
-2026-10-06 底层连接器已完成真实登录、关键词搜索和一篇正文读取，图片只取得链接。本轮账号、资料和任务隔离通过 252 项后端测试；页面通过类型生成一致性、类型检查和生产构建。浏览器已验证注册/验证/登录、资料保存后刷新、未保存离开提醒、切账号隔离、找回密码请求、窄屏和合成调研流程；没有新增真实模型或小红书查询。**网页提交到真实 MCP、worker、模型的完整效果，需要与操作者另行联合验收。**
+2026-10-06 底层连接器在本机完成真实登录、搜索和一篇正文读取，图片只取得链接；这不是云端或完整模型流程验收。2026-10-29 后端264项检查及前端API一致性、类型和构建通过；GitHub实际自动发布成功，首次约102秒。
+
+云端已验证关闭注册、一次性密码链接、Secure/HttpOnly会话、资料隔离、发布/重启后会话与资料保留，以及SQLite一致性备份的隔离恢复。浏览器核对登录、资料保存、桌面与360px窄屏和采集未启用提示。合成账号验收后已删除，真实账号保留。**未执行云端真实小红书或模型请求，相关效果待联合验收。**
 
 仓库根目录运行后端检查：
 
@@ -71,7 +75,7 @@ backend/tests/               # 后端行为检查与隔离的合成预览入口
 uv run --project backend --extra api --extra model --frozen pytest
 ```
 
-`frontend/` 中运行 `npm run api:check`、`npm run typecheck` 和 `npm run build`。浏览器交互检查与真实服务、研究内容质量分别验收；不能用合成结果代表真实调研质量。2026-10-25 已在云机通过账号/资料 HTTP 冒烟与网页服务重启持久化检查，并经 SSH 转发看到登录页；当前没有公开域名服务或 GitHub Actions。
+`frontend/` 中运行 `npm run api:check`、`npm run typecheck` 和 `npm run build`。浏览器交互检查与真实服务、研究内容质量分别验收；不能用合成结果代表真实调研质量。2026-10-25 上海SSH内测是历史记录；当前香港公开入口及发布方式见[部署说明](docs/accounts-and-deployment.md)和[GitHub配置](.github/README.md)。
 
 ## 架构与设计文档
 
@@ -86,4 +90,4 @@ uv run --project backend --extra api --extra model --frozen pytest
 
 实际路由与 Pydantic 模型生成 `/openapi.json`；前端生成 `api.generated.ts` 并实际使用，不维护独立接口草案。顶层 `contracts/`、`apps/`、`tests/`、`infra/`、`evals/` 占位已清理，文档保留，小红书评测材料归模块内部。`pilot.json` 仍是未执行的采样计划。
 
-`.env`、登录状态、任务数据库与真实资料留在 Git 忽略的私有路径中。`scripts/` 保存小红书服务启动入口和已实际使用的 systemd 网页/worker 配置；公共代码在确有复用时提取。
+`.env`、登录状态、任务数据库与真实资料留在 Git 忽略的私有路径中。`scripts/` 保存小红书服务启动入口和已实际使用的发布、备份、Caddy及systemd配置；公共代码在确有复用时提取。

@@ -1,6 +1,6 @@
 # 开发规则
 
-本项目已实现网页工作台、账号/个人资料和首个小红书模块，尚未完成公网部署。接续项目先读 docs/project-state.md 的“上下文恢复检查点”、docs/product-context.md、README.md，再读 docs/architecture.md 并核对实际分支/代码。用户明确要求业务模块数量、名称和边界暂不固定；历史候选目录和 docs/proposals 中的旧方案不得视为必须实现的模块清单。已实现能力以当前代码、README 及有日期的验证记录为准，历史架构汇报不代表最新状态。
+本项目已实现网页工作台、账号/个人资料和首个小红书模块。2026-10-29 香港团队内测站 https://yanluai.cn 已上线并验证自动发布，关闭注册；小红书采集与模型仍未接通，显式禁用。接续项目先读 docs/project-state.md 的“上下文恢复检查点”、docs/product-context.md、README.md，再读 docs/architecture.md 并核对实际分支/代码。用户明确要求业务模块数量、名称和边界暂不固定；历史候选目录和 docs/proposals 中的旧方案不得视为必须实现的模块清单。已实现能力以当前代码、README 及有日期的验证记录为准，历史架构汇报不代表最新状态。
 
 ## 当前方向
 
@@ -24,7 +24,7 @@
 
 - 目录及文档变更检查实际引用；无需为保留历史草案重新增加骨架检查器。
 - 小红书模块变更运行 `uv run --project backend --extra api --extra model --frozen pytest`；真实网络验证与离线测试分别报告。
-- 前端变更在frontend运行 `npm run api:check`、`npm run typecheck`、`npm run build`，并在浏览器核对交互与窄屏。生成的API类型来自实际后端；账号变更需验证登录、退出与切换身份后缓存和草稿清理，业务接口需验证用户隔离。网站账号能力已接入，不代表已部署到公网；启动与模块接入方式见frontend/README.md。
+- 前端变更在frontend运行 `npm run api:check`、`npm run typecheck`、`npm run build`，并在浏览器核对交互与窄屏。生成的API类型来自实际后端；账号变更需验证登录、退出与切换身份后缓存和草稿清理，业务接口需验证用户隔离。当前公网账号/资料已验证，不能据此把小红书采集或模型报告为可用；启动与模块接入方式见frontend/README.md。
 - 实现程序后补必要的行为测试，取得样本后做内容评测；目录由实际代码组织决定。
 - 多人或开发Agent并行时使用独立分支或工作树，协调接口和迁移改动。
 - 密钥、登录状态、真实学生资料和采集缓存不进入Git。
