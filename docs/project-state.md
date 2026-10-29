@@ -6,9 +6,9 @@
 
 截至 2026-10-29，先从以下结论恢复工作，不重做已完成的命名、域名购买或初始部署：
 
-**本轮停点（部署进行中）**：用户已接受分钟级自动发布，正在实际实现与部署，不要再退回只讨论方案。工作树新增closed注册模式、disabled邮件（只允许closed）、管理员CLI生成私有一次性密码设置链接，以及发布包/原子切换/SQLite备份脚本和GitHub Actions工作流；后端262项测试、前端API一致性/类型检查/构建已通过。香港已完成基础环境准备：uv0.11.2、独立Python3.12、Caddy2.11.7及yanluai系统用户/私有配置目录，Caddy暂时停止，应用和域名尚未公开。待完成：CI OIDC权限、GitHub工作流授权、发布包激活、DNS/HTTPS、云端及浏览器验收、团队账号开通。GitHub现有令牌缺workflow权限，已启动auth refresh让用户在官方页面确认；首批登录邮箱也已通过异步问题询问，未收到答复。没有向同事发消息。
+**本轮停点（部署进行中）**：用户已接受分钟级自动发布。closed注册模式、disabled邮件（仅允许closed）、管理员私有一次性密码设置链接、发布包/原子切换/SQLite备份、GitHub Actions代码已完成；后端262项测试、前端API一致性/类型/构建通过。香港已启动网页/worker/Caddy与备份timer，域名根A记录及80/443已配置，https://yanluai.cn/health已真实返回200和f8b8855版本。首次发布因顶层代码目录权限过严失败，已修复线上目录并补充回归检查（6项部署检查通过），源码修正待提交与自动发布验证。待完成：真实CI发布、云端账号/隔离/备份恢复及浏览器验收、团队账号开通。用户已完成GitHub补充授权（当前token含workflow）；只收到本人登录邮箱，明细保存在忽略的var/deployment/team-members.json，不再要求重填，不向同事代发消息。
 
-本轮新文件尚未完成提交/部署，接续先查git status。发布工作流在.github/workflows/deploy.yml，临时跟随feat/frontend-workbench及main；PR2仍开放草稿，未替用户合并。GitHub短期云凭证使用阿里云OIDC角色，仅信任本仓库上述分支，Workbench执行权限限制目标香港实例；scripts/configure_ci.py正在配置该身份，首次尝试因CA指纹缺失未创建成功，已补TLS校验及CA指纹获取后重试。当前无新网站可访问，不能把测试通过或bootstrap就绪当上线完成。
+本轮功能已提交本地1f29735/f8b8855，暂未推送，接续先查git status。发布工作流在.github/workflows/deploy.yml，临时跟随feat/frontend-workbench及main；PR2仍开放草稿，未替用户合并。阿里云OIDC角色与GitHub仓库变量已配置并验证可重复运行，不生成长期AccessKey，仅信任本仓库上述分支，Workbench执行权限限制目标香港实例。GitHub第一轮验证码已过期，第二轮2CE5已授权成功，不再让用户输入旧码。网站已能HTTPS访问，但自动发布及真实账号验收仍未完成，不将其等同于全部业务可用。
 
 **建议接续的第一项工作**：使用已验证的Workbench通道开始香港基础部署，先准备Python3.12与既有应用包，再落实仅已有账号登录、团队账号、HTTPS/域名、邮件及备份。Workbench路径`/Users/yanxianglong/.local/bin/workbench`，profile为yanluai-hk，地域cn-hongkong；底层复用`/opt/homebrew/bin/aliyun`的同名OAuth profile，无需用户另发密码/AccessKey或添加SSH公钥。连接/实例元数据在忽略的var/deployment/hong-kong.json，系统盘点在hong-kong-inventory-2026-10-29.json。旧connection.json仍属上海，不覆盖或误用。
 

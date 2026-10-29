@@ -133,6 +133,7 @@ def extract_verified(archive, destination, revision):
             with bundle.extractfile(member) as content, target.open('xb') as handle:
                 shutil.copyfileobj(content, handle)
             target.chmod(0o644)
+    destination.chmod(0o755)
     for directory in destination.rglob('*'):
         if directory.is_dir():
             directory.chmod(0o755)

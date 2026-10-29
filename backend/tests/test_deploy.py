@@ -45,7 +45,9 @@ def test_manifest_hash_and_readable_code_permissions(tmp_path):
             bundle.addfile(member, io.BytesIO(data))
     stage = tmp_path / 'stage'
     stage.mkdir()
+    stage.chmod(0o700)
     assert deploy.extract_verified(archive, stage, REVISION)['revision'] == REVISION
+    assert stat.S_IMODE(stage.stat().st_mode) == 0o755
     assert stat.S_IMODE((stage / 'artifacts').stat().st_mode) == 0o755
     assert stat.S_IMODE((stage / name).stat().st_mode) == 0o644
 
