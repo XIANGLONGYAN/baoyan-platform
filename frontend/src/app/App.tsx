@@ -12,9 +12,9 @@ const ProfilePage = lazy(() => import('../modules/accounts/ProfilePage'));
 const ResearchPage = lazy(() => import('../modules/xiaohongshu/ResearchPage'));
 
 function Brand() {
-  return <Link className="brand" to="/" aria-label="保研工作台首页">
+  return <Link className="brand" to="/" aria-label="研路 AI首页">
     <span className="brand-mark"><BookOpen size={23} strokeWidth={1.7} aria-hidden="true" /><i /></span>
-    <span>保研工作台<small>每一步，都有方向</small></span>
+    <span>研路 AI<small>让你研路无碍</small></span>
   </Link>;
 }
 
@@ -38,7 +38,7 @@ function Workbench() {
   const pageTitle = isResearch ? '信息调研' : location.pathname === '/profile' ? '个人资料' : location.pathname === '/' ? '首页' : '页面未找到';
 
   useEffect(() => {
-    document.title = `${pageTitle} · 保研工作台`;
+    document.title = `${pageTitle} · 研路 AI`;
     if (initialPath.current !== location.pathname) {
       initialPath.current = location.pathname;
       window.scrollTo({ top: 0 });
@@ -78,9 +78,9 @@ function Workbench() {
           </Routes>
         </Suspense>
       </main>
-      <footer className="app-footer"><span>认真准备，也留一点从容。</span><span>保研工作台</span></footer>
+      <footer className="app-footer"><span>认真准备，也留一点从容。</span><span>研路 AI</span></footer>
     </div>
-    <Dialog open={menuOpen} onClose={() => setMenuOpen(false)} title="保研工作台" className="navigation-dialog">
+    <Dialog open={menuOpen} onClose={() => setMenuOpen(false)} title="研路 AI" className="navigation-dialog">
       <Navigation onNavigate={() => setMenuOpen(false)} />
       <button className="help-button" type="button" onClick={() => { setMenuOpen(false); setHelpOpen(true); }}><CircleHelp size={17} aria-hidden="true" />使用说明</button>
     </Dialog>

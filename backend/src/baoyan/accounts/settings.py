@@ -41,10 +41,12 @@ class AccountSettings:
             local = origin.hostname == "localhost"
         if self.environment not in {"development", "production"}:
             raise ValueError("ACCOUNT_ENVIRONMENT 必须为 development 或 production。")
-        if self.mail_backend not in {"local", "smtp"}:
-            raise ValueError("ACCOUNT_MAIL_BACKEND 必须为 local 或 smtp。")
-        if self.registration_mode not in {"open", "invite"}:
-            raise ValueError("ACCOUNT_REGISTRATION_MODE 必须为 open 或 invite。")
+        if self.mail_backend not in {"local", "smtp", "disabled"}:
+            raise ValueError("ACCOUNT_MAIL_BACKEND 必须为 local、smtp 或 disabled。")
+        if self.registration_mode not in {"open", "invite", "closed"}:
+            raise ValueError("ACCOUNT_REGISTRATION_MODE 必须为 open、invite 或 closed。")
+        if self.mail_backend == "disabled" and self.registration_mode != "closed":
+            raise ValueError("停用邮件时必须关闭公众注册，由管理员开通账号。")
         if self.registration_mode == "invite" and not self.invite_code:
             raise ValueError("邀请注册必须配置 ACCOUNT_INVITE_CODE。")
         if self.secret is not None and len(self.secret.encode()) < 32:
@@ -56,9 +58,11 @@ class AccountSettings:
         if self.environment == "production":
             if origin.scheme != "https" or local:
                 raise ValueError("生产环境必须配置公开 HTTPS 来源。")
-            if not self.secret or self.mail_backend != "smtp":
-                raise ValueError("生产环境必须显式配置 ACCOUNT_SECRET 和 SMTP。")
-            if self.registration_mode != "invite" or len(self.invite_code or "") < 16:
+            if not self.secret or self.mail_backend == "local":
+                raise ValueError("生产环境必须显式配置 ACCOUNT_SECRET；邮件使用 SMTP，或在关闭注册时停用。")
+            if self.registration_mode not in {"invite", "closed"}:
+                raise ValueError("生产内测必须使用邀请注册或关闭注册。")
+            if self.registration_mode == "invite" and len(self.invite_code or "") < 16:
                 raise ValueError("生产内测必须使用至少 16 字符的邀请码。")
         if self.mail_backend == "smtp":
             if not all([self.smtp_host, self.smtp_username, self.smtp_password, self.smtp_from]):

@@ -22,6 +22,7 @@ export const getProfile = (signal?: AbortSignal) => request<Profile>('/account/p
 export const saveProfile = (body: ProfileUpdate) => request<Profile>('/account/profile', { method: 'PATCH', body: JSON.stringify(body) });
 
 const messages: Record<string, string> = {
+  REGISTRATION_CLOSED: '当前为团队内测，请联系管理员开通账号。',
   REGISTER_USER_ALREADY_EXISTS: '这个邮箱已经注册，可以直接登录或找回密码。',
   REGISTER_INVALID_PASSWORD: '密码需要 10 至 128 个字符，请修改后重试。',
   LOGIN_BAD_CREDENTIALS: '邮箱或密码不正确，请检查后重试。',

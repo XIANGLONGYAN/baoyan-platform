@@ -59,5 +59,5 @@ class ProfileUpdate(BaseModel):
 
 
 class AuthConfig(BaseModel):
-    registration_mode: Literal["open", "invite"]
-    email_delivery: Literal["local", "smtp"]
+    registration_mode: Literal["open", "invite", "closed"]
+    email_delivery: Literal["local", "smtp", "disabled"]

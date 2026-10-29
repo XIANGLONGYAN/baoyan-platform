@@ -45,15 +45,26 @@ app.include_router(accounts.router)  # 自带 /web-api 前缀
 - `ACCOUNT_ENVIRONMENT`：`development`（默认）或 `production`。
 - `ACCOUNT_PUBLIC_ORIGIN`：默认 `http://127.0.0.1:18080`，只能是无路径的来源。
 - `ACCOUNT_DATA_DIR`：私有持久目录，默认仓库 `var/accounts`。
-- `ACCOUNT_REGISTRATION_MODE`：`open`（默认开发）或 `invite`。
+- `ACCOUNT_REGISTRATION_MODE`：`open`（默认开发）、`invite` 或 `closed`。`closed` 在后端拒绝公众注册。
 - `ACCOUNT_INVITE_CODE`：内测共享邀请码；生产至少 16 字符，配置变更不撤销已有用户。
 - `ACCOUNT_SECRET`：至少 32 字节随机密钥；开发缺失时写入私有文件，生产必须显式设置并持久保管。更换使未使用的验证/重置链接失效，不自动删除数据库会话。
-- `ACCOUNT_MAIL_BACKEND`：`local`（开发默认）或 `smtp`。
+- `ACCOUNT_MAIL_BACKEND`：`local`（开发默认）、`smtp` 或 `disabled`；停用邮件仅允许搭配 `closed`。
 - `ACCOUNT_SMTP_HOST/PORT/USERNAME/PASSWORD/FROM/SECURITY`：SMTP 配置，默认端口 465、安全模式 `ssl`，也支持 `starttls`；两者都验证 TLS 证书并要求账号密码。
 
-生产模式要求公开 HTTPS 来源、邀请注册、显式密钥、完整 SMTP，不会自动降级到开发邮件。开发模式仅接受 loopback 来源。
+生产模式要求公开 HTTPS 来源、显式密钥，并选择邀请注册或关闭注册。邀请注册必须配置完整 SMTP；关闭注册可以显式停用邮件，不会自动降级到开发邮件。开发模式仅接受 loopback 来源。
 
-本地开发不需要邮件服务：注册后，在私有 `outbox` 中用邮件客户端或文本编辑器打开 `.eml`，使用其中链接。链接令牌放在 fragment 中（`/verify-email#token=...` 或 `/reset-password#token=...`）；网页应读入后立即清除地址栏中的 fragment，不能上传到分析或日志服务。这里没有真实寄信，外部合作者上线前必须接 SMTP。
+本地开发不需要邮件服务：注册后，在私有 `outbox` 中用邮件客户端或文本编辑器打开 `.eml`，使用其中链接。链接令牌放在 fragment 中（`/verify-email#token=...` 或 `/reset-password#token=...`）；网页应读入后立即清除地址栏中的 fragment，不能上传到分析或日志服务。需要自动寄信时接 SMTP；严格关闭注册的团队内测可以使用下面的本机管理员流程。
+
+## 关闭注册的团队账号
+
+设置 `ACCOUNT_REGISTRATION_MODE=closed`、`ACCOUNT_MAIL_BACKEND=disabled` 后，页面不提供注册或邮件找回表单，注册 API 返回 403。邮件请求保持统一 202 且不发信。管理员在服务器私有环境下开通账号：
+
+```bash
+baoyan-accounts create --email you@example.com --name 你的称呼
+baoyan-accounts reset-link --email you@example.com
+```
+
+以上是示例，替换为本人确认的真实登录邮箱。命令只返回用户编号、私有链接文件路径及有效期，不把密码或令牌打印到日志；链接文件在账号数据目录的 `operator-links/`，权限0600，目录0700。管理员把一次性链接交给本人设置密码；后台复用 FastAPI Users 的重置令牌，1小时失效，使用后旧链接失效且撤销原会话。开通时由管理员确认身份并标记账号可用，不声称已验证邮箱所有权；不对外提供管理员 HTTP 接口或任意邮箱开通能力。已有账号不能通过 create 覆盖，需用 reset-link。需要自助邮件验证/找回时再配置 SMTP。
 
 重新验证和忘记密码始终采用统一 202 响应；邮件失败只记录通用服务错误，不包含邮件地址或令牌。注册失败仍采用库的“账号已存在”提示，因此第一版并非完全防注册枚举的系统。注册成功但寄信失败可修复邮件配置后重新请求验证。网页公共入口必须统一实施来源/Host/自定义请求头检查、请求大小限制、限速、禁止缓存和脱敏校验错误；这些由 `baoyan.web` 负责，不应将账号 router 单独裸露到公网。
 

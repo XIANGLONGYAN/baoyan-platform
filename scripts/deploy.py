@@ -1,0 +1,372 @@
+#!/usr/bin/env python3
+"""Build explicit release bundles; install atomically without replacing live data.
+
+The server subcommands run as an operator on Ubuntu using only Python's standard
+library. Application processes run as the unprivileged yanluai system account.
+"""
+import argparse
+from contextlib import contextmanager
+from datetime import datetime, timezone
+import fcntl
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import pwd
+import re
+import secrets
+import shutil
+import sqlite3
+import subprocess
+import tarfile
+import tempfile
+import time
+import urllib.request
+import uuid
+import zipfile
+
+ROOT = Path('/srv/yanluai')
+STATE = Path('/var/lib/yanluai')
+BACKUPS = Path('/var/backups/yanluai')
+UV_VERSION = '0.11.2'
+ORIGIN = 'https://yanluai.cn'
+
+
+def run(args, *, env=None):
+    result = subprocess.run([str(v) for v in args], capture_output=True, text=True, env=env)
+    if result.returncode:
+        raise RuntimeError(f'Command failed: {args[0]}\n{result.stderr[-3000:]}\n{result.stdout[-1000:]}')
+    return result.stdout.strip()
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as handle:
+        for part in iter(lambda: handle.read(1024 * 1024), b''):
+            h.update(part)
+    return h.hexdigest()
+
+
+def revision_value(value):
+    if not re.fullmatch(r'[0-9a-f]{40}', value):
+        raise ValueError('Expected a full Git commit SHA')
+    return value
+
+
+@contextmanager
+def lock(name):
+    with open('/run/lock/' + name, 'a') as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
+
+
+def download(url):
+    with urllib.request.urlopen(url, timeout=60) as response:
+        return response.read()
+
+
+def build_package(output, revision):
+    revision_value(revision)
+    source = Path(__file__).resolve().parent.parent
+    if run(['git', '-C', source, 'rev-parse', 'HEAD']) != revision:
+        raise ValueError('Release revision does not match this checkout')
+    if run(['git', '-C', source, 'status', '--porcelain']):
+        raise ValueError('Commit tracked changes before creating a release')
+    if not (source / 'frontend/dist/index.html').is_file():
+        raise ValueError('Build frontend first')
+    output = Path(output).absolute()
+    output.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = Path(tmp)
+        artifacts = stage / 'artifacts'
+        artifacts.mkdir()
+        run(['uv', 'export', '--project', source / 'backend', '--frozen', '--extra', 'api', '--extra', 'model',
+             '--no-dev', '--no-emit-project', '--format', 'requirements-txt', '--output-file', artifacts / 'requirements.txt'])
+        run(['uv', 'build', '--project', source / 'backend', '--wheel', '--out-dir', artifacts])
+        wheels = list(artifacts.glob('*.whl'))
+        if len(wheels) != 1:
+            raise ValueError('Expected exactly one application wheel')
+        tracked = run(['git', '-C', source, 'ls-files', '-z']).split('\0')
+        entries = [name for name in tracked if name in {'backend/pyproject.toml', 'backend/uv.lock'}
+                   or name.startswith(('backend/src/', 'scripts/'))]
+        for entry in entries:
+            src, dest = source / entry, stage / entry
+            if src.is_symlink():
+                raise ValueError('Release source cannot contain symbolic links')
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dest)
+        shutil.copytree(source / 'frontend/dist', stage / 'frontend/dist')
+        files = {str(p.relative_to(stage)): digest(p) for p in stage.rglob('*') if p.is_file()}
+        manifest = {'revision': revision, 'created_at': datetime.now(timezone.utc).isoformat(),
+                    'wheel': str(wheels[0].relative_to(stage)), 'files': files}
+        (stage / 'release.json').write_text(json.dumps(manifest, indent=2) + '\n')
+        archive = output / f'yanluai-{revision}.tar.gz'
+        with tarfile.open(archive, 'w:gz') as bundle:
+            for p in sorted(stage.rglob('*')):
+                if p.is_file():
+                    info = bundle.gettarinfo(str(p), arcname=str(p.relative_to(stage)))
+                    info.uid = info.gid = 0
+                    info.uname = info.gname = ''
+                    info.mode = 0o644
+                    with p.open('rb') as content:
+                        bundle.addfile(info, content)
+        print(json.dumps({'archive': str(archive), 'sha256': digest(archive), 'revision': revision}))
+
+
+def extract_verified(archive, destination, revision):
+    """Reject links, devices, traversal, extra files and mismatched manifests."""
+    destination = Path(destination)
+    with tarfile.open(archive, 'r:gz') as bundle:
+        members = bundle.getmembers()
+        if len(members) > 10000 or sum(m.size for m in members) > 1024**3:
+            raise ValueError('Release bundle exceeds limits')
+        seen = set()
+        for member in members:
+            parts = PurePosixPath(member.name)
+            if (not member.isfile() or parts.is_absolute() or '..' in parts.parts or not parts.parts
+                    or member.name in seen or parts.parts[0] not in {'backend', 'frontend', 'scripts', 'artifacts', 'release.json'}):
+                raise ValueError('Unsafe release entry')
+            seen.add(member.name)
+            target = destination.joinpath(*parts.parts)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with bundle.extractfile(member) as content, target.open('xb') as handle:
+                shutil.copyfileobj(content, handle)
+            target.chmod(0o644)
+    for directory in destination.rglob('*'):
+        if directory.is_dir():
+            directory.chmod(0o755)
+    manifest = json.loads((destination / 'release.json').read_text())
+    if manifest['revision'] != revision_value(revision):
+        raise ValueError('Release revision mismatch')
+    actual = {str(p.relative_to(destination)) for p in destination.rglob('*') if p.is_file()} - {'release.json'}
+    if actual != set(manifest['files']):
+        raise ValueError('Release manifest file list mismatch')
+    for name, expected in manifest['files'].items():
+        if digest(destination / name) != expected:
+            raise ValueError('Release file hash mismatch')
+    if manifest['wheel'] not in actual or not manifest['wheel'].endswith('.whl'):
+        raise ValueError('Missing application wheel')
+    return manifest
+
+
+def root_only():
+    if os.geteuid() != 0:
+        raise ValueError('This server operation requires an operator account')
+    os.umask(0o077)
+
+
+def bootstrap():
+    root_only()
+    for directory in [ROOT, ROOT / 'releases', ROOT / 'tools', ROOT / 'incoming', ROOT / 'python']:
+        directory.mkdir(parents=True, exist_ok=True)
+        directory.chmod(0o755)
+    try:
+        user = pwd.getpwnam('yanluai')
+    except KeyError:
+        run(['useradd', '--system', '--user-group', '--home-dir', STATE, '--shell', '/usr/sbin/nologin', 'yanluai'])
+        user = pwd.getpwnam('yanluai')
+    for directory in [STATE, STATE / 'accounts', STATE / 'xhs-app', STATE / 'xhs-mcp']:
+        directory.mkdir(parents=True, exist_ok=True)
+        directory.chmod(0o700)
+        os.chown(directory, user.pw_uid, user.pw_gid)
+    BACKUPS.mkdir(parents=True, exist_ok=True, mode=0o700)
+    BACKUPS.chmod(0o700)
+    config_dir = Path('/etc/yanluai')
+    config_dir.mkdir(exist_ok=True, mode=0o700)
+    env_file = config_dir / 'workbench.env'
+    if not env_file.exists():
+        values = {
+            'ACCOUNT_ENVIRONMENT': 'production', 'ACCOUNT_PUBLIC_ORIGIN': ORIGIN,
+            'ACCOUNT_REGISTRATION_MODE': 'closed', 'ACCOUNT_MAIL_BACKEND': 'disabled',
+            'ACCOUNT_SECRET': secrets.token_urlsafe(48), 'ACCOUNT_DATA_DIR': str(STATE / 'accounts'),
+            'XHS_APP_DATA_DIR': str(STATE / 'xhs-app'), 'XHS_RUNTIME_DIR': str(STATE / 'xhs-mcp'),
+            'XHS_API_KEY': secrets.token_urlsafe(48),
+        }
+        fd = os.open(env_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, 'w') as handle:
+            handle.write(''.join(f'{k}={v}\n' for k, v in values.items()))
+    env_file.chmod(0o600)
+    # The service account must be able to read shared tools/interpreters.
+    os.umask(0o022)
+    uv = ROOT / 'tools/uv'
+    if not uv.is_file():
+        metadata = json.loads(download(f'https://pypi.org/pypi/uv/{UV_VERSION}/json'))
+        candidates = [v for v in metadata['urls'] if 'manylinux_2_17_x86_64.manylinux2014_x86_64.whl' in v['filename']]
+        if len(candidates) != 1:
+            raise ValueError('Cannot identify the pinned Linux uv wheel')
+        item = candidates[0]
+        content = download(item['url'])
+        if hashlib.sha256(content).hexdigest() != item['digests']['sha256']:
+            raise ValueError('uv checksum mismatch')
+        with zipfile.ZipFile(io.BytesIO(content)) as wheel:
+            binaries = [name for name in wheel.namelist() if name.endswith('/scripts/uv') or name == 'uv/uv']
+            if len(binaries) != 1:
+                raise ValueError('Cannot identify uv executable in the verified wheel')
+            binary = wheel.read(binaries[0])
+            if not binary.startswith(b'\x7fELF'):
+                raise ValueError('Expected a Linux uv executable')
+            uv.write_bytes(binary)
+        uv.chmod(0o755)
+    env = {**os.environ, 'UV_PYTHON_INSTALL_DIR': str(ROOT / 'python')}
+    run([uv, 'python', 'install', '3.12'], env=env)
+    apt_env = {**os.environ, 'DEBIAN_FRONTEND': 'noninteractive'}
+    if not shutil.which('caddy'):
+        run(['apt-get', 'update', '-qq'], env=apt_env)
+        run(['apt-get', 'install', '-y', '-qq', 'curl', 'ca-certificates', 'gnupg',
+             'debian-keyring', 'debian-archive-keyring', 'apt-transport-https'], env=apt_env)
+        key = download('https://dl.cloudsmith.io/public/caddy/stable/gpg.key')
+        subprocess.run(['gpg', '--batch', '--yes', '--dearmor', '-o', '/usr/share/keyrings/caddy-stable-archive-keyring.gpg'], input=key, check=True, capture_output=True)
+        Path('/usr/share/keyrings/caddy-stable-archive-keyring.gpg').chmod(0o644)
+        repo = Path('/etc/apt/sources.list.d/caddy-stable.list')
+        repo.write_bytes(download('https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt'))
+        repo.chmod(0o644)
+        run(['apt-get', 'update', '-qq'], env=apt_env)
+        run(['apt-get', 'install', '-y', '-qq', 'caddy'], env=apt_env)
+        run(['systemctl', 'stop', 'caddy'])
+    print(json.dumps({'bootstrap': 'ready', 'python': run([uv, 'python', 'find', '3.12'], env=env),
+                      'caddy': run(['caddy', 'version'])}))
+
+
+def backup():
+    root_only()
+    with lock('yanluai-backup.lock'):
+        BACKUPS.mkdir(parents=True, exist_ok=True, mode=0o700)
+        target = BACKUPS / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ-') + uuid.uuid4().hex[:8])
+        target.mkdir(mode=0o700)
+        files = {}
+        for source in STATE.rglob('*.sqlite3'):
+            if source.is_symlink() or not source.resolve().is_relative_to(STATE.resolve()):
+                raise ValueError('Unsafe database backup source')
+            dest = target / source.relative_to(STATE)
+            dest.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            with sqlite3.connect(source.as_uri() + '?mode=ro', uri=True, timeout=30) as src:
+                with sqlite3.connect(dest) as out:
+                    src.backup(out)
+                    if out.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
+                        raise RuntimeError('SQLite backup integrity check failed')
+            dest.chmod(0o600)
+            files[str(dest.relative_to(target))] = digest(dest)
+        env = Path('/etc/yanluai/workbench.env')
+        if env.is_file():
+            shutil.copy2(env, target / 'workbench.env')
+            (target / 'workbench.env').chmod(0o600)
+        (target / 'backup.json').write_text(json.dumps({'files': files}, indent=2) + '\n')
+        previous = sorted([p for p in BACKUPS.iterdir() if p.is_dir() and not p.is_symlink()
+                           and re.fullmatch(r'\d{8}T\d{6}Z-[0-9a-f]{8}', p.name)])
+        for old in previous[:-10]:
+            shutil.rmtree(old)
+        return target
+
+
+def check_health(revision):
+    for _ in range(40):
+        try:
+            request = urllib.request.Request('http://127.0.0.1:18080/health', headers={'Host': 'yanluai.cn'})
+            with urllib.request.urlopen(request, timeout=2) as response:
+                data = json.load(response)
+            if data.get('revision') == revision and data.get('status') == 'ok':
+                run(['systemctl', 'is-active', '--quiet', 'yanluai-worker'])
+                return
+        except Exception:
+            pass
+        time.sleep(1)
+    raise RuntimeError('New release health check failed')
+
+
+def install(archive, revision):
+    root_only()
+    revision_value(revision)
+    with lock('yanluai-deploy.lock'):
+        releases = ROOT / 'releases'
+        releases.mkdir(parents=True, exist_ok=True)
+        release = releases / revision
+        current = ROOT / 'current'
+        previous = current.resolve() if current.is_symlink() else None
+        if release.exists():
+            if current.is_symlink() and previous == release:
+                check_health(revision)
+                print(json.dumps({'revision': revision, 'status': 'already-active'}))
+                return
+            raise ValueError('Release directory already exists; preserving it for inspection')
+        stage = releases / ('.staging-' + uuid.uuid4().hex)
+        stage.mkdir(mode=0o755)
+        try:
+            manifest = extract_verified(archive, stage, revision)
+            stage.rename(release)
+        finally:
+            if stage.exists():
+                shutil.rmtree(stage)
+        # Venv shebangs contain absolute paths: build only after the final rename.
+        uv = ROOT / 'tools/uv'
+        env = {**os.environ, 'UV_PYTHON_INSTALL_DIR': str(ROOT / 'python')}
+        venv = release / 'backend/.venv'
+        os.umask(0o022)
+        run([uv, 'venv', '--python', '3.12', venv], env=env)
+        run([uv, 'pip', 'install', '--python', venv / 'bin/python', '--require-hashes', '-r', release / 'artifacts/requirements.txt'], env=env)
+        run([uv, 'pip', 'install', '--python', venv / 'bin/python', '--no-deps', release / manifest['wheel']], env=env)
+        snapshot = backup()
+        for unit in (release / 'scripts/systemd').glob('yanluai-*'):
+            shutil.copy2(unit, Path('/etc/systemd/system') / unit.name)
+        caddy_config = Path('/etc/caddy/Caddyfile')
+        shutil.copy2(release / 'scripts/Caddyfile', caddy_config)
+        caddy_config.chmod(0o644)
+        run(['caddy', 'validate', '--config', caddy_config])
+        run(['systemctl', 'daemon-reload'])
+        link = ROOT / '.next'
+        link.unlink(missing_ok=True)
+        link.symlink_to(release)
+        link.replace(current)
+        try:
+            run(['systemctl', 'enable', 'yanluai-web', 'yanluai-worker', 'yanluai-backup.timer'])
+            run(['systemctl', 'restart', 'yanluai-web', 'yanluai-worker'])
+            check_health(revision)
+        except Exception:
+            if previous is not None:
+                link.symlink_to(previous)
+                link.replace(current)
+                run(['systemctl', 'restart', 'yanluai-web', 'yanluai-worker'])
+            else:
+                run(['systemctl', 'stop', 'yanluai-web', 'yanluai-worker'])
+            raise
+        run(['systemctl', 'start', 'yanluai-backup.timer'])
+        run(['systemctl', 'enable', 'caddy'])
+        if subprocess.run(['systemctl', 'is-active', '--quiet', 'caddy']).returncode == 0:
+            run(['systemctl', 'reload', 'caddy'])
+        else:
+            run(['systemctl', 'start', 'caddy'])
+        (ROOT / 'last-deployment.json').write_text(json.dumps({'revision': revision, 'backup': str(snapshot)}) + '\n')
+        keep = {release, previous}
+        old = sorted([p for p in releases.iterdir() if p.is_dir() and re.fullmatch(r'[0-9a-f]{40}', p.name)],
+                     key=lambda p: p.stat().st_mtime, reverse=True)
+        keep.update(old[:3])
+        for path in old:
+            if path not in keep:
+                shutil.rmtree(path)
+        print(json.dumps({'revision': revision, 'status': 'active', 'backup': str(snapshot)}))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    pack = commands.add_parser('package')
+    pack.add_argument('--output-dir', default='var/releases')
+    pack.add_argument('--revision', required=True)
+    commands.add_parser('bootstrap')
+    commands.add_parser('backup')
+    deploy = commands.add_parser('install')
+    deploy.add_argument('--archive', type=Path, required=True)
+    deploy.add_argument('--revision', required=True)
+    args = parser.parse_args()
+    if args.command == 'package':
+        build_package(args.output_dir, args.revision)
+    elif args.command == 'bootstrap':
+        bootstrap()
+    elif args.command == 'backup':
+        print(json.dumps({'backup': str(backup())}))
+    else:
+        install(args.archive, args.revision)
+
+
+if __name__ == '__main__':
+    main()

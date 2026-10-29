@@ -1,0 +1,12 @@
+[Unit]
+Description=Yanlu AI consistent SQLite backup
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /srv/yanluai/current/scripts/deploy.py backup
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/backups/yanluai /var/lib/yanluai /run/lock

@@ -9,7 +9,7 @@ import './accounts.css';
 
 type Page = 'login' | 'register' | 'verify-email' | 'forgot-password' | 'reset-password';
 const headings: Record<Page, string> = {
-  login: '回到你的准备节奏', register: '建立你的保研工作台', 'verify-email': '确认你的邮箱',
+  login: '回到你的准备节奏', register: '建立你的研路 AI', 'verify-email': '确认你的邮箱',
   'forgot-password': '找回你的密码', 'reset-password': '设置新密码',
 };
 const descriptions: Record<Page, string> = {
@@ -44,9 +44,13 @@ export default function AuthPage() {
   const errorRef = useRef<HTMLDivElement>(null);
   const working = useRef(false);
   const config = useQuery({ queryKey: ['auth', 'config'], queryFn: ({ signal }) => authConfig(signal), retry: false, staleTime: 60_000 });
+  const registrationClosed = config.data?.registration_mode === 'closed';
+  const mailDisabled = config.data?.email_delivery === 'disabled';
+  const pageUnavailable = registrationClosed && page === 'register'
+    || mailDisabled && (page === 'forgot-password' || page === 'verify-email' && !token);
 
   useEffect(() => {
-    document.title = `${headings[page]} · 保研工作台`;
+    document.title = `${headings[page]} · 研路 AI`;
     if (location.hash) {
       // Tokens stay in memory for the form; remove them from the visible URL/history.
       window.history.replaceState(window.history.state, '', location.pathname + location.search);
@@ -92,7 +96,7 @@ export default function AuthPage() {
 
   return <div className="auth-page">
     <a className="skip-link" href="#auth-content">跳到主要内容</a>
-    <header className="auth-header"><Link className="brand" to="/" aria-label="保研工作台首页"><span className="brand-mark"><BookOpen size={23} strokeWidth={1.7} aria-hidden="true" /><i /></span><span>保研工作台<small>每一步，都有方向</small></span></Link></header>
+    <header className="auth-header"><Link className="brand" to="/" aria-label="研路 AI首页"><span className="brand-mark"><BookOpen size={23} strokeWidth={1.7} aria-hidden="true" /><i /></span><span>研路 AI<small>让你研路无碍</small></span></Link></header>
     <div className="auth-layout">
       <aside className="auth-introduction" aria-label="关于工作台">
         <Compass className="auth-compass" size={44} strokeWidth={1.2} aria-hidden="true" />
@@ -107,24 +111,25 @@ export default function AuthPage() {
         {canLogin ? <div className="account-complete"><span className="account-check"><Check size={26} aria-hidden="true" /></span><h2>{page === 'reset-password' ? '密码已更新' : '邮箱已验证'}</h2><p>{page === 'reset-password' ? '请使用新密码重新登录。' : '准备好后，就从第一份资料开始。'}</p><Link className="button button--primary" to="/login">前往登录</Link></div>
           : success ? <div className="account-complete"><span className="account-check"><Mail size={25} aria-hidden="true" /></span><h2>{page === 'register' ? '账号已创建，请验证邮箱' : config.data?.email_delivery === 'local' ? '请获取测试重置链接' : '重置邮件已请求'}</h2><p>{page === 'register' ? <>请获取 <strong>{email}</strong> 的验证邮件，打开其中的链接完成验证后登录。</> : <>如果 <strong>{email}</strong> 已注册，{config.data?.email_delivery === 'local' ? '测试重置邮件会保存在运行工作台的电脑上。' : '系统会尝试发送重置密码邮件。请同时检查垃圾邮件。'}</>}</p><LocalMailNotice config={config.data} />{page === 'register' && <button className="button button--secondary" type="button" disabled={busy} onClick={resend}>{busy ? '正在发送…' : '重新发送验证邮件'}</button>}{resent && <p className="account-success" role="status">验证邮件已重新请求。请按当前邮件方式获取链接。</p>}<Link className="account-return" to="/login"><ArrowLeft size={15} aria-hidden="true" />返回登录</Link></div>
           : <>
-            {page === 'register' && !config.data ? <div className="inline-notice" role={config.isError ? 'alert' : 'status'}>{config.isError ? <>暂时无法读取注册设置。<button className="account-text-button" type="button" onClick={() => void config.refetch()}>重试</button></> : '正在读取注册设置…'}</div>
+            {pageUnavailable ? <div className="account-missing-token"><p>当前为团队内测，账号由管理员开通。需要设置或重置密码时，请联系管理员获取一次性链接。</p><Link className="button button--primary" to="/login">返回登录</Link></div>
+            : page === 'register' && !config.data ? <div className="inline-notice" role={config.isError ? 'alert' : 'status'}>{config.isError ? <>暂时无法读取注册设置。<button className="account-text-button" type="button" onClick={() => void config.refetch()}>重试</button></> : '正在读取注册设置…'}</div>
             : page === 'verify-email' && !token ? <div className="account-missing-token"><p>请从验证邮件中的完整链接打开此页面。</p><form className="account-form" onSubmit={event => { event.preventDefault(); resend(); }}><label htmlFor="resend-email">注册邮箱</label><input id="resend-email" name="email" type="email" autoComplete="email" spellCheck={false} value={email} onChange={event => setEmail(event.target.value)} required maxLength={320} /><SubmitButton busy={busy}>重新发送验证邮件</SubmitButton></form>{resent && <p className="account-success" role="status">验证邮件已请求。如账号需要验证，请按当前邮件方式获取链接。</p>}<LocalMailNotice config={config.data} /></div>
-            : page === 'reset-password' && !token ? <div className="account-missing-token"><p>这个页面没有重置链接，请重新申请找回密码。</p><Link to="/forgot-password" className="button button--primary">重新获取重置链接</Link></div>
+            : page === 'reset-password' && !token ? <div className="account-missing-token"><p>{mailDisabled ? '请联系管理员获取完整的一次性密码设置链接。' : '这个页面没有重置链接，请重新申请找回密码。'}</p><Link to={mailDisabled ? '/login' : '/forgot-password'} className="button button--primary">{mailDisabled ? '返回登录' : '重新获取重置链接'}</Link></div>
             : <form className="account-form" onSubmit={submit}>
               <fieldset disabled={busy}>
                 {page === 'register' && <div className="account-field"><label htmlFor="display-name">称呼</label><input id="display-name" name="display_name" autoComplete="nickname" maxLength={80} required placeholder="例如：小林…" /></div>}
                 {['login', 'register', 'forgot-password'].includes(page) && <div className="account-field"><label htmlFor="account-email">邮箱</label><input id="account-email" name="email" type="email" autoComplete="email" spellCheck={false} required maxLength={320} value={email} onChange={event => setEmail(event.target.value)} placeholder="name@example.com…" /></div>}
-                {['login', 'register', 'reset-password'].includes(page) && <div className="account-field"><div className="account-label-row"><label htmlFor="account-password">{page === 'reset-password' ? '新密码' : '密码'}</label>{page === 'login' && <Link to="/forgot-password">忘记密码？</Link>}</div><input id="account-password" name="password" type="password" autoComplete={page === 'login' ? 'current-password' : 'new-password'} required minLength={10} maxLength={128} aria-describedby={page !== 'login' ? 'password-hint' : undefined} />{page !== 'login' && <p className="account-hint" id="password-hint">10 至 128 个字符，建议使用独立的长密码。</p>}</div>}
+                {['login', 'register', 'reset-password'].includes(page) && <div className="account-field"><div className="account-label-row"><label htmlFor="account-password">{page === 'reset-password' ? '新密码' : '密码'}</label>{page === 'login' && config.data && !mailDisabled && <Link to="/forgot-password">忘记密码？</Link>}</div><input id="account-password" name="password" type="password" autoComplete={page === 'login' ? 'current-password' : 'new-password'} required minLength={10} maxLength={128} aria-describedby={page !== 'login' ? 'password-hint' : undefined} />{page !== 'login' && <p className="account-hint" id="password-hint">10 至 128 个字符，建议使用独立的长密码。</p>}</div>}
                 {page === 'register' && config.data?.registration_mode === 'invite' && <div className="account-field"><label htmlFor="invite-code">邀请码</label><input id="invite-code" name="invite_code" autoComplete="off" spellCheck={false} required maxLength={200} aria-describedby="invite-hint" /><p className="account-hint" id="invite-hint">目前开放邀请试用，请向邀请你的人获取。</p></div>}
                 {page === 'verify-email' && <p className="account-verify-copy">点击下方按钮，确认这是你用于注册的邮箱。</p>}
                 <SubmitButton busy={busy}>{({ login: '登录工作台', register: '创建账号', 'forgot-password': '发送重置邮件', 'reset-password': '保存新密码', 'verify-email': '确认验证邮箱' })[page]}</SubmitButton>
               </fieldset>
             </form>}
-            {unverified && <div className="account-resend"><button className="account-text-button" type="button" disabled={busy} onClick={resend}>{busy ? '正在发送…' : '重新发送验证邮件'}</button>{resent && <p className="account-success" role="status">验证邮件已重新请求。请按当前邮件方式获取链接。</p>}<LocalMailNotice config={config.data} /></div>}
+            {unverified && !mailDisabled && <div className="account-resend"><button className="account-text-button" type="button" disabled={busy} onClick={resend}>{busy ? '正在发送…' : '重新发送验证邮件'}</button>{resent && <p className="account-success" role="status">验证邮件已重新请求。请按当前邮件方式获取链接。</p>}<LocalMailNotice config={config.data} /></div>}
             {(page === 'register' || page === 'forgot-password') && <LocalMailNotice config={config.data} />}
-            {page === 'verify-email' && token && error && !alreadyVerified && <Link className="account-return" to="/verify-email" reloadDocument>重新发送验证邮件</Link>}
-            {page === 'reset-password' && token && error && <Link className="account-return" to="/forgot-password">重新获取重置链接</Link>}
-            <p className="account-switch">{page === 'login' ? <>还没有账号？<Link to={`/register?next=${encodeURIComponent(destination)}`}>创建账号</Link></> : page === 'register' ? <>已有账号？<Link to={`/login?next=${encodeURIComponent(destination)}`}>登录工作台</Link></> : <Link to="/login">返回登录</Link>}</p>
+            {page === 'verify-email' && token && error && !alreadyVerified && !mailDisabled && <Link className="account-return" to="/verify-email" reloadDocument>重新发送验证邮件</Link>}
+            {page === 'reset-password' && token && error && (mailDisabled ? <p className="account-hint">请联系管理员获取新的密码设置链接。</p> : <Link className="account-return" to="/forgot-password">重新获取重置链接</Link>)}
+            <p className="account-switch">{page === 'login' ? registrationClosed ? '团队内测中，账号由管理员开通。' : config.data ? <>还没有账号？<Link to={`/register?next=${encodeURIComponent(destination)}`}>创建账号</Link></> : null : page === 'register' ? <>已有账号？<Link to={`/login?next=${encodeURIComponent(destination)}`}>登录工作台</Link></> : <Link to="/login">返回登录</Link>}</p>
           </>}
       </main>
     </div>

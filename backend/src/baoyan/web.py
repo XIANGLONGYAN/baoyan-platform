@@ -260,7 +260,13 @@ def create_web_app(
 
     @app.get("/health", tags=["service"])
     def health():
-        return {"status": "ok", "version": "0.2.0", "scope": "api_process_only"}
+        try:
+            revision = json.loads((PROJECT_ROOT / "release.json").read_text())["revision"]
+            if not re.fullmatch(r"[0-9a-f]{40}", revision):
+                revision = "development"
+        except (OSError, ValueError, KeyError, TypeError):
+            revision = "development"
+        return {"status": "ok", "version": "0.2.0", "scope": "api_process_only", "revision": revision}
 
     frontend = (frontend_dir or PROJECT_ROOT / "frontend/dist").resolve()
 

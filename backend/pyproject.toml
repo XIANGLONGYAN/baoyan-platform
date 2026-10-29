@@ -31,6 +31,7 @@ baoyan-xhs = "baoyan.modules.xiaohongshu.connector.cli:main"
 baoyan-xhs-api = "baoyan.modules.xiaohongshu.cli:main"
 baoyan-xhs-worker = "baoyan.modules.xiaohongshu.worker:main"
 baoyan-web = "baoyan.web:main"
+baoyan-accounts = "baoyan.accounts.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/baoyan"]

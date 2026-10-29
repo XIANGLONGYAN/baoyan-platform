@@ -181,12 +181,12 @@ export interface components {
              * Email Delivery
              * @enum {string}
              */
-            email_delivery: "local" | "smtp";
+            email_delivery: "local" | "smtp" | "disabled";
             /**
              * Registration Mode
              * @enum {string}
              */
-            registration_mode: "open" | "invite";
+            registration_mode: "open" | "invite" | "closed";
         };
         /** Body_auth_cookie_login_web_api_auth_login_post */
         Body_auth_cookie_login_web_api_auth_login_post: {

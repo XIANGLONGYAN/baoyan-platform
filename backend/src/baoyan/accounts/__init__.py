@@ -123,6 +123,8 @@ class Accounts:
                     raise exceptions.InvalidPasswordException(reason="密码长度需为 10 至 128 个字符。")
 
             async def create(self, user_create, safe=False, request=None):
+                if settings.registration_mode == "closed":
+                    raise HTTPException(403, "REGISTRATION_CLOSED")
                 if settings.registration_mode == "invite":
                     supplied = (user_create.invite_code or "").encode()
                     if not secrets.compare_digest(supplied, settings.invite_code.encode()):
@@ -142,6 +144,9 @@ class Accounts:
 
             async def on_after_forgot_password(self, user, token, request=None):
                 await deliver(settings, user.email, token, "reset")
+
+        # Operator-only CLI reuses the library's password hashing and reset flow.
+        self.manager_type = Manager
 
         async def get_manager(database=Depends(get_user_db)):
             yield Manager(database)

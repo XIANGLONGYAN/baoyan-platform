@@ -15,6 +15,8 @@ logger = logging.getLogger(__name__)
 
 async def deliver(settings: AccountSettings, email: str, token: str, kind: str):
     """Keep request responses generic, even if delivery fails; log no secrets or PII."""
+    if settings.mail_backend == "disabled":
+        return
     path = "verify-email" if kind == "verify" else "reset-password"
     purpose = "验证邮箱" if kind == "verify" else "重置密码"
     message = EmailMessage()
