@@ -59,6 +59,19 @@ uv run --project backend --extra api --extra model --frozen --env-file .env baoy
 
 初版的邀请码是运营者配置的共享内测码，发给需要试用的合作者。它不是逐人、单次、有有效期的邀请管理系统；如需撤回已注册用户的访问权限，不能仅更换邀请码。
 
+## 香港新机的当前连接方式（2026-10-29已验证）
+
+已复用阿里云官方[Workbench CLI](https://help.aliyun.com/zh/ecs/user-guide/use-workbench-cli-to-manage-ecs-instances)完成真实远程执行。工具由官方脚本下载并验证SHA256，安装在本机`/Users/yanxianglong/.local/bin/workbench`，版本1.0.4；阿里云CLI通过Homebrew安装，路径`/opt/homebrew/bin/aliyun`，版本3.3.14。阿里云CLI的yanluai-hk profile已完成[浏览器OAuth授权](https://help.aliyun.com/zh/cli/oauth-credentials)，Workbench的同名profile使用官方支持的AliyunCLI模式复用凭证，不额外创建或传递AccessKey。
+
+凭证只保存在本机`~/.aliyun/config.json`；Workbench配置`~/.workbench/config.json`只指向同名profile。两配置文件权限0600、目录0700，不输出或提交令牌。OAuth继承登录身份权限，账号授权本身不扩大项目任务的操作范围，不因此擅自修改其他资源。新机连接/实例元数据在忽略的`var/deployment/hong-kong.json`，远程盘点在`hong-kong-inventory-2026-10-29.json`。使用时始终显式传`-P yanluai-hk -r cn-hongkong`，不依赖其他账号的默认profile。例：
+
+```bash
+/Users/yanxianglong/.local/bin/workbench -P yanluai-hk -r cn-hongkong -o json list ecs
+/Users/yanxianglong/.local/bin/workbench -P yanluai-hk -r cn-hongkong -o json exec -i <香港实例ID> -c 'id -un'
+```
+
+实际核对：地域中国香港，规格ecs.e-c1m2.large（2核4GB），Ubuntu22.04.5 LTS、x86_64，系统Python3.10.12；根文件系统约39GiB、可用约34GiB；未安装uv/Node/npm/Docker/Nginx/Caddy，没有80/443/18080/18060监听，未部署研路应用。另以52字节合成文件核验上传/下载、SHA256一致，云机临时文件已删除，记录在忽略的var/deployment/workbench-transfer-check.json；这不是大型部署包吞吐测试。root命令成功不代表应用或小红书已可用。后续需准备Python3.12及应用环境，再部署网页/worker/MCP和公开入口。旧上海connection.json保持独立；此前SSH专用公钥尚未写入云机，Workbench已足够继续运维，不把密钥授权当必要前置。
+
 ## 当前已有服务器
 
 2026-10-24 用户已确认购买网站域名 `yanluai.cn`，并提供阿里云 ECS 购买完成截图：上海地域、Ubuntu 24.04 64 位、2 vCPU/2 GiB、40 GiB 系统盘、3 Mbps 公网带宽。2026-10-25 已通过用户授权的 SSH 登录核对环境，并完成回环监听的云端内测部署。先使用现有机器做受限内测，再依据浏览器采集的真实内存消耗决定容量；前端可以本机构建后部署静态产物。
