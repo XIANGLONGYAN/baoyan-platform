@@ -100,7 +100,11 @@ def main():
                                '--VersionId', policy['Policy']['DefaultVersion']])
         if policy_json(version['PolicyVersion']['PolicyDocument']) != permissions:
             raise ValueError('Existing deployment permissions differ; review before changing access')
-    call(cloud + ['ram', 'AttachPolicyToRole', '--PolicyType', 'Custom', '--PolicyName', POLICY, '--RoleName', ROLE])
+    try:
+        call(cloud + ['ram', 'AttachPolicyToRole', '--PolicyType', 'Custom', '--PolicyName', POLICY, '--RoleName', ROLE])
+    except RuntimeError as error:
+        if 'EntityAlreadyExists.Role.Policy' not in str(error):
+            raise
     values = {'YANLUAI_INSTANCE_ID': args.instance_id, 'YANLUAI_OIDC_PROVIDER_ARN': provider_arn,
               'YANLUAI_DEPLOY_ROLE_ARN': role_arn}
     for name, value in values.items():
