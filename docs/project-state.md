@@ -6,9 +6,11 @@
 
 截至 2026-10-29，先从以下结论恢复工作，不重做已完成的命名、域名购买或初始部署：
 
-**本轮停点（部署进行中）**：用户已接受分钟级自动发布。closed注册模式、disabled邮件（仅允许closed）、管理员私有一次性密码设置链接、发布包/原子切换/SQLite备份、GitHub Actions代码已完成；后端262项测试、前端API一致性/类型/构建通过。香港已启动网页/worker/Caddy与备份timer，域名根A记录及80/443已配置，https://yanluai.cn/health已真实返回200和f8b8855版本。首次发布因顶层代码目录权限过严失败，已修复线上目录并补充回归检查（6项部署检查通过），源码修正待提交与自动发布验证。待完成：真实CI发布、云端账号/隔离/备份恢复及浏览器验收、团队账号开通。用户已完成GitHub补充授权（当前token含workflow）；只收到本人登录邮箱，明细保存在忽略的var/deployment/team-members.json，不再要求重填，不向同事代发消息。
+**本轮停点（最后验收中）**：网站已通过https://yanluai.cn公开运行，关闭注册、停用邮件，用户本人内测账号已创建，一次性密码设置说明在忽略的var/deployment/team-access-2026-10-29.md，已给用户文件链接；密码由用户自行设置，不知道也不应推测其密码。用户又确认小红书当前不可用，已明确告知并完成前后端采集开关：香港XHS_COLLECTION_ENABLED=0，页面提示未启用，API拒绝新任务且不入队。当前线上版本9ccdb75，GitHub自动发布首次成功（run40835993412，约102秒），本地264项后端检查及前端API一致性/类型/构建通过。待完成：云端合成账号/资料隔离及重启持久化、备份恢复、浏览器桌面/窄屏验收；清理合成数据，最终同步文档/PR说明。不要把云端小红书/模型说成可用。
 
-本轮功能已提交本地1f29735/f8b8855，暂未推送，接续先查git status。发布工作流在.github/workflows/deploy.yml，临时跟随feat/frontend-workbench及main；PR2仍开放草稿，未替用户合并。阿里云OIDC角色与GitHub仓库变量已配置并验证可重复运行，不生成长期AccessKey，仅信任本仓库上述分支，Workbench执行权限限制目标香港实例。GitHub第一轮验证码已过期，第二轮2CE5已授权成功，不再让用户输入旧码。网站已能HTTPS访问，但自动发布及真实账号验收仍未完成，不将其等同于全部业务可用。
+代码已推送feat/frontend-workbench，PR2仍开放草稿，未替用户合并main。自动发布来自该分支（main待合并后生效），OIDC不创建长期AccessKey。已适配GitHub2026年7月后含owner/repo不可变ID的sub，保持精确仓库+分支限制；没有关闭不可变声明或放宽成通配。GitHub授权成功，token已含workflow，旧码均无须再输入。前两次CI失败为subject格式和Workbench目录已存在，均已修正，第三次CI完整成功。香港当前数据与原上海/本机独立，旧机未停机/退订。
+
+云端验收的私有辅助脚本在var/deployment/cloud-smoke.py，状态在cloud-smoke-state.json。它使用两个明确标为合成的临时账号，不触碰真实用户密码。prepare已完成重置链接单次使用、登录、资料隔离等断言，末尾匿名请求漏加浏览器头导致返回403而非预期401（测试调用问题），已补头；另已恢复同一对合成账号的状态，正在跑login-existing。Mac代理为SOCKS，测试用`uv run --project backend --extra api --extra model --frozen --with socksio python var/deployment/cloud-smoke.py ...`，无需修改应用运行依赖。后续先核对现有结果再做一次服务重启、after-publish（实际验证重启后会话/资料及采集禁用），最后清理这两个合成用户/会话/私有链接；真实用户开通链接和账号必须保留。辅助脚本有prepare/login-existing/after-publish模式，不能重新prepare消耗已使用的链接。
 
 **建议接续的第一项工作**：使用已验证的Workbench通道开始香港基础部署，先准备Python3.12与既有应用包，再落实仅已有账号登录、团队账号、HTTPS/域名、邮件及备份。Workbench路径`/Users/yanxianglong/.local/bin/workbench`，profile为yanluai-hk，地域cn-hongkong；底层复用`/opt/homebrew/bin/aliyun`的同名OAuth profile，无需用户另发密码/AccessKey或添加SSH公钥。连接/实例元数据在忽略的var/deployment/hong-kong.json，系统盘点在hong-kong-inventory-2026-10-29.json。旧connection.json仍属上海，不覆盖或误用。
 

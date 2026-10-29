@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowRight, ArrowUpRight, BookOpen, Check, Clock3, FileSearch, FileText, Layers3, RefreshCw, Search } from 'lucide-react';
-import { statusLabels, taskTitle, useTasks } from '../modules/xiaohongshu/api';
+import { statusLabels, taskTitle, useCapabilities, useTasks } from '../modules/xiaohongshu/api';
 import { formatDate } from '../shared/format';
 import { errorMessage } from '../shared/http';
 
@@ -21,17 +21,22 @@ function ResearchIllustration() {
 
 export default function HomePage() {
   const recent = useTasks(5);
+  const capabilities = useCapabilities();
+  const collectionReady = capabilities.data?.collection_enabled === true;
+  const capabilityStatus = capabilities.isPending ? '正在读取状态…' : capabilities.isError ? '状态暂不可用'
+    : collectionReady ? '1 项可使用' : '采集服务待启用';
   const date = new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric', weekday: 'long', timeZone: 'Asia/Shanghai' }).format(new Date());
   return <div className="home-page">
     <div className="welcome-heading"><div><h1>今天，想推进哪件事？</h1><p className="page-description">选择一个功能，把眼前的问题先解决。</p></div><time className="today-label">{date}</time></div>
     <section className="tools-section" aria-labelledby="tools-title">
-      <div className="section-heading"><h2 id="tools-title">可用功能</h2><span>1 项已接入</span></div>
+      <div className="section-heading"><h2 id="tools-title">已接入功能</h2><span>{capabilityStatus}</span></div>
       <div className="home-tool-grid">
         <article className="featured-tool">
           <div className="featured-copy"><div className="tool-identity"><span className="tool-symbol"><FileSearch size={25} strokeWidth={1.6} aria-hidden="true" /></span><span className="source-tag">小红书</span></div>
             <h3>信息调研</h3><p className="tool-description">找到有用的保研经验，<br />把每一条信息的出处留好。</p>
             <div className="tool-facts"><span><Search size={14} aria-hidden="true" />关键词搜索</span><span><BookOpen size={14} aria-hidden="true" />原文与出处</span><span><Layers3 size={14} aria-hidden="true" />历史记录</span></div>
-            <Link className="button button--primary enter-tool" to="/research">进入信息调研<ArrowRight size={17} aria-hidden="true" /></Link>
+            {capabilities.data?.collection_enabled === false && <p className="muted">功能页面可预览，搜索与采集尚未启用。</p>}
+            <Link className="button button--primary enter-tool" to="/research">{collectionReady ? '进入信息调研' : '查看调研页面'}<ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
           <ResearchIllustration />
         </article>
@@ -45,7 +50,7 @@ export default function HomePage() {
       {recent.isPending ? <div className="recent-empty" role="status"><Clock3 size={25} aria-hidden="true" /><p>正在读取调研记录…</p></div>
         : recent.isError ? <div className="recent-error" role="alert"><p>{errorMessage(recent.error)}</p><button type="button" className="button button--secondary" onClick={() => recent.refetch()}><RefreshCw size={15} aria-hidden="true" />重新连接</button></div>
           : recent.data?.length ? <ul className="recent-list">{recent.data.map(task => <li key={task.id}><Link to={`/research/${encodeURIComponent(task.id)}`}><span className="recent-icon"><FileText size={19} aria-hidden="true" /></span><span className="recent-info"><strong>{taskTitle(task)}</strong><span>{task.request.mode === 'research' ? '智能调研' : '关键词采集'}<time>{formatDate(task.created_at)}</time></span></span><span className="status-badge" data-status={task.status}>{statusLabels[task.status]}</span><ArrowUpRight className="recent-arrow" size={17} aria-hidden="true" /></Link></li>)}</ul>
-            : <div className="recent-empty"><span className="empty-document"><FileText size={24} strokeWidth={1.5} aria-hidden="true" /></span><div><h3>还没有调研记录</h3><p>开始一次资料查询，进度和结果会保留在这里。</p></div><Link className="text-link" to="/research">开始第一次调研<ArrowRight size={15} aria-hidden="true" /></Link></div>}
+            : <div className="recent-empty"><span className="empty-document"><FileText size={24} strokeWidth={1.5} aria-hidden="true" /></span><div><h3>还没有调研记录</h3><p>{collectionReady ? '开始一次资料查询，进度和结果会保留在这里。' : '接通采集服务后，进度和结果会保留在这里。'}</p></div><Link className="text-link" to="/research">{collectionReady ? '开始第一次调研' : '查看调研页面'}<ArrowRight size={15} aria-hidden="true" /></Link></div>}
     </section>
   </div>;
 }

@@ -57,7 +57,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
     <Dialog open={blocker.state === 'blocked'} onClose={() => { if (blocker.state === 'blocked') blocker.reset(); }} title="个人资料尚未保存">
       <p className="account-description">离开后，这次未保存的修改会丢失。</p><div className="account-dialog-actions"><button className="button button--secondary" type="button" onClick={() => { if (blocker.state === 'blocked') blocker.reset(); }}>继续编辑</button><button className="button button--primary" type="button" onClick={() => { if (blocker.state === 'blocked') blocker.proceed(); }}>放弃修改并离开</button></div>
     </Dialog>
-    <section className="profile-account" aria-labelledby="account-heading"><div className="profile-avatar"><UserRound size={24} aria-hidden="true" /></div><div><h2 id="account-heading">登录账号</h2><p>{auth.user?.email}</p><span><Check size={13} aria-hidden="true" />邮箱已验证</span></div><button className="button button--secondary" type="button" disabled={pending} onClick={() => void signOut()}><LogOut size={15} aria-hidden="true" />退出登录</button></section>
+    <section className="profile-account" aria-labelledby="account-heading"><div className="profile-avatar"><UserRound size={24} aria-hidden="true" /></div><div><h2 id="account-heading">登录账号</h2><p>{auth.user?.email}</p><span><Check size={13} aria-hidden="true" />账号已启用</span></div><button className="button button--secondary" type="button" disabled={pending} onClick={() => void signOut()}><LogOut size={15} aria-hidden="true" />退出登录</button></section>
     <form className="profile-form account-form" onSubmit={submit} ref={formRef}>
       <div className="profile-section-heading"><h2>基本资料</h2><p>称呼用于识别你的账号。其他内容可以按准备进度逐步补充。</p></div>
       <fieldset disabled={pending}>
