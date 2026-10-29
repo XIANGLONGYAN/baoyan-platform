@@ -47,6 +47,18 @@ def issuer_fingerprint():
     return hashlib.sha1(ssl.PEM_cert_to_DER_cert(certificates[-1])).hexdigest()
 
 
+def oidc_subject_prefix(repository, settings):
+    if settings.get('use_default') is not True:
+        raise ValueError('Custom GitHub OIDC subjects require an explicit trust-policy review')
+    if settings.get('use_immutable_subject'):
+        expected = f"repo:{repository['owner']['login']}@{repository['owner']['id']}/{repository['name']}@{repository['id']}"
+    else:
+        expected = 'repo:' + repository['full_name']
+    if settings.get('sub_claim_prefix', expected) != expected:
+        raise ValueError('GitHub OIDC subject does not match this repository identity')
+    return expected
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--profile', default='yanluai-hk')
@@ -56,9 +68,12 @@ def main():
     args = p.parse_args()
     cloud = ['aliyun', '--profile', args.profile]
     account = call(cloud + ['sts', 'GetCallerIdentity'])['AccountId']
-    repo = call(['gh', 'api', 'repos/' + args.repository])['full_name']
+    repository = call(['gh', 'api', 'repos/' + args.repository])
+    repo = repository['full_name']
     if repo != args.repository:
         raise ValueError('Repository identity must match its canonical name')
+    subject_settings = call(['gh', 'api', f'repos/{repo}/actions/oidc/customization/sub'])
+    subject_prefix = oidc_subject_prefix(repository, subject_settings)
     instance_arn = f'acs:ecs:{args.region}:{account}:instance/{args.instance_id}'
     provider = call(cloud + ['ims', 'GetOIDCProvider', '--OIDCProviderName', PROVIDER], missing=True)
     if provider is None:
@@ -74,7 +89,7 @@ def main():
         'Effect': 'Allow', 'Action': 'sts:AssumeRole', 'Principal': {'Federated': [provider_arn]},
         'Condition': {'StringEquals': {
             'oidc:iss': ISSUER, 'oidc:aud': AUDIENCE,
-            'oidc:sub': [f'repo:{repo}:ref:refs/heads/main', f'repo:{repo}:ref:refs/heads/feat/frontend-workbench'],
+            'oidc:sub': [f'{subject_prefix}:ref:refs/heads/main', f'{subject_prefix}:ref:refs/heads/feat/frontend-workbench'],
         }},
     }]}
     role = call(cloud + ['ram', 'GetRole', '--RoleName', ROLE], missing=True)
@@ -82,8 +97,20 @@ def main():
         role = call(cloud + ['ram', 'CreateRole', '--RoleName', ROLE, '--MaxSessionDuration', '3600',
                       '--Description', 'Yanlu AI GitHub Actions deployment to one Hong Kong instance',
                       '--AssumeRolePolicyDocument', json.dumps(trust)])
-    if policy_json(role['Role']['AssumeRolePolicyDocument']) != trust:
-        raise ValueError('Existing role trust differs; review it before changing access')
+    existing_trust = policy_json(role['Role']['AssumeRolePolicyDocument'])
+    if existing_trust != trust:
+        legacy = json.loads(json.dumps(trust))
+        legacy['Statement'][0]['Condition']['StringEquals']['oidc:sub'] = [
+            f'repo:{repo}:ref:refs/heads/main', f'repo:{repo}:ref:refs/heads/feat/frontend-workbench']
+        if existing_trust != legacy or not subject_settings.get('use_immutable_subject'):
+            raise ValueError('Existing role trust differs; review it before changing access')
+        # Upgrade only this tool's exact former policy, preserving GitHub's
+        # immutable owner/repository IDs instead of weakening GitHub settings.
+        call(cloud + ['ram', 'UpdateRole', '--RoleName', ROLE,
+                      '--NewAssumeRolePolicyDocument', json.dumps(trust)])
+        verified = call(cloud + ['ram', 'GetRole', '--RoleName', ROLE])
+        if policy_json(verified['Role']['AssumeRolePolicyDocument']) != trust:
+            raise ValueError('Updated role trust did not match the expected repository identity')
     role_arn = role['Role']['Arn']
     permissions = {'Version': '1', 'Statement': [
         {'Effect': 'Allow', 'Action': ['ecs:DescribeInstances', 'ecs:DescribeCloudAssistantStatus'], 'Resource': '*'},

@@ -14,7 +14,23 @@ import pytest
 spec = importlib.util.spec_from_file_location('yanluai_deploy', Path(__file__).resolve().parents[2] / 'scripts/deploy.py')
 deploy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(deploy)
+ci_spec = importlib.util.spec_from_file_location('yanluai_ci', Path(__file__).resolve().parents[2] / 'scripts/configure_ci.py')
+ci = importlib.util.module_from_spec(ci_spec)
+ci_spec.loader.exec_module(ci)
 REVISION = 'a' * 40
+
+
+def test_oidc_uses_repository_and_owner_ids_for_new_github_subjects():
+    repository = {'full_name': 'owner/project', 'name': 'project', 'id': 22,
+                  'owner': {'login': 'owner', 'id': 11}}
+    assert ci.oidc_subject_prefix(repository, {'use_default': True, 'use_immutable_subject': True,
+        'sub_claim_prefix': 'repo:owner@11/project@22'}) == 'repo:owner@11/project@22'
+    assert ci.oidc_subject_prefix(repository, {'use_default': True}) == 'repo:owner/project'
+    with pytest.raises(ValueError):
+        ci.oidc_subject_prefix(repository, {'use_default': False})
+    with pytest.raises(ValueError):
+        ci.oidc_subject_prefix(repository, {'use_default': True, 'use_immutable_subject': True,
+                                          'sub_claim_prefix': 'repo:other@11/project@22'})
 
 
 @pytest.mark.parametrize('name,kind', [('../outside', tarfile.REGTYPE), ('/outside', tarfile.REGTYPE),
