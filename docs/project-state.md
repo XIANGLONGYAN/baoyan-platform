@@ -8,7 +8,11 @@
 
 整理前main为b44e897，工作台分支c84bf80领先43个提交且无分叉，PR #2当时是可无冲突合并的开放草稿。最新Actions run40842264215成功，公开健康接口实际返回c84bf80。旧小红书分支已合并，本机三个账号分支的独有提交均有等价补丁进入工作台，不能误当作尚未集成的新工作。分支清单和协作方式见[CONTRIBUTING](../CONTRIBUTING.md)。
 
-用户已明确确认“合并到main，统一发布入口”。本轮正在将PR检查和main发布分为独立job，PR无云端凭证；先验证PR检查，再合并PR #2并验收main发布。完成情况以实时Git/Actions为准，不因用户批准就将尚未执行的步骤报告为完成。没有替同事提交或联系同事。
+用户已明确确认“合并到main，统一发布入口”。[PR #2](https://github.com/XIANGLONGYAN/baoyan-platform/pull/2)已合并，主分支整合提交为2bad185b66f5eca23189fe820fee9444743254a7。本机已切换并同步main。两个远端旧分支和五个本机旧分支已清理；普通合并分支核对祖先关系，三个账号分支核对全部补丁等价，清理前已验证私有Git bundle备份。没有改写main历史、替同事提交或联系同事。
+
+工作流已分verify/publish，功能PR只有检查权限，发布只允许本仓库main。[PR检查run41274484562](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/41274484562)成功、publish明确跳过；主分支[run41274608329](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/41274608329)的verify与publish均成功，264项后端检查和前端API一致性/类型/构建通过，实际构建包传递及云端发布通过。公开HTTPS和服务器current均为2bad185，发布前后账号记录摘要一致，仍保留1个真实账号；数据库完整性、网页/worker/Caddy/备份timer全部正常，closed/disabled/采集关闭配置保留。actionlint1.7.12及文档链接/差异检查通过。
+
+GitHub默认分支和本机当前分支都是main，整理后远端与本机均只保留main。后续创建短期功能分支，经PR检查再合并main发布；同事代码以后从本机提交分支/PR接入，不需要重开仓库。最后的状态记录为顶层文档变更，不重新发布应用；健康接口revision表示最后部署的代码版本，可能与仅多了文档的Git HEAD不同。
 
 ## 上下文恢复检查点
 
@@ -16,7 +20,7 @@
 
 **小红书搜索采集与智能调研暂不可用。** 模块代码、Skill、页面、API和worker存在，但香港未部署/登录MCP浏览器，模型API未配置；服务器显式设置 `XHS_COLLECTION_ENABLED=0`。首页与调研页均提示待启用，提交新任务返回503且不入队，历史读取保留。网页上线、worker运行、模型配置格式有效都不能证明真实调研闭环已通过。
 
-GitHub自动发布已经实际成功：首次[run40835993412](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/40835993412)约102秒；随后[run40839113594](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/40839113594)发布2382e50成功。此前开发分支为feat/frontend-workbench。用户已批准通过[PR #2](https://github.com/XIANGLONGYAN/baoyan-platform/pull/2)整合到main，发布工作流正在收敛到main；实际整合与发布结果以本页本轮记录为准。恢复时查询Git、Actions和 `/health` 的实际revision，不把文档中的版本当作永久当前值。
+GitHub自动发布已经实际成功：首次[run40835993412](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/40835993412)约102秒；随后[run40839113594](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/40839113594)发布2382e50成功。2026-11-01已通过[PR #2](https://github.com/XIANGLONGYAN/baoyan-platform/pull/2)整合到main，原feat/frontend-workbench已清理。后续从main建立功能分支，PR检查通过后合并main发布；实际发布结果以本页本轮记录为准。恢复时查询Git、Actions和 `/health` 的实际revision，不把文档中的版本当作永久当前值。
 
 ## 已完成与验证边界
 
@@ -35,10 +39,11 @@ GitHub自动发布已经实际成功：首次[run40835993412](https://github.com
 3. 依据真实样本评估新闻传播、法学、社会学等信息质量；图片OCR、持续订阅、逐用户小红书绑定尚未实现。
 4. 继续小范围内测，补异地备份和实际网络/资源监测；开放注册、SMTP、组织权限、付费及新模块另行按需求实现。本次用户已明确授权合并PR #2与收敛main发布，后续功能仍按PR流程。
 
-用户最新确认小红书线上不可用，已说明缺少云端采集器/登录与模型连接；没有据此擅自启用功能或声称可用。
+2026-10-29用户确认小红书线上不可用，已说明缺少云端采集器/登录与模型连接；没有据此擅自启用功能或声称可用。
 
 ## 仓库与代码入口
 
+- 协作基线为main，当前本机也在main；已合并的PR #2保留完整集成记录。
 - 私有仓库：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-platform)。本地 `/Users/yanxianglong/Desktop/保研agent/baoyan-platform`，上一级不是Git仓库。
 - 前端 `frontend/src/app/`、`modules/accounts/`、`modules/xiaohongshu/`；后端 `backend/src/baoyan/web.py`、`accounts/`、`modules/xiaohongshu/`。
 - 模块按业务功能聚合connector、流程、Skill、API和存储，不固定七模块，不要求模块与Agent一一对应。普通表单可直接用代码，不预建大型Agent平台。
@@ -61,9 +66,12 @@ GitHub自动发布已经实际成功：首次[run40835993412](https://github.com
 
 连接不需要用户另发密码或AccessKey，也不必再添加SSH公钥。Workbench路径 `/Users/yanxianglong/.local/bin/workbench`，阿里云CLI `/opt/homebrew/bin/aliyun`。两者显式选择同名profile，OAuth仅留在本机私有凭证文件，不输出、不上传到GitHub。
 
-GitHub采用OIDC短期凭证，经Workbench上传发布。角色限制精确仓库/内测分支/main与本项目实例；适配含owner/repo不可变ID的GitHub subject。已有workflow权限授权完成，旧设备码无需输入。发布前备份、失败切回原代码；不覆盖数据库，schema变化另做迁移。发布会重启服务，不能声称零停机。
+GitHub采用OIDC短期凭证，经Workbench上传发布。云端角色限制精确仓库/main/历史内测分支与本项目实例；GitHub发布job只允许本仓库main，PR无id-token权限；适配含owner/repo不可变ID的GitHub subject。已有workflow权限授权完成，旧设备码无需输入。发布前备份、失败切回原代码；不覆盖数据库，schema变化另做迁移。发布会重启服务，不能声称零停机。
 
 ## 私有记录与恢复注意
+
+- `var/repository-backups/2026-11-01-before-main-merge.bundle`：清理前的Git可恢复备份，已verify；同目录JSON记录原引用，`var/deployment/repository-branch-cleanup-2026-11-01.json`记录清理清单。只备份Git版本，不包含忽略的用户数据与配置。
+- `var/deployment/repository-integrity-before/after-2026-11-01.json`：本轮发布前后账号记录摘要与服务状态，私有保存，不打印真实资料或密码字段。`repository-final-check-2026-11-01.json`记录公开版本、PR合并和远端分支结果。
 
 - `var/deployment/hong-kong.json`：当前香港连接/实例元数据；`hong-kong-inventory-2026-10-29.json`：首次盘点。
 - `team-members.json`：真实开通账号元数据；`team-access-2026-10-29.md`：本人私有登录说明。首次链接已使用/到期，正常登录用用户自行设置的密码。

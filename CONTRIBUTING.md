@@ -17,6 +17,8 @@
 
 当时主仓库最新推送仍为10月29日；[最新发布检查](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/40842264215)通过，公开 `/health` 返回c84bf80。上述结果是有日期的记录，后续以实时Git与Actions为准。用户已表示同事可能尚未推送，本次整理不等待这部分。
 
+整理结果：PR #2已合并到main，两个远端旧分支和五个本机旧分支在核对集成关系、验证Git bundle备份后清理。代码历史保留，后续统一从main建立功能分支；实际发布验收见project-state。
+
 ## 提交一个功能
 
 一个功能使用一个短期分支和一个PR，代码、必要验证、模块说明放在同一次改动中。用户已确认将完整版本通过PR #2收进main，统一后续协作与发布入口；当前整合结果见该PR和project-state。

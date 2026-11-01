@@ -15,3 +15,5 @@
 2026-10-29 随后[run40839113594](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/40839113594)发布2382e50成功；发布前的登录会话和个人资料在发布后仍有效。小红书采集在香港显式关闭，不因worker运行或CI成功自动启用。
 
 PR触发、job条件及并发配置参考[GitHub事件说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)、[job条件](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions)和[并发规则](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)。实际合并与发布验收见项目状态，不把流程文件存在当作运行成功。
+
+2026-11-01 main流程实际验收完成：[PR检查](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/41274484562)成功且publish跳过；[main检查与发布](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/41274608329)均成功，公开HTTPS返回整合提交2bad185。发布前后的账号记录摘要一致，实际服务与备份timer正常。PR #2已合并，旧已集成分支已备份清理。
