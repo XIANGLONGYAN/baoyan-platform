@@ -21,7 +21,7 @@ uv run --project backend --extra api --extra model --frozen pytest
 uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-web serve
 ```
 
-该入口默认 `http://127.0.0.1:18080`，前端需预先构建。开发模式的邮箱验证/重置链接写入私有本地邮件；生产模式必须使用 HTTPS、SMTP 和邀请注册，详见[账号与部署指南](../docs/accounts-and-deployment.md)。账号工厂构造不写文件，应用 lifespan 初始化数据库；初版 schema v1，未知数据库版本拒绝自动覆盖。
+该入口默认 `http://127.0.0.1:18080`，前端需预先构建。开发模式的邮箱验证/重置链接写入私有本地邮件；生产模式使用固定HTTPS和显式密钥；closed内测可停用邮件，由管理员开通账号，invite注册需SMTP和邀请码，详见[账号与部署指南](../docs/accounts-and-deployment.md)。账号工厂构造不写文件，应用 lifespan 初始化数据库；初版 schema v1，未知数据库版本拒绝自动覆盖。
 
 实际查询还需要独立后台进程与 MCP：
 
@@ -29,7 +29,7 @@ uv run --project backend --extra api --extra model --frozen --env-file .env baoy
 uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-worker
 ```
 
-详细启动见[前端 README](../frontend/README.md)。没有 worker 的任务会等待；模型配置缺失时只能执行无总结的关键词采集。
+详细启动见[前端 README](../frontend/README.md)。采集启用但没有worker的任务会等待；缺少模型时仅允许无总结的关键词采集。当前香港配置XHS_COLLECTION_ENABLED=0，关键词采集和智能调研均禁用，不能把worker运行视为小红书已接通。
 
 原本的单操作者脚本 API 仍可独立启动，与网页共用任务库：
 

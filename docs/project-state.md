@@ -6,9 +6,9 @@
 
 已fetch并核对主仓库全部远端分支、全部PR及可见派生仓库。主仓库最新推送仍是10月29日c84bf80，没有看到同事新增提交；stephenguo30派生仓库只有初始框架。用户表示可能仍留在同事本机，这部分暂不等待，不因远端未见代码就认定同事未开发。
 
-整理前main为b44e897，工作台分支c84bf80领先43个提交且无分叉，PR #2仍是可无冲突合并的开放草稿。最新Actions run40842264215成功，公开健康接口实际返回c84bf80。旧小红书分支已合并，本机三个账号分支的独有提交均有等价补丁进入工作台，不能误当作尚未集成的新工作。分支清单和协作方式见[CONTRIBUTING](../CONTRIBUTING.md)。
+整理前main为b44e897，工作台分支c84bf80领先43个提交且无分叉，PR #2当时是可无冲突合并的开放草稿。最新Actions run40842264215成功，公开健康接口实际返回c84bf80。旧小红书分支已合并，本机三个账号分支的独有提交均有等价补丁进入工作台，不能误当作尚未集成的新工作。分支清单和协作方式见[CONTRIBUTING](../CONTRIBUTING.md)。
 
-已向用户确认是否合并PR #2并将发布入口统一为main；答复前保持原分支和发布方式，不替同事提交或联系同事。本轮未运行应用测试，最近已有代码检查来自10月29日成功流水线；仅整理文档时检查引用与差异。
+用户已明确确认“合并到main，统一发布入口”。本轮正在将PR检查和main发布分为独立job，PR无云端凭证；先验证PR检查，再合并PR #2并验收main发布。完成情况以实时Git/Actions为准，不因用户批准就将尚未执行的步骤报告为完成。没有替同事提交或联系同事。
 
 ## 上下文恢复检查点
 
@@ -16,7 +16,7 @@
 
 **小红书搜索采集与智能调研暂不可用。** 模块代码、Skill、页面、API和worker存在，但香港未部署/登录MCP浏览器，模型API未配置；服务器显式设置 `XHS_COLLECTION_ENABLED=0`。首页与调研页均提示待启用，提交新任务返回503且不入队，历史读取保留。网页上线、worker运行、模型配置格式有效都不能证明真实调研闭环已通过。
 
-GitHub自动发布已经实际成功：首次[run40835993412](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/40835993412)约102秒；随后[run40839113594](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/40839113594)发布2382e50成功。当前开发分支 `feat/frontend-workbench`，[PR #2](https://github.com/XIANGLONGYAN/baoyan-platform/pull/2)仍为开放草稿，未合并main。自动发布跟随该内测分支；合并main后主分支也生效。恢复时查询Git、Actions和 `/health` 的实际revision，不把文档中的版本当作永久当前值。
+GitHub自动发布已经实际成功：首次[run40835993412](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/40835993412)约102秒；随后[run40839113594](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/40839113594)发布2382e50成功。此前开发分支为feat/frontend-workbench。用户已批准通过[PR #2](https://github.com/XIANGLONGYAN/baoyan-platform/pull/2)整合到main，发布工作流正在收敛到main；实际整合与发布结果以本页本轮记录为准。恢复时查询Git、Actions和 `/health` 的实际revision，不把文档中的版本当作永久当前值。
 
 ## 已完成与验证边界
 
@@ -33,7 +33,7 @@ GitHub自动发布已经实际成功：首次[run40835993412](https://github.com
 1. 在香港部署已锁定的MCP与浏览器，配置为后台服务，扫码登录运营者小红书账号，以实际登录检查为准。先少量验证不调用模型的关键词搜索、正文读取、来源与失败处理。
 2. 配置服务端模型API地址、模型ID和密钥，执行小规模网页→任务→worker→MCP→模型→带出处回答的真实验收；通过后才启用采集开关。需要扫码时由用户本人操作，密钥不发聊天、不进Git。
 3. 依据真实样本评估新闻传播、法学、社会学等信息质量；图片OCR、持续订阅、逐用户小红书绑定尚未实现。
-4. 继续小范围内测，补异地备份和实际网络/资源监测；开放注册、SMTP、组织权限、付费及新模块另行按需求实现。PR合并main需按用户后续意图处理，不自动合并。
+4. 继续小范围内测，补异地备份和实际网络/资源监测；开放注册、SMTP、组织权限、付费及新模块另行按需求实现。本次用户已明确授权合并PR #2与收敛main发布，后续功能仍按PR流程。
 
 用户最新确认小红书线上不可用，已说明缺少云端采集器/登录与模型连接；没有据此擅自启用功能或声称可用。
 
