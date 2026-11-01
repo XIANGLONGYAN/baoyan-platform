@@ -1,0 +1,339 @@
+"""Authenticated browser application; internal service-token API is a separate entrypoint."""
+
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict, deque
+from collections.abc import Callable
+from contextlib import asynccontextmanager
+import hashlib
+import ipaddress
+import json
+from pathlib import Path
+import re
+import time
+from urllib.parse import parse_qs, urlsplit
+
+from fastapi import Depends, FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse, Response
+
+from baoyan.accounts import Accounts, AccountSettings
+from baoyan.modules.xiaohongshu.api import create_router
+from baoyan.paths import PROJECT_ROOT
+from baoyan.modules.xiaohongshu.settings import Settings
+from baoyan.modules.xiaohongshu.store import TaskStore
+
+MAX_BODY_BYTES = 65_536
+DEFAULT_DEV_ORIGIN = "http://127.0.0.1:5173"
+SAFE_HEADERS = {"content-type", "idempotency-key", "x-workspace-client"}
+
+
+def _loopback(host: str) -> bool:
+    if host.lower() == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+def _origin(value: str) -> tuple[str, str, int] | None:
+    try:
+        parsed = urlsplit(value)
+        host = parsed.hostname
+        if (parsed.scheme not in {"http", "https"} or not host
+            or parsed.username is not None or parsed.password is not None
+            or parsed.path or parsed.query or parsed.fragment):
+            return None
+        return parsed.scheme, host.lower(), parsed.port or (443 if parsed.scheme == "https" else 80)
+    except ValueError:
+        return None
+
+
+def _error(status: int, code: str, message: str, headers: dict | None = None) -> JSONResponse:
+    return JSONResponse(status_code=status, content={"detail": {"code": code, "message": message}},
+                        headers={"Cache-Control": "no-store", **(headers or {})})
+
+
+class AuthRateLimiter:
+    """Bounded per-process abuse protection for the single-process pilot server.
+
+    Uses socket peers only (never untrusted forwarding headers). Behind a reverse
+    proxy the peer budget is shared; normalized email limits still apply separately.
+    """
+    def __init__(self):
+        self.events: dict[str, deque] = defaultdict(deque)
+
+    def allow(self, peer: str, path: str, body: bytes, content_type: str) -> bool:
+        now, window = time.monotonic(), 300
+        for key in list(self.events):
+            if not self.events[key] or self.events[key][-1] <= now - window:
+                del self.events[key]
+        keys = [(f"peer:{peer}", 100)]
+        if path.rsplit("/", 1)[-1] in {"login", "register", "forgot-password", "request-verify-token"}:
+            try:
+                if content_type == "application/x-www-form-urlencoded":
+                    values = parse_qs(body.decode("utf-8"))
+                    email = values.get("username", [""])[-1]
+                else:
+                    value = json.loads(body)
+                    email = value.get("email", "") if isinstance(value, dict) else ""
+                if isinstance(email, str) and email:
+                    digest = hashlib.sha256(email.strip().casefold().encode()).hexdigest()
+                    keys.append((f"account:{path}:{digest}", 10))
+            except (UnicodeError, ValueError):
+                pass
+        if len(self.events) > 5000:
+            return False
+        for key, limit in keys:
+            queue = self.events[key]
+            while queue and queue[0] <= now - window:
+                queue.popleft()
+            if len(queue) >= limit:
+                return False
+        for key, _ in keys:
+            self.events[key].append(now)
+        return True
+
+
+class BrowserBoundary:
+    """Validate browser origins, bound request bodies, and never cache private responses."""
+    def __init__(self, app, *, public_origin: str, dev_origin: str | None, development: bool):
+        self.app = app
+        self.public = _origin(public_origin)
+        self.dev = _origin(dev_origin) if dev_origin else None
+        self.development = development
+        self.limiter = AuthRateLimiter()
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        request = Request(scope, receive=receive)
+        peer = request.client.host if request.client else ""
+        host_headers = request.headers.getlist("host")
+        # TLS may terminate at a reverse proxy. Match authority to configured URL,
+        # not request/forwarded headers; only the configured HTTPS origin can write.
+        current = _origin(f"{self.public[0]}://{host_headers[0]}") if len(host_headers) == 1 else None
+        if current != self.public or (self.development and not _loopback(peer)):
+            return await _error(403, "HOST_REJECTED", "请从配置的工作台地址打开。")(scope, receive, send)
+        api = scope["path"].startswith("/web-api/")
+        origins = request.headers.getlist("origin")
+        origin = _origin(origins[0]) if len(origins) == 1 else None
+        cors = {}
+        body = b""
+        if api:
+            if (origins and (origin is None or origin not in (self.public, self.dev))) or len(origins) > 1:
+                return await _error(403, "ORIGIN_REJECTED", "页面来源不受支持。")(scope, receive, send)
+            if request.headers.get("sec-fetch-site") not in {None, "same-origin", "same-site", "none"}:
+                return await _error(403, "ORIGIN_REJECTED", "页面来源不受支持。")(scope, receive, send)
+            if origin:
+                cors = {"Access-Control-Allow-Origin": origins[0], "Access-Control-Allow-Credentials": "true", "Vary": "Origin"}
+            if request.method == "OPTIONS":
+                requested_headers = {v.strip().lower() for v in request.headers.get("access-control-request-headers", "").split(",") if v.strip()}
+                if (not origin or request.headers.get("access-control-request-method") not in {"GET", "POST", "PATCH"}
+                    or "x-workspace-client" not in requested_headers or not requested_headers <= SAFE_HEADERS):
+                    return await _error(403, "PREFLIGHT_REJECTED", "页面请求不受支持。")(scope, receive, send)
+                return await Response(status_code=204, headers={**cors, "Cache-Control": "no-store",
+                    "Access-Control-Allow-Methods": "GET, POST, PATCH",
+                    "Access-Control-Allow-Headers": ", ".join(sorted(SAFE_HEADERS))})(scope, receive, send)
+            if request.headers.getlist("x-workspace-client") != ["web"]:
+                return await _error(403, "BROWSER_HEADER_REQUIRED", "请使用工作台页面访问。")(scope, receive, send)
+            if request.method not in {"GET", "HEAD"} and origin is None:
+                return await _error(403, "ORIGIN_REQUIRED", "页面操作需要有效的来源。")(scope, receive, send)
+            lengths = request.headers.getlist("content-length")
+            if lengths:
+                try:
+                    size = int(lengths[0])
+                except ValueError:
+                    size = -1
+                if len(lengths) != 1 or size < 0:
+                    return await _error(400, "INVALID_BODY", "请求格式无效。")(scope, receive, send)
+                if size > MAX_BODY_BYTES:
+                    return await _error(413, "BODY_TOO_LARGE", "请求内容过长。")(scope, receive, send)
+            chunks = bytearray()
+            async for chunk in request.stream():
+                if len(chunks) + len(chunk) > MAX_BODY_BYTES:
+                    return await _error(413, "BODY_TOO_LARGE", "请求内容过长。")(scope, receive, send)
+                chunks.extend(chunk)
+            body = bytes(chunks)
+            content_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+            allowed_types = {"application/x-www-form-urlencoded"} if scope["path"] == "/web-api/auth/login" else {"application/json"}
+            if body and content_type not in allowed_types:
+                return await _error(415, "INVALID_CONTENT_TYPE", "请求格式不受支持。")(scope, receive, send)
+            if scope["path"] == "/web-api/auth/login":
+                try:
+                    fields = parse_qs(body.decode("utf-8"), keep_blank_values=True)
+                    if any(len(values) != 1 for values in fields.values()):
+                        raise ValueError("duplicate form fields")
+                except (ValueError, UnicodeError):
+                    return await _error(400, "INVALID_BODY", "登录表单格式无效。")(scope, receive, send)
+            query = list(request.query_params.multi_items())
+            if query and not (scope["path"] == "/web-api/xhs/tasks" and request.method == "GET"
+                              and len(query) == 1 and query[0][0] == "limit"):
+                return await _error(422, "INVALID_QUERY", "查询参数不受支持。")(scope, receive, send)
+            if scope["path"].startswith("/web-api/auth/") and request.method == "POST":
+                if not self.limiter.allow(peer, scope["path"], body, content_type):
+                    return await _error(429, "RATE_LIMITED", "操作较频繁，请稍后再试。", {"Retry-After": "300"})(scope, receive, send)
+        consumed, started = False, False
+
+        async def replay_body():
+            nonlocal consumed
+            if api and not consumed:
+                consumed = True
+                return {"type": "http.request", "body": body, "more_body": False}
+            return await receive()
+
+        async def guarded_send(message):
+            nonlocal started
+            if message["type"] == "http.response.start":
+                started = True
+                headers = list(message.get("headers", []))
+                extra = {"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "same-origin", **cors}
+                if api:
+                    extra["Cache-Control"] = "no-store"
+                if not self.development:
+                    extra["Strict-Transport-Security"] = "max-age=31536000"
+                replaced = {k.lower().encode() for k in extra}
+                headers = [(k, v) for k, v in headers if k.lower() not in replaced]
+                headers.extend((k.lower().encode(), v.encode()) for k, v in extra.items())
+                message = {**message, "headers": headers}
+            await send(message)
+        try:
+            await self.app(scope, replay_body, guarded_send)
+        except Exception:
+            if started:
+                raise
+            await _error(500, "INTERNAL_ERROR", "服务处理失败，请稍后重试。")(scope, receive, guarded_send)
+
+
+def create_web_app(
+    settings: Settings | None = None,
+    *,
+    account_settings: AccountSettings | None = None,
+    store: TaskStore | None = None,
+    enqueue: Callable[[str], object] | None = None,
+    frontend_dir: Path | None = None,
+    dev_origin: str | None = None,
+) -> FastAPI:
+    settings = settings or Settings.from_env()
+    account_settings = account_settings or AccountSettings.from_env()
+    development = account_settings.environment == "development"
+    allowed_dev = _origin(dev_origin) if dev_origin else None
+    if dev_origin and (not development or allowed_dev is None or not _loopback(allowed_dev[1])):
+        raise ValueError("开发页面地址必须是完整的本机 HTTP 或 HTTPS origin，仅开发模式可用。")
+    if _origin(account_settings.public_origin) is None:
+        raise ValueError("工作台地址配置无效。")
+    store = store or TaskStore(settings.database)
+    if enqueue is None:
+        from baoyan.modules.xiaohongshu.queue import build_queue
+        _, enqueue = build_queue(settings)
+    accounts = Accounts(account_settings)
+
+    @asynccontextmanager
+    async def lifespan(app):
+        await accounts.init()
+        try:
+            yield
+        finally:
+            await accounts.close()
+
+    app = FastAPI(title="保研工作台 API", version="0.2.0", lifespan=lifespan)
+    app.state.store = store
+    app.state.accounts = accounts
+    app.add_middleware(BrowserBoundary, public_origin=account_settings.public_origin,
+                       dev_origin=dev_origin, development=development)
+    app.include_router(accounts.router)
+
+    async def owner(user=Depends(accounts.current_user)) -> str:
+        return str(user.id)
+
+    app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
+                                     max_active_per_owner=2, max_active_total=20,
+                                     collection_enabled=settings.collection_enabled))
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(_request, exc):
+        return JSONResponse(status_code=422, content={"detail": [
+            {"loc": list(error["loc"]), "type": error["type"], "msg": error["msg"]}
+            for error in exc.errors()
+        ]})
+
+    @app.get("/health", tags=["service"])
+    def health():
+        try:
+            revision = json.loads((PROJECT_ROOT / "release.json").read_text())["revision"]
+            if not re.fullmatch(r"[0-9a-f]{40}", revision):
+                revision = "development"
+        except (OSError, ValueError, KeyError, TypeError):
+            revision = "development"
+        return {"status": "ok", "version": "0.2.0", "scope": "api_process_only", "revision": revision}
+
+    frontend = (frontend_dir or PROJECT_ROOT / "frontend/dist").resolve()
+
+    def spa():
+        index = (frontend / "index.html").resolve()
+        if not index.is_relative_to(frontend) or not index.is_file():
+            return _error(503, "FRONTEND_NOT_BUILT", "网页尚未构建，请在 frontend 目录运行 npm run build。")
+        return FileResponse(index, headers={"Cache-Control": "no-cache"})
+
+    @app.get("/", include_in_schema=False)
+    @app.get("/research", include_in_schema=False)
+    @app.get("/profile", include_in_schema=False)
+    @app.get("/login", include_in_schema=False)
+    @app.get("/register", include_in_schema=False)
+    @app.get("/verify-email", include_in_schema=False)
+    @app.get("/forgot-password", include_in_schema=False)
+    @app.get("/reset-password", include_in_schema=False)
+    def index():
+        return spa()
+
+    @app.get("/research/{task_id}", include_in_schema=False)
+    def task_page(task_id: str):
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", task_id):
+            return _error(404, "NOT_FOUND", "页面不存在。")
+        return spa()
+
+    @app.get("/assets/{asset_path:path}", include_in_schema=False)
+    def asset(asset_path: str):
+        assets = (frontend / "assets").resolve()
+        target = (assets / asset_path).resolve()
+        if not assets.is_relative_to(frontend) or not target.is_relative_to(assets) or not target.is_file():
+            return _error(404, "NOT_FOUND", "文件不存在。")
+        return FileResponse(target)
+
+    @app.get("/favicon.svg", include_in_schema=False)
+    def favicon():
+        target = (frontend / "favicon.svg").resolve()
+        if not target.is_relative_to(frontend) or not target.is_file():
+            return _error(404, "NOT_FOUND", "文件不存在。")
+        return FileResponse(target, media_type="image/svg+xml")
+
+    return app
+
+
+def main():
+    parser = argparse.ArgumentParser(description="保研工作台网页服务；后台任务需另启 worker")
+    commands = parser.add_subparsers(dest="command", required=True)
+    serve = commands.add_parser("serve", help="启动有账号与资料存储的工作台")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=18080)
+    serve.add_argument("--frontend-dir", type=Path)
+    serve.add_argument("--dev-origin", help="仅开发模式允许的 Vite origin；默认 http://127.0.0.1:5173")
+    args = parser.parse_args()
+    if not 1 <= args.port <= 65535:
+        parser.error("port 需在 1 至 65535 之间")
+    try:
+        account_settings = AccountSettings.from_env()
+        if account_settings.environment == "development" and not _loopback(args.host):
+            raise ValueError("开发模式只允许监听本机。")
+        dev_origin = args.dev_origin or (DEFAULT_DEV_ORIGIN if account_settings.environment == "development" else None)
+        app = create_web_app(account_settings=account_settings, frontend_dir=args.frontend_dir, dev_origin=dev_origin)
+    except ValueError:
+        parser.error("工作台配置无效，请检查账号、邮件及页面地址配置。")
+    import uvicorn
+    uvicorn.run(app, host=args.host, port=args.port, access_log=False, proxy_headers=False)
+
+
+if __name__ == "__main__":
+    main()

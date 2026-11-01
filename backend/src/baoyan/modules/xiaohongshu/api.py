@@ -4,15 +4,15 @@ from collections.abc import Callable
 import hmac
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelSettings
-from .schemas import ResearchRequest, TaskRecord
+from .schemas import ResearchRequest, TaskRecord, WorkspaceCapabilities
 from .settings import Settings
-from .store import IdempotencyConflict, TaskStore
+from .store import IdempotencyConflict, TaskCapacityExceeded, TaskStore
 
 
 def create_app(
@@ -53,13 +53,43 @@ def create_app(
     def health():
         return {"status": "ok", "version": "0.1.0", "scope": "api_process_only"}
 
-    @app.post("/api/xhs/tasks", response_model=TaskRecord, status_code=202, tags=["tasks"])
+    app.include_router(create_router(store, enqueue, operator, prefix="/api/xhs",
+                                     collection_enabled=settings.collection_enabled))
+    return app
+
+
+def create_router(
+    store: TaskStore,
+    enqueue: Callable[[str], object],
+    operator: Callable,
+    *,
+    prefix: str,
+    max_active_per_owner: int | None = None,
+    max_active_total: int | None = None,
+    collection_enabled: bool = True,
+) -> APIRouter:
+    """Share business routes while each application supplies its own identity boundary."""
+    router = APIRouter(prefix=prefix)
+
+    @router.get("/capabilities", response_model=WorkspaceCapabilities, tags=["service"])
+    def capabilities(_owner: Annotated[str, Depends(operator)]):
+        # Configuration presence is not a provider, MCP or worker health check.
+        try:
+            ModelSettings.from_env()
+        except ModelConfigurationError:
+            return WorkspaceCapabilities(model_configured=False, collection_enabled=collection_enabled)
+        return WorkspaceCapabilities(model_configured=True, collection_enabled=collection_enabled)
+
+    @router.post("/tasks", response_model=TaskRecord, status_code=202, tags=["tasks"])
     def submit(
         request: ResearchRequest,
         response: Response,
         owner: Annotated[str, Depends(operator)],
         idempotency_key: Annotated[str | None, Header(min_length=1, max_length=128)] = None,
     ):
+        if not collection_enabled:
+            raise HTTPException(503, detail={"code": "COLLECTION_DISABLED",
+                "message": "小红书采集服务尚未启用，请等待管理员接通服务。"})
         if request.needs_model:
             try:
                 ModelSettings.from_env()
@@ -67,10 +97,15 @@ def create_app(
                 raise HTTPException(503, detail={"code": "MODEL_NOT_CONFIGURED",
                     "message": "请在服务端配置有效的MODEL_API_BASE、MODEL_NAME和MODEL_API_KEY。"}) from None
         try:
-            record, created = store.create(request, owner, idempotency_key)
+            record, created = store.create(request, owner, idempotency_key,
+                max_active_per_owner=max_active_per_owner, max_active_total=max_active_total)
         except IdempotencyConflict:
             raise HTTPException(409, detail={"code": "IDEMPOTENCY_CONFLICT",
                 "message": "同一个Idempotency-Key已用于不同请求。"}) from None
+        except TaskCapacityExceeded:
+            raise HTTPException(429, detail={"code": "TASK_LIMIT_REACHED",
+                "message": "等待中的任务较多，请等已有任务完成后重试。"},
+                headers={"Retry-After": "30"}) from None
         if created:
             try:
                 enqueue(record.id)
@@ -80,26 +115,26 @@ def create_app(
                              Issue(code="QUEUE_UNAVAILABLE", message="任务未能加入执行队列，请检查服务。"))
                 raise HTTPException(503, detail={"code": "QUEUE_UNAVAILABLE", "task_id": record.id,
                     "message": "任务未能加入执行队列，请检查服务。"}) from None
-        response.headers["Location"] = f"/api/xhs/tasks/{record.id}"
+        response.headers["Location"] = f"{prefix}/tasks/{record.id}"
         response.headers["Idempotency-Replayed"] = str(not created).lower()
         return record
 
-    @app.get("/api/xhs/tasks", response_model=list[TaskRecord], tags=["tasks"])
+    @router.get("/tasks", response_model=list[TaskRecord], tags=["tasks"])
     def history(owner: Annotated[str, Depends(operator)], limit: Annotated[int, Query(ge=1, le=100)] = 20):
         return store.list(owner, limit)
 
-    @app.get("/api/xhs/tasks/{task_id}", response_model=TaskRecord, tags=["tasks"])
+    @router.get("/tasks/{task_id}", response_model=TaskRecord, tags=["tasks"])
     def status(task_id: str, owner: Annotated[str, Depends(operator)]):
         record = store.get(task_id, owner)
         if record is None:
             raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
         return record
 
-    @app.post("/api/xhs/tasks/{task_id}/cancel", response_model=TaskRecord, tags=["tasks"])
+    @router.post("/tasks/{task_id}/cancel", response_model=TaskRecord, tags=["tasks"])
     def cancel(task_id: str, owner: Annotated[str, Depends(operator)]):
         record = store.request_cancel(task_id, owner)
         if record is None:
             raise HTTPException(404, detail={"code": "TASK_NOT_FOUND"})
         return record
 
-    return app
+    return router

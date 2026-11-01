@@ -22,7 +22,7 @@ import tempfile
 import time
 import urllib.request
 
-from baoyan.modules.xiaohongshu.paths import PROJECT_ROOT
+from baoyan.paths import PROJECT_ROOT
 
 
 ROOT = PROJECT_ROOT

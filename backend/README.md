@@ -1,11 +1,12 @@
 # backend
 
-后端当前实现一个小红书模块，工具接入、完整流程与Skill集中在同一目录：
+后端以 Python 包组织，在一个仓库内维护公共账号能力与业务模块：
 
-- [模块内部的 MCP 连接器](src/baoyan/modules/xiaohongshu/connector/README.md)：登录检查、搜索、正文读取和模型工具调用桥接。
-- [小红书查询模块 v0.1](src/baoyan/modules/xiaohongshu/README.md)：研究 Skill、共用查询流程、业务 API、Huey 后台队列、SQLite 任务快照、取消与执行预算。
+- `src/baoyan/accounts/`：复用 FastAPI Users 的注册、验证、密码、Cookie 数据库会话；保存个人资料，提供当前用户依赖。
+- `src/baoyan/web.py`：网页应用入口，装配账号和小红书路由，检查 Host/Origin、请求大小和登录限流；不公开服务令牌接口。
+- [小红书模块](src/baoyan/modules/xiaohongshu/README.md)：连接器、完整流程、Skill、API、Huey 队列、任务存储和 worker。
 
-模块为单操作者内部验证版。API 和 worker 是共用 Python 包的两个进程，实际代码位于 `src/baoyan/modules/xiaohongshu`；底层 MCP 是第三个独立进程。暂时没有完整网页、多用户登录、持续订阅或其他保研流程。
+账号库默认 `var/accounts/accounts.sqlite3`，任务/队列为 `var/xhs-app/`，小红书登录状态为 `var/xhs-mcp/`。这些目录都不提交 Git。网页、后台 worker 和 MCP 是独立进程；初版仍采用单机持久磁盘。用户数据隔离在 API 检查，后台 worker 通过可信内部调用按任务编号执行。
 
 从仓库根目录安装和测试：
 
@@ -14,25 +15,30 @@ uv sync --project backend --extra api --extra model --frozen
 uv run --project backend --extra api --extra model --frozen pytest
 ```
 
-依赖在 `pyproject.toml` 中声明，以 `uv.lock` 锁定。`api` 安装 FastAPI、Uvicorn 和 Huey；`model` 安装模型 SDK。纯连接器仍可独立使用。完整启动、登录和配置步骤见查询模块 README；两个业务进程都需要加载同一份本机 `.env`。
+依赖由 `pyproject.toml` 声明、`uv.lock` 锁定。网页启动：
 
 ```bash
-uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api init
-uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api serve
+uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-web serve
 ```
 
-在另一个终端运行：
+该入口默认 `http://127.0.0.1:18080`，前端需预先构建。开发模式的邮箱验证/重置链接写入私有本地邮件；生产模式使用固定HTTPS和显式密钥；closed内测可停用邮件，由管理员开通账号，invite注册需SMTP和邀请码，详见[账号与部署指南](../docs/accounts-and-deployment.md)。账号工厂构造不写文件，应用 lifespan 初始化数据库；初版 schema v1，未知数据库版本拒绝自动覆盖。
+
+实际查询还需要独立后台进程与 MCP：
 
 ```bash
 uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-worker
 ```
 
-业务 API 默认 `http://127.0.0.1:18080`，交互文档 `/docs`；任务接口需本机 Bearer 令牌。模型未配置时只能使用无总结的明确关键词 `collect` 模式。默认私有目录为 `var/xhs-app`，与原有 `var/xhs-mcp` 登录状态分开。
+详细启动见[前端 README](../frontend/README.md)。采集启用但没有worker的任务会等待；缺少模型时仅允许无总结的关键词采集。当前香港配置XHS_COLLECTION_ENABLED=0，关键词采集和智能调研均禁用，不能把worker运行视为小红书已接通。
 
-实际接口的唯一来源是查询模块 Pydantic 模型及 FastAPI 路由。修改接口后从仓库根目录导出：
+原本的单操作者脚本 API 仍可独立启动，与网页共用任务库：
 
 ```bash
-uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api export-openapi --output var/generated/xhs-openapi.json
+uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api serve --port 18082
 ```
 
-其他分层占位目录不定义必须实现的公共平台或业务模块。已保存来源、持久任务状态与未来学生长期记忆仍是不同责任，按真实需求演进。
+该入口仍通过私有 Bearer 令牌访问 `internal` 身份的任务，只用于本机脚本。它不代表注册用户，不能作为公网反向代理目标；网页任务不会出现在此身份的列表中。
+
+后端请求/响应模型及真实路由是接口唯一来源。在 `frontend/` 运行 `npm run api:generate` 更新各模块使用的生成类型，再执行 `npm run api:check`。独立小红书 schema 仍可通过 `baoyan-xhs-api export-openapi --output var/generated/xhs-openapi.json` 导出。
+
+当前实现不含文档上传、导师推荐、定时订阅、付费套餐或管理界面；这些能力随实际需求接入，不因历史占位目录而必须实现。

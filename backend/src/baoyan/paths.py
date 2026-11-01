@@ -10,7 +10,7 @@ def project_root() -> Path:
         if (backend / "pyproject.toml").is_file() and (backend / "src/baoyan/__init__.py").is_file():
             return directory
     # An installed wheel has no checkout. Use the operator's working directory;
-    # deployments should explicitly set XHS_APP_DATA_DIR and XHS_RUNTIME_DIR.
+    # deployments should set ACCOUNT_DATA_DIR, XHS_APP_DATA_DIR and XHS_RUNTIME_DIR.
     return Path.cwd().resolve()
 
 

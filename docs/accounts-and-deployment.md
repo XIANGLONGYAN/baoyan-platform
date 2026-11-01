@@ -1,0 +1,91 @@
+# 账号、个人资料与部署
+
+更新：2026-11-01。[香港团队内测站](https://yanluai.cn)已上线，关闭注册，账号与资料保存可用，GitHub自动发布已实际成功。**小红书采集与模型尚未接通，当前显式禁用。** 最新验收与后续工作见[项目状态](project-state.md)。
+
+## 代码与数据
+
+前端负责页面，后端 `accounts/` 复用FastAPI Users管理账号、密码校验、会话与资料。业务模块使用经过验证的网站用户UUID，分别检查任务归属，不维护第二套网站账号。浏览器使用HttpOnly Cookie，不持有模型密钥、MCP Cookie或内部API令牌。
+
+GitHub只保存程序、数据模型、依赖锁与配置样例。云端账号、资料和会话在 `/var/lib/yanluai/accounts/accounts.sqlite3`；小红书任务/队列在 `/var/lib/yanluai/xhs-app`；连接器登录状态预留在 `/var/lib/yanluai/xhs-mcp`。发布切换代码目录，不替换这些数据。删除账号库会丢失原身份与任务关联。
+
+个人资料包括称呼、本科学校、专业、预计毕业年份、目标方向和简介。资料编辑不改变邮箱、密码或权限，目前也不会自动注入模型。文件上传、解析、组织协作、付费与管理界面尚未实现。
+
+网站账号与小红书账号是两套身份：团队成员登录网页，后台未来共用运营者配置的小红书采集账号。原脚本 `internal` 任务不自动分给网站用户；内部Bearer API不挂载在公开网页入口。
+
+## 当前团队账号方式
+
+当前生产配置：
+
+```dotenv
+ACCOUNT_ENVIRONMENT=production
+ACCOUNT_PUBLIC_ORIGIN=https://yanluai.cn
+ACCOUNT_REGISTRATION_MODE=closed
+ACCOUNT_MAIL_BACKEND=disabled
+XHS_COLLECTION_ENABLED=0
+```
+
+服务端另有固定随机 `ACCOUNT_SECRET` 和私有数据目录，真实值只保存在root0600的 `/etc/yanluai/workbench.env`，不打印或提交。Secure Cookie、固定来源和反向代理配置已经验收。
+
+公开注册API返回403，页面不展示注册表单。服务器管理员使用 `baoyan-accounts create` 开通指定成员，生成1小时有效的一次性密码设置链接，链接只写入私有文件；用户自行打开并设置密码。已有账号可由管理员用 `reset-link` 生成新链接，成功设置后旧链接不可重放、旧会话撤销。具体命令见[账号模块说明](../backend/src/baoyan/accounts/README.md)。
+
+该方式由管理员确认成员身份，不等于向邮箱发送验证码或证明其持有邮箱。当前无真实邮件发送，忘记密码需联系管理员；不要替用户编造默认密码。本人账号已开通并实际登录，使用自行设置的密码即可。
+
+## 本机开发与邮件
+
+安装、构建与启动见[前端说明](../frontend/README.md)。本机默认可以使用：
+
+```dotenv
+ACCOUNT_ENVIRONMENT=development
+ACCOUNT_PUBLIC_ORIGIN=http://127.0.0.1:18080
+ACCOUNT_REGISTRATION_MODE=open
+ACCOUNT_MAIL_BACKEND=local
+```
+
+开发账号在 `var/accounts/`，验证/重置邮件写入私有 `outbox/*.eml`，不会真的发邮件。用邮件中的链接验证后登录；链接含秘密，不提交、不公开截图。已有 `.env` 不覆盖，真实配置不写入 `VITE_*`。
+
+可选的生产邀请注册采用 `invite` + `smtp`，需要显式密钥、邀请码、SMTP主机/端口/账号/密码/发件地址及 `ssl` 或 `starttls`。当前closed内测不要求SMTP；disabled邮件只允许配合closed。生产不能使用开发local邮件。共享邀请码不等于逐人、单次邀请系统，改邀请码不会撤销已有用户。
+
+## 香港连接与服务
+
+实际资源为用户本人账号下的中国香港ECS试用，2核4GB、Ubuntu22.04.5、x86_64。系统Python3.10保留，应用独立使用Python3.12。uv0.11.2、Caddy2.11.7已安装；前端由本机/CI构建，无需云机安装Node或Docker。
+
+通过官方[Workbench CLI](https://help.aliyun.com/zh/ecs/user-guide/use-workbench-cli-to-manage-ecs-instances)运维，Workbench1.0.4复用阿里云CLI3.3.14的同名OAuth profile。凭证留在本机 `~/.aliyun/config.json`，Workbench配置只引用profile；文件0600、目录0700。示例：
+
+```bash
+/Users/yanxianglong/.local/bin/workbench -P yanluai-hk -r cn-hongkong -o json list ecs
+/Users/yanxianglong/.local/bin/workbench -P yanluai-hk -r cn-hongkong -o json exec -i <香港实例ID> -c 'systemctl is-active yanluai-web yanluai-worker caddy yanluai-backup.timer'
+```
+
+实例元数据在忽略的 `var/deployment/hong-kong.json`，不依赖SSH密码或另建AccessKey。`var/deployment/connection.json`属于上海旧机，不能混用。
+
+- Caddy提供80/443与有效HTTPS，反代到 `127.0.0.1:18080`；DNS已解析至香港。
+- `yanluai-web`、`yanluai-worker`、`caddy`、`yanluai-backup.timer` 均实际运行，应用以无sudo的系统用户yanluai执行。
+- `/srv/yanluai/releases/<完整SHA>` 保存版本，`/srv/yanluai/current`切换；数据目录固定保留。
+- `/health`的revision用于核对发布版本，scope为 `api_process_only`，不证明MCP、登录或模型健康。
+- 内部脚本API、MCP端口、数据库和私有邮件目录不对公网开放。
+
+## 提交后的自动发布
+
+已按用户确认将协作与发布入口统一为main。功能PR只做后端、前端和打包检查；main检查通过后，将同一份构建包交给独立发布job，经阿里云OIDC短期凭证和Workbench上传切换，再核对公开HTTPS revision。发布凭证不交给PR检查job，其他分支不发布。可手工重新发布main。10月29日旧内测流程首次成功约102秒，新main流程的实际验收见[项目状态](project-state.md)；配置详见[GitHub说明](../.github/README.md)。
+
+发布先备份数据，保留近3个代码版本及回退版本；新版本本机健康检查失败时切回原代码，不覆盖数据库。发布会重启网页与worker，运行中的调研可能中断；没有零停机保证。schema变更须另设计迁移，不能把代码回退当作数据回滚。
+
+## 备份与验收
+
+`scripts/deploy.py backup` 使用SQLite一致性备份并做完整性检查，同机 `/var/backups/yanluai`保留近10份，包含私有环境配置，目录与文件严格限制访问。timer为北京时间每日04:15起、随机延迟最多5分钟；**异地备份尚未配置**。
+
+2026-10-29已在隔离临时目录恢复副本并核对合成资料，不改线上库。云端两个合成账号验证一次性密码链接、会话、资料隔离、服务重启与实际自动发布后的持久化；随后清理合成账号/会话/链接，保留本人账号，并再次备份。桌面及360px窄屏浏览器验收通过，截图留在本机忽略目录。
+
+## 小红书上线还缺什么
+
+1. 香港部署锁定的MCP与浏览器，配置后台服务并由操作者扫码登录。
+2. 先少量验证不依赖模型的搜索和正文读取，再配置服务端模型API并验证总结及出处。
+3. 完成网页、API、worker、MCP、模型真实闭环后启用采集开关。开关关闭时后端返回503、不入队，页面清楚显示不可用。
+
+2026-10-06本机验证过底层搜索和正文；本机Cookie与配置不会随Git或自动发布迁移。当前没有云端真实研究效果验证，也没有OCR、持续订阅或账号池。
+
+## 资源与历史边界
+
+yanluai.cn已购买实名并上线香港。试用剩余额度和到期时间须在控制台核对，不把有效期当作连续免费时长。域名与服务器均继续由用户管理。
+
+2026-10-25上海旧机的SSH内测保留为历史，旧机未停机/退订/过户，旧数据未自动迁移。此前内地ICP备案讨论不再作为当前香港部署前置；公安联网备案等后续适用手续仍需本人按实际用途落实，尚未提交相关材料。公司、商标不是本轮任务。早期连接与备案过程见Git历史，恢复工作优先使用当前状态。

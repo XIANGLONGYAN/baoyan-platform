@@ -1,0 +1,91 @@
+"""Release extraction must not overwrite arbitrary files; SQLite backup includes WAL."""
+from contextlib import nullcontext
+import hashlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import sqlite3
+import stat
+import tarfile
+
+import pytest
+
+spec = importlib.util.spec_from_file_location('yanluai_deploy', Path(__file__).resolve().parents[2] / 'scripts/deploy.py')
+deploy = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(deploy)
+ci_spec = importlib.util.spec_from_file_location('yanluai_ci', Path(__file__).resolve().parents[2] / 'scripts/configure_ci.py')
+ci = importlib.util.module_from_spec(ci_spec)
+ci_spec.loader.exec_module(ci)
+REVISION = 'a' * 40
+
+
+def test_oidc_uses_repository_and_owner_ids_for_new_github_subjects():
+    repository = {'full_name': 'owner/project', 'name': 'project', 'id': 22,
+                  'owner': {'login': 'owner', 'id': 11}}
+    assert ci.oidc_subject_prefix(repository, {'use_default': True, 'use_immutable_subject': True,
+        'sub_claim_prefix': 'repo:owner@11/project@22'}) == 'repo:owner@11/project@22'
+    assert ci.oidc_subject_prefix(repository, {'use_default': True}) == 'repo:owner/project'
+    with pytest.raises(ValueError):
+        ci.oidc_subject_prefix(repository, {'use_default': False})
+    with pytest.raises(ValueError):
+        ci.oidc_subject_prefix(repository, {'use_default': True, 'use_immutable_subject': True,
+                                          'sub_claim_prefix': 'repo:other@11/project@22'})
+
+
+@pytest.mark.parametrize('name,kind', [('../outside', tarfile.REGTYPE), ('/outside', tarfile.REGTYPE),
+                                     ('backend/link', tarfile.SYMTYPE), ('backend/device', tarfile.CHRTYPE)])
+def test_unsafe_archive_rejected(tmp_path, name, kind):
+    archive = tmp_path / 'bad.tar.gz'
+    with tarfile.open(archive, 'w:gz') as bundle:
+        member = tarfile.TarInfo(name)
+        member.type = kind
+        member.linkname = '/etc/passwd' if kind == tarfile.SYMTYPE else ''
+        bundle.addfile(member)
+    stage = tmp_path / 'stage'
+    stage.mkdir()
+    with pytest.raises(ValueError, match='Unsafe'):
+        deploy.extract_verified(archive, stage, REVISION)
+    assert not (tmp_path / 'outside').exists()
+
+
+def test_manifest_hash_and_readable_code_permissions(tmp_path):
+    name = 'artifacts/app-0.1-py3-none-any.whl'
+    content = b'synthetic wheel placeholder'
+    manifest = {'revision': REVISION, 'wheel': name, 'files': {name: hashlib.sha256(content).hexdigest()}}
+    archive = tmp_path / 'good.tar.gz'
+    with tarfile.open(archive, 'w:gz') as bundle:
+        for path, data in [(name, content), ('release.json', json.dumps(manifest).encode())]:
+            member = tarfile.TarInfo(path)
+            member.size = len(data)
+            bundle.addfile(member, io.BytesIO(data))
+    stage = tmp_path / 'stage'
+    stage.mkdir()
+    stage.chmod(0o700)
+    assert deploy.extract_verified(archive, stage, REVISION)['revision'] == REVISION
+    assert stat.S_IMODE(stage.stat().st_mode) == 0o755
+    assert stat.S_IMODE((stage / 'artifacts').stat().st_mode) == 0o755
+    assert stat.S_IMODE((stage / name).stat().st_mode) == 0o644
+
+
+def test_sqlite_backup_contains_committed_wal_and_preserves_live_data(tmp_path, monkeypatch):
+    state, backups = tmp_path / 'state', tmp_path / 'backups'
+    state.mkdir()
+    db = state / 'accounts.sqlite3'
+    monkeypatch.setattr(deploy, 'STATE', state)
+    monkeypatch.setattr(deploy, 'BACKUPS', backups)
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    monkeypatch.setattr(deploy, 'lock', lambda _: nullcontext())
+    with sqlite3.connect(db) as live:
+        live.execute('PRAGMA journal_mode=WAL')
+        live.execute('CREATE TABLE sample(value TEXT)')
+        live.execute("INSERT INTO sample VALUES ('before update')")
+        live.commit()
+        snapshot = deploy.backup()
+        live.execute("UPDATE sample SET value='after update'")
+        live.commit()
+        with sqlite3.connect(snapshot / 'accounts.sqlite3') as restored:
+            assert restored.execute('SELECT value FROM sample').fetchone()[0] == 'before update'
+            assert restored.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
+        assert live.execute('SELECT value FROM sample').fetchone()[0] == 'after update'
+    assert stat.S_IMODE((snapshot / 'accounts.sqlite3').stat().st_mode) == 0o600

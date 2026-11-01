@@ -37,6 +37,10 @@ class IdempotencyConflict(ValueError):
         super().__init__("该幂等键已经用于不同的查询请求。")
 
 
+class TaskCapacityExceeded(ValueError):
+    """A browser user's or the shared worker's bounded queue is full."""
+
+
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -160,6 +164,9 @@ class TaskStore:
         request: ResearchRequest,
         owner_id: str,
         idempotency_key: str | None = None,
+        *,
+        max_active_per_owner: int | None = None,
+        max_active_total: int | None = None,
     ) -> tuple[TaskRecord, bool]:
         """Create once per owner/key, rejecting keys reused for other inputs."""
         request_json = _request_json(request)
@@ -176,6 +183,17 @@ class TaskStore:
                     record = self._record(previous)
                     assert record is not None
                     return record, False
+            # Check and insert under the same write transaction, including across API processes.
+            active = "status IN ('queued', 'running')"
+            if max_active_per_owner is not None:
+                count = conn.execute(f"SELECT COUNT(*) FROM research_tasks WHERE {active} AND owner_id = ?",
+                                     (owner_id,)).fetchone()[0]
+                if count >= max_active_per_owner:
+                    raise TaskCapacityExceeded()
+            if max_active_total is not None:
+                count = conn.execute(f"SELECT COUNT(*) FROM research_tasks WHERE {active}").fetchone()[0]
+                if count >= max_active_total:
+                    raise TaskCapacityExceeded()
             task_id, now = uuid4().hex, _now()
             conn.execute(
                 """INSERT INTO research_tasks (

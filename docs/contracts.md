@@ -1,6 +1,6 @@
 # 实际接口与历史草案
 
-更新：2026-10-07。小红书查询 v0.1 已实现业务 API；其实际路由和 Pydantic 模型是接口的唯一来源。其他业务边界仍未固定，不要求所有未来功能采用同一种任务模型。
+更新：2026-10-15。网页账号、个人资料和小红书查询已实现接口；实际路由和 Pydantic 模型是接口的唯一来源。其他业务边界仍未固定，不要求所有未来功能采用同一种任务模型。
 
 ## 小红书 v0.1 的来源
 
@@ -15,9 +15,15 @@
 uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-api export-openapi --output var/generated/xhs-openapi.json
 ```
 
-该命令不访问小红书或模型，不执行任务；本地配置会初始化私有目录和令牌。输出路径是生成物，不要手动另写一套字段。开发时修改模型/路由、重跑相关测试，再重新导出。前端确定后可根据生成定义接入 TypeScript 客户端，当前尚未交付自动客户端生成链路。参考 [FastAPI 官方 SDK 生成说明](https://fastapi.tiangolo.com/advanced/generate-clients/)。
+该命令不访问小红书或模型，不执行任务；本地配置会初始化私有目录和令牌。输出路径是生成物，不要手动另写一套字段。开发时修改模型/路由、重跑相关测试，再重新导出。前端已通过 `frontend/scripts/generate-api.mjs` 从真实账号路由和小红书 API 生成各自的 `api.generated.ts` 并实际使用。在 frontend 运行 `npm run api:generate` 更新、`npm run api:check` 检查；不需要先导出此 JSON 才能生成类型。参考 [FastAPI 官方 SDK 生成说明](https://fastapi.tiangolo.com/advanced/generate-clients/)。
 
-## 当前接口约定
+## 网页与内部脚本接口
+
+网页由 `baoyan.web` 装配 `/web-api/auth/*`、`/web-api/account/profile` 与 `/web-api/xhs/*`。网页通过可撤销的 HttpOnly Cookie 会话取得已验证用户身份，小红书任务按用户隔离。接口和限制见[账号说明](../backend/src/baoyan/accounts/README.md)与[模块说明](../backend/src/baoyan/modules/xiaohongshu/README.md)。网页应用不挂载内部 Bearer API。
+
+下表描述独立 `baoyan-xhs-api` 内部脚本入口；它与网页复用小红书业务 APIRouter，但使用不同认证依赖和路径前缀。
+
+## 内部脚本接口约定
 
 | 接口 | 响应 |
 | --- | --- |
@@ -26,7 +32,7 @@ uv run --project backend --extra api --extra model --frozen --env-file .env baoy
 | `GET /api/xhs/tasks/{id}` | 当前快照及已保存来源 |
 | `POST /api/xhs/tasks/{id}/cancel` | 最新取消状态，终态不被覆盖 |
 
-任务接口统一使用 Bearer 令牌，当前解析为内部操作者 `internal`。无效身份为 401；不存在或非该 owner 的任务为 404；幂等键与请求冲突为 409；参数不符为 422；需要模型但配置缺失、或队列不可用为 503。没有承诺多用户产品身份与账号隔离。
+上述内部脚本接口使用 Bearer 令牌，解析为内部操作者 `internal`；网页对应的 `/web-api/xhs/*` 使用已验证网站用户的 UUID。无效身份为 401；不存在或非该 owner 的任务为 404；幂等键与请求冲突为 409；参数不符为 422；需要模型但配置缺失、或队列不可用为 503。网站账号与任务隔离已实现；逐用户小红书账号绑定仍未实现。
 
 `mode=collect` 必须有关键词，可不依赖模型；`research` 必须有问题。`collect` 设置 `summarize=true` 时也需要模型。字段范围、默认预算和结果详情以生成定义为准。
 
