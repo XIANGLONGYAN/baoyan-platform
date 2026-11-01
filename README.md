@@ -4,7 +4,7 @@
 
 GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-platform)。
 
-日常开发与上下文恢复从[当前项目状态](docs/project-state.md)和[产品方向与用户决策](docs/product-context.md)开始。当前开发分支 `feat/frontend-workbench`，[PR #2](https://github.com/XIANGLONGYAN/baoyan-platform/pull/2) 仍为未合并草稿。
+日常开发与上下文恢复从[当前项目状态](docs/project-state.md)和[产品方向与用户决策](docs/product-context.md)开始；多人开发先看[协作与分支说明](CONTRIBUTING.md)。当前开发分支 `feat/frontend-workbench`，[PR #2](https://github.com/XIANGLONGYAN/baoyan-platform/pull/2) 仍为未合并草稿。
 
 **团队内测入口：[yanluai.cn](https://yanluai.cn)。** 香港网页/API、worker、HTTPS和GitHub自动发布已完成验收；关闭公开注册，管理员开通账号，用户通过私有一次性链接自行设置密码。登录、个人资料保存及用户隔离可用。
 
