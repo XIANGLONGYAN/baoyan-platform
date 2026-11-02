@@ -2,6 +2,8 @@
 
 更新：2026-11-02。本文依据[产品方向](product-context.md)、[当前实现](project-state.md)和[文件设计](data-and-files.md)整理。已确认的产品方向与已实现状态是事实；下面的功能细分、版本范围、顺序和完成标准是待讨论的建议，不代表用户已逐项确认，也不承诺开发日期。
 
+2026-11-02补充：本草案形成后已定位并读取飞书[原始产品功能规划](https://my.feishu.cn/wiki/UPnlwwKhTiuCJnkT9BVcJdGynOb#XWFMdEHolo7fMUxQv0gcAwufn7b)，revision1755。下一轮应逐项对照原文，特别补齐导师关系图、个人卡片、快/慢/长期信息、按导师定制面试、AI Reviewer和benchmark的范围；本稿尚未完成这轮对照，不据此启动批量开发。
+
 ## 已确认的起点
 
 - 产品：研路 AI，标语“让你研路无碍”，以网页工作台为入口，面向国内保研，首批聚焦大三申请季的信息、材料与面试。
