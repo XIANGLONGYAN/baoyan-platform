@@ -12,7 +12,7 @@ export const experienceSchema = object({ name: string, organization: string, rol
 export const factsSchema = object({ name: string, phone: string, email: string, school: string, major: string, rank: string, cohort: string, rank_basis: string, grade_value: string, grade_scale: string, english: array(object({ type: string, language: string, score: string, scale: string })), experiences: array(experienceSchema) });
 function schemaExample(s) { if (s.type === 'object')
     return Object.fromEntries(Object.entries(s.properties).map(([k, v]) => [k, schemaExample(v)])); if (s.type === 'array')
-    return []; if (s.type === 'boolean')
+    return [schemaExample(s.items)]; if (s.type === 'boolean')
     return true; if (s.type === 'integer' || s.type === 'number')
     return 0; return ''; }
 function validSchema(value, s) { if (s.type === 'object')
