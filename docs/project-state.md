@@ -4,31 +4,15 @@
 
 ## 两模块接入与发布（2026-11-03）
 
-用户进一步明确今晚两个模块都必须在网站可用。画像PR #4已通过CI并合并main（ef6161b），网站已激活该版本；附加线上验收因仅测试依赖httpx引用报错，已改用生产已有httpx2。导师匹配通过独立feat/mentor-matching接入，复用原版Node/LangGraph私有运行与原版前端，Cookie网关读取确认版本并保管运行token。当前本地真实推荐已完成、得到一位有据候选。新增Linux运行时打包、systemd与公开工作台入口，正在完成PR及部署。
+用户要求两个模块今晚均在网站可用，并授权沿用原DeepSeek配置。PR #4、#5已合并：原版18题与所有分支、材料提取、五项AI辅助、草稿/确认/历史/恢复，以及原版导师工作台、私有Node/LangGraph进程与Cookie身份网关均已入库。PR #6修复同版本运行复用和稳定请求指纹。线上健康版本d211b13；服务器安装与公开健康检查均成功，但两次合成真实导师验收在模型字段严格校验处失败，不能把部署完成报告成完整可用。
 
-原版完整迁移：
+当前fix/mentor-presentation补充一次有预算上限的字段修正、模型响应行为测试、嵌入高度和费用/保存提示，并将六份汇报材料集中到docs/reports；等待CI、合并及真实HTTPS闭环。密钥仅在GitHub加密Secrets与服务器私有环境。不会改注册、小红书开关或用户资料。
 
-用户已要求从原版保真完整迁移并在一小时内入库、接入网站，授权两路并行及沿用DeepSeek密钥。现已补齐原版资源、全部问卷分支、材料辅助、五项模型能力、完整state快照及恢复；旧简化问题文件删除。后端294项检查通过，前端API类型、类型检查和构建通过；合成浏览器覆盖18题实际控件、v1/v2、恢复、历史、PDF/DOCX和390px。五项DeepSeek真实成功，分析初次结构失败后补回原版JSON形状示例通过，未降低校验。
+已验证：后端297项、前端API一致性/类型/构建；导师网关3项含同版本复用、账号隔离和运行凭证不泄露；新增Node3项含字段修正上限和认证不重试。合成浏览器覆盖原问卷18题、v1/v2、草稿恢复、历史、PDF/DOCX、390px；导师实际页面成功呈现DeepSeek真实报告与一位有据候选，无脚本异常。五项问卷DeepSeek真实成功。原版分析首次结构失败补回形状示例，导师字段失败经本地重试成功，线上最终状态仍需更新。
 
-服务器密钥通过GitHub加密Secret配置，不进入Git或日志；发布仅白名单更新DeepSeek变量，不改注册、小红书开关和账号设置。schema明确1→2迁移；原问卷和辅助接口专门650KB上限，其余保留64KB。退出和身份切换清理baoyan.original.本机草稿。当前正在整合提交、CI及上线验收，最终部署结果需后续核对健康版本和真实HTTPS专用合成账号流程。
+规范画像与完整原答卷快照共存，schema1→2迁移；私有持久目录分别保存画像SQLite与导师FileStore/SQLite checkpoint。导师仅有南京大学两位真实样本，不代表全网覆盖或真实推荐质量已验收。Windows虚拟环境用于本机联调，完整后端检查在WSL/CI Linux执行，不混用依赖。
 
-以下为本次最初接入阶段记录，当前能力以上文及模块README为准。
-
-## 研究画像接入（2026-11-03，功能分支）
-
-本机新克隆位于 `D:\保研agent\baoyan-platform`，创建 `feat/profile-intake`，从本地main的3beb22b开始；随后GitHub交互认证及fetch成功，核对origin/main仍为同一提交。网页管理员登录、Git命令凭据与Codex GitHub连接是不同权限，不相互替代。
-
-已适配原独立问卷的手动主流程：18类资料、旧画像JSON导入、账号草稿、用户确认、不可变版本、历史回读和下载。页面 `/application-profile`，后端 `modules/profile_intake`，前端 `modules/profile-intake`；使用已有Cookie身份、FastAPI/Pydantic及生成类型，不将旧Node服务或Bearer链接直接嵌入公共网站。画像SQLite复用现有私有持久根和递归备份范围，不修改账号数据库。详见[模块README](../backend/src/baoyan/modules/profile_intake/README.md)。
-
-迁移未等价覆盖旧版所有交互：学科树、逐项目／考试表单、材料上传解析、AI学科识别、方向澄清、画像分析尚未迁移。旧结构化补充字段可导入并展示核对；不把旧确认状态或旧凭证作为当前账号授权。导师匹配另建功能分支，尚未接入本仓库；不把两个导师样本原型报告成全网服务。
-
-已完成本地验证：WSL Ubuntu24.04完整279项后端检查通过；Windows新增15项画像行为检查通过；前端API生成一致性、类型与构建通过。合成账号浏览器使用真实接口完成18类填写、刷新、草稿、v1/v2与旧版本、导入未确认、两用户隔离、退出清理和1440/360px检查。未调用外部模型、采集或邮件。Windows运行完整旧套件遇到POSIX权限／符号链接权限和fcntl依赖，完整验收改在WSL，不通过跳过这些断言伪称通过。
-
-为本机联调修复两个原有os.fchmod调用的Windows兼容，保留Linux路径；类型生成修复Windows解释器位置与stdout UTF-8。部署脚本及worker锁仍面向Linux，没有扩写Windows部署体系。
-
-当前运行环境：Windows `backend/.venv`；WSL工具位于 `/home/guo/.cache/yanluai/bin/uv`，独立后端环境 `/home/guo/.cache/yanluai/profile-intake-venv`。WSL测试从同一仓库的 `/mnt/d/保研agent/baoyan-platform` 执行并设置 `UV_PROJECT_ENVIRONMENT`，不混用Windows虚拟环境或node_modules。合成浏览器辅助资料在忽略的 `var/profile-intake-qa/`。
-
-代码提交f5f36d7已推送到 `origin/feat/profile-intake`，已创建[草稿PR #4](https://github.com/XIANGLONGYAN/baoyan-platform/pull/4)，目标main；GitHub连接器仍返回私仓404，本次通过本机Git已授权身份完成推送及GitHub REST请求，凭据未写入文件或日志。尚未合并或部署本功能；云端画像保存、数据库备份恢复、真实学生试填和智能能力仍待后续验收。PR只检查，合并main才发布；云端检查结果应以该PR实际记录为准，不把本地通过提前写成CI通过。
+本机仓库D:\保研agent\baoyan-platform。验收辅助资料在忽略的var/profile-intake-qa，包含合成数据与截图；原独立项目位于C盘保研agent/baoyan-survey，不作为新的线上入口。调研报告、问题清单、交互汇报与协作教程在docs/reports，同步覆盖C盘汇报材料及原ZIP，不创建版本副本。
 
 ## 本轮仓库整理（2026-11-01）
 

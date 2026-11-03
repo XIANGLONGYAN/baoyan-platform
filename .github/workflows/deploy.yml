@@ -55,6 +55,8 @@ jobs:
           npm rebuild better-sqlite3 --prefix var/mentor-runtime --ignore-scripts=false
           cp "$(command -v node)" var/mentor-runtime/node
           var/mentor-runtime/node -e "require('./var/mentor-runtime/node_modules/better-sqlite3')(':memory:').close()"
+      - name: Verify mentor model response handling
+        run: node --test backend/src/baoyan/modules/mentor_matching/node/tests/resume-api.test.mjs
       - name: Verify and build frontend
         working-directory: frontend
         run: |

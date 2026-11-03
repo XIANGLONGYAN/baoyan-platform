@@ -2,7 +2,7 @@
 
 更新日期：2026-11-03。面向国内推免学生，以一个私有主仓库组织网页和后端业务模块。
 
-`feat/profile-intake` 已接入[研究画像](backend/src/baoyan/modules/profile_intake/README.md)，见[草稿PR #4](https://github.com/XIANGLONGYAN/baoyan-platform/pull/4)：原版材料辅助与18题分支、学科目录、细分经历与考试、五项DeepSeek辅助、当前账号草稿、确认版本及恢复。沿用React／Python／Cookie登录；导师匹配见独立模块 `backend/src/baoyan/modules/mentor_matching` 与 `/mentor-matching`。当前发布结果见项目状态和PR检查，不能由代码存在推断云端已启用。
+`feat/profile-intake` 已接入[研究画像](backend/src/baoyan/modules/profile_intake/README.md)，见[已合并PR #4](https://github.com/XIANGLONGYAN/baoyan-platform/pull/4)：原版材料辅助与18题分支、学科目录、细分经历与考试、五项DeepSeek辅助、当前账号草稿、确认版本及恢复。沿用React／Python／Cookie登录；导师匹配见独立模块 `backend/src/baoyan/modules/mentor_matching` 与 `/mentor-matching`。当前发布结果见项目状态和PR检查，不能由代码存在推断云端已启用。
 
 GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-platform)。
 
@@ -10,7 +10,7 @@ GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-p
 
 **团队内测入口：[yanluai.cn](https://yanluai.cn)。** 香港网页/API、worker、HTTPS和GitHub自动发布已完成验收；关闭公开注册，管理员开通账号，用户通过私有一次性链接自行设置密码。登录、个人资料保存及用户隔离可用。
 
-**线上小红书搜索采集与智能调研尚未启用。** 页面和模块代码已接入，香港显式设置 `XHS_COLLECTION_ENABLED=0`，提交会拒绝且不入队；仍需部署MCP/浏览器、扫码登录并配置模型，不能把网站上线当作调研闭环已完成。持续订阅、图片识别、文件上传和其他保研模块尚未实现。
+**线上小红书搜索采集与智能调研尚未启用。** 页面和模块代码已接入，香港显式设置 `XHS_COLLECTION_ENABLED=0`，提交会拒绝且不入队；仍需部署MCP/浏览器、扫码登录并配置模型，不能把网站上线当作调研闭环已完成。信息调研模块的持续订阅、图片识别和文件上传尚未实现；研究画像已支持PDF/DOCX/TXT材料辅助。
 
 ## 启动工作台
 
