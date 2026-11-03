@@ -25,6 +25,7 @@ from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.modules.xiaohongshu.store import TaskStore
 from baoyan.modules.profile_intake.api import create_router as create_profile_router
 from baoyan.modules.profile_intake.store import ProfileStore
+from baoyan.modules.mentor_matching.api import create_router as create_mentor_router
 
 MAX_BODY_BYTES = 65_536
 PROFILE_BODY_BYTES = 650_000
@@ -129,7 +130,7 @@ class BrowserBoundary:
             # Original questionnaire snapshots and up to three extracted texts
             # are larger than ordinary forms; all other endpoints keep 64 KiB.
             body_limit = PROFILE_BODY_BYTES if scope["path"].startswith((
-                "/web-api/profile-intake/original/", "/web-api/profile-intake/assist/"
+                "/web-api/profile-intake/original/", "/web-api/profile-intake/assist/", "/web-api/mentor-matching/"
             )) else MAX_BODY_BYTES
             if (origins and (origin is None or origin not in (self.public, self.dev))) or len(origins) > 1:
                 return await _error(403, "ORIGIN_REJECTED", "页面来源不受支持。")(scope, receive, send)
@@ -260,6 +261,7 @@ def create_web_app(
         return str(user.id)
 
     app.include_router(create_profile_router(profiles, owner))
+    app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
                                      max_active_per_owner=2, max_active_total=20,
                                      collection_enabled=settings.collection_enabled))
@@ -293,6 +295,7 @@ def create_web_app(
     @app.get("/research", include_in_schema=False)
     @app.get("/profile", include_in_schema=False)
     @app.get("/application-profile", include_in_schema=False)
+    @app.get("/mentor-matching", include_in_schema=False)
     @app.get("/login", include_in_schema=False)
     @app.get("/register", include_in_schema=False)
     @app.get("/verify-email", include_in_schema=False)

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>导师匹配 · 研路ai</title>
+  <meta name="description" content="从研究目标到导师证据，体验可追溯的导师推荐流程。">
+  <link rel="stylesheet" href="agent-demo.css">
+<link rel="stylesheet" href="encouragement.css"></head>
+<body>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-mark">研</span>研路ai <span class="brand-en">YANLU AI</span></a><nav aria-label="页面导航"><span class="current">导师匹配</span><a id="nav-profile" href="./">申请画像 ↗</a></nav><span class="demo-label"><i></i> 可交互 Demo</span></header>
+  <main>
+    <section class="hero"><div><p class="eyebrow">RESEARCH FIT, WITH EVIDENCE</p><h1>导师匹配</h1><p class="hero-copy">从你想解决的问题出发，看见契合的理由、准备的方向，以及每一条依据。</p></div><div class="hero-note"><span>本次体验</span><strong id="mode-title">基于已确认画像</strong><p id="mode-description">研究方向 · 方向解读 · 学术画像</p></div></section>
+    <div class="workspace">
+      <div class="sidebar-stack"><aside class="profile-panel">
+        <div class="section-kicker"><span>01 / 研究画像</span><span class="small-tag" id="profile-status">待接入</span></div><h2>研究画像</h2><p class="muted intro">承接问卷中的确认画像，推荐依据与本版本保持一致。</p>
+        <div id="import-summary" class="report-note" hidden></div>
+        <h3 class="profile-label">研究目标</h3><p id="imported-target" class="profile-value">尚未接入确认画像</p>
+        <h3 class="profile-label">已有经历</h3><p id="experience" class="profile-value">完成研究画像后，从档案页一键生成导师推荐。</p>
+        <a id="profile-edit" class="primary profile-edit" href="./" hidden>修改画像 ↗</a>
+        <a id="profile-back" class="download" href="./">完善研究画像 ↗</a>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="primary" id="run" type="button" hidden><span>生成导师推荐</span></button>
+        <div class="scope-note"><span class="scope-dot"></span><p>当前仅覆盖南京大学两位导师，尚非完整导师库。报告与反馈保存在本机；不据此推断招生名额或录取概率。</p></div>
+      </aside>
+      <section class="chat-panel" id="consultation-panel" aria-labelledby="chat-heading">
+        <p class="section-kicker">RESEARCH ADVISOR</p><div class="chat-heading-row"><h2 id="chat-heading">研究咨询</h2><div class="chat-window-actions"><button type="button" id="chat-fullscreen" class="download" aria-pressed="false" title="铺满页面，Esc 返回">全屏咨询 ⤢</button><button type="button" id="chat-width-toggle" class="download" aria-pressed="false">展开咨询 ↔</button></div></div>
+        <p class="muted intro">围绕研究方向、职业路径与导师特点继续交流。</p>
+        <div class="chat-settings"><label for="chat-mentor">咨询对象</label><select id="chat-mentor"><option value="">本次推荐</option></select>
+        <label class="chat-goal-label" for="chat-goal">咨询主题</label><select id="chat-goal"><option value="auto">自动识别</option><option value="direction">方向判断</option><option value="compare">导师比较</option><option value="prepare">准备规划</option><option value="outreach">联系沟通</option><option value="career">职业探索</option></select>
+        <div id="chat-context-note" class="brief-note" hidden><span></span> <button type="button" class="text-button">取消关联</button></div>
+        <div class="chat-prompts" aria-label="提问示例"><p>可以这样问 <span>点击填入，可继续修改</span></p><div id="chat-prompts"></div></div>
+        </div><div class="chat-conversation"><div id="chat-messages" class="chat-messages" role="log" aria-live="polite"><p class="chat-empty">报告生成后，即可针对具体方向提问。</p></div>
+        <form id="chat-form"><label class="sr-only" for="chat-question">你的问题</label><textarea id="chat-question" maxlength="2000" rows="3" placeholder="例如：学件具体做什么？以后可以从事哪些工作？" required></textarea><button class="primary" id="chat-send" disabled>发送问题 ↗</button></form>
+        <p id="chat-status" class="feedback-status" role="status"></p><p id="chat-usage" class="field-hint">试用阶段不扣费 · 用量按实际模型返回记录</p></div>
+      </section></div>
+      <div id="workspace-resizer" role="separator" tabindex="0" aria-label="调整研究咨询宽度" aria-orientation="vertical" aria-controls="consultation-panel" title="左右拖动调宽；方向键微调，双击恢复"><span></span></div>
+      <section class="result-panel" aria-label="推荐结果与执行过程">
+        <div class="result-heading"><div><p class="section-kicker">02 / 匹配结果</p><h2 id="result-heading">匹配概览</h2></div><span id="run-state" class="state-label">等待开始</span></div>
+        <div id="pipeline" class="pipeline" aria-label="执行步骤"></div>
+        <div id="clarification" class="clarification" hidden></div>
+        <p id="dirty-note" class="dirty-note" hidden>输入已修改。下方仍是上次确认画像的报告，重新运行后才会更新。</p>
+        <div id="recovery" class="clarification" hidden><p>从最近保存的步骤继续。已完成步骤会复用，未完成的外部调用可能重新执行。</p><button type="button" id="retry-run">继续执行</button></div>
+        <div class="tabs" role="tablist" aria-label="结果视图"><button role="tab" id="tab-report" data-tab="report" aria-selected="true" aria-controls="view-report">匹配概览</button><button role="tab" id="tab-map" data-tab="map" aria-selected="false" aria-controls="view-map">匹配图谱</button><button role="tab" id="tab-compare" data-tab="compare" aria-selected="false" aria-controls="view-compare">横向比较</button><button role="tab" id="tab-trace" data-tab="trace" aria-selected="false" aria-controls="view-trace">执行过程 <span id="trace-count">0</span></button></div>
+        <section id="candidate-browser" class="candidate-browser" aria-label="导师候选目录" hidden></section>
+        <div class="result-body"><div id="view-report" role="tabpanel" aria-labelledby="tab-report"></div><div id="view-map" role="tabpanel" aria-labelledby="tab-map" hidden></div><div id="view-compare" role="tabpanel" aria-labelledby="tab-compare" hidden></div><div id="view-trace" role="tabpanel" aria-labelledby="tab-trace" hidden></div></div>
+        <p id="status-message" class="sr-only" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <section class="encouragement" aria-label="研路寄语"><span class="encouragement-kicker">研路寄语</span><p class="encouragement-line" aria-live="polite">一步一步，也是在认真向前。</p><button type="button" aria-label="换一句鼓励的话">换一句 ↻</button></section><footer><span>研路ai · yanluai.cn</span><span>了解研究方向与学术特点 · 不提供录取概率或导师总分</span></footer>
+  </main>
+  <dialog id="chat-fullscreen-dialog" aria-labelledby="chat-heading"></dialog>
+  <script type="module" src="agent-demo.js"></script>
+<script type="module" src="encouragement.mjs"></script></body>
+</html>

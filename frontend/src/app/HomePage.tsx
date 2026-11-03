@@ -48,6 +48,7 @@ export default function HomePage() {
       </div>
     </section>
     <article className="intake-home-entry"><div><h3>研究画像</h3><p>整理真实经历与未来目标，核对后保存为你的申请档案。</p></div><Link className="button button--primary" to="/application-profile">完善研究画像<ArrowRight size={17} aria-hidden="true" /></Link></article>
+    <article className="intake-home-entry"><div><h3>导师匹配</h3><p>从已确认画像出发，查看研究契合、准备差距与双方依据。</p></div><Link className="button button--primary" to="/mentor-matching">进入导师匹配<ArrowRight size={17} aria-hidden="true" /></Link></article>
     <section className="recent-section" aria-labelledby="recent-title"><div className="section-heading"><h2 id="recent-title">最近的调研</h2><Link to="/research" className="text-link">查看记录<ArrowUpRight size={14} aria-hidden="true" /></Link></div>
       {recent.isPending ? <div className="recent-empty" role="status"><Clock3 size={25} aria-hidden="true" /><p>正在读取调研记录…</p></div>
         : recent.isError ? <div className="recent-error" role="alert"><p>{errorMessage(recent.error)}</p><button type="button" className="button button--secondary" onClick={() => recent.refetch()}><RefreshCw size={15} aria-hidden="true" />重新连接</button></div>

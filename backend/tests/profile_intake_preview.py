@@ -15,7 +15,8 @@ def main():
     with TemporaryDirectory(prefix="yanlu-profile-preview-") as directory:
         root = Path(directory)
         app = create_web_app(Settings(root / "state", "synthetic-profile-preview-internal-key", collection_enabled=False),
-                             account_settings=AccountSettings(root / "accounts", public_origin=origin),
+                             account_settings=AccountSettings(root / "accounts", public_origin=origin,
+                                 secret="synthetic-profile-preview-secret-at-least-32-chars"),
                              enqueue=lambda _: None)
         with TestClient(app, base_url=origin, client=("127.0.0.1", 12345)) as client:
             import re

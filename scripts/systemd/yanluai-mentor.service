@@ -1,0 +1,25 @@
+[Unit]
+Description=Yanlu AI mentor research workflow (private loopback)
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=yanluai
+Group=yanluai
+WorkingDirectory=/srv/yanluai/current/backend/src/baoyan/modules/mentor_matching/node
+EnvironmentFile=/etc/yanluai/workbench.env
+ExecStart=/srv/yanluai/current/artifacts/mentor-runtime/node /srv/yanluai/current/backend/src/baoyan/modules/mentor_matching/node/server.mjs
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/yanluai
+
+[Install]
+WantedBy=multi-user.target

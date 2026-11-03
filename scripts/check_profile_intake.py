@@ -11,7 +11,7 @@ from pathlib import Path
 import secrets
 from uuid import uuid4
 
-import httpx
+import httpx2 as httpx
 from fastapi_users.password import PasswordHelper
 from sqlalchemy import delete
 
@@ -59,7 +59,7 @@ async def smoke():
                     'goal': {'goals': ['找到方向契合的导师']},
                     'background': {'school': '部署验收虚构大学', 'major': '计算机', 'entry_year': 2027, 'qualification': '尚未确认，较有把握'},
                     'english': {'languages': ['暂无可补充信息']}, 'experience': {'status': '暂无相关经历'},
-                    'interests': {'clarity': '还没有想法'}, 'methods': {'accepted_methods': ['尚不确定']},
+                    'interests': {'clarity': '已有明确想法', 'custom_topic': '开放环境机器学习', 'future_goal': {'priority_domains': ['机器学习']}}, 'methods': {'accepted_methods': ['计算模拟与算法研究']},
                     'transition': {'cross_scope': '本专业及相近领域'}, 'career': {'routes': ['尚未确定，希望保留选择']},
                     'priorities': {'selected': ['研究方向与问题契合']}, 'location': {'mode': '全国均可'},
                     'strategy': {'strategy': '暂不确定，希望系统建议'}, 'constraints': {'mode': '暂无硬性条件'},
@@ -75,6 +75,18 @@ async def smoke():
                 response = await client.post('/web-api/profile-intake/assist/suggest-fields', json=ai_body)
                 assert response.status_code == 200 and response.json().get('field_ids'), 'Live DeepSeek call did not complete'
                 usage = response.json().get('model_usage', {}).get('token_usage', {})
+                mentor = await client.post('/web-api/mentor-matching/start', json={'profile_revision': 1})
+                assert mentor.status_code == 200, 'Mentor start failed'
+                run_id = mentor.json()['id']
+                for _ in range(55):
+                    response = await client.get('/web-api/mentor-matching/runs/' + run_id)
+                    assert response.status_code == 200, 'Mentor polling failed'
+                    result = response.json()
+                    if result.get('status') in {'complete', 'failed', 'awaiting_clarification'}:
+                        break
+                    await asyncio.sleep(2)
+                assert result.get('status') == 'complete' and result.get('report', {}).get('candidates'), 'Live mentor workflow did not complete'
+                print(json.dumps({'mentor_cloud_smoke': 'passed', 'candidates': len(result['report']['candidates'])}))
                 await client.post('/web-api/auth/logout')
                 await login(1)
                 state_response = await client.get('/web-api/profile-intake/original/state')
@@ -90,6 +102,12 @@ async def smoke():
                 for table in ('profiles', 'drafts', 'questionnaire_drafts', 'assist_calls'):
                     for owner in owners:
                         connection.execute(f'DELETE FROM {table} WHERE owner=?', (owner,))
+            mentor_db = profiles.path.with_name('mentor-matching.sqlite3')
+            if mentor_db.exists():
+                import sqlite3
+                with sqlite3.connect(mentor_db) as connection:
+                    for owner in owners:
+                        connection.execute('DELETE FROM runs WHERE owner=?', (owner,))
             async with accounts.sessions() as session:
                 for identifier, _, _ in identities:
                     await session.execute(delete(AccessToken).where(AccessToken.user_id == identifier))
