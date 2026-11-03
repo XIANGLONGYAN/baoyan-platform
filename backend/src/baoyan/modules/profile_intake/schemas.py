@@ -1,0 +1,248 @@
+"""Canonical profile fields and confirmation rules; never infer missing answers."""
+from __future__ import annotations
+
+from typing import Annotated, Literal
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+
+Text = Annotated[str, StringConstraints(max_length=6000)]
+Short = Annotated[str, StringConstraints(max_length=300)]
+Choices = Annotated[list[Short], Field(max_length=40)]
+
+
+class Section(BaseModel):
+    # Preserve the richer confirmed fields of the existing questionnaire on import.
+    # Only the enclosing request defines ownership, consent and versions.
+    model_config = ConfigDict(extra="allow")
+
+
+class Application(Section):
+    progress: Choices = Field(default_factory=list)
+    notes: Text = ""
+
+
+class Path(Section):
+    accepted_paths: Choices = Field(default_factory=list)
+    primary: Short = ""
+
+
+class Goal(Section):
+    goals: Choices = Field(default_factory=list)
+    primary: Short = ""
+
+
+class Background(Section):
+    school: Short = ""
+    major: Short = ""
+    entry_year: int | None = Field(default=None, ge=2000, le=2100, strict=True)
+    qualification: Short = ""
+    rank: int | None = Field(default=None, ge=1, strict=True)
+    cohort: int | None = Field(default=None, ge=1, strict=True)
+    rank_basis: Short = ""
+    grade_value: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    grade_scale: Short = ""
+
+    @model_validator(mode="after")
+    def consistent_scores(self):
+        if (self.rank is None) != (self.cohort is None):
+            raise ValueError("排名与总人数须同时填写，或均留空。")
+        if self.rank is not None and self.rank > self.cohort:
+            raise ValueError("排名不能大于总人数。")
+        if (self.grade_value is not None) != bool(self.grade_scale.strip()):
+            raise ValueError("成绩与计分制须同时填写，或均留空。")
+        if self.grade_value is not None:
+            import re
+            maximum = re.match(r"^\s*(\d+(?:\.\d+)?)\s*分制", self.grade_scale)
+            if maximum and self.grade_value > float(maximum[1]):
+                raise ValueError("成绩不能超过计分制满分。")
+        return self
+
+
+class English(Section):
+    languages: Choices = Field(default_factory=list)
+    notes: Text = ""
+
+
+class Experience(Section):
+    status: Short = ""
+    manual_story: Text = ""
+    projects: list[dict] = Field(default_factory=list, max_length=30)
+    independent_outcomes: list[dict] = Field(default_factory=list, max_length=30)
+
+
+class Notes(Section):
+    notes: Text = ""
+
+
+class Interests(Section):
+    clarity: Short = ""
+    custom_topic: Text = ""
+    accepted_topics: Choices = Field(default_factory=list)
+    future_goal: dict = Field(default_factory=dict)
+
+
+class Methods(Section):
+    accepted_methods: Choices = Field(default_factory=list)
+    primary: Short = ""
+
+
+class Transition(Section):
+    cross_scope: Short = ""
+    target_name: Short = ""
+    target_discipline: dict = Field(default_factory=dict)
+
+
+class Career(Section):
+    routes: Choices = Field(default_factory=list)
+    notes: Text = ""
+
+
+class Priorities(Section):
+    selected: Choices = Field(default_factory=list)
+    primary: Short = ""
+
+
+class Location(Section):
+    mode: Short = ""
+    preferred_regions: Choices = Field(default_factory=list)
+    notes: Text = ""
+
+
+class Strategy(Section):
+    strategy: Short = ""
+
+
+class Constraints(Section):
+    mode: Short = ""
+    description: Text = ""
+    hard_constraints: dict = Field(default_factory=dict)
+
+
+class StudentProfile(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    application: Application = Field(default_factory=Application)
+    path: Path = Field(default_factory=Path)
+    goal: Goal = Field(default_factory=Goal)
+    background: Background = Field(default_factory=Background)
+    english: English = Field(default_factory=English)
+    experience: Experience = Field(default_factory=Experience)
+    skills: Notes = Field(default_factory=Notes)
+    interests: Interests = Field(default_factory=Interests)
+    methods: Methods = Field(default_factory=Methods)
+    transition: Transition = Field(default_factory=Transition)
+    career: Career = Field(default_factory=Career)
+    priorities: Priorities = Field(default_factory=Priorities)
+    guidance: Notes = Field(default_factory=Notes)
+    location: Location = Field(default_factory=Location)
+    strategy: Strategy = Field(default_factory=Strategy)
+    constraints: Constraints = Field(default_factory=Constraints)
+    materials: Notes = Field(default_factory=Notes)
+    supplement: Notes = Field(default_factory=Notes)
+
+
+class Issue(BaseModel):
+    field: str
+    message: str
+
+
+def profile_issues(p: StudentProfile) -> list[Issue]:
+    issues = []
+
+    def require(ok, field, message):
+        if not ok:
+            issues.append(Issue(field=field, message=message))
+
+    require(any(s.strip() for s in p.application.progress), "application", "请选择申请进展。")
+    require(any(s.strip() for s in p.path.accepted_paths), "path", "请选择升学路径，也可保留未知。")
+    require(any(s.strip() for s in p.goal.goals), "goal", "请选择希望获得的帮助。")
+    b = p.background
+    require(b.school.strip() and b.major.strip() and b.entry_year and b.qualification.strip(),
+            "background", "请填写院校、专业、申请入学年份与推免资格状态。")
+    require(any(s.strip() for s in p.english.languages), "english", "请确认外语信息，也可选择暂无。")
+    e = p.experience
+    require(e.status.strip(), "experience", "请确认代表经历的填写状态。")
+    if e.status == "有相关经历或成果":
+        require(len(e.manual_story.strip()) >= 10 or e.projects or e.independent_outcomes,
+                "experience", "请用至少10个字说明个人贡献，或补充结构化经历。")
+    i = p.interests
+    require(i.clarity.strip(), "interests", "请选择研究方向的明确程度。")
+    if i.clarity and i.clarity != "还没有想法":
+        require(i.custom_topic.strip() or any(t.strip() for t in i.accepted_topics)
+                or i.future_goal.get("priority_domains"), "interests", "请写下或确认希望研究的方向。")
+    require(any(s.strip() for s in p.methods.accepted_methods), "methods", "请选择研究方法，也可保留未知。")
+    require(p.transition.cross_scope.strip(), "transition", "请选择跨专业意向。")
+    if p.transition.cross_scope == "想跨到其他学科":
+        require(p.transition.target_name.strip() or p.transition.target_discipline.get("id"),
+                "transition", "请补充希望转向的学科或领域。")
+    require(any(s.strip() for s in p.career.routes), "career", "请选择长期发展意向，也可保留未知。")
+    require(any(s.strip() for s in p.priorities.selected), "priorities", "请选择关注因素，也可保留未知。")
+    require(p.location.mode.strip(), "location", "请确认地区偏好。")
+    require(p.strategy.strategy.strip(), "strategy", "请选择申请策略。")
+    require(p.constraints.mode.strip(), "constraints", "请确认硬性条件。")
+    if p.constraints.mode == "有必须满足的条件":
+        require(p.constraints.description.strip() or p.constraints.hard_constraints,
+                "constraints", "请说明必须满足的条件。")
+    return issues
+
+
+class ProfileWrite(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    student_profile: StudentProfile
+    expected_revision: int = Field(ge=0, strict=True)
+    request_id: UUID
+    confirmed: Literal[True]
+    data_processing_consent: Literal[True]
+
+
+class DraftWrite(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    student_profile: StudentProfile
+    expected_revision: int = Field(ge=0, strict=True)
+
+
+class DraftRead(BaseModel):
+    student_profile: StudentProfile
+    revision: int
+    updated_at: str
+
+
+class Evidence(BaseModel):
+    path: str
+    source: Literal["user_confirmed_self_report"] = "user_confirmed_self_report"
+    independently_verified: Literal[False] = False
+
+
+class ProfileRead(BaseModel):
+    schema_version: Literal["baoyan_student_profile.v1.0"] = "baoyan_student_profile.v1.0"
+    contract_version: Literal["profile-intake.v1"] = "profile-intake.v1"
+    agent: Literal["data-acquisition"] = "data-acquisition"
+    agent_version: Literal["1.0.0"] = "1.0.0"
+    status: Literal["complete"] = "complete"
+    submission_id: UUID
+    profile_revision: int
+    profile_hash: str
+    created_at: str
+    student_profile: StudentProfile
+    evidence: list[Evidence]
+    gaps: list[str]
+    model_requests: Literal[0] = 0
+    search_requests: Literal[0] = 0
+
+
+class RevisionSummary(BaseModel):
+    submission_id: UUID
+    profile_revision: int
+    profile_hash: str
+    created_at: str
+
+
+class ProfileStatus(BaseModel):
+    latest: ProfileRead | None
+    draft: DraftRead | None
+    revisions: list[RevisionSummary]
+
+
+class ValidationRead(BaseModel):
+    complete: bool
+    issues: list[Issue]

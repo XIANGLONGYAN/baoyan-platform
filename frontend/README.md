@@ -1,6 +1,6 @@
 # 研路 AI 工作台前端
 
-React + TypeScript + Vite 工作台，包含真实账号与个人资料保存。首页展示已接入功能；目前只有信息调研，可创建小红书采集或智能调研任务，查看进度、资料、总结、历史记录并停止任务。香港内测站当前显式关闭采集，以上为已实现代码能力，需要连接器与模型验收后启用。问卷、导师推荐和其他功能尚未接入。
+React + TypeScript + Vite 工作台，包含真实账号与个人资料保存。首页展示信息调研与研究画像。画像在 `feat/profile-intake` 接入手动填写、旧画像JSON导入、账号草稿及确认版本，尚未发布；材料解析、AI辅助和导师匹配未迁移。小红书可创建采集或智能调研任务，查看进度、资料、总结、历史记录并停止任务；香港内测站当前显式关闭采集，需要连接器与模型验收后启用。详见[画像模块说明](../backend/src/baoyan/modules/profile_intake/README.md)。
 
 ## 页面与代码
 
@@ -8,6 +8,7 @@ React + TypeScript + Vite 工作台，包含真实账号与个人资料保存。
 src/
 ├── app/                       # 工作台布局、导航、首页与样式
 ├── modules/accounts/           # 注册登录、邮箱验证/重置、个人资料、会话边界
+├── modules/profile-intake/     # 18类研究画像、导入、草稿、确认与历史版本
 ├── modules/xiaohongshu/        # 调研页面、请求与轮询、模块样式
 │   └── api.generated.ts       # 从实际后端生成的类型，不能手改
 ├── shared/                    # 已复用的请求、弹窗、格式化工具
@@ -96,7 +97,7 @@ npm run typecheck
 npm run build
 ```
 
-默认使用 `backend/.venv/bin/python`，也可通过 `BAOYAN_PYTHON` 指定已经安装后端依赖的 Python。后端行为检查在仓库根目录运行：
+Linux/macOS 默认使用 `backend/.venv/bin/python`，Windows 使用 `backend/.venv/Scripts/python.exe`；也可通过 `BAOYAN_PYTHON` 指定已经安装后端依赖的 Python。生成过程显式UTF-8。画像类型同样从实际Pydantic路由生成。后端行为检查在仓库根目录运行：
 
 ```bash
 uv run --project backend --extra api --extra model --frozen pytest

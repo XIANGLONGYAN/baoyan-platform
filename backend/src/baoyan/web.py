@@ -23,6 +23,8 @@ from baoyan.modules.xiaohongshu.api import create_router
 from baoyan.paths import PROJECT_ROOT
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.modules.xiaohongshu.store import TaskStore
+from baoyan.modules.profile_intake.api import create_router as create_profile_router
+from baoyan.modules.profile_intake.store import ProfileStore
 
 MAX_BODY_BYTES = 65_536
 DEFAULT_DEV_ORIGIN = "http://127.0.0.1:5173"
@@ -229,11 +231,13 @@ def create_web_app(
         from baoyan.modules.xiaohongshu.queue import build_queue
         _, enqueue = build_queue(settings)
     accounts = Accounts(account_settings)
+    profiles = ProfileStore(settings.data_dir / "profile-intake.sqlite3")
 
     @asynccontextmanager
     async def lifespan(app):
         await accounts.init()
         try:
+            profiles.init()
             yield
         finally:
             await accounts.close()
@@ -241,6 +245,7 @@ def create_web_app(
     app = FastAPI(title="保研工作台 API", version="0.2.0", lifespan=lifespan)
     app.state.store = store
     app.state.accounts = accounts
+    app.state.profiles = profiles
     app.add_middleware(BrowserBoundary, public_origin=account_settings.public_origin,
                        dev_origin=dev_origin, development=development)
     app.include_router(accounts.router)
@@ -248,6 +253,7 @@ def create_web_app(
     async def owner(user=Depends(accounts.current_user)) -> str:
         return str(user.id)
 
+    app.include_router(create_profile_router(profiles, owner))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
                                      max_active_per_owner=2, max_active_total=20,
                                      collection_enabled=settings.collection_enabled))
@@ -280,6 +286,7 @@ def create_web_app(
     @app.get("/", include_in_schema=False)
     @app.get("/research", include_in_schema=False)
     @app.get("/profile", include_in_schema=False)
+    @app.get("/application-profile", include_in_schema=False)
     @app.get("/login", include_in_schema=False)
     @app.get("/register", include_in_schema=False)
     @app.get("/verify-email", include_in_schema=False)

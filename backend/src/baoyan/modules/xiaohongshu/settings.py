@@ -46,7 +46,8 @@ class Settings:
             else:
                 token = secrets.token_urlsafe(36)
                 with os.fdopen(descriptor, "w") as handle:
-                    os.fchmod(handle.fileno(), 0o600)
+                    if os.name != "nt":
+                        os.fchmod(handle.fileno(), 0o600)
                     handle.write(token + "\n")
         if not token.isascii() or not 32 <= len(token) <= 512 or any(c.isspace() for c in token):
             raise ValueError("XHS_API_KEY需为32至512个无空白ASCII字符；请在本地配置。")

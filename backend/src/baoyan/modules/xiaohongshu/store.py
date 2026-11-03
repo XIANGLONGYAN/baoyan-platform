@@ -112,7 +112,9 @@ class TaskStore:
         try:
             if not stat.S_ISREG(os.fstat(descriptor).st_mode):
                 raise ValueError("任务数据库路径必须是普通文件。")
-            os.fchmod(descriptor, 0o600)
+            if os.name != "nt":
+                os.fchmod(descriptor, 0o600)
+            # Windows uses the parent directory's ACL, not POSIX mode bits.
         finally:
             os.close(descriptor)
 
