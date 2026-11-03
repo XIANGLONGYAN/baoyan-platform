@@ -42,7 +42,7 @@ function MentorWorkspace({ reference, profile }: { reference: RunReference; prof
     window.addEventListener('message', receive);
     return () => { active = false; window.removeEventListener('message', receive); };
   }, [channel, reference.id, reference.profile_revision, navigate]);
-  return <iframe ref={frame} title="原版导师匹配工作台" className="mentor-workspace-frame" sandbox="allow-scripts allow-same-origin allow-downloads allow-modals allow-popups allow-popups-to-escape-sandbox" srcDoc={document} style={{ height }} />;
+  return <iframe ref={frame} title="原版导师匹配工作台" className="mentor-workspace-frame" sandbox="allow-forms allow-scripts allow-same-origin allow-downloads allow-modals allow-popups allow-popups-to-escape-sandbox" srcDoc={document} style={{ height }} />;
 }
 
 export default function MentorPage() {
