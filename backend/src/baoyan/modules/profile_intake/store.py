@@ -52,7 +52,7 @@ class ProfileStore:
         with self.connection() as c:
             c.execute("PRAGMA journal_mode=WAL")
             version = c.execute("PRAGMA user_version").fetchone()[0]
-            if version not in {0, 1}:
+            if version not in {0, 1, 2}:
                 raise RuntimeError("画像数据库版本不兼容，需先迁移。")
             if version == 0:
                 if c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchone():
@@ -65,6 +65,17 @@ class ProfileStore:
                     CREATE TABLE drafts(owner TEXT PRIMARY KEY, revision INTEGER NOT NULL,
                         updated_at TEXT NOT NULL, body TEXT NOT NULL);
                     PRAGMA user_version=1;
+                """)
+            if version < 2:
+                c.executescript("""
+                    BEGIN IMMEDIATE;
+                    CREATE TABLE IF NOT EXISTS questionnaire_drafts(owner TEXT PRIMARY KEY,
+                        revision INTEGER NOT NULL, updated_at TEXT NOT NULL, body TEXT NOT NULL);
+                    CREATE TABLE IF NOT EXISTS assist_calls(owner TEXT NOT NULL,
+                        request_id TEXT NOT NULL, fingerprint TEXT NOT NULL, day TEXT NOT NULL,
+                        status TEXT NOT NULL, result TEXT, PRIMARY KEY(owner,request_id));
+                    PRAGMA user_version=2;
+                    COMMIT;
                 """)
 
     @contextmanager
@@ -119,6 +130,50 @@ class ProfileStore:
             if revision != payload.expected_revision:
                 raise RevisionConflict()
             result = record_profile(payload.student_profile, last["submission_id"] if last else str(uuid4()), revision + 1)
+            result.original_profile = payload.original_profile
+            result.questionnaire_state = payload.questionnaire_state
             c.execute("INSERT INTO profiles VALUES(?,?,?,?,?,?)", (owner, result.profile_revision, str(result.submission_id),
                        str(payload.request_id), fingerprint, result.model_dump_json()))
         return result
+
+    def original_draft(self, owner: str, state: dict, expected_revision: int):
+        from .original import OriginalDraftRead, private_state
+        value = private_state(state)
+        with self.connection() as c:
+            c.execute("BEGIN IMMEDIATE")
+            old = c.execute("SELECT revision FROM questionnaire_drafts WHERE owner=?", (owner,)).fetchone()
+            revision = old[0] if old else 0
+            if revision != expected_revision:
+                raise RevisionConflict()
+            result = OriginalDraftRead(state=value, draft_revision=revision + 1,
+                                       updated_at=datetime.now(timezone.utc).isoformat())
+            c.execute("INSERT INTO questionnaire_drafts VALUES(?,?,?,?) ON CONFLICT(owner) DO UPDATE SET revision=excluded.revision,updated_at=excluded.updated_at,body=excluded.body",
+                      (owner, result.draft_revision, result.updated_at, canonical(value)))
+        return result
+
+    def original_state(self, owner: str):
+        with self.connection() as c:
+            row = c.execute("SELECT revision,updated_at,body FROM questionnaire_drafts WHERE owner=?", (owner,)).fetchone()
+        latest = self.status(owner).latest
+        state = latest.questionnaire_state if latest else None
+        if row and (latest is None or row["updated_at"] > latest.created_at):
+            state = json.loads(row["body"])
+        return state, latest.profile_revision if latest else 0, row["revision"] if row else 0, latest
+
+    def reserve_assist(self, owner: str, request_id: str, fingerprint: str, day: str, limit: int):
+        with self.connection() as c:
+            c.execute("BEGIN IMMEDIATE")
+            previous = c.execute("SELECT * FROM assist_calls WHERE owner=? AND request_id=?", (owner, request_id)).fetchone()
+            if previous:
+                if previous["fingerprint"] != fingerprint:
+                    raise RevisionConflict()
+                return previous["status"], json.loads(previous["result"]) if previous["result"] else None
+            if c.execute("SELECT count(*) FROM assist_calls WHERE day=?", (day,)).fetchone()[0] >= limit:
+                return "budget_exhausted", None
+            c.execute("INSERT INTO assist_calls VALUES(?,?,?,?,?,?)", (owner, request_id, fingerprint, day, "running", None))
+        return "new", None
+
+    def finish_assist(self, owner: str, request_id: str, *, succeeded: bool, result: dict):
+        with self.connection() as c:
+            c.execute("UPDATE assist_calls SET status=?,result=? WHERE owner=? AND request_id=? AND status='running'",
+                      ("succeeded" if succeeded else "failed", canonical(result), owner, request_id))

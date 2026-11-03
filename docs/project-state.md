@@ -2,6 +2,14 @@
 
 更新：2026-11-03（Asia/Shanghai）。本页记录当前事实；产品选择见[product-context](product-context.md)，协作规则见[AGENTS](../AGENTS.md)。历史阶段记录保留在Git历史中。
 
+## 原版完整迁移与发布（2026-11-03）
+
+用户已要求从原版保真完整迁移并在一小时内入库、接入网站，授权两路并行及沿用DeepSeek密钥。现已补齐原版资源、全部问卷分支、材料辅助、五项模型能力、完整state快照及恢复；旧简化问题文件删除。后端294项检查通过，前端API类型、类型检查和构建通过；合成浏览器覆盖18题实际控件、v1/v2、恢复、历史、PDF/DOCX和390px。五项DeepSeek真实成功，分析初次结构失败后补回原版JSON形状示例通过，未降低校验。
+
+服务器密钥通过GitHub加密Secret配置，不进入Git或日志；发布仅白名单更新DeepSeek变量，不改注册、小红书开关和账号设置。schema明确1→2迁移；原问卷和辅助接口专门650KB上限，其余保留64KB。退出和身份切换清理baoyan.original.本机草稿。当前正在整合提交、CI及上线验收，最终部署结果需后续核对健康版本和真实HTTPS专用合成账号流程。
+
+以下为本次最初接入阶段记录，当前能力以上文及模块README为准。
+
 ## 研究画像接入（2026-11-03，功能分支）
 
 本机新克隆位于 `D:\保研agent\baoyan-platform`，创建 `feat/profile-intake`，从本地main的3beb22b开始；随后GitHub交互认证及fetch成功，核对origin/main仍为同一提交。网页管理员登录、Git命令凭据与Codex GitHub连接是不同权限，不相互替代。

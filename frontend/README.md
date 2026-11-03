@@ -1,6 +1,6 @@
 # 研路 AI 工作台前端
 
-React + TypeScript + Vite 工作台，包含真实账号与个人资料保存。首页展示信息调研与研究画像。画像在 `feat/profile-intake` 接入手动填写、旧画像JSON导入、账号草稿及确认版本，尚未发布；材料解析、AI辅助和导师匹配未迁移。小红书可创建采集或智能调研任务，查看进度、资料、总结、历史记录并停止任务；香港内测站当前显式关闭采集，需要连接器与模型验收后启用。详见[画像模块说明](../backend/src/baoyan/modules/profile_intake/README.md)。
+React + TypeScript + Vite 工作台，包含真实账号与个人资料保存。首页展示信息调研与研究画像。画像在 `feat/profile-intake` 完整接入原版材料辅助、18题分支、学科目录、细分字段与五项DeepSeek能力，并保留账号草稿及确认版本；导师匹配另行接入，实际发布状态见project-state。小红书可创建采集或智能调研任务，查看进度、资料、总结、历史记录并停止任务；香港内测站当前显式关闭采集，需要连接器与模型验收后启用。详见[画像模块说明](../backend/src/baoyan/modules/profile_intake/README.md)。
 
 ## 页面与代码
 

@@ -193,6 +193,8 @@ class ProfileWrite(BaseModel):
     request_id: UUID
     confirmed: Literal[True]
     data_processing_consent: Literal[True]
+    original_profile: dict | None = None
+    questionnaire_state: dict | None = None
 
 
 class DraftWrite(BaseModel):
@@ -228,6 +230,8 @@ class ProfileRead(BaseModel):
     gaps: list[str]
     model_requests: Literal[0] = 0
     search_requests: Literal[0] = 0
+    original_profile: dict | None = None
+    questionnaire_state: dict | None = None
 
 
 class RevisionSummary(BaseModel):

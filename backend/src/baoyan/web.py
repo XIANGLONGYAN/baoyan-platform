@@ -27,6 +27,7 @@ from baoyan.modules.profile_intake.api import create_router as create_profile_ro
 from baoyan.modules.profile_intake.store import ProfileStore
 
 MAX_BODY_BYTES = 65_536
+PROFILE_BODY_BYTES = 650_000
 DEFAULT_DEV_ORIGIN = "http://127.0.0.1:5173"
 SAFE_HEADERS = {"content-type", "idempotency-key", "x-workspace-client"}
 
@@ -125,6 +126,11 @@ class BrowserBoundary:
         cors = {}
         body = b""
         if api:
+            # Original questionnaire snapshots and up to three extracted texts
+            # are larger than ordinary forms; all other endpoints keep 64 KiB.
+            body_limit = PROFILE_BODY_BYTES if scope["path"].startswith((
+                "/web-api/profile-intake/original/", "/web-api/profile-intake/assist/"
+            )) else MAX_BODY_BYTES
             if (origins and (origin is None or origin not in (self.public, self.dev))) or len(origins) > 1:
                 return await _error(403, "ORIGIN_REJECTED", "页面来源不受支持。")(scope, receive, send)
             if request.headers.get("sec-fetch-site") not in {None, "same-origin", "same-site", "none"}:
@@ -151,11 +157,11 @@ class BrowserBoundary:
                     size = -1
                 if len(lengths) != 1 or size < 0:
                     return await _error(400, "INVALID_BODY", "请求格式无效。")(scope, receive, send)
-                if size > MAX_BODY_BYTES:
+                if size > body_limit:
                     return await _error(413, "BODY_TOO_LARGE", "请求内容过长。")(scope, receive, send)
             chunks = bytearray()
             async for chunk in request.stream():
-                if len(chunks) + len(chunk) > MAX_BODY_BYTES:
+                if len(chunks) + len(chunk) > body_limit:
                     return await _error(413, "BODY_TOO_LARGE", "请求内容过长。")(scope, receive, send)
                 chunks.extend(chunk)
             body = bytes(chunks)

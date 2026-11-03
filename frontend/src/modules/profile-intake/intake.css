@@ -1,4 +1,8 @@
 .intake-page { max-width: 1080px; }
+.intake-original-page { max-width: none; }
+.original-questionnaire-frame { display: block; width: 100%; min-height: 600px; border: 0; background: transparent; }
+.intake-original-note { color: var(--muted); font-size: 13px; line-height: 1.8; margin: -8px 0 20px; }
+.original-profile-json { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.8 "Microsoft YaHei", sans-serif; color: var(--ink); }
 .intake-scope { margin: -15px 0 24px; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .intake-toolbar, .intake-history-buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
 .intake-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 24px; align-items: start; }

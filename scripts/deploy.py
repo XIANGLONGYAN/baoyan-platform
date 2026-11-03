@@ -157,6 +157,40 @@ def root_only():
     os.umask(0o077)
 
 
+def configure_profile_ai(source, env_file=Path('/etc/yanluai/workbench.env')):
+    """Install an explicitly supplied secret from a private operator upload.
+
+    Never accept arbitrary environment names or print submitted values. The
+    upload lives below /etc/yanluai, not the publicly readable release tree.
+    """
+    root_only()
+    source, env_file = Path(source), Path(env_file)
+    if source.is_symlink() or env_file.is_symlink() or not env_file.is_file():
+        raise ValueError('Private configuration path is invalid')
+    try:
+        values = json.loads(source.read_text())
+        if set(values) != {'DEEPSEEK_API_KEY', 'DEEPSEEK_MODEL'}:
+            raise ValueError('Only the profile model configuration is accepted')
+        if not re.fullmatch(r'[A-Za-z0-9_.-]{20,512}', values['DEEPSEEK_API_KEY']):
+            raise ValueError('Profile model credential format is invalid')
+        if not re.fullmatch(r'[A-Za-z0-9_.:/-]{1,160}', values['DEEPSEEK_MODEL']):
+            raise ValueError('Profile model name format is invalid')
+        lines = [line for line in env_file.read_text().splitlines()
+                 if line.partition('=')[0].strip() not in values]
+        text = '\n'.join(lines + [f'{name}={value}' for name, value in values.items()]) + '\n'
+        fd, filename = tempfile.mkstemp(prefix='.profile-ai-', dir=env_file.parent)
+        try:
+            os.fchmod(fd, 0o600)
+            with os.fdopen(fd, 'w') as handle:
+                handle.write(text)
+            Path(filename).replace(env_file)
+        finally:
+            Path(filename).unlink(missing_ok=True)
+    finally:
+        source.unlink(missing_ok=True)
+    print(json.dumps({'profile_ai_configuration': 'installed', 'secrets_logged': False}))
+
+
 def bootstrap():
     root_only()
     for directory in [ROOT, ROOT / 'releases', ROOT / 'tools', ROOT / 'incoming', ROOT / 'python']:
@@ -356,6 +390,8 @@ def main():
     pack.add_argument('--revision', required=True)
     commands.add_parser('bootstrap')
     commands.add_parser('backup')
+    profile_ai = commands.add_parser('configure-profile-ai')
+    profile_ai.add_argument('--file', type=Path, required=True)
     deploy = commands.add_parser('install')
     deploy.add_argument('--archive', type=Path, required=True)
     deploy.add_argument('--revision', required=True)
@@ -366,6 +402,8 @@ def main():
         bootstrap()
     elif args.command == 'backup':
         print(json.dumps({'backup': str(backup())}))
+    elif args.command == 'configure-profile-ai':
+        configure_profile_ai(args.file)
     else:
         install(args.archive, args.revision)
 

@@ -2,7 +2,7 @@
 
 更新日期：2026-11-03。面向国内推免学生，以一个私有主仓库组织网页和后端业务模块。
 
-`feat/profile-intake` 已接入[研究画像](backend/src/baoyan/modules/profile_intake/README.md)，见[草稿PR #4](https://github.com/XIANGLONGYAN/baoyan-platform/pull/4)：手动18类信息、原画像JSON导入、当前账号草稿、确认版本与历史读取。沿用React／Python／Cookie登录；材料解析、AI辅助及导师匹配尚未迁移。尚未合并发布，以下公网状态不因此改变。
+`feat/profile-intake` 已接入[研究画像](backend/src/baoyan/modules/profile_intake/README.md)，见[草稿PR #4](https://github.com/XIANGLONGYAN/baoyan-platform/pull/4)：原版材料辅助与18题分支、学科目录、细分经历与考试、五项DeepSeek辅助、当前账号草稿、确认版本及恢复。沿用React／Python／Cookie登录；导师匹配另行接入。当前发布结果见项目状态和PR检查，不能由代码存在推断云端已启用。
 
 GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-platform)。
 

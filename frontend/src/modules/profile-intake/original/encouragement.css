@@ -1,0 +1,8 @@
+.encouragement{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;padding:34px 24px;margin:24px auto 8px;width:calc(100% - 48px);max-width:1500px;box-sizing:border-box;border-top:1px solid #dce4d4;border-bottom:1px solid #e5e9df;background:linear-gradient(90deg,transparent,#f0f3e9 50%,transparent);color:#3e5e4b}
+.encouragement::before{content:"";width:32px;height:1px;background:#a8b69a;margin-bottom:2px}
+.encouragement-kicker{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:10px;font-weight:400;letter-spacing:4px;color:#849479}
+.encouragement .encouragement-line{font-family:"STKaiti","KaiTi","Kaiti SC","STSong","SimSun",serif;font-size:clamp(20px,1.8vw,29px);font-weight:400;letter-spacing:.08em;line-height:1.8;margin:0;max-width:100%;text-wrap:balance}
+.encouragement button{font-family:"Microsoft YaHei",sans-serif;font-size:10px;font-weight:400;border:0;background:transparent;color:#87977b;padding:7px 12px;cursor:pointer;border-radius:6px}
+.encouragement button:hover{color:#2f6657;background:#e9efdf}.encouragement button:focus-visible{outline:2px solid #7e9c6c;outline-offset:3px}
+@media(max-width:760px){.encouragement{width:calc(100% - 24px);padding:26px 14px;margin-top:20px;gap:10px}.encouragement .encouragement-line{font-size:20px;letter-spacing:.04em}}
+@media print{.encouragement{break-inside:avoid}.encouragement button{display:none}}

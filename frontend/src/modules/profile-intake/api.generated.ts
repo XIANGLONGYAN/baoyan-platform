@@ -17,6 +17,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/profile-intake/assist/{operation}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Assistance */
+        post: operations["assistance_web_api_profile_intake_assist__operation__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/profile-intake/confirm": {
         parameters: {
             query?: never;
@@ -45,6 +62,74 @@ export interface paths {
         put?: never;
         /** Draft */
         post: operations["draft_web_api_profile_intake_draft_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/profile-intake/original/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Original Confirm */
+        post: operations["original_confirm_web_api_profile_intake_original_confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/profile-intake/original/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Original Draft */
+        post: operations["original_draft_web_api_profile_intake_original_draft_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/profile-intake/original/revisions/{revision}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Original Revision */
+        get: operations["original_revision_web_api_profile_intake_original_revisions__revision__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/web-api/profile-intake/original/state": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Original State */
+        get: operations["original_state_web_api_profile_intake_original_state_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -100,6 +185,42 @@ export interface components {
             progress?: string[];
         } & {
             [key: string]: unknown;
+        };
+        /** AssistStatus */
+        AssistStatus: {
+            /**
+             * Provider
+             * @default deepseek
+             * @constant
+             */
+            provider: "deepseek";
+            /** Ready */
+            ready: boolean;
+            /** Requested Model */
+            requested_model: string;
+            /**
+             * Scope
+             * @default configuration_only
+             * @constant
+             */
+            scope: "configuration_only";
+        };
+        /** AssistWrite */
+        AssistWrite: {
+            /**
+             * Consent
+             * @constant
+             */
+            consent: true;
+            /** Payload */
+            payload: {
+                [key: string]: unknown;
+            };
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
         };
         /** Background */
         Background: {
@@ -320,6 +441,79 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** OriginalConfirmWrite */
+        OriginalConfirmWrite: {
+            /**
+             * Confirmed
+             * @constant
+             */
+            confirmed: true;
+            /**
+             * Data Processing Consent
+             * @constant
+             */
+            data_processing_consent: true;
+            /** Expected Revision */
+            expected_revision: number;
+            /** Profile */
+            profile: {
+                [key: string]: unknown;
+            };
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** State */
+            state: {
+                [key: string]: unknown;
+            };
+        };
+        /** OriginalDraftRead */
+        OriginalDraftRead: {
+            /** Draft Revision */
+            draft_revision: number;
+            /** State */
+            state: {
+                [key: string]: unknown;
+            };
+            /** Updated At */
+            updated_at: string;
+        };
+        /** OriginalDraftWrite */
+        OriginalDraftWrite: {
+            /** Expected Revision */
+            expected_revision: number;
+            /** State */
+            state: {
+                [key: string]: unknown;
+            };
+        };
+        /** OriginalRevisionRead */
+        OriginalRevisionRead: {
+            /** Profile */
+            profile: {
+                [key: string]: unknown;
+            } | null;
+            record: components["schemas"]["ProfileRead"];
+            /** State */
+            state: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** OriginalStateRead */
+        OriginalStateRead: {
+            ai: components["schemas"]["AssistStatus"];
+            /** Draft Revision */
+            draft_revision: number;
+            latest: components["schemas"]["ProfileRead"] | null;
+            /** Profile Revision */
+            profile_revision: number;
+            /** State */
+            state: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Path */
         Path: {
             /** Accepted Paths */
@@ -376,10 +570,18 @@ export interface components {
              * @constant
              */
             model_requests: 0;
+            /** Original Profile */
+            original_profile?: {
+                [key: string]: unknown;
+            } | null;
             /** Profile Hash */
             profile_hash: string;
             /** Profile Revision */
             profile_revision: number;
+            /** Questionnaire State */
+            questionnaire_state?: {
+                [key: string]: unknown;
+            } | null;
             /**
              * Schema Version
              * @default baoyan_student_profile.v1.0
@@ -426,6 +628,14 @@ export interface components {
             data_processing_consent: true;
             /** Expected Revision */
             expected_revision: number;
+            /** Original Profile */
+            original_profile?: {
+                [key: string]: unknown;
+            } | null;
+            /** Questionnaire State */
+            questionnaire_state?: {
+                [key: string]: unknown;
+            } | null;
             /**
              * Request Id
              * Format: uuid
@@ -546,6 +756,43 @@ export interface operations {
             };
         };
     };
+    assistance_web_api_profile_intake_assist__operation__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                operation: "parse-resume" | "suggest-fields" | "clarify-direction" | "analyze-profile" | "polish-resume";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssistWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     confirm_web_api_profile_intake_confirm_post: {
         parameters: {
             query?: never;
@@ -608,6 +855,123 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    original_confirm_web_api_profile_intake_original_confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OriginalConfirmWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    original_draft_web_api_profile_intake_original_draft_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OriginalDraftWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OriginalDraftRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    original_revision_web_api_profile_intake_original_revisions__revision__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                revision: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OriginalRevisionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    original_state_web_api_profile_intake_original_state_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OriginalStateRead"];
                 };
             };
         };

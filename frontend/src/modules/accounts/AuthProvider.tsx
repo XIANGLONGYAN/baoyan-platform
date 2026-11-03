@@ -16,6 +16,10 @@ function clearDrafts() {
       const key = sessionStorage.key(index);
       if (key?.startsWith('baoyan.')) sessionStorage.removeItem(key);
     }
+    for (let index = localStorage.length - 1; index >= 0; index--) {
+      const key = localStorage.key(index);
+      if (key?.startsWith('baoyan.original.')) localStorage.removeItem(key);
+    }
   } catch { /* Browsers can disable storage. */ }
 }
 function notifyOtherTabs() {
