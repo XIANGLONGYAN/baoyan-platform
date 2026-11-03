@@ -52,7 +52,7 @@ jobs:
           mkdir -p var/mentor-runtime
           cp backend/src/baoyan/modules/mentor_matching/node/package.json backend/src/baoyan/modules/mentor_matching/node/package-lock.json var/mentor-runtime/
           npm ci --prefix var/mentor-runtime --omit=dev
-          npm rebuild better-sqlite3 --prefix var/mentor-runtime --ignore-scripts=false --allow-scripts=better-sqlite3
+          npm rebuild better-sqlite3 --prefix var/mentor-runtime --ignore-scripts=false
           cp "$(command -v node)" var/mentor-runtime/node
           var/mentor-runtime/node -e "require('./var/mentor-runtime/node_modules/better-sqlite3')(':memory:').close()"
       - name: Verify and build frontend
