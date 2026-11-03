@@ -1,6 +1,6 @@
 # 研路ai｜协作汇报材料
 
-两个模块已合并到共同仓库。网站入口：[研究画像](https://yanluai.cn/application-profile) → [导师匹配](https://yanluai.cn/mentor-matching)，使用已有账号登录。最终线上验收状态以仓库 `docs/project-state.md` 和 GitHub Actions 为准。
+两个模块已合并到共同仓库。网站入口：[研究画像](https://yanluai.cn/application-profile) → [导师匹配](https://yanluai.cn/mentor-matching)，使用已有账号登录。2026-11-03最终应用版本b57cd96已通过线上真实验收；后续状态以仓库 `docs/project-state.md` 和 GitHub Actions 为准。
 
 浏览器打开 `index.html` 可展示用户流程、技术原理、市场比较与会议议题；该导览不调用模型，实际交互通过网站链接进入。
 
