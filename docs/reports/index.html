@@ -37,7 +37,7 @@
 </section>
 <section id="tech" role="tabpanel" aria-labelledby="tab-tech" hidden>
 <p class="eyebrow">CONTRACT / WORKFLOW / TRACEABILITY</p><h2>协作者接收的是明确版本的画像。</h2><p class="lead">事实与意愿由用户确认；证据、结论与反馈保留各自来源，不随画像更新静默变化。</p>
-<div class="technical"><div><h3>七个工作流节点</h3><div class="pipeline"><span>确认目标 →</span><span>拆解计划 →</span><span>召回证据 →</span><span>身份依据 →</span><span>匹配分析 →</span><span>引用／语义检查 →</span><span>比较报告</span></div><div class="rows"><div class="row"><b>画像封装</b><span>独立数据获取步骤为规则校验与封装，零模型调用；智能分析位于上游。</span></div><div class="row"><b>模型分析</b><span>真实模式使用确认字段分析，并进行语义复核；程序检查两端摘录与来源归属。</span></div><div class="row"><b>持久状态</b><span>LangGraph.js＋SQLite 检查点；报告、反馈等仍依赖本地单进程 FileStore。</span></div><div class="row"><b>当前限制</b><span>身份节点使用已整理样本依据；尚无广泛自动发现与自动身份消歧。模型复核不等于独立学科验收。</span></div></div></div><div><h3>最小交接信息</h3><pre><code>{
+<div class="technical"><div><h3>七个工作流节点</h3><div class="pipeline"><span>确认目标 →</span><span>拆解计划 →</span><span>召回证据 →</span><span>身份依据 →</span><span>匹配分析 →</span><span>引用／语义检查 →</span><span>比较报告</span></div><div class="rows"><div class="row"><b>画像封装</b><span>独立数据获取步骤为规则校验与封装，零模型调用；智能分析位于上游。</span></div><div class="row"><b>模型分析</b><span>真实模式使用确认字段分析，并进行语义复核；程序检查两端摘录与来源归属。</span></div><div class="row"><b>持久状态</b><span>团队React/Python工作台＋私有Node/LangGraph进程；SQLite检查点与FileStore保存于服务器私有目录。</span></div><div class="row"><b>当前限制</b><span>身份节点使用已整理样本依据；尚无广泛自动发现与自动身份消歧。模型复核不等于独立学科验收。</span></div></div></div><div><h3>最小交接信息</h3><pre><code>{
   "handoff_version": "mentor-profile-handoff.v1",
   "source": {
     "submission_id": "记录标识",
@@ -48,7 +48,7 @@
   "preparation_evidence": ["经历与能力字段"],
   "constraints": "保留偏好与限制",
   "gaps": ["尚未知或未核验事项"]
-}</code></pre><p class="mini">结构示意，字段值并非可直接发送的请求。接口契约见原项目 docs/架构与协作接口.md。</p><div class="band"><p>下一步要统一：谁维护画像、如何传递版本、哪些错误需要用户处理、更新画像后何时重跑。</p></div></div></div>
+}</code></pre><p class="mini">结构示意，字段值并非可直接发送的请求。接口以Python路由及生成类型为准；模块说明见backend/src/baoyan/modules。</p><div class="band"><p>已按账号和确认版本交接；下一步确定维护责任、画像更新后何时重跑，以及真实效果验收标准。</p></div></div></div>
 </section>
 <section id="market" role="tabpanel" aria-labelledby="tab-market" hidden>
 <p class="eyebrow">MARKET CHECK / 2026.11.03</p><h2>已有供给，迫使我们回答更具体的问题。</h2><p class="lead">“有推荐、有理由、有来源”已有公开方案。我们需要验证整条流程是否让学生做出更清楚、可行动的研究选择。</p>
