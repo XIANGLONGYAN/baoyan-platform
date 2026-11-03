@@ -16,7 +16,7 @@
 
 当前运行环境：Windows `backend/.venv`；WSL工具位于 `/home/guo/.cache/yanluai/bin/uv`，独立后端环境 `/home/guo/.cache/yanluai/profile-intake-venv`。WSL测试从同一仓库的 `/mnt/d/保研agent/baoyan-platform` 执行并设置 `UV_PROJECT_ENVIRONMENT`，不混用Windows虚拟环境或node_modules。合成浏览器辅助资料在忽略的 `var/profile-intake-qa/`。
 
-尚未合并或部署本功能；云端画像保存、数据库备份恢复、真实学生试填和智能能力仍待后续验收。PR只检查，合并main才发布。当前目标为整理改动、推送此分支并创建草稿PR，最终提交与PR结果以实际操作为准。
+代码提交f5f36d7已推送到 `origin/feat/profile-intake`，已创建[草稿PR #4](https://github.com/XIANGLONGYAN/baoyan-platform/pull/4)，目标main；GitHub连接器仍返回私仓404，本次通过本机Git已授权身份完成推送及GitHub REST请求，凭据未写入文件或日志。尚未合并或部署本功能；云端画像保存、数据库备份恢复、真实学生试填和智能能力仍待后续验收。PR只检查，合并main才发布；云端检查结果应以该PR实际记录为准，不把本地通过提前写成CI通过。
 
 ## 本轮仓库整理（2026-11-01）
 
