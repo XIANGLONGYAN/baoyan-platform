@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-11-03",
+  "timezone": "Asia/Shanghai",
+  "method": "公开官网及仓库文档阅读；未登录、购买或运行竞品。数量和效果声明不作独立验证。",
+  "sources": [
+    {"name":"猫猫找导师","url":"https://maomaomentor.vip/","type":"官方产品页","observed":"方向及地区筛选；院校与导师规模为平台声明","unknown":"实际推荐质量、更新与去重"},
+    {"name":"保研信息通知网·AI保研定位","url":"https://www.baoyannews.com/ai-positioning","type":"官方产品页","observed":"简历上传、学科、院校冲稳保与准备策略入口","unknown":"8000+案例训练声明及预测质量"},
+    {"name":"高顿去保研","url":"https://www.gaodun.com/baoyan/","type":"官方产品页","observed":"AI背景评估入口与人工辅导服务","unknown":"实际报告、算法、成交价格及效果"},
+    {"name":"PI Review","url":"https://pi-review.com/","type":"官方产品页","observed":"PI检索、匿名评价、编辑删除和大学邮箱注册说明","unknown":"评价真实性及国内适用性"},
+    {"name":"ProfFound","url":"https://github.com/gong-rh/ProfFound","type":"作者仓库文档","observed":"档案、多源发现、OpenAlex、消歧、匹配和报告流程说明","unknown":"端到端效果及当前API适配；未复测文档测试数量"},
+    {"name":"baoyan-mail-skills","url":"https://github.com/chanke17/baoyan-mail-skills","type":"作者仓库文档","observed":"导师发现、套磁草稿、审核发送及回复监控三个Skill；不包含后台网站和候选数据","unknown":"各宿主实际执行效果"},
+    {"name":"baoyan_teacher_search","url":"https://github.com/kalinplus/baoyan_teacher_search","type":"作者仓库文档","observed":"院系列表规则、主页采集、模型提取与匹配、HTML报告","unknown":"列出院系的当前采集效果与数据权利；未运行"},
+    {"name":"Japan Professor Match","url":"https://github.com/Kafkaesque-luk/japan-professor-match","type":"作者仓库文档","observed":"向量召回、扩词、分组、详情与5000样本说明","unknown":"线上全量规模及效果、来源数据再利用条件；本轮未运行"},
+    {"name":"保研 Agent Benchmark","url":"https://github.com/yeyuxin777/baoyan-agent-benchmark","type":"作者仓库文档","observed":"70题、23案例、83回答阶段；择校规划及信息更新；注明输入预算和评审限制","unknown":"对逐导师研究契合的外部效度；本轮未执行评测"}
+  ],
+  "local_status_evidence": [
+    "../baoyan-survey/server/agents/data-acquisition.mjs",
+    "../baoyan-survey/server/agents/profile-handoff.mjs",
+    "../baoyan-survey/server/agents/demo-workflow.mjs",
+    "../baoyan-survey/package.json",
+    "../baoyan-survey/docs/导师推荐Demo.md",
+    "../baoyan-survey/docs/架构与协作接口.md",
+    "../mentor-agent-research/规则确认记录.md"
+  ],
+  "local_status_limit": "已检查以上代码、锁定依赖与实现记录，未重新执行全量网站和模型验收；旧状态文件存在与后续实现冲突的表述。"
+}
