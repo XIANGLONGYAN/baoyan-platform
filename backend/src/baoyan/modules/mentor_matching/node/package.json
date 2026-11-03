@@ -1,0 +1,22 @@
+{
+  "name": "yanluai-intake-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env scripts/local-server.mjs",
+    "demo": "node scripts/local-server.mjs --demo",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "npx --yes netlify-cli deploy --prod --dir site --functions netlify/functions --no-build",
+    "dev": "npx --yes netlify-cli dev",
+    "build": "node scripts/check-package.mjs",
+    "test:browser": "node scripts/browser-smoke.cjs"
+  },
+  "dependencies": {
+    "@langchain/langgraph": "1.5.3",
+    "@langchain/langgraph-checkpoint-sqlite": "1.1.0"
+  }
+}

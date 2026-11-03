@@ -87,6 +87,9 @@ def build_package(output, revision):
         wheels = list(artifacts.glob('*.whl'))
         if len(wheels) != 1:
             raise ValueError('Expected exactly one application wheel')
+        mentor_runtime = source / 'var/mentor-runtime'
+        if (mentor_runtime / 'node').is_file():
+            shutil.copytree(mentor_runtime, artifacts / 'mentor-runtime')
         tracked = run(['git', '-C', source, 'ls-files', '-z']).split('\0')
         entries = [name for name in tracked if name in {'backend/pyproject.toml', 'backend/uv.lock'}
                    or name.startswith(('backend/src/', 'scripts/'))]
@@ -341,6 +344,23 @@ def install(archive, revision):
         run([uv, 'venv', '--python', '3.12', venv], env=env)
         run([uv, 'pip', 'install', '--python', venv / 'bin/python', '--require-hashes', '-r', release / 'artifacts/requirements.txt'], env=env)
         run([uv, 'pip', 'install', '--python', venv / 'bin/python', '--no-deps', release / manifest['wheel']], env=env)
+        mentor_runtime = release / 'artifacts/mentor-runtime'
+        if (mentor_runtime / 'node').is_file():
+            (mentor_runtime / 'node').chmod(0o755)
+            module = release / 'backend/src/baoyan/modules/mentor_matching/node'
+            (module / 'node_modules').symlink_to(mentor_runtime / 'node_modules', target_is_directory=True)
+            # Current code is installed as a wheel, so expose the same private
+            # runtime location to the package's Node launcher as well.
+            mentor_data = STATE / 'mentor'
+            mentor_data.mkdir(mode=0o700, exist_ok=True)
+            mentor_data.chmod(0o700)
+            service_user = pwd.getpwnam('yanluai')
+            os.chown(mentor_data, service_user.pw_uid, service_user.pw_gid)
+            env_file = Path('/etc/yanluai/workbench.env')
+            lines = env_file.read_text().splitlines()
+            if not any(line.startswith('MENTOR_DATA_DIR=') for line in lines):
+                with env_file.open('a') as handle:
+                    handle.write(f'\nMENTOR_DATA_DIR={mentor_data}\n')
         snapshot = backup()
         for unit in (release / 'scripts/systemd').glob('yanluai-*'):
             shutil.copy2(unit, Path('/etc/systemd/system') / unit.name)
@@ -354,14 +374,15 @@ def install(archive, revision):
         link.symlink_to(release)
         link.replace(current)
         try:
-            run(['systemctl', 'enable', 'yanluai-web', 'yanluai-worker', 'yanluai-backup.timer'])
-            run(['systemctl', 'restart', 'yanluai-web', 'yanluai-worker'])
+            run(['systemctl', 'enable', 'yanluai-web', 'yanluai-worker', 'yanluai-mentor', 'yanluai-backup.timer'])
+            run(['systemctl', 'restart', 'yanluai-mentor', 'yanluai-web', 'yanluai-worker'])
             check_health(revision)
         except Exception:
             if previous is not None:
                 link.symlink_to(previous)
                 link.replace(current)
                 run(['systemctl', 'restart', 'yanluai-web', 'yanluai-worker'])
+                run(['systemctl', 'stop', 'yanluai-mentor'])
             else:
                 run(['systemctl', 'stop', 'yanluai-web', 'yanluai-worker'])
             raise
