@@ -10,6 +10,7 @@ import '../modules/accounts/accounts.css';
 const AuthPage = lazy(() => import('../modules/accounts/AuthPage'));
 const ProfilePage = lazy(() => import('../modules/accounts/ProfilePage'));
 const ResearchPage = lazy(() => import('../modules/xiaohongshu/ResearchPage'));
+const IntakePage = lazy(() => import('../modules/profile-intake/IntakePage'));
 
 function Brand() {
   return <Link className="brand" to="/" aria-label="研路 AI首页">
@@ -23,6 +24,7 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
     <NavLink to="/" end onClick={onNavigate}><Home size={18} aria-hidden="true" /><span>首页</span></NavLink>
     <NavLink to="/profile" onClick={onNavigate}><UserRound size={18} aria-hidden="true" /><span>个人资料</span></NavLink>
     <p className="nav-label">已接入功能</p>
+    <NavLink to="/application-profile" onClick={onNavigate}><UserRound size={18} aria-hidden="true" /><span>研究画像</span><ChevronRight size={15} aria-hidden="true" /></NavLink>
     <NavLink to="/research" onClick={onNavigate}><Search size={18} aria-hidden="true" /><span>信息调研</span><ChevronRight size={15} aria-hidden="true" /></NavLink>
   </nav>;
 }
@@ -35,7 +37,7 @@ function Workbench() {
   const [helpOpen, setHelpOpen] = useState(false);
   const connection = useCapabilities();
   const isResearch = location.pathname.startsWith('/research');
-  const pageTitle = isResearch ? '信息调研' : location.pathname === '/profile' ? '个人资料' : location.pathname === '/' ? '首页' : '页面未找到';
+  const pageTitle = isResearch ? '信息调研' : location.pathname === '/application-profile' ? '研究画像' : location.pathname === '/profile' ? '个人资料' : location.pathname === '/' ? '首页' : '页面未找到';
 
   useEffect(() => {
     document.title = `${pageTitle} · 研路 AI`;
@@ -72,6 +74,7 @@ function Workbench() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/application-profile" element={<IntakePage />} />
             <Route path="/research" element={<ResearchPage />} />
             <Route path="/research/:taskId" element={<ResearchPage />} />
             <Route path="*" element={<div className="not-found"><h1>这个页面还不存在</h1><p>回到首页，选择已经接入的功能。</p><Link className="button button--primary" to="/">返回首页</Link></div>} />

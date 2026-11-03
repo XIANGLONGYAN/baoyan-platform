@@ -1,6 +1,30 @@
 # 当前项目状态与下一步
 
-更新：2026-11-01（Asia/Shanghai）。本页记录当前事实；产品选择见[product-context](product-context.md)，协作规则见[AGENTS](../AGENTS.md)。历史阶段记录保留在Git历史中。
+更新：2026-11-03（Asia/Shanghai）。本页记录当前事实；产品选择见[product-context](product-context.md)，协作规则见[AGENTS](../AGENTS.md)。历史阶段记录保留在Git历史中。
+
+## 原版完整迁移与发布（2026-11-03）
+
+用户已要求从原版保真完整迁移并在一小时内入库、接入网站，授权两路并行及沿用DeepSeek密钥。现已补齐原版资源、全部问卷分支、材料辅助、五项模型能力、完整state快照及恢复；旧简化问题文件删除。后端294项检查通过，前端API类型、类型检查和构建通过；合成浏览器覆盖18题实际控件、v1/v2、恢复、历史、PDF/DOCX和390px。五项DeepSeek真实成功，分析初次结构失败后补回原版JSON形状示例通过，未降低校验。
+
+服务器密钥通过GitHub加密Secret配置，不进入Git或日志；发布仅白名单更新DeepSeek变量，不改注册、小红书开关和账号设置。schema明确1→2迁移；原问卷和辅助接口专门650KB上限，其余保留64KB。退出和身份切换清理baoyan.original.本机草稿。当前正在整合提交、CI及上线验收，最终部署结果需后续核对健康版本和真实HTTPS专用合成账号流程。
+
+以下为本次最初接入阶段记录，当前能力以上文及模块README为准。
+
+## 研究画像接入（2026-11-03，功能分支）
+
+本机新克隆位于 `D:\保研agent\baoyan-platform`，创建 `feat/profile-intake`，从本地main的3beb22b开始；随后GitHub交互认证及fetch成功，核对origin/main仍为同一提交。网页管理员登录、Git命令凭据与Codex GitHub连接是不同权限，不相互替代。
+
+已适配原独立问卷的手动主流程：18类资料、旧画像JSON导入、账号草稿、用户确认、不可变版本、历史回读和下载。页面 `/application-profile`，后端 `modules/profile_intake`，前端 `modules/profile-intake`；使用已有Cookie身份、FastAPI/Pydantic及生成类型，不将旧Node服务或Bearer链接直接嵌入公共网站。画像SQLite复用现有私有持久根和递归备份范围，不修改账号数据库。详见[模块README](../backend/src/baoyan/modules/profile_intake/README.md)。
+
+迁移未等价覆盖旧版所有交互：学科树、逐项目／考试表单、材料上传解析、AI学科识别、方向澄清、画像分析尚未迁移。旧结构化补充字段可导入并展示核对；不把旧确认状态或旧凭证作为当前账号授权。导师匹配另建功能分支，尚未接入本仓库；不把两个导师样本原型报告成全网服务。
+
+已完成本地验证：WSL Ubuntu24.04完整279项后端检查通过；Windows新增15项画像行为检查通过；前端API生成一致性、类型与构建通过。合成账号浏览器使用真实接口完成18类填写、刷新、草稿、v1/v2与旧版本、导入未确认、两用户隔离、退出清理和1440/360px检查。未调用外部模型、采集或邮件。Windows运行完整旧套件遇到POSIX权限／符号链接权限和fcntl依赖，完整验收改在WSL，不通过跳过这些断言伪称通过。
+
+为本机联调修复两个原有os.fchmod调用的Windows兼容，保留Linux路径；类型生成修复Windows解释器位置与stdout UTF-8。部署脚本及worker锁仍面向Linux，没有扩写Windows部署体系。
+
+当前运行环境：Windows `backend/.venv`；WSL工具位于 `/home/guo/.cache/yanluai/bin/uv`，独立后端环境 `/home/guo/.cache/yanluai/profile-intake-venv`。WSL测试从同一仓库的 `/mnt/d/保研agent/baoyan-platform` 执行并设置 `UV_PROJECT_ENVIRONMENT`，不混用Windows虚拟环境或node_modules。合成浏览器辅助资料在忽略的 `var/profile-intake-qa/`。
+
+代码提交f5f36d7已推送到 `origin/feat/profile-intake`，已创建[草稿PR #4](https://github.com/XIANGLONGYAN/baoyan-platform/pull/4)，目标main；GitHub连接器仍返回私仓404，本次通过本机Git已授权身份完成推送及GitHub REST请求，凭据未写入文件或日志。尚未合并或部署本功能；云端画像保存、数据库备份恢复、真实学生试填和智能能力仍待后续验收。PR只检查，合并main才发布；云端检查结果应以该PR实际记录为准，不把本地通过提前写成CI通过。
 
 ## 本轮仓库整理（2026-11-01）
 

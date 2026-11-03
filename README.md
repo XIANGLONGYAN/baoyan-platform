@@ -1,6 +1,8 @@
 # 研路 AI · 保研网页工作台
 
-更新日期：2026-11-01。面向国内推免学生，以一个私有主仓库组织网页和后端业务模块。
+更新日期：2026-11-03。面向国内推免学生，以一个私有主仓库组织网页和后端业务模块。
+
+`feat/profile-intake` 已接入[研究画像](backend/src/baoyan/modules/profile_intake/README.md)，见[草稿PR #4](https://github.com/XIANGLONGYAN/baoyan-platform/pull/4)：原版材料辅助与18题分支、学科目录、细分经历与考试、五项DeepSeek辅助、当前账号草稿、确认版本及恢复。沿用React／Python／Cookie登录；导师匹配另行接入。当前发布结果见项目状态和PR检查，不能由代码存在推断云端已启用。
 
 GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-platform)。
 
@@ -44,11 +46,13 @@ uv run --project backend --extra api --extra model --frozen --env-file .env baoy
 frontend/src/
 ├── app/                     # 首页、路由、导航和工作台样式
 ├── modules/accounts/        # 注册登录、邮箱验证、资料编辑
+├── modules/profile-intake/  # 研究画像采集、核对、草稿及确认版本
 ├── modules/xiaohongshu/      # 信息调研页面及接口调用
 └── shared/                  # 实际共用的组件与工具
 backend/src/baoyan/
 ├── web.py                   # 网页入口、身份注入、浏览器请求边界
 ├── accounts/                # 共用账号、会话、资料、邮件与配置
+├── modules/profile_intake/  # 确认画像、版本存储及本人API
 └── modules/xiaohongshu/      # 连接器、完整流程、Skill、API、存储和 worker
 backend/tests/               # 后端行为检查与隔离的合成预览入口
 ```

@@ -1,0 +1,99 @@
+"""Browser routes; ownership always comes from the verified workspace session."""
+from collections.abc import Callable
+
+from fastapi import APIRouter, Depends, HTTPException, Path
+from pydantic import ValidationError
+
+from .schemas import DraftRead, DraftWrite, ProfileRead, ProfileStatus, ProfileWrite, StudentProfile, ValidationRead, profile_issues
+from .store import ProfileStore, RevisionConflict
+from .original import (AssistWrite, Operation, OriginalConfirmWrite, OriginalDraftRead, OriginalDraftWrite,
+                       OriginalRevisionRead, OriginalStateRead, confirmed_student, original_issues, private_state)
+from . import assist
+
+
+def create_router(store: ProfileStore, owner_dependency: Callable) -> APIRouter:
+    router = APIRouter(prefix="/web-api/profile-intake", tags=["profile-intake"])
+
+    @router.get("", response_model=ProfileStatus)
+    def status(owner: str = Depends(owner_dependency)):
+        return store.status(owner)
+
+    @router.get("/revisions/{revision}", response_model=ProfileRead)
+    def revision(revision: int = Path(ge=1), owner: str = Depends(owner_dependency)):
+        result = store.read(owner, revision)
+        if result is None:
+            raise HTTPException(404, detail={"code": "PROFILE_NOT_FOUND"})
+        return result
+
+    @router.post("/validate", response_model=ValidationRead)
+    def validate(payload: StudentProfile, owner: str = Depends(owner_dependency)):
+        issues = profile_issues(payload)
+        return ValidationRead(complete=not issues, issues=issues)
+
+    @router.post("/draft", response_model=DraftRead)
+    def draft(payload: DraftWrite, owner: str = Depends(owner_dependency)):
+        try:
+            return store.draft(owner, payload)
+        except RevisionConflict:
+            raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT"}) from None
+
+    @router.post("/confirm", response_model=ProfileRead)
+    def confirm(payload: ProfileWrite, owner: str = Depends(owner_dependency)):
+        issues = profile_issues(payload.student_profile)
+        if issues:
+            raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "issues": [i.model_dump() for i in issues]})
+        try:
+            return store.confirm(owner, payload)
+        except RevisionConflict:
+            raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT"}) from None
+
+    @router.get("/original/state", response_model=OriginalStateRead)
+    def original_state(owner: str = Depends(owner_dependency)):
+        state, revision, draft_revision, latest = store.original_state(owner)
+        return OriginalStateRead(state=state, profile_revision=revision, draft_revision=draft_revision, latest=latest, ai=assist.status())
+
+    @router.post("/original/draft", response_model=OriginalDraftRead)
+    def original_draft(payload: OriginalDraftWrite, owner: str = Depends(owner_dependency)):
+        try:
+            return store.original_draft(owner, payload.state, payload.expected_revision)
+        except RevisionConflict:
+            raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT", "message": "草稿已由其他页面更新，请先读取最新版本。"}) from None
+
+    @router.post("/original/confirm", response_model=ProfileRead)
+    def original_confirm(payload: OriginalConfirmWrite, owner: str = Depends(owner_dependency)):
+        raw = payload.profile.get("student_profile")
+        if not isinstance(raw, dict):
+            raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "message": "缺少可核对的学生画像。"})
+        try:
+            student = confirmed_student(raw)
+        except (ValueError, TypeError, ValidationError):
+            raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "message": "画像字段格式不正确，请核对成绩、年份和选项。"}) from None
+        issues = original_issues(student)
+        if issues:
+            raise HTTPException(422, detail={"code": "PROFILE_INCOMPLETE", "message": issues[0].message, "issues": [i.model_dump() for i in issues]})
+        # Preserve source snapshots separately from normalized downstream fields.
+        original_profile = {k: v for k, v in payload.profile.items() if k not in {"token", "key", "collection", "credentials"}}
+        try:
+            return store.confirm(owner, ProfileWrite(student_profile=student, expected_revision=payload.expected_revision,
+                                  request_id=payload.request_id, confirmed=True, data_processing_consent=True,
+                                  original_profile=original_profile, questionnaire_state=private_state(payload.state)))
+        except RevisionConflict:
+            raise HTTPException(409, detail={"code": "PROFILE_REVISION_CONFLICT", "message": "画像版本已更新，请先读取最新版本。"}) from None
+
+    @router.get("/original/revisions/{revision}", response_model=OriginalRevisionRead)
+    def original_revision(revision: int = Path(ge=1), owner: str = Depends(owner_dependency)):
+        record = store.read(owner, revision)
+        if record is None:
+            raise HTTPException(404, detail={"code": "PROFILE_NOT_FOUND", "message": "没有找到此画像版本。"})
+        return OriginalRevisionRead(record=record, state=record.questionnaire_state, profile=record.original_profile)
+
+    @router.post("/assist/{operation}", response_model=dict)
+    async def assistance(operation: Operation, payload: AssistWrite, owner: str = Depends(owner_dependency)):
+        try:
+            return await assist.execute(store, owner, operation, payload)
+        except RevisionConflict:
+            raise HTTPException(409, detail={"code": "PROFILE_REQUEST_CONFLICT", "message": "同一请求编号不能用于不同内容。"}) from None
+        except assist.AssistanceError as error:
+            raise HTTPException(error.status, detail={"code": error.code, "message": error.message}) from None
+
+    return router

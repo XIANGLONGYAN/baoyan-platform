@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import openapiTS, { astToString } from 'openapi-typescript';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const python = process.env.BAOYAN_PYTHON || path.join(root, 'backend/.venv/bin/python');
+const python = process.env.BAOYAN_PYTHON || path.join(root, process.platform === 'win32' ? 'backend/.venv/Scripts/python.exe' : 'backend/.venv/bin/python');
 const sources = { xiaohongshu: `
 import json
 from pathlib import Path
@@ -26,11 +26,20 @@ with TemporaryDirectory() as folder:
     app = FastAPI()
     app.include_router(accounts.router)
     print(json.dumps(app.openapi(), ensure_ascii=False))
+`, 'profile-intake': `
+import json
+from pathlib import Path
+from fastapi import FastAPI
+from baoyan.modules.profile_intake.api import create_router
+from baoyan.modules.profile_intake.store import ProfileStore
+app = FastAPI()
+app.include_router(create_router(ProfileStore(Path('unused.sqlite3')), lambda: 'schema-only'))
+print(json.dumps(app.openapi(), ensure_ascii=False))
 ` };
 for (const [module, source] of Object.entries(sources)) {
 const schema = JSON.parse(execFileSync(python, ['-c', source], {
   cwd: root,
-  env: { ...process.env, PYTHONPATH: path.join(root, 'backend/src') },
+  env: { ...process.env, PYTHONPATH: path.join(root, 'backend/src'), PYTHONIOENCODING: 'utf-8' },
   encoding: 'utf8', maxBuffer: 8 * 1024 * 1024,
 }));
 const output = '// Generated from the actual Python API. Run npm run api:generate; do not edit.\n'
