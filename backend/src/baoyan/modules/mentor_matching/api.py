@@ -67,7 +67,7 @@ class Gateway:
         profile=deepcopy(record.original_profile) if record.original_profile else {"schema_version":"baoyan_student_profile.v1.0","student_profile":record.student_profile.model_dump(mode="json")}
         profile["completion"]={"is_complete":True,"portrait_confirmed":True}
         profile["schema_version"]="baoyan_student_profile.v1.0"
-        return {"profile":profile,"submission_id":str(record.submission_id),"profile_revision":record.profile_revision}
+        return {"profile":profile,"submission_id":str(record.submission_id),"profile_revision":record.profile_revision,"profile_created_at":record.created_at}
 
     def authorize(self, owner: str, run_id: str):
         try: UUID(run_id)
@@ -94,6 +94,11 @@ def create_router(profiles: ProfileStore, owner_dependency: Callable, internal_s
     @router.post("/start",response_model=MentorRunStart)
     def start(payload:MentorStart,owner: str=Depends(owner_dependency)):
         profile=gateway.profile(owner,payload.profile_revision)
+        c=gateway.db()
+        try: existing=c.execute("SELECT id FROM runs WHERE owner=? AND revision=?",(owner,payload.profile_revision)).fetchone()
+        finally: c.close()
+        if existing:
+            return MentorRunStart(id=existing["id"],profile_revision=payload.profile_revision,duplicate=True)
         request_id=str(uuid5(NAMESPACE_URL,owner+":mentor:"+str(payload.profile_revision)))
         owner_token=hashlib.sha256((gateway.secret()+owner+":mentor-owner").encode()).hexdigest()
         result=gateway.call("start",{**profile,"request_id":request_id,"owner_token":owner_token,"mode":"live","refresh":True})

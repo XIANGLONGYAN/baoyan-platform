@@ -18,7 +18,7 @@ const api = await createDemoService({store: new FileStore(path.join(directory, '
   checkpointer: SqliteSaver.fromConnString(path.join(directory, 'checkpoints.sqlite3')), durable: true});
 
 function handoff(body) {
-  const result = acquireProfile(body.profile, {submission_id: body.submission_id, profile_revision: body.profile_revision});
+  const result = acquireProfile(body.profile, {submission_id: body.submission_id, profile_revision: body.profile_revision, at: body.profile_created_at});
   return adaptAcquisition(result);
 }
 const server = http.createServer(async (request, response) => {

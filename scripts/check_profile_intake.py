@@ -85,6 +85,9 @@ async def smoke():
                     if result.get('status') in {'complete', 'failed', 'awaiting_clarification'}:
                         break
                     await asyncio.sleep(2)
+                print(json.dumps({'mentor_state': result.get('status'), 'error': result.get('error'), 'steps': [item.get('step') for item in result.get('trace', [])]}, ensure_ascii=True))
+                reopened = await client.post('/web-api/mentor-matching/start', json={'profile_revision': 1})
+                assert reopened.status_code == 200 and reopened.json()['id'] == run_id, 'Same-version reopening failed'
                 assert result.get('status') == 'complete' and result.get('report', {}).get('candidates'), 'Live mentor workflow did not complete'
                 print(json.dumps({'mentor_cloud_smoke': 'passed', 'candidates': len(result['report']['candidates'])}))
                 await client.post('/web-api/auth/logout')

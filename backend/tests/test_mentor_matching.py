@@ -27,6 +27,9 @@ def test_mentor_start_uses_saved_profile_and_hides_runtime_token(web,monkeypatch
     assert started.status_code==200,started.text
     assert "token" not in started.text
     public_id=started.json()["id"]
+    reopened=client.post(BASE+"/start",headers=HEADERS,json={"profile_revision":1})
+    assert reopened.json()=={"id":public_id,"profile_revision":1,"duplicate":True}
+    assert len(calls)==1
     assert public_id!=node_id
     response=client.get(BASE+"/runs/"+public_id,headers=HEADERS)
     assert response.status_code==200 and response.json()["id"]==public_id
