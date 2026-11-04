@@ -11,7 +11,7 @@
 - `searches/`：市场、网页、Gitee等查询与实际响应范围；搜索命中不计作原文获取成功。
 - [COVERAGE.md](COVERAGE.md)：方向和渠道覆盖检查点。
 - `external-leads.json`：付费/需登录/源地址待解析等线索，未混入原文数量。
-- `summary.json`：有时间戳的统计检查点，采集进行时可能落后于逐条文件。
+- `summary.json`：本地工作区有时间戳的统计检查点，采集进行时可能落后于逐条文件；远端草稿PR可能尚未推送最新本地原文，已暂存审计范围见STAGED-AUDIT.json，最终交付前需统一核对。
 
 `collected`表示已保存Skill和本轮尝试收集的引用资源；`partial`表示Skill原文已取得而资源存在缺失；`metadata-only`表示仅登记来源（例如许可需核对）；`acquisition-failed`表示本次未取得可保存原文。完整性和适用性分开判断。
 
