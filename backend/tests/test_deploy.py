@@ -20,6 +20,32 @@ ci_spec.loader.exec_module(ci)
 REVISION = 'a' * 40
 
 
+def test_profile_secret_install_preserves_other_settings_and_never_logs_secret(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    config = tmp_path / 'workbench.env'
+    config.write_text('ACCOUNT_REGISTRATION_MODE=closed\nXHS_COLLECTION_ENABLED=0\nDEEPSEEK_MODEL=old\n')
+    incoming = tmp_path / 'incoming.json'
+    synthetic_key = 'synthetic-profile-secret-12345678'
+    incoming.write_text(json.dumps({'DEEPSEEK_API_KEY': synthetic_key, 'DEEPSEEK_MODEL': 'synthetic-model'}))
+    deploy.configure_profile_ai(incoming, config)
+    saved = config.read_text()
+    assert 'ACCOUNT_REGISTRATION_MODE=closed' in saved and 'XHS_COLLECTION_ENABLED=0' in saved
+    assert saved.count('DEEPSEEK_MODEL=') == 1 and synthetic_key in saved
+    assert stat.S_IMODE(config.stat().st_mode) == 0o600 and not incoming.exists()
+    assert synthetic_key not in capsys.readouterr().out
+
+
+def test_profile_secret_install_rejects_other_env_names(tmp_path, monkeypatch):
+    monkeypatch.setattr(deploy, 'root_only', lambda: None)
+    config = tmp_path / 'workbench.env'
+    config.write_text('ACCOUNT_REGISTRATION_MODE=closed\n')
+    incoming = tmp_path / 'incoming.json'
+    incoming.write_text(json.dumps({'ACCOUNT_REGISTRATION_MODE': 'open'}))
+    with pytest.raises(ValueError):
+        deploy.configure_profile_ai(incoming, config)
+    assert config.read_text() == 'ACCOUNT_REGISTRATION_MODE=closed\n' and not incoming.exists()
+
+
 def test_oidc_uses_repository_and_owner_ids_for_new_github_subjects():
     repository = {'full_name': 'owner/project', 'name': 'project', 'id': 22,
                   'owner': {'login': 'owner', 'id': 11}}

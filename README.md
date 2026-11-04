@@ -1,6 +1,8 @@
 # 研路 AI · 保研网页工作台
 
-更新日期：2026-11-03。面向国内推免学生，以一个私有主仓库组织网页和后端业务模块。
+更新日期：2026-11-04。面向国内推免学生，以一个私有主仓库组织网页和后端业务模块。
+
+`feat/profile-intake` 已接入[研究画像](backend/src/baoyan/modules/profile_intake/README.md)，见[已合并PR #4](https://github.com/XIANGLONGYAN/baoyan-platform/pull/4)：原版材料辅助与18题分支、学科目录、细分经历与考试、五项DeepSeek辅助、当前账号草稿、确认版本及恢复。沿用React／Python／Cookie登录；导师匹配见独立模块 `backend/src/baoyan/modules/mentor_matching` 与 `/mentor-matching`。当前发布结果见项目状态和PR检查，不能由代码存在推断云端已启用。
 
 GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-platform)。
 
@@ -8,7 +10,7 @@ GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-p
 
 **团队内测入口：[yanluai.cn](https://yanluai.cn)。** 香港网页/API、worker、HTTPS和GitHub自动发布已完成验收；关闭公开注册，管理员开通账号，用户通过私有一次性链接自行设置密码。登录、个人资料保存及用户隔离可用。
 
-**小红书关键词采集已在接通中，智能整理仍待验收。** 2026-11-03香港MCP/浏览器与真实登录、搜索、正文读取通过，采集开关已开启；网页端到端验收正在进行。新增可选Codex内测引擎，本机真实调用通过，服务器尚待操作者登录和实际模型验证；具体完成范围见项目状态。持续订阅、图片识别、文件上传和其他保研模块尚未实现。
+**小红书关键词采集已完成真实HTTPS验收。** 2026-11-03香港登录、搜索、正文与任务历史通过，采集已开启；11月4日服务器DeepSeek基础调用成功，总结与自主调研待本轮发布后验收，见项目状态。信息调研模块的持续订阅、图片识别和文件上传尚未实现；研究画像已支持PDF/DOCX/TXT材料辅助。
 
 ## 启动工作台
 
@@ -44,11 +46,13 @@ uv run --project backend --extra api --extra model --frozen --env-file .env baoy
 frontend/src/
 ├── app/                     # 首页、路由、导航和工作台样式
 ├── modules/accounts/        # 注册登录、邮箱验证、资料编辑
+├── modules/profile-intake/  # 研究画像采集、核对、草稿及确认版本
 ├── modules/xiaohongshu/      # 信息调研页面及接口调用
 └── shared/                  # 实际共用的组件与工具
 backend/src/baoyan/
 ├── web.py                   # 网页入口、身份注入、浏览器请求边界
 ├── accounts/                # 共用账号、会话、资料、邮件与配置
+├── modules/profile_intake/  # 确认画像、版本存储及本人API
 └── modules/xiaohongshu/      # 连接器、完整流程、Skill、API、存储和 worker
 backend/tests/               # 后端行为检查与隔离的合成预览入口
 ```
@@ -67,7 +71,7 @@ backend/tests/               # 后端行为检查与隔离的合成预览入口
 
 2026-10-06 底层连接器在本机完成真实登录、搜索和一篇正文读取，图片只取得链接；这不是云端或完整模型流程验收。2026-10-29 后端264项检查及前端API一致性、类型和构建通过；GitHub实际自动发布成功，首次约102秒。
 
-云端已验证关闭注册、一次性密码链接、Secure/HttpOnly会话、资料隔离、发布/重启后会话与资料保留，以及SQLite一致性备份的隔离恢复。浏览器核对登录、资料保存、桌面与360px窄屏和采集未启用提示。合成账号验收后已删除，真实账号保留。**未执行云端真实小红书或模型请求，相关效果待联合验收。**
+云端已验证关闭注册、一次性密码链接、Secure/HttpOnly会话、资料隔离、发布/重启后会话与资料保留，以及SQLite一致性备份的隔离恢复。浏览器核对登录、资料保存、桌面与360px窄屏和采集未启用提示。合成账号验收后已删除，真实账号保留。以上为10月29日验收范围；11月3日已追加真实云端小红书搜索/正文/历史验收，11月4日模型闭环进度见项目状态。
 
 仓库根目录运行后端检查：
 

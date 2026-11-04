@@ -28,7 +28,8 @@ def signup(client, directory, email="first@example.com"):
     assert response.status_code == 201, response.text
     client.post("/web-api/auth/request-verify-token", headers=HEADERS, json={"email": email})
     messages = sorted((directory / "outbox").glob("*.eml"), key=lambda p: p.stat().st_mtime_ns)
-    message = BytesParser(policy=policy.default).parsebytes(messages[-1].read_bytes())
+    message = next(message for path in reversed(messages)
+                   if (message := BytesParser(policy=policy.default).parsebytes(path.read_bytes()))["To"] == email)
     content = message.get_body(preferencelist=("plain",)).get_content()
     token = unquote(re.search(r"#token=([^\s<>]+)", content).group(1))
     assert client.post("/web-api/auth/verify", headers=HEADERS, json={"token": token}).status_code == 200

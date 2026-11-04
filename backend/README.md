@@ -29,7 +29,7 @@ uv run --project backend --extra api --extra model --frozen --env-file .env baoy
 uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-xhs-worker
 ```
 
-详细启动见[前端 README](../frontend/README.md)。采集启用但没有worker的任务会等待；缺少模型时仅允许无总结的关键词采集。2026-11-03香港已部署并登录MCP，关键词采集开放，Codex整理尚待服务端登录和验证，见模块说明。
+详细启动见[前端 README](../frontend/README.md)。采集启用但没有worker的任务会等待；缺少模型时仅允许无总结的关键词采集。2026-11-03香港MCP与关键词采集HTTPS闭环通过，11月4日改用用户提供的DeepSeek API推进整理验收，见模块说明。
 
 原本的单操作者脚本 API 仍可独立启动，与网页共用任务库：
 

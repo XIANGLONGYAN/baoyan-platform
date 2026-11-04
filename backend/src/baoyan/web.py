@@ -24,8 +24,12 @@ from baoyan.modules.xiaohongshu.api import create_router
 from baoyan.paths import PROJECT_ROOT
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.modules.xiaohongshu.store import TaskStore
+from baoyan.modules.profile_intake.api import create_router as create_profile_router
+from baoyan.modules.profile_intake.store import ProfileStore
+from baoyan.modules.mentor_matching.api import create_router as create_mentor_router
 
 MAX_BODY_BYTES = 65_536
+PROFILE_BODY_BYTES = 650_000
 DEFAULT_DEV_ORIGIN = "http://127.0.0.1:5173"
 SAFE_HEADERS = {"content-type", "idempotency-key", "x-workspace-client"}
 
@@ -124,6 +128,11 @@ class BrowserBoundary:
         cors = {}
         body = b""
         if api:
+            # Original questionnaire snapshots and up to three extracted texts
+            # are larger than ordinary forms; all other endpoints keep 64 KiB.
+            body_limit = PROFILE_BODY_BYTES if scope["path"].startswith((
+                "/web-api/profile-intake/original/", "/web-api/profile-intake/assist/", "/web-api/mentor-matching/"
+            )) else MAX_BODY_BYTES
             if (origins and (origin is None or origin not in (self.public, self.dev))) or len(origins) > 1:
                 return await _error(403, "ORIGIN_REJECTED", "页面来源不受支持。")(scope, receive, send)
             if request.headers.get("sec-fetch-site") not in {None, "same-origin", "same-site", "none"}:
@@ -150,11 +159,11 @@ class BrowserBoundary:
                     size = -1
                 if len(lengths) != 1 or size < 0:
                     return await _error(400, "INVALID_BODY", "请求格式无效。")(scope, receive, send)
-                if size > MAX_BODY_BYTES:
+                if size > body_limit:
                     return await _error(413, "BODY_TOO_LARGE", "请求内容过长。")(scope, receive, send)
             chunks = bytearray()
             async for chunk in request.stream():
-                if len(chunks) + len(chunk) > MAX_BODY_BYTES:
+                if len(chunks) + len(chunk) > body_limit:
                     return await _error(413, "BODY_TOO_LARGE", "请求内容过长。")(scope, receive, send)
                 chunks.extend(chunk)
             body = bytes(chunks)
@@ -233,11 +242,13 @@ def create_web_app(
         from baoyan.modules.xiaohongshu.queue import build_queue
         _, enqueue = build_queue(settings)
     accounts = Accounts(account_settings)
+    profiles = ProfileStore(settings.data_dir / "profile-intake.sqlite3")
 
     @asynccontextmanager
     async def lifespan(app):
         await accounts.init()
         try:
+            profiles.init()
             yield
         finally:
             await accounts.close()
@@ -245,6 +256,7 @@ def create_web_app(
     app = FastAPI(title="保研工作台 API", version="0.2.0", lifespan=lifespan)
     app.state.store = store
     app.state.accounts = accounts
+    app.state.profiles = profiles
     app.add_middleware(BrowserBoundary, public_origin=account_settings.public_origin,
                        dev_origin=dev_origin, development=development)
     app.include_router(accounts.router)
@@ -252,6 +264,8 @@ def create_web_app(
     async def owner(user=Depends(accounts.current_user)) -> str:
         return str(user.id)
 
+    app.include_router(create_profile_router(profiles, owner))
+    app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
                                      max_active_per_owner=2, max_active_total=20,
                                      collection_enabled=settings.collection_enabled))
@@ -284,6 +298,8 @@ def create_web_app(
     @app.get("/", include_in_schema=False)
     @app.get("/research", include_in_schema=False)
     @app.get("/profile", include_in_schema=False)
+    @app.get("/application-profile", include_in_schema=False)
+    @app.get("/mentor-matching", include_in_schema=False)
     @app.get("/login", include_in_schema=False)
     @app.get("/register", include_in_schema=False)
     @app.get("/verify-email", include_in_schema=False)

@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, Check, Clock3, FileSearch, FileText
 import { statusLabels, taskTitle, useCapabilities, useTasks } from '../modules/xiaohongshu/api';
 import { formatDate } from '../shared/format';
 import { errorMessage } from '../shared/http';
+import '../modules/profile-intake/intake.css';
 
 function ResearchIllustration() {
   return <svg className="research-illustration" viewBox="0 0 300 260" fill="none" aria-hidden="true">
@@ -24,7 +25,7 @@ export default function HomePage() {
   const capabilities = useCapabilities();
   const collectionReady = capabilities.data?.collection_enabled === true;
   const capabilityStatus = capabilities.isPending ? '正在读取状态…' : capabilities.isError ? '状态暂不可用'
-    : collectionReady ? '1 项可使用' : '采集服务待启用';
+    : collectionReady ? '2 项可使用' : '研究画像可使用 · 采集服务待启用';
   const date = new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric', weekday: 'long', timeZone: 'Asia/Shanghai' }).format(new Date());
   return <div className="home-page">
     <div className="welcome-heading"><div><h1>今天，想推进哪件事？</h1><p className="page-description">选择一个功能，把眼前的问题先解决。</p></div><time className="today-label">{date}</time></div>
@@ -46,6 +47,8 @@ export default function HomePage() {
         </aside>
       </div>
     </section>
+    <article className="intake-home-entry"><div><h3>研究画像</h3><p>整理真实经历与未来目标，核对后保存为你的申请档案。</p></div><Link className="button button--primary" to="/application-profile">完善研究画像<ArrowRight size={17} aria-hidden="true" /></Link></article>
+    <article className="intake-home-entry"><div><h3>导师匹配</h3><p>从已确认画像出发，查看研究契合、准备差距与双方依据。</p></div><Link className="button button--primary" to="/mentor-matching">进入导师匹配<ArrowRight size={17} aria-hidden="true" /></Link></article>
     <section className="recent-section" aria-labelledby="recent-title"><div className="section-heading"><h2 id="recent-title">最近的调研</h2><Link to="/research" className="text-link">查看记录<ArrowUpRight size={14} aria-hidden="true" /></Link></div>
       {recent.isPending ? <div className="recent-empty" role="status"><Clock3 size={25} aria-hidden="true" /><p>正在读取调研记录…</p></div>
         : recent.isError ? <div className="recent-error" role="alert"><p>{errorMessage(recent.error)}</p><button type="button" className="button button--secondary" onClick={() => recent.refetch()}><RefreshCw size={15} aria-hidden="true" />重新连接</button></div>

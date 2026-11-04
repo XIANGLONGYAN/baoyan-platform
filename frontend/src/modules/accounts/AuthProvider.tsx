@@ -16,6 +16,10 @@ function clearDrafts() {
       const key = sessionStorage.key(index);
       if (key?.startsWith('baoyan.')) sessionStorage.removeItem(key);
     }
+    for (let index = localStorage.length - 1; index >= 0; index--) {
+      const key = localStorage.key(index);
+      if (key?.startsWith('baoyan.original.')) localStorage.removeItem(key);
+    }
   } catch { /* Browsers can disable storage. */ }
 }
 function notifyOtherTabs() {
@@ -138,6 +142,6 @@ export function AuthBoundary({ children }: { children: ReactNode }) {
 }
 
 export function safeReturnPath(value: string | null) {
-  if (!value || !/^\/(?:$|profile$|research(?:\/[A-Za-z0-9_-]+)?(?:\?[^#]*)?$)/.test(value)) return '/';
+  if (!value || !/^\/(?:$|profile$|application-profile$|mentor-matching$|research(?:\/[A-Za-z0-9_-]+)?(?:\?[^#]*)?$)/.test(value)) return '/';
   return value;
 }

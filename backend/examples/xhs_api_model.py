@@ -1,10 +1,10 @@
-"""Let a configured API model use the read-only Xiaohongshu connector.
+"""Let a configured model use the read-only Xiaohongshu connector.
 
 Run from the project using its Python environment, for example:
     uv run --project backend --extra model --frozen python backend/examples/xhs_api_model.py '先检查小红书登录状态'
 
 Set MODEL_API_BASE, MODEL_API_KEY, MODEL_NAME and connector environment
-variables before running. No model, paid provider or research strategy is
+variables before running, or select the optional closed-team Codex provider. No model, paid provider or research strategy is
 hard-coded. The compatible endpoint must implement Chat Completions function
 calling, including tool_choice. Calls execute serially in the application.
 Use HTTPS for remote model endpoints; HTTP is allowed only for local loopback

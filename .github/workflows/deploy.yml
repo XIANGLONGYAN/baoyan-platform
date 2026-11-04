@@ -47,6 +47,16 @@ jobs:
           cache-dependency-glob: backend/uv.lock
       - name: Verify backend
         run: uv run --project backend --extra api --extra model --frozen pytest -q
+      - name: Prepare private mentor runtime
+        run: |
+          mkdir -p var/mentor-runtime
+          cp backend/src/baoyan/modules/mentor_matching/node/package.json backend/src/baoyan/modules/mentor_matching/node/package-lock.json var/mentor-runtime/
+          npm ci --prefix var/mentor-runtime --omit=dev
+          npm rebuild better-sqlite3 --prefix var/mentor-runtime --ignore-scripts=false
+          cp "$(command -v node)" var/mentor-runtime/node
+          var/mentor-runtime/node -e "require('./var/mentor-runtime/node_modules/better-sqlite3')(':memory:').close()"
+      - name: Verify mentor model response handling
+        run: node --test backend/src/baoyan/modules/mentor_matching/node/tests/resume-api.test.mjs
       - name: Verify and build frontend
         working-directory: frontend
         run: |
@@ -121,10 +131,28 @@ jobs:
           target.chmod(0o600)
           PY
       - name: Upload and activate release
+        env:
+          YANLUAI_DEEPSEEK_API_KEY: ${{ secrets.YANLUAI_DEEPSEEK_API_KEY }}
+          YANLUAI_DEEPSEEK_MODEL: ${{ secrets.YANLUAI_DEEPSEEK_MODEL }}
         run: |
           test -n "$YANLUAI_INSTANCE_ID"
           workbench -P ci -r cn-hongkong upload "$RUNNER_TEMP/release/var/releases/yanluai-${GITHUB_SHA}.tar.gz" "/srv/yanluai/incoming/yanluai-${GITHUB_SHA}.tar.gz" -i "$YANLUAI_INSTANCE_ID" --force
           workbench -P ci -r cn-hongkong upload "$RUNNER_TEMP/release/scripts/deploy.py" "/srv/yanluai/incoming/deploy-${GITHUB_SHA}.py" -i "$YANLUAI_INSTANCE_ID" --force
+          if [ -n "$YANLUAI_DEEPSEEK_API_KEY" ]; then
+            python - <<'PY'
+          import json, os
+          from pathlib import Path
+          target = Path(os.environ['RUNNER_TEMP']) / 'profile-ai.json'
+          fd = os.open(target, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+          with os.fdopen(fd, 'w') as handle:
+              json.dump({'DEEPSEEK_API_KEY': os.environ['YANLUAI_DEEPSEEK_API_KEY'],
+                         'DEEPSEEK_MODEL': os.environ['YANLUAI_DEEPSEEK_MODEL']}, handle)
+          PY
+            workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" -c "install -d -m 700 /etc/yanluai/profile-input"
+            workbench -P ci -r cn-hongkong upload "$RUNNER_TEMP/profile-ai.json" "/etc/yanluai/profile-input/${GITHUB_SHA}.json" -i "$YANLUAI_INSTANCE_ID" --force
+            workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" -c "python3 /srv/yanluai/incoming/deploy-${GITHUB_SHA}.py configure-profile-ai --file /etc/yanluai/profile-input/${GITHUB_SHA}.json"
+            rm "$RUNNER_TEMP/profile-ai.json"
+          fi
           workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 600 -c "python3 /srv/yanluai/incoming/deploy-${GITHUB_SHA}.py install --archive /srv/yanluai/incoming/yanluai-${GITHUB_SHA}.tar.gz --revision ${GITHUB_SHA}"
       - name: Verify public release
         run: |
@@ -136,3 +164,6 @@ jobs:
           assert data['status'] == 'ok' and data['revision'] == os.environ['GITHUB_SHA'], 'Public release does not match this commit'
           PY
           echo 'Published to https://yanluai.cn' >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify live profile workflow with disposable accounts
+        run: |
+          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_profile_intake.py"

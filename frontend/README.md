@@ -1,6 +1,6 @@
 # 研路 AI 工作台前端
 
-React + TypeScript + Vite 工作台，包含真实账号与个人资料保存。首页展示已接入功能；目前只有信息调研，可创建小红书采集或智能调研任务，查看进度、资料、总结、历史记录并停止任务。2026-11-03香港已部署并登录采集器、开启关键词采集，网页实际验收正在进行；模型整理仍待Codex服务端登录与验证。问卷、导师推荐和其他功能尚未接入。
+React + TypeScript + Vite 工作台，包含真实账号与个人资料保存。首页展示信息调研与研究画像。画像在 `feat/profile-intake` 完整接入原版材料辅助、18题分支、学科目录、细分字段与五项DeepSeek能力，并保留账号草稿及确认版本；导师匹配另行接入，实际发布状态见project-state。小红书可创建采集或智能调研任务，查看进度、资料、总结、历史记录并停止任务；香港关键词采集已通过真实验收，DeepSeek总结与自主调研正接入，最新范围见project-state。详见[画像模块说明](../backend/src/baoyan/modules/profile_intake/README.md)。
 
 ## 页面与代码
 
@@ -8,6 +8,7 @@ React + TypeScript + Vite 工作台，包含真实账号与个人资料保存。
 src/
 ├── app/                       # 工作台布局、导航、首页与样式
 ├── modules/accounts/           # 注册登录、邮箱验证/重置、个人资料、会话边界
+├── modules/profile-intake/     # 18类研究画像、导入、草稿、确认与历史版本
 ├── modules/xiaohongshu/        # 调研页面、请求与轮询、模块样式
 │   └── api.generated.ts       # 从实际后端生成的类型，不能手改
 ├── shared/                    # 已复用的请求、弹窗、格式化工具
@@ -20,7 +21,7 @@ src/
 
 ## 当前云端内测
 
-2026-10-29 [香港团队内测站](https://yanluai.cn)已上线：关闭注册，管理员开通账号并提供一次性密码设置链接，停用邮件；登录和资料保存可用，当前采集器已接通、关键词采集开放，Codex整理仍待服务端登录与验收。11月1日按用户确认收敛到main：功能PR只检查，合并main后自动发布；旧内测分支流程首次实际约102秒。服务、持久数据与发布方式见[部署说明](../docs/accounts-and-deployment.md)。旧本机18080 SSH转发属于上海历史入口，不能与香港站或本机开发混用。
+2026-10-29 [香港团队内测站](https://yanluai.cn)已上线：关闭注册，管理员开通账号并提供一次性密码设置链接，停用邮件；登录和资料保存可用，小红书关键词采集于11月3日接通并验收，DeepSeek整理的最新结果见项目状态。11月1日按用户确认收敛到main：功能PR只检查，合并main后自动发布；旧内测分支流程首次实际约102秒。服务、持久数据与发布方式见[部署说明](../docs/accounts-and-deployment.md)。旧本机18080 SSH转发属于上海历史入口，不能与香港站或本机开发混用。
 
 ## 安装与启动
 
@@ -96,7 +97,7 @@ npm run typecheck
 npm run build
 ```
 
-默认使用 `backend/.venv/bin/python`，也可通过 `BAOYAN_PYTHON` 指定已经安装后端依赖的 Python。后端行为检查在仓库根目录运行：
+Linux/macOS 默认使用 `backend/.venv/bin/python`，Windows 使用 `backend/.venv/Scripts/python.exe`；也可通过 `BAOYAN_PYTHON` 指定已经安装后端依赖的 Python。生成过程显式UTF-8。画像类型同样从实际Pydantic路由生成。后端行为检查在仓库根目录运行：
 
 ```bash
 uv run --project backend --extra api --extra model --frozen pytest
