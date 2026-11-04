@@ -18,6 +18,46 @@ SOURCE_TOKEN = "synthetic-source-access-token"
 AUTH_TOKEN = "synthetic-server-auth-token"
 
 
+@pytest.mark.parametrize("body_error", [None, ConnectorError("UPSTREAM_FAILURE", "safe failure")])
+async def test_transport_close_failure_stays_safe_and_preserves_domain_error(body_error):
+    class BrokenStack:
+        async def __aexit__(self, *_args):
+            raise ExceptionGroup("private transport trace", [RuntimeError(AUTH_TOKEN)])
+
+    client = XiaohongshuClient(token=AUTH_TOKEN)
+    client._stack = BrokenStack()
+    client._session = object()
+    with pytest.raises(ConnectorError) as caught:
+        await client.__aexit__(type(body_error), body_error, None)
+    assert caught.value.code == (body_error.code if body_error else "CONNECTION_FAILED")
+    assert AUTH_TOKEN not in str(caught.value)
+    assert client._stack is None and client._session is None
+
+
+async def test_external_cancellation_wins_over_transport_close_failure():
+    class BrokenStack:
+        async def __aexit__(self, *_args):
+            raise ExceptionGroup("transport", [RuntimeError("failed close")])
+
+    client = XiaohongshuClient()
+    client._stack = BrokenStack()
+    ready = asyncio.Event()
+
+    async def cancelled():
+        try:
+            ready.set()
+            await asyncio.Event().wait()
+        except asyncio.CancelledError as original:
+            await client.__aexit__(type(original), original, None)
+
+    task = asyncio.create_task(cancelled())
+    await ready.wait()
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    assert client._stack is None
+
+
 def text_result(text, *, error=False):
     return CallToolResult(content=[TextContent(text=text)], is_error=error)
 

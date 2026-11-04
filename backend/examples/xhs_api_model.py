@@ -21,6 +21,7 @@ import sys
 from baoyan.modules.xiaohongshu.connector.model import (
     ModelConfigurationError,
     ModelSettings,
+    create_model_client,
     run_model,
 )
 
@@ -33,21 +34,16 @@ async def run(args: argparse.Namespace) -> int:
     if not args.prompt.strip():
         raise ModelConfigurationError("请输入需要模型完成的任务。")
 
-    from openai import AsyncOpenAI
     from baoyan.modules.xiaohongshu.connector.client import XiaohongshuClient
 
-    async with AsyncOpenAI(
-        base_url=settings.api_base,
-        api_key=settings.api_key,
-        timeout=60.0,
-        max_retries=0,
-    ) as model_client:
+    async with create_model_client(settings, timeout=60) as model_client:
         async with XiaohongshuClient.from_env() as connector:
             result = await run_model(
                 args.prompt,
                 connector=connector,
                 model_client=model_client,
                 model_name=settings.model,
+                thinking_mode=settings.thinking_mode,
                 max_rounds=args.max_rounds,
                 max_tool_calls=args.max_tool_calls,
             )

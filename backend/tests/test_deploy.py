@@ -33,6 +33,50 @@ def test_oidc_uses_repository_and_owner_ids_for_new_github_subjects():
                                           'sub_claim_prefix': 'repo:other@11/project@22'})
 
 
+def test_connector_setup_preserves_credentials_and_rejects_conflicting_environment(tmp_path):
+    state, config_dir = tmp_path / 'state', tmp_path / 'config'
+    state.mkdir()
+    config_dir.mkdir()
+    token, env = deploy.configure_xhs_credentials(state, config_dir)
+    original = token.read_text()
+    deploy.configure_xhs_credentials(state, config_dir)
+    assert token.read_text() == original
+    assert stat.S_IMODE(token.stat().st_mode) == stat.S_IMODE(env.stat().st_mode) == 0o600
+    env.write_text('AUTH_TOKEN=conflicting-existing-credential\n')
+    with pytest.raises(ValueError, match='differs'):
+        deploy.configure_xhs_credentials(state, config_dir)
+    assert token.read_text() == original
+    assert env.read_text() == 'AUTH_TOKEN=conflicting-existing-credential\n'
+
+
+def test_connector_setup_never_follows_credential_symlink(tmp_path):
+    state, config_dir = tmp_path / 'state', tmp_path / 'config'
+    state.mkdir()
+    config_dir.mkdir()
+    outside = tmp_path / 'outside'
+    outside.write_text('untouched')
+    (state / 'auth_token').symlink_to(outside)
+    with pytest.raises(ValueError, match='symbolic'):
+        deploy.configure_xhs_credentials(state, config_dir)
+    assert outside.read_text() == 'untouched'
+
+
+@pytest.mark.parametrize('kind', [tarfile.SYMTYPE, tarfile.REGTYPE])
+def test_codex_extraction_rejects_links_and_non_linux_payloads(tmp_path, kind):
+    archive = tmp_path / 'codex.tgz'
+    with tarfile.open(archive, 'w:gz') as bundle:
+        entry = tarfile.TarInfo('package/vendor/x86_64-unknown-linux-musl/bin/codex')
+        entry.type = kind
+        entry.linkname = '/outside'
+        if kind == tarfile.REGTYPE:
+            entry.size = 4
+            bundle.addfile(entry, io.BytesIO(b'fake'))
+        else:
+            bundle.addfile(entry)
+    with pytest.raises(ValueError):
+        deploy.extract_codex_runtime(archive, tmp_path / 'runtime')
+
+
 @pytest.mark.parametrize('name,kind', [('../outside', tarfile.REGTYPE), ('/outside', tarfile.REGTYPE),
                                      ('backend/link', tarfile.SYMTYPE), ('backend/device', tarfile.CHRTYPE)])
 def test_unsafe_archive_rejected(tmp_path, name, kind):

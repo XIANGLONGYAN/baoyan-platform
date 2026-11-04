@@ -95,7 +95,7 @@ def create_router(
                 ModelSettings.from_env()
             except ModelConfigurationError:
                 raise HTTPException(503, detail={"code": "MODEL_NOT_CONFIGURED",
-                    "message": "请在服务端配置有效的MODEL_API_BASE、MODEL_NAME和MODEL_API_KEY。"}) from None
+                    "message": "智能整理暂未启用，请联系管理员配置整理引擎。"}) from None
         try:
             record, created = store.create(request, owner, idempotency_key,
                 max_active_per_owner=max_active_per_owner, max_active_total=max_active_total)

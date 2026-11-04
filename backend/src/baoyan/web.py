@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 import hashlib
 import ipaddress
 import json
+import os
 from pathlib import Path
 import re
 import time
@@ -219,6 +220,9 @@ def create_web_app(
     settings = settings or Settings.from_env()
     account_settings = account_settings or AccountSettings.from_env()
     development = account_settings.environment == "development"
+    if (not development and os.environ.get("MODEL_PROVIDER", "").strip().lower() == "codex"
+            and account_settings.registration_mode != "closed"):
+        raise ValueError("Codex整理引擎仅用于关闭注册的可信团队内测。")
     allowed_dev = _origin(dev_origin) if dev_origin else None
     if dev_origin and (not development or allowed_dev is None or not _loopback(allowed_dev[1])):
         raise ValueError("开发页面地址必须是完整的本机 HTTP 或 HTTPS origin，仅开发模式可用。")

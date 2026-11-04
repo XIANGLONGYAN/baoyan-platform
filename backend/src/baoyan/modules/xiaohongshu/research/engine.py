@@ -16,7 +16,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from pydantic import ValidationError
 
 from baoyan.modules.xiaohongshu.connector import ConnectorError, XiaohongshuClient
-from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelSettings, run_model
+from baoyan.modules.xiaohongshu.connector.model import ModelConfigurationError, ModelSettings, create_model_client, run_model
 from baoyan.modules.xiaohongshu.connector.schemas import TOOLS, tool_definitions
 
 from ..schemas import ExecutionOutcome, Issue, ResearchRequest, ResearchResult, SourceRecord
@@ -303,15 +303,16 @@ async def run_research(
                     "MODEL_API_BASE": model_settings.api_base,
                     "MODEL_API_KEY": model_settings.api_key,
                     "MODEL_NAME": model_settings.model,
+                    "MODEL_PROVIDER": model_settings.provider,
+                    "CODEX_BINARY": model_settings.codex_binary or "",
+                    "CODEX_TIMEOUT_SECONDS": str(model_settings.codex_timeout),
+                    "MODEL_THINKING": model_settings.thinking_mode or "",
                 })
         await on_progress("preparing", result.model_copy(deep=True))
         async with AsyncExitStack() as stack:
             if request.needs_model and model_client is None:
-                from openai import AsyncOpenAI
-                model_client = await stack.enter_async_context(AsyncOpenAI(
-                    base_url=model_settings.api_base, api_key=model_settings.api_key,
-                    timeout=min(request.limits.timeout_seconds, 120), max_retries=0,
-                ))
+                model_client = await stack.enter_async_context(create_model_client(
+                    model_settings, timeout=min(request.limits.timeout_seconds, 120)))
             await on_progress("connecting", result.model_copy(deep=True))
             connector = await stack.enter_async_context(connector_factory())
             evidence = EvidenceConnector(connector, request, result, on_progress)
@@ -362,6 +363,7 @@ async def run_research(
                 max_tool_calls=0 if request.mode == "collect" else remaining,
                 skill_instructions=instructions,
                 on_progress=model_progress,
+                thinking_mode=model_settings.thinking_mode,
             )
             result.counts.model_rounds = run.model_rounds
             result.counts.tool_calls = initial_calls + run.tool_calls

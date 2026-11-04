@@ -131,3 +131,7 @@ python3 scripts/xhs_service.py stop
 - [锁定版本的输出处理](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.5.5/mcp_handlers.go)
 - [官方Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk)
 - [OpenAI function calling文档](https://developers.openai.com/api/docs/guides/function-calling)
+
+## 可选的Codex内测引擎
+
+设置MODEL_PROVIDER=codex并配置可执行的CODEX_BINARY后，可沿用相同Python工具循环，不必提供模型API Key。Codex本身只输出文本或结构化工具提议，真实调用仍由本连接器的读取允许列表处理；运行机器需由操作者先完成CLI登录。服务部署、权限限制和当前云端验收范围见[模块说明](../README.md)。API方式保持兼容。

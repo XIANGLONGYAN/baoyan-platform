@@ -5,6 +5,7 @@ The server subcommands run as an operator on Ubuntu using only Python's standard
 library. Application processes run as the unprivileged yanluai system account.
 """
 import argparse
+import base64
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import fcntl
@@ -30,6 +31,7 @@ ROOT = Path('/srv/yanluai')
 STATE = Path('/var/lib/yanluai')
 BACKUPS = Path('/var/backups/yanluai')
 UV_VERSION = '0.11.2'
+CODEX_VERSION = '0.166.0'
 ORIGIN = 'https://yanluai.cn'
 
 
@@ -40,8 +42,8 @@ def run(args, *, env=None):
     return result.stdout.strip()
 
 
-def digest(path):
-    h = hashlib.sha256()
+def digest(path, algorithm='sha256'):
+    h = hashlib.new(algorithm)
     with Path(path).open('rb') as handle:
         for part in iter(lambda: handle.read(1024 * 1024), b''):
             h.update(part)
@@ -261,6 +263,174 @@ def backup():
         return target
 
 
+def configure_xhs_credentials(state, config_dir):
+    """Keep the connector identity stable across repeated provisioning."""
+    token_file = state / 'auth_token'
+    env_file = config_dir / 'xhs-mcp.env'
+    if token_file.is_symlink() or env_file.is_symlink():
+        raise ValueError('Connector credentials cannot be symbolic links')
+    token = token_file.read_text().strip() if token_file.exists() else secrets.token_urlsafe(48)
+    if not token.isascii() or len(token) < 32 or any(c.isspace() for c in token):
+        raise ValueError('Invalid existing connector credential; preserving it for inspection')
+    expected = {'AUTH_TOKEN': token, 'COOKIES_PATH': str(state / 'cookies.json')}
+    if env_file.exists():
+        values = dict(line.split('=', 1) for line in env_file.read_text().splitlines()
+                      if line and not line.startswith('#') and '=' in line)
+        if any(values.get(k) != v for k, v in expected.items()):
+            raise ValueError('Existing connector environment differs; review before changing it')
+    for path, content in [(token_file, token + '\n'),
+                          (env_file, ''.join(f'{k}={v}\n' for k, v in expected.items()))]:
+        if not path.exists():
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_NOFOLLOW', 0), 0o600)
+            with os.fdopen(fd, 'w') as handle:
+                handle.write(content)
+        path.chmod(0o600)
+    return token_file, env_file
+
+
+def prepare_xhs():
+    """Install the pinned private connector without enabling public collection."""
+    root_only()
+    current = ROOT / 'current'
+    interpreter = current / 'backend/.venv/bin/python'
+    if not interpreter.is_file():
+        raise ValueError('Deploy the workbench before preparing its connector')
+    state = STATE / 'xhs-mcp'
+    if state.is_symlink():
+        raise ValueError('Connector state cannot be a symbolic link')
+    state.mkdir(parents=True, exist_ok=True, mode=0o700)
+    user = pwd.getpwnam('yanluai')
+    state.chmod(0o700)
+    os.chown(state, user.pw_uid, user.pw_gid)
+    config_dir = Path('/etc/yanluai')
+    config_dir.mkdir(exist_ok=True, mode=0o700)
+    token_file, _ = configure_xhs_credentials(state, config_dir)
+    os.chown(token_file, user.pw_uid, user.pw_gid)
+    apt_env = {**os.environ, 'DEBIAN_FRONTEND': 'noninteractive', 'NEEDRESTART_MODE': 'l'}
+    run(['apt-get', 'update', '-qq'], env=apt_env)
+    run(['apt-get', 'install', '-y', '-qq', '--no-install-recommends',
+         'libnss3', 'libatk1.0-0', 'libatk-bridge2.0-0', 'libcups2', 'libdrm2',
+         'libxkbcommon0', 'libxcomposite1', 'libxdamage1', 'libxfixes3', 'libxrandr2',
+         'libgbm1', 'libasound2', 'libpango-1.0-0', 'libcairo2', 'libgtk-3-0',
+         'libx11-xcb1', 'libxshmfence1', 'libxss1', 'fonts-noto-cjk'], env=apt_env)
+    install_env = {'PATH': '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
+                   'XHS_RUNTIME_DIR': str(state)}
+    run(['runuser', '-u', 'yanluai', '--', interpreter,
+         current / 'scripts/xhs_service.py', 'install'], env=install_env)
+    unit = Path(__file__).parent / 'systemd/yanluai-xhs-mcp.service'
+    target = Path('/etc/systemd/system') / unit.name
+    shutil.copy2(unit, target)
+    target.chmod(0o644)
+    run(['systemd-analyze', 'verify', target])
+    run(['systemctl', 'daemon-reload'])
+    run(['systemctl', 'enable', '--now', 'yanluai-xhs-mcp'])
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    for _ in range(150):
+        try:
+            with opener.open('http://127.0.0.1:18060/health', timeout=2) as response:
+                health = json.load(response)
+            if health.get('success') is True and health.get('data', {}).get('status') == 'healthy':
+                print(json.dumps({'connector': 'ready', 'port': '127.0.0.1:18060',
+                                  'login': 'not_checked', 'public_collection_changed': False}))
+                return
+        except (OSError, ValueError):
+            pass
+        time.sleep(2)
+    raise RuntimeError('Connector is not ready; inspect its private service journal')
+
+
+def extract_codex_runtime(archive, destination):
+    """Preserve the official runtime layout while rejecting links and traversal."""
+    destination = Path(destination)
+    with tarfile.open(archive, 'r:gz') as bundle:
+        members = bundle.getmembers()
+        if len(members) > 2000 or sum(m.size for m in members) > 1024**3:
+            raise ValueError('Codex runtime exceeds installation limits')
+        seen = set()
+        for member in members:
+            path = PurePosixPath(member.name)
+            if (path.is_absolute() or '..' in path.parts or not path.parts
+                    or path.parts[0] != 'package' or member.name in seen
+                    or not (member.isfile() or member.isdir())):
+                raise ValueError('Unsafe Codex runtime entry')
+            seen.add(member.name)
+        destination.mkdir(parents=True, exist_ok=True)
+        destination.chmod(0o755)
+        for member in members:
+            target = destination.joinpath(*PurePosixPath(member.name).parts[1:])
+            if member.isdir():
+                target.mkdir(parents=True, exist_ok=True)
+                target.chmod(0o755)
+            else:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with bundle.extractfile(member) as source, target.open('xb') as output:
+                    shutil.copyfileobj(source, output)
+                target.chmod(0o755 if member.mode & 0o111 else 0o644)
+    for directory in destination.rglob('*'):
+        if directory.is_dir():
+            directory.chmod(0o755)
+    binary = destination / 'vendor/x86_64-unknown-linux-musl/bin/codex'
+    if not binary.is_file():
+        raise ValueError('Missing native Codex executable')
+    with binary.open('rb') as handle:
+        if handle.read(4) != b'\x7fELF':
+            raise ValueError('Expected a native Linux Codex executable')
+    binary.chmod(0o755)
+    return binary
+
+
+def prepare_codex():
+    """Install the official native CLI; login remains an operator action."""
+    root_only()
+    tools = ROOT / 'tools'
+    tools.mkdir(parents=True, exist_ok=True)
+    tools.chmod(0o755)
+    binary, receipt = tools / 'codex', tools / 'codex-install.json'
+    reusable = False
+    if binary.is_file() and receipt.is_file():
+        previous = json.loads(receipt.read_text())
+        reusable = previous.get('version') == CODEX_VERSION and previous.get('sha256') == digest(binary)
+    if not reusable:
+        package_version = CODEX_VERSION + '-linux-x64'
+        metadata = json.loads(download('https://registry.npmjs.org/@openai%2Fcodex/' + package_version))
+        dist = metadata['dist']
+        if metadata['name'] != '@openai/codex' or metadata['version'] != package_version:
+            raise ValueError('Codex package identity mismatch')
+        expected_url = f'https://registry.npmjs.org/@openai/codex/-/codex-{package_version}.tgz'
+        if dist['tarball'] != expected_url or not dist['integrity'].startswith('sha512-'):
+            raise ValueError('Unexpected official Codex distribution')
+        expected = base64.b64decode(dist['integrity'].removeprefix('sha512-'), validate=True)
+        with tempfile.TemporaryDirectory(prefix='.codex-', dir=tools) as directory:
+            archive, staged = Path(directory) / 'package.tgz', Path(directory) / 'runtime'
+            run(['curl', '--fail', '--silent', '--show-error', '--location', '--max-time', '240',
+                 '--output', archive, dist['tarball']])
+            if digest(archive, 'sha512') != expected.hex():
+                raise ValueError('Codex package integrity check failed')
+            executable = extract_codex_runtime(archive, staged)
+            version = run([executable, '--version'])
+            if version != 'codex-cli ' + CODEX_VERSION:
+                raise ValueError('Installed Codex version differs from the pinned release')
+            runtime = tools / ('codex-' + package_version)
+            if runtime.exists():
+                raise ValueError('Codex runtime directory exists; preserving it for inspection')
+            staged.rename(runtime)
+            link = tools / '.codex-next'
+            link.unlink(missing_ok=True)
+            link.symlink_to(runtime / executable.relative_to(staged))
+            link.replace(binary)
+        receipt.write_text(json.dumps({'version': CODEX_VERSION, 'sha256': digest(binary)}) + '\n')
+        receipt.chmod(0o644)
+    directory = STATE / '.codex'
+    if directory.is_symlink():
+        raise ValueError('Codex state cannot be a symbolic link')
+    directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+    directory.chmod(0o700)
+    user = pwd.getpwnam('yanluai')
+    os.chown(directory, user.pw_uid, user.pw_gid)
+    print(json.dumps({'codex_version': CODEX_VERSION, 'binary': str(binary),
+                      'login': 'not_checked', 'public_model_configuration_changed': False}))
+
+
 def check_health(revision):
     for _ in range(40):
         try:
@@ -356,6 +526,8 @@ def main():
     pack.add_argument('--revision', required=True)
     commands.add_parser('bootstrap')
     commands.add_parser('backup')
+    commands.add_parser('prepare-xhs')
+    commands.add_parser('prepare-codex')
     deploy = commands.add_parser('install')
     deploy.add_argument('--archive', type=Path, required=True)
     deploy.add_argument('--revision', required=True)
@@ -366,6 +538,10 @@ def main():
         bootstrap()
     elif args.command == 'backup':
         print(json.dumps({'backup': str(backup())}))
+    elif args.command == 'prepare-xhs':
+        prepare_xhs()
+    elif args.command == 'prepare-codex':
+        prepare_codex()
     else:
         install(args.archive, args.revision)
 

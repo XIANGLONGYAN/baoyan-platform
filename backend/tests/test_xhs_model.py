@@ -98,6 +98,26 @@ def test_plain_answer_does_not_call_connector():
     assert connector.calls == []
 
 
+def test_deepseek_thinking_config_and_reasoning_survive_tool_roundtrip():
+    first = response(calls=[tool_call()])
+    first.choices[0].message.reasoning_content = "private provider context"
+    result, model, _ = run([first, response("依据正文整理完成")], thinking_mode="disabled")
+    assert result.status == "completed"
+    assert all(r["extra_body"] == {"thinking": {"type": "disabled"}} for r in model.requests)
+    assert model.requests[1]["messages"][-2]["reasoning_content"] == "private provider context"
+    assert "private provider context" not in result.answer
+    settings = ModelSettings.from_env({
+        "MODEL_API_BASE": "https://api.deepseek.com", "MODEL_API_KEY": "fake-key",
+        "MODEL_NAME": "deepseek-flash", "MODEL_THINKING": "disabled",
+    })
+    assert settings.thinking_mode == "disabled"
+    with pytest.raises(ModelConfigurationError):
+        ModelSettings.from_env({
+            "MODEL_API_BASE": "https://api.deepseek.com", "MODEL_API_KEY": "fake-key",
+            "MODEL_NAME": "deepseek-flash", "MODEL_THINKING": "invalid",
+        })
+
+
 @pytest.mark.parametrize("name", ["unknown_tool", "publish_content", "like_feed"])
 def test_unknown_and_write_names_are_rejected_by_connector(name):
     result, model, connector = run([

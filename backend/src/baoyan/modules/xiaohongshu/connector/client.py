@@ -124,6 +124,20 @@ class XiaohongshuClient:
         try:
             if self._stack:
                 await self._stack.__aexit__(*args)
+        except BaseException as closing:
+            original = args[1] if len(args) > 1 else None
+            task = asyncio.current_task()
+            if isinstance(original, asyncio.CancelledError) and task is not None and task.cancelling():
+                raise original
+            if not isinstance(closing, Exception):
+                raise
+            if isinstance(original, ConnectorError):
+                raise original from None
+            if original is not None and not isinstance(original, asyncio.CancelledError):
+                raise original from None
+            # SDK task-group failures can surface only during close, hiding the
+            # safe call error and leaking an HTTP traceback through the CLI.
+            raise ConnectorError("CONNECTION_FAILED", "MCP连接已中断，请检查采集服务后重试。") from None
         finally:
             self._session, self._stack = None, None
             self._access.clear()

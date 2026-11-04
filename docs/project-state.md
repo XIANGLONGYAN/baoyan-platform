@@ -1,6 +1,36 @@
 # 当前项目状态与下一步
 
-更新：2026-11-01（Asia/Shanghai）。本页记录当前事实；产品选择见[product-context](product-context.md)，协作规则见[AGENTS](../AGENTS.md)。历史阶段记录保留在Git历史中。
+更新：2026-11-03（Asia/Shanghai）。本页记录当前事实；产品选择见[product-context](product-context.md)，协作规则见[AGENTS](../AGENTS.md)。历史阶段记录保留在Git历史中。
+
+## 当前开发：小红书线上可用（2026-11-03）
+
+**扫码已完成的新停点**：用户已明确回复“已扫码并确认登录，可以同步”。本机MCP启动PID58802，实际status=logged_in；已通过用户授权将本项目var/xhs-mcp/cookies.json私密同步到香港/var/lib/yanluai/xhs-mcp/cookies.json，校验摘要、权限600、owner yanluai，清理/etc/yanluai/staging临时文件，并重启采集器。正在运行云端status及“新闻传播 保研 面经”最多3条/读第一篇的验证（本机exec session1824）。不要再让用户重复扫码，先检查此结果。香港未登录访问会重定向rednote.com，导致国内站二维码选择器挂起，故采用本机扫码+同步；是否登录后能在香港访问国内来源仍待实际验证，不能据已复制Cookie宣称成功。
+
+原生Codex安装器已遇到两处真实环境差异：服务器系统Python3.10无hashlib.file_digest，已改为既有流式digest支持sha512；官方0.166.0 Linux包的路径是vendor/x86_64-unknown-linux-musl/bin/codex，且含code-mode-host/bwrap等伴随资源。已改为安全解包完整官方bundle并保留布局，SHA512校验、ELF校验及版本检查，尚待重新上传运行。旧prepare-codex调用失败，没有成功安装或登录服务器Codex。CLI账号只能后续通过官方登录由用户授权，不复制桌面auth.json。
+
+同时修复MCP关闭阶段ExceptionGroup遮蔽安全错误并暴露原始HTTP traceback的问题，保持显式取消传播；相关新增检查及模型/部署定向共79项通过。完整测试还需在最后改动后更新。当前仍无功能PR、无新应用发布、采集开关0；文档和代码在feat/xhs-online尚未提交。
+
+
+**最新停点**：MCP与内置浏览器部署成功，服务active且/health正常；公网采集仍为0。二维码首次生成/下载/展示已超过4分钟，最新实际status仍not_logged_in，暂未执行真实搜索/正文。Cookie文件虽存在，也不能当成已登录。需要用户接手时重新生成新二维码，避免要求扫描过期图片。
+
+Codex方向已完成本机可行性验证：原生CLI只读结构化probe成功，且新的CodexChatClient通过已有ChatGPT登录真实返回“连接成功，内测整理引擎可以正常响应”。未读取/复制auth.json、未索取API Key、未调用未经文档支持的私有接口。用户要求先复用Codex，已实现可选MODEL_PROVIDER=codex，保留原API路径；CLI自身shell、apps、plugins、MCP、web、agents等工具禁用，Python现有允许列表继续执行小红书工具；子进程只继承必要传输/认证位置变量，不传ACCOUNT_SECRET/模型key/MCP凭据。timeout/cancel会终止子进程组。生产网页只允许该模式配closed团队内测。
+
+验证记录：本轮274项完整后端检查通过、83项模型/引擎定向检查通过；随后新增原生CLI安装器的安全解包检查，部署定向11项通过，全套预计276项（尚未据此宣称已全跑）。前端API/类型/构建检查正在执行。Codex官方npm主包0.166.0将linux-x64别名指向@openai/codex@0.166.0-linux-x64，不是独立存在的@openai/codex-linux-x64包；prepare-codex从官方registry取固定版本，校验sha512、仅解包ELF并验版本，不自动登录或改模型配置。正在上传新installer到/srv/yanluai/incoming/xhs-online/deploy.py，接下来在云机执行prepare-codex，再通过官方device-auth由用户完成独立服务器登录。尚未复制本机Codex授权到云端或在云端跑模型请求。
+
+当前未提交变更含deploy.py、MCP unit、Codex适配/配置/引擎接入、生产closed限制、示例与测试、.env.example及状态；均在feat/xhs-online。还未创建该功能PR，main与线上应用代码仍2bad185（main另有纯文档提交）。后续先补组件README、跑必要剩余检查、创建并attach功能PR；新代码可以先以采集关闭状态发布，再完成登录和真实端到端验证后启用。用户已授权开发及线上可用，无需重复请求通用部署许可；具体账号登录由用户本人完成。
+
+
+用户已明确今天重点开发小红书并线上可用，授权继续部署、验证与发布；导师发现/推荐由同事负责，不重复开发。规划讨论稿另在docs/product-roadmap-20261102与PR #3，本开发分支feat/xhs-online从main建立，不将未确认的整份规划混入实现。
+
+当前检查：公开网站仍运行2bad185，网页/worker/Caddy正常；香港未安装MCP/浏览器、无Cookie和MCP令牌，采集关闭。项目本机.env和香港均未配置MODEL_API_BASE/MODEL_NAME/MODEL_API_KEY；已用异步问题请用户在本机.env填写，未要求发密钥到聊天，尚待回复。open_in_codex打开.env返回queued，不应假称用户已看到或填写。
+
+已补scripts/deploy.py prepare-xhs与yanluai-xhs-mcp.service，复用当前锁定上游v2.5.5，实际GitHub tag commit和源码已核对。准备安装浏览器依赖、校验下载并以yanluai用户运行，绑定127.0.0.1:18060，私有AUTH_TOKEN与持久Cookie路径；部署脚本不会自动开采集开关。云端运维沿用Workbench profile yanluai-hk，地域cn-hongkong、实例i-j6ca134davjw5oyv3lt2；凭据不打印。辅助记录在忽略的var/deployment/xhs-online-inspection-2026-11-03.json。prepare脚本和unit已上传到/srv/yanluai/incoming/xhs-online；prepare-xhs于本轮成功，系统依赖和内置浏览器已安装，MCP服务已启用并健康监听127.0.0.1:18060，AUTH_TOKEN和Cookie路径已配置。小红书登录与搜索验收尚未完成。
+
+当前等待：服务器二维码已生成并展示，远端/var/lib/yanluai/xhs-mcp/login-20261103.png，本机var/deployment/xhs-server-login-20261103.png，用户扫码结果问题待回复；二维码约4分钟有效，过期时按需重新生成。初始开发脚本仍在真实线上release 2bad185运行，因此无需提前部署新应用即可完成登录/采集验证。prepare命令独立执行，公网开关仍为0。针对凭据保留/冲突/符号链接的部署检查9项通过。
+
+模型方向已变更：用户表示暂时没有模型API，询问能否复用其Codex。已查官方文档learn.chatgpt.com/docs/non-interactive-mode及auth、codex-sdk，官方支持私有可信自动化复用ChatGPT登录；本机Codex CLI0.164.0-alpha.11.1，login status显示Logged in using ChatGPT。已告知会研究Codex适配，不能把它当普通API地址；未读取/复制auth.json、未启动模型子进程、未在服务器配置Codex登录。不要继续要求用户先购买API。网页仍只有采集器部署完成，没有模型闭环或采集启用。当前将验证禁用额外工具的Codex纯文本/结构化响应适配，接口引擎继续可替换；如果方案不成立继续完成无模型采集。
+
+下一步：优先检查扫码是否成功，少量搜索和正文验收；通过现有baoyan-xhs login生成服务器二维码，下载到本机私有路径展示给用户扫码，再验证实际status。少量搜索/正文先验收，配置模型后再验证网页智能调研。真实采集和模型都通过后再启用线上开关。用户扫码或模型配置若待定，继续完成独立代码/部署/测试，不报告完整可用。每个环节更新此停点。
 
 ## 本轮仓库整理（2026-11-01）
 
