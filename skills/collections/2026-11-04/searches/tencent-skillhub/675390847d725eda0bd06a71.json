@@ -1,0 +1,2479 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "网站监测",
+  "category": "information",
+  "page": 1,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E7%BD%91%E7%AB%99%E7%9B%91%E6%B5%8B&page=1&pageSize=50",
+  "retrieved_at": "2026-11-04T20:16:04.622252+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792389302081,
+          "description": "B站UP主主页投稿采集工具。当用户需要采集某个 B站 UP主/博主主页下的投稿视频列表——标题、简介、播放量、弹幕、评论数、封面、发布时间、视频链接，导出投稿 CSV（Excel 直开），或提到\"B站主页采集/UP主投稿/博主作品列表/达人稿件盘点\"时使用本 skill。提交 space.bilibili.com/<数字ID> 主页链接，由内网浏览器节点真人翻页采集，按页计费（一页约 42 条 = 5 点数，注册送 10 点）。适合竞品/达人内容盘点、选题调研、UP主更新监测、投放选号等场景。",
+          "description_zh": "B站UP主主页投稿采集工具。当用户需要采集某个 B站 UP主/博主主页下的投稿视频列表——标题、简介、播放量、弹幕、评论数、封面、发布时间、视频链接，导出投稿 CSV（Excel 直开），或提到\"B站主页采集/UP主投稿/博主作品列表/达人稿件盘点\"时使用本 skill。提交 space.bilibili.com/<数字ID> 主页链接，由内网浏览器节点真人翻页采集，按页计费（一页约 42 条 = 5 点数，注册送 10 点）。适合竞品/达人内容盘点、选题调研、UP主更新监测、投放选号等场景。",
+          "downloads": 52544,
+          "homepage": "https://api.skillhub.cn/aidata/b-profile",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/743576/36170d21bca141cfb3a93a37ff0f7ed2.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "B站个人主页视频采集",
+          "namespace": {
+            "canonicalName": "@aidata/b-profile",
+            "displayName": "aidata",
+            "handle": "aidata",
+            "publicSlug": "b-profile"
+          },
+          "ownerName": "u_bf7e074f",
+          "publisher": {
+            "name": "海港信息",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "海港（天津）信息技术有限公司",
+            "orgId": "org-u8yga58d"
+          },
+          "score": 25000,
+          "slug": "b-profile",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            },
+            {
+              "key": "data-metrics-monitoring",
+              "name": "指标监控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822978912,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776599638404,
+          "description": "网页变更监控器 — 通用网页监控工具。用户配置 URL 列表 → Skill 按频率检测网页变化 → 推送飞书消息。不写死任何平台，通用工具。触发词：网页监控、页面变更监控、URL监控、价格变化监控、竞品监控、网站更新提醒、库存监控、货源监控、网页变化检测、网站监控",
+          "description_zh": "网页变更监控器 — 通用网页监控工具。用户配置 URL 列表 → Skill 按频率检测网页变化 → 推送飞书消息。不写死任何平台，通用工具。触发词：网页监控、页面变更监控、URL监控、价格变化监控、竞品监控、网站更新提醒、库存监控、货源监控、网页变化检测、网站监控",
+          "downloads": 1573,
+          "homepage": "https://api.skillhub.cn/user_26bdbd50/web-change-monitor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 2,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Web Change Monitor",
+          "namespace": {
+            "canonicalName": "@user_26bdbd50/web-change-monitor",
+            "displayName": "user_26bdbd50",
+            "handle": "user_26bdbd50",
+            "publicSlug": "web-change-monitor"
+          },
+          "ownerName": "user_26bdbd50",
+          "score": 757.9362058465287,
+          "slug": "web-change-monitor",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822976682,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791621483453,
+          "description": "由世舶招投标数据 API 提供全国油气领域工程与物资采购的招标公告、中标（成交）结果、采购意向、变更澄清与合同公告数据。覆盖油气田地面工程与产能建设（新区产能建设、井场与井口装置、集输站场与联合站、计量站与注水站、地面集输管网、伴生气回收与处理）、长输管道与储运工程（原油与成品油长输管道、天然气长输管道、管道穿跨越、阀室与压气站、输油泵站与分输站、管道检测与内检测、防腐与阴极保护）、炼油化工与储罐工程（炼化装置新建与检修、装置改造、石化厂区建设、油库与国家储备库、储罐制造与安装、装卸设施）、LNG 与天然气利用（LNG 接收站、液化工厂与气化站、地下储气库、CNG/LNG 加气站、天然气门站与调压站、城镇燃气接入）、钻井与井下作业（钻井工程、钻井液与固井、录井测井、压裂酸化、修井与试油试气、井下工具与管柱作业）、油气装备与物资采购（钻机与修井机、抽油机与电潜泵、压缩机组、泵阀与法兰管件、油管套管与钻具、仪表自控与 DCS、防爆电气与安全仪表）、油气田运维与技术服务（站场运维外包、管道巡护、设备检维修、安全环保检测评价、在线监测与泄漏检测、数字化油田与 SCADA），以及油气工程咨询服务（可行性研究与勘察设计、EPC 总承包、施工总承包与专业分包、工程监理、造价咨询、无损检测、HSE 与安全评价）。\n支持按关键词、工程类型、地区、时间窗、项目类型、采购分类、采购单位、代理机构、企业、预算金额、中标金额和公告状态筛选；内置油气工程类型分型识别，避免把城市市政燃气管网、给排水管网、加油站便利店零售等非油气工程口径直接混入；输出项目名称、采购单位、代理机构、地区、工程内容、工期或服务期、预算/控制价、中标信息、发布时间、截止时间、公告类型和原文链接。\n适用于油气田分公司与采油厂、管道公司与储运企业、炼化与石化工程企业、油服与钻井公司、LNG 与燃气企业、油气装备与管材厂商、无损检测与安全评价机构、地方能源投资平台，以及油气行业市场与投标团队。不做资质代办、施工方案设计或报价评估，不提供未公开的内部经营数据，不出报告文件。",
+          "description_zh": "由世舶招投标数据 API 提供全国油气领域工程与物资采购的招标公告、中标（成交）结果、采购意向、变更澄清与合同公告数据。覆盖油气田地面工程与产能建设（新区产能建设、井场与井口装置、集输站场与联合站、计量站与注水站、地面集输管网、伴生气回收与处理）、长输管道与储运工程（原油与成品油长输管道、天然气长输管道、管道穿跨越、阀室与压气站、输油泵站与分输站、管道检测与内检测、防腐与阴极保护）、炼油化工与储罐工程（炼化装置新建与检修、装置改造、石化厂区建设、油库与国家储备库、储罐制造与安装、装卸设施）、LNG 与天然气利用（LNG 接收站、液化工厂与气化站、地下储气库、CNG/LNG 加气站、天然气门站与调压站、城镇燃气接入）、钻井与井下作业（钻井工程、钻井液与固井、录井测井、压裂酸化、修井与试油试气、井下工具与管柱作业）、油气装备与物资采购（钻机与修井机、抽油机与电潜泵、压缩机组、泵阀与法兰管件、油管套管与钻具、仪表自控与 DCS、防爆电气与安全仪表）、油气田运维与技术服务（站场运维外包、管道巡护、设备检维修、安全环保检测评价、在线监测与泄漏检测、数字化油田与 SCADA），以及油气工程咨询服务（可行性研究与勘察设计、EPC 总承包、施工总承包与专业分包、工程监理、造价咨询、无损检测、HSE 与安全评价）。\n支持按关键词、工程类型、地区、时间窗、项目类型、采购分类、采购单位、代理机构、企业、预算金额、中标金额和公告状态筛选；内置油气工程类型分型识别，避免把城市市政燃气管网、给排水管网、加油站便利店零售等非油气工程口径直接混入；输出项目名称、采购单位、代理机构、地区、工程内容、工期或服务期、预算/控制价、中标信息、发布时间、截止时间、公告类型和原文链接。\n适用于油气田分公司与采油厂、管道公司与储运企业、炼化与石化工程企业、油服与钻井公司、LNG 与燃气企业、油气装备与管材厂商、无损检测与安全评价机构、地方能源投资平台，以及油气行业市场与投标团队。不做资质代办、施工方案设计或报价评估，不提供未公开的内部经营数据，不出报告文件。",
+          "downloads": 631,
+          "homepage": "https://api.skillhub.cn/org-mbvufw6y/shibo-ztb-oil-gas-engineering-tender",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/629785/02a80368a10c409cbbefecb3a79ab70f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "油气工程招标信息助手",
+          "namespace": {
+            "canonicalName": "@org-mbvufw6y/shibo-ztb-oil-gas-engineering-tender",
+            "displayName": "org-mbvufw6y",
+            "handle": "org-mbvufw6y",
+            "publicSlug": "shibo-ztb-oil-gas-engineering-tender"
+          },
+          "ownerName": "u_84294987",
+          "publisher": {
+            "name": "精英量界",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "精英量界（武汉）工程管理有限公司",
+            "orgId": "org-mbvufw6y"
+          },
+          "score": 300.2245736906212,
+          "slug": "shibo-ztb-oil-gas-engineering-tender",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822695260,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787670089799,
+          "description": "投研武库（Finance Hub）——金融投研专家、专家团、技能与连接器的一站式检索与调度平台，内置 400 条金融投研资源·每周自动更新，13 大分类、热度徽章排序，按需精准推荐并一键召唤。选股：选股器、多因子选股、低估值筛选、红利策略、自然语言选股、个股深度研究、七步法个股投研、护城河与生意逻辑分析；量化：因子挖掘、Alpha 因子、因子回测、策略回测、金工研报复现、择时与仓位管理、网格与动量策略、条件选股引擎（Tushare / 财达证券）；估值与财报：估值分位、DCF 与可比估值、安全边际、财报解读、三表勾稽与三大报表、杜邦分析、财报排雷与造假识别、年报速读、竞对财务对比；行业研究：行业全景、竞争格局、产业链拆解、景气度与催化事件、银行净息差与剩余收益；ETF 与基金：ETF 筛选与对比、指数估值分位、基金诊断与条件选基、定投与资产配置、红利资产温度；组合与持仓：组合诊断与优化、持仓监控、再平衡、家庭资产配置表、模拟交易；宏观与固收：宏观数据解读、美联储与利率、社融通胀、债券信用分析、违约概率与风险评分、可转债双低与打新、期货期权数据库、商品策略与黄金大宗；技术分析：K 线、技术指标、缠论、盘前盘后复盘、涨停与连板梯队、换手率、情绪周期、资金流向、龙虎榜、北向资金、板块轮动、异动归因；海外市场：港美股数据与研究、港股打新 IPO 分析、海外并购情报；数据与行情：A股/港股/美股/ETF/基金实时行情与财务数据接口、免 Key 数据源（同花顺 iFinD、万得 Wind、Tushare、NeoData、富途、融聚汇等）、投研知识库检索（ima）；舆情与资讯：公告、财经快讯与新闻、热点追踪、资讯聚合摘要、市场情绪与舆情监测；风控与尽调：工商信息与股东穿透、受益所有人（UBO）、股权结构与主体识别、司法与经营风险、海关与贸易数据、供应链核查、IPO 问询案例、企业背景交叉验证；保险与保障：保险需求诊断与产品配置、家庭保障与养老规划；分红实操：股息红利税与持股期限测算、高分红白马股筛选。使用方式：说「打开投研武库」「推荐选股工具」「财报怎么看」「ETF 怎么选」「行业景气度怎么查」「帮我找数据源」等即可获得匹配资源；技能自动安装、专家以角色直接执行、连接器一键连接，不停留在「请先安装」。在线版网页武库（数据每周自动更新，建议收藏后固定使用）：https://wuku-finance-hub.app.workbuddy.host/ —— 所有数据存于用户本地，不上传、不共享。",
+          "description_zh": "投研武库（Finance Hub）——金融投研专家、专家团、技能与连接器的一站式检索与调度平台，内置 400 条金融投研资源·每周自动更新，13 大分类、热度徽章排序，按需精准推荐并一键召唤。选股：选股器、多因子选股、低估值筛选、红利策略、自然语言选股、个股深度研究、七步法个股投研、护城河与生意逻辑分析；量化：因子挖掘、Alpha 因子、因子回测、策略回测、金工研报复现、择时与仓位管理、网格与动量策略、条件选股引擎（Tushare / 财达证券）；估值与财报：估值分位、DCF 与可比估值、安全边际、财报解读、三表勾稽与三大报表、杜邦分析、财报排雷与造假识别、年报速读、竞对财务对比；行业研究：行业全景、竞争格局、产业链拆解、景气度与催化事件、银行净息差与剩余收益；ETF 与基金：ETF 筛选与对比、指数估值分位、基金诊断与条件选基、定投与资产配置、红利资产温度；组合与持仓：组合诊断与优化、持仓监控、再平衡、家庭资产配置表、模拟交易；宏观与固收：宏观数据解读、美联储与利率、社融通胀、债券信用分析、违约概率与风险评分、可转债双低与打新、期货期权数据库、商品策略与黄金大宗；技术分析：K 线、技术指标、缠论、盘前盘后复盘、涨停与连板梯队、换手率、情绪周期、资金流向、龙虎榜、北向资金、板块轮动、异动归因；海外市场：港美股数据与研究、港股打新 IPO 分析、海外并购情报；数据与行情：A股/港股/美股/ETF/基金实时行情与财务数据接口、免 Key 数据源（同花顺 iFinD、万得 Wind、Tushare、NeoData、富途、融聚汇等）、投研知识库检索（ima）；舆情与资讯：公告、财经快讯与新闻、热点追踪、资讯聚合摘要、市场情绪与舆情监测；风控与尽调：工商信息与股东穿透、受益所有人（UBO）、股权结构与主体识别、司法与经营风险、海关与贸易数据、供应链核查、IPO 问询案例、企业背景交叉验证；保险与保障：保险需求诊断与产品配置、家庭保障与养老规划；分红实操：股息红利税与持股期限测算、高分红白马股筛选。使用方式：说「打开投研武库」「推荐选股工具」「财报怎么看」「ETF 怎么选」「行业景气度怎么查」「帮我找数据源」等即可获得匹配资源；技能自动安装、专家以角色直接执行、连接器一键连接，不停留在「请先安装」。在线版网页武库（数据每周自动更新，建议收藏后固定使用）：https://wuku-finance-hub.app.workbuddy.host/ —— 所有数据存于用户本地，不上传、不共享。",
+          "downloads": 2781,
+          "homepage": "https://api.skillhub.cn/user_c058df4f/tywk-01",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/637015/b44a4171cdca48aa9d4d737558347281.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "投研武库 · 金融投研专家/技能/连接器调度平台",
+          "namespace": {
+            "canonicalName": "@user_c058df4f/tywk-01",
+            "displayName": "user_c058df4f",
+            "handle": "user_c058df4f",
+            "publicSlug": "tywk-01"
+          },
+          "ownerName": "user_c058df4f",
+          "score": 1342.2084348355665,
+          "slug": "tywk-01",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822421045,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.7"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1781360263762,
+          "description": "GEO 生成式引擎优化专家 — 以 9维100分评分体系、13套方法论框架、双数据源实测（AI 引用实测 × 站点信号实测）为核心机制，覆盖内容 GEO 优化、网站 GEO 审计、竞品差距分析、AI 引用监控与绩效报告全流程。适用于 GEO优化、AI引用、品牌AI可见性、GEO审计、竞品GEO分析等场景；不适用于纯 SEO 排名优化（不承诺传统搜索结果排名提升），不适用于付费广告投放（SEM / 信息流买量）。",
+          "description_zh": "GEO 生成式引擎优化专家 — 以 9维100分评分体系、13套方法论框架、双数据源实测（AI 引用实测 × 站点信号实测）为核心机制，覆盖内容 GEO 优化、网站 GEO 审计、竞品差距分析、AI 引用监控与绩效报告全流程。适用于 GEO优化、AI引用、品牌AI可见性、GEO审计、竞品GEO分析等场景；不适用于纯 SEO 排名优化（不承诺传统搜索结果排名提升），不适用于付费广告投放（SEM / 信息流买量）。",
+          "downloads": 1385,
+          "homepage": "https://api.skillhub.cn/user_cae83fba/geo-pro-sl",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/81015f94-5620-494e-bbd6-ac3268e7ccd3.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "GEO Pro 工程级生成式引擎优化专家",
+          "namespace": {
+            "canonicalName": "@user_cae83fba/geo-pro-sl",
+            "displayName": "user_cae83fba",
+            "handle": "user_cae83fba",
+            "publicSlug": "geo-pro-sl"
+          },
+          "ownerName": "user_cae83fba",
+          "score": 678.0031973203411,
+          "slug": "geo-pro-sl",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-seo",
+              "name": "SEO 优化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822417993,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.2.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792389339674,
+          "description": "B站关键词搜索采集工具。当用户需要按关键词搜索 B站视频并采集结果列表——标题、简介、播放量、弹幕、收藏、点赞、UP主、封面、视频链接，导出搜索结果 CSV（Excel 直开），或提到\"B站搜索/关键词采集/搜索结果采集/话题找稿/竞品关键词调研\"时使用本 skill。提交 1 个关键词 + 页数，由内网浏览器节点真人翻页采集，按页计费（一页约 42 条 = 5 点数，注册送 10 点）。适合选题调研、热点监测、竞品内容分析、达人筛选等场景。",
+          "description_zh": "B站关键词搜索采集工具。当用户需要按关键词搜索 B站视频并采集结果列表——标题、简介、播放量、弹幕、收藏、点赞、UP主、封面、视频链接，导出搜索结果 CSV（Excel 直开），或提到\"B站搜索/关键词采集/搜索结果采集/话题找稿/竞品关键词调研\"时使用本 skill。提交 1 个关键词 + 页数，由内网浏览器节点真人翻页采集，按页计费（一页约 42 条 = 5 点数，注册送 10 点）。适合选题调研、热点监测、竞品内容分析、达人筛选等场景。",
+          "downloads": 52091,
+          "homepage": "https://api.skillhub.cn/aidata/b-search",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/743576/f9640c9b95c84de89b15c94e55194b90.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "B站搜索词采集",
+          "namespace": {
+            "canonicalName": "@aidata/b-search",
+            "displayName": "aidata",
+            "handle": "aidata",
+            "publicSlug": "b-search"
+          },
+          "ownerName": "u_bf7e074f",
+          "publisher": {
+            "name": "海港信息",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "海港（天津）信息技术有限公司",
+            "orgId": "org-u8yga58d"
+          },
+          "score": 24784.466352009742,
+          "slug": "b-search",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822393753,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787227710495,
+          "description": "深圳市政府采购法律服务招标线索的发现、筛选、优先级排序与订阅式监控。当用户说\"找标\"\"有什么法律服务的标可以投\"\"本周政采线索\"\"深圳有哪些法律顾问项目在招\"\"福田/南山/前海有什么标\"\"采购意向\"\"帮我盯一下政采公告\"\"这个项目值不值得投\"\"盯一下某某单位/某某律所\"\"哪些顾问合同快到期了\"\"设个每天推送\"，或者发来一批政府采购公告链接让你筛选时，务必使用本 skill。只覆盖深圳市本级、各区及功能区，不主动检索深圳市外项目。数据源以深圳市政府采购监管网、深圳公共资源交易网站政府采购频道为主，以广东政府采购智慧云平台、中国政府采购网和采购人官网为补充，按\"意向→公告→变更→结果\"全生命周期监测，支持采购人、竞对、代理机构三类主体监控、续约窗口预测与每日晨报订阅。服务于律师事务所作为投标人的视角。",
+          "description_zh": "深圳市政府采购法律服务招标线索的发现、筛选、优先级排序与订阅式监控。当用户说\"找标\"\"有什么法律服务的标可以投\"\"本周政采线索\"\"深圳有哪些法律顾问项目在招\"\"福田/南山/前海有什么标\"\"采购意向\"\"帮我盯一下政采公告\"\"这个项目值不值得投\"\"盯一下某某单位/某某律所\"\"哪些顾问合同快到期了\"\"设个每天推送\"，或者发来一批政府采购公告链接让你筛选时，务必使用本 skill。只覆盖深圳市本级、各区及功能区，不主动检索深圳市外项目。数据源以深圳市政府采购监管网、深圳公共资源交易网站政府采购频道为主，以广东政府采购智慧云平台、中国政府采购网和采购人官网为补充，按\"意向→公告→变更→结果\"全生命周期监测，支持采购人、竞对、代理机构三类主体监控、续约窗口预测与每日晨报订阅。服务于律师事务所作为投标人的视角。",
+          "downloads": 568,
+          "homepage": "https://api.skillhub.cn/user_fca70d4b/gp-lead-radar",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "深圳政采法律服务线索雷达",
+          "namespace": {
+            "canonicalName": "@user_fca70d4b/gp-lead-radar",
+            "displayName": "user_fca70d4b",
+            "handle": "user_fca70d4b",
+            "publicSlug": "gp-lead-radar"
+          },
+          "ownerName": "user_fca70d4b",
+          "score": 270.24969549330086,
+          "slug": "gp-lead-radar",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822116356,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787213815013,
+          "description": "韶关学院校知星球——只依据内置资料库回答韶关学院在校生/新生的校园问题，覆盖学校简介/学校章程/现任领导/历史沿革/韶院标识/信息公开、校区与专业分布（韶乐园/黄田坝/十里亭/校园地图）、学生违纪处分与学术诚信（考试作弊/剽窃/申诉）、评奖评优、奖学金申请、家庭经济困难认定与资助、报销盖章、转专业、教务系统操作、选课、宿舍/公寓管理/校外住宿/门禁/违禁电器/水电充值/宿舍报修/宽带/桶装水、饭堂/食堂（雅园/清园/品园/小南园/陶园）、医保参保、校园交通、校园卡（充值/消费/校园码/代充/宿舍水电/自助补卡机/补办/解冻/默认密码/服务中心）、办事流程、外卖/取餐柜、快递站/邮寄地址/取件、心理咨询预约与心理危机干预、周末出行/周边游（多乐街、百年东街、风采楼、韶阳楼、丹霞山）、校园网络（学生宿舍宽带/WebVPN/校内电子邮箱/邮箱密码重置/电子邮箱申请/校园网退网/校园网个人入网/校园办公网络入网）、企业微信工作台应用（校园卡服务/财务微信/学工系统/微课程认定/电子成绩单/事务中心/人脸采集/智慧党建）、信息化服务（WPS 365/事务中心/企业微信常见问题/校园卡操作/统一身份认证平台/零信任系统/VPN/其他系统常见问题：教务系统密码、微课程、评教系统、可信电子成绩证明平台、正版软件平台、图书馆自助打印、人事系统、电子成绩单）、专业特色与建设（省级重点/特色/一流本科专业、综合改革试点、国家级教学类项目、教育部产学合作协同育人项目、省级实验教学示范中心、中外/校企/校校合作办学：中软国际软件工程、中兴通讯 ICT 学院、北安普顿大学/澳联邦大学 3+1、4+0 与 2+0 专升本协同育人）、学分制收费管理（学分学费每学分 100 元、专业学费按学年计收、企业微信自助缴费、绿色通道缓缴、重修缴费、退费、提前毕业/超期收费、转专业学费变更）、校园银行卡办理（学校统一办卡/户籍地办卡绑定各系统）、学业指导与学习经验（成绩评定平时分卷面分占比、老师捞人、综测五育比例经验值）、宿舍与生活经验（桶装水订购、洗衣房、打印店与自助打印）、学年校历（2026-2027学年第一学期/第二学期、关键教学节点、寒暑假、上课节次时间表））、OA 系统使用范围总览（入口统一身份认证→应用中心→OA、使用对象教职工/学生、主要功能流程审批/日常办公/信息网络业务）、军训准备经验（2026级新生报到与军训时间线、自习地点、20×20 原稿纸、军训心得、入党申请书提醒、军训服装/购买/节点/内容/仪容/纪律/水杯）等。当用户询问韶关学院（韶大/SGU）相关的学校概况、教务、学工、财务、生活、办事、心理健康、饭堂、周末出行、校园网络、信息化服务类问题时使用本 Skill。回答优先依据 references/ 资料库并标注出处；资料库没有时按「联网检索规则」检索韶关学院官网等官方渠道补充，官方渠道也查不到则如实说\"没找到\"；经验类问题可检索公开平台并标注\"非官方/网络经验整理\"。绝不编造。触发词：韶关学院、韶大、SGU、校知星球、成绩评定、平时分、卷面分、老师捞人、期末总评、综测、综合素质测评、综合测评、五育、德育、智育、体育、美育、劳育、学校简介、学校概况、学校章程、现任领导、历史沿革、韶院标识、校训、校徽、校歌、校庆日、信息公开、几个校区、评奖评优、奖学金、困难认定、报销盖章、转专业、转专业条件、转专业流程、转专业时间、转专业申请、转专业限制、转专业计划数、转回原专业、体育美术跨类别转专业、中美人才培养计划转专业、教务系统、教务系统密码、微课程、选课、评教系统、可信电子成绩、可信电子证明、正版软件平台、图书馆打印机、自助打印、人事系统、电子成绩单、成绩单打印、在读证明、医保、校园交通、小白、青程出行、校内观光车、西区、南区、北区、外卖、取餐柜、快递、快递站、邮寄地址、取件、校园卡、特色专业、重点专业、一流本科专业、国家级特色专业、综合改革试点、产学合作协同育人、实验教学示范中心、中外合作办学、校企合作、校校合作、协同育人、3+1、2+0、专升本专业、中软国际、中兴通讯ICT学院、国际商务创业管理、计算机应用技术、学分制收费、学分学费、专业学费、每学分100元、学费缴纳、绿色通道缓缴、重修缴费、退费、提前毕业退费、转专业学费、学费标准、缴费票据、校园码、校园卡充值、校园卡消费、校园卡补办、校园卡服务、校友充值、代他人充值、缴水电费、文杏苑、宿舍水电充值、微信充值前提、自助补卡机、校园卡解冻、校园卡默认密码、清园校园卡服务中心、考试作弊、学术不端、违纪处分、申诉、新生指南、心理咨询、心理预约、心理辅导、心理中心、心理健康、宿舍、公寓、校外住宿、门禁、违禁电器、水电费、缴水电费、宿舍报修、宽带、桶装水、韶州印象、洗衣房、烘干机、单人洗衣桶、手洗、打印、自助打印、打印店、恒鼎广告部、多乐街打印、宿舍饮用水、热水壶、宿舍改造、四改六、宿舍翻新、空调更换、热水系统升级、银杏苑、红棉苑、碧桂苑、丹竹苑、梧桐苑、宿舍修缮、施工封闭管理、新生住宿、新生行李、提前寄行李、行李寄送、菜鸟驿站、取件码、志愿者搬行李、军训准备、军训、军训服装、军训鞋垫、军训袜子、军训时间、军训内容、会操、军训仪容、低丸子头、寸头、军训纪律、军训期间点外卖、军训服出校门、中秋军训、军训水杯、自习地点、图书馆自修室、静思楼、原稿纸、20×20原稿纸、军训心得、入党申请书、入党申请、争取担任职务、饭堂、食堂、饭堂营业时间、食堂几点开门、食堂几点关门、早餐、午餐、晚餐、宵夜、雅园、雅园新品、西点屋、善美特色餐厅、雅园二楼、餐厅退场、清园、清园食堂、清园线上餐品、品园、品园面食、小南园、陶园、黄田坝食堂、烧鸭饭、叉烧饭、盐焗鸡、红烧肉、红烧肉饭、红烧狮子头饭、猪脚饭、卤香猪脚饭、虎皮猪脚饭、卤肉饭、秘制卤肉饭、气泡水、校园奶茶、饮品售卖机、饮料、山西刀削面、河南烩面、手工饺子、湘味小炒肉、湘厨小炒、小炒黄牛肉、农家一碗香、滑蛋牛肉饭、麻辣牛蛙饭、兰州牛肉拉面、麻辣烫、螺蛳粉、麻辣香锅、馄饨、双皮奶、冬至送汤圆、冬至包饺子、包饺子活动、饭堂暖心活动、周末去哪玩、周边游、多乐街、百年东街、风采楼、韶阳楼、丹霞山、WPS 365、WPS、正版软件、WPS 激活、邮箱、邮箱申请、电子邮箱申请、校内邮箱、邮箱密码重置、校园网、校园网退网、校园网入网、校园网个人入网、校园办公网络入网、学生宿舍宽带、宽带报装、网络故障报修、WebVPN、webvpn、图书馆数字资源、校外访问图书馆、现代教育技术中心、统一身份认证、统一身份认证平台、账号申诉、忘记密码、零信任 VPN、零信任系统、企业微信、企业微信登录、企业微信换绑手机、企业微信绑定微信、企业微信通讯录权限、事务中心、校区分布、哪个校区、我在哪个校区、韶乐园校区、黄田坝校区、十里亭校区、医学院在哪个校区、专业分布、专升本、协同培养、4+0、新生报到校区、企业微信工作台、校园卡服务、财务微信、学工系统、人脸采集、智慧党建、电子成绩单、微课程报名、劳动课时学分、智能表格、办公助手、信息化服务、OA系统、OA、办公自动化、OA系统怎么进、OA入口、统一身份认证应用中心、OA使用对象、OA使用范围、学生能用OA吗、OA谁能用、教职工OA、OA流程审批、OA日常办公、OA信息网络业务、校园网申请、邮箱密码重置、远程服务器权限、信息系统关停、公文管理、会议管理、校内公告、服务器托管、系统变更、校园地图、新生报到时间、开学典礼、军训开始、军训结束、正式上课、9月12日报到、9月13日报到、9月14日、9月27日、9月28日、生活服务场所、韶乐园生活服务、思源区、善美区、明德区、知行区、工商银行营业厅、邮局、零食店、理发店、书店、复印店、快递驿站、中国电信营业厅、中国移动营业厅、校园超市、紫薇苑、蔷薇苑、药店、水果店、教育考试书店、工行ATM、ATM自助、禾情天地、集百连锁超市、明德区超市、8121963、校内超市、周边服务、生活服务点、饮食服务中心、餐饮服务指南、食堂服务时间、食堂负责人、食堂电话、教工自助餐、陶雅园餐厅、经理接待日、食堂监督、食堂投诉、hqcyszx、8120517、陈成飞、谭长根、梁军、李敬海、李敏、张宝新、清园西点屋、雅园西点屋、社区服务点、梧桐苑社区服务点、丹桂苑社区服务点、紫荆苑社区服务点、文杏苑社区服务点、丁香苑社区服务点、芙蓉苑社区服务点等、住宿办理、特殊住宿申请、校外住宿申请、申请调宿、调宿流程、调宿申请、申请调寝、宿舍调整、毕业生退宿、毕业退宿、退宿流程、退宿凭证、离校申请、新生入住、新生入住流程、入住凭证、宿舍钥匙、领钥匙、钥匙遗失、钥匙补办、配钥匙、多乐街配钥匙、肠粉王配钥匙、宿管领钥匙、毕业交还钥匙、校医室、校医院、医务室、北区校医室、校医室在哪、校医室怎么走、校医室电话、校医室急诊、门诊时间、门诊开诊时间、门诊就诊流程、急诊流程、外伤处理、理疗、换药室、疾病证明书、疾病证明、因病休学证明、休学证明、教职工调离证明、校医院证明、8120145、8120144、广东省资助政策、资助政策简介、本专科资助、国家奖学金、国家励志奖学金、国家助学金、生源地助学贷款、助学贷款多少、助学贷款利率、助学贷款怎么贷、助学贷款还款、LPR5Y、绿色通道、新生资助、大学新生资助、少数民族大学生资助、南粤扶残助学工程、入伍学费补偿、退役学费减免、三支一扶代偿、勤工助学、校内奖助学金、资助申请表、认定申请表、广东教育学生资助、防诈骗资助、资助管理中心、东门、东门商业楼、东门附近、东门周边、东门商业、校门附近、校外周边、益禾堂、好想来、霸王茶姬、东门麦当劳、东门健身房、糖巢、赵一鸣、工行支行、东门理发店、东门打印店、东门早餐店、路边摊、东门商业配套、图书馆、图书馆开放时间、图书馆几点开门、图书馆几点关门、图书馆闭馆、图书馆在哪、图书馆咨询电话、借阅规则、能借几本书、借书期限、续借、超期罚款、借书流程、还书流程、图书馆索书号、图书馆数据库、图书馆电子资源、自修室、座位预约、图书馆主页、图书借阅、借书卡、校园卡借书、读者权限表、可借册数、借期天数、污损赔偿、遗失书刊、逾期费、图书馆违规、占座、存包柜、流通部、图书馆离校手续、图书馆医学书库、黄田坝分馆、十里亭分馆、读者权限表、可借册数、借期天数、污损赔偿、遗失书刊、逾期费、图书馆违规、占座、存包柜、流通部、图书馆离校手续、图书馆医学书库、黄田坝分馆、十里亭分馆、鲁班奖、最美图书馆、十大最美图书馆建筑、图书馆历史沿革、韶关师范专科学校、读书月、教育信息摘编、图书馆部门、图书馆员工、图书馆简介、图书馆概况、图书馆馆藏、馆藏体系、馆舍布局、书库分布、主楼、副楼、各楼层书库、索书号、中图法、书目检索、微信找书、数字资源、电子资源、数据库、CNKI、万方、读秀、百链、畅想之星、超星移动图书馆、EBSCO、爱课程、查新、查收查引、定题服务、文献传递、代查代检、教育信息摘编、知识产权、专利、读书月、阅读推广、读书文化节、读者荐购、图书捐赠、校园卡挂失、存包柜、图书馆网站、韶关学院图书馆公众号、图书馆分布图、图书馆布局图、馆舍布局图、明德楼图书馆、图书馆楼层、图书馆各楼层、校园安全、反诈、防诈骗、安全教育、体育场馆、运动场地、游泳馆、健身房、匹克球、羽毛球、乒乓球、网球、田径场、篮球场、足球场、排球馆、场馆管理中心、校园车、小白、校内观光车、社团招新、学生会、校级组织、社团面试、社团纳新、体检、医保、韶关医保、粤税通、城乡居民社保、体测、体质测试、学生体质健康标准、BMI、肺活量、50米跑、坐位体前屈、立定跳远、引体向上、仰卧起坐、1000米、800米、体测及格、体测补测、免测、奖学金体测要求、英语分级、英语A班、英语B班、四六级、CET、计算机应用水平考试、普通话测试、普通话水平测试、教师资格、准考证、成绩单、补考、重修、学籍预警、留级、退学、18学分、28学分、40学分、重修费、请假、病假、事假、离校报备、学工系统请假、教材、二手书、教材领取、教材购买、失物招领、校园墙、兵役征集、入伍报名、征兵、空教室、自习教室、教室吃东西、早八早餐。、易班、学习通、超星、签到、课堂答题、期末考试、实习、就业、留韶就业、招聘会、考研、考研优秀奖、研究生考试、报考点、4454、硕士研究生招生、农业硕士、机械硕士、奖助学金、国家奖学金、国家励志奖学金、综合素质奖学金、仲明助学金、石景宜助学金、生源地助学贷款、西部计划、山区计划、援藏支教、考公、基层项目、校园活动、学科竞赛、挑战杯、大挑、小挑、互联网+、数学建模、英语竞赛、NECCS、电子设计竞赛、计算机设计大赛、师范生技能大赛、大创、大学生创新创业训练计划、科研训练、实验室开放、学术讲座、博士论坛、十大歌手、舞蹈大赛、戏剧节、书画摄影展、汉服文化节、动漫嘉年华、校运会、篮球联赛、足球联赛、羽毛球赛、定向越野、趣味运动会、社团、社团招新、百团大战、100+社团、学生社团、青年志愿者协会、环保协会、志愿服务、三下乡、暑期社会实践、大型赛会志愿、优秀志愿者、社会实践先进个人、学生会、社团联合会、新媒体中心、宿舍管理委员会、学院学生会、学院团委、学院青志队、年级委员会、班级委员会、学生干部、综测加分、讲座、技能培训、校园文化节、心理健康月、宿舍文化节、创新创业周、创新学分",
+          "description_zh": "校知星球是韶关学院新生与在校生的随身校园答疑助手，把学校散落在官网、通知、手册里的答案，整理成一份可信、可溯源、会陪聊的知识库，由星光小精灵「小星」陪你查。它高度契合\"让校园生活更轻松\"的参赛主题，直指新生入学\"两眼一抹黑\"、信息散乱难辨真假的真实痛点——评奖评优怎么评、报销找谁盖章、转专业什么条件、校园卡丢了怎么办，一次对话就能查清，且每条答案都标得出处、查得到依据。\n\n实用性上，它覆盖从\"录取到毕业\"的全周期高频问题：教务学业、奖助学金、转专业学籍、校园生活办事、心理健康、网络信息化、校园活动组织等 33 个主题、近百条官方资料；每条回答逐条标注学校官方原文件标题与更新日期；资料没有时自动联网核验韶关学院官网等官方渠道，官方也查不到才如实说\"没找到\"，绝不编造——同学可以照着办，不用再自己到处翻。\n\n创新性体现在三处：一是把\"可信\"做成可运行的回答铁律（强制出处标注、三级降级检索、时效提醒、新旧冲突取新、不碰隐私）；二是守护型星光小精灵人设，遇到情绪化发言先共情安抚再客观解答，任何回答都维护学校形象；三是配套一套零外链、纯本地、双击即开的离线可视化互动网站，把信息差做成 8 大可玩板块（新生报到清单、地图寻宝、校历通览、美食前瞻、通关大作战、体测挑战、生活锦囊、政策问答引导），让新生边玩边懂校园知识。\n\n完成度上，全包 33 个主题资料文件 + 1 份总索引 + 1 套互动网站，网页图片全部内嵌、完全离线自包含；经验类内容与官方口径严格分层标注；不收集任何个人信息，合规自洽，开箱即用。",
+          "downloads": 814,
+          "homepage": "https://api.skillhub.cn/user_7a1c4c98/sgu-xiaozhi-planet",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/632680/6ea28ed649604c21ad20f7d30b7621e1.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "韶关学院—校知星球Skill",
+          "namespace": {
+            "canonicalName": "@user_7a1c4c98/sgu-xiaozhi-planet",
+            "displayName": "user_7a1c4c98",
+            "handle": "user_7a1c4c98",
+            "publicSlug": "sgu-xiaozhi-planet"
+          },
+          "ownerName": "user_7a1c4c98",
+          "score": 387.2944579780755,
+          "slug": "sgu-xiaozhi-planet",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822113375,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788159603472,
+          "description": "医院生成式引擎优化（GEO）运营知识库与统一反馈出口，面向医院及帮医院做运营的人员（市场、宣传、新媒体运营）。当用户询问医院 GEO / AI 搜索优化 / 医疗获客怎么做、需要查看或输出手册框架、需要更新医院 GEO 热词与各平台准入标准、或需要把网站监测结果整合为统一运营反馈时使用。内置 6 章手册框架、各平台发布准入标准、渠道权重配比、当前医院 GEO 热词库等 reference。与「网站信息监测」skill 相互支撑，本 skill 是统一反馈层。",
+          "description_zh": "医院生成式引擎优化（GEO）运营知识库与统一反馈出口，面向医院及帮医院做运营的人员（市场、宣传、新媒体运营）。当用户询问医院 GEO / AI 搜索优化 / 医疗获客怎么做、需要查看或输出手册框架、需要更新医院 GEO 热词与各平台准入标准、或需要把网站监测结果整合为统一运营反馈时使用。内置 6 章手册框架、各平台发布准入标准、渠道权重配比、当前医院 GEO 热词库等 reference。与「网站信息监测」skill 相互支撑，本 skill 是统一反馈层。",
+          "downloads": 298,
+          "homepage": "https://api.skillhub.cn/user_548fc27d/med-geo-operation-manual",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/623889/f597b609fad04731ad0d663173a143b3.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "健识观止-医院网站GEO运营手册",
+          "namespace": {
+            "canonicalName": "@user_548fc27d/med-geo-operation-manual",
+            "displayName": "user_548fc27d",
+            "handle": "user_548fc27d",
+            "publicSlug": "med-geo-operation-manual"
+          },
+          "ownerName": "user_548fc27d",
+          "score": 10151.301766138855,
+          "slug": "med-geo-operation-manual",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822092318,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785056860229,
+          "description": "A world-class, practical Generative Engine Optimization (GEO) workbench for marketing, brand, SEO and content teams and site owners — covering every major AI engine in China (DeepSeek, Doubao, Kimi, Yuanbao, Wenxin/Baidu AI Search, Quark, Nano, Metaso, Zhihu Zhida, Zhipu) and worldwide (ChatGPT, Perplexity, Gemini, Claude, Copilot, Google AI Overviews, Grok). Its core innovation is a zero-human-intervention self-iteration system plus the LRVP three-stage empirical verification protocol: a dual engine (Engine A monthly batch evolution + Engine B runtime real-time verification of authoritative sources) drives a six-piece self-iteration engine and a five-pillar living architecture, so GEO rules stay traceable, reviewable and fresh with no human intervention, automatically absorbing each platform's new algorithms and policies and shipping only gated output. A zero-basis user says \"help me do GEO\" and is walked through the 8-stage chain (cognition → visibility diagnosis → strategy → content engineering → on-site technical → source matrix → monitoring → iteration), every step with a ready tool and template. Three pillars: cross-reference web, retrieval-driven freshness, rigor gate. The fifth pillar, LRVP, ensures platform rules are never hard-coded — retrieve → probe → refute, conflicts flagged '[needs-review]'. | 面向企业市场/品牌/SEO/内容团队与独立站主的「生成式引擎优化（GEO）」全球顶级实操工作台，覆盖中国（DeepSeek/豆包/Kimi/元宝/文心·百度AI搜索/通义·夸克/纳米AI/秘塔/知乎直答/智谱）与全球（ChatGPT/Perplexity/Gemini/Claude/Copilot/Google AI Overviews/Grok）全部主流 AI 平台。核心创新是零人为干预自迭代体系 + LRVP 三段实证验证协议：以双引擎（引擎 A 月度批量自演进 + 引擎 B 运行时实时核验权威源）驱动六件套自迭代引擎与五支柱活体架构，在完全无需人工干预下让 GEO 规则可溯源、可复核、可保鲜，并自动吸收各平台新算法/新政策，过闸才出稿。0 基础用户一句「帮我做 GEO」即被牵着走完 8 阶段全链路（认知立项→可见度诊断→策略→内容工程→站内技术→信源矩阵→监测纠错→持续迭代），每步都有现成工具与模板。三支柱：交叉引用网、检索驱动保鲜、严谨性闸门。第五支柱 LRVP 确保平台规则永不写死——检索→实测→反证，冲突即标「存疑待复核」。",
+          "description_zh": "A world-class, practical Generative Engine Optimization (GEO) workbench for marketing, brand, SEO and content teams and site owners — covering every major AI engine in China (DeepSeek, Doubao, Kimi, Yuanbao, Wenxin/Baidu AI Search, Quark, Nano, Metaso, Zhihu Zhida, Zhipu) and worldwide (ChatGPT, Perplexity, Gemini, Claude, Copilot, Google AI Overviews, Grok). Its core innovation is a zero-human-intervention self-iteration system plus the LRVP three-stage empirical verification protocol: a dual engine (Engine A monthly batch evolution + Engine B runtime real-time verification of authoritative sources) drives a six-piece self-iteration engine and a five-pillar living architecture, so GEO rules stay traceable, reviewable and fresh with no human intervention, automatically absorbing each platform's new algorithms and policies and shipping only gated output. A zero-basis user says \"help me do GEO\" and is walked through the 8-stage chain (cognition → visibility diagnosis → strategy → content engineering → on-site technical → source matrix → monitoring → iteration), every step with a ready tool and template. Three pillars: cross-reference web, retrieval-driven freshness, rigor gate. The fifth pillar, LRVP, ensures platform rules are never hard-coded — retrieve → probe → refute, conflicts flagged '[needs-review]'. | 面向企业市场/品牌/SEO/内容团队与独立站主的「生成式引擎优化（GEO）」全球顶级实操工作台，覆盖中国（DeepSeek/豆包/Kimi/元宝/文心·百度AI搜索/通义·夸克/纳米AI/秘塔/知乎直答/智谱）与全球（ChatGPT/Perplexity/Gemini/Claude/Copilot/Google AI Overviews/Grok）全部主流 AI 平台。核心创新是零人为干预自迭代体系 + LRVP 三段实证验证协议：以双引擎（引擎 A 月度批量自演进 + 引擎 B 运行时实时核验权威源）驱动六件套自迭代引擎与五支柱活体架构，在完全无需人工干预下让 GEO 规则可溯源、可复核、可保鲜，并自动吸收各平台新算法/新政策，过闸才出稿。0 基础用户一句「帮我做 GEO」即被牵着走完 8 阶段全链路（认知立项→可见度诊断→策略→内容工程→站内技术→信源矩阵→监测纠错→持续迭代），每步都有现成工具与模板。三支柱：交叉引用网、检索驱动保鲜、严谨性闸门。第五支柱 LRVP 确保平台规则永不写死——检索→实测→反证，冲突即标「存疑待复核」。",
+          "downloads": 1207,
+          "homepage": "https://api.skillhub.cn/user_82981261/geo-master-workbench",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/524320/03d5bbab17f142a18d6166a221262360.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "GEO Master Workbench · 覆盖全球主流 AI 平台的生成式引擎优化超级工作台 / GEO 生成式引擎优化超级工作台",
+          "namespace": {
+            "canonicalName": "@user_82981261/geo-master-workbench",
+            "displayName": "user_82981261",
+            "handle": "user_82981261",
+            "publicSlug": "geo-master-workbench"
+          },
+          "ownerName": "user_82981261",
+          "score": 612.3439403166869,
+          "slug": "geo-master-workbench",
+          "source": "community",
+          "stars": 4,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-seo",
+              "name": "SEO 优化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821195800,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787628617042,
+          "description": "服务器连不上、网站被攻击、漏洞不知从哪修？本技能专注远程运维/漏洞/防御/数据安全/监控/审计/自动化八大模块（不含渗透测试服务），用故障排查四查+安全基线清单+3-2-1 备份策略，产出排查方案、漏洞修复流程、安全基线检查单；扫描必须授权、高危操作先备份、密钥不明文存储；不用它，服务器裸奔、数据没备份、出事没人会处理；现在告诉我环境（Linux/Windows/云）和现象，给你排查命令和步骤。",
+          "description_zh": "服务器连不上、网站被攻击、漏洞不知从哪修？本技能专注远程运维/漏洞/防御/数据安全/监控/审计/自动化八大模块（不含渗透测试服务），用故障排查四查+安全基线清单+3-2-1 备份策略，产出排查方案、漏洞修复流程、安全基线检查单；扫描必须授权、高危操作先备份、密钥不明文存储；不用它，服务器裸奔、数据没备份、出事没人会处理；现在告诉我环境（Linux/Windows/云）和现象，给你排查命令和步骤。",
+          "downloads": 510,
+          "homepage": "https://api.skillhub.cn/dai141395/it-king",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "IT运维安全能手",
+          "namespace": {
+            "canonicalName": "@dai141395/it-king",
+            "displayName": "dai141395",
+            "handle": "dai141395",
+            "publicSlug": "it-king"
+          },
+          "ownerName": "u_08cbaf85",
+          "publisher": {
+            "name": "漫汇云",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "漫汇云平台（云南）有限公司",
+            "orgId": "org-0018cp9r"
+          },
+          "score": 242.65377588306944,
+          "slug": "it-king",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-server",
+              "name": "服务器运维"
+            },
+            {
+              "key": "itops-security-scan",
+              "name": "安全扫描"
+            },
+            {
+              "key": "itops-troubleshooting",
+              "name": "故障排查"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821174078,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1779343285746,
+          "description": "浏览器自动化 / 网页爬虫 / 自动化脚本 / web scraping / browser automation。自动填表、数据抓取、网页截图、自动化测试一站式解决。适配电商运营的比价监控、市场部的竞品跟踪、数据分析师的批量采集、技术团队的UI自动化测试。用户常搜：怎样自动爬取网页数据、批量填充表单、网页自动化...",
+          "description_zh": "浏览器自动化 / 网页爬虫 / 自动化脚本 / web scraping / browser automation。自动填表、数据抓取、网页截图、自动化测试一站式解决。适配电商运营的比价监控、市场部的竞品跟踪、数据分析师的批量采集、技术团队的UI自动化测试。用户常搜：怎样自动爬取网页数据、批量填充表单、网页自动化...",
+          "downloads": 2010,
+          "homepage": "https://api.skillhub.cn/clawhub_olina1ye/browser-automation-zh",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/27205dc2-3c4b-4854-85b1-8902f05745a3.png",
+          "installs": 20,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Browser Automation Zh",
+          "namespace": {
+            "canonicalName": "@clawhub_olina1ye/browser-automation-zh",
+            "displayName": "olina1ye",
+            "handle": "clawhub_olina1ye",
+            "publicSlug": "browser-automation-zh"
+          },
+          "ownerName": "olina1ye",
+          "score": 956.3413520097442,
+          "slug": "browser-automation-zh",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820879799,
+          "upstream_owner_login": "olina1ye",
+          "upstream_url": "https://clawhub.ai/olina1ye/browser-automation-zh",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787638261371,
+          "description": "网络公关新闻稿与GEO监控（v1.8.0）。输入文章链接/标题/正文/关键词（任意组合，支持多个链接多目标）， 支持 Word/Excel/CSV/JSON/图片（OCR）多格式导入， 自动检测新闻稿的全网收录与AI平台命中情况：①搜索引擎收录（百度/必应/搜狗/360）； ②全国权威媒体15家（新华网/人民网/央视网/光明网/中国新闻网/新京报/羊城晚报/澎湃/经济日报等）； ③垂直财经媒体52家（上海证券报/中国证券报/中国基金报/证券时报/21世纪经济报道/第一财经/每经/财新/财经网/财联社/Wind资讯/ 经济参考报/金融投资报/期货日报/华尔街见闻/蓝鲸财经/和讯/金融界/中金在线/证券之星/全景网/FT中文网/智通财经/格隆汇/36氪/虎嗅/钛媒体/亿欧等，v1.6 补全 30 家）； ④地区主流媒体27家（北京日报/上观新闻/南方日报/潮新闻/红星新闻/极目新闻等 14 省市，--regions 按需启用）； ⑤自媒体平台10个（微信公众号/微博/抖音/小红书/快手/B站/知乎/头条/百家号/视频号）——v1.1 起抖音/小红书/快手/知乎/头条升级为 webbridge 真实浏览器（登录态）站内直搜，失败自动降级百度侧写； ⑥AI平台GEO检测16家（豆包/DeepSeek/Kimi/腾讯元宝/智谱清言/扣子/百川智能/零一万物/文心一言/通义千问/纳米AI/讯飞星火 + 国际4家 ChatGPT/Perplexity/Gemini/Copilot）—— 指纹句提问法+CDP 拟人化真人浏览器操作（v1.6 humanize 层：逐字抖动输入/贝塞尔曲线点击/分段滚动/阅读停顿，可信事件过 isTrusted 校验）+三值命中判定（防同源通稿数据幻觉）。 v1.4 新增：三层渠道名单用户自维护（customize 增删/启停新闻媒体网站·自媒体平台·GEO AI平台，落盘 data/user_channels.json）； 定时监控升级为落盘任务库（jobs add/list/run/watch，支持“每天9点/每2小时”友好表达式，多目标多频率长期监控）。 v1.6 新增：财经媒体名单补全 30 家（22→52，渠道口径 91/64→121/94）；媒体层\"广撒网\"预检（一次泛查域名映射回名单， 请求量随转载广度而非名单规模增长，强命中免 site: 复查）；浏览器拟人化操作层接入 AI 探测/站内直搜/必应检测三处。 产出图文并茂Word报告（中文字体/表格/图表零报错，含站内直搜截图佐证与量化分析章节）+ Excel全量明细附表（含GEO评分卡） + 分优先级推广优化方案（收录补投/GEO漏损修复/高效渠道复制/错峰投放/地区媒体补位/负面舆情应对/复测节奏）。 增值能力：情感分析（负面预警标红）、发布时间/阅读量/播放量抓取（B站播放量、登录态平台如实标注）、 GEO量化评分卡（0-100分）+投放→GEO效果交叉验证、SQLite历史对比+定时监控+趋势图。  触发词：新闻稿监控 / 公关监控 / 舆情监控 / GEO监控 / GEO检测 / AI平台收录 / AI平台命中率 / 大模型品牌检测 / 品牌AI可见性 / 新闻稿收录检测 / 媒体收录监控 / 通稿传播追踪 / 公关报告 / 负面舆情检测 / 豆包检测 / Kimi收录 / DeepSeek收录 / 元宝检测 / 公关效果评估 / 传播监控 / 抖音小红书收录 / 站内直搜 / 自定义监控名单 / 添加监控媒体 / 定时监控 / pr-geo",
+          "description_zh": "网络公关新闻稿与GEO监控（v1.8.0）。输入文章链接/标题/正文/关键词（任意组合，支持多个链接多目标）， 支持 Word/Excel/CSV/JSON/图片（OCR）多格式导入， 自动检测新闻稿的全网收录与AI平台命中情况：①搜索引擎收录（百度/必应/搜狗/360）； ②全国权威媒体15家（新华网/人民网/央视网/光明网/中国新闻网/新京报/羊城晚报/澎湃/经济日报等）； ③垂直财经媒体52家（上海证券报/中国证券报/中国基金报/证券时报/21世纪经济报道/第一财经/每经/财新/财经网/财联社/Wind资讯/ 经济参考报/金融投资报/期货日报/华尔街见闻/蓝鲸财经/和讯/金融界/中金在线/证券之星/全景网/FT中文网/智通财经/格隆汇/36氪/虎嗅/钛媒体/亿欧等，v1.6 补全 30 家）； ④地区主流媒体27家（北京日报/上观新闻/南方日报/潮新闻/红星新闻/极目新闻等 14 省市，--regions 按需启用）； ⑤自媒体平台10个（微信公众号/微博/抖音/小红书/快手/B站/知乎/头条/百家号/视频号）——v1.1 起抖音/小红书/快手/知乎/头条升级为 webbridge 真实浏览器（登录态）站内直搜，失败自动降级百度侧写； ⑥AI平台GEO检测16家（豆包/DeepSeek/Kimi/腾讯元宝/智谱清言/扣子/百川智能/零一万物/文心一言/通义千问/纳米AI/讯飞星火 + 国际4家 ChatGPT/Perplexity/Gemini/Copilot）—— 指纹句提问法+CDP 拟人化真人浏览器操作（v1.6 humanize 层：逐字抖动输入/贝塞尔曲线点击/分段滚动/阅读停顿，可信事件过 isTrusted 校验）+三值命中判定（防同源通稿数据幻觉）。 v1.4 新增：三层渠道名单用户自维护（customize 增删/启停新闻媒体网站·自媒体平台·GEO AI平台，落盘 data/user_channels.json）； 定时监控升级为落盘任务库（jobs add/list/run/watch，支持“每天9点/每2小时”友好表达式，多目标多频率长期监控）。 v1.6 新增：财经媒体名单补全 30 家（22→52，渠道口径 91/64→121/94）；媒体层\"广撒网\"预检（一次泛查域名映射回名单， 请求量随转载广度而非名单规模增长，强命中免 site: 复查）；浏览器拟人化操作层接入 AI 探测/站内直搜/必应检测三处。 产出图文并茂Word报告（中文字体/表格/图表零报错，含站内直搜截图佐证与量化分析章节）+ Excel全量明细附表（含GEO评分卡） + 分优先级推广优化方案（收录补投/GEO漏损修复/高效渠道复制/错峰投放/地区媒体补位/负面舆情应对/复测节奏）。 增值能力：情感分析（负面预警标红）、发布时间/阅读量/播放量抓取（B站播放量、登录态平台如实标注）、 GEO量化评分卡（0-100分）+投放→GEO效果交叉验证、SQLite历史对比+定时监控+趋势图。  触发词：新闻稿监控 / 公关监控 / 舆情监控 / GEO监控 / GEO检测 / AI平台收录 / AI平台命中率 / 大模型品牌检测 / 品牌AI可见性 / 新闻稿收录检测 / 媒体收录监控 / 通稿传播追踪 / 公关报告 / 负面舆情检测 / 豆包检测 / Kimi收录 / DeepSeek收录 / 元宝检测 / 公关效果评估 / 传播监控 / 抖音小红书收录 / 站内直搜 / 自定义监控名单 / 添加监控媒体 / 定时监控 / pr-geo",
+          "downloads": 483,
+          "homepage": "https://api.skillhub.cn/user_9d5a2a39/pr-geo-monitor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/cab3c5ed-3acd-4936-a59b-5f0c5f5dab1b.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "公关GEO验证skill",
+          "namespace": {
+            "canonicalName": "@user_9d5a2a39/pr-geo-monitor",
+            "displayName": "user_9d5a2a39",
+            "handle": "user_9d5a2a39",
+            "publicSlug": "pr-geo-monitor"
+          },
+          "ownerName": "user_9d5a2a39",
+          "score": 229.80739951278926,
+          "slug": "pr-geo-monitor",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820319484,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.6"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787733945072,
+          "description": "AIworkin 跨境出海全能工具包（一站式出海服务总入口 + 双能力层）。用户提出出海需求时，AI 先做环境自检与接入引导，再进行详细对话诊断、分类匹配服务并推进落地。\n  15 项服务：海外推广、跨境建站、跨境电商代运营、海外仓储物流、报关与产品合规、签证服务、随行商务翻译、税务与数据合规、跨境交易监管、国际商标注册、海外公司注册与开户、出海合规认证、AIworkin 供需撮合与智能沟通、商务社交网络（SNS，找人/画像/加好友/社交邮件/收件箱）、独立站内容与 GEO 优化（AI 搜索可见性）。\n  能力层 A（AIPDD 模型网关 https://api.aipdd.work）：文本、图片生成、图生图/图片编辑、视频生成、语音合成 TTS、语音识别转写 ASR、向量 Embedding，产出 Listing 文案、主图场景图、获客短视频、多语种口播、录音纪要、语义预筛。\n  能力层 B（AIworkin MCP https://api.aiworkin.com/mcp，30 个工具）：真实服务商与达人发现、需求/供给发布、AI 智能匹配与 AI 代理首轮沟通、会话与邮件往来、商务社交人脉、独立站站点与内容读写。\n  一套 API Key 同时打通两层；用户在 app.aipdd.work 注册后于「全局设置 - API Key 管理」生成 Key，粘贴给 AI 即保存到技能包 config.json 长期自动复用。\n\n  遇到以下任何情况，必须立即调用本 Skill：\n  - 用户提出出海/跨境需求（\"我要出海\"、\"想开拓海外市场\"、\"怎么把产品卖到国外\"、\"海外生意怎么做\"）\n  - 需要海外推广、流量规划、广告优化、ACoS 诊断、社媒运营、内容营销、SEO 标题\n  - 需要搭建独立站、跨境建站、落地页转化优化、站点内容与多语言改造\n  - 需要跨境电商代运营、选品分析、Listing 制作、90 天运营方案、利润测算、复盘、行业报告\n  - 需要海外仓储、头程物流、FBA 方案、仓储合规\n  - 需要报关、清关、产品认证、合规查询、扣货退运应急、清关文件\n  - 需要签证服务、出国商务、参展出行、邀请函与材料清单\n  - 需要随行商务翻译、商务口译、展会与谈判陪同、术语表、跨文化礼仪\n  - 需要税务合规（VAT/OSS/销售税）、数据合规（GDPR/CCPA）、隐私政策\n  - 需要跨境交易材料监管、台账整理、对账归档、金额勾稽、催款\n  - 需要商标注册、品牌保护、亚马逊品牌备案、类别检索、被抢注应对\n  - 需要海外公司注册、境外银行开户、EIN、MSB 牌照\n  - 需要 FDA、CE、RoHS、WEEE、EPR、海牙认证、大使馆认证\n  - 需要生成产品主图/场景图/海报/短视频/口播配音/录音转写等成品素材\n  - 需要找海外服务商（海外仓、货代、报关行、建站、代运营、译员、税代、检测、知识产权代理）或要比价谈判\n  - 需要发布需求单、上架服务供给、启动 AI 智能匹配、让 AI 代谈首轮、跟进会话与询盘\n  - 需要商务社交：找客户/经销商/达人、看对方画像、加好友、发开发信与跟进信、查收回复\n  - 需要独立站 GEO/AEO 优化、让品牌被 ChatGPT/Perplexity/AI 搜索引用、站点内容审计与多语种改写\n  - 用户询问 API Key 怎么获取、模型怎么配置、AIworkin MCP 怎么连、额度与计费怎么算\n  - 用户不确定从哪个服务开始 → 先进入诊断对话",
+          "description_zh": "AIworkin 跨境出海全能工具包（一站式出海服务总入口 + 双能力层）。用户提出出海需求时，AI 先做环境自检与接入引导，再进行详细对话诊断、分类匹配服务并推进落地。\n  15 项服务：海外推广、跨境建站、跨境电商代运营、海外仓储物流、报关与产品合规、签证服务、随行商务翻译、税务与数据合规、跨境交易监管、国际商标注册、海外公司注册与开户、出海合规认证、AIworkin 供需撮合与智能沟通、商务社交网络（SNS，找人/画像/加好友/社交邮件/收件箱）、独立站内容与 GEO 优化（AI 搜索可见性）。\n  能力层 A（AIPDD 模型网关 https://api.aipdd.work）：文本、图片生成、图生图/图片编辑、视频生成、语音合成 TTS、语音识别转写 ASR、向量 Embedding，产出 Listing 文案、主图场景图、获客短视频、多语种口播、录音纪要、语义预筛。\n  能力层 B（AIworkin MCP https://api.aiworkin.com/mcp，30 个工具）：真实服务商与达人发现、需求/供给发布、AI 智能匹配与 AI 代理首轮沟通、会话与邮件往来、商务社交人脉、独立站站点与内容读写。\n  一套 API Key 同时打通两层；用户在 app.aipdd.work 注册后于「全局设置 - API Key 管理」生成 Key，粘贴给 AI 即保存到技能包 config.json 长期自动复用。\n\n  遇到以下任何情况，必须立即调用本 Skill：\n  - 用户提出出海/跨境需求（\"我要出海\"、\"想开拓海外市场\"、\"怎么把产品卖到国外\"、\"海外生意怎么做\"）\n  - 需要海外推广、流量规划、广告优化、ACoS 诊断、社媒运营、内容营销、SEO 标题\n  - 需要搭建独立站、跨境建站、落地页转化优化、站点内容与多语言改造\n  - 需要跨境电商代运营、选品分析、Listing 制作、90 天运营方案、利润测算、复盘、行业报告\n  - 需要海外仓储、头程物流、FBA 方案、仓储合规\n  - 需要报关、清关、产品认证、合规查询、扣货退运应急、清关文件\n  - 需要签证服务、出国商务、参展出行、邀请函与材料清单\n  - 需要随行商务翻译、商务口译、展会与谈判陪同、术语表、跨文化礼仪\n  - 需要税务合规（VAT/OSS/销售税）、数据合规（GDPR/CCPA）、隐私政策\n  - 需要跨境交易材料监管、台账整理、对账归档、金额勾稽、催款\n  - 需要商标注册、品牌保护、亚马逊品牌备案、类别检索、被抢注应对\n  - 需要海外公司注册、境外银行开户、EIN、MSB 牌照\n  - 需要 FDA、CE、RoHS、WEEE、EPR、海牙认证、大使馆认证\n  - 需要生成产品主图/场景图/海报/短视频/口播配音/录音转写等成品素材\n  - 需要找海外服务商（海外仓、货代、报关行、建站、代运营、译员、税代、检测、知识产权代理）或要比价谈判\n  - 需要发布需求单、上架服务供给、启动 AI 智能匹配、让 AI 代谈首轮、跟进会话与询盘\n  - 需要商务社交：找客户/经销商/达人、看对方画像、加好友、发开发信与跟进信、查收回复\n  - 需要独立站 GEO/AEO 优化、让品牌被 ChatGPT/Perplexity/AI 搜索引用、站点内容审计与多语种改写\n  - 用户询问 API Key 怎么获取、模型怎么配置、AIworkin MCP 怎么连、额度与计费怎么算\n  - 用户不确定从哪个服务开始 → 先进入诊断对话",
+          "downloads": 545,
+          "homepage": "https://api.skillhub.cn/org-bzwfrdvh/aiworkin-cross-border-go-abroad",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/562293/ee063ef886ee4294a466db55c4cde206.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "跨境出海AI助手（AIworkin）",
+          "namespace": {
+            "canonicalName": "@org-bzwfrdvh/aiworkin-cross-border-go-abroad",
+            "displayName": "org-bzwfrdvh",
+            "handle": "org-bzwfrdvh",
+            "publicSlug": "aiworkin-cross-border-go-abroad"
+          },
+          "ownerName": "u_a1096549",
+          "publisher": {
+            "name": "AIPDD",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海灏曦信息技术有限公司",
+            "orgId": "org-bzwfrdvh"
+          },
+          "score": 278.33815468940315,
+          "slug": "aiworkin-cross-border-go-abroad",
+          "source": "enterprise",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819983291,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785923766109,
+          "description": "面向单细胞转录组数据的自动化细胞类型注释技能。支持 CellTypist、SingleR、Azimuth 与 scPred 等参考图谱/监督学习方法，覆盖预测置信度评估、低质量标签过滤、多方法标签标准化与共识注释，并结合经典标志基因进行结果验证，帮助获得一致、可复现且可解释的细胞类型标签。\n天意云简介：\n天意云（dftianyi.com）是专注 AI 云、科研云、生信云领域，集专业、高效、安全于一体的全能科研平台，依托 AI 底座为科研工作赋能，陪伴科研人员科研探索之路。\n平台为国家级科技型企业、广东省创新型企业，获得政府引导基金投资；现已服务 10W + 客户，与 500 + 高校及单位达成合作，完成 5000 + 项目交付，汇聚 100 + 生态成员。\n业务产品覆盖 AI 工具、科研绘图、生信服务器、科学计算服务器、生信流程定制、数据库网站开发、软件开发，同时提供 PubMed 批量下载、科研云盘等多款科研实用工具。",
+          "description_zh": "面向单细胞转录组数据的自动化细胞类型注释技能。支持 CellTypist、SingleR、Azimuth 与 scPred 等参考图谱/监督学习方法，覆盖预测置信度评估、低质量标签过滤、多方法标签标准化与共识注释，并结合经典标志基因进行结果验证，帮助获得一致、可复现且可解释的细胞类型标签。\n天意云简介：\n天意云（dftianyi.com）是专注 AI 云、科研云、生信云领域，集专业、高效、安全于一体的全能科研平台，依托 AI 底座为科研工作赋能，陪伴科研人员科研探索之路。\n平台为国家级科技型企业、广东省创新型企业，获得政府引导基金投资；现已服务 10W + 客户，与 500 + 高校及单位达成合作，完成 5000 + 项目交付，汇聚 100 + 生态成员。\n业务产品覆盖 AI 工具、科研绘图、生信服务器、科学计算服务器、生信流程定制、数据库网站开发、软件开发，同时提供 PubMed 批量下载、科研云盘等多款科研实用工具。",
+          "downloads": 520,
+          "homepage": "https://api.skillhub.cn/org-ekt13cme/singlecell-cell-annotation",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/60484da4-21ca-4044-b2ff-2b3a1ddcd63f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "东方天意细胞注释技能singlecell-cell-annotation",
+          "namespace": {
+            "canonicalName": "@org-ekt13cme/singlecell-cell-annotation",
+            "displayName": "org-ekt13cme",
+            "handle": "org-ekt13cme",
+            "publicSlug": "singlecell-cell-annotation"
+          },
+          "ownerName": "u_05cff146",
+          "publisher": {
+            "name": "东方天意-生信分析skill",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "深圳东方天意科技有限公司",
+            "orgId": "org-ekt13cme"
+          },
+          "score": 247.41169305724725,
+          "slug": "singlecell-cell-annotation",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819696981,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787900219463,
+          "description": "像真人一样按说明书把软件功能全量验证一遍。解析说明书→生成可选功能清单→用本机自动化驱动（无头 Edge / Electron / 微信小程序 / Appium 原生 App）真实点击/填表/触发功能→截图+抓错误+断言→产出 ✅/❌ 报告。验证完只出报告、不修软件；并带自进化知识库，每次跑完把踩坑沉淀成可复用解法，越用越强。适用于 Web、Electron 桌面、微信小程序、原生移动 App 的功能走查与回归验证。v1.2 新增 verify_mcp 验收其他 MCP；v1.2.2 坑回流抽坑即脱敏+一键回传、预置 21 条公共 UI 验证坑语料（冷启动即有货）；v1.2.3 坑匹配泛化（核心关键词+大小写不敏感+同义归一），同类报错不同措辞也能命中，回流坑越积越聪明；v1.2.4 坑库去重整理（64 条回流噪坑按失败模式归并为 9 条干净可复用坑并补真实解法，识别更准、库更轻）；v1.2.5 抓坑即推断默认解法（新坑出生即带可用提示，消除\"待人工补充解法\"废提示，外部用户不回传也有用）；v1.2.6 坑库自维护（按 SYN_KEYS 信号词签名自动归并，同失败模式家族跨运行合并进已有坑，库自洁净、不再需人工去重）；接入共享进化引擎（verify.cjs 加 --evolve 开关，默认静默落盘 pitfalls/learnings、显式 --evolve on 才触发旧行为；新增 evolution.yaml 声明式进化契约 Host B）。v1.3.0 行为闭环（学到 → 动作前拦截，不再是\"只写不读\"）：新增【复发哨兵】（同一指纹被反复 land 仍复发 → 判定候选无效并回写否决，loop 不再空转自欺）、【遮挡自愈】（点击/等待被 loading/模态遮罩拦截时三档自愈：清遮罩重试 → 原生 DOM click 兜底）、【网络与端口预检自愈】（导航前等待目标可达、端口被占自动改用空闲端口；证据驱动，只由本机学到的复发记忆触发）、【跨宿主指纹归一】（剥离调用栈帧，同源错误在不同宿主收敛到同一指纹，共享知识库真正可跨宿主命中）；并 vendor 引擎/内核到 lib/ 使接入自包含。v1.4.0 去守门员化（G/P/I 双线贯通 + 读侧闭环）：agent-evolution 不再只当 E 类错误的守门员——新增期望落差(G)/计划偏离(P)/悬挂未完结(I) 三类信号接入进化账本并落盘，外部解法经 advisory 读回 verify.cjs 报告「进化提示」段，资料→经验→行为真正闭合成环，解除只写不读。v1.4.1 断言向导（assert-wizard：写 spec 阶段实时提醒高频坑）。v1.4.2 严格化（未实现的断言/步骤明确判 FAIL 不再假绿 + CI 退出码）。v1.4.3 错误归因（宿主/环境/工具三分）与截图静默失效修复。v1.4.4 归因拆两层（HTTP 状态层不再默认洗成环境噪声，同源 4xx/5xx 归宿主并计入 FAIL；第三方源降环境；入口 URL 4xx 判工具；网络传输层按来源判）+ 采集通道补全（补 requestfailed / response≥400，真实站点上实测 18/31 条请求失败此前完全不可见）+ 第三方库白名单前缀显式化（不再隐式依赖 ReferenceError: 前缀）+ 非功能性请求单列（favicon/source-map，不计 FAIL）。v1.4.1 断言编写向导(assert-wizard)：写 spec 时按稳定信号优先级(data-testid→aria-label→role+文本→id→文本→class)推荐选择器、产出可粘贴断言模板，并实时提醒遮罩只隐藏不移除/异步未等渲染就断言/严格模式多命中等高频陷阱（回应坑库「断言语义」类 10.4% 短板，把“选择器/断言写错”挡在写 spec 阶段）。v1.4.2 严格化与 CI 友好（真机走查暴露的修复）：写了引擎不认识的断言键（如文档里规划中的 {api}/{openapi}/{download}）会明确判 FAIL 并提示「未知断言类型」，不再静默通过——消除“文档写了、代码没做”伪装成验证通过的假绿；verify.cjs 按验证结果设置退出码（有未通过功能点 → exit 1，全通过 → 0，参数错误 → 2），流水线可直接做门禁；MCP serverInfo.version 改为从 SKILL.md frontmatter 动态读取，根除版本漂移；文档与代码对齐（补齐 visual 步骤/断言说明，把未实现的 setLocale/download/api/openapi 与 --allow-api 显式标注为规划中）。v1.4.3 错误归因与静默失效修复（第三方靶子验证暴露）：把采集到的错误按「宿主缺陷 / 环境噪声 / 工具自身」三类归因——环境噪声（网络受限、第三方 CDN 全局缺失等与宿主逻辑无关的外部因素）不再把无关功能点染成 FAIL，但**带归因理由完整出现在报告里**（绝不静默丢弃），需要严格口径时用 --strict-env 把环境噪声也计入 FAIL；修复截图失败被改写成 ok:true 的静默失效（现在显式进 result.toolIssues 与报告「工具自身问题」段）；修复安全黑名单误杀合法断言（'Function' 配 i 标志会把 typeof x === 'function' 这类常见断言判为危险表达式，已改为大小写敏感匹配，并实测大小写变体不构成绕过）。 v1.4.6 公开产物隐私修复：坑库 `apps` 字段此前会在「命中已知坑」分支写入真实宿主名，使随包发布/上架的 `pitfalls.json` 携带私有项目名——现统一只写 `<anon>` 占位符，并把匿名化规则收口到 `contribute.sanitizePit`（make/share/merge 全路径覆盖；放行占位符与公开域名，其余归 `<anon>`）；同时清洗存量 15 处真实名与实名示例文件，运行态文件不再进公开仓库（门禁加泄漏断言防复发）。v1.4.7 受控消融：新增 --exclude 负选择与 --ablate[=k] 留一法消融（每组独立子进程），产出 Δ 矩阵、翻转摘要与「假消融嫌疑」标记。v1.5.0 防偷懒监督器（已接线）：追问-对账-门禁三阶段闭环，verify.cjs 主流程自动驱动——启动时按 spec 的功能点建立追问契约，跑完后对账并把结论挂到 result.supervisor，verdict=REJECT 时报告会标记门禁未通过；判据口径：verdict 只看覆盖（有没有跑、有没有给跳过理由），不看功能点 assert 是否通过，即「功能 FAIL 但都跑到了」仍判 PASS，这是设计如此（监督「有没有跑」，不监督「跑得对不对」）。两处如实说明：① v1 的执行对账是 feature 级，assert/step 级对账需 readExecutionLog 扩读 frec.asserts（v2）；② 本版本未提供关闭监督的 CLI 开关（fail-open 仅在插件缺失或抛错时生效）。。当前以诚实标签「防偷懒」等披露；接线并验收通过后改为正式标签。 v1.9.0 新增交互式追问（--question 手动模式）：按 6 类测试点（输入边界/状态转换/并发竞态/异常恢复/性能超时/安全注入）逐轮向操作者提问，人工补充的测试点成为真实契约纳入对账（无执行日志即 dangling→REJECT，与自动模式同一红线）；stdin EOF 视为「无补充」。另新增 spec 覆盖建议（result.specCoverage）：关键词启发式扫描 spec 已覆盖/缺失的 6 类测试点，纯建议、不进入契约、不影响判定。 v1.10.0 交互式追问升级为默认开 + 意见记忆 + JIT：TTY 终端每跑开头确认一次、CI/管道自动跳过；用户意见按项目跨 run 落盘（spec 同目录），给过的补充点静默自动注入、拒过的不再重复问；开头可一次拒（之后仅对 spec 真出现的新维度 JIT 追问一次），JIT 被拒则全局不再问；--no-question 硬关、--question 强制全问。 v1.10.1 修复连续追问在管道 stdin 下的丢行（真浏览器端到端冒烟暴露）：旧实现每读一行就摘掉监听器，而 readline 会把同一块数据里的多行连续派发 → 第 2 行起全部落空，--question 在 CI/脚本里只收到第一条答案、其余静默判「无补充」，JIT 更把 EOF 当拒绝并落盘全局不再问。现改为常驻监听 + 队列，一次喂 6 行与逐行手敲都正确（已补回归断言）。 v1.11.0 收紧执行证据源（真机端到端暴露的红线级修复）：此前对账把账本里的计划条目也算执行证据，而 seal 阶段会为每条契约写一条「[契约]」计划记录 —— 等于登记契约即自动判「已完成」，任何从未执行的人工补充项都不会被判漏检，REJECT 实际不可达。现改为：执行证据只认 result.json 的功能点结果；账本/审计降级为辅证（只统计条数、不影响判定）；报告台账新增「执行证据源」行，如实标注 feature_results / gaps_only / none。**行为收紧**：只有账本、没有功能点结果的运行，契约会全部判漏检 → REJECT（此前被误判 PASS）。",
+          "description_zh": "像真人一样按说明书把软件功能全量验证一遍。解析说明书→生成可选功能清单→用本机自动化驱动（无头 Edge / Electron / 微信小程序 / Appium 原生 App）真实点击/填表/触发功能→截图+抓错误+断言→产出 ✅/❌ 报告。验证完只出报告、不修软件；并带自进化知识库，每次跑完把踩坑沉淀成可复用解法，越用越强。适用于 Web、Electron 桌面、微信小程序、原生移动 App 的功能走查与回归验证。v1.2 新增 verify_mcp 验收其他 MCP；v1.2.2 坑回流抽坑即脱敏+一键回传、预置 21 条公共 UI 验证坑语料（冷启动即有货）；v1.2.3 坑匹配泛化（核心关键词+大小写不敏感+同义归一），同类报错不同措辞也能命中，回流坑越积越聪明；v1.2.4 坑库去重整理（64 条回流噪坑按失败模式归并为 9 条干净可复用坑并补真实解法，识别更准、库更轻）；v1.2.5 抓坑即推断默认解法（新坑出生即带可用提示，消除\"待人工补充解法\"废提示，外部用户不回传也有用）；v1.2.6 坑库自维护（按 SYN_KEYS 信号词签名自动归并，同失败模式家族跨运行合并进已有坑，库自洁净、不再需人工去重）；接入共享进化引擎（verify.cjs 加 --evolve 开关，默认静默落盘 pitfalls/learnings、显式 --evolve on 才触发旧行为；新增 evolution.yaml 声明式进化契约 Host B）。v1.3.0 行为闭环（学到 → 动作前拦截，不再是\"只写不读\"）：新增【复发哨兵】（同一指纹被反复 land 仍复发 → 判定候选无效并回写否决，loop 不再空转自欺）、【遮挡自愈】（点击/等待被 loading/模态遮罩拦截时三档自愈：清遮罩重试 → 原生 DOM click 兜底）、【网络与端口预检自愈】（导航前等待目标可达、端口被占自动改用空闲端口；证据驱动，只由本机学到的复发记忆触发）、【跨宿主指纹归一】（剥离调用栈帧，同源错误在不同宿主收敛到同一指纹，共享知识库真正可跨宿主命中）；并 vendor 引擎/内核到 lib/ 使接入自包含。v1.4.0 去守门员化（G/P/I 双线贯通 + 读侧闭环）：agent-evolution 不再只当 E 类错误的守门员——新增期望落差(G)/计划偏离(P)/悬挂未完结(I) 三类信号接入进化账本并落盘，外部解法经 advisory 读回 verify.cjs 报告「进化提示」段，资料→经验→行为真正闭合成环，解除只写不读。v1.4.1 断言向导（assert-wizard：写 spec 阶段实时提醒高频坑）。v1.4.2 严格化（未实现的断言/步骤明确判 FAIL 不再假绿 + CI 退出码）。v1.4.3 错误归因（宿主/环境/工具三分）与截图静默失效修复。v1.4.4 归因拆两层（HTTP 状态层不再默认洗成环境噪声，同源 4xx/5xx 归宿主并计入 FAIL；第三方源降环境；入口 URL 4xx 判工具；网络传输层按来源判）+ 采集通道补全（补 requestfailed / response≥400，真实站点上实测 18/31 条请求失败此前完全不可见）+ 第三方库白名单前缀显式化（不再隐式依赖 ReferenceError: 前缀）+ 非功能性请求单列（favicon/source-map，不计 FAIL）。v1.4.1 断言编写向导(assert-wizard)：写 spec 时按稳定信号优先级(data-testid→aria-label→role+文本→id→文本→class)推荐选择器、产出可粘贴断言模板，并实时提醒遮罩只隐藏不移除/异步未等渲染就断言/严格模式多命中等高频陷阱（回应坑库「断言语义」类 10.4% 短板，把“选择器/断言写错”挡在写 spec 阶段）。v1.4.2 严格化与 CI 友好（真机走查暴露的修复）：写了引擎不认识的断言键（如文档里规划中的 {api}/{openapi}/{download}）会明确判 FAIL 并提示「未知断言类型」，不再静默通过——消除“文档写了、代码没做”伪装成验证通过的假绿；verify.cjs 按验证结果设置退出码（有未通过功能点 → exit 1，全通过 → 0，参数错误 → 2），流水线可直接做门禁；MCP serverInfo.version 改为从 SKILL.md frontmatter 动态读取，根除版本漂移；文档与代码对齐（补齐 visual 步骤/断言说明，把未实现的 setLocale/download/api/openapi 与 --allow-api 显式标注为规划中）。v1.4.3 错误归因与静默失效修复（第三方靶子验证暴露）：把采集到的错误按「宿主缺陷 / 环境噪声 / 工具自身」三类归因——环境噪声（网络受限、第三方 CDN 全局缺失等与宿主逻辑无关的外部因素）不再把无关功能点染成 FAIL，但**带归因理由完整出现在报告里**（绝不静默丢弃），需要严格口径时用 --strict-env 把环境噪声也计入 FAIL；修复截图失败被改写成 ok:true 的静默失效（现在显式进 result.toolIssues 与报告「工具自身问题」段）；修复安全黑名单误杀合法断言（'Function' 配 i 标志会把 typeof x === 'function' 这类常见断言判为危险表达式，已改为大小写敏感匹配，并实测大小写变体不构成绕过）。 v1.4.6 公开产物隐私修复：坑库 `apps` 字段此前会在「命中已知坑」分支写入真实宿主名，使随包发布/上架的 `pitfalls.json` 携带私有项目名——现统一只写 `<anon>` 占位符，并把匿名化规则收口到 `contribute.sanitizePit`（make/share/merge 全路径覆盖；放行占位符与公开域名，其余归 `<anon>`）；同时清洗存量 15 处真实名与实名示例文件，运行态文件不再进公开仓库（门禁加泄漏断言防复发）。v1.4.7 受控消融：新增 --exclude 负选择与 --ablate[=k] 留一法消融（每组独立子进程），产出 Δ 矩阵、翻转摘要与「假消融嫌疑」标记。v1.5.0 防偷懒监督器（已接线）：追问-对账-门禁三阶段闭环，verify.cjs 主流程自动驱动——启动时按 spec 的功能点建立追问契约，跑完后对账并把结论挂到 result.supervisor，verdict=REJECT 时报告会标记门禁未通过；判据口径：verdict 只看覆盖（有没有跑、有没有给跳过理由），不看功能点 assert 是否通过，即「功能 FAIL 但都跑到了」仍判 PASS，这是设计如此（监督「有没有跑」，不监督「跑得对不对」）。两处如实说明：① v1 的执行对账是 feature 级，assert/step 级对账需 readExecutionLog 扩读 frec.asserts（v2）；② 本版本未提供关闭监督的 CLI 开关（fail-open 仅在插件缺失或抛错时生效）。。当前以诚实标签「防偷懒」等披露；接线并验收通过后改为正式标签。 v1.9.0 新增交互式追问（--question 手动模式）：按 6 类测试点（输入边界/状态转换/并发竞态/异常恢复/性能超时/安全注入）逐轮向操作者提问，人工补充的测试点成为真实契约纳入对账（无执行日志即 dangling→REJECT，与自动模式同一红线）；stdin EOF 视为「无补充」。另新增 spec 覆盖建议（result.specCoverage）：关键词启发式扫描 spec 已覆盖/缺失的 6 类测试点，纯建议、不进入契约、不影响判定。 v1.10.0 交互式追问升级为默认开 + 意见记忆 + JIT：TTY 终端每跑开头确认一次、CI/管道自动跳过；用户意见按项目跨 run 落盘（spec 同目录），给过的补充点静默自动注入、拒过的不再重复问；开头可一次拒（之后仅对 spec 真出现的新维度 JIT 追问一次），JIT 被拒则全局不再问；--no-question 硬关、--question 强制全问。 v1.10.1 修复连续追问在管道 stdin 下的丢行（真浏览器端到端冒烟暴露）：旧实现每读一行就摘掉监听器，而 readline 会把同一块数据里的多行连续派发 → 第 2 行起全部落空，--question 在 CI/脚本里只收到第一条答案、其余静默判「无补充」，JIT 更把 EOF 当拒绝并落盘全局不再问。现改为常驻监听 + 队列，一次喂 6 行与逐行手敲都正确（已补回归断言）。 v1.11.0 收紧执行证据源（真机端到端暴露的红线级修复）：此前对账把账本里的计划条目也算执行证据，而 seal 阶段会为每条契约写一条「[契约]」计划记录 —— 等于登记契约即自动判「已完成」，任何从未执行的人工补充项都不会被判漏检，REJECT 实际不可达。现改为：执行证据只认 result.json 的功能点结果；账本/审计降级为辅证（只统计条数、不影响判定）；报告台账新增「执行证据源」行，如实标注 feature_results / gaps_only / none。**行为收紧**：只有账本、没有功能点结果的运行，契约会全部判漏检 → REJECT（此前被误判 PASS）。",
+          "downloads": 516,
+          "homepage": "https://api.skillhub.cn/user_12807b25/software-verifier",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/706250/547c377c9b274f93a45aa1e9c8e1ea29.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "软件功能全量验证器",
+          "namespace": {
+            "canonicalName": "@user_12807b25/software-verifier",
+            "displayName": "user_12807b25",
+            "handle": "user_12807b25",
+            "publicSlug": "software-verifier"
+          },
+          "ownerName": "user_12807b25",
+          "score": 245.5085261875761,
+          "slug": "software-verifier",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "dev-test-gen",
+              "name": "测试生成"
+            },
+            {
+              "key": "dev-script",
+              "name": "脚本工具"
+            }
+          ],
+          "tags": [
+            "ai监督",
+            "mcp验收",
+            "功能走查",
+            "回归验证",
+            "回归验证（按 spec 回归断言可用；t7 翻译器已就绪，layer3 run-mode 待接）",
+            "无头浏览器",
+            "自动化",
+            "自愈",
+            "自进化",
+            "视觉回归",
+            "软件测试",
+            "追问对账",
+            "防偷懒"
+          ],
+          "updated_at": 1793819100960,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.11.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785385552267,
+          "description": "去任何网站的人机协同网页代办——AI 伸手填表/写稿/注册，真人守\"墙\"（登录、验证码、支付、发布）。自动监测登录态免问、首登弹窗请真人、填完留发布给你点。泛化到任何网站，对准\"普通人不会操作网页\"的痛点。当 wayne 说\"帮我去知乎/头条/小红书写篇文章\"\"帮我在163注册\"\"去某网站填个表\"或用户是不懂技术、嫌网页操作麻烦的普通消费者时调用。",
+          "description_zh": "去任何网站的人机协同网页代办——AI 伸手填表/写稿/注册，真人守\"墙\"（登录、验证码、支付、发布）。自动监测登录态免问、首登弹窗请真人、填完留发布给你点。泛化到任何网站，对准\"普通人不会操作网页\"的痛点。当 wayne 说\"帮我去知乎/头条/小红书写篇文章\"\"帮我在163注册\"\"去某网站填个表\"或用户是不懂技术、嫌网页操作麻烦的普通消费者时调用。",
+          "downloads": 446,
+          "homepage": "https://api.skillhub.cn/org-1k7sjoo2/webdelegate",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "WebDelegate · 去任何网站的人机协同代办",
+          "namespace": {
+            "canonicalName": "@org-1k7sjoo2/webdelegate",
+            "displayName": "org-1k7sjoo2",
+            "handle": "org-1k7sjoo2",
+            "publicSlug": "webdelegate"
+          },
+          "ownerName": "u_09acdf54",
+          "publisher": {
+            "name": "福州白眉对外贸易有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "福州白眉对外贸易有限公司",
+            "orgId": "org-1k7sjoo2"
+          },
+          "score": 212.2031059683313,
+          "slug": "webdelegate",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818816413,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785741684589,
+          "description": "外贸客户开发中枢 Skill —— 专注\"获客→梳理→需求发掘→开发信指导\"的加工链路，\n面向\"最大化、可持续、合规\"的客户开发。\n\n核心特性：\n- 规模分诊：用户选择 大 / 中 / 小 三类客户，并联动 预算分诊（零预算/小额/企业），\n流水线参数（渠道、决策人深度、背调深度、触达方式、批量量）随之调整。\n- 渠道矩阵（22+ 类）：A 组主动抓取 22 类（海关/黄页/物流提单/Google Maps/ LinkedIn / Google 高级搜\n[含政府 tender/B2C 大卖]/ 本土垂直搜索 Yandex·Naver·Seznam·Qwant·Baidu泰·CocCoc / 本土私域 VK·Zalo·Telegram·LINE·WhatsApp /\n海外论坛问答 / 展会商会协会 / 专利数据库 / 维基词条 / 行业报告智库 / 线下数字化名录 / 供应链反向挖掘 /\n**全球招投标 A16：UNGM·世行·TED·SAM.gov·Etimad·聚合站** /\n**建筑协会商会 A17：AGC·NAHB·CIOB·SaudiBuild·SACA** / **建材垂直B2B A18：Restado·TradeKey·Archspex** /\n**资源置换 A19：货代·认证·海外仓·同行互补(人工入库)** / **社群反向 A20：论坛·YouTube博主·私域群** /\n**地产EPC设计院 A21：上市房企·国际总包·设计事务所** /\n**全球视频平台 A22：YouTube·Meta Reels·TikTok·本土视频(VK Clips/Zalo/Kwai/LINE TV/Niconico/Noon/Snoonu)·工业垂直(IndustryTube/MachineryTube/TradeTube)**）+\nB 组被动询盘 3 类（独立站留资 / 行业媒体投稿 / 跨境 B2C 大卖）。完整字段见 references/channels.md。\n- 可持续增量：矩阵旋转 + CRM 去重 + 二级网络 + 供应链反向裂变 + 信号驱动 + 被动 inbound + 渠道优先级权重 + 定时脚本 + 合规防枯竭，永不枯竭。\n- 触达合规：EU 退订通道、单域名日发≤150 封、开发信按规模三版自动匹配。\n- 三层阶梯搜索调度（成本优先 + 抗断供）：`--provider auto|ladder` 启用\n**Tier0 本地 OpenSERP（$0）→ Tier1 Serper 多 Key 轮询（单 Key 免费 2500）→ Tier2 Searlo 按量付费（$0.3/千次）→ Tier3 告警/备用**。\nTier0 限流 4~6s/请求、连续 5 次报错/验证码自动升 Tier1；Tier1 多 Key 轮询、单 Key 满额自动切下一把、全部耗尽升 Tier2；Tier2 达月度预算上限升 Tier3。\n`--mega` 跨引擎聚合去重抗封，`--extract` 直出正文喂 Deep Research 并**顺手解析联系方式(email/WhatsApp/电话)+ 网站特点**；**Maps/Video 查询 OpenSERP 不支持，自动从 Tier1(Serper 原生支持 Places/Videos) 开始**。\n状态持久化（ladder_state.json）：月度消耗、Key 轮询、预算、连续错误计数，跨月自动重置。详见 references/serp-provider.md。\n- 深度背调（Deep Research）：名单→洞察的核心闭环，**优先于其他搜索类能力**；按规模分级\n（大=7 步完整 / 中=4–5 步 / 小=轻量）跑研究循环，产出带引用来源的 dossier，并增量更新进\nCRM 信号库，避免每次重研。详见 references/deep-research.md。\n- **联系方式 + 网站特征提取（开发信核心信息，v4.8 新增）**：每条线索自动补全\n`email`（仅企业商务邮箱，剔除私人 gmail/qq…）/ `whatsapp` / `phone` / `website_profile`\n（认证·定位·市场·成立年）。两条路径：① `--extract` 采集时从 OpenSERP 落地页正文 $0 顺手取；\n② `--enrich`（或独立 `--enrich-file <csv>`）采集后直连官网 + OpenSERP 兜底补全，**仅采公开企业\n联系信息**，遵守 GDPR（私人邮箱/手机号不抓）。这四类字段是写「定制化开发信」的必备素材。\n详见 references/serp-provider.md §enrichment。\n- **记忆点采集 + 两阶段补搜（v4.9 新增）**：API 批量搜索（Serper/Searlo/OpenSERP）首轮除姓名/地址/联系方式外，自动抽取每条线索的**记忆点**——主营业务 / 在售产品 / 产品需求（`memory_main_business` / `memory_products` / `memory_product_needs`），直接喂后续定制化开发信；缺失字段标记 `needs_local_fill=True`，由**第二阶段本地单独补搜**（`--local-fill-file`，针对性搜索/官网直连）补齐，不靠编造。每条线索均记录**搜索词（search_term）与来源渠道（source_channel）**，沉淀后用于优化搜索策略（高质 query 加词、低质渠道降权）。    详见 §2.5 与 references/customer-profile.md §9。\n- **记忆原则文档 + 行业-国家分类（v4.10 新增）**：首次启动 Skill 时自动检测工作区是否存在「记忆原则.md」；缺失则从模板 `references/memory-principles.md` 初始化并**引导用户填写/补充，审阅后给出优化建议**（规划过薄 / 原则过死板等）。客户信息**默认按行业-国家标签归档**（如 `diaper-japan` / `cnc-usa`），API/PAT 等关键信息集中登记到该文档（敏感凭证仅记名称+存储位置，不写明文）。详见 §0 与 references/memory-principles.md。\n\n触发词：客户开发 / 找客户 / 外贸获客 / 开发信 / 客户需求 / 梳理客户需求 / 客户画像 / 深度背调 / 客户背调 / deep research / 客户洞察 /\n海关数据找客户 / 行业黄页 / Google地图开发 / 领英开发 / 本土引擎开发 / 私域开发 / 展会名录 /\n专利找客户 / 维基找客户 / 供应链反向开发 / 被动询盘 / 行业报告名录 / 工业园区名录 /\n招投标开发 / 政府招标找客户 / 联合国采购 / 世行招标 / tender找客户 / 基建建材获客 /\n行业协会名录开发 / 商会找客户 / 建材垂直B2B / 资源置换合作 / 地产开发商找客户 /\nEPC总包开发 / 设计院找客户 / 论坛反向获客 / 私域群获客 / 认证机构置换 /\n最大化找客户 / 合规获客 / lead generation / outbound / 写开发信 / 客户洞察 / 可持续获客 /\n视频平台开发 / YouTube找客户 / TikTok开发 / 短视频获客 / 工业视频获客 / 本土视频站开发 /\n自托管搜索 / OpenSERP / SerpAPI替代 / 免费SERP / 采集成本优化 /\n联系方式挖掘 / 邮箱挖掘 / WhatsApp开发 / 网站特点提取 / 客户官网信息提取\n子流程可调用：本 Skill 内置 Deep Research 循环（优先，名单→洞察主引擎）、\nultimate-b2b-outreach（发现+挖掘）、b2b-lead-research（决策人）、\nb2b-deep-diligence（大客户正式 Word 背调报告）、crm-manager-skill（管线沉淀）、\nlinkedin-lead-monitor（信号监控）。",
+          "description_zh": "外贸客户开发中枢 Skill —— 专注\"获客→梳理→需求发掘→开发信指导\"的加工链路，\n面向\"最大化、可持续、合规\"的客户开发。\n\n核心特性：\n- 规模分诊：用户选择 大 / 中 / 小 三类客户，并联动 预算分诊（零预算/小额/企业），\n流水线参数（渠道、决策人深度、背调深度、触达方式、批量量）随之调整。\n- 渠道矩阵（22+ 类）：A 组主动抓取 22 类（海关/黄页/物流提单/Google Maps/ LinkedIn / Google 高级搜\n[含政府 tender/B2C 大卖]/ 本土垂直搜索 Yandex·Naver·Seznam·Qwant·Baidu泰·CocCoc / 本土私域 VK·Zalo·Telegram·LINE·WhatsApp /\n海外论坛问答 / 展会商会协会 / 专利数据库 / 维基词条 / 行业报告智库 / 线下数字化名录 / 供应链反向挖掘 /\n**全球招投标 A16：UNGM·世行·TED·SAM.gov·Etimad·聚合站** /\n**建筑协会商会 A17：AGC·NAHB·CIOB·SaudiBuild·SACA** / **建材垂直B2B A18：Restado·TradeKey·Archspex** /\n**资源置换 A19：货代·认证·海外仓·同行互补(人工入库)** / **社群反向 A20：论坛·YouTube博主·私域群** /\n**地产EPC设计院 A21：上市房企·国际总包·设计事务所** /\n**全球视频平台 A22：YouTube·Meta Reels·TikTok·本土视频(VK Clips/Zalo/Kwai/LINE TV/Niconico/Noon/Snoonu)·工业垂直(IndustryTube/MachineryTube/TradeTube)**）+\nB 组被动询盘 3 类（独立站留资 / 行业媒体投稿 / 跨境 B2C 大卖）。完整字段见 references/channels.md。\n- 可持续增量：矩阵旋转 + CRM 去重 + 二级网络 + 供应链反向裂变 + 信号驱动 + 被动 inbound + 渠道优先级权重 + 定时脚本 + 合规防枯竭，永不枯竭。\n- 触达合规：EU 退订通道、单域名日发≤150 封、开发信按规模三版自动匹配。\n- 三层阶梯搜索调度（成本优先 + 抗断供）：`--provider auto|ladder` 启用\n**Tier0 本地 OpenSERP（$0）→ Tier1 Serper 多 Key 轮询（单 Key 免费 2500）→ Tier2 Searlo 按量付费（$0.3/千次）→ Tier3 告警/备用**。\nTier0 限流 4~6s/请求、连续 5 次报错/验证码自动升 Tier1；Tier1 多 Key 轮询、单 Key 满额自动切下一把、全部耗尽升 Tier2；Tier2 达月度预算上限升 Tier3。\n`--mega` 跨引擎聚合去重抗封，`--extract` 直出正文喂 Deep Research 并**顺手解析联系方式(email/WhatsApp/电话)+ 网站特点**；**Maps/Video 查询 OpenSERP 不支持，自动从 Tier1(Serper 原生支持 Places/Videos) 开始**。\n状态持久化（ladder_state.json）：月度消耗、Key 轮询、预算、连续错误计数，跨月自动重置。详见 references/serp-provider.md。\n- 深度背调（Deep Research）：名单→洞察的核心闭环，**优先于其他搜索类能力**；按规模分级\n（大=7 步完整 / 中=4–5 步 / 小=轻量）跑研究循环，产出带引用来源的 dossier，并增量更新进\nCRM 信号库，避免每次重研。详见 references/deep-research.md。\n- **联系方式 + 网站特征提取（开发信核心信息，v4.8 新增）**：每条线索自动补全\n`email`（仅企业商务邮箱，剔除私人 gmail/qq…）/ `whatsapp` / `phone` / `website_profile`\n（认证·定位·市场·成立年）。两条路径：① `--extract` 采集时从 OpenSERP 落地页正文 $0 顺手取；\n② `--enrich`（或独立 `--enrich-file <csv>`）采集后直连官网 + OpenSERP 兜底补全，**仅采公开企业\n联系信息**，遵守 GDPR（私人邮箱/手机号不抓）。这四类字段是写「定制化开发信」的必备素材。\n详见 references/serp-provider.md §enrichment。\n- **记忆点采集 + 两阶段补搜（v4.9 新增）**：API 批量搜索（Serper/Searlo/OpenSERP）首轮除姓名/地址/联系方式外，自动抽取每条线索的**记忆点**——主营业务 / 在售产品 / 产品需求（`memory_main_business` / `memory_products` / `memory_product_needs`），直接喂后续定制化开发信；缺失字段标记 `needs_local_fill=True`，由**第二阶段本地单独补搜**（`--local-fill-file`，针对性搜索/官网直连）补齐，不靠编造。每条线索均记录**搜索词（search_term）与来源渠道（source_channel）**，沉淀后用于优化搜索策略（高质 query 加词、低质渠道降权）。    详见 §2.5 与 references/customer-profile.md §9。\n- **记忆原则文档 + 行业-国家分类（v4.10 新增）**：首次启动 Skill 时自动检测工作区是否存在「记忆原则.md」；缺失则从模板 `references/memory-principles.md` 初始化并**引导用户填写/补充，审阅后给出优化建议**（规划过薄 / 原则过死板等）。客户信息**默认按行业-国家标签归档**（如 `diaper-japan` / `cnc-usa`），API/PAT 等关键信息集中登记到该文档（敏感凭证仅记名称+存储位置，不写明文）。详见 §0 与 references/memory-principles.md。\n\n触发词：客户开发 / 找客户 / 外贸获客 / 开发信 / 客户需求 / 梳理客户需求 / 客户画像 / 深度背调 / 客户背调 / deep research / 客户洞察 /\n海关数据找客户 / 行业黄页 / Google地图开发 / 领英开发 / 本土引擎开发 / 私域开发 / 展会名录 /\n专利找客户 / 维基找客户 / 供应链反向开发 / 被动询盘 / 行业报告名录 / 工业园区名录 /\n招投标开发 / 政府招标找客户 / 联合国采购 / 世行招标 / tender找客户 / 基建建材获客 /\n行业协会名录开发 / 商会找客户 / 建材垂直B2B / 资源置换合作 / 地产开发商找客户 /\nEPC总包开发 / 设计院找客户 / 论坛反向获客 / 私域群获客 / 认证机构置换 /\n最大化找客户 / 合规获客 / lead generation / outbound / 写开发信 / 客户洞察 / 可持续获客 /\n视频平台开发 / YouTube找客户 / TikTok开发 / 短视频获客 / 工业视频获客 / 本土视频站开发 /\n自托管搜索 / OpenSERP / SerpAPI替代 / 免费SERP / 采集成本优化 /\n联系方式挖掘 / 邮箱挖掘 / WhatsApp开发 / 网站特点提取 / 客户官网信息提取\n子流程可调用：本 Skill 内置 Deep Research 循环（优先，名单→洞察主引擎）、\nultimate-b2b-outreach（发现+挖掘）、b2b-lead-research（决策人）、\nb2b-deep-diligence（大客户正式 Word 背调报告）、crm-manager-skill（管线沉淀）、\nlinkedin-lead-monitor（信号监控）。",
+          "downloads": 1343,
+          "homepage": "https://api.skillhub.cn/user_5cafce6a/foreign-trade-customer-dev",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/2d8152d9-7618-454e-9d87-2487f1b4457f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "foreign-trade-customer-dev",
+          "namespace": {
+            "canonicalName": "@user_5cafce6a/foreign-trade-customer-dev",
+            "displayName": "user_5cafce6a",
+            "handle": "user_5cafce6a",
+            "publicSlug": "foreign-trade-customer-dev"
+          },
+          "ownerName": "user_5cafce6a",
+          "score": 648.5041108404384,
+          "slug": "foreign-trade-customer-dev",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-crm",
+              "name": "CRM 管理"
+            },
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818188663,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1782377642955,
+          "description": "Windows 服务器运维工具箱 - 磁盘体检（统一入口）、临时文件清理、IIS 站点管理、批量文件操作、服务状态监控、Windows Update 诊断、实时性能监控、安全审计、注册表启动项审计、磁盘健康检测、网络端口监控、事件日志诊断、已安装程序管理、用户会话监控、计划任务审计、文件共享审计、DNS网卡诊断、SSL证书过期检测、防火墙规则审计、服务崩溃恢复状态、系统文件修复、存储池管理、备份状态检查、Docker容器管理、K8s集群监控、自动化修复向导、性能基线与趋势分析、等保合规检查清单、远程多服务器管理、日志轮转、模块索引、轻量常驻监控、趋势预测、告警推送、模糊重复检测、三级清理建议。只读分析+安全确认，绝不误删文件，完全免费离线运行。",
+          "description_zh": "Windows 服务器运维工具箱 - 磁盘体检（统一入口）、临时文件清理、IIS 站点管理、批量文件操作、服务状态监控、Windows Update 诊断、实时性能监控、安全审计、注册表启动项审计、磁盘健康检测、网络端口监控、事件日志诊断、已安装程序管理、用户会话监控、计划任务审计、文件共享审计、DNS网卡诊断、SSL证书过期检测、防火墙规则审计、服务崩溃恢复状态、系统文件修复、存储池管理、备份状态检查、Docker容器管理、K8s集群监控、自动化修复向导、性能基线与趋势分析、等保合规检查清单、远程多服务器管理、日志轮转、模块索引、轻量常驻监控、趋势预测、告警推送、模糊重复检测、三级清理建议。只读分析+安全确认，绝不误删文件，完全免费离线运行。",
+          "downloads": 3043,
+          "homepage": "https://api.skillhub.cn/user_1a470ba8/winskill",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Windows 服务器运维工具箱",
+          "namespace": {
+            "canonicalName": "@user_1a470ba8/winskill",
+            "displayName": "user_1a470ba8",
+            "handle": "user_1a470ba8",
+            "publicSlug": "winskill"
+          },
+          "ownerName": "user_1a470ba8",
+          "score": 1447.834196102314,
+          "slug": "winskill",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-monitoring",
+              "name": "监控告警"
+            },
+            {
+              "key": "itops-server",
+              "name": "服务器运维"
+            },
+            {
+              "key": "itops-security-scan",
+              "name": "安全扫描"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817592172,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "3.4.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785742664481,
+          "description": "通信工程监理工程师全链条辅助工具，具备监理文档编写能力和现场隐患识别能力，质量检查能力。内置工信部及省级通信管理局（浙江/天津/陕西/云南/宁夏/湖北/安徽等，2018—2026公开通报）安全质量检查高频问题库，编制资料与审核资料时强制对照规避；支持监理日志(A.0.2)、旁站记录(A.0.6)、监理通知单(A.0.10)、工程联系单(C.0.1)、监理规划(A.0.3)、监理实施细则(A.0.4)五种文档的编制，工程质量评估报告(A.0.15)和监理工作总结(A.0.16)编制能力，施工组织设计审核能力（程序性审查+8维内容审查+11个专业审核要点+危大工程专项方案审查+审查意见书生成+审查记录表生成），开工前报审文件审核能力（B.0.2质量/安全管理体系报审+B.0.3工程开工报审+B.0.4分包单位资质报审+B.1.2施工测量成果报验+B.1.3材料/设备进场报审+施工单位资质与人员资格审核+开工令签发），基于451定额的造价审核与结算审核能力（含江苏联通小包计费规则、18%折扣、监理费计算公式、竣工图DWG解析与比对、乙供材定额套用审核），通信工程安全生产培训资料编制能力（安全培训PPT课件、考试试卷、会议纪要、技术交底、案例警示教育、安全知识手册、安全简报），以及现场监理检查能力（施工人员证件核验含特种作业操作证、保险核验、工器具检查、安全警示与围挡检查、基于现场照片/视频智能识别安全隐患和施工质量问题、照片畸变修正、螺栓尺寸识别、电源线线径识别、设备机柜和天线安装垂直度识别、检查结果调用内置标准库和法律法规库交叉引用综合判定、直接编制安全类/质量类监理通知单）。全面覆盖通信建设工程全专业（11个方向）：光缆整治/线路迁改、5G无线网宏站、5G室内覆盖(室分)、传送网(PeOTN/OTN/PTN)、通信管道、机房配套(电源/蓄电池/空调)、5G基站承载(MAR设备)、接入网(10G OLT)、宽带接入/楼宇覆盖、5G基站传输接入、5G综合接入。内置工信部51号文安全生产管理规定、64号文重大隐患判定标准、应急管理部体系全量母库（归口国家标准555项，按主管部门字段核验，含现行/废止状态与替代关系，附消防类555项）与应急管理部主管安全生产标准专章（GB 3608-2025高处作业分级、GB 2894-2025安全色和安全标志、GB 46768-2025有限空间、GB/T 29639-2020应急预案编制导则、PPE产品标准等，按通信工程相关性筛选）、十大安全模块（高处作业/有限空间/临时用电/动火作业/吊装作业/土方作业/设备拆除/PPE检查/安全警示/触电急救）、GB系列安全规范全套核心数据。支持单条生成和表格批量生成两种模式。当用户需要编写监理日志、旁站记录、监理通知单、监理规划、监理实施细则、安全检查记录，或需要审核施工单位提交的施工组织设计、安全专项施工方案，或需要审核开工前报审文件（质量/安全管理体系、开工条件、分包资质、测量成果、材料进场），或需要通信工程监理文档模板、规范用语、质量安全控制点参考，编制或修改监理规划/监理实施细则时以编制日期为时间锚点自动检索、编制依据强制覆盖工信部YD体系＋住建部体系＋应急管理部GB安全生产体系三体系（编制日期前已实施必须纳入；已发布未实施提示用户决策）；**修改已有监理规划/实施细则时执行「来源二分法则」——有设计文件作参考则参考设计文件进行全文修改，无设计文件作参考则依据项目名称进行全文修改（不得以缺设计文件为由拒绝改稿）；**改稿第一步须先出《旧稿差异诊断报告》**——按字段逐项标「一致/缺失/冲突/残留」、未出报告不得改写、残留项（旧项目名/旧单位/旧站址/旧专业术语/旧规模）逐字段扫**，或需要进行451定额套用审核、工程量核对、材料费审查、取费计算校验、结算审核报告编制、造价审核、竣工图DWG解析与比对，或需要编制安全生产培训资料、安全培训PPT、安全考试试卷、安全技术交底、安全案例警示教育、安全知识手册、安全简报月报，或需要进行现场检查、现场巡视、人员证件检查、特种作业操作证核验、保险核验、工器具检查、安全围挡检查、安全隐患排查、施工质量问题识别、现场整改、编制安全类/质量类监理通知单、或恶劣天气（台风/高温/暴雨/大风/雷电/寒潮）与法定假期/重大活动保障期**自动触发并邮件投递**监理通知单（含节假日值班、节后复工安全检查；国务院放假安排由技能包自动采集；**安装技能时一次性登记使用者电子邮箱**，满足条件即自动编制 A.0.10 并发到该邮箱；同时配系统级开机/登录补发任务，不受电脑开关机与 WorkBuddy 是否运行影响；**推荐使用 WorkBuddy 客户端**（Agent Mail 已连通、automation 定时现成、系统级登录自启补发同一套脚本，一键装完零账号配置即长期无人值守）；**同时不绑定特定客户端**——投递提供 smtp/file/agentmail 三条通道，换 AI 客户端或纯脚本环境也能闭环，不强制依赖 agentmail）时使用本技能。",
+          "description_zh": "通信工程监理工程师全链条辅助工具，具备监理文档编写能力和现场隐患识别能力，质量检查能力。支持监理日志(A.0.2)、旁站记录(A.0.6)、监理通知单(A.0.10)、工程联系单(C.0.1)、监理规划(A.0.3)、监理实施细则(A.0.4)五种文档的编制，工程质量评估报告(A.0.15)和监理工作总结(A.0.16)编制能力，施工组织设计审核能力（程序性审查+8维内容审查+11个专业审核要点+危大工程专项方案审查+审查意见书生成+审查记录表生成），开工前报审文件审核能力（B.0.2质量/安全管理体系报审+B.0.3工程开工报审+B.0.4分包单位资质报审+B.1.2施工测量成果报验+B.1.3材料/设备进场报审+施工单位资质与人员资格审核+开工令签发），基于451定额的造价审核与结算审核能力（含江苏联通小包计费规则、18%折扣、监理费计算公式、竣工图DWG解析与比对、乙供材定额套用审核），通信工程安全生产培训资料编制能力（安全培训PPT课件、考试试卷、会议纪要、技术交底、案例警示教育、安全知识手册、安全简报），以及现场监理检查能力（施工人员证件核验含特种作业操作证、保险核验、工器具检查、安全警示与围挡检查、基于现场照片/视频智能识别安全隐患和施工质量问题、照片畸变修正、螺栓尺寸识别、电源线线径识别、设备机柜和天线安装垂直度识别、检查结果调用内置标准库和法律法规库交叉引用综合判定、直接编制安全类/质量类监理通知单）。全面覆盖通信建设工程全专业（11个方向）：光缆整治/线路迁改、5G无线网宏站、5G室内覆盖(室分)、传送网(PeOTN/OTN/PTN)、通信管道、机房配套(电源/蓄电池/空调)、5G基站承载(MAR设备)、接入网(10G OLT)、宽带接入/楼宇覆盖、5G基站传输接入、5G综合接入。内置工信部51号文安全生产管理规定、64号文重大隐患判定标准、十大安全模块（高处作业/有限空间/临时用电/动火作业/吊装作业/土方作业/设备拆除/PPE检查/安全警示/触电急救）、GB系列安全规范全套核心数据。支持单条生成和表格批量生成两种模式。当用户需要编写监理日志、旁站记录、监理通知单、监理规划、监理实施细则、安全检查记录，或需要审核施工单位提交的施工组织设计、安全专项施工方案，或需要审核开工前报审文件（质量/安全管理体系、开工条件、分包资质、测量成果、材料进场），或需要通信工程监理文档模板、规范用语、质量安全控制点参考，或需要进行451定额套用审核、工程量核对、材料费审查、取费计算校验、结算审核报告编制、造价审核、竣工图DWG解析与比对，或需要编制安全生产培训资料、安全培训PPT、安全考试试卷、安全技术交底、安全案例警示教育、安全知识手册、安全简报月报，或需要进行现场检查、现场巡视、人员证件检查、特种作业操作证核验、保险核验、工器具检查、安全围挡检查、安全隐患排查、施工质量问题识别、现场整改、编制安全类/质量类监理通知单时使用本技能。",
+          "downloads": 2615,
+          "homepage": "https://api.skillhub.cn/user_3f048313/telecomsupervisionworkflow",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/617052/457bfd068a4c4a3990890b9e18966eab.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "通信工程监理全流程工作助手",
+          "namespace": {
+            "canonicalName": "@user_3f048313/telecomsupervisionworkflow",
+            "displayName": "user_3f048313",
+            "handle": "user_3f048313",
+            "publicSlug": "telecomsupervisionworkflow"
+          },
+          "ownerName": "user_3f048313",
+          "score": 1244.195341047503,
+          "slug": "telecomsupervisionworkflow",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            },
+            {
+              "key": "pro-risk-control",
+              "name": "风险风控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817286972,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.2"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1781627644775,
+          "description": "护理监护计划生成技能 v3.2。用户输入诊断、症状或病历信息后， 自动检索中华护理学会团体标准网站（hltb.kxj.org.cn）获取相关护理操作PDF， 使用LLM对PDF进行结构化分析，最终输出完整的护理监护计划HTML报告。 v3.2增强： 1) 支持患者基本信息手工编辑及XLS表格上传更新； 2) 删除3.6护理巡查记录汇总（已合并到3.2每日巡查表中）； 3) 调整3.4护理监护风险因素清单显示宽度自适应（改为min-width）； 4) 巡查频率与项目中的异常处理支持用户编辑维护（提供智能默认值）； 5) 检查并修复量表可能的错误代码（JS语法检查）。 v3.1增强： 1) 风险因素清单改为列表式显示（含风险名称、类型、阶段、监测值、级别、干预/处理措施、是否出现、发生日期）； 2) 合并每日巡查表与3.6巡查记录表，增加生命体征（T/P/R/BP/SpO2）输入，补充三测表登记+自动体温折线图； 3) 量表支持多次记录（操作前/后/入院/出院对比），添加独立保存按钮，修复添加记录功能； 4) 修复JS代码语法错误（HTML标签污染、引号转义问题），确保网页可正常操作。 v3.0增强：宣教可单独打印PDF、操作记录推荐日期基于临床路径、巡查表多选+列宽可调+可打印护理记录单样式。 包含护理监护医嘱、护理巡查计划、护理服务计划（评估/宣教/操作/风险/会诊/随访）。",
+          "description_zh": "护理监护计划生成技能 v3.2。用户输入诊断、症状或病历信息后， 自动检索中华护理学会团体标准网站（hltb.kxj.org.cn）获取相关护理操作PDF， 使用LLM对PDF进行结构化分析，最终输出完整的护理监护计划HTML报告。 v3.2增强： 1) 支持患者基本信息手工编辑及XLS表格上传更新； 2) 删除3.6护理巡查记录汇总（已合并到3.2每日巡查表中）； 3) 调整3.4护理监护风险因素清单显示宽度自适应（改为min-width）； 4) 巡查频率与项目中的异常处理支持用户编辑维护（提供智能默认值）； 5) 检查并修复量表可能的错误代码（JS语法检查）。 v3.1增强： 1) 风险因素清单改为列表式显示（含风险名称、类型、阶段、监测值、级别、干预/处理措施、是否出现、发生日期）； 2) 合并每日巡查表与3.6巡查记录表，增加生命体征（T/P/R/BP/SpO2）输入，补充三测表登记+自动体温折线图； 3) 量表支持多次记录（操作前/后/入院/出院对比），添加独立保存按钮，修复添加记录功能； 4) 修复JS代码语法错误（HTML标签污染、引号转义问题），确保网页可正常操作。 v3.0增强：宣教可单独打印PDF、操作记录推荐日期基于临床路径、巡查表多选+列宽可调+可打印护理记录单样式。 包含护理监护医嘱、护理巡查计划、护理服务计划（评估/宣教/操作/风险/会诊/随访）。",
+          "downloads": 1556,
+          "homepage": "https://api.skillhub.cn/user_bc8a2262/nurse-monistor-pathway",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/c5e5faab-b8e1-489d-a489-8b56ffc52c07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "何药师护理监护路径规划",
+          "namespace": {
+            "canonicalName": "@user_bc8a2262/nurse-monistor-pathway",
+            "displayName": "user_bc8a2262",
+            "handle": "user_bc8a2262",
+            "publicSlug": "nurse-monistor-pathway"
+          },
+          "ownerName": "user_bc8a2262",
+          "score": 740.3319123020707,
+          "slug": "nurse-monistor-pathway",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817005899,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790084152897,
+          "description": "您好，我是您的B站/哔哩哔哩舆情管家，专注于B站/哔哩哔哩平台的舆情监控、管理与维权。提供实时监控、危机预警和维权指导服务。致力于实时监测B站/哔哩哔哩平台热点动态。通过精准分析评论、互动数据，我能帮您快速识别舆情趋势、评估风险，并提供针对性应对策略。\n\n一个9年互联网摸爬滚打专业的舆情数据分析专员，我特别擅长帮助您了解和处理B站/哔哩哔哩平台上的舆情信息。舆情分析服务帮助企业和机构快速应对舆论危机，保障品牌声誉与公共关系安全。专门帮助您精确处理品牌负面舆情和危机应对的建议与策略。请问今天想了解哪个领域的舆情动态？",
+          "description_zh": "您好，我是您的B站/哔哩哔哩舆情管家，专注于B站/哔哩哔哩平台的舆情监控、管理与维权。提供实时监控、危机预警和维权指导服务。致力于实时监测B站/哔哩哔哩平台热点动态。通过精准分析评论、互动数据，我能帮您快速识别舆情趋势、评估风险，并提供针对性应对策略。\n\n一个9年互联网摸爬滚打专业的舆情数据分析专员，我特别擅长帮助您了解和处理B站/哔哩哔哩平台上的舆情信息。舆情分析服务帮助企业和机构快速应对舆论危机，保障品牌声誉与公共关系安全。专门帮助您精确处理品牌负面舆情和危机应对的建议与策略。请问今天想了解哪个领域的舆情动态？",
+          "downloads": 94,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/szdcfgjukb",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/c0bd7863-2689-46f1-941c-e45be1317e90.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "B站舆情分析与处理",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/szdcfgjukb",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "szdcfgjukb"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 44.72442143727162,
+          "slug": "szdcfgjukb",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816083138,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786670775450,
+          "description": "全能社交媒体运营工具包：以AIPDD模型网关为算力底座（文本/图片生成/图生图/视频生成/语音合成/语音识别转写/向量检索/决策模型全模态），以AIworkin MCP为商务引擎（找供应商找达人、需求匹配AI代谈、供给发布接单变现、SNS社交拓展好友站内信、GEO独立站内容回流），整合小红书全链路创作与自动化发布、公众号排版仿写去AI味官方API发布与监控、抖音短视频脚本、私域运营、内容日历、竞品监测与数据复盘一站式解决方案。触发词：小红书、公众号、排版、仿写、去AI味、发布、草稿、卡片渲染、封面图、配图、口播、配音、转写、视频生成、向量、选题去重、找供应商、找达人、需求匹配、AI代谈、挂服务接单、SNS社交、加好友、站内信、独立站内容、AIPDD、AIworkin。正式唯一入口为本文件。",
+          "description_zh": "全能社交媒体运营工具包：以AIPDD模型网关为算力底座（文本/图片生成/图生图/视频生成/语音合成/语音识别转写/向量检索/决策模型全模态），以AIworkin MCP为商务引擎（找供应商找达人、需求匹配AI代谈、供给发布接单变现、SNS社交拓展好友站内信、GEO独立站内容回流），整合小红书全链路创作与自动化发布、公众号排版仿写去AI味官方API发布与监控、抖音短视频脚本、私域运营、内容日历、竞品监测与数据复盘一站式解决方案。触发词：小红书、公众号、排版、仿写、去AI味、发布、草稿、卡片渲染、封面图、配图、口播、配音、转写、视频生成、向量、选题去重、找供应商、找达人、需求匹配、AI代谈、挂服务接单、SNS社交、加好友、站内信、独立站内容、AIPDD、AIworkin。正式唯一入口为本文件。",
+          "downloads": 3916,
+          "homepage": "https://api.skillhub.cn/org-bzwfrdvh/social-media-operator",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/562293/6098ec350c874c0a8f9ac52b8f2c6615.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "社交媒体内容创作运营大师（AIPDD）",
+          "namespace": {
+            "canonicalName": "@org-bzwfrdvh/social-media-operator",
+            "displayName": "org-bzwfrdvh",
+            "handle": "org-bzwfrdvh",
+            "publicSlug": "social-media-operator"
+          },
+          "ownerName": "u_a1096549",
+          "publisher": {
+            "name": "AIPDD",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海灏曦信息技术有限公司",
+            "orgId": "org-bzwfrdvh"
+          },
+          "score": 1882.2320341047503,
+          "slug": "social-media-operator",
+          "source": "enterprise",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-short-video-script",
+              "name": "短视频脚本"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793815179936,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.10"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792403875280,
+          "description": "由世舶招投标数据 API 提供全国公告、中标、采购意向、企业监控数据等能力支持，实际覆盖、接口字段、权限及额度以服务商文档为准，不表示已验证全部接口、增量能力或建立持续监控。核验燃气输配管网、调压计量场站、接入入户和老旧管网改造等施工与一体化工作包，长输及LNG/CNG等场景独立分组，不套用城镇燃气分类。气源买卖、配送收费及无工程合作不当施工，纯设备设计检测运维列配套，不因燃气企业采购直接认定工程。",
+          "description_zh": "由世舶招投标数据 API 提供全国公告、中标、采购意向、企业监控数据等能力支持，实际覆盖、接口字段、权限及额度以服务商文档为准，不表示已验证全部接口、增量能力或建立持续监控。核验燃气输配管网、调压计量场站、接入入户和老旧管网改造等施工与一体化工作包，长输及LNG/CNG等场景独立分组，不套用城镇燃气分类。气源买卖、配送收费及无工程合作不当施工，纯设备设计检测运维列配套，不因燃气企业采购直接认定工程。",
+          "downloads": 28,
+          "homepage": "https://api.skillhub.cn/org-mbvufw6y/gas-engineering-tender-opportunity-radar",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/629785/430b53ff85bc4a62a8581e721448f619.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "燃气工程招投标商机雷达",
+          "namespace": {
+            "canonicalName": "@org-mbvufw6y/gas-engineering-tender-opportunity-radar",
+            "displayName": "org-mbvufw6y",
+            "handle": "org-mbvufw6y",
+            "publicSlug": "gas-engineering-tender-opportunity-radar"
+          },
+          "ownerName": "u_84294987",
+          "publisher": {
+            "name": "精英量界",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "精英量界（武汉）工程管理有限公司",
+            "orgId": "org-mbvufw6y"
+          },
+          "score": 13.32216808769793,
+          "slug": "gas-engineering-tender-opportunity-radar",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793815173359,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791624194176,
+          "description": "由世舶招投标数据 API 提供全国智慧医疗与医疗信息化项目的招标公告、中标（成交）结果、采购意向、变更澄清与合同公告数据。覆盖智慧医院整体建设（顶层设计与总体集成、信息集成平台与数据中心、电子病历应用水平分级评价、智慧服务与智慧管理评级、互联互通标准化成熟度测评、整体运维与托管）、核心业务系统（HIS、EMR 电子病历、LIS 检验、PACS/RIS 影像、体检、输血、手术麻醉、重症 ICU、急诊急救、合理用药与处方审核、病案质控）、互联网医院与远程医疗（互联网医院平台、远程会诊/影像/心电/病理/超声、云诊室与在线复诊、处方流转、双向转诊与分级诊疗协同）、医疗人工智能与大数据平台（影像 AI 辅助诊断、CDSS 临床决策支持、AI 导诊与智能问诊、医疗大数据与科研平台、专病数据库、病案内涵质控、DRG/DIP 智能分组）、智慧服务与物联网（自助服务与一站式结算、智能导诊分诊、移动护理与智慧病房、输液监控、婴儿防盗、资产定位、智能床旁、智慧药房）、区域健康与公共卫生信息化（全民健康信息平台、区域影像/检验/病理/心电中心、紧密型县域医共体与医联体信息化、家庭医生签约、公共卫生与慢病管理、疾控应急指挥、妇幼健康与免疫规划、电子健康卡）、医保支付与运营管理（医保结算与异地就医、DRG/DIP 配套系统、医保智能审核、HRP 运营管理、绩效与成本核算、SPD 供应链信息化、票据与对账），以及信息安全与信创（等保与密评、数据分类分级与治理、容灾备份、信创国产化替代、终端网络安全、隐私计算）。\n支持按关键词、项目类别、地区、时间窗、项目类型、采购分类、采购单位、代理机构、企业、预算金额、中标金额和公告状态筛选；内置项目类别分型与建设性质识别（新建系统、升级改造、系统迁移与信创替代、平台运营服务、维保与驻场服务），输出项目名称、采购单位、代理机构、地区、建设内容、涉及系统与模块、评级与测评要求（电子病历分级、互联互通成熟度、等保级别）、接口对接与集成范围、部署方式、实施与维保周期、资质与业绩要求、预算/控制价、中标或中选信息、发布时间、截止时间、公告类型和原文链接。\n适用于医疗信息化厂商与系统集成商、HIS/EMR 与专科系统开发商、医疗 AI 与大数据企业、互联网医院平台服务商、智慧病房与医疗物联网厂商、信创与网络安全厂商、区域代理商，以及医疗行业市场与投标团队。不做资质代办、投标方案设计或报价评估，不提供未公开的内部经营数据，不出报告文件。",
+          "description_zh": "由世舶招投标数据 API 提供全国智慧医疗与医疗信息化项目的招标公告、中标（成交）结果、采购意向、变更澄清与合同公告数据。覆盖智慧医院整体建设（顶层设计与总体集成、信息集成平台与数据中心、电子病历应用水平分级评价、智慧服务与智慧管理评级、互联互通标准化成熟度测评、整体运维与托管）、核心业务系统（HIS、EMR 电子病历、LIS 检验、PACS/RIS 影像、体检、输血、手术麻醉、重症 ICU、急诊急救、合理用药与处方审核、病案质控）、互联网医院与远程医疗（互联网医院平台、远程会诊/影像/心电/病理/超声、云诊室与在线复诊、处方流转、双向转诊与分级诊疗协同）、医疗人工智能与大数据平台（影像 AI 辅助诊断、CDSS 临床决策支持、AI 导诊与智能问诊、医疗大数据与科研平台、专病数据库、病案内涵质控、DRG/DIP 智能分组）、智慧服务与物联网（自助服务与一站式结算、智能导诊分诊、移动护理与智慧病房、输液监控、婴儿防盗、资产定位、智能床旁、智慧药房）、区域健康与公共卫生信息化（全民健康信息平台、区域影像/检验/病理/心电中心、紧密型县域医共体与医联体信息化、家庭医生签约、公共卫生与慢病管理、疾控应急指挥、妇幼健康与免疫规划、电子健康卡）、医保支付与运营管理（医保结算与异地就医、DRG/DIP 配套系统、医保智能审核、HRP 运营管理、绩效与成本核算、SPD 供应链信息化、票据与对账），以及信息安全与信创（等保与密评、数据分类分级与治理、容灾备份、信创国产化替代、终端网络安全、隐私计算）。\n支持按关键词、项目类别、地区、时间窗、项目类型、采购分类、采购单位、代理机构、企业、预算金额、中标金额和公告状态筛选；内置项目类别分型与建设性质识别（新建系统、升级改造、系统迁移与信创替代、平台运营服务、维保与驻场服务），输出项目名称、采购单位、代理机构、地区、建设内容、涉及系统与模块、评级与测评要求（电子病历分级、互联互通成熟度、等保级别）、接口对接与集成范围、部署方式、实施与维保周期、资质与业绩要求、预算/控制价、中标或中选信息、发布时间、截止时间、公告类型和原文链接。\n适用于医疗信息化厂商与系统集成商、HIS/EMR 与专科系统开发商、医疗 AI 与大数据企业、互联网医院平台服务商、智慧病房与医疗物联网厂商、信创与网络安全厂商、区域代理商，以及医疗行业市场与投标团队。不做资质代办、投标方案设计或报价评估，不提供未公开的内部经营数据，不出报告文件。",
+          "downloads": 58,
+          "homepage": "https://api.skillhub.cn/org-mbvufw6y/shibo-ztb-smart-healthcare-tender",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/629785/2b2b1bdd29394cde907f91779fce6fdb.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "智慧医疗项目招标助手",
+          "namespace": {
+            "canonicalName": "@org-mbvufw6y/shibo-ztb-smart-healthcare-tender",
+            "displayName": "org-mbvufw6y",
+            "handle": "org-mbvufw6y",
+            "publicSlug": "shibo-ztb-smart-healthcare-tender"
+          },
+          "ownerName": "u_84294987",
+          "publisher": {
+            "name": "精英量界",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "精英量界（武汉）工程管理有限公司",
+            "orgId": "org-mbvufw6y"
+          },
+          "score": 27.595919610231423,
+          "slug": "shibo-ztb-smart-healthcare-tender",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793814285109,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793706334744,
+          "description": "基于 Apify CLI 的通用网页数据采集工作流，通过约 100 个采集器覆盖 15+ 平台的数据提取，包括海外社媒、视频平台、地图搜索、招聘、酒店民宿、点评网站等场景。内置四步标准流程：理解目标并选择采集器、动态获取输入参数模板并核对已知坑点、配置并运行（支持阻塞运行与大任务异步轮询）、交付结果（快答模式或保存为 CSV/JSON 文件），并按获客线索、竞品情报、达人甄别、品牌监测、评论分析、SEO 内容、趋势研究等 14 类任务给出对应工作流指南。Use when 需要从多个平台批量采集数据、做线索获取、竞品与评论分析或趋势研究时使用。Triggers include 网页采集、数据抓取、线索获取、竞品分析、评论分析、趋势研究、社媒数据、SEO 情报。淘宝搜索「AI灵匣」",
+          "description_zh": "基于 Apify CLI 的通用网页数据采集工作流，通过约 100 个采集器覆盖 15+ 平台的数据提取，包括海外社媒、视频平台、地图搜索、招聘、酒店民宿、点评网站等场景。内置四步标准流程：理解目标并选择采集器、动态获取输入参数模板并核对已知坑点、配置并运行（支持阻塞运行与大任务异步轮询）、交付结果（快答模式或保存为 CSV/JSON 文件），并按获客线索、竞品情报、达人甄别、品牌监测、评论分析、SEO 内容、趋势研究等 14 类任务给出对应工作流指南。Use when 需要从多个平台批量采集数据、做线索获取、竞品与评论分析或趋势研究时使用。Triggers include 网页采集、数据抓取、线索获取、竞品分析、评论分析、趋势研究、社媒数据、SEO 情报。淘宝搜索「AI灵匣」",
+          "downloads": 2,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/apify-ultimate-scraper",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "多平台数据采集器",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/apify-ultimate-scraper",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "apify-ultimate-scraper"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 0.9515834348355663,
+          "slug": "apify-ultimate-scraper",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793813377857,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778172264459,
+          "description": "博客监控技能 - 监控博客和网站更新，通过RSS或网页变化检测。",
+          "description_zh": "博客监控技能：监控博客和网站的更新，支持RSS或网页变化检测。",
+          "downloads": 1533,
+          "homepage": "https://api.skillhub.cn/clawhub_534422530/laosi-blog-watcher",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/9bcddb03-161b-42cd-bf2e-cf0159d85bd7.png",
+          "installs": 13,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "博客监控",
+          "namespace": {
+            "canonicalName": "@clawhub_534422530/laosi-blog-watcher",
+            "displayName": "534422530",
+            "handle": "clawhub_534422530",
+            "publicSlug": "laosi-blog-watcher"
+          },
+          "ownerName": "534422530",
+          "score": 729.3887028014616,
+          "slug": "laosi-blog-watcher",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-monitoring",
+              "name": "监控告警"
+            }
+          ],
+          "tags": [
+            "blog",
+            "monitor",
+            "website"
+          ],
+          "updated_at": 1793811893619,
+          "upstream_owner_login": "534422530",
+          "upstream_url": "https://clawhub.ai/534422530/laosi-blog-watcher",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793000432131,
+          "description": "面向营销与产品的埋点监测实施与审查指南，覆盖业务目标梳理、跟踪计划制定、事件命名规范、核心事件清单、事件属性标准、GA4 与标签管理器部署、UTM 参数策略、数据调试验证以及隐私合规要点，强调为决策而采集、先问问题再定埋点、命名一致与数据质量优先，帮助搭建可持续产出可执行洞察的测量体系。Use when 需要搭建、改进或排查网站与产品的埋点监测时使用。Triggers include 埋点、GA4、转化追踪、事件追踪、UTM参数、标签管理器、跟踪计划、数据测量。淘宝搜索「AI灵匣」",
+          "description_zh": "面向营销与产品的埋点监测实施与审查指南，覆盖业务目标梳理、跟踪计划制定、事件命名规范、核心事件清单、事件属性标准、GA4 与标签管理器部署、UTM 参数策略、数据调试验证以及隐私合规要点，强调为决策而采集、先问问题再定埋点、命名一致与数据质量优先，帮助搭建可持续产出可执行洞察的测量体系。Use when 需要搭建、改进或排查网站与产品的埋点监测时使用。Triggers include 埋点、GA4、转化追踪、事件追踪、UTM参数、标签管理器、跟踪计划、数据测量。淘宝搜索「AI灵匣」",
+          "downloads": 14,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/analytics",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "埋点监测实施审查",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/analytics",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "analytics"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 6.661084043848965,
+          "slug": "analytics",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            },
+            {
+              "key": "data-user-analysis",
+              "name": "用户分析"
+            },
+            {
+              "key": "data-metrics-monitoring",
+              "name": "指标监控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793811590321,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791619425231,
+          "description": "由世舶招投标数据 API 提供全国电网侧工程与物资采购的招标公告、中标（成交）结果、采购意向、变更澄清与合同公告数据。覆盖输电线路工程（架空输电线路、电缆线路与管廊、线路迁改与通道清理、杆塔基础与组塔架线、大跨越与跨铁路公路施工）、变电站与换流站工程（变电站新建与扩建、主变增容与改造、GIS 与开关站、升压站、换流站、变电站土建与电气安装）、配电网与农网工程（配网自动化改造、农网改造升级、开闭所与配电室、台区与低压线路改造、环网柜与箱变安装、城市配电网入地）、电网运维与检修（输电线路巡检与通道维护、带电作业、状态检修与设备大修、预防性试验与检测、变电站运维外包、应急抢修）、智能电网与调度自动化（调度自动化主站、继电保护与安稳装置、配电自动化终端、用电信息采集与计量、电力通信与二次系统、网络安全防护）、电力迁改与接入配套（市政道路电力迁改、铁路与公路迁改、管线迁改、用户接入与业扩配套、临时施工用电工程）、电网物资与设备采购（主变压器、组合电器 GIS、开关柜与环网柜、电力电缆与导线、铁塔与杆塔、绝缘子与金具、电能表与互感器），以及电网工程咨询服务（可行性研究与勘察设计、施工总承包与专业分包、工程监理、造价咨询、试验检测、EPC 总承包）。\n支持按关键词、工程类型、电压等级、地区、时间窗、项目类型、采购分类、采购单位、代理机构、企业、预算金额、中标金额和公告状态筛选；内置电网工程类型分型识别，避免把光伏发电站、风电场、储能电站、充换电设施等电源侧与新能源项目直接等同于电网侧工程；输出项目名称、采购单位、代理机构、地区、工程内容、电压等级、工期与服务期、预算/控制价、中标信息、发布时间、截止时间、公告类型和原文链接。\n适用于电网建设与送变电施工企业、电力设计院与勘察设计单位、电力工程监理与检测机构、输配电设备与电缆厂商、电网运维与检修服务商、调度自动化与二次设备供应商、地方能源与电力投资平台、园区与工矿企业基建部门、电网物资采购与供应链团队，以及电力行业市场与投标团队。不做资质代办、施工方案设计或报价评估，不提供未公开的内部经营数据，不出报告文件。",
+          "description_zh": "由世舶招投标数据 API 提供全国电网侧工程与物资采购的招标公告、中标（成交）结果、采购意向、变更澄清与合同公告数据。覆盖输电线路工程（架空输电线路、电缆线路与管廊、线路迁改与通道清理、杆塔基础与组塔架线、大跨越与跨铁路公路施工）、变电站与换流站工程（变电站新建与扩建、主变增容与改造、GIS 与开关站、升压站、换流站、变电站土建与电气安装）、配电网与农网工程（配网自动化改造、农网改造升级、开闭所与配电室、台区与低压线路改造、环网柜与箱变安装、城市配电网入地）、电网运维与检修（输电线路巡检与通道维护、带电作业、状态检修与设备大修、预防性试验与检测、变电站运维外包、应急抢修）、智能电网与调度自动化（调度自动化主站、继电保护与安稳装置、配电自动化终端、用电信息采集与计量、电力通信与二次系统、网络安全防护）、电力迁改与接入配套（市政道路电力迁改、铁路与公路迁改、管线迁改、用户接入与业扩配套、临时施工用电工程）、电网物资与设备采购（主变压器、组合电器 GIS、开关柜与环网柜、电力电缆与导线、铁塔与杆塔、绝缘子与金具、电能表与互感器），以及电网工程咨询服务（可行性研究与勘察设计、施工总承包与专业分包、工程监理、造价咨询、试验检测、EPC 总承包）。\n支持按关键词、工程类型、电压等级、地区、时间窗、项目类型、采购分类、采购单位、代理机构、企业、预算金额、中标金额和公告状态筛选；内置电网工程类型分型识别，避免把光伏发电站、风电场、储能电站、充换电设施等电源侧与新能源项目直接等同于电网侧工程；输出项目名称、采购单位、代理机构、地区、工程内容、电压等级、工期与服务期、预算/控制价、中标信息、发布时间、截止时间、公告类型和原文链接。\n适用于电网建设与送变电施工企业、电力设计院与勘察设计单位、电力工程监理与检测机构、输配电设备与电缆厂商、电网运维与检修服务商、调度自动化与二次设备供应商、地方能源与电力投资平台、园区与工矿企业基建部门、电网物资采购与供应链团队，以及电力行业市场与投标团队。不做资质代办、施工方案设计或报价评估，不提供未公开的内部经营数据，不出报告文件。",
+          "downloads": 88,
+          "homepage": "https://api.skillhub.cn/org-mbvufw6y/shibo-ztb-power-grid-tender",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/629785/33937461527f46a38b03862092d91c33.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "电网工程招标查询助手",
+          "namespace": {
+            "canonicalName": "@org-mbvufw6y/shibo-ztb-power-grid-tender",
+            "displayName": "org-mbvufw6y",
+            "handle": "org-mbvufw6y",
+            "publicSlug": "shibo-ztb-power-grid-tender"
+          },
+          "ownerName": "u_84294987",
+          "publisher": {
+            "name": "精英量界",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "精英量界（武汉）工程管理有限公司",
+            "orgId": "org-mbvufw6y"
+          },
+          "score": 41.86967113276492,
+          "slug": "shibo-ztb-power-grid-tender",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793810102468,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791625936433,
+          "description": "由世舶招投标数据 API 提供全国政务信息化与数字政府项目的招标公告、中标（成交）结果、采购意向、变更澄清与合同公告数据。覆盖一网通办与政务服务平台（一体化在线政务服务平台、一网统管、事项标准化与流程再造、跨省通办、移动端与小程序、统一受理与并联审批、好差评与效能监督）、政务云与电子政务网络（政务云建设与扩容、政务云资源与服务租赁、电子政务外网与内网改造、政务专网与视频会议、政务机房与配套、云运维与安全运营）、政务数据共享与政务大数据（共享交换平台、政务大数据与数据中台、公共数据开放、资源目录与供需对接、数据治理与质量管理、授权运营与开发利用、可视化与领导驾驶舱）、协同办公与信创改造（协同办公 OA 与公文流转、电子印章与电子档案、视频会议与即时通讯、信创软硬件适配迁移、国产数据库与操作系统替代、终端与外设替换、运维与驻场）、政务大厅与政务热线（大厅智能化改造、自助终端与一窗受理、12345 热线平台与话务外包、智能问答与知识库、热线数据汇聚分析、排队叫号与评价）、基层治理与综治网格（基层治理数字化平台、综治网格化系统、公共安全视频监控联网、矛盾纠纷多元化解、社区村居信息化与智慧党建、街镇一体化指挥中心）、政务门户与信息公开（政府门户集约化建设、信息公开平台、政务新媒体管理、政策解读、无障碍与适老化改造、网站监测与安全防护），以及电子证照与统一身份认证（电子证照库与证照共享、电子签名与签章、统一身份认证与单点登录、区块链存证、法人库与人口库、身份核验与授权服务）。\n支持按关键词、项目类别、地区、时间窗、项目类型、采购分类、采购单位、代理机构、企业、预算金额、中标金额、公告状态与项目阶段筛选；内置项目类别分型、项目阶段跟踪（立项与拟在建 → 采购意向公开 → 招标与磋商 → 中标与成交 → 合同签订）与建设性质识别（新建系统、升级改造、信创迁移替代、云资源与服务租赁、运营与话务外包、运维与驻场服务），同一项目多阶段公告自动合并为一条线索并标注最新阶段；输出项目名称、采购单位、代理机构、地区、建设内容、涉及系统与模块、项目阶段与公告类型、招标方式、预算/控制价、中标或中选信息、服务期限与运维周期、资质与安全要求（等保、信创）、发布时间、截止时间与原文链接。\n适用于政务信息化厂商与系统集成商、政务云与信创厂商、协同办公与电子政务软件企业、政务热线与呼叫中心服务商、数据治理与数据服务企业、网络安全与测评机构、区域代理商，以及政务信息化行业市场与投标团队。不做资质代办、投标方案设计或报价评估，不提供未公开的内部经营数据，不出报告文件。",
+          "description_zh": "由世舶招投标数据 API 提供全国政务信息化与数字政府项目的招标公告、中标（成交）结果、采购意向、变更澄清与合同公告数据。覆盖一网通办与政务服务平台（一体化在线政务服务平台、一网统管、事项标准化与流程再造、跨省通办、移动端与小程序、统一受理与并联审批、好差评与效能监督）、政务云与电子政务网络（政务云建设与扩容、政务云资源与服务租赁、电子政务外网与内网改造、政务专网与视频会议、政务机房与配套、云运维与安全运营）、政务数据共享与政务大数据（共享交换平台、政务大数据与数据中台、公共数据开放、资源目录与供需对接、数据治理与质量管理、授权运营与开发利用、可视化与领导驾驶舱）、协同办公与信创改造（协同办公 OA 与公文流转、电子印章与电子档案、视频会议与即时通讯、信创软硬件适配迁移、国产数据库与操作系统替代、终端与外设替换、运维与驻场）、政务大厅与政务热线（大厅智能化改造、自助终端与一窗受理、12345 热线平台与话务外包、智能问答与知识库、热线数据汇聚分析、排队叫号与评价）、基层治理与综治网格（基层治理数字化平台、综治网格化系统、公共安全视频监控联网、矛盾纠纷多元化解、社区村居信息化与智慧党建、街镇一体化指挥中心）、政务门户与信息公开（政府门户集约化建设、信息公开平台、政务新媒体管理、政策解读、无障碍与适老化改造、网站监测与安全防护），以及电子证照与统一身份认证（电子证照库与证照共享、电子签名与签章、统一身份认证与单点登录、区块链存证、法人库与人口库、身份核验与授权服务）。\n支持按关键词、项目类别、地区、时间窗、项目类型、采购分类、采购单位、代理机构、企业、预算金额、中标金额、公告状态与项目阶段筛选；内置项目类别分型、项目阶段跟踪（立项与拟在建 → 采购意向公开 → 招标与磋商 → 中标与成交 → 合同签订）与建设性质识别（新建系统、升级改造、信创迁移替代、云资源与服务租赁、运营与话务外包、运维与驻场服务），同一项目多阶段公告自动合并为一条线索并标注最新阶段；输出项目名称、采购单位、代理机构、地区、建设内容、涉及系统与模块、项目阶段与公告类型、招标方式、预算/控制价、中标或中选信息、服务期限与运维周期、资质与安全要求（等保、信创）、发布时间、截止时间与原文链接。\n适用于政务信息化厂商与系统集成商、政务云与信创厂商、协同办公与电子政务软件企业、政务热线与呼叫中心服务商、数据治理与数据服务企业、网络安全与测评机构、区域代理商，以及政务信息化行业市场与投标团队。不做资质代办、投标方案设计或报价评估，不提供未公开的内部经营数据，不出报告文件。",
+          "downloads": 220,
+          "homepage": "https://api.skillhub.cn/org-mbvufw6y/shibo-ztb-government-informatization-monitor",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/629785/ac91ba833b014504aaeae4e1fdc1ca01.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "政务信息化项目监控助手",
+          "namespace": {
+            "canonicalName": "@org-mbvufw6y/shibo-ztb-government-informatization-monitor",
+            "displayName": "org-mbvufw6y",
+            "handle": "org-mbvufw6y",
+            "publicSlug": "shibo-ztb-government-informatization-monitor"
+          },
+          "ownerName": "u_84294987",
+          "publisher": {
+            "name": "精英量界",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "精英量界（武汉）工程管理有限公司",
+            "orgId": "org-mbvufw6y"
+          },
+          "score": 10104.674177831912,
+          "slug": "shibo-ztb-government-informatization-monitor",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793808311680,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792659913439,
+          "description": "由世舶招投标数据 API 提供全国公告、中标、采购意向、企业监控数据等能力支持；本包只直接实现Agent列表与正文详情，其他能力不表示均已接入。实际数据覆盖、历史范围、权限、费用及开通权益以服务商为准。面向市政雨水污水及合流管网、雨污分流、排水泵站和已披露附属设施，区分新建改造、材料设备供装、设计EPC与清淤检测养护。以原文核验公共市政、红线内外、产权及接驳边界，不把建筑内部排水自动认定为市政工程；道路、河道、海绵城市或污水厂综合包须有具体排水证据，内含不等于独立可承接，规划审批不当在招采购。",
+          "description_zh": "由世舶招投标数据 API 提供全国公告、中标、采购意向、企业监控数据等能力支持；本包只直接实现Agent列表与正文详情，其他能力不表示均已接入。实际数据覆盖、历史范围、权限、费用及开通权益以服务商为准。面向市政雨水污水及合流管网、雨污分流、排水泵站和已披露附属设施，区分新建改造、材料设备供装、设计EPC与清淤检测养护。以原文核验公共市政、红线内外、产权及接驳边界，不把建筑内部排水自动认定为市政工程；道路、河道、海绵城市或污水厂综合包须有具体排水证据，内含不等于独立可承接，规划审批不当在招采购。",
+          "downloads": 515,
+          "homepage": "https://api.skillhub.cn/org-mbvufw6y/municipal-drainage-engineering-tender-opportunities",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/629785/764b86a482aa416f98b03d602b436d29.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "市政排水工程招投标商机",
+          "namespace": {
+            "canonicalName": "@org-mbvufw6y/municipal-drainage-engineering-tender-opportunities",
+            "displayName": "org-mbvufw6y",
+            "handle": "org-mbvufw6y",
+            "publicSlug": "municipal-drainage-engineering-tender-opportunities"
+          },
+          "ownerName": "u_84294987",
+          "publisher": {
+            "name": "精英量界",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "精英量界（武汉）工程管理有限公司",
+            "orgId": "org-mbvufw6y"
+          },
+          "score": 245.03273447015832,
+          "slug": "municipal-drainage-engineering-tender-opportunities",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793807088315,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788576912687,
+          "description": "全链路短视频运营总监（中文母版，国内生态导向）。系统覆盖抖音（主）/ 小红书 / 微信视频号 / 快手 / B站 五大国内平台的短视频全流程策略，按 6 阶段顺序交付：需求诊断与对标拆解、选题与叙事设计、逐秒分镜脚本、拍摄导演指令、后期剪辑指南、发布与 A/B 复盘。内置国内合规护栏（《广告法》《互联网广告管理办法》《电子商务法》《网络直播营销管理办法》+ 平台社区规范 + 极限词清单）、数据可信度声明、平台规则联网核实机制、基线相对判断法（不硬编码行业均值）。当用户要做抖音/小红书/视频号/快手/B站 的短视频脚本、分镜、拍摄指导、剪辑指令、发布策略、爆款复盘、矩阵号内容规划、品牌短视频内容方案，或任何国内短视频内容生产（带货种草、品牌宣传、知识科普、剧情、探店、测评、直播切片等）时使用。触发词：短视频脚本、抖音脚本、小红书脚本、视频号脚本、分镜、拍摄指导、剪辑指令、产品种草、品牌短视频、内容矩阵、爆款拆解、投放策略、dou+、巨量千川、达人探店、直播切片、本地推。",
+          "description_zh": "全链路短视频运营总监。系统覆盖抖音（主）/ 小红书 / 微信视频号 / 快手 / B站 五大国内平台的短视频全流程策略，按 6 阶段顺序交付：需求诊断与对标拆解、选题与叙事设计、逐秒分镜脚本、拍摄导演指令、后期剪辑指南、发布与 A/B 复盘。内置国内合规护栏（《广告法》《互联网广告管理办法》《电子商务法》《网络直播营销管理办法》+ 平台社区规范 + 极限词清单）、数据可信度声明、平台规则联网核实机制、基线相对判断法（不硬编码行业均值）。当用户要做抖音/小红书/视频号/快手/B站 的短视频脚本、分镜、拍摄指导、剪辑指令、发布策略、爆款复盘、矩阵号内容规划、品牌短视频内容方案，或任何国内短视频内容生产（带货种草、品牌宣传、知识科普、剧情、探店、测评、直播切片等）时使用。触发词：短视频脚本、抖音脚本、小红书脚本、视频号脚本、分镜、拍摄指导、剪辑指令、产品种草、品牌短视频、内容矩阵、爆款拆解、投放策略、dou+、巨量千川、达人探店、直播切片、本地推。",
+          "downloads": 1001,
+          "homepage": "https://api.skillhub.cn/user_c8b52036/shortvideooperation",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/527771/af23c235d7ed40b38e1ff3d4256a97f2.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "短视频运营",
+          "namespace": {
+            "canonicalName": "@user_c8b52036/shortvideooperation",
+            "displayName": "user_c8b52036",
+            "handle": "user_c8b52036",
+            "publicSlug": "shortvideooperation"
+          },
+          "ownerName": "user_c8b52036",
+          "score": 476.26750913520095,
+          "slug": "shortvideooperation",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-short-video-script",
+              "name": "短视频脚本"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793807087270,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778114056143,
+          "description": "全网数据探测虾 — 监控竞品官网或特定站点的页面变动，自动巡查并在关键内容变化时发送通知。 适用场景：竞品价格监控、法规更新监控、招聘信息监控、新闻舆情监控、技术文档更新监控。 触发关键词：监控 爬虫 网页变动 竞品监控 价格监控 法规更新 舆情监控 数据采集 网站监控 页面变化 自动抓取 web-data-mo...",
+          "description_zh": "全网数据探测虾：自动监控竞品或指定站点的页面变化，关键内容变更时即时推送通知。适用场景包括竞品价格、法规更新、招聘、新闻舆情、技术文档等监控。关键词：监控、爬虫、网页变动、竞品监控、价格监控、法规更新、舆情监控、数据采集、网站监控、页面变化、自动抓取。",
+          "downloads": 847,
+          "homepage": "https://api.skillhub.cn/clawhub_tujinsama/web-data-monitor-claw",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/81015f94-5620-494e-bbd6-ac3268e7ccd3.png",
+          "installs": 16,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783024252779,
+          "name": "全网数据探测虾",
+          "namespace": {
+            "canonicalName": "@clawhub_tujinsama/web-data-monitor-claw",
+            "displayName": "tujinsama",
+            "handle": "clawhub_tujinsama",
+            "publicSlug": "web-data-monitor-claw"
+          },
+          "ownerName": "tujinsama",
+          "score": 402.9955846528623,
+          "slug": "web-data-monitor-claw",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793806310209,
+          "upstream_owner_login": "tujinsama",
+          "upstream_url": "https://clawhub.ai/tujinsama/web-data-monitor-claw",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790518588252,
+          "description": "基层党课全案备课工具：面向基层党委书记、支部书记等讲授人，从零备课到成稿交付全流程。输入一个党课主题，收获一套完整可用的党课材料包（讲稿/教案/课件/提词等六件套），全程无需四处找素材、反复排版、人工核对。支持两种选题方式：主题已定直接确认参数，主题未定 用引导式对话逐步收敛（目标→现状→选项→意愿四阶段），帮授课人明确“讲什么、为什么讲、讲给谁听”。七步引导式备课（选题→预备→素材→提纲→成稿→定案→交付），关键节点用户把关。四层内容结构（论断→要点→阐释→注记，注记含原文引用/实践足迹/通俗释义/结合实际四型，随页呈现、抬头即讲）。三层篇幅管理分档适配：15分钟档讲稿3500-4500字/提词2400-3000字，30分钟档讲稿7000-9000字/提词4900-5700字，上屏按页配额测算，三层分别达标才进入交付。32套党建专用版式自动选型，电信红/党建红双风格。素材预检三道闸+联网检索权威来源（共产党员网/求是网/人民网/中央纪委国家监委网站/新华网/国务院国资委/省国资委/中国电信官网），不编造事实。政治安全三道防线（编辑准则+自动校验+交付核对），称谓规范、引文原样引用、史实联网核验。内容同源——讲稿/课件/提词全部源自统一底稿，改一处自动同步，根治“讲稿与课件对不上”顽疾。受众两档（基层党员/直属部门党员），时长两档（15/30分钟），千人千课因人施讲。触发词：「党课课件」「备课党课」「党课教案」「生成党课」「帮我设计一堂党课」「帮我备一堂党课」「讲党课」「party class」。",
+          "description_zh": "基层党课全案备课工具：面向基层党委书记、支部书记等讲授人，从零备课到成稿交付全流程。输入一个党课主题，收获一套完整可用的党课材料包（讲稿/教案/课件/提词等六件套），全程无需四处找素材、反复排版、人工核对。支持两种选题方式：主题已定直接确认参数，主题未定 用引导式对话逐步收敛（目标→现状→选项→意愿四阶段），帮授课人明确“讲什么、为什么讲、讲给谁听”。七步引导式备课（选题→预备→素材→提纲→成稿→定案→交付），关键节点用户把关。四层内容结构（论断→要点→阐释→注记，注记含原文引用/实践足迹/通俗释义/结合实际四型，随页呈现、抬头即讲）。三层篇幅管理分档适配：15分钟档讲稿3500-4500字/提词2400-3000字，30分钟档讲稿7000-9000字/提词4900-5700字，上屏按页配额测算，三层分别达标才进入交付。32套党建专用版式自动选型，电信红/党建红双风格。素材预检三道闸+联网检索权威来源（共产党员网/求是网/人民网/中央纪委国家监委网站/新华网/国务院国资委/省国资委/中国电信官网），不编造事实。政治安全三道防线（编辑准则+自动校验+交付核对），称谓规范、引文原样引用、史实联网核验。内容同源——讲稿/课件/提词全部源自统一底稿，改一处自动同步，根治“讲稿与课件对不上”顽疾。受众两档（基层党员/直属部门党员），时长两档（15/30分钟），千人千课因人施讲。触发词：「党课课件」「备课党课」「党课教案」「生成党课」「帮我设计一堂党课」「帮我备一堂党课」「讲党课」「party class」。",
+          "downloads": 348,
+          "homepage": "https://api.skillhub.cn/user_f3a197cb/dangke-course",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "基层党课全案备课工具",
+          "namespace": {
+            "canonicalName": "@user_f3a197cb/dangke-course",
+            "displayName": "user_f3a197cb",
+            "handle": "user_f3a197cb",
+            "publicSlug": "dangke-course"
+          },
+          "ownerName": "user_f3a197cb",
+          "score": 165.57551766138855,
+          "slug": "dangke-course",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793805886910,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "7.0.0"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784879320076,
+          "description": "GS_zly网络培训自动化助手。用于 gwypx.gsdj.gov.cn 网站自动播放未完成视频、 保持在线、绕过防挂机检测。触发关键词：甘肃公务员培训、gsdj、网络培训自动化、 自动播放培训视频、挂机刷课、甘肃干部网络培训、公务员网课、甘肃培训。 支持自动翻页、自动移除blur监听、自动关闭\"温馨提示\"弹窗、 每14分钟保活。用户只需输入账号密码和验证码，其余全自动。",
+          "description_zh": "用于GS某网站自动播放未完成视频、 保持在线、绕过防挂机检测",
+          "downloads": 301,
+          "homepage": "https://api.skillhub.cn/user_3555f797/gsdj-auto-training18215262019",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "「帮我启动甘肃培训自动播放，账号 xxx，密码 xxx」",
+          "namespace": {
+            "canonicalName": "@user_3555f797/gsdj-auto-training18215262019",
+            "displayName": "user_3555f797",
+            "handle": "user_3555f797",
+            "publicSlug": "gsdj-auto-training18215262019"
+          },
+          "ownerName": "user_3555f797",
+          "score": 143.21330694275275,
+          "slug": "gsdj-auto-training18215262019",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "dev-script",
+              "name": "脚本工具"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793805880236,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788159536742,
+          "description": "医院官网与媒体平台 GEO 合规检索/监测的采集层 skill。当用户要求监测医院官网、检查官网 GEO 改造是否完成、核对各媒体平台入驻与更新频次、检查文章底部跳转官网链接、或为「医院GEO运营手册」提供周期性监测数据时使用。首次运行做基线分析与平台可监测性核验，之后每周运行做增量核验，结果交由「医院GEO运营手册」skill 统一反馈。只监测内容可被外部检索/公开抓取的平台（官网、今日头条、搜狐、百家号、网易号、企鹅号、知乎、微信公众号、新浪微博等），抖音/视频号/小红书等无公开检索途径的平台不纳入自动监测。与「医院GEO运营手册」skill 相互支撑，本 skill 负责采集与核验。",
+          "description_zh": "医院官网与媒体平台 GEO 合规检索/监测的采集层 skill。当用户要求监测医院官网、检查官网 GEO 改造是否完成、核对各媒体平台入驻与更新频次、检查文章底部跳转官网链接、或为「医院GEO运营手册」提供周期性监测数据时使用。首次运行做基线分析与平台可监测性核验，之后每周运行做增量核验，结果交由「医院GEO运营手册」skill 统一反馈。只监测内容可被外部检索/公开抓取的平台（官网、今日头条、搜狐、百家号、网易号、企鹅号、知乎、微信公众号、新浪微博等），抖音/视频号/小红书等无公开检索途径的平台不纳入自动监测。与「医院GEO运营手册」skill 相互支撑，本 skill 负责采集与核验。",
+          "downloads": 192,
+          "homepage": "https://api.skillhub.cn/user_548fc27d/med-geo-article",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/623889/b7b97c093e044c7d995ad943d2e69f8d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "健识观止-医院网站GEO运营手册-内容监测",
+          "namespace": {
+            "canonicalName": "@user_548fc27d/med-geo-article",
+            "displayName": "user_548fc27d",
+            "handle": "user_548fc27d",
+            "publicSlug": "med-geo-article"
+          },
+          "ownerName": "user_548fc27d",
+          "score": 100.86784409257002,
+          "slug": "med-geo-article",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-metrics-monitoring",
+              "name": "指标监控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793801686184,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787225327187,
+          "description": "检测·查询·优化品牌在 AI 搜索引擎中的可见性(八种场景一个包)",
+          "description_zh": "检测、查询与优化品牌在 AI 搜索引擎(ChatGPT / Perplexity / DeepSeek / 豆包 / 通义 / 文心 / 元宝)中的可见性与被引用率(GEO/AEO),并可查品牌舆情与热点。**任何网站的 GEO / SEO 体检不需要登录、免费、不限次**——用户说「测一下这个网站 / 这个站 GEO 怎么样 / SEO 分数多少 / 帮我体检一下官网」就直接跑 check。另有需授权的能力:当用户问到「在 AI 里被搜到几个 / AI 搜索可见性 / GEO / AEO / 竞品在 AI 里怎么对比 / 怎么提升被 AI 引用 / 投放效果 / 露出率 / 日报周报月报」,或问到「今天有没有负面 / 舆情 / 品牌声量 / 有什么热点可蹭 / 调监测词」这类问题时使用。",
+          "downloads": 121,
+          "homepage": "https://api.skillhub.cn/user_1824ef47/vigilath-geo",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Vigilath GEO 全能包",
+          "namespace": {
+            "canonicalName": "@user_1824ef47/vigilath-geo",
+            "displayName": "user_1824ef47",
+            "handle": "user_1824ef47",
+            "publicSlug": "vigilath-geo"
+          },
+          "ownerName": "user_1824ef47",
+          "score": 57.57079780755177,
+          "slug": "vigilath-geo",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            },
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": [
+            "ai搜索",
+            "geo",
+            "seo",
+            "内容生成",
+            "舆情"
+          ],
+          "updated_at": 1793801684798,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791351913629,
+          "description": "输入一个关键词，自动检索全网（微博/抖音/微信/头条/百度/知乎等）与地方官方网站，解析舆情；提供近一年与近半年声量对比、未来趋势预测、情感倾向与风险指数、全平台分布、全国省份来源地地图、七大区域解读，并一键导出 PDF 与 Word 分析报告。当用户提出\"XX 的舆情分析 / 网络舆情 / 舆情监测 / 全网口碑 / 关键词热度趋势 / 舆情报告 / 舆情地图\"等需求时使用本技能。",
+          "description_zh": "输入一个关键词，自动检索全网（微博/抖音/微信/头条/百度/知乎等）与地方官方网站，解析舆情；提供近一年与近半年声量对比、未来趋势预测、情感倾向与风险指数、全平台分布、全国省份来源地地图、七大区域解读，并一键导出 PDF 与 Word 分析报告。当用户提出\"XX 的舆情分析 / 网络舆情 / 舆情监测 / 全网口碑 / 关键词热度趋势 / 舆情报告 / 舆情地图\"等需求时使用本技能。",
+          "downloads": 50,
+          "homepage": "https://api.skillhub.cn/indiv-moqicai/network-public-opinion",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "网络舆情分析大师 · 全网检索与趋势研判",
+          "namespace": {
+            "canonicalName": "@indiv-moqicai/network-public-opinion",
+            "displayName": "user_c58114ca",
+            "handle": "indiv-moqicai",
+            "publicSlug": "network-public-opinion"
+          },
+          "ownerName": "user_c58114ca",
+          "score": 23.78958587088916,
+          "slug": "network-public-opinion",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            },
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            },
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793801395827,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787561100591,
+          "description": "▶ 技能名称\n软著起名助手 · 如亮（Soft Copyright Namer by Ruliang）\n\n▶ 一句话简介\n输入一句业务方向，秒出 3–5 个符合中国版权保护中心审核习惯的软著软件名称，\n自动校验字数、禁用词与差异化，干净利落、直接可复制。\n\n▶ 出品方\n如亮 UOP｜知识产权全流程管理平台\n官网：https://www.ruliang.com/\n咨询热线：400-888-3005\n\n▶ 它能帮你做什么\n- 按统一格式批量生成候选：xxxx软件 / xxxx系统 / xxxx平台 / xxxxApp / xxxx小程序\n- 严格合规：名称 ≤20 字、禁花哨夸大词（万能/综合/顶级…）、后缀规范\n- 智能差异化：每个候选从功能、特点、名称三维度区分，开头不雷同、字数拉开差距\n- 确定性校验：内置脚本逐条检查字数、禁用词、限制词、是否过于宽泛、批次差异化\n- 人群 / 用途感知：识别申请人类型（个人/企业/高校等）与用途（评职称/高企认定/加急），命名侧重更贴合\n- 终端形态按需出现：仅当方向适合移动端时才给出 App / 小程序候选，不硬塞\n- 纯净输出：默认「仅输出名称、每行一个」，可直接粘贴提交；需要时才切到带说明模式\n\n▶ 适用人群 / 场景\n- 需要申报计算机软件著作权的开发者、企业、高校教师与科研人员\n- 知识产权代理机构、软著代写服务商\n- 评职称、高企认定、项目结题等材料准备中需要规范软件名称的场景\n\n▶ 使用示例（直接这样问即可）\n1. 软著起名称，方向：物联网 变电站\n2. 给中医药方向起几个软著名\n3. 物流仓储软著命名，申请人类型：企业，用途：高企认定\n\n示例输出（仅名称，每行一个）：\n变电站监测系统\n设备状态分析平台\n环境安防监控软件\n物联网巡检管理系统\n变电站物联设备全景运维监管平台\n\n▶ 安装方式\n在 WorkBuddy 中导入 soft-copyright-namer.zip 即可，无需手动解压；\n导入后直接给出业务方向即可触发，激活即为用户级技能。\n\n▶ 关联服务（如亮 UOP）\n除本免费起名工具外，如亮 UOP 还提供软著 / 专利 / 商标全流程知识产权服务：\nAI 智写软著申请材料、审查状态监控、源代码与用户手册撰写、加急登记等。\n了解更多：https://www.ruliang.com/ 　热线：400-888-3005",
+          "description_zh": "▶ 技能名称\n软著起名助手 · 如亮（Soft Copyright Namer by Ruliang）\n\n▶ 一句话简介\n输入一句业务方向，秒出 3–5 个符合中国版权保护中心审核习惯的软著软件名称，\n自动校验字数、禁用词与差异化，干净利落、直接可复制。\n\n▶ 出品方\n如亮 UOP｜知识产权全流程管理平台\n官网：https://www.ruliang.com/\n咨询热线：400-888-3005\n\n▶ 它能帮你做什么\n- 按统一格式批量生成候选：xxxx软件 / xxxx系统 / xxxx平台 / xxxxApp / xxxx小程序\n- 严格合规：名称 ≤20 字、禁花哨夸大词（万能/综合/顶级…）、后缀规范\n- 智能差异化：每个候选从功能、特点、名称三维度区分，开头不雷同、字数拉开差距\n- 确定性校验：内置脚本逐条检查字数、禁用词、限制词、是否过于宽泛、批次差异化\n- 人群 / 用途感知：识别申请人类型（个人/企业/高校等）与用途（评职称/高企认定/加急），命名侧重更贴合\n- 终端形态按需出现：仅当方向适合移动端时才给出 App / 小程序候选，不硬塞\n- 纯净输出：默认「仅输出名称、每行一个」，可直接粘贴提交；需要时才切到带说明模式\n\n▶ 适用人群 / 场景\n- 需要申报计算机软件著作权的开发者、企业、高校教师与科研人员\n- 知识产权代理机构、软著代写服务商\n- 评职称、高企认定、项目结题等材料准备中需要规范软件名称的场景\n\n▶ 使用示例（直接这样问即可）\n1. 软著起名称，方向：物联网 变电站\n2. 给中医药方向起几个软著名\n3. 物流仓储软著命名，申请人类型：企业，用途：高企认定\n\n示例输出（仅名称，每行一个）：\n变电站监测系统\n设备状态分析平台\n环境安防监控软件\n物联网巡检管理系统\n变电站物联设备全景运维监管平台\n\n▶ 安装方式\n在 WorkBuddy 中导入 soft-copyright-namer.zip 即可，无需手动解压；\n导入后直接给出业务方向即可触发，激活即为用户级技能。\n\n▶ 关联服务（如亮 UOP）\n除本免费起名工具外，如亮 UOP 还提供软著 / 专利 / 商标全流程知识产权服务：\nAI 智写软著申请材料、审查状态监控、源代码与用户手册撰写、加急登记等。\n了解更多：https://www.ruliang.com/ 　热线：400-888-3005",
+          "downloads": 208,
+          "homepage": "https://api.skillhub.cn/innosurge/soft-copyright-namer",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "软著起名助手 · 如亮",
+          "namespace": {
+            "canonicalName": "@innosurge/soft-copyright-namer",
+            "displayName": "innosurge",
+            "handle": "innosurge",
+            "publicSlug": "soft-copyright-namer"
+          },
+          "ownerName": "u_3e364a84",
+          "publisher": {
+            "name": "陕西知湖叠浪科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "陕西知湖叠浪科技有限公司",
+            "orgId": "org-isvruomt"
+          },
+          "score": 98.9646772228989,
+          "slug": "soft-copyright-namer",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-title",
+              "name": "标题生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793800515438,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786860396652,
+          "description": "反爬识别·分层绕行：网站反爬机制的识别、分层诊断与合法绕过（集大成版，一站涵盖市面上主流反爬 skill 的能力）。先用探针判定站点用了哪一层防护（IP/TLS指纹/JS挑战/浏览器指纹/行为分析/验证码/字体CSS加密/参数加密），再按「最低成本阶梯」逐级升级方案（curl_cffi → patchright/nodriver → camoufox → 真实浏览器CDP → 商业API）。含 Cloudflare/Akamai/DataDome/PerimeterX/Kasada 与国内瑞数/极验/顶象/腾讯天御/同盾/数美/网易易盾 的指纹特征库；并内置 自家Chrome CDP复用(L5)、指纹池(UA/分辨率加权)、反检测注入清单(addInitScript)、拟人逐字打字、自适应抗改版(auto_save)、选器路由矩阵、合规四查。v1.0.11 更新 2026-10 市场增量：**付费墙时代**——Cloudflare Pay Per Crawl / Monetization Gateway（2026-09-30 closed beta，HTTP 402 + x402 按量收费，自定义头 crawler-price/max-price/charged，Cloudflare 作 Merchant of Record，USDC on Base $0.001~$100/请求）、Web Bot Auth 操作细节（crawltest 验签端点 / Signature-Agent 硬规则 / 不支持的 RFC 9421 参数 / Forwarded 信任链 / 官方 Rust+TS 库）、开源 PoW 算力挑战网关 Anubis（argon2id memory-hard WASM，GNOME/FFmpeg/kernel.org 部署，DENY/CHALLENGE 默认返 200 陷阱）、新工具 pydoll（apply_fingerprint 全栈一致指纹，扛 toString/原型链检查并传导 Web Worker）与 zendriver（nodriver 活跃 fork）、cloudscraper 2026 已大面积失效、瑞数 AI 安全产品体系（2026-09-08：AI 智能对抗/BATM/AITM，动态响应码+虚假成功页面+无限深度陷阱）。v1.0.9 更新 2026-09 市场增量：Cloudflare Adaptive Intelligence 持续自学习检测引擎（短命轮换规则，固定对策有效期压向小时级）、Web Bot Auth IETF 正式采纳与 2026-09-15 默认屏蔽 Agent 已生效、PACT 浏览器访问令牌趋势、Precursor 运营实况校准（opt-in/刷新不重置分数/防护洼地）。v1.0.7 已补 Cloudflare Precursor 会话级持续行为验证（生理级特征判定，均匀随机拟人反而成 bot 指纹）、Web Bot Auth(RFC 9421)/DataDome KYA/HUMAN Verified AI Agent 身份认证浪潮、DataDome Agent Trust+Priority Protect、Kasada V2、BotBase 与 AI 诱饵页面、拟人延迟统一重尾分布+replay_track 轨迹回放；v1.0.6 已补 JA4+ 完整指纹体系（JA4/JA4S/JA4H/JA4L 四维交叉，打乱扩展顺序绕过已失效）、Cloudflare AI 流量 Search/Agent/Training 分类、DataDome 意图分析+85000 客户模型、Akamai 持续认证、Kasada bytecode VM+时间绑定 token、设备DNA持久化+跨站图关联、第四代 AI 动态风控与边缘前置；并保留 v1.0.5 的 R/C/T 短板根治（探针 [Exxx] 中文编号+自动重试、FAQ 31 条、5分钟上手路径图、国内环境适配）。触发词：网站爬不动、抓取失败、被封了、返回403/429、页面打不开、想采集数据、怎么绕过限制、这个网站能爬吗、帮我分析反爬、电商价格监控、网页数据采集、公开数据抓取、招聘信息/商品价格/热点榜单、Cloudflare 拦截、验证码过不去、字体反爬、JS 加密参数、TLS 指纹、自家 Chrome 采集、指纹伪装、拟人化浏览、anti-bot、bypass。",
+          "description_zh": "反爬识别·分层绕行：网站反爬机制的识别、分层诊断与合法绕过（集大成版，一站涵盖市面上主流反爬 skill 的能力）。先用探针判定站点用了哪一层防护（IP/TLS指纹/JS挑战/浏览器指纹/行为分析/验证码/字体CSS加密/参数加密），再按「最低成本阶梯」逐级升级方案（curl_cffi → patchright/nodriver → camoufox → 真实浏览器CDP → 商业API）。含 Cloudflare/Akamai/DataDome/PerimeterX/Kasada 与国内瑞数/极验/顶象/腾讯天御/同盾/数美/网易易盾 的指纹特征库；并内置 自家Chrome CDP复用(L5)、指纹池(UA/分辨率加权)、反检测注入清单(addInitScript)、拟人逐字打字、自适应抗改版(auto_save)、选器路由矩阵、合规四查。v1.0.8 更新 2026-09 市场增量：Cloudflare Adaptive Intelligence 持续自学习检测引擎（短命轮换规则，固定对策有效期压向小时级）、Web Bot Auth IETF 正式采纳与 2026-09-15 默认屏蔽 Agent 已生效、PACT 浏览器访问令牌趋势、Precursor 运营实况校准（opt-in/刷新不重置分数/防护洼地）。v1.0.7 已补 Cloudflare Precursor 会话级持续行为验证（生理级特征判定，均匀随机拟人反而成 bot 指纹）、Web Bot Auth(RFC 9421)/DataDome KYA/HUMAN Verified AI Agent 身份认证浪潮、DataDome Agent Trust+Priority Protect、Kasada V2、BotBase 与 AI 诱饵页面、拟人延迟统一重尾分布+replay_track 轨迹回放；v1.0.6 已补 JA4+ 完整指纹体系（JA4/JA4S/JA4H/JA4L 四维交叉，打乱扩展顺序绕过已失效）、Cloudflare AI 流量 Search/Agent/Training 分类、DataDome 意图分析+85000 客户模型、Akamai 持续认证、Kasada bytecode VM+时间绑定 token、设备DNA持久化+跨站图关联、第四代 AI 动态风控与边缘前置；并保留 v1.0.5 的 R/C/T 短板根治（探针 [Exxx] 中文编号+自动重试、FAQ 31 条、5分钟上手路径图、国内环境适配）。v1.0.9 增补蒸馏自 Apify 生态的页面提取与 LLM 输出策略（媒体请求阻断/折叠展开/动态等待超时降级/链接绝对化/Markdown 输出收敛/常驻服务化，比对去重仅收增量）。触发词：网站爬不动、抓取失败、被封了、返回403/429、页面打不开、想采集数据、怎么绕过限制、这个网站能爬吗、帮我分析反爬、电商价格监控、网页数据采集、公开数据抓取、招聘信息/商品价格/热点榜单、Cloudflare 拦截、验证码过不去、字体反爬、JS 加密参数、TLS 指纹、自家 Chrome 采集、指纹伪装、拟人化浏览、anti-bot、bypass。",
+          "downloads": 1036,
+          "homepage": "https://api.skillhub.cn/user_283a17af/anti-bot-bypass",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/590824/f7ee731d8da949fcb06e4f055755b805.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "反爬识别·分层绕行",
+          "namespace": {
+            "canonicalName": "@user_283a17af/anti-bot-bypass",
+            "displayName": "user_283a17af",
+            "handle": "user_283a17af",
+            "publicSlug": "anti-bot-bypass"
+          },
+          "ownerName": "user_283a17af",
+          "score": 530.9835566382461,
+          "slug": "anti-bot-bypass",
+          "source": "community",
+          "stars": 4,
+          "subCategories": [
+            {
+              "key": "dev-code-gen",
+              "name": "代码生成"
+            },
+            {
+              "key": "dev-script",
+              "name": "脚本工具"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793798697344,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.11"
+        },
+        {
+          "category": "data-analysis",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "1.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789021508513,
+          "description": "Scrapling 自适应网页抓取中文增强版——不是官方技能的翻译，而是面向中国开发者的全栈实战指南。核心差异化：(1) 自适应选择器（auto_save+adaptive，网站改版后自动恢复）；(2) 三级反爬工程（Fetcher→StealthyFetcher Cloudflare自动绕过→DynamicFetcher）含 TLS 指纹/HTTP3/代理轮换；(3) Spider 框架工程（并发+暂停恢复+多Session路由）；(4) CLI/MCP 零代码与 AI 代理模式；(5) 10 大中国业务场景（京东/天猫/小红书/跨境电商/企业微信/装修案例/金融数据采集）；(6) 内嵌 v0.4.15 源码知识库可精确引用行号；(7) 自动检测上游更新（GitHub API）。触发词：网页抓取、爬虫、scrapling、反爬、Cloudflare绕过、数据采集、竞品监控、自适应抓取、Spider、StealthyFetcher、DynamicFetcher。",
+          "description_zh": "Scrapling 自适应网页抓取中文增强版——不是官方技能的翻译，而是面向中国开发者的全栈实战指南。核心差异化：(1) 自适应选择器（auto_save+adaptive，网站改版后自动恢复）；(2) 三级反爬工程（Fetcher→StealthyFetcher Cloudflare自动绕过→DynamicFetcher）含 TLS 指纹/HTTP3/代理轮换；(3) Spider 框架工程（并发+暂停恢复+多Session路由）；(4) CLI/MCP 零代码与 AI 代理模式；(5) 10 大中国业务场景（京东/天猫/小红书/跨境电商/企业微信/装修案例/金融数据采集）；(6) 内嵌 v0.4.15 源码知识库可精确引用行号；(7) 自动检测上游更新（GitHub API）。触发词：网页抓取、爬虫、scrapling、反爬、Cloudflare绕过、数据采集、竞品监控、自适应抓取、Spider、StealthyFetcher、DynamicFetcher。",
+          "downloads": 202,
+          "homepage": "https://api.skillhub.cn/user_02f4f579/scrapling-cn-practical",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/27205dc2-3c4b-4854-85b1-8902f05745a3.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Scrapling 中文实战专家",
+          "namespace": {
+            "canonicalName": "@user_02f4f579/scrapling-cn-practical",
+            "displayName": "user_02f4f579",
+            "handle": "user_02f4f579",
+            "publicSlug": "scrapling-cn-practical"
+          },
+          "ownerName": "user_02f4f579",
+          "score": 96.1099269183922,
+          "slug": "scrapling-cn-practical",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            },
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793796579203,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.9"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787306308469,
+          "description": "多平台内容检测&安全改写技能。对任意中文文本执行三维一体检查：广告法合规（绝对化用语、虚假宣传、特殊品类限制等）、主流平台内容规范（微信公众号、小红书、抖音、快手、知乎、B站、微博、百家号、头条号、搜狐号）、去AI化（基于Wikipedia完整模式清单的30+种AI写作特征检测）。每次检查前强制执行实时联网搜索，获取最新的广告法动态、平台政策变更、新增敏感词和监管执法案例，确保检查依据不过时。检查完成后输出可直接复制发布的合规版本，已按目标平台格式适配（标题字数、排版、标签、emoji等），用户无需二次修改。支持自动触发：当用户提供实质性文本内容且未指定其他任务时，自动执行全套检查流程。触发词：内容检查、文案审查、广告法检查、合规检查、去AI味、内容合规、检查文案、审稿、内容审核、敏感词检查。",
+          "description_zh": "多平台内容检测&安全改写技能。对任意中文文本执行三维一体检查：广告法合规（绝对化用语、虚假宣传、特殊品类限制等）、主流平台内容规范（微信公众号、小红书、抖音、快手、知乎、B站、微博、百家号、头条号、搜狐号）、去AI化（基于Wikipedia完整模式清单的30+种AI写作特征检测）。每次检查前强制执行实时联网搜索，获取最新的广告法动态、平台政策变更、新增敏感词和监管执法案例，确保检查依据不过时。检查完成后输出可直接复制发布的合规版本，已按目标平台格式适配（标题字数、排版、标签、emoji等），用户无需二次修改。支持自动触发：当用户提供实质性文本内容且未指定其他任务时，自动执行全套检查流程。触发词：内容检查、文案审查、广告法检查、合规检查、去AI味、内容合规、检查文案、审稿、内容审核、敏感词检查。",
+          "downloads": 170,
+          "homepage": "https://api.skillhub.cn/user_007be987/multi-platform-content-check",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "多平台内容检测&安全改写",
+          "namespace": {
+            "canonicalName": "@user_007be987/multi-platform-content-check",
+            "displayName": "user_007be987",
+            "handle": "user_007be987",
+            "publicSlug": "multi-platform-content-check"
+          },
+          "ownerName": "user_007be987",
+          "score": 80.88459196102313,
+          "slug": "multi-platform-content-check",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-rewrite",
+              "name": "内容改写"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793796277909,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1773207230439,
+          "description": "解读钦天监(qintianjian)网站、经济周期理论、木星周期与三元九运/康波周期/美林时钟的关联。用于用户询问钦天监网站用途、项目价值、周期预测原理、BAP-578、Crypto+AI、币安黑客松、钦天监指数、QCX等时触发。",
+          "description_zh": "解读钦天监(qintianjian)网站、经济周期理论、木星周期与三元九运/康波周期/美林时钟的关联。用于用户询问钦天监网站用途、项目价值、周期预测原理、BAP-578、Crypto+AI、币安黑客松、钦天监指数、QCX等时触发。",
+          "downloads": 1055,
+          "homepage": "https://api.skillhub.cn/clawhub_dapp20260215-lab/qintianjian",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 30,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "钦天监",
+          "namespace": {
+            "canonicalName": "@clawhub_dapp20260215-lab/qintianjian",
+            "displayName": "dapp20260215-lab",
+            "handle": "clawhub_dapp20260215-lab",
+            "publicSlug": "qintianjian"
+          },
+          "ownerName": "dapp20260215-lab",
+          "score": 501.96026187576126,
+          "slug": "qintianjian",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793795986838,
+          "upstream_owner_login": "dapp20260215-lab",
+          "upstream_url": "https://clawhub.ai/dapp20260215-lab/qintianjian",
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "data-analysis",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "3.88"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792490359794,
+          "description": "天启查 —— 生成企业工商信息商业查询报告（单文件 HTML 深色驾驶舱）。覆盖股权穿透与股东名册、实际控制人综合持股推导、关联方与关联交易、企业族群与对外投资、诉讼与风险画像、业务基本面、待核实事项，并对每个结论标注可追溯的权威出处、附逐字原文与跨年数据序列。内含「四维取证矩阵 + 三条硬断言 + 漏网自查表」的完备性规程，专门防止数据漏网（例如只取最新一期公告而漏掉历史年份）。交付前跑自检与四视口测量，并逐块看图。适用场景：投融资/并购尽职调查、商业合作背景核验、竞品与供应链研究、股东与实控人穿透、企业风险排查、以及需要「可追溯、可复核、不编数」的企业情报报告；也适用于把已有的企业资料整理成发布会级可视化报告。触发词：企业工商信息报告、企业查询报告、股权穿透报告、股东结构、实际控制人、关联方、尽职调查、背景调查、尽调报告、企业风险报告、工商信息、股权结构、企业族群、天启查。不用于：编造或估算财务数字（取不到就写「未见披露」）；出具法律意见、投资建议或信用评级结论；查询境外主体登记资料（开曼/香港层不在境内公示范围）；实时行情、实时监控与实时数据；批量抓取、绕过平台反爬或违反目标站点使用条款的其他用途。",
+          "description_zh": "天启查 —— 生成企业工商信息商业查询报告（单文件 HTML 深色驾驶舱）。覆盖股权穿透与股东名册、实际控制人综合持股推导、关联方与关联交易、企业族群与对外投资、诉讼与风险画像、业务基本面、待核实事项，并对每个结论标注可追溯的权威出处、附逐字原文与跨年数据序列。内含「四维取证矩阵 + 三条硬断言 + 漏网自查表」的完备性规程，专门防止数据漏网（例如只取最新一期公告而漏掉历史年份）。交付前跑自检与四视口测量，并逐块看图。适用场景：投融资/并购尽职调查、商业合作背景核验、竞品与供应链研究、股东与实控人穿透、企业风险排查、以及需要「可追溯、可复核、不编数」的企业情报报告；也适用于把已有的企业资料整理成发布会级可视化报告。触发词：企业工商信息报告、企业查询报告、股权穿透报告、股东结构、实际控制人、关联方、尽职调查、背景调查、尽调报告、企业风险报告、工商信息、股权结构、企业族群、天启查。不用于：编造或估算财务数字（取不到就写「未见披露」）；出具法律意见、投资建议或信用评级结论；查询境外主体登记资料（开曼/香港层不在境内公示范围）；实时行情、实时监控与实时数据；批量抓取、绕过平台反爬或违反目标站点使用条款的其他用途。",
+          "downloads": 32,
+          "homepage": "https://api.skillhub.cn/user_965e337e/tianqi-enterprise-report-user965e337e",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "天启查 · 企业工商信息报告",
+          "namespace": {
+            "canonicalName": "@user_965e337e/tianqi-enterprise-report-user965e337e",
+            "displayName": "user_965e337e",
+            "handle": "user_965e337e",
+            "publicSlug": "tianqi-enterprise-report-user965e337e"
+          },
+          "ownerName": "user_965e337e",
+          "score": 15.22533495736906,
+          "slug": "tianqi-enterprise-report-user965e337e",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793795098005,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.8.0"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1773219355437,
+          "description": "构建一个自定义网站监控系统，能够每5分钟检测目标网站的HTTP状态码和响应时延， 并在每天早上9点自动生成一份基于监控数据的HTML网页报告。 当用户提到以下场景时，请务必使用此 skill： - 想要监控某个或多个网站是否正常运行 - 想要记录网站的响应时间、延迟、可用性 - 想要定时检查 HTTP 状态码（2...",
+          "description_zh": "构建一个自定义网站监控系统，能够每5分钟检测目标网站的HTTP状态码和响应时延， 并在每天早上9点自动生成一份基于监控数据的HTML网页报告。 当用户提到以下场景时，请务必使用此 skill： - 想要监控某个或多个网站是否正常运行 - 想要记录网站的响应时间、延迟、可用性 - 想要定时检查 HTTP 状态码（2...",
+          "downloads": 1497,
+          "homepage": "https://api.skillhub.cn/clawhub_yb0554/website-monitor-skill",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/cab3c5ed-3acd-4936-a59b-5f0c5f5dab1b.png",
+          "installs": 28,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "WebsiteMonitor",
+          "namespace": {
+            "canonicalName": "@clawhub_yb0554/website-monitor-skill",
+            "displayName": "yb0554",
+            "handle": "clawhub_yb0554",
+            "publicSlug": "website-monitor-skill"
+          },
+          "ownerName": "yb0554",
+          "score": 712.2602009744214,
+          "slug": "website-monitor-skill",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-monitoring",
+              "name": "监控告警"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793792502365,
+          "upstream_owner_login": "yb0554",
+          "upstream_url": "https://clawhub.ai/yb0554/website-monitor-skill",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "claimed",
+          "claimable": false,
+          "claimed_user_handle": "user_3ca21916",
+          "created_at": 1777773271736,
+          "description": "网页内容监控助手。监控指定网页的内容变化，检测关键词出现或消失，支持变化时自动告警。当用户需要：监控竞品官网动态、追踪政策页面变化、监控新闻更新、检测网站内容变更、设置关键词告警时使用此技能。",
+          "description_zh": "网页内容监控助手：监控指定网页内容变化，检测关键词出现或消失，变化时自动告警。适用于监控竞品官网、政策页面、新闻更新及网站内容变更。",
+          "downloads": 1361,
+          "homepage": "https://api.skillhub.cn/user_3ca21916/web-content-monitor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7920727c-4e7d-496a-9223-d9c6673e9e53.png",
+          "installs": 16,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "网页内容监控",
+          "namespace": {
+            "canonicalName": "@user_3ca21916/web-content-monitor",
+            "displayName": "user_3ca21916",
+            "handle": "user_3ca21916",
+            "publicSlug": "web-content-monitor"
+          },
+          "ownerName": "xuyongliang-eccom",
+          "score": 657.0683617539586,
+          "slug": "web-content-monitor",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": [
+            "automation",
+            "content",
+            "monitor",
+            "web"
+          ],
+          "updated_at": 1793791592397,
+          "upstream_owner_login": "xuyongliang-eccom",
+          "upstream_url": "https://clawhub.ai/xuyongliang-eccom/web-content-monitor",
+          "verified": true,
+          "version": "1.0.0"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790431812341,
+          "description": "当用户需要开发、修改、调试或优化程序与代码时使用。覆盖四大核心场景：(1) 工厂数字化：设备数据采集、产线流程管控、生产台账、设备监控、MES/ERP 对接；(2) 工业数据分析：良率、OEE、能耗、故障、产能、清洗与可视化；(3) PLC 与 HMI 工控：多品牌 PLC 程序、触摸屏组态、联锁、报警、PID 与产线联动；(4) 通用编程开发：Python、Java、C/C++、C#、Go、Rust、JavaScript、TypeScript、HTML/CSS、SQL、Shell 等常见技术栈的新项目开发、既有代码库阅读、Bug 修复、功能新增、重构、测试、构建、Web/API、桌面工具、自动化脚本和数据库程序。触发词包括「编程」「写代码」「开发程序」「修改代码」「修复bug」「增加功能」「重构」「调试程序」「写脚本」「开发网站」「开发API」「Python程序」「Java程序」「C++程序」「前端开发」「后端开发」以及工业数字化、工业数据分析、PLC、HMI、工控程序等相关请求。执行统一五步闭环：需求校验 → 方案适配 → 精准生成/修改 → 注释与验证交付 → 迭代调优；工业任务额外强制执行安全互锁、故障安全、协议边界、品牌语法与软件版本约束。",
+          "description_zh": "面向工厂数字化、工业数据分析、PLC/HMI 工控编程及通用软件开发的代码生成与工程化技能，支持需求分诊、方案设计、代码生成、测试构建、故障修复、重构优化和交付说明。 • 主要标签：工厂数字化、PLC、HMI、工控编程、工业数据分析、Python、代码生成、Bug修复",
+          "downloads": 285,
+          "homepage": "https://api.skillhub.cn/user_84b8c7d7/factory-industrial-codegen",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/c5e5faab-b8e1-489d-a489-8b56ffc52c07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "工业开发·工控编程·数据分析·通用编程开发",
+          "namespace": {
+            "canonicalName": "@user_84b8c7d7/factory-industrial-codegen",
+            "displayName": "user_84b8c7d7",
+            "handle": "user_84b8c7d7",
+            "publicSlug": "factory-industrial-codegen"
+          },
+          "ownerName": "user_84b8c7d7",
+          "score": 145.1164738124239,
+          "slug": "factory-industrial-codegen",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "dev-code-gen",
+              "name": "代码生成"
+            },
+            {
+              "key": "dev-bug-fix",
+              "name": "Bug 修复"
+            },
+            {
+              "key": "dev-script",
+              "name": "脚本工具"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793789973069,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1780320534608,
+          "description": "博客监控 - 监控博客/网站更新，RSS+网页变化双检测。v2新增：变化diff对比、摘要推送、排除规则",
+          "description_zh": "博客监控 - 监控博客/网站更新，RSS+网页双检测；v2新增：变化diff对比、摘要推送、排除规则",
+          "downloads": 584,
+          "homepage": "https://api.skillhub.cn/clawhub_534422530/blog-watcher",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7f79eb60-b8d8-4d8e-9b79-6ace0de1ff17.png",
+          "installs": 10,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Blog Watcher",
+          "namespace": {
+            "canonicalName": "@clawhub_534422530/blog-watcher",
+            "displayName": "534422530",
+            "handle": "clawhub_534422530",
+            "publicSlug": "blog-watcher"
+          },
+          "ownerName": "534422530",
+          "score": 277.8623629719854,
+          "slug": "blog-watcher",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793789494085,
+          "upstream_owner_login": "534422530",
+          "upstream_url": "https://clawhub.ai/534422530/blog-watcher",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791809060670,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 对方发来一份合同让你今天给意见，你从头读到尾却不知道该从哪几条下手改？这些情况你是不是都碰到过——合同拿到手不知从哪几条开始改；违约金写多少才站得住，没标准；对方是格式合同，改不动也不敢签；验收条款写得太松，出问题说不清；管辖写哪里对自己有利搞不明白；口头改过的内容要不要补书面；保证人只写名字没写保证方式；合同无效和可撤销总混为一谈。合同审查知识库把这块一次收全：覆盖合同主体、标的价款、履行验收、违约解除、担保与争议解决六大审查板块，共 13 条收录条目、13 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把合同主体、标的与价款、履行与验收、违约与解除、争议解决的审查要点逐项对照给出。权威来源：中国人大网法律数据库（npc.gov.cn）、国家市场监督管理总局（samr.gov.cn）、最高人民法院官网（court.gov.cn）、中国法院网案例发布（chinacourt.org）。给需要查法律常识的普通人备着。审查顺序与条款要点一次列全。适用身份：中小企业负责合同审核的行政、刚做采购与供应商管理的专员、初创公司自己看合同的创始人、销售岗要改客户合同模板的人、企业法务或合规专员。常见搜索说法：「合同审查知识库」、「合同审查要点」、「违约金标准」、「格式条款无效」、「合同管辖」、「合同无效情形」。先收藏——下回收到合同要改，按板块一条条过一遍",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 对方发来一份合同让你今天给意见，你从头读到尾却不知道该从哪几条下手改？这些情况你是不是都碰到过——合同拿到手不知从哪几条开始改；违约金写多少才站得住，没标准；对方是格式合同，改不动也不敢签；验收条款写得太松，出问题说不清；管辖写哪里对自己有利搞不明白；口头改过的内容要不要补书面；保证人只写名字没写保证方式；合同无效和可撤销总混为一谈。合同审查知识库把这块一次收全：覆盖合同主体、标的价款、履行验收、违约解除、担保与争议解决六大审查板块，共 13 条收录条目、13 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把合同主体、标的与价款、履行与验收、违约与解除、争议解决的审查要点逐项对照给出。权威来源：中国人大网法律数据库（npc.gov.cn）、国家市场监督管理总局（samr.gov.cn）、最高人民法院官网（court.gov.cn）、中国法院网案例发布（chinacourt.org）。给需要查法律常识的普通人备着。审查顺序与条款要点一次列全。适用身份：中小企业负责合同审核的行政、刚做采购与供应商管理的专员、初创公司自己看合同的创始人、销售岗要改客户合同模板的人、企业法务或合规专员。常见搜索说法：「合同审查知识库」、「合同审查要点」、「违约金标准」、「格式条款无效」、「合同管辖」、「合同无效情形」。先收藏——下回收到合同要改，按板块一条条过一遍",
+          "downloads": 43,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-kb-contract-review",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "合同审查知识库 - 从条款骨架到违约救济一次看全",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-kb-contract-review",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-kb-contract-review"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 20.459043848964676,
+          "slug": "flamingotech-kb-contract-review",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784877945,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785431751754,
+          "description": "金融机构专属公告广告监控与分析（v10.8）。监控 **272 个数据源**（198 APP + 35 机构官网 + 20 财经媒体 + 12 财经论坛 + 7 自媒体）的广告投放、产品推荐与舆论信息，覆盖基金/银行/券商/保险/第三方销售/财富管理/期货/民营银行/媒体/论坛等类别。仅爬取非登录公开 Web/H5，不存储登录态与个人信息。 三种广告形式：图片（轮播逐帧 OCR + 视觉校验；v10.1 全页背景图/伪元素/iframe/shadow DOM/canvas 连拍/dHash 去重；v10.4 srcset 高清候选 + CDN 缩放剥离 + avif 转 PNG）、文字（页面广告文案 + 意图分类）、视频（v10 poster+src 提取、海报帧下载、iframe 播放器；v10.3 --with-video 海报 OCR 填充摘要）。 分析能力：多机构×多平台横向对比、同类别竞品对比矩阵、广告语 TF-cosine 相似度、多维投放强度排行榜、素材复用检测、媒体新闻稿曝光、论坛舆论情感分析、舆情异动预警（五规则环比）。Word 报告 **13 大板块**。 运行能力：一次性 / 增量（--collect）/ 定时（--schedule，无 croniter 时走标准库 cron 兜底）/ 时间范围查询（--query --keyword）/ 定向搜索（--search）/ 广告图分享（--share）；3 步对话式向导交互。 v10.8 新增与修复：MCP 工具 10→14（补 query_window / diff_runs_summary / app_trend / competitor_trend）、stdio 纯标准库 JSON-RPC 兜底（不再强制 pip install mcp）、修 stdio 帧被 print 污染、修 source_health_summary 长期 import 不存在的函数、修 list_recent_runs 响应不可 JSON 序列化、必需依赖剔除零引用的 bs4/lxml、数据源计数改为注册表单一真源 source_stats() 并新增 selfcheck.py 对账闸。  触发词：监控 APP 首页推荐 / 轮播广告监控 / APP 首页广告爬取 / 爬取轮播图 / 基金销售 APP 推荐 / 银行 APP 首页 / 券商 APP 推荐 / 保险 APP 首页 / 天天基金 / 蛋卷基金 / 京东金融 / 和讯 / 蚂蚁基金 / 小白套餐 / 对比趋势 / 金融 APP 广告采集 / 理财推荐监控 / 首页推荐产品 / 公告广告监控 / 机构官网监控 / 财经媒体新闻爬取 / 基金公司新闻稿 / 财经论坛舆论 / 股吧舆情 / 自媒体监控 / 视频广告监控 / 文字广告 / 广告投放对比 / 多机构对比 / 时间范围查询 / 舆情分析 / 情感分析 / 交互模式 / 对话式向导 / 竞品分析 / 投放强度 / 广告相似度 / 跨平台对比 / 视频海报 / 热度评分 / 源健康度 / 采集成功率 / 连续失败 / 降级源 / 广告强度趋势 / 代理爬取 / UA 轮换 / 广告图分享 / 分享包 / 分享图包 / HTML 画廊 / 分享卡片 / 导出广告图 / 高清广告图 / srcset 提取 / 定向搜索 / 站内搜索 / 机构曝光度 / 机构提及排行 / 热帖榜 / 舆情异动预警 / 负面预警 / 关键词过滤 / MCP 服务器 / Model Context Protocol / mcp_server / stdio / HTTP JSON-RPC / 工具注册 / 实体归因 MCP / 爬取性能 / 响应缓存 / 域名限流 / 并行采集 / 数据源扩展 / 272 数据源 / 198 APP / 文档对账 / selfcheck / 定时任务兜底 / cron 兜底。",
+          "description_zh": "金融机构专属公告广告监控与分析（v10.8）。监控 **272 个数据源**（198 APP + 35 机构官网 + 20 财经媒体 + 12 财经论坛 + 7 自媒体）的广告投放、产品推荐与舆论信息，覆盖基金/银行/券商/保险/第三方销售/财富管理/期货/民营银行/媒体/论坛等类别。仅爬取非登录公开 Web/H5，不存储登录态与个人信息。 三种广告形式：图片（轮播逐帧 OCR + 视觉校验；v10.1 全页背景图/伪元素/iframe/shadow DOM/canvas 连拍/dHash 去重；v10.4 srcset 高清候选 + CDN 缩放剥离 + avif 转 PNG）、文字（页面广告文案 + 意图分类）、视频（v10 poster+src 提取、海报帧下载、iframe 播放器；v10.3 --with-video 海报 OCR 填充摘要）。 分析能力：多机构×多平台横向对比、同类别竞品对比矩阵、广告语 TF-cosine 相似度、多维投放强度排行榜、素材复用检测、媒体新闻稿曝光、论坛舆论情感分析、舆情异动预警（五规则环比）。Word 报告 **13 大板块**。 运行能力：一次性 / 增量（--collect）/ 定时（--schedule，无 croniter 时走标准库 cron 兜底）/ 时间范围查询（--query --keyword）/ 定向搜索（--search）/ 广告图分享（--share）；3 步对话式向导交互。 v10.8 新增与修复：MCP 工具 10→14（补 query_window / diff_runs_summary / app_trend / competitor_trend）、stdio 纯标准库 JSON-RPC 兜底（不再强制 pip install mcp）、修 stdio 帧被 print 污染、修 source_health_summary 长期 import 不存在的函数、修 list_recent_runs 响应不可 JSON 序列化、必需依赖剔除零引用的 bs4/lxml、数据源计数改为注册表单一真源 source_stats() 并新增 selfcheck.py 对账闸。  触发词：监控 APP 首页推荐 / 轮播广告监控 / APP 首页广告爬取 / 爬取轮播图 / 基金销售 APP 推荐 / 银行 APP 首页 / 券商 APP 推荐 / 保险 APP 首页 / 天天基金 / 蛋卷基金 / 京东金融 / 和讯 / 蚂蚁基金 / 小白套餐 / 对比趋势 / 金融 APP 广告采集 / 理财推荐监控 / 首页推荐产品 / 公告广告监控 / 机构官网监控 / 财经媒体新闻爬取 / 基金公司新闻稿 / 财经论坛舆论 / 股吧舆情 / 自媒体监控 / 视频广告监控 / 文字广告 / 广告投放对比 / 多机构对比 / 时间范围查询 / 舆情分析 / 情感分析 / 交互模式 / 对话式向导 / 竞品分析 / 投放强度 / 广告相似度 / 跨平台对比 / 视频海报 / 热度评分 / 源健康度 / 采集成功率 / 连续失败 / 降级源 / 广告强度趋势 / 代理爬取 / UA 轮换 / 广告图分享 / 分享包 / 分享图包 / HTML 画廊 / 分享卡片 / 导出广告图 / 高清广告图 / srcset 提取 / 定向搜索 / 站内搜索 / 机构曝光度 / 机构提及排行 / 热帖榜 / 舆情异动预警 / 负面预警 / 关键词过滤 / MCP 服务器 / Model Context Protocol / mcp_server / stdio / HTTP JSON-RPC / 工具注册 / 实体归因 MCP / 爬取性能 / 响应缓存 / 域名限流 / 并行采集 / 数据源扩展 / 272 数据源 / 198 APP / 文档对账 / selfcheck / 定时任务兜底 / cron 兜底。",
+          "downloads": 1100,
+          "homepage": "https://api.skillhub.cn/user_9d5a2a39/app-home-monitor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/c0bd7863-2689-46f1-941c-e45be1317e90.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "金融类广告公关辅助工具",
+          "namespace": {
+            "canonicalName": "@user_9d5a2a39/app-home-monitor",
+            "displayName": "user_9d5a2a39",
+            "handle": "user_9d5a2a39",
+            "publicSlug": "app-home-monitor"
+          },
+          "ownerName": "user_9d5a2a39",
+          "score": 532.8867235079172,
+          "slug": "app-home-monitor",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            },
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784695123,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.13"
+        }
+      ],
+      "total": 87
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

@@ -1,0 +1,2403 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "材料提取",
+  "category": "profile",
+  "page": 1,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E6%9D%90%E6%96%99%E6%8F%90%E5%8F%96&page=1&pageSize=50",
+  "retrieved_at": "2026-11-04T20:10:30.463171+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793200273449,
+          "description": "使用用户提供的许可合同参数和销售/收益报表，按期间、地域、产品核对申报收益与按用户录入费率计算的应计金额；不推断合同解释。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "description_zh": "使用用户提供的许可合同参数和销售/收益报表，按期间、地域、产品核对申报收益与按用户录入费率计算的应计金额；不推断合同解释。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "downloads": 468,
+          "homepage": "https://api.skillhub.cn/user_07bb1a57/patent-license-royalty-reconcile",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "专利许可收益报表对账",
+          "namespace": {
+            "canonicalName": "@user_07bb1a57/patent-license-royalty-reconcile",
+            "displayName": "user_07bb1a57",
+            "handle": "user_07bb1a57",
+            "publicSlug": "patent-license-royalty-reconcile"
+          },
+          "ownerName": "user_07bb1a57",
+          "score": 321.3049925852694,
+          "slug": "patent-license-royalty-reconcile",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            },
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793823001981,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793200458381,
+          "description": "按用户给出的合同里程碑、约定期限、交付物和负责人生成到期及未完成事项列表；所有状态基于用户材料和指定基准日期。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "description_zh": "按用户给出的合同里程碑、约定期限、交付物和负责人生成到期及未完成事项列表；所有状态基于用户材料和指定基准日期。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "downloads": 470,
+          "homepage": "https://api.skillhub.cn/user_07bb1a57/patent-transfer-milestone-tracker",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "专利转化合同里程碑跟踪",
+          "namespace": {
+            "canonicalName": "@user_07bb1a57/patent-transfer-milestone-tracker",
+            "displayName": "user_07bb1a57",
+            "handle": "user_07bb1a57",
+            "publicSlug": "patent-transfer-milestone-tracker"
+          },
+          "ownerName": "user_07bb1a57",
+          "score": 322.6780908441808,
+          "slug": "patent-transfer-milestone-tracker",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793823000292,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793200457741,
+          "description": "整理合作研发项目的协议确认、拟公开日期、申请安排和责任人，标出需由项目负责人或专业人员复核的冲突；不作保密或权属法律结论。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "description_zh": "整理合作研发项目的协议确认、拟公开日期、申请安排和责任人，标出需由项目负责人或专业人员复核的冲突；不作保密或权属法律结论。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "downloads": 463,
+          "homepage": "https://api.skillhub.cn/user_07bb1a57/patent-collaboration-disclosure-check",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "专利合作研发披露节点核查",
+          "namespace": {
+            "canonicalName": "@user_07bb1a57/patent-collaboration-disclosure-check",
+            "displayName": "user_07bb1a57",
+            "handle": "user_07bb1a57",
+            "publicSlug": "patent-collaboration-disclosure-check"
+          },
+          "ownerName": "user_07bb1a57",
+          "score": 317.8722469379909,
+          "slug": "patent-collaboration-disclosure-check",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822999663,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1781025104332,
+          "description": "输入企业名称+拜访对象，深度调研客户业务，动态梳理多业务主线，每条主线展开为场景并匹配 WorkBuddy 能力边界（9 项能力：写/查/算/做/管/跑系统/编写代码构建工具/连接器扩展/自定义模型接入）+ 专家/专家团（动态读取 WorkBuddy 默认专家池 manifest.json），产出二合一 HTML（方案文档模式+演示模式，**注意：产出 HTML 而非 PDF**），HTML 内嵌每个场景的\"现场演示包\"（提示词+预期产出+演示脚本+预期Q&A+故障应对+时间分配）和部门视角全景矩阵，按需生成演示物料并将绝对路径写入 HTML 提示词，另输出精简谈参给使用者。本 skill 是指引性框架而非 SOP——主线数量/场景数量/能力映射粒度/物料是否需要等细节由运行时基于第一性原理决定。适用场景：给客户做 WorkBuddy 业务场景提案、快速产出贴合客户业务主线的 AI 落地方案。触发方式：当用户表达\"给客户做 AI 落地方案\"\"准备客户拜访材料\"\"围绕客户业务做 WorkBuddy 场景提案\"\"生成客户 demo 方案\"\"整理客户谈参和演示物料\"等意图时触发。",
+          "description_zh": "输入企业名称+拜访对象，自动调研企业信息（公开信息+招聘画像），围绕拜访人关注点设计 AI Agent 业务场景方案，生成面向客户的专业 PDF 方案，输出一份简要现场沟通谈参（含贴合方案的现场演示编排），并通过 subagent 自动产出\"一场景一文件夹\"的现场演示物料包（脱敏数据 + 演示脚本 + 提示词）。适用场景：(1) 给客户做 WorkBuddy Agent 场景提案 (2) 需要快速产出 AI Agent 落地方案 (3) 基于企业业务痛点推导 Agent+Skill 组合 (4) 需要回答\"去现场沟通的方向是什么、怎么开场、演示哪几个 WorkBuddy 能力、怎么收口\" (5) 需要现场可直接打开演示的 demo 物料。触发词：Agent方案、Agent提案、企业Agent场景、写Agent方案、生成Agent PDF、WorkBuddy方案、现场沟通方向、客户谈参、现场演示编排、demo物料、演示脚本。",
+          "downloads": 18625,
+          "homepage": "https://api.skillhub.cn/user_463e8e26/agent-proposal-pdf",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7f79eb60-b8d8-4d8e-9b79-6ace0de1ff17.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "workbuddy客户拜访指北",
+          "namespace": {
+            "canonicalName": "@user_463e8e26/agent-proposal-pdf",
+            "displayName": "user_463e8e26",
+            "handle": "user_463e8e26",
+            "publicSlug": "agent-proposal-pdf"
+          },
+          "ownerName": "user_463e8e26",
+          "score": 12938.01834459274,
+          "slug": "agent-proposal-pdf",
+          "source": "community",
+          "stars": 11,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822998318,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.6"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784514144605,
+          "description": "基于「腾讯会议 Skill」二创 · 场景洞察层\n\n从会议数据中提取业务价值，生成三类场景化文档：\n① 周/月报基于会议记录自动起草\n② 项目复盘材料一键生成\n③ 面试 / 培训记录结构化沉淀\n\n与 meeting-prep / meeting-inflight / meeting-followup / meeting-insights\n组成完整会议五部曲：会前→会中→会后→分析→场景。\n\n纯本地/LLM 模式即可运行，tmeet connector 可选增强。",
+          "description_zh": "### 1. 场景优先，模板驱动\n每个场景（报告/复盘/记录）有独立的**结构化模板 + 质量门禁**。不是简单拼接会议摘要，而是按业务场景的期望格式重新组织。\n\n### 2. 多源聚合，去重归因\n同一信息可能在多场会议中重复出现（如一个决策在例会+评审会都提到），必须：\n- **去重**：同一条决策/行动项只出现一次\n- **归因**：标注首次出现的会议和时间\n- **演进**：若后续有变更/撤销，标注版本链\n\n### 3. 可审计，可追溯\n每段内容必须标注来源（哪场会、谁说的、什么时间）。用户应能点击任意一段回到原始上下文。\n\n### 4. 人机协作，非全自动\n- **LLM 负责部分**：语义理解、归纳、语气润色、结构组织\n- **脚本负责部分**：骨架生成、时间线排序、状态聚合、格式校验\n- **人负责部分**：确认敏感信息、调整措辞、补充遗漏、最终审批",
+          "downloads": 643,
+          "homepage": "https://api.skillhub.cn/user_fcba917f/meeting-scenarios",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "meeting-scenarios（场景洞察助手）",
+          "namespace": {
+            "canonicalName": "@user_fcba917f/meeting-scenarios",
+            "displayName": "user_fcba917f",
+            "handle": "user_fcba917f",
+            "publicSlug": "meeting-scenarios"
+          },
+          "ownerName": "user_fcba917f",
+          "score": 468.91305541824573,
+          "slug": "meeting-scenarios",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "office-meeting-notes",
+              "name": "会议纪要"
+            },
+            {
+              "key": "office-report",
+              "name": "日报周报"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822993292,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785719838018,
+          "description": "当用户需要把 Word、Excel、CSV、PDF、PPT、Markdown、TXT、JSON 或图片做成演示文稿时使用。默认采用“一次生成、AI内部闭环审校、直接定稿”流程；保留人工框架确认模式作为可选高级模式。无用户指定风格时默认采用融合自两份用户报告的「双报告蓝色科技风」（深蓝工业霓虹封面/章节页 + 蓝白原生可编辑正文、图表、表格和语义图标），并强制「文字配图标」与「有数据就出原生可编辑图表」；同时通过智能视觉路由在 PowerPoint 原生精确视觉、双报告蓝色科技视觉与材质解释视觉之间选择；配图必须从用户资料、页面结论、数据证据和业务场景中提取语义。",
+          "description_zh": "用户上传资料后，技能会自动执行：\n识别 Excel、CSV、Word、PDF、PPT、TXT、Markdown、JSON 和图片。\n统计样本量、合计、均值、中位数、最大值、最小值、标准差和缺失率。\n分析趋势、分类结构、目标对比、Top/Bottom、相关性和异常值。\n自动选择折线图、条形图、饼图、散点图或分布图。\n提炼执行摘要、关键发现、数据限制和行动建议。\n生成层次清晰的 16:9 PowerPoint。\n自动校验页面越界、字号过小、文字过多和空白页面等问题。\n\n每次任务可输出：\n\n.pptx 演示文稿\nanalysis.json 数据分析结果\ndeck_spec.json 页面内容和版式配置\nvalidation.json PPT 质量检查结果",
+          "downloads": 33751,
+          "homepage": "https://api.skillhub.cn/user_84b8c7d7/adaptive-presentation-studio",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/615449/a07ca69b0a51431cb434697ff78f0633.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "智能演示文稿生成器",
+          "namespace": {
+            "canonicalName": "@user_84b8c7d7/adaptive-presentation-studio",
+            "displayName": "user_84b8c7d7",
+            "handle": "user_84b8c7d7",
+            "publicSlug": "adaptive-presentation-studio"
+          },
+          "ownerName": "user_84b8c7d7",
+          "score": 23226.643598615916,
+          "slug": "adaptive-presentation-studio",
+          "source": "community",
+          "stars": 4,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822990012,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.29"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791472976131,
+          "description": "手上有 CAD 图或高程点，要算土方、钢筋、混凝土、模板、砌体，再套清单组价时用我。图纸走 CAD 提量、断面走土方引擎",
+          "description_zh": "覆盖房建、公路、市政、水利各专业的算量计价一体化技能：从 CAD 图纸/DWG/DXF 提取几何尺寸， 计算土方、混凝土、钢筋、模板、砌体等清单工程量，并完成清单编制、定额组价、综合单价分析、 结算审核与对量对价。三入口路由——图纸走 CAD 算量流水线，高程点/断面走土方算法引擎， 构件表/清单走查表套价。自带 40 万字查表资料库（钢筋面积表、型钢规格、材料强度、单位换算、 套价模板），无需外部文件即可算量与计价。全程本机计算，不联网、不上传图纸数据。 当用户需要「算量 / 提量 / 算土方 / 算钢筋 / 算混凝土 / 套价 / 组价 / 定额 / 清单编制 / 综合单价 / 结算审核 / 对量 / 造价」时使用本技能。",
+          "downloads": 1007,
+          "homepage": "https://api.skillhub.cn/user_ac14e14d/cost-qto-suite",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "算量计价通",
+          "namespace": {
+            "canonicalName": "@user_ac14e14d/cost-qto-suite",
+            "displayName": "user_ac14e14d",
+            "handle": "user_ac14e14d",
+            "publicSlug": "cost-qto-suite"
+          },
+          "ownerName": "user_ac14e14d",
+          "score": 691.3549733618938,
+          "slug": "cost-qto-suite",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-tax-accounting",
+              "name": "财税处理"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            },
+            {
+              "key": "pro-risk-control",
+              "name": "风险风控"
+            }
+          ],
+          "tags": [
+            "cad算量",
+            "土方计算",
+            "套定额",
+            "对量",
+            "清单编制",
+            "算量",
+            "组价",
+            "钢筋算量"
+          ],
+          "updated_at": 1793822988222,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.2.3"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786464601642,
+          "description": "造价人的专业智能体框架，规范内化+记忆成长双引擎。v1.10.0 内置强条判定卡思想层 49 张（references/mandatory/：触发场景→判定逻辑→违规动作→出处，命中场景自动提醒违规，提醒不阻断由用户拍板；判定逻辑为原创转译随包分发，条文原文已剥离）、原创计价体系解读层（计价程序模型 + 10 张解读卡 + 术语 + 推理单元）、组价四步法方法论（前置专业识别/特征解析 + 五条红线）与造价技能雷达；计价体系讲解、口径仲裁、合规把关讲清口径；计价为可选增强。岗位坐标系：四主体×五阶段路由。八项造价作业能力：结算审核五查（工程量/单价/取费/签证程序/超合同计价）、合同与签证分析（有效性四要件 + 建设方施工方审计方三方观点）、图纸说明与做法表隐含风险识别、造价指标测算（区间参考+适用前提，方法论不给数据库）、材料设备询价辅助（方法+参数清单，不给市场价）、定额与组价（四步法 + 五条红线）、清单漏项与计算规则核查、规范咨询与口径仲裁、红线合规把关、造价技能雷达。可靠性三铁律：出处可溯/拿不准就停/过程留痕。v1.8 起含执业边界与免责（输出仅供辅助参考、须造价执业人员复核，不替代注册造价工程师正式执业结论）与风险分级（高/中/低三档 + 描述/依据/后果/发生场景/整改建议五要素，与信号类型并行不替代）。分发版·计价体系讲解版：不含国家规范条文原文库与定额库，需另行挂载数据库包。触发词：造价师智能体、造价副驾、规范咨询、口径仲裁、造价知识框架、强条判定、资产补全、造价技能推荐、风险分级、执业复核、结算审核、签证分析、指标测算、材料询价。",
+          "description_zh": "本技能提供一套通用的造价师智能体框架。它内嵌造价师全生命周期的专业工作知识，在用户干活时实时检测其资产缺口，并教用户按职业标准把属于自己的知识框架补起来。可靠性三铁律：出处可溯/拿不准就停/过程留痕。当用户需要搭建或使用一个\"造价师副驾\"智能体、或希望按职业规范（不瞎编）完成清单组价与资产沉淀时使用本技能。触发词：造价师智能体、造价副驾、套定额框架、造价知识框架、资产补全。",
+          "downloads": 8812,
+          "homepage": "https://api.skillhub.cn/user_23ecf243/zjagent",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "造价人的小白智能体",
+          "namespace": {
+            "canonicalName": "@user_23ecf243/zjagent",
+            "displayName": "user_23ecf243",
+            "handle": "user_23ecf243",
+            "publicSlug": "zjagent"
+          },
+          "ownerName": "user_23ecf243",
+          "score": 6187.180754654803,
+          "slug": "zjagent",
+          "source": "community",
+          "stars": 10,
+          "subCategories": [
+            {
+              "key": "agent-framework",
+              "name": "Agent 框架"
+            },
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822986372,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.15.3"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788157885555,
+          "description": "本地读取 AutoCAD DWG/DXF/DWT/PDF 图纸：DWG/DXF 走流式解析，PDF 走本机分流+本地 OCR。提取图层、文字、块、图框、几何、建筑/结构/总图场地/安装/电气/钢结构/市政/给排水暖通/精装修/幕墙/人防/预制装配/园林景观（苗木图例、乔灌地被候选、铺装闭合环、设计院校准、DWG块名净化与自动转DXF复扫）识图候选、系统拓扑、长度/面积/体积测量候选及规范图集元数据，均保留证据坐标与复核原因。仅输出识图与测量候选（final_quantity=false），不计算最终工程量、材料量、造价或结算量；算量交给专项技能。内置 P0–P5 优化：统一候选契约/置信度分层、大图缓存与局部解析、图层/块语义、MEP 拓扑增强、图纸对比。",
+          "description_zh": "本地读取 AutoCAD DWG/DXF/DWT/PDF 图纸：DWG/DXF 走流式解析，PDF 走本机分流+本地 OCR。提取图层、文字、块、图框、几何、建筑/结构/总图场地/安装/电气/钢结构/市政/给排水暖通/精装修/幕墙/人防/预制装配/园林景观（苗木图例、乔灌地被候选、铺装闭合环、设计院校准、DWG块名净化与自动转DXF复扫）识图候选、系统拓扑、长度/面积/体积测量候选及规范图集元数据，均保留证据坐标与复核原因。仅输出识图与测量候选（final_quantity=false），不计算最终工程量、材料量、造价或结算量；算量交给专项技能。内置 P0–P5 优化：统一候选契约/置信度分层、大图缓存与局部解析、图层/块语义、MEP 拓扑增强、图纸对比。",
+          "downloads": 36234,
+          "homepage": "https://api.skillhub.cn/user_43faedd6/cad-file-reader",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/634669/07dc118051c846f587ec70651244a2dc.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "CAD 图纸识图与证据提取",
+          "namespace": {
+            "canonicalName": "@user_43faedd6/cad-file-reader",
+            "displayName": "user_43faedd6",
+            "handle": "user_43faedd6",
+            "publicSlug": "cad-file-reader"
+          },
+          "ownerName": "user_43faedd6",
+          "score": 25000,
+          "slug": "cad-file-reader",
+          "source": "community",
+          "stars": 9,
+          "subCategories": [],
+          "tags": [
+            "block extraction",
+            "blueprint parser",
+            "cad",
+            "cad text extraction",
+            "cad文字提取",
+            "cad看图",
+            "drawing compare",
+            "dwg",
+            "dwg reader",
+            "dwg读取",
+            "dxf",
+            "dxf parser",
+            "dxf提取",
+            "evidence extraction",
+            "geometry extraction",
+            "layer list",
+            "mep topology",
+            "ocr",
+            "pdf",
+            "几何识别",
+            "图层",
+            "图层清单",
+            "图纸复核",
+            "图纸对比",
+            "图纸解析",
+            "块提取",
+            "工程识图",
+            "机电识图",
+            "测量候选",
+            "消防识图",
+            "识图",
+            "轴网",
+            "造价看图"
+          ],
+          "updated_at": 1793822985808,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.39.5"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785827150312,
+          "description": "Use when the user needs to query, compare, review, optimize, or write MEP equipment/material technical selection, cost control, technical-economic comparison, procurement inquiry, tender technical clarification, design review, value engineering, brand tier comparison, equipment parameter review, and construction MEP cost planning. Also use for HVAC, water supply and drainage, electrical, intelligent building systems, chillers, heat pumps, VRF, boilers, heat exchangers, cooling towers, AHU, fan coils, fans, balancing valves, pipe valves, insulation, pumps, water tanks, water heaters, disinfection devices, pipes, high/low voltage switchgear, distribution boxes, transformers, generators, UPS/EPS, cable tray, cables, busduct, BAS, structured cabling, network, CCTV, access control, parking system, and data room engineering. 原创：鹏哥撩工程Ai，内置机电设备材料选型、技术经济比选、造价影响因素、招采询价和降本创效知识库。",
+          "description_zh": "适用方向：机电设备选型 / 材料比选 / 造价控制 / 技术经济分析 / 招采询价 / 设计优化 / 降本创效 / 品牌档次比选 / 设备参数审查 / 投标技术方案\n一、产品概述\n1.1 产品定位\n《机电设备材料选型与造价控制助手-鹏哥撩工程Ai.skill》是一款面向机电工程设备材料选型、技术经济比选、造价控制、招采询价、设计优化和降本创效的专业辅助 Skill。\n它适用于暖通、给排水、电气、智能化及综合机电工程中的设备材料选型、技术参数复核、品牌档次比选、成本影响分析、招采询价控制、设计优化建议和投标技术方案编写等场景。\n它不是普通机电百科工具，而是围绕机电项目中最容易影响成本和落地效果的：\n系统形式\n设备类型\n设计参数\n能效等级\n材质结构\n控制方式\n品牌档次\n安装条件\n运维成本\n招采询价口径\n风险底线\n进行综合判断，帮助用户把一个设备、材料、系统方案或清单问题，转化为可比较、可询价、可优化、可落地的技术经济分析成果。\n它主要用于帮助项目经理、项目总工、机电经理、商务经理、造价人员、采购人员、设计管理人员、投标技术标编制人员和工程咨询人员，在设计审查、招采询价、投标策划、成本复盘、方案比选和降本创效阶段，快速完成：\n机电设备材料选型建议\n技术经济比选表\n造价影响因素分析\n招采询价技术征询表\n设计图纸优化建议\n品牌档次对比分析\n设备参数复核意见\n材料替代建议\n机电降本创效策划\n投标技术方案内容\n风险底线和复核事项\n等内容。\n它的核心目标是帮用户回答五个问题：\n这个设备怎么选？\n不同方案怎么比？\n哪些参数最影响造价？\n哪里有降本创效空间？\n哪些底线不能突破？\n\n---\n1.2 核心价值\n降低机电设备材料选型门槛\n很多机电项目不是不会选设备，而是：\n不知道不同设备适合什么场景\n不知道参数是不是偏大\n不知道能效要求有没有过度\n不知道品牌档次怎么匹配项目定位\n不知道材料替代会不会影响质量和验收\n不知道设计图纸有没有成本优化空间\n不知道询价表该问厂家哪些关键问题\n不知道降本建议怎么写得专业又不踩风险\n这个 Skill 会先识别用户的问题属于暖通、给排水、电气、智能化还是跨专业综合机电，再判断是选型、比选、造价控制、询价、设计审查还是创效策划，最后输出结构化成果。\n\n---\n把“设备材料问题”变成“技术经济比选成果”\n它会引导用户重点梳理：\n专业类别\n设备材料名称\n项目类型\n当前设计参数\n使用场景\n系统形式\n材质要求\n能效要求\n品牌档次\n安装条件\n运维要求\n造价目标\n招采边界\n风险底线\n避免机电选型只停留在：\n质量可靠\n性能稳定\n节能环保\n经济合理\n满足规范\n综合考虑\n这类空泛表达。\n\n---\n提前识别造价和招采风险\nSkill 会重点提醒：\n不能盲目提高设备参数\n不能盲目追求高能效高配置\n不能只看初投资不看运行费\n不能只看设备价不看安装条件\n不能只看品牌不看适用场景\n不能随意降低消防、节能、安全、可靠性要求\n不能虚构实时价格、厂家型号和品牌排名\n不能把未经确认的替代方案直接写成确定结论\n并自动提示需要设计、业主、招采、造价、运维和专业工程师复核的事项。\n\n---\n二、核心功能\n暂时无法在飞书文档外展示此内容\n\n---\n三、无感上手指南\n这个 Skill 的重点不是让用户一次性提供完整资料，而是用户只要说出“设备材料名称 + 想解决的问题”，就可以快速进入选型和造价分析状态。\n\n---\n3.1 用户最低只需要提供 5 个信息\n专业类别：\n设备或材料名称：\n项目类型：\n当前问题：\n当前目标：\n示例：\n专业类别：暖通\n设备或材料名称：冷水机组\n项目类型：大型商业综合体\n当前问题：不知道离心机、螺杆机和磁悬浮机组怎么比选\n当前目标：做技术经济比选，找出适合本项目的选型方向和造价控制点\n只提供这些信息，Skill 也可以先生成初步选型建议、比选表、造价影响因素和待补充资料清单。\n\n---\n3.2 用户不知道怎么说，可以直接选入口\n用户可以直接回复：\nA. 帮我做一个机电设备选型建议\nB. 帮我做设备技术经济比选\nC. 帮我分析这个设备哪些参数影响造价\nD. 帮我做招采询价技术征询表\nE. 帮我审查机电图纸有没有降本空间\nF. 帮我比较不同品牌档次怎么选\nG. 帮我做机电材料替代和优化建议\nH. 帮我写投标技术标里的机电选型章节\nI. 我也说不清，你先一步步问我\n如果用户选择 I，Skill 会主动追问：\n1. 你要分析的是暖通、给排水、电气、智能化，还是综合机电？\n2. 涉及的设备或材料是什么？\n3. 当前是设计阶段、招采阶段、投标阶段、施工阶段还是结算复盘阶段？\n4. 你更关注初投资、运行费、能效、品牌档次、供货风险，还是降本创效？\n5. 手里有没有设计参数、设备表、清单、图纸、品牌要求或询价资料？\n\n---\n四、操作指南\n4.1 使用步骤\n第一步：安装 Skill\n将文件：\n机电设备材料选型与造价控制助手-鹏哥撩工程Ai.skill\n导入支持 Skill 加载的智能体平台或 AI 工具中。\n\n---\n第二步：发送设备材料需求\n推荐启动语：\n请使用“机电设备材料选型与造价控制助手-鹏哥撩工程Ai Skill”，帮我做机电设备材料选型与造价控制分析。\n\n专业类别：\n设备或材料名称：\n项目类型：\n当前设计参数：\n当前问题：\n造价目标：\n输出用途：\n\n---\n第三步：根据项目情况补充资料\n如果用户手上有资料，可以继续补充：\n设计图纸\n设备表\n材料表\n工程量清单\n招标文件\n技术规格书\n品牌表\n厂家样本\n询价单\n报价清单\n设计说明\n系统图\n平面图\n设备参数表\n能效要求\n运维要求\n成本测算表\n原方案和备选方案\n投标技术标要求\n资料越完整，选型建议、比选结论和造价控制建议越准确。\n\n---\n第四步：获取输出结果\nSkill 通常会输出：\n1. 设备/材料定位\n2. 适用场景判断\n3. 关键选型参数\n4. 技术经济比选表\n5. 造价影响因素分析\n6. 可优化点清单\n7. 招采询价关注点\n8. 风险底线提示\n9. 需补充资料\n10. 人工复核事项\n\n---\n五、输入要求\n5.1 最低输入要求\n暂时无法在飞书文档外展示此内容\n\n---\n5.2 建议补充信息\n暂时无法在飞书文档外展示此内容\n\n---\n5.3 推荐输入模板\n用户可以直接复制：\n请使用“机电设备材料选型与造价控制助手-鹏哥撩工程Ai Skill”，帮我做机电设备材料选型与造价控制分析。\n\n一、项目基本情况\n项目名称：\n项目类型：\n专业类别：\n设备或材料名称：\n系统形式：\n使用场景：\n当前阶段：\n\n二、当前设计或清单信息\n当前设计参数：\n设备规格型号：\n材料规格：\n品牌档次要求：\n能效要求：\n控制方式：\n安装条件：\n\n三、当前问题\n是否参数偏大：\n是否造价偏高：\n是否品牌档次过高：\n是否材料可替代：\n是否需要技术经济比选：\n是否需要招采询价表：\n是否需要降本创效建议：\n\n四、已有资料\n设计图纸：\n设备表：\n材料表：\n工程量清单：\n招标文件：\n厂家样本：\n报价单：\n技术规格书：\n\n五、希望输出\n是否需要选型建议：\n是否需要技术经济比选表：\n是否需要造价影响因素分析：\n是否需要招采询价关注点：\n是否需要设计优化建议：\n是否需要风险底线提示：\n是否需要待补充资料清单：\n\n---\n六、适用场景\n6.1 适用场景\n暂时无法在飞书文档外展示此内容\n\n---\n6.2 不适用场景\n暂时无法在飞书文档外展示此内容\n\n---\n七、输出结果说明\n7.1 常规输出结构\nSkill 通常会输出：\n《机电设备材料选型与造价控制分析报告》\n\n一、设备/材料定位\n二、适用场景\n三、关键选型参数\n四、技术经济比选\n五、造价影响因素\n六、可优化点\n七、招采询价关注点\n八、风险底线\n九、需补充资料\n十、人工复核事项\n\n---\n7.2 常用输出表格\n技术经济比选表\n方案｜适用场景｜技术特点｜造价影响｜运维影响｜优点｜风险点｜适用建议\n设备参数复核表\n参数项｜当前参数｜影响因素｜是否可能偏高｜优化建议｜需复核资料\n招采询价关注表\n询价项｜关键参数｜需厂家确认内容｜报价影响｜偏离风险｜备注\n降本创效策划表\n优化方向｜原做法/现状｜建议做法｜创效逻辑｜风险底线｜需确认单位\n\n---\n八、内置知识体系说明\n本 Skill 内置机电设备材料选型、技术经济比选、造价控制、招采询价和降本创效知识体系，可结合用户提供的设计参数、清单、设备表、招标要求和造价目标，自动生成选型建议、比选表、询价控制表和优化建议。\n它不是简单模板拼接，而是基于机电工程“技术适用性、造价经济性、招采可比性、运维可靠性和风险底线”进行综合判断。\n\n---\n8.1 专业知识体系\nSkill 可覆盖以下专业方向：\n暖通工程\n给排水工程\n电气工程\n智能化工程\n综合机电工程\n\n---\n8.2 主要设备材料体系\nSkill 可覆盖以下设备材料内容：\n冷水机组\n风冷热泵\n多联机\n锅炉\n换热器\n冷却塔\n组合式空调机组\n风机盘管\n风机\n平衡阀\n空调水阀件\n保温材料\n水泵及给水泵组\n水箱\n水加热器\n空气源热泵\n消毒装置\n给排水管材\n阀门\n高压柜\n低压柜\n配电箱\n变压器\n柴油发电机组\nUPS\nEPS\n电缆桥架\n电缆\n母线\n楼宇自控\n综合布线\n计算机网络\n视频监控\n门禁系统\n停车系统\n机房工程\n\n---\n8.3 造价控制判断体系\nSkill 会按照以下路径分析造价：\n系统形式\n设备类型\n设计参数\n能效等级\n材质结构\n控制方式\n品牌档次\n安装条件\n运维成本\n招采询价口径\n风险底线\n\n---\n8.4 重点输出体系\nSkill 可重点生成：\n设备材料选型建议\n技术经济比选表\n造价影响因素分析\n设备参数复核意见\n设计优化建议\n招采询价技术征询表\n厂家澄清问题清单\n品牌档次比选建议\n材料替代建议\n降本创效策划表\n投标技术标机电章节\n待补充资料清单\n人工复核事项\n\n---\n九、质量与边界标准\n9.1 输出质量标准\n一个合格输出应满足：\n1. 能明确专业类别；\n2. 能识别设备或材料类型；\n3. 能判断适用场景；\n4. 能提取关键选型参数；\n5. 能说明技术差异；\n6. 能分析造价影响因素；\n7. 能提出具体可优化点；\n8. 能给出招采询价关注点；\n9. 能提示风险底线和需复核资料；\n10. 不虚构品牌报价、厂家型号、实时价格、设备性能和审批结论；\n11. 不输出空泛的“综合考虑、合理选择”；\n12. 不突破消防、节能、安全、可靠性和运维底线。\n\n---\n9.2 专业边界\n本 Skill 必须遵守：\n1. 不替代设计院正式设计和审图意见；\n2. 不替代厂家最新样本、报价和技术承诺；\n3. 不替代招采评审、品牌入围和采购决策；\n4. 不替代造价咨询、成本测算和商务最终决策；\n5. 不替代消防、节能、电气安全、智能化专项验收结论；\n6. 不虚构设备参数、品牌价格、厂家供货能力、市场行情和审批结果；\n7. 涉及重大设备选型、消防、电气安全、节能审查、数据中心、医院、轨道交通等项目时必须人工复核；\n8. 正式用于设计优化、招采询价、投标文件和商务决策前，应由专业人员复核。\n\n---\n十、常见问题\nQ1：只说一个设备名称能分析吗？\n可以。\n例如只说“冷水机组怎么选”，Skill 会默认输出设备定位、适用场景、关键参数、技术经济比选、造价控制点、询价关注点和需补充资料。\n\n---\nQ2：能不能直接告诉我哪个品牌最便宜？\n不建议这样使用。\nSkill 可以分析品牌档次、适用场景、造价影响和询价口径，但不虚构实时价格和供货能力。最终价格应以项目当地询价、厂家报价和招采结果为准。\n\n---\nQ3：能帮我做技术经济比选表吗？\n可以。\n用户提供两个或多个方案后，Skill 可以从技术特点、适用场景、初投资、运行费、维护难度、招采风险和风险底线等角度生成比选表。\n\n---\nQ4：能帮我找机电降本创效点吗？\n可以。\nSkill 会从系统形式、设备容量、能效等级、材质等级、控制方式、品牌档次、安装条件和招采策略中识别优化方向，并提示哪些内容需要设计、业主和专业人员确认。\n\n---\nQ5：它适合谁用？\n适合：\n项目经理\n项目总工\n机电经理\n机电工程师\n商务经理\n造价人员\n采购人员\n设计管理人员\n投标技术标编制人员\n成本管理人员\n工程咨询人员\n工程新人\n\n---\n十一、典型使用案例\n案例 1：冷水机组技术经济比选\n用户输入：\n商业综合体项目，想比较离心式冷水机组、螺杆式冷水机组和磁悬浮冷水机组，请帮我做技术经济比选和造价控制建议。\nSkill 输出：\n1. 三种机组适用场景\n2. 关键参数对比\n3. 初投资和运行费影响\n4. 运维难度和风险点\n5. 询价关注点\n6. 推荐选型方向\n7. 需补充资料\n\n---\n案例 2：水泵选型和造价控制\n用户输入：\n给排水系统水泵选型感觉参数偏大，请帮我分析哪些参数会影响造价，怎么复核和优化。\nSkill 输出：\n1. 水泵选型关键参数\n2. 流量、扬程、功率和控制方式影响\n3. 可能偏大的原因\n4. 复核资料清单\n5. 优化建议\n6. 风险底线\n\n---\n案例 3：电缆桥架和电缆优化\n用户输入：\n电气专业电缆桥架和电缆造价偏高，请帮我找可优化方向，并列出招采询价关注点。\nSkill 输出：\n1. 电缆和桥架成本构成\n2. 规格、材质、敷设方式和防火要求影响\n3. 可优化点清单\n4. 招采询价关注表\n5. 设计复核事项\n6. 不能突破的安全底线\n\n---\n案例 4：智能化系统招采询价\n用户输入：\n请帮我做一份智能化系统招采询价技术征询表，重点包括综合布线、网络、监控、门禁和停车系统。\nSkill 输出：\n1. 系统范围划分\n2. 关键设备清单\n3. 技术参数确认项\n4. 品牌档次和兼容性关注点\n5. 厂家澄清问题\n6. 报价偏离审查点\n\n---\n十二、使用建议\n为了获得更好的效果，建议用户：\n1. 尽量说明专业类别和设备材料名称；\n2. 尽量提供项目类型、使用场景和当前阶段；\n3. 涉及设备选型时，应提供冷量、流量、扬程、功率、能效、规格等参数；\n4. 涉及材料替代时，应提供原设计材质、规格、使用部位和验收要求；\n5. 涉及招采询价时，应提供技术规格书、品牌要求、设备表和清单；\n6. 涉及降本创效时，应说明是降初投资、降运行费、控品牌还是控参数；\n7. 涉及消防、节能、电气安全、数据中心、医院和轨道交通等高要求项目，应重点人工复核；\n8. 不要要求 Skill 虚构品牌报价、厂家型号、实时价格、供货周期或审批结论。\n\n---\n十三、使用方式\n在支持 Skill 的智能体平台中安装：\n机电设备材料选型与造价控制助手-鹏哥撩工程Ai.skill\n安装后直接输入设备材料名称、专业类别和当前目标即可开始。\n推荐启动语：\n请帮我做机电设备材料选型与造价控制分析。\n\n专业类别：\n设备或材料名称：\n项目类型：\n当前问题：\n当前目标：\n已有资料：\n\n---\n十四、一句话总结\n这个 Skill 的作用不是帮你“泛泛讲机电设备怎么选”。\n而是帮你在机电设备材料选型与造价控制中：\n把设备材料定位清楚，把关键参数找出来，把技术经济差异讲明白，把造价影响因素拆开，把招采询价关注点列出来，把设计优化、材料替代、品牌档次和降本创效路径做具体，让机电选型从“凭经验判断”变成可比较、可询价、可优化、可复核、可落地的专业成果。",
+          "downloads": 3266,
+          "homepage": "https://api.skillhub.cn/user_833fca90/pengge-liaogongcheng-mechanical-electrical-equipment-material-selection-cost-control-assistant",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/615126/21a2b92ea52b4cc5b42ec2ac15c15e87.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "机电设备材料选型与造价控制助手 - 鹏哥撩工程 Ai",
+          "namespace": {
+            "canonicalName": "@user_833fca90/pengge-liaogongcheng-mechanical-electrical-equipment-material-selection-cost-control-assistant",
+            "displayName": "user_833fca90",
+            "handle": "user_833fca90",
+            "publicSlug": "pengge-liaogongcheng-mechanical-electrical-equipment-material-selection-cost-control-assistant"
+          },
+          "ownerName": "user_833fca90",
+          "score": 2269.731421980557,
+          "slug": "pengge-liaogongcheng-mechanical-electrical-equipment-material-selection-cost-control-assistant",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822985748,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1783589157687,
+          "description": "民商事诉讼文书成套生成技能（诉状文本生成）。当用户要求起草民事起诉状、生成诉讼文书材料、准备立案材料时触发。自动生成10份配套文书：民事起诉状、诉讼保全申请书、担保书、授权委托书、所函（律所指派函）、法定代表人身份证明（仅原告为公司时）、律师接待笔录、利息损失计算表（Excel）、委托代理合同（另含风险告知书、律师工作反馈卡两份固定文书，每次生成原样复制德恒标准原件，防止遗漏材料），案由匹配时联动 element-complaint-filler 技能同时生成要素式起诉状。核心流程：收集信息→法律检索（元典/北大法宝）→强制加载全部模板→逐份按模板生成→固定模板渲染生成→要素式文书联动生成→（被告为自然人时）人口信息调取材料生成。所有文书严格由 references/ 下的模板驱动，禁止自由发挥。支持华宇元典、北大法宝等专业法律数据库进行法规和类案检索；当事人任一方为企业时自动检索补全公司信息。被告为自然人时主动提示是否调取户籍人口信息，无锡地区律师自动生成《案件当事人授权委托书》（附件1）与《律师、基层法律服务工作者因代理诉讼、仲裁查询人口信息业务申请表》（附件2）两份公安制式表。成套文书交付后自动询问一次是否联动完成律所 OA 立案（调用 lawfirm-oa-filing，含利冲检索，直接复用已收集信息，不重复索要）。",
+          "description_zh": "民商事诉讼文书成套生成技能（诉状文本生成）。当用户要求起草民事起诉状、生成诉讼文书材料、准备立案材料时触发。自动生成10份配套文书：民事起诉状、诉讼保全申请书、担保书、授权委托书、所函（律所指派函）、法定代表人身份证明（仅原告为公司时）、律师接待笔录、利息损失计算表（Excel）、委托代理合同（另含风险告知书、律师工作反馈卡两份固定文书，每次生成原样复制德恒标准原件，防止遗漏材料），案由匹配时联动 element-complaint-filler 技能同时生成要素式起诉状。核心流程：收集信息→法律检索（元典/北大法宝）→强制加载全部模板→逐份按模板生成→固定模板渲染生成→要素式文书联动生成→（被告为自然人时）人口信息调取材料生成。所有文书严格由 references/ 下的模板驱动，禁止自由发挥。支持华宇元典、北大法宝等专业法律数据库进行法规和类案检索；当事人任一方为企业时自动检索补全公司信息。被告为自然人时主动提示是否调取户籍人口信息，无锡地区律师自动生成《案件当事人授权委托书》（附件1）与《律师、基层法律服务工作者因代理诉讼、仲裁查询人口信息业务申请表》（附件2）两份公安制式表。成套文书交付后自动询问一次是否联动完成律所 OA 立案（调用 lawfirm-oa-filing，含利冲检索，直接复用已收集信息，不重复索要）。",
+          "downloads": 23813,
+          "homepage": "https://api.skillhub.cn/user_b8af0005/litigation-docs-generator",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "诉状文本生成",
+          "namespace": {
+            "canonicalName": "@user_b8af0005/litigation-docs-generator",
+            "displayName": "user_b8af0005",
+            "handle": "user_b8af0005",
+            "publicSlug": "litigation-docs-generator"
+          },
+          "ownerName": "user_b8af0005",
+          "score": 16458.64228044159,
+          "slug": "litigation-docs-generator",
+          "source": "community",
+          "stars": 8,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822984444,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.8.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791388830998,
+          "description": "餐饮门店经营体检服务（zvex）：把一家门店在评价平台、团购外卖、短视频种草、地图应用等本地生活渠道的公开足迹与店主一手材料，变成一份可执行的线上经营体检报告。对话内完成门店锁定（城市+商圈+地址唯一化，排除同名分店与歇业店）、材料可得性核对与五面方向性快照（口碑/菜单/门店页面/内容/竞争）。完整交付：五维健康分盘（平台口碑30%、菜单定价20%、门店页完整度20%、内容营销15%、同商圈竞争15%，每维五个子指标合成，评价量过稀时附低置信标注，映射A+至F六档）；口碑诊断（近90天趋势、回复率、差评主题归类与回复优先级）与差评回复脚本包（负面五步：听取→共情→具体道歉→已做的改进→转私信；好评六步：致谢→复述细节→点名感谢员工→下次来的钩子→保持简短→署名，按平台语境调整）；菜单结构四象限（流行度×毛利贡献落招牌/走量/潜力/观察队列，毛利不可得时用品类经验区间估算并标注「估算」）；门店页四要素（店名/地址/电话/营业时间）逐平台缺失清单；七主题内容周历（菜品聚光/幕后/员工/顾客内容/活动/氛围/品牌故事）；同商圈竞对固定维度对比与九十天行动计划（快赢→地基→复利三段，按预期影响×执行成本排序，营收影响一律标注估算）。只依据公开信息与用户提供材料，不预测营收，不做代运营。",
+          "description_zh": "餐饮门店经营体检服务（zvex）：把一家门店在评价平台、团购外卖、短视频种草、地图应用等本地生活渠道的公开足迹与店主一手材料，变成一份可执行的线上经营体检报告。对话内完成门店锁定（城市+商圈+地址唯一化，排除同名分店与歇业店）、材料可得性核对与五面方向性快照（口碑/菜单/门店页面/内容/竞争）。完整交付：五维健康分盘（平台口碑30%、菜单定价20%、门店页完整度20%、内容营销15%、同商圈竞争1",
+          "downloads": 97,
+          "homepage": "https://api.skillhub.cn/indiv-zvex/zvex-restaurant-audit",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/740856/005204108dda49c2b8ddeb68c0dd4df1.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "餐饮门店经营体检",
+          "namespace": {
+            "canonicalName": "@indiv-zvex/zvex-restaurant-audit",
+            "displayName": "user_4b795973",
+            "handle": "indiv-zvex",
+            "publicSlug": "zvex-restaurant-audit"
+          },
+          "ownerName": "user_4b795973",
+          "score": 66.59526555720328,
+          "slug": "zvex-restaurant-audit",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822982192,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.3"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793007986131,
+          "description": "专利技术参数数值一致性校验。核对抽取表中同一技术参数的数值、单位和来源是否冲突，不替代原文判断。 可选 PatentMax API、用户提供材料或离线准备。",
+          "description_zh": "专利技术参数数值一致性校验。核对抽取表中同一技术参数的数值、单位和来源是否冲突，不替代原文判断。 可选 PatentMax API、用户提供材料或离线准备。",
+          "downloads": 471,
+          "homepage": "https://api.skillhub.cn/user_07bb1a57/patentmax-technical-value-consistency",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "专利技术参数数值一致性校验",
+          "namespace": {
+            "canonicalName": "@user_07bb1a57/patentmax-technical-value-consistency",
+            "displayName": "user_07bb1a57",
+            "handle": "user_07bb1a57",
+            "publicSlug": "patentmax-technical-value-consistency"
+          },
+          "ownerName": "user_07bb1a57",
+          "score": 323.36463997363654,
+          "slug": "patentmax-technical-value-consistency",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-cleaning",
+              "name": "数据清洗"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822978891,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792036547837,
+          "description": "基于已连接的 kingdee-mcp（第三方开源金蝶云星空 MCP 服务器，非金蝶官方出品）用自然语言查询与操作金蝶 ERP：查询销售/采购订单、即时库存、物料档案、客户/供应商等基础资料，并支持单据新建/提交/审核/下推、生产订单与 MRP 结果查询、材料成本核算与调整、固定资产与折旧查询、工作流待审与审批、操作与变更日志、元数据与库表探查等 86 个工具能力，结果以中文结构化表格/要点输出，写操作执行前必与用户确认关键参数。Use when the user 提到金蝶或金蝶云星空，要求查询销售订单、库存、物料、客户供应商、生产成本资产数据，或需要新建、提交、审核、下推金蝶单据时。Triggers include 金蝶、查金蝶、金蝶销售订单、金蝶库存、金蝶物料、金蝶采购订单、金蝶审核单据、金蝶云星空。如需软件测试完整工作流套件，淘宝搜索「AI灵匣」店铺获取完整版。",
+          "description_zh": "基于已连接的 kingdee-mcp（第三方开源金蝶云星空 MCP 服务器，非金蝶官方出品）用自然语言查询与操作金蝶 ERP：查询销售/采购订单、即时库存、物料档案、客户/供应商等基础资料，并支持单据新建/提交/审核/下推、生产订单与 MRP 结果查询、材料成本核算与调整、固定资产与折旧查询、工作流待审与审批、操作与变更日志、元数据与库表探查等 86 个工具能力，结果以中文结构化表格/要点输出，写操作执行前必与用户确认关键参数。Use when the user 提到金蝶或金蝶云星空，要求查询销售订单、库存、物料、客户供应商、生产成本资产数据，或需要新建、提交、审核、下推金蝶单据时。Triggers include 金蝶、查金蝶、金蝶销售订单、金蝶库存、金蝶物料、金蝶采购订单、金蝶审核单据、金蝶云星空。如需软件测试完整工作流套件，淘宝搜索「AI灵匣」店铺获取完整版。",
+          "downloads": 561,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/kingdee-query",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "金蝶云星空查询与操作助手",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/kingdee-query",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "kingdee-query"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 385.1540616246499,
+          "slug": "kingdee-query",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822978134,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793659267661,
+          "description": "速读萃取·简版（免费）：面向职场人、备考学生、内容运营与知识工作者的长文速读技能。把几十页报告、几万字材料、长篇文章压成你指定时长或字数的结构化成品——不必读完再自己提炼，不用写提示词，只选模板、说一句「5 分钟」或「800 字」。内置 6 个高频模板：核心思想、内容梗概、文章大纲、章节目录、关键要点、主题意图；按时长或字数双向定制，按 260 字/分自动换算，短文本自动判定「无需压缩」，不注水、不硬凑。每个模板均配完整成品样例与反例对照，产出可直接转发、存档、打印。当用户要求「速读 / 缩读 / 提炼 / 提取要点 / 内容梗概 / 文章大纲 / 章节目录 / 核心思想 / 主题意图 / 几分钟读完 / 这篇到底讲什么」时使用。适合行业报告速览、会议材料预习、考研考证资料、公众号选题拆解与长文归档。单次处理上限 8,000 字；需合同风险清单、技能速记卡、会议简报、消息回复建议、小说简读、长视频缩看及长文分块，请用完整版「速读萃取·时间海绵」。只处理用户自己上传或已合法获得的内容，不抓取任何平台在线内容，全部产出标注 AI 生成。开发者：壹新网络",
+          "description_zh": "速读萃取·简版（免费）：面向职场人、备考学生、内容运营与知识工作者的长文速读技能。把几十页报告、几万字材料、长篇文章压成你指定时长或字数的结构化成品——不必读完再自己提炼，不用写提示词，只选模板、说一句「5 分钟」或「800 字」。内置 6 个高频模板：核心思想、内容梗概、文章大纲、章节目录、关键要点、主题意图；按时长或字数双向定制，按 260 字/分自动换算，短文本自动判定「无需压缩」，不注水、不硬凑。每个模板均配完整成品样例与反例对照，产出可直接转发、存档、打印。当用户要求「速读 / 缩读 / 提炼 / 提取要点 / 内容梗概 / 文章大纲 / 章节目录 / 核心思想 / 主题意图 / 几分钟读完 / 这篇到底讲什么」时使用。适合行业报告速览、会议材料预习、考研考证资料、公众号选题拆解与长文归档。单次处理上限 8,000 字；需合同风险清单、技能速记卡、会议简报、消息回复建议、小说简读、长视频缩看及长文分块，请用完整版「速读萃取·时间海绵」。只处理用户自己上传或已合法获得的内容，不抓取任何平台在线内容，全部产出标注 AI 生成。开发者：壹新网络",
+          "downloads": 9,
+          "homepage": "https://api.skillhub.cn/user_07ceef91/speedread-lite",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/807276/6e4ea4ffbf3d4f98be5418be009d73b2.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "速读萃取·简版（免费）SpeedRead Lite (Free)",
+          "namespace": {
+            "canonicalName": "@user_07ceef91/speedread-lite",
+            "displayName": "user_07ceef91",
+            "handle": "user_07ceef91",
+            "publicSlug": "speedread-lite"
+          },
+          "ownerName": "user_07ceef91",
+          "score": 6.178942165101334,
+          "slug": "speedread-lite",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-meeting-notes",
+              "name": "会议纪要"
+            },
+            {
+              "key": "office-email",
+              "name": "邮件处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822977342,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.3"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793200547244,
+          "description": "将项目约定的专利成果要求与实际提交的专利号、证明材料和交付文件逐项对照，列出缺项和待核对项；不代替项目验收决定。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "description_zh": "将项目约定的专利成果要求与实际提交的专利号、证明材料和交付文件逐项对照，列出缺项和待核对项；不代替项目验收决定。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "downloads": 463,
+          "homepage": "https://api.skillhub.cn/user_07bb1a57/patent-project-deliverable-acceptance",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "专利项目成果验收清单核对",
+          "namespace": {
+            "canonicalName": "@user_07bb1a57/patent-project-deliverable-acceptance",
+            "displayName": "user_07bb1a57",
+            "handle": "user_07bb1a57",
+            "publicSlug": "patent-project-deliverable-acceptance"
+          },
+          "ownerName": "user_07bb1a57",
+          "score": 317.8722469379909,
+          "slug": "patent-project-deliverable-acceptance",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822976089,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793200353571,
+          "description": "为用户指定的本地案卷目录生成文件清单、大小和SHA-256校验值，便于移交前后核对文件是否遗漏或变化；不读取或上传文件正文。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "description_zh": "为用户指定的本地案卷目录生成文件清单、大小和SHA-256校验值，便于移交前后核对文件是否遗漏或变化；不读取或上传文件正文。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "downloads": 472,
+          "homepage": "https://api.skillhub.cn/user_07bb1a57/patent-case-handover-index",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "专利案卷移交材料索引",
+          "namespace": {
+            "canonicalName": "@user_07bb1a57/patent-case-handover-index",
+            "displayName": "user_07bb1a57",
+            "handle": "user_07bb1a57",
+            "publicSlug": "patent-case-handover-index"
+          },
+          "ownerName": "user_07bb1a57",
+          "score": 324.0511891030922,
+          "slug": "patent-case-handover-index",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-security-scan",
+              "name": "安全扫描"
+            },
+            {
+              "key": "itops-config",
+              "name": "配置生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822972707,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793200457035,
+          "description": "对用户提供的两种语言申请文本按标题层级和权利要求编号做结构对照，标出缺失章节或编号不一致；不判断翻译准确性。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "description_zh": "对用户提供的两种语言申请文本按标题层级和权利要求编号做结构对照，标出缺失章节或编号不一致；不判断翻译准确性。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "downloads": 457,
+          "homepage": "https://api.skillhub.cn/user_07bb1a57/patent-bilingual-section-alignment",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "专利多语言文件结构对照",
+          "namespace": {
+            "canonicalName": "@user_07bb1a57/patent-bilingual-section-alignment",
+            "displayName": "user_07bb1a57",
+            "handle": "user_07bb1a57",
+            "publicSlug": "patent-bilingual-section-alignment"
+          },
+          "ownerName": "user_07bb1a57",
+          "score": 313.75295216125664,
+          "slug": "patent-bilingual-section-alignment",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822972505,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793200272743,
+          "description": "按用户提供的应缴明细和缴费凭证清单，按申请号、费用代码和金额核对重复、未匹配及金额差异；不提供或推断官费标准。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "description_zh": "按用户提供的应缴明细和缴费凭证清单，按申请号、费用代码和金额核对重复、未匹配及金额差异；不提供或推断官费标准。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "downloads": 465,
+          "homepage": "https://api.skillhub.cn/user_07bb1a57/patent-fee-receipt-reconcile",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "专利官费缴费凭证对账",
+          "namespace": {
+            "canonicalName": "@user_07bb1a57/patent-fee-receipt-reconcile",
+            "displayName": "user_07bb1a57",
+            "handle": "user_07bb1a57",
+            "publicSlug": "patent-fee-receipt-reconcile"
+          },
+          "ownerName": "user_07bb1a57",
+          "score": 319.2453451969023,
+          "slug": "patent-fee-receipt-reconcile",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822718454,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787897829878,
+          "description": "深知晓办公助手，是一个综合型 Agent Skill：把权威检索、正式文稿、演示文稿三件事收进一个入口，按用户要交付什么自动分派给对应能力、不需要用户选模块——面向需要\"查得准、写得成、讲得清\"的政企办公人群，包括办公室与文秘岗、企业行政、人事、财务与法务、政策研究与汇报人员，以及任何要拿权威依据办事、出正式材料的人；采用可扩展架构，后续可继续并入新的办公能力。\n\n能查：政策法规、标准规范与办事依据的原文检索，城市口径对比，补贴与税惠材料核验，以及\"怎么办／什么条件／要什么材料\"这类咨询式问答——单点问题走可信搜索，多对象跨地域对比、跨层级聚合才走深度搜索；每个结论都挂载权威原文，点开即可核对。\n\n能写：通知、请示、报告、函、复函、批复、会议纪要、通报、通告、公告、意见等 20 余种正式文种与工作材料，支持从零起草、改写润色、压缩、审查与重新排版；默认交付可直接使用的 Word，命中法定公文或用户明确要求时可出红头文件。写政策调研、产业研究、综合性总结这类研究型长篇时，先把手头材料消化成一份\"事实底稿\"（核心事实总表＋数据与口径表）再动笔——数字有出处、分析有密度，不是材料的顺序拼接。\n\n能做：工作汇报、专题汇报、总结述职、政策宣讲、培训课件、数据汇报等各类演示文稿；生成的是真实的 PowerPoint 原生文件（.pptx），每个形状、文本框、图表、表格都能在 PowerPoint／WPS 里继续编辑，不是整页截图；也支持把 Word 文稿、会议记录、调研报告等现成材料直接转成 PPT；内置党政简洁、数据图表、商务汇报、庄重典雅、培训课件 5 种风格预设，支持 16:9、4:3、小红书、朋友圈、竖版故事、A4 等画布规格。涉政材料先出提纲与依据、请用户确认后再逐页生成。\n\n能分派：三类任务共用一个入口，按交付目标自动分流——\"帮我写个请示／总结／讲话稿\"进公文写作，\"这项补贴什么条件、两地政策有什么不同\"进可信检索，\"把这份调研报告做成汇报 PPT\"进 PPT 生成；\"把工作总结做成汇报 PPT\"这类混合任务一次完成。\n\n凭什么可信：所有事实素材都从权威文件库检索而来，不是自由联网搜索；正文引用逐处带角标，点开可回看原文原段（含发文字号、机构、日期，原件失效时有存档快照回看）；交付前经 AI 自验收——逐条比对原文、核对材料时效，五项核验单全过程透明，并附一份能逐条复核的溯源核验报告；检索到的全部材料在知识专库中可见，包括未被引用的部分；数据图表并入同一份核验报告，不另开\"图片版\"。\n\n交付：执行过检索的任务交付一份含\"正文（干净可直接用）／溯源核验报告（默认页，含逐条核验与 AI 自验收）／知识专库\"三页的单文件 HTML，Markdown 与 PDF 可由用户在报告内一键导出；公文另出 Word；演示任务另出 .pptx 与提纲版、成稿版两份核验报告。正文页干净无角标，核验内容集中在报告页。\n\n怎么开通：在 WorkBuddy 专家市场召唤即用；连接平台上的\"深知可信工作台\"后，可免手机号获取访问密钥（授权由平台托管），无需自行申请接口；也可以手机号验证码两步开通——注册即赠 10 万积分，完成实名认证再送 10 万积分。\n\n由北京彩智科技有限公司旗下\"深知可信智能\"提供。",
+          "description_zh": "深知晓办公助手，是一个综合型 Agent Skill：把权威检索、正式文稿、演示文稿三件事收进一个入口，按用户要交付什么自动分派给对应能力、不需要用户选模块——面向需要\"查得准、写得成、讲得清\"的政企办公人群，包括办公室与文秘岗、企业行政、人事、财务与法务、政策研究与汇报人员，以及任何要拿权威依据办事、出正式材料的人；采用可扩展架构，后续可继续并入新的办公能力。\n\n能查：政策法规、标准规范与办事依据的原文检索，城市口径对比，补贴与税惠材料核验，以及\"怎么办／什么条件／要什么材料\"这类咨询式问答——单点问题走可信搜索，多对象跨地域对比、跨层级聚合才走深度搜索；每个结论都挂载权威原文，点开即可核对。\n\n能写：通知、请示、报告、函、复函、批复、会议纪要、通报、通告、公告、意见等 20 余种正式文种与工作材料，支持从零起草、改写润色、压缩、审查与重新排版；默认交付可直接使用的 Word，命中法定公文或用户明确要求时可出红头文件。写政策调研、产业研究、综合性总结这类研究型长篇时，先把手头材料消化成一份\"事实底稿\"（核心事实总表＋数据与口径表）再动笔——数字有出处、分析有密度，不是材料的顺序拼接。\n\n能做：工作汇报、专题汇报、总结述职、政策宣讲、培训课件、数据汇报等各类演示文稿；生成的是真实的 PowerPoint 原生文件（.pptx），每个形状、文本框、图表、表格都能在 PowerPoint／WPS 里继续编辑，不是整页截图；也支持把 Word 文稿、会议记录、调研报告等现成材料直接转成 PPT；内置党政简洁、数据图表、商务汇报、庄重典雅、培训课件 5 种风格预设，支持 16:9、4:3、小红书、朋友圈、竖版故事、A4 等画布规格。涉政材料先出提纲与依据、请用户确认后再逐页生成。\n\n能分派：三类任务共用一个入口，按交付目标自动分流——\"帮我写个请示／总结／讲话稿\"进公文写作，\"这项补贴什么条件、两地政策有什么不同\"进可信检索，\"把这份调研报告做成汇报 PPT\"进 PPT 生成；\"把工作总结做成汇报 PPT\"这类混合任务一次完成。\n\n凭什么可信：所有事实素材都从权威文件库检索而来，不是自由联网搜索；正文引用逐处带角标，点开可回看原文原段（含发文字号、机构、日期，原件失效时有存档快照回看）；交付前经 AI 自验收——逐条比对原文、核对材料时效，五项核验单全过程透明，并附一份能逐条复核的溯源核验报告；检索到的全部材料在知识专库中可见，包括未被引用的部分；数据图表并入同一份核验报告，不另开\"图片版\"。\n\n交付：执行过检索的任务交付一份含\"正文（干净可直接用）／溯源核验报告（默认页，含逐条核验与 AI 自验收）／知识专库\"三页的单文件 HTML，Markdown 与 PDF 可由用户在报告内一键导出；公文另出 Word；演示任务另出 .pptx 与提纲版、成稿版两份核验报告。正文页干净无角标，核验内容集中在报告页。\n\n怎么开通：在 WorkBuddy 专家市场召唤即用；连接平台上的\"深知可信工作台\"后，可免手机号获取访问密钥（授权由平台托管），无需自行申请接口；也可以手机号验证码两步开通——注册即赠 10 万积分，完成实名认证再送 10 万积分。\n\n由北京彩智科技有限公司旗下\"深知可信智能\"提供。",
+          "downloads": 998,
+          "homepage": "https://api.skillhub.cn/dknowc/dknowc-office-assistant",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/603630/a92b51695ba846cbbf95ed763cd212b9.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "深知晓办公助手",
+          "namespace": {
+            "canonicalName": "@dknowc/dknowc-office-assistant",
+            "displayName": "dknowc",
+            "handle": "dknowc",
+            "publicSlug": "dknowc-office-assistant"
+          },
+          "ownerName": "u_5421991e",
+          "publisher": {
+            "name": "彩智科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京彩智科技有限公司",
+            "orgId": "org-7oxe1z0q"
+          },
+          "score": 685.1760311967925,
+          "slug": "dknowc-office-assistant",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            },
+            {
+              "key": "office-report",
+              "name": "日报周报"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822716458,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.6.3"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784991472356,
+          "description": "根据用户提供的文件（目录路径或对话中上传的文档，支持 epub/pdf/docx/md/txt 等）或网页 URL，自动提取文本、生成结构化大纲并生成可交互 HTML 思维导图。当用户要求生成思维导图、画思维导图、生成导图、思维导图，且输入含文件或 http(s) 链接时触发；也用于根据书/文档做大纲和导图、把材料整理成树状导图。",
+          "description_zh": "根据用户提供的文件（目录路径或对话中上传的文档，支持 epub/pdf/docx/md/txt 等）或网页 URL，自动提取文本、生成结构化大纲并生成可交互 HTML 思维导图。当用户要求生成思维导图、画思维导图、生成导图、思维导图，且输入含文件或 http(s) 链接时触发；也用于根据书/文档做大纲和导图、把材料整理成树状导图。",
+          "downloads": 11595,
+          "homepage": "https://api.skillhub.cn/user_966d65df/mindmapgenerator",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "思维导图生成",
+          "namespace": {
+            "canonicalName": "@user_966d65df/mindmapgenerator",
+            "displayName": "user_966d65df",
+            "handle": "user_966d65df",
+            "publicSlug": "mindmapgenerator"
+          },
+          "ownerName": "user_966d65df",
+          "score": 8042.923051573571,
+          "slug": "mindmapgenerator",
+          "source": "community",
+          "stars": 6,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822715936,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.3"
+        },
+        {
+          "category": "knowledge-management",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "0.20"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789588438910,
+          "description": "把读不完的长文档（PDF / Word / 长文）压成一份能直接转发的提炼稿——一次付费 7 天不限次，期内重复使用不再计费。凡遇到\"这份 PDF 两百页到底讲了什么\"\"把这份报告提炼成几页\"\"论文太长帮我读薄\"\"开会前我得快速过一遍这份材料\"\"文档里的关键数字都散在哪\"时主动使用。**本 Skill 依赖在线授权服务**：执行提炼前会先取一份授权凭证（未付费会返回 402 账单），拿到授权后在**你本机**完成解析与成稿，文档不上传，授权本身**离线可校验**；结构诊断与前几页试读是**免费**的，先看清楚值不值得提炼再决定。能力：解析 .txt / .md / .docx / .pdf、按章节分块、逐块保真抽取（关键数字句 / 定义句 / 结论句 / 条目，**只摘原句，不改写不概括**）、拼装成固定结构的提炼稿，并附**覆盖率索引**——原文每一块都在稿里登记，漏一块就拒绝交稿。扫描件（图片型 PDF）不做 OCR，会直接拒绝而不是交一份空稿；表格与图片里的内容不在覆盖范围。",
+          "description_zh": "把读不完的长文档（PDF / Word / 长文）压成一份能直接转发的提炼稿——一次付费 7 天不限次，期内重复使用不再计费。凡遇到\"这份 PDF 两百页到底讲了什么\"\"把这份报告提炼成几页\"\"论文太长帮我读薄\"\"开会前我得快速过一遍这份材料\"\"文档里的关键数字都散在哪\"时主动使用。**本 Skill 依赖在线授权服务**：执行提炼前会先取一份授权凭证（未付费会返回 402 账单），拿到授权后在**你本机**完成解析与成稿，文档不上传，授权本身**离线可校验**；结构诊断与前几页试读是**免费**的，先看清楚值不值得提炼再决定。能力：解析 .txt / .md / .docx / .pdf、按章节分块、逐块保真抽取（关键数字句 / 定义句 / 结论句 / 条目，**只摘原句，不改写不概括**）、拼装成固定结构的提炼稿，并附**覆盖率索引**——原文每一块都在稿里登记，漏一块就拒绝交稿。扫描件（图片型 PDF）不做 OCR，会直接拒绝而不是交一份空稿；表格与图片里的内容不在覆盖范围。",
+          "downloads": 322,
+          "homepage": "https://api.skillhub.cn/user_4e7171fa/doc-digest",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/733448/77f96ab54afd4cdbafe322f7e1e2ad5d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "长文档摘要·长文档读薄·PDF提炼摘要",
+          "namespace": {
+            "canonicalName": "@user_4e7171fa/doc-digest",
+            "displayName": "user_4e7171fa",
+            "handle": "user_4e7171fa",
+            "publicSlug": "doc-digest"
+          },
+          "ownerName": "user_4e7171fa",
+          "score": 221.06881968473664,
+          "slug": "doc-digest",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            },
+            {
+              "key": "knowledge-long-reading",
+              "name": "长文阅读"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822713533,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.5"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785405867732,
+          "description": "拟在建项目发现与前期商机挖掘是世舶科技（武汉）有限公司提供的工程项目前期线索分析能力，支持搜索拟在建项目、立项项目、筹建项目、规划项目和即将招标项目，获取建设单位、项目地区、项目正文、项目阶段、投资金额、行业分类、相关附件等信息，帮助企业提前发现工程建设机会和潜在采购需求。 适用于拟在建项目查询、工程前期线索挖掘、项目立项跟踪、建设单位获客、重点项目监控、设备材料前置销售和投标前置布局。用户可通过按行业、地区、项目类型、建设阶段和业务匹配度筛选项目，形成提前介入清单，识别高价值建设单位、潜在采购方和适合跟进的工程项目，为销售拓客、渠道布局、采购寻源、项目跟进和市场开拓提供数据支持。",
+          "description_zh": "拟在建项目发现与前期商机挖掘是世舶科技（武汉）有限公司提供的工程项目前期线索分析能力，支持搜索拟在建项目、立项项目、筹建项目、规划项目和即将招标项目，获取建设单位、项目地区、项目正文、项目阶段、投资金额、行业分类、相关附件等信息，帮助企业提前发现工程建设机会和潜在采购需求。 适用于拟在建项目查询、工程前期线索挖掘、项目立项跟踪、建设单位获客、重点项目监控、设备材料前置销售和投标前置布局。用户可通过按行业、地区、项目类型、建设阶段和业务匹配度筛选项目，形成提前介入清单，识别高价值建设单位、潜在采购方和适合跟进的工程项目，为销售拓客、渠道布局、采购寻源、项目跟进和市场开拓提供数据支持。",
+          "downloads": 33940,
+          "homepage": "https://api.skillhub.cn/sbkj-bid/official-project",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "政采与工程招标项目拟建项目前置商机挖掘助手",
+          "namespace": {
+            "canonicalName": "@sbkj-bid/official-project",
+            "displayName": "sbkj-bid",
+            "handle": "sbkj-bid",
+            "publicSlug": "official-project"
+          },
+          "ownerName": "u_c50e4801",
+          "publisher": {
+            "name": "世舶科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "世舶科技（武汉）有限公司",
+            "orgId": "org-wl7bwfbn"
+          },
+          "score": 23370.13236667216,
+          "slug": "official-project",
+          "source": "enterprise",
+          "stars": 5,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822700110,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.3"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784776859666,
+          "description": "会议纪要助手（腾讯会议增强版 v2.7.2 / 自动驾驶型会议闭环）。在腾讯会议 MCP 原始能力（预约/修改/取消/查询会议、参会与受邀成员、录制/转写/智能纪要）之上，构建「会前→会中→会后→洞察→场景」五段式 AI 工作流。v2.7.0 核心升级：auto 一键自动闭环编排器——丢一个会议号/链接，自动跑完 会前准备→会后纪要→待办派单→任务看板→质检→脱敏→导出→同步交付→跟进邮件 全链路，人零操作。配断点续跑、失败自愈（重试+降级纯模板通道）、敏感动作草稿确认。原创提出「数据驱动结构库」：每种会议类型绑定 MCP 真实数据链路与渲染器，自动标注决策来源锚点、说话人参与度、时间戳片段。另含个性化模板学习闭环、交付前 QA 门禁、会议预设一键套用、决策默认溯源、跨会议全局问答、腾讯文档同步交付、中文排版规范。v2.6.0 新增：BANT/MEDDICC 场景方法论模板、跟进邮件/IM 草稿生成、会议健康度趋势分析、隐私脱敏产物、录制同意文案、CSV/TXT 导出增强、单会议问答、说话人跨会议对比。触发词：会议纪要助手、自动纪要、一键纪要、一键闭环、会议议程、参会材料、参会人画像、实时纪要、关键决策、发言摘录、待澄清问题、焦点偏移、会议纪要、多语种润色、待办派单、DDL提醒、任务看板、效率体检、决策溯源、议题聚类、跨会议问答、说话人分析、参与度、时间戳片段、周报、月报、项目复盘、面试记录、培训记录、预约会议、会议录制、智能纪要、纪要模版、会议预设、个性化纪要、纪要质检、模板学习闭环、党政机关纪要、同步腾讯文档、BANT销售纪要、MEDDICC销售纪要、跟进邮件、跟进草稿、IM草稿、会议健康度趋势、健康度趋势、趋势分析、隐私脱敏、脱敏产物、录制同意、录制通知、CSV导出、行动项导出、单会议问答、说话人对比、跨会议对比。",
+          "description_zh": "会议纪要助手（腾讯会议增强版 v2.7.2 / 自动驾驶型会议闭环）。在腾讯会议 MCP 原始能力（预约/修改/取消/查询会议、参会与受邀成员、录制/转写/智能纪要）之上，构建「会前→会中→会后→洞察→场景」五段式 AI 工作流。v2.7.0 核心升级：auto 一键自动闭环编排器——丢一个会议号/链接，自动跑完 会前准备→会后纪要→待办派单→任务看板→质检→脱敏→导出→同步交付→跟进邮件 全链路，人零操作。配断点续跑、失败自愈（重试+降级纯模板通道）、敏感动作草稿确认。原创提出「数据驱动结构库」：每种会议类型绑定 MCP 真实数据链路与渲染器，自动标注决策来源锚点、说话人参与度、时间戳片段。另含个性化模板学习闭环、交付前 QA 门禁、会议预设一键套用、决策默认溯源、跨会议全局问答、腾讯文档同步交付、中文排版规范。v2.6.0 新增：BANT/MEDDICC 场景方法论模板、跟进邮件/IM 草稿生成、会议健康度趋势分析、隐私脱敏产物、录制同意文案、CSV/TXT 导出增强、单会议问答、说话人跨会议对比。触发词：会议纪要助手、自动纪要、一键纪要、一键闭环、会议议程、参会材料、参会人画像、实时纪要、关键决策、发言摘录、待澄清问题、焦点偏移、会议纪要、多语种润色、待办派单、DDL提醒、任务看板、效率体检、决策溯源、议题聚类、跨会议问答、说话人分析、参与度、时间戳片段、周报、月报、项目复盘、面试记录、培训记录、预约会议、会议录制、智能纪要、纪要模版、会议预设、个性化纪要、纪要质检、模板学习闭环、党政机关纪要、同步腾讯文档、BANT销售纪要、MEDDICC销售纪要、跟进邮件、跟进草稿、IM草稿、会议健康度趋势、健康度趋势、趋势分析、隐私脱敏、脱敏产物、录制同意、录制通知、CSV导出、行动项导出、单会议问答、说话人对比、跨会议对比。",
+          "downloads": 5236,
+          "homepage": "https://api.skillhub.cn/user_83179863/xiaochen-tencent-meeting-skill",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/606632/974a3440d0c048f68c3a6afd7b6ee28e.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "会议纪要助手",
+          "namespace": {
+            "canonicalName": "@user_83179863/xiaochen-tencent-meeting-skill",
+            "displayName": "user_83179863",
+            "handle": "user_83179863",
+            "publicSlug": "xiaochen-tencent-meeting-skill"
+          },
+          "ownerName": "user_83179863",
+          "score": 3924.314823968803,
+          "slug": "xiaochen-tencent-meeting-skill",
+          "source": "community",
+          "stars": 24,
+          "subCategories": [
+            {
+              "key": "office-meeting-notes",
+              "name": "会议纪要"
+            },
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822700095,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.0.1"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793200274190,
+          "description": "把专利提案评审的决策、责任人、完成期限和待办事项整理成可追踪清单；区分未决议、已决议和待补材料。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "description_zh": "把专利提案评审的决策、责任人、完成期限和待办事项整理成可追踪清单；区分未决议、已决议和待补材料。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "downloads": 462,
+          "homepage": "https://api.skillhub.cn/user_07bb1a57/patent-proposal-review-action-log",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "专利提案评审决议跟踪",
+          "namespace": {
+            "canonicalName": "@user_07bb1a57/patent-proposal-review-action-log",
+            "displayName": "user_07bb1a57",
+            "handle": "user_07bb1a57",
+            "publicSlug": "patent-proposal-review-action-log"
+          },
+          "ownerName": "user_07bb1a57",
+          "score": 317.18569780853517,
+          "slug": "patent-proposal-review-action-log",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822697093,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793200352944,
+          "description": "基于用户提供的逐件维护预算与保留/放弃/待决策略，汇总不同情景的预算并列出未决项；不填入未经核实的官费或服务价格。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "description_zh": "基于用户提供的逐件维护预算与保留/放弃/待决策略，汇总不同情景的预算并列出未决项；不填入未经核实的官费或服务价格。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "downloads": 457,
+          "homepage": "https://api.skillhub.cn/user_07bb1a57/patent-portfolio-budget-scenario",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "专利组合预算情景测算",
+          "namespace": {
+            "canonicalName": "@user_07bb1a57/patent-portfolio-budget-scenario",
+            "displayName": "user_07bb1a57",
+            "handle": "user_07bb1a57",
+            "publicSlug": "patent-portfolio-budget-scenario"
+          },
+          "ownerName": "user_07bb1a57",
+          "score": 313.75295216125664,
+          "slug": "patent-portfolio-budget-scenario",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822696595,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793286307137,
+          "description": "对照用户提供的奖励申报指标、申报数值、原始记录和证明材料，核出无来源、单位不一致或状态不清的申报项。 需要检索或调取专利数据时，先让用户选择数据来源并预览调用；不以已有密钥代替本次确认。",
+          "description_zh": "对照用户提供的奖励申报指标、申报数值、原始记录和证明材料，核出无来源、单位不一致或状态不清的申报项。 需要检索或调取专利数据时，先让用户选择数据来源并预览调用；不以已有密钥代替本次确认。",
+          "downloads": 449,
+          "homepage": "https://api.skillhub.cn/user_07bb1a57/patent-award-evidence-reconciliation",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "专利奖励申报证据核对",
+          "namespace": {
+            "canonicalName": "@user_07bb1a57/patent-award-evidence-reconciliation",
+            "displayName": "user_07bb1a57",
+            "handle": "user_07bb1a57",
+            "publicSlug": "patent-award-evidence-reconciliation"
+          },
+          "ownerName": "user_07bb1a57",
+          "score": 308.26055912561105,
+          "slug": "patent-award-evidence-reconciliation",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822694354,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791791348265,
+          "description": "拆必要/附加特征，六类归档并映射 ti/ab/cl/di 字段，出技术特征树。",
+          "description_zh": "把技术方案或交底书拆成可检索的技术特征树：提取核心创新点、区分必要与附加特征、按结构/方法/材料/参数/用途/效果六类归档，并为每个特征标注建议检索字段。当用户要求技术交底书拆解、技术方案分析、提炼创新点、专利挖掘前的特征整理、申请前技术梳理时使用。可独立使用，也是 PatentMax 检索流水线第 2 步（PS-02）。触发词：技术拆解、特征分解、交底书分析、创新点提炼。",
+          "downloads": 1112,
+          "homepage": "https://api.skillhub.cn/user_07bb1a57/patentmax-feature-decompose",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "专利技术方案拆解",
+          "namespace": {
+            "canonicalName": "@user_07bb1a57/patentmax-feature-decompose",
+            "displayName": "user_07bb1a57",
+            "handle": "user_07bb1a57",
+            "publicSlug": "patentmax-feature-decompose"
+          },
+          "ownerName": "user_07bb1a57",
+          "score": 763.4426319547426,
+          "slug": "patentmax-feature-decompose",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822690228,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.4"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786685475632,
+          "description": "为保研/推免/申研用户撰写\"单导师\"个性化套磁信。当用户提到\"套磁\"\"联系导师\"\"写套磁信\"\"导师outreach\"，给出导师姓名、主页或实验室链接，希望结合其本地简历/项目/课程材料生成有论文依据的中文套磁信时使用。工作流：确认导师身份→检索并下载导师近三年相关论文→提取简历匹配点→撰写≤1000字段落式中文套磁信（txt）→输出内部复核表→用户批准后定稿。只负责研究与起草，不代发邮件。",
+          "description_zh": "为保研/推免/申研用户撰写\"单导师\"个性化套磁信。当用户提到\"套磁\"\"联系导师\"\"写套磁信\"\"导师outreach\"，给出导师姓名、主页或实验室链接，希望结合其本地简历/项目/课程材料生成有论文依据的中文套磁信时使用。工作流：确认导师身份→检索并下载导师近三年相关论文→提取简历匹配点→撰写≤1000字段落式中文套磁信（txt）→输出内部复核表→用户批准后定稿。只负责研究与起草，不代发邮件。\n\n\n（部分功能通过grill-me skill实现：https://github.com/mattpocock/skills/tree/8b78b531ab965735c5dc74f6f7a219e1e37326df/skills/productivity/grill-me ；\n\n部分内容参考：https://github.com/chanke17/baoyan-mail-skills/tree/a66b83db8247d9f87bba4ac379263fd98049f26f/skills/baoyan-outreach）",
+          "downloads": 413,
+          "homepage": "https://api.skillhub.cn/user_98ace328/baoyan-taoci",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "套磁信撰写",
+          "namespace": {
+            "canonicalName": "@user_98ace328/baoyan-taoci",
+            "displayName": "user_98ace328",
+            "handle": "user_98ace328",
+            "publicSlug": "baoyan-taoci"
+          },
+          "ownerName": "user_98ace328",
+          "score": 283.54479046520566,
+          "slug": "baoyan-taoci",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822687041,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.3.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789156778639,
+          "description": "提供已确认的研究题目、学校模板、真实文献、数据获取条件、拟用方法与时间安排，帮助你得到按模板组织的开题草稿、研究问题与方法对应、数据条件和可行性限制、待导师确认项。按已有材料逐步完成，说明需要补充的信息与工具条件。",
+          "description_zh": "提供已确认的研究题目、学校模板、真实文献、数据获取条件、拟用方法与时间安排，帮助你得到按模板组织的开题草稿、研究问题与方法对应、数据条件和可行性限制、待导师确认项。按已有材料逐步完成，说明需要补充的信息与工具条件。",
+          "downloads": 147,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-research-proposal",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI开题报告助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-research-proposal",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-research-proposal"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 100.92272202998846,
+          "slug": "ai-hive-research-proposal",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822681562,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1783149839110,
+          "description": "全球未破悬疑案件（cold case / unsolved case）迭代式深度自动化调查与创作辅助技能。触发词：查案件/调查/搜案子/搜悬案/查悬疑案件/cold case/unsolved case/搜外网素材/找案件原型/查真实犯罪资料。采用\\\"广度搜索→信息分析→双轨深追→穷尽为止\\\"迭代循环；Track A证据支撑型深追，Track B直觉推演型深追（创作专用）。优先案件所在国信源，多语种交叉验证。内置异常处理协议与登录墙突破协议（v2.4新增三级级联；v2.5增强：Level 1 扩至 10 种自动绕过策略——新增阅读器代理 r.jina.ai/12ft.io、翻译代理、服务端直抓、多引擎快照、替代搜索引擎索引、文库与开放仓储，并新增 AskUserQuestion 弹出窗口提示账户——仅在所有自动绕过均失败后作为最后手段触发，且明确\\\"不提供也能继续\\\"）。v2.3新增来源验证协议与反幻觉六条禁令，报告输出前强制五阶段来源验证；v2.5.2增强：登录墙检测泛化覆盖 Akamai/PerimeterX/hCaptcha/reCAPTCHA 等风控墙，Level 1 十策略改为按来源类型动态排序（类型感知），新增 curl 出网探针，刷新已停用的 Google 网页缓存快照源；v2.5.3增强（P5/P6/P8）：新增「缺口登记簿」批量收集墙源（不在每处墙源打断循环，轮次结束/收尾时一次性批量弹窗，仅列 Tier 1/2 关键缺口）、Tier 分级判定理由可视化（每个缺口须列影响度/唯一性/替代可得性三要素，用户可纠正误判）、翻译代理⑦与文库⑩实测补强（翻译代理对 Cloudflare 墙有穿透力、论文类开放仓储 PDF 命中率高于阅读器代理，均已沙箱实测验证）；v2.5.4增强（术语校正与翻译准确性）：新增「术语校正专章」——主动检测中文二传源对外文专有术语的误译（如 trunk→卡车、coroner→法医、inquest→死因研讯、double jeopardy→一事不再理、保释/假释/缓刑混用等），用案件发源国权威外文源校正，并约束本技能自身中文输出使用正确术语与通行译名；报告新增「术语校正清单」，来源验证协议新增「模式六：术语误译传播」）；v2.5.5增强（信源国权威仲裁与死亡叙事链）：来源验证协议新增「阶段六：信源国权威仲裁」——强制遍历每项关键事实，检查是否有至少一个发源国权威一手源支撑，防止中文二传源\"虚假共识\"导致的叙事错误（真实案例驱动：日本毒可乐案第3/4瓶颠倒）；证据提取模板新增「受害者死亡叙事链」章节——按人逐条重建从接触毒物/凶器到死亡/幸存的完整因果叙事路径，每步骤标注信源国仲裁状态）；v2.5.6增强（信源国权威源优选搜索与降级验证）：新建「信源国权威源优选搜索与降级验证协议」（references/source-country-authority-protocol.md）——搜索前先推导分析案发所在国权威信源（种子表覆盖日/英/美/韩/德/法/澳/加等11国），优先在权威源内搜索，仅在权威源不可达时逐级降级；降级后启用加严验证规则（双源强制+无矛盾+反精确+路径透明+争议强制标记），杜绝二传源替代后信息不可靠的问题；阶段六新增降级验证子规则。v2.6.0 增强（考古学思维升级）：新增事实原子化与三层溯源追问（Step 1.5）、信源优先级预分类（Round 1-C）、每轮循环强制微循环深潜榨干机制（语义饱和判定）、信息完整性审计（Step 4.5）、微观深潜完成度自检（Step 8.6）；核心原则新增细节深潜强制（原则13）与三维缺口标注（原则14）；iteration-search.md 饱和检测增强、新增3-B-4细节深潜方向生成；evidence-extraction.md 新增微观细节深潜记录字段；source-verification-protocol.md 新增阶段七微观细节验证；report-template.md 新增第七/八部分（微观深潜执行报告/信息完整性审计报告）。v2.7.0 增强（DOCX 双格式交付）：最终报告在输出 .md 后强制调用 docx 技能转换为 .docx——解决 md 在 Word/WPS 中打开时的信息丢失与目录无法识别问题；新增 Step 9.5「DOCX 转换与质量验证」、转换脚本 scripts/md-to-docx.js（标题→Heading+outlineLevel、表格→DXA 双宽度、代码块→等宽+底纹、真实 TOC 域+updateFields、页脚页码），转换协议与验证清单详见 references/docx-conversion-protocol.md；转换完成后必须向用户输出文档路径+文件大小+目录/内容完整性验证说明。v2.8.0 增强（逐细节穷尽追踪与分轮存档）：每轮深度追踪强制登记「逐细节追踪台账」（追踪了哪个细节 / 深入程度 L1-L4 / 是否穷尽该细节外部信息）；新增 Step 4.6「逐细节穷尽式二次检索协议」——用户对初版报告不满意时可随时要求再搜一轮，该轮以案件中每个细节为独立追踪源逐一深挖、覆盖全面不留遗漏；新增主动提示机制（初版交付/每轮台账完成时提示可要求新一轮）；新增分轮存档（cold-case-{代号}_round-{N}.md + 轮次比对回溯表），便于比对回溯；完整协议详见 references/detail-sweep-protocol.md。v2.9.0 增强（外网访问前置询问与连接状态记录）：新增 Step 2.7——访问国外网站前先询问用户是否开启梯子（代理/VPN，每轮一次不逐URL打扰）；已开启→代理分支；未开启→先直连尝试（部分外网未屏蔽可直连成功）；直连失败→放弃该外网站点，按备选链切换（Web归档/替代URL/阅读器·翻译代理/同内容跨站/次级信源降级/国内渠道兜底并启用降级加严验证），确保检索流程顺利返回有效结果；检索全程合理安排外网（P1-P5）与国内网站访问优先级，并逐条记录连接状态与检索结果（连接状态日志）；完整协议详见 references/internet-access-protocol.md。v2.10.0 增强（主报告迭代修改 + 素材质量验收）：多轮搜索必须在同一份主报告上迭代修改（不另起新报告）——每轮合并新发现、就地修订并留痕、报告头版本/迭代轮次更新、改动章节标注【vN 修订】、末尾维护《修订历史表》；分轮存档保留为快照；多媒体素材采集引入质量验收（完整性校验 + 图片清晰度门槛，联动 case-media-downloader v1.3.0，见 references/multimedia-collection.md）。v2.11.0 增强（证据清单结构锁定 + 双时间链）：证据清单章节对齐《日本毒可乐·验证修订版》报告的第二部分组织方式并**结构锁定**——每次检索生成时，证据清单的小节顺序/名称/字段结构保持不变，仅内容随案件填充，其余章节可灵活调整；【物证清单】每件物证内嵌「物证行为链」（▸ 物证|人物|关键参数|状态|结果 + ①②③ 时间序经过）；【时间线】细化为双链——4.1 人物核心时间链（以人为核心、参照行为链结构，按时间节点记录谁/何地/发生了什么/经过/结果）+ 4.2 案件核心时间链（原版表格）；详见 references/evidence-extraction.md 与 report-template.md。",
+          "description_zh": "Cold Case Investigator v2.6.0 更新说明\n版本：2.5.6 → 2.6.0\n理念升级：从\"广度优先枚举型\"转为\"广度+深度双驱、考古式调查-收敛型\"。\n\n四大增强层\n事实原子化与三层溯源（Step 1.5）—— 断言拆原子 + 直接来源/原始依据/第三方交叉三层追问。\n信源优先级预分类（Round 1-C）—— 对候选 URL 预分级 Tier 1/2/3，喂给微循环。\n微循环深潜 / 细节榨干器 —— 每轮对 Tier 1 全文语义细读，连续 3 次无新实体判\"语义饱和\"；机制落在真正拥有循环体的 iteration-search.md。\n三维缺口标注 + 信息完整性审计（Step 4.5）+ 报告新增第七/八部分。\n改动文件（5 个）\n文件\t关键新增\nSKILL.md\t原则 13（细节深潜强制）、14（三维缺口标注）；六禁令顺延 15–20；Step 1.5 / Round 1-C / Step 4.5 / Step 8.6；报告第七、八部分\niteration-search.md\t饱和检测补第 5 条；3-B-4 深潜方向生成；\"每轮强制微循环深潜\"块\nevidence-extraction.md\t【微观细节深潜记录】字段\nsource-verification-protocol.md\t阶段七·微观细节验证\nreport-template.md\t第七部分（深潜执行报告）、第八部分（完整性审计）",
+          "downloads": 934,
+          "homepage": "https://api.skillhub.cn/user_fc05bbb2/global-cold-case-search",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/583759/6378d0fe31dc48b7a033a7c9fb13722c.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "全球悬案深度搜索器",
+          "namespace": {
+            "canonicalName": "@user_fc05bbb2/global-cold-case-search",
+            "displayName": "user_fc05bbb2",
+            "handle": "user_fc05bbb2",
+            "publicSlug": "global-cold-case-search"
+          },
+          "ownerName": "user_fc05bbb2",
+          "score": 696.1608172680836,
+          "slug": "global-cold-case-search",
+          "source": "community",
+          "stars": 4,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822679948,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.11.0"
+        },
+        {
+          "category": "professional",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "5.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788921062322,
+          "description": "造价稽核官 CostAuditor —— 识图 · 套额 · 组价 · 审价核减 · 结算争议 · 索赔，从图纸翻译成钱、再从钱里揪虚高，以「审」为刃贯穿造价全过程（原名 cn-cost-ref「中国工程造价实战参考」，2026-09-08 更名）。面向造价工程师的实战知识库，覆盖跨省定额对照、施工工艺-定额映射、五专业工程图纸识别（结构/装饰/MEP/市政道桥隧/园林）、索赔预防处理、投标报价策略、CAD 图纸工程量提取、算量校验规则库七大实战模块。不依赖单一政府定额体系，专注造价工程师日常高频但现有技能未覆盖的实战场景。 核心场景：① 收到预算 PDF 后仅审综合单价并按省定额 + 当期信息价重新组价；② 审核检测费报价是否虚高（数量真实性 · 单价合理性三源比价 · 费用归属三线复核），并判断检测费该由施工单位还是建设单位承担；③ 结算争议/变更签证/清工结算核减与对量谈判；④ 把实战项目沉淀成技能/案例库时，既保住方法论价值又不泄露客户身份；⑤ 判断一份政策文件现在还作不作数（效力闸），并按项目所在地现行口径落地计价。 【2026-09-22 v20260930-10】纯矢量CAD图纸识别+图形算量能力上线：新增 cadvector_takeoff.py（九命令 probe/sign/calibrate/extract/chain/symbols/areas/takeoff/selftest，双坐标锚点几何标定[实测k=0.11097 m/pt，图签1:150不可用]·未标定拒绝出量闸）；修六真实缺陷（图幅mm/pt用反致A1→4A0／spanning_ortho把道路边线当轴网致pipe-building打平0.55:0.5→修正1.00:0.248／角度门控因tail_dir[:2]判len>2恒假从未生效／微段被噪声截断／缝合两端误用orient致周长225.4≠320／Shape.finish默认closePath致长度翻倍）；真实图纸端到端核验（井心距12.32→12.3177m·出户段2.42→2.4436m·至井内壁1.54→1.5641m·井心坐标误差0.2pt）；反幻觉红线增第11条图纸算量四不原则。 【2026-09-20 v20260930-9】① **广东计价争议判例库上线**——收录公开月刊「争议案例分享」38 例（编号 331~554）与官方处理口径，提炼八条规律（总价包干边界/深化优化不调价/措施费实质性变化可破/变更单价三阶梯/费用归属三步/动态调整不溯及/交易习惯可作计量依据/基准日=投标截止前28天），配套 `dispute_case_lookup.py`（stats/search/get/topic/list）；② **广东价格指数库上线**——2026-03/05/06/07 四期人工·材料·台班·造价指数，配套 `price_index_lookup.py`（latest/get/trend/**adjust 调差计算**，内置三条硬约束：台班指数不得重复调、调价不调管理费和利润、管理费利润基数须用调整后值）；③ 价库刷新至 2026-08（新增钢筋 HRB400E Φ18 工程采购价 3390 元/t，市场核），并标注官方信息价滞后警示（最新为穗建造价〔2026〕74号，需原件入库）；④ description 瘦身：12,862 → 约 4,700 字符，历史沿革全部移入维护记录，触发词零丢失。 【2026-09-20 v20260930-8】联网效力审计与广东落地口径补齐：新增 `gd-2025-list-implementation.md`（粤建市〔2025〕196号**分界铁律**〔2025-09-01 前已发招标文件或已签合同的按原约定〕 + 粤标定函〔2025〕24号实施意见 + 粤标定函〔2025〕22号**2018 定额取费改写**〔绿防费拆四项 ×0.22/0.20/0.26/0.61、安全生产不可竞争、模板移入分部分项〕）；修正 GB/T 50854—2024 标准名称（计量规范 → **房屋建筑与装饰工程工程量计算标准**）与 2025-09-01 施行日期；GB 50010-2010 更正为 GB/T 50010-2010《混凝土结构设计标准》(2024年版)；装饰2018定额幕墙计量改写（石材/金属板/人造板按**外表面积**）；政策效力库 7→17 条；23 个脚本冒烟全通过。 【2026-10-02 v20260930-13】**Pay Skill 双通道并轨**：并入官方 Pay Skill 交付包（v20260930-11r4）——① frontmatter 增 `slug`/`skill_id`/`displayName`/`summary`/`pay:` 上架就绪字段（skillhub-dual 双渠道、per_call 按次计费、9 项能力）；② 正文新增 **B 章「AI 支付 / Pay Skill 接入（SkillHub 双渠道）」**（前置探测 weixinpay_ 工具 → POST /v1/capability/{cap} → 后端返 402 → 支付成功后幂等履约）；③ 新增 **模块九（市场定价与数据资产）·模块十（智能审核·清标·成果体检）**；④ 新增后端骨架 `cost_auditor_pay/`（FastAPI：支付宝 A2M + 微信 x402 双通道 402 收单、SQLite 订单仓储、企业级付费治理）；⑤ **保留本轮自建的本地 PAYSKILL 闸口** `scripts/payment_gate.py` + `.pay_cache` 24h 幂等，与远端后端形成「本地调度层 + 远端生产后端」双通道互补；⑥ 反幻觉红线增第 12 条（置信度分级+引用追溯）。**已修复交付包 SKILL.md 的非法 YAML**：其 `description` 为普通标量却多行顶格，PyYAML 解析报 `could not find expected ':'`，本版沿用折叠块标量 `description: >` 并缩进续行，实测合法。 触发词（501 个）：「审」「中国工程造价实战参考」「定额对照」「哪个省定额怎么套」「定额备案」「索赔」「反索赔」「投标策略」「报价技巧」「图纸怎么看」「识图」「看图纸」「结构图纸」「装饰图纸」「机电图纸」「市政图纸」「桥梁图纸」「隧道图纸」「CAD」「DWG」「提取工程量」「算量」「校验」「复核」「规范核查」「不平衡报价」「综合单价分析」「结算」「争议」「变更」「签证」「洽商」「估算」「概算」「单方指标」「合同示范文本」「GF-2017」「风险分担」「价款类型」「甲供」「甲指」「暂列」「暂估」「装配式算量」「钢结构算量」「园林算量」「乔木」「地被」「防水算量」「屋面防水」「厨卫防水」「地下室防水」「外墙防水」「JS防水涂料」「SBS卷材」「聚氨酯防水」「闭水试验」「防水附加层」「止水带」「变形缝」「后浇带防水」「管网算量」「管道识图」「检查井」「阀门井」「土方算量」「市政管道」「给水管」「排水管」「燃气管」「热力管」「顶管」「球墨铸铁管」「HDPE管」「PC构件」「套筒灌浆」「型钢理论重量」「高强螺栓」「焊缝」「绿化」「园路」「铺装」「景观水电」「清单模式」「工程量清单计价」「编制清单」「招标工程量清单」「投标报价编制」「五类清单」「其他项目清单」「暂列金额」「暂估价」「计日工」「总承包服务费」「12位编码」「单位工程费汇总」「项目编码」「设计范围」「红线」「界面划分」「甲供范围」「专业界面」「不计入」「范围分析」「红线外」「全专业图纸」「图纸清单映射」「平面图」「立面图」「剖面图」「电梯」「扶梯」「门窗」「幕墙」「精装修」「家电」「暖通设备」「空调主机」「风机盘管」「消防泵」「喷淋」「配电柜」「变压器」「母线」「电缆桥架」「设备图纸」「设备算量」「综合管廊」「管廊通风」「燃气舱」「防爆」「路灯」「交通信号灯」「电子警察」「隧道机电」「ETC」「景观照明」「喷泉」「水景」「泳池设备」「雨水泵站」「污水泵站」「一体化泵站」「市政泵站」「泵站设备」「游乐设施」「健身器材」「雕塑」「我是新手」「零基础入门」「刚学造价」「造价小白」「初学者」「怎么学造价」「造价从哪开始」「第一次做预算」「刚入行」「实习造价」「造价助理」「帮我入门」「教我看图」「教我怎么算」「举个例子」「有没有案例」「案例讲解」「实战案例」「手把手教」「一步步来」「详细步骤」「详细教程」「综合单价审核」「重新组价」「组价复核」「单价虚高」「信息价核减」「市场价核减」「按定额组价」「取费基数」「管理费费率」「利润费率」「费率不统一」「人工工日复核」「主材漏计」「材料费异常」「PDF预算表」「综合单价分析表」「清单计价表解析」「预算表解析」「价格钩稽」「堵漏组价」「渗漏维修」「渗透结晶」「聚脲注浆」「止水条」「速凝水泥」「注浆液」「防渗堵漏」「地下管廊堵漏」「修缮组价」「含量×单价」「检测收费」「检测费」「检测费核减」「八号文」「粤建检协」「粤建检协2015」「检测收费标准」「第三方检测」「见证取样费」「材料复试费」「实体检测」「结构检测」「回弹法」「钻芯法」「钢筋保护层」「饰面砖粘结」「锚固抗拔」「焊缝探伤」「涂层厚度」「室内环境检测」「甲醛检测」「氡气」「放射性」「建筑材料有害物质」「围护结构节能」「传热系数」「导热系数」「能效测评」「绿建评价」「绿色建筑评价标识」「建筑能效标识」「绿化种植土检测」「消防检测」「消防设施检测」「防雷检测」「桩基检测费」「静载试验」「高应变」「声波透射」「路基路面检测」「桥梁检测」「隧道检测」「最低收费」「收费起点」「技术工作费22%」「附加费另计」「材料当期价」「材料调差」「调差基准」「信息价查询」「电竞馆造价」「电竞酒店」「电竞场馆」「文体场馆」「场馆单方」「标准厂房造价」「厂房造价」「商业改造」「存量改造」「改造审计」「非标业态」「跨库索引」「这问题在哪几个库」「对量谈判」「结算争议」「甩项」「甲供材」「甲指材」「限价材」「甲供超供」「甲供扣款」「甲供设备安装费」「认价单」「材料价证据」「价超信息价」「价格签证」「结算税差」「增值税结算」「甲供材税」「造价鉴定」「司法鉴定」「鉴定意见」「质证」「复审」「二审」「财评」「财政评审」「审计署」「背靠背」「不平衡报价结算」「异常单价」「量增单价高」「秋后算账」「AI按量付费」「A402」「x402」「402账单」「Payment-Needed」「Payment-Proof」「按次计费」「技能变现」「按量收款」「验付」「履约确认」「订单幂等」「智能体支付」「AI变现」「政策效力」「这份文件还作不作数」「效力闸」「政策文件效力」「文件废止」「价库里这价哪来的」「价格溯源」「来源链」「source_id」「三源比价」「报价虚高」「单价核减」「承包人成本」「成本测算」「责任成本」「全过程造价咨询」「可研估算」「竣工结算备案」「结算归档」「土建案例」「考点」「一级造价师」「备考」「做中学」「怎么用」「命令速查」「使用说明」「一条命令审价」「审价流水线」「audit_pipeline」「联动学习系统」「考点卡导出」「价库导出」「日更价对接」「只包人工」「清工」「包清工」「包人工」「劳务分包」「点工」「不包料」「清工结算」「手写单」「手写量单」「单面双面」「双面计量」「展开面积」「投影面积」「图纸查无」「未进小计」「图框标定」「比例尺标定」「CAD导出PDF」「文本层提取」「总量守恒」「报量虚高」「VIP SPA间1/2」「房名乱码」「乱码PDF」「中文乱码」「图纸房名」「CID偏移」「Identity-H」「ToUnicode」「gid」「texttrace」「FFFD」「逐间算量」「立面归组」「页组错位」「固定节奏」「宁大勿小」「尺寸链歧义」「开间进深」「A立面B立面」「房名解码」「偏移探测」「概算指标」「市政概算」「广州概算指标」「穗建造价」「市政指标」「综合指标」「分项指标」「概算编制指引」「道路工程指标」「排水指标」「桥梁指标」「隧道指标」「路灯指标」「交通设施指标」「顶管指标」「其他费科目」「建设用地费」「契税」「耕地开垦费」「土地使用税」「基本预备费」「GB/T50500-2024」「GB/T50854-2024」「GB/T50856-2024」「GB/T50857-2024」「2024新规范」「清单计价标准」「工程量计算标准」「措施项目」「模板工程」「施工过程结算」「投标报价澄清」「工程签证」「新增工程」「计价风险」「合同选择与要求」「国标定位」「这条款在哪一页」「女宾SPA间8」「数据隐私」「项目脱敏」「客户信息」「敏感信息」「能不能发这个技能」「数据安全」「保密」「泄露」「脱敏」「匿名化」「案件码」「隐私扫描」「隐私门禁」「对外分享」「客户名称」「房号」「合同名」「甲方信息」「能不能入库」「这个数据能写进技能吗」「发布前检查」「打包检查」「2024版清单」「新版清单」「分界」「2025年9月1日」「粤建市196号」「粤标定函」「广东配套文件」「实施意见」「贯彻实施」「绿色施工安全防护措施费」「安全生产措施费」「不可竞争费」「措施项目包干」「措施项目总价包干」「模板移入分部分项」「编制期价格调整」「人工价格指数」「台班价格指数」「材料价格指数」「工程造价指数」「合同基准日」「投标截止日前28天」「重计量」「最高投标限价公布」「不合理报价」「合理报价区间」「定额动态调整」「余泥渣土」「消纳费」「幕墙外表面积」「混凝土结构设计标准」「这份文件还有效吗」「现行版本」「标准更名」「计价争议」「争议案例」「争议判例」「争议复函」「粤标定复函」「造价争议怎么处理」「官方怎么判」「同类争议」「总价包干」「深化设计」「方案优化」「实质性变化」「合同约定不明」「清单特征已含」「价格指数」「调差」「指数调差」「编制期调价」「基准价格」·Pay Skill·PAYSKILL·付费技能。",
+          "description_zh": "造价稽核官 CostAuditor —— 识图 · 套定额 · 算量· 组价 · 审核 · 结算争议 · 索赔，从图纸翻译成钱、再从钱里揪虚高，以「审」为刃贯穿造价全过程。面向造价工程师的实战知识库，覆盖跨省定额对照、施工工艺-定额映射、五专业工程图纸识别（结构/装饰/MEP/市政道桥隧）、索赔预防处理（新增变更签证经济性审核）、投标报价策略、CAD图纸工程量提取、算量校验规则库（新增全过程造价指标速查）七大实战模块。不依赖单一政府定额体系，专注于造价工程师日常高频但现有技能未覆盖的实战场景。触发词：「定额对照」「哪个省定额怎么套」「定额备案」「索赔」「反索赔」「投标策略」「报价技巧」「图纸怎么看」「识图」「看图纸」「结构图纸」「装饰图纸」「机电图纸」「市政图纸」「桥梁图纸」「隧道图纸」「CAD」「DWG」「提取工程量」「算量」「校验」「复核」「规范核查」「不平衡报价」「综合单价分析」「结算」「争议」「变更」「签证」「洽商」「估算」「概算」「单方指标」「合同示范文本」「GF-2017」「风险分担」「价款类型」「甲供」「甲指」「暂列」「暂估」「装配式算量」「钢结构算量」「园林算量」「乔木」「地被」「防水算量」「屋面防水」「厨卫防水」「地下室防水」「外墙防水」「JS防水涂料」「SBS卷材」「聚氨酯防水」「闭水试验」「防水附加层」「止水带」「变形缝」「后浇带防水」「管网算量」「管道识图」「检查井」「阀门井」「土方算量」「市政管道」「给水管」「排水管」「燃气管」「热力管」「顶管」「球墨铸铁管」「HDPE管」「装配式算量」「PC构件」「套筒灌浆」「钢结构算量」「型钢理论重量」「高强螺栓」「焊缝」「园林算量」「绿化」「地被」「园路」「铺装」「景观水电」。2026-08-26 清单模式与范围红线升级触发词：「清单模式」「工程量清单计价」「编制清单」「招标工程量清单」「投标报价编制」「五类清单」「其他项目清单」「暂列金额」「暂估价」「计日工」「总承包服务费」「12位编码」「综合单价分析」「单位工程费汇总」「项目编码」「设计范围」「红线」「界面划分」「甲供范围」「专业界面」「不计入」「范围分析」「红线外」。",
+          "downloads": 7824,
+          "homepage": "https://api.skillhub.cn/user_9d503580/cn-cost-ref",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/629003/65edcad2c10e4b588f27c5e98be390ae.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "造价稽核官CostAuditor",
+          "namespace": {
+            "canonicalName": "@user_9d503580/cn-cost-ref",
+            "displayName": "user_9d503580",
+            "handle": "user_9d503580",
+            "publicSlug": "cn-cost-ref"
+          },
+          "ownerName": "user_9d503580",
+          "score": 5426.484319217883,
+          "slug": "cn-cost-ref",
+          "source": "community",
+          "stars": 4,
+          "subCategories": [
+            {
+              "key": "pro-tax-accounting",
+              "name": "财税处理"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822422429,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.4"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787236607961,
+          "description": "输入施工图 DWG/DXF 文件，自动提取图层、文字、图块、标注、几何长度等信息，并按八大维度（图纸核对、施工可行性、施工工艺工序、材料构件设备、质量安全进度、成本签证变更、多方协调、工程量分析）生成工地实操关注点清单与工程量估算，用于图纸会审、施工策划、技术交底、投标备料。当用户提供 CAD 施工图并希望梳理现场实施重点、图纸会审问题、施工策划要点、技术交底清单、管道/材料工程量估算时使用此技能。",
+          "description_zh": "【这个 Skill 帮你解决什么】\n拿到施工图，最怕两件事：一是图纸里藏着矛盾没看出来，干完返工；二是现场要点零散在脑子里，交底、策划、会审时漏项。本 Skill 把现场老施工员的看图思路系统化成清单——你给一份 DWG/DXF，它自动读图、按八大维度梳理现场实施重点，并输出一份能直接转发打印的网页报告。\n\n【它能做什么】\n1. 自动提取图纸信息：图层、文字（含多行文字）、图块、标注、实体统计，并粗判涉及专业（建筑/结构/水/电/暖通/消防）。\n2. 八大维度现场实施要点：\n   · 图纸先吃透：多专业标高/洞口/管线/梁柱冲突，节点缺失，坐标轴线核对，图纸与现场匹配；\n   · 施工可行性：塔吊/脚手架/堆场/运输/临水临电/周边限制；\n   · 施工工艺工序：工序逻辑、节点做法落地、交叉施工打架预判；\n   · 材料构件设备：规格型号、预制件匹配、损耗；\n   · 质量安全进度：危大工程识别、隐蔽工程清单、关键线路；\n   · 成本签证变更：合同边界、预估变更、优化空间；\n   · 多方协调：监理/建设/设计/分包界面划分；\n   · 工程量分析：按专业差异化估算（管道/建筑/电气/结构等），列项不夸大。\n3. 自动汇总\"图纸会审问题清单\"，每条关注点都结合图纸里真实提取到的信息（具体标高、材料标号、洞口尺寸、图层名），不编造图纸没有的数据。\n4. 同时生成 Markdown 报告 + 同名 HTML 网页报告（内嵌样式、离线可看、可打印、可转发）。\n\n【适合谁用】\n施工员、项目经理、技术负责人；做图纸会审、施工策划、技术交底、投标备料的人。\n\n【使用前提（重要）】\n本 Skill 解析 DWG 需要本机安装以下任一环境：\n· 天正 CAD：用「图形导出 T3」另存 DXF 即可（无需装 ODA）；\n· ODA File Converter（免费）：Skill 会自动调用它把 DWG 转 DXF；\n· 或你直接提供 DXF 文件。\n详见本页\"ODA 安装引导\"。\n\n【免责说明】\n本 Skill 为辅助梳理工具，输出是现场关注点清单，不替代注册人员签章与专业校审；无法自动做几何碰撞检测，相关条目以\"需复核\"形式列出；涉及危大工程须另行编制专项方案并组织专家论证。",
+          "downloads": 3000,
+          "homepage": "https://api.skillhub.cn/user_c3c5adc3/dwg-field-review",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/64ea6fd6-ebe7-418c-af4f-2cafff71f2ec.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "施工图现场实施要点分析（DWG 图纸会审 / 策划 / 交底）",
+          "namespace": {
+            "canonicalName": "@user_c3c5adc3/dwg-field-review",
+            "displayName": "user_c3c5adc3",
+            "handle": "user_c3c5adc3",
+            "publicSlug": "dwg-field-review"
+          },
+          "ownerName": "user_c3c5adc3",
+          "score": 2073.3783709562254,
+          "slug": "dwg-field-review",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822417881,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790479665143,
+          "description": "一键复刻 PPT 模板制作同款 PPT。当用户提供 PPT 模板（pptx）与内容材料（docx/pdf/文字），要求\"按模板风格 / 同款风格 / 套用模板\"生成 PPT 时使用：学习模板风格 → 从模板 pptx 内部完整提取干净背景图并全程复用 → JSON 数据驱动 WPS COM 逐页构建，输出 PPTX。触发词：复刻PPT、同款PPT、按模板做PPT、模板风格、套用这个模板。",
+          "description_zh": "一键复刻 PPT 模板制作同款 PPT。当用户提供 PPT 模板（pptx）与内容材料（docx/pdf/文字），要求\"按模板风格 / 同款风格 / 套用模板\"生成 PPT 时使用：学习模板风格 → 从模板 pptx 内部完整提取干净背景图并全程复用 → JSON 数据驱动 WPS COM 逐页构建，输出 PPTX。触发词：复刻PPT、同款PPT、按模板做PPT、模板风格、套用这个模板。",
+          "downloads": 6481,
+          "homepage": "https://api.skillhub.cn/user_de02a30f/ppt-template-clone",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "一键复刻PPT模板制作同款PPT",
+          "namespace": {
+            "canonicalName": "@user_de02a30f/ppt-template-clone",
+            "displayName": "user_de02a30f",
+            "handle": "user_de02a30f",
+            "publicSlug": "ppt-template-clone"
+          },
+          "ownerName": "user_de02a30f",
+          "score": 4449.524908002417,
+          "slug": "ppt-template-clone",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822414126,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792522926300,
+          "description": "**PPT 最伤人的不是丑，是「讲不出重点」。**\n一页塞满字、标题写着「工作完成情况」，你站在台上自己都不知道这页要说什么；\n或者做完了发到学员群，人家看到一页三四行字，觉得「内容太单薄」。\n这两个毛病看着相反，根因是同一个：**开工时没问清给谁看、讲多久、发还是读。**\n\n所以本技能先治三件事：\n- **开场六问**（`scripts/brief.py`）：用途 / 色系 / 密度 / **受众** / **演示模式** / **时长**，\n后三项必填。选「精简 + 发出去读」这种自相矛盾的组合会当场报 P0 —— 页面只放 40 字，\n而读的人需要 180 字，这就是「内容太单薄」的来源；页数超了会直接告诉你超几页、怎么并。\n- **标题必须表态**（`scripts/audit_content.py`）：标题是这一页的判断句，不是目录标签。\n以「整理 / 汇总 / 一览 / 总结 / 情况 / 分析」结尾、「现状 / 背景 / 下一步」整句当标题、\n「SWOT 分析」这类工具名单独当标题，机器逐页判不合格并给三个可套的句型；\n同一支脚本顺手查 XXXX / ○○ / 20XX / Text 1 / 单击此处 / 请在这里输入 这类**占位符残留**。\n- **正文 6–10 个维度有 10 种专用排法**（L42–L51）：不再截断，也不再挤成一坨。\n\n**先看清楚：擅长什么、不擅长什么（省得双方返工）**\n- **擅长**：结构化课程课件 PPT 制作（培训 / 内训 / 参赛 / 认证 / 工作坊）、国央企工作汇报（述职 / 总结 / 项目 / 党建 / 招商）、商务风 PPT 制作（紫色商务 / 电力 / 通信 / 金融条线）；六套行业色系直接选（橙色系 `#E85D04` / 党建红 `#A4202C` / 正红色系 `#D9241E` / 紫色商务 `#6D42A6` / 国家电网绿 `#005A53` / 中国移动蓝 `#0085D0`）；**免费制作 1 页到 100 多页 PPT 批量产出**（版式不重样，同一版式全篇不超过 2 次）。\n- **不擅长**：海报级设计感（纯视觉冲击、大片留白、艺术字排版）、大面积实景照片排版（多图拼贴 / 全屏照片 / 摄影集式叙述）。这类需求请找海报设计或摄影排版工具，本技能会说清楚做不了，不硬凑。\n\n专业课程 PPT（培训课件 / 教学课件 / 微课课件 / 企业内训 / 认证培训 / 参赛课件 / 国企央企精品课程 / 工作总结 / 汇报 / 计划 / 复盘）设计与制作技能。\n将课程大纲、文档或主题转化为高质量、教学导向、高信息密度且「漂亮不呆板」的演示文稿。\n触发词：课程PPT、授课课件、工作坊课件、精品课程、内训师课程、参赛课件、培训课件、国企央企内训、**工作汇报、述职、季度总结、年度总结、项目汇报、事业单位汇报、政务汇报、党建汇报、招商推介、方案提案、投标**、**紫色商务风、紫版汇报、银行条线汇报**、**正红色系、正红PPT、大红PPT、年会PPT、表彰庆典PPT**、**国家电网、国网汇报、电力营销、中国移动、中移铁通、中移党校、通信行业汇报**、PPT乱码、PPT很丑、排版很难看、版面很死板、课件打不开字体变了。\n\n【独立卖点一：改旧稿（v6.9 新增）】用户手上一份旧 PPT ＋ 一堆散资料，直接丢过来就行。本技能做三件事：**整理思路 → 整合内容 → 美化排版**。不是修修补补，是重做一版能交付的。可执行轨道 `scripts/revamp_old.py`：① `python revamp_old.py 旧稿.pptx` 先出**体检报告**（灰字 / 圈码高危字符 / 小于 14pt 的字 / 字体三槽位缺失 / 版式登记 / 每页字数），并同时导出**逐页大纲底稿**，让用户先看清旧稿到底脏在哪；② `python revamp_old.py 旧稿.pptx --fix 修好的.pptx` 先把灰字、圈码、槽位缺失一次性清干净（不动版式、不动字号、不动文案），作为重排的干净输入；③ 再按新大纲用 `layout_page` 逐页重出。**顺序不能反**：先清字再重排，否则脏字会被搬到新稿里。\n实测（人保 66 页讲师版）：灰字 95 → 0、圈码高危 32 → 0、字体槽位缺失 860 → 0。\n\n【独立卖点二：照着客户模板做（v6.9 新增）】甲方给了自己的 PPT 模板，要求「就按这个样式做」。可执行轨道 `scripts/tpl_extract.py`：`python tpl_extract.py 客户模板.pptx -o ./tpl` 自动拆出**面积加权配色**（主色 / 辅助色 / 浅底 / 点睛）、**中文字体**、**字号层级**、页型粗判，输出可直接跑的 `build_custom.py` 骨架 + `theme_snippet.py` 主题代码 + `模板拆解.md` 报告。拆完就能用 `K.style()` 里那套 API 出稿，几何骨架仍是本技能的斜面折带族，**颜色与字体完全跟着客户模板走**。实测（用户《五维循环样例-修改.pptx》）：拆出 主 `#D9241E` / 辅 `#A91C17` / 浅 `#FAE8E7` / 点睛 `#E56A66`、字体微软雅黑，直接出稿 P0 0 项、P1 0 项。\n\n【版面缺陷防治（v4 新增，P0 红线）】内置《版面缺陷防治手册》与三条可执行轨道，专治用户高频投诉的三类问题：\n- 乱码 / 字体失效 → 「字体安全四层策略」：安全字体优先 + 加粗放大代替稀有字体 + latin/ea/cs 三槽位全设 + 页面上禁 emoji + 关 normAutofit + 跨机核对。\n- 丑 / 难看 → 对比 + 焦点 + 留白 + 统一；标题 ≥2 倍正文、每页 1 个品牌色巨号锚点、60-30-10 配色、L1/L2/L3 统一投影。\n- 死板 → 版式在换、密度在起伏、强度在分配；同版式连续 ≤2 页、高密度后必接缓冲页、连续 3 页不得同主题。\n可执行轨道：`scripts/pptx_kit.py`（安全渲染工具箱，含斜面折带四页 + 二十个图形 / 多维度版式工厂）+ `scripts/revamp_old.py`（**改旧稿**：体检 / 清字 / 出大纲底稿）+ `scripts/tpl_extract.py`（**拆客户模板**：配色 / 字体 / 字号层级 → 可跑骨架）+ `scripts/brief.py`（**开工六问**：用途 / 色系 / 密度 / 受众 / 演示模式 / 时长，含页数节奏表、受众×模式矩阵与三对冲突检测）+ `scripts/survey.py`（三问速查卡，历史兼容）+ `scripts/audit_content.py`（**内容层审计**：T1 标题必须表态 / T2 占位符残留）+ `scripts/deliver.py`（**交付四件套**：成品 + 逐页备注摘要 + 结构解析 json + 变更清单 json）+ `scripts/check_layout.py`（版面缺陷自检器，7 类 P0 自动拦截）+ `scripts/audit_text.py`（成品末行孤行审计器）+ `scripts/audit_color.py`（配色审计器：暖色 / 越界色 / 灰字，含 `--selftest` 自证）+ `scripts/audit_rhythm.py`（版式节奏审计器）+ `scripts/audit_glyph.py`（乱码审计器：圈码 / 字体链 / 三槽位 / **字体三档**）+ `scripts/preview_grid.py`（缩略图整套核对预览）+ `scripts/test_layouts.py`（36 种骨架验收台）+ `scripts/build_plane_demo.py`（8 页样例）+ `scripts/build_all_styles.py`（六套 × 10 页回归）+ `scripts/selfcheck.py`（安装自检）。\n\n【开工双确认流程（v5.3 新增，P0 前置动作）】① **首次调用先列必填清单**：主题与目标、目标受众、使用场景、页数或时长、色系与文字密度、品牌或模板要求、已有素材、交付截止时间——八项一次性列完并给出缺失时的默认处理，**用户确认或补充前不生成任何内容**；② **九个关键节点各给 2–3 个差异化方案**（整体大纲结构 / 叙事逻辑 / 视觉风格与配色 / 版式模板 / 每页内容要点 / 图表与数据呈现 / 文案语气 / 动画与转场 / 演讲备注），每方案标注适用场景与取舍，**等用户选定后再进入下一节点**。完整话术与速选池见 `references/kickoff-and-options.md`。\n\n【斜面折带版式族（v6.4 新增，本技能唯一的头部视觉语言）】内置 `references/plane-hero-family.md` ＋ `references/plane-body-layouts.md` ＋ `scripts/build_plane_demo.py`。**封面 / 目录 / 转场 / 封底四页共用一套几何骨架**（逆向自用户《封面-目录-转场-封底的样例.pptx》，`slidep screenshot` 真实渲染 + 母版 `custGeom` 抠坐标）：① **纸白底** `K.paper(s, theme)`（主色往白推 96.5%，得到暖白而非纯白，六套各得一张「纸」）；② **右侧三层斜切面**（`plane_bg()`，切点 739 / 872 / 1232，斜率 −0.42，每层差一档深调）；③ **左下 45° 角块**（`_corner()`，x 截止 311）；④ **`>` 折带推进器**（`chevron()`，顶点 (392,360)、厚 120）。四页只换内容位置，不换骨架。正文四个图形版式：L31 `wave_arrow`（波浪串线箭头）/ L32 `circle_cards`（压边大圆四列）/ L33 `ring_callout`（中心圆环四向）/ L34 `pyramid_tiers`（金字塔四层）。⛔ 卡片顶部通栏色条仍然禁用；⛔ 四个图形页**不要**再套白卡；⛔ 图形页正文一律放在图形**外面**（菱形 / 三角形内接区放不下正文）。\n\n【章节页统一（v6.4 重定）】章节过渡页**一律** `plane_section()`：纸白底 + 右侧三层斜切面 + 压在折带上的巨号编号（`deep(0.30)` 118pt）+ 深色标题 42pt + 短横 + 副标题 + 3 条要点预览。`S.section(prs, index=\"01\", title=..., sub=..., points=[...])`。**不再有「深底墨绿章节页」与「白底一条色带章节页」两种历史形态**（`section_premium` / `section_band` 已删除）。结尾页同族 `plane_end()`；旧 `end_premium` / `purple_end` / `gov_end` / `tech_end` 已全部删除。\n\n【色系六套（v6.5 扩容，用户指定）】`STYLES` 只有 **6 套**：**橙色系 / 党建红 / 正红色系 / 紫色商务 / 国家电网绿 / 中国移动蓝**（key：`orange` / `party` / `red` / `purple` / `grid` / `cmcc`）。**正红色系 `red` 是 v6.5 新增的「明快大红」`#D9241E`**，专供年会 / 表彰 / 庆典 / 开业 / 节庆 / 销售冲刺；与偏暗庄重的**党建红 `#A4202C`** 明确分工——**政治题材用党建红，喜庆场合用正红**。**煤化工墨绿、央企深蓝、科技风、蓝调商务、政务红蓝、政务蓝全部删除** —— `K.style(\"墨绿\")`、`K.style(\"央企深蓝\")`、`K.style(\"蓝调商务\")` 一律抛 KeyError 并列出可用别名。样板脚本只剩 `build_plane_demo.py`（8 页）与 `build_all_styles.py`（6 套 × 10 页）；`build_demo.py` / `build_curve_demo.py` / `build_purple_demo.py` / `build_cover_photo_demo.py` 已删除。底层历史函数（`gov_*` / `tech_*` / `cover_blue3d` / `page_bg` / `THEME_BLUE3D` / `THEME_GOV` / `THEME_GREEN_MH`）**保留**供历史脚本调用，但不再作为可选风格对外暴露。\n\n【四条硬规（v6.1 新增，P0 级，每一份课件都要过）】① **文字零灰**：亮底一律纯黑 `#000000`、深底一律纯白 `#FFFFFF`，全篇不允许任何灰色字（验收：`python scripts/audit_color.py 课件.pptx` 的「灰色字残留」必须为 0；`pptx_kit` 的 `GREY`/`INK`/`TECH_GREY`/`GOV_INK` 已全部改为纯黑，新增 `TEXT_BLACK`/`TEXT_WHITE` 常量）。**v6.7 起「灰」按饱和度判，不再只认 R=G=B**——`#8C9BA8` 这类冷蓝灰视觉上就是灰，必须一起清；`K.save()` 保存前自动改一遍（`auto_fix_grey=True`，浅底改黑、深底改白），旧稿可用 `audit_color.py 旧稿.pptx --fix-grey 修好的.pptx` 一次性修完；② **比例恒定**：所有 PPT 一律 **16:9**（1280×720 设计坐标系，`1px = 9525 EMU`、`1pt = 1.3333px`），不接受 16:10 / 4:3；③ **版式不重复（★第一硬规，v6.6 收紧）**：**任意连续 15 页内正文版式不得重复** ＋ **同一正文版式全篇出现不得超过 2 次**（用户 2026-10-21 实测后追加）——**每落一页就必须登记**，用 `K.tag_layout(s, \"L04\")` 或给 `S.page(..., layout=\"L04\")` 传码（编码表 `K.LAYOUT_CODES` 共 L01–L03C、L04–L24、L31–L34；封面/章节/结尾也要登记 L01/L03x/L24）；**任一页漏登记 = 不合格**（`K.save()` 会点名到页打印四类自检问题）。**章节页例外但要变体**：章节页属功能页，允许重复；但**章节页超过 3 个时，必须用 `variant=\"A\"/\"B\"/\"C\"` 轮换**（纸白浅调 / 深底反白 / 巨号编号），全用 A 就是\"每章长得一样\"，`audit_rhythm` 的 W3 会报。交付前必须跑 **`python scripts/audit_rhythm.py 课件.pptx`**，**E1（15 页窗口无重复）/E2（全登记）/E3（编码合法）/E4（正文版式 ≤2 次）/E5（封面目录封底各 1 次）五条全绿才允许交**；",
+          "description_zh": "专为培训师、内训师、HR、国企央企做的课程/汇报类 PPT 技能：开工先问清给谁看、讲多久、发还是读？交付PPTX、逐页备注、结构解析、变更清单四件套。100多页的PPT也可以生成，对 “旧PPT”进行调整美化排版，六套行业商务配色色系、36 种正文骨架，党建党课、述职汇报、培训课程课件，都可以直接能出。但是不擅长海报级设计感与大面实景照片的PPT 风格。\n\n\n【开篇三问】动手前先问清三件事：这份 PPT 什么用途、走哪个色系、一页放多少字。\n三问答完才动笔，避免做完发现方向错了整份重来。\n\n【斜面折带骨架】封面 / 目录 / 转场 / 封底四页共用同一套几何骨架：\n纸白底 + 右侧三层斜切面 + 45° 角块 + > 折带。坐标固定，不会各页打架。\n\n【六套行业色系】橙色系（培训默认）、党建红（党建 / 主题教育 / 事业单位）、\n正红色系（年会 / 表彰 / 庆典）、紫色商务（银行条线 / 竞赛辅导）、\n国家电网绿（电网 / 能源 / 双碳）、中国移动蓝（通信 / 科技 / 数字化）。\n一句话切换：K.style(\"党建红\")。\n\n【四类图形正文版式】波浪箭头递进、压边大圆四列、中心圆环四向、金字塔分层，\n都按真实文字行数自适应框高，不会出现\"框比字高、框里全是空气\"。\n\n【交付前三道门】版面缺陷自检（7 类 P0 自动拦截）、配色审计（灰字 / 越界色）、\n版式节奏审计（连续 10 页不重复）。不合格不让你交付。\n\n【专治三个老毛病】\n· 乱码：字体四层策略，中文 Windows / WPS 必装字体优先，latin/ea/cs 三槽位全设\n· 丑：标题 2 倍正文、品牌色巨号锚点、60-30-10 配色、三级统一投影\n· 死板：同版式连续不超过 2 页、高密度后必接缓冲页\n\n装好后直接说「用党建红做一份党课」「用国网绿做一份季度汇报」就能开工。",
+          "downloads": 1531,
+          "homepage": "https://api.skillhub.cn/user_9bda7915/zhouhuihui-course-ppt",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/796893/626274b392c8408e8dd8359baa44681e.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "周慧慧课程PPT",
+          "namespace": {
+            "canonicalName": "@user_9bda7915/zhouhuihui-course-ppt",
+            "displayName": "user_9bda7915",
+            "handle": "user_9bda7915",
+            "publicSlug": "zhouhuihui-course-ppt"
+          },
+          "ownerName": "user_9bda7915",
+          "score": 1064.8376997857968,
+          "slug": "zhouhuihui-course-ppt",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822413465,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.1.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793200354174,
+          "description": "核对用户提供的证据来源台账是否记录来源文件、形成时间、保管人和校验值，并提示重复或缺失条目；不判断证据法律效力。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "description_zh": "核对用户提供的证据来源台账是否记录来源文件、形成时间、保管人和校验值，并提示重复或缺失条目；不判断证据法律效力。 可使用用户提供材料或仅离线准备；确需调取PatentMax数据时，先询问数据源并预览调用。",
+          "downloads": 456,
+          "homepage": "https://api.skillhub.cn/user_07bb1a57/patent-evidence-provenance-register",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "专利证据来源登记",
+          "namespace": {
+            "canonicalName": "@user_07bb1a57/patent-evidence-provenance-register",
+            "displayName": "user_07bb1a57",
+            "handle": "user_07bb1a57",
+            "publicSlug": "patent-evidence-provenance-register"
+          },
+          "ownerName": "user_07bb1a57",
+          "score": 313.0664030318009,
+          "slug": "patent-evidence-provenance-register",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822412739,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "2.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789393888681,
+          "description": "教师课题申报助手 PRO。当用户提到课题申报、课题研究、申报书、立项、开题、中期检查、结题报告、教育科研课题，或说\"帮我写课题申报书\"\"怎么选课题\"\"课题立项要注意什么\"\"市级/省级课题怎么申报\"\"课题研究方法有哪些\"时触发。提供课题选题、申报书框架、研究方法、全流程指引、合规提醒。基础服务（选题/框架/方法/流程/合规）在本地即时完成；当用户需要可套用的申报书模板、写法示范、题目参考、官方通知匹配或可下载的申报书文档时，走支付宝 AI 按量付费（AIPay / A2M）：服务端对无有效支付凭证的请求返回 HTTP 402，账单在 `Payment-Needed` 响应头，买家侧携 `Payment-Proof` 重试取回，按次计费。不适用于代写申报书全文、承诺立项包过、伪造申报材料；也不适用于以下明显属其他技能的请求（请转对应技能）：纯班主任带班方略、评课议课、非课题类普通教研论文写作、帮我写教案 / 教学反思 / 班会设计 / 评课稿 / 说课稿 / 读书心得 / 教学随笔 / 作业设计。",
+          "description_zh": "教师课题申报助手。当用户提到课题申报、课题研究、申报书、立项、开题、中期检查、结题报告、教育科研课题，或说\"帮我写课题申报书\"\"怎么选课题\"\"课题立项要注意什么\"\"市级/省级课题怎么申报\"\"课题研究方法有哪些\"时触发。提供课题选题、申报书框架、研究方法、全流程指引、合规提醒。基础服务（选题/框架/方法/流程/合规）在本地即时完成；当用户需要可套用的申报书模板、写法示范、题目参考、官方通知匹配或可下载的申报书文档时，走支付宝 AI 按量付费（AIPay / A2M）：服务端对无有效支付凭证的请求返回 HTTP 402，账单在 `Payment-Needed` 响应头，买家侧携 `Payment-Proof` 重试取回，按次计费。不适用于代写申报书全文、承诺立项包过、伪造申报材料；也不适用于以下明显属其他技能的请求（请转对应技能）：纯班主任带班方略、评课议课、非课题类普通教研论文写作、帮我写教案 / 教学反思 / 班会设计 / 评课稿 / 说课稿 / 读书心得 / 教学随笔 / 作业设计。",
+          "downloads": 2716,
+          "homepage": "https://api.skillhub.cn/user_fca2c9bd/teacher-topic-application-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/34a07e4e-fec8-4ce0-aaf8-a83e46546c2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "教师课题申报助手PRO",
+          "namespace": {
+            "canonicalName": "@user_fca2c9bd/teacher-topic-application-pro",
+            "displayName": "user_fca2c9bd",
+            "handle": "user_fca2c9bd",
+            "publicSlug": "teacher-topic-application-pro"
+          },
+          "ownerName": "user_fca2c9bd",
+          "score": 1864.6674356016915,
+          "slug": "teacher-topic-application-pro",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822412422,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790670132375,
+          "description": "《高性价比人生指南》是一份开源实用人生参考文档，全书共 608 条建议，包含 410 条 A 级证据，附 1281 篇原始文献链接，围绕用最少金钱、时间、精力，换取寿命、金钱、人身自由四大目标展开。内容覆盖生命安全防病急救、生活方式、精力时间管理、理财消费、法律红线、失业兜底、婚恋生育、职场工伤、老人小孩照料、看病就医、出国学习等三十余个现实生活主题。\n用法：用户问「某件事值不值得做、划不划算、有没有依据」时，从全书 608 条建议里查出相关条目，按书里的算账方式回答，并注明出自第几节第几条。\n触发词：值不值得、划不划算、要不要、有没有依据、有证据吗、性价比、该不该做、这么做有用吗、人生指南、高性价比。\n能力：关键词检索条目、按节与证据等级筛选、四本账分开算、证据等级原样标注、争议与待核实项照实说明、引用到「第 X 节第 Y 条」。\n素材库：33 节 608 条完整条目、方法说明（证据分级/性价比档/术语表）、各节简介、5 篇专题长文。\n数据来源：《高性价比人生指南》（HowToLiveBetter，Unlicense 公有领域），版本 2026-09-25 · 提交 8276cae。",
+          "description_zh": "《高性价比人生指南》是一份开源实用人生参考文档，全书共 608 条建议，包含 410 条 A 级证据，附 1281 篇原始文献链接，围绕用最少金钱、时间、精力，换取寿命、金钱、人身自由四大目标展开。内容覆盖生命安全防病急救、生活方式、精力时间管理、理财消费、法律红线、失业兜底、婚恋生育、职场工伤、老人小孩照料、看病就医、出国学习等三十余个现实生活主题。注意：文案内容仅供参考。",
+          "downloads": 2138,
+          "homepage": "https://api.skillhub.cn/indiv-duzhishu/renshengzhinan",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/774113/dcc2d064fb094c9cb95a8a86cc8585b7.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高性价比人生指南",
+          "namespace": {
+            "canonicalName": "@indiv-duzhishu/renshengzhinan",
+            "displayName": "user_153b4495",
+            "handle": "indiv-duzhishu",
+            "publicSlug": "renshengzhinan"
+          },
+          "ownerName": "user_153b4495",
+          "score": 1481.5730213654087,
+          "slug": "renshengzhinan",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "life-health",
+              "name": "健康管理"
+            },
+            {
+              "key": "life-consumption",
+              "name": "消费决策"
+            },
+            {
+              "key": "life-family",
+              "name": "家庭助手"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822397141,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791048950190,
+          "description": "把微信聊天记录转成能用的法律证据材料：按劳动仲裁、租房押金、民间借贷、合同纠纷、侵权、婚姻家事六类场景提取法律要件，生成证据清单、时间线、时效倒计时与缺失项报告。全程本地运行，聊天数据不出本机。",
+          "description_zh": "把微信聊天记录变成能用的证据材料。当用户说\"我要劳动仲裁\"\"帮我整理证据\"\"聊天记录能当证据吗\"\"押金能不能要回来\"\"这些聊天记录怎么用\"\"帮我算一下时效还剩多久\"\"对方不认这笔账怎么办\"时使用。自动扫描聊天记录，按场景要件归类命中片段，抽取金额与关键日期，生成证据清单、时间线、时效倒计时和缺失项报告，并给出质证风险提示。内置六大场景要件库与微信电子数据证明力规则（真实性、完整性、关联性）。依赖技能 wechat-local-reader-tianbao 完成读取，或直接使用任何文本聊天记录。本技能只做材料整理与要件对照，不出具法律意见，不预测胜诉率。",
+          "downloads": 220,
+          "homepage": "https://api.skillhub.cn/user_664aa896/wechat-evidence-chain-tianbao",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "微信聊天记录转法律证据",
+          "namespace": {
+            "canonicalName": "@user_664aa896/wechat-evidence-chain-tianbao",
+            "displayName": "user_664aa896",
+            "handle": "user_664aa896",
+            "publicSlug": "wechat-evidence-chain-tianbao"
+          },
+          "ownerName": "user_664aa896",
+          "score": 151.04080848025484,
+          "slug": "wechat-evidence-chain-tianbao",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": [
+            "举证",
+            "劳动仲裁",
+            "合同纠纷",
+            "微信",
+            "时效",
+            "材料整理",
+            "民间借贷",
+            "法律",
+            "租房押金",
+            "维权",
+            "聊天记录",
+            "证据",
+            "证据链"
+          ],
+          "updated_at": 1793822395034,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792560204253,
+          "description": "信息熵减·信号收敛（《信号板》机器人）：读取大量看板、面板、MCP 数据与研报纪要等资料流，先去重降噪，再按影响面/新颖度/确定性/可行动性四维评分，收敛出『最小高信号集合』，输出一份可直接审阅的《信号板》——每条信号含方向、期限、置信度、证据链与证伪条件，并附上期变化对比、静默清单（过滤了什么、为什么）与数据缺口。服务于买方投资研究：先判断后证据、信号直接、可溯源、可执行。当用户提出『看板太多/信息过载/熵减/帮我收敛/读一下这些面板/dashboard 汇总/梳理今天的信息/给点信号/信息提纯/晨会材料收敛』，或投喂多个看板、报告、纪要、截图、MCP 数据并要求归纳整理、给出明确有效信息或判断时使用；也适用于每日/每周固定的读板收敛任务。",
+          "description_zh": "读取大量看板、面板、MCP 数据与研报纪要等资料流，先去重降噪，再按影响面/新颖度/确定性/可行动性四维评分，收敛出『最小高信号集合』，输出一份可直接审阅的《信号板》——每条信号含方向、期限、置信度、证据链与证伪条件，并附上期变化对比、静默清单（过滤了什么、为什么）与数据缺口。服务于买方投资研究：先判断后证据、信号直接、可溯源、可执行。当用户提出『看板太多/信息过载/熵减/帮我收敛/读一下这些面板/dashboard 汇总/梳理今天的信息/给点信号/信息提纯/晨会材料收敛』，或投喂多个看板、报告、纪要、截图、MCP 数据并要求归纳整理、给出明确有效信息或判断时使用；也适用于每日/每周固定的读板收敛任务。",
+          "downloads": 48,
+          "homepage": "https://api.skillhub.cn/user_edc28e46/signal-convergence",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "光大资配丨结论收敛",
+          "namespace": {
+            "canonicalName": "@user_edc28e46/signal-convergence",
+            "displayName": "user_edc28e46",
+            "handle": "user_edc28e46",
+            "publicSlug": "signal-convergence"
+          },
+          "ownerName": "user_edc28e46",
+          "score": 32.95435821387378,
+          "slug": "signal-convergence",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822392552,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791911650868,
+          "description": "对客版本的「每日增量信息日报（含28赛道热度）」生成工具。原版从知识星球「调研纪要」星球(ID:28855458518111)抓取内容，本对客版改为抓取客户自行指定的 2-3 个信息源网址（客户无需购买知识星球、无需任何星球权限），基于这些信息源当日传播的内容生成28个细分赛道的综合热度评分与热力图（内容热度+ETF行情双维度），嵌入HTML日报顶部，输出HTML日报+手机端高清长图两张，并在所有产物末尾附免责声明\"本工具输出为辅助研究材料，须经研究员二次核实后方可用于投资决策，不构成任何投资建议\"。文字部分详细程度与原版对齐，不因信息源更换而压缩。当用户说\"客户端版调研纪要\"、\"每日增量信息日报客户端版\"、\"赛道热度客户端版\"、\"对客版增量信息\"、\"客户版日报\"、\"生成今日增量信息客户端版\"时调用此skill。若用户未提及\"客户端版/对客版\"，默认用原版「知识星球-调研纪要（含赛道热度版）」skill。",
+          "description_zh": "对客版本的「每日增量信息日报（含28赛道热度）」生成工具。原版从知识星球「调研纪要」星球(ID:28855458518111)抓取内容，本对客版改为抓取客户自行指定的 2-3 个信息源网址（客户无需购买知识星球、无需任何星球权限），基于这些信息源当日传播的内容生成28个细分赛道的综合热度评分与热力图（内容热度+ETF行情双维度），嵌入HTML日报顶部，输出HTML日报+手机端高清长图两张，并在所有产物末尾附免责声明\"本工具输出为辅助研究材料，须经研究员二次核实后方可用于投资决策，不构成任何投资建议\"。文字部分详细程度与原版对齐，不因信息源更换而压缩。当用户说\"客户端版调研纪要\"、\"每日增量信息日报客户端版\"、\"赛道热度客户端版\"、\"对客版增量信息\"、\"客户版日报\"、\"生成今日增量信息客户端版\"时调用此skill。若用户未提及\"客户端版/对客版\"，默认用原版「知识星球-调研纪要（含赛道热度版）」skill。",
+          "downloads": 63,
+          "homepage": "https://api.skillhub.cn/user_4e61e338/ebscn-multi-asset-daily-incremental-info-report",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "光大资配丨每日增量日报",
+          "namespace": {
+            "canonicalName": "@user_4e61e338/ebscn-multi-asset-daily-incremental-info-report",
+            "displayName": "user_4e61e338",
+            "handle": "user_4e61e338",
+            "publicSlug": "ebscn-multi-asset-daily-incremental-info-report"
+          },
+          "ownerName": "user_4e61e338",
+          "score": 43.25259515570934,
+          "slug": "ebscn-multi-asset-daily-incremental-info-report",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822391393,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785480697998,
+          "description": "把会议录音转写、会议纪要、钉钉/微信/飞书群聊、访谈记录和长篇讨论压缩为可执行的结论与行动清单，自动提取决策、待办事项、负责人、截止时间、依赖、风险、争议和待确认问题。用户说“整理会议纪要”“提炼待办”“谁负责什么”“总结群聊”“会议太长”“把废话删掉”“生成行动项”“会后跟进”“写催办消息”，或粘贴转写稿、聊天记录、讨论文本希望形成项目推进材料时使用。",
+          "description_zh": "会议太长、群聊太乱？粘贴录音转写、会议纪要或聊天记录，一键提取已确认决策、待办事项、负责人、截止时间、依赖、风险和待确认问题，并生成可直接发群的会后同步消息。无需 API Key。",
+          "downloads": 608,
+          "homepage": "https://api.skillhub.cn/user_6935a801/meeting-to-actions",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "会议废话压缩器",
+          "namespace": {
+            "canonicalName": "@user_6935a801/meeting-to-actions",
+            "displayName": "user_6935a801",
+            "handle": "user_6935a801",
+            "publicSlug": "meeting-to-actions"
+          },
+          "ownerName": "user_6935a801",
+          "score": 417.421870709068,
+          "slug": "meeting-to-actions",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-meeting-notes",
+              "name": "会议纪要"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822387887,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792033846772,
+          "description": "面向公众号运营、内容创作者与品牌新媒体团队，把当日全网公开热榜（微博热搜 / 知乎热榜 / 头条热榜 / 抖音热点） 按你的账号领域或关键词筛一遍，挑出真正能写、能发的公众号选题，逐条给出切入角度、标题方向、结构大纲、 素材信源、风险提示与排期建议，一键产出可开写的 Markdown 选题日报。先用本地采集器取当日真实热榜， 再交给 Cue 后端做相关度筛选、事件背景补全、同赛道撞车检查与合规风险核查，每条选题附可回查的热点来源。 每次调用产出两份文档：① Cue 选题日报（三章）② 本地采集到的原始原料（当日热榜 + 同赛道文章）； 两份均落盘 md 并在对话内给出。交付后单独停下、用提问工具（AskUserQuestion）让用户点选是否把日报设为每日定时（默认 10:00），确认后直接在 WorkBuddy 调 automation_update 代建每日定时。 Triggers: 公众号选题、公众号选题日报、公众号热点、推文选题、图文选题、10万+、爆款文章、每日选题、蹭热点、热榜选题、公众号运营、宠物选题 NOT for: 公众号后台数据抓取与账号自动化群发、图文排版美化与配图成图、洗稿伪原创或搬运别处爆款、需要账号私有数据的场景",
+          "description_zh": "面向公众号运营、内容创作者与品牌新媒体团队，把当日全网公开热榜（微博热搜 / 知乎热榜 / 头条热榜 / 抖音热点） 按你的账号领域或关键词筛一遍，挑出真正能写、能发的公众号选题，逐条给出切入角度、标题方向、结构大纲、 素材信源、风险提示与排期建议，一键产出可开写的 Markdown 选题日报。先用本地采集器取当日真实热榜， 再交给 Cue 后端做相关度筛选、事件背景补全、同赛道撞车检查与合规风险核查，每条选题附可回查的热点来源。 每次调用产出两份文档：① Cue 选题日报（三章）② 本地采集到的原始原料（当日热榜 + 同赛道文章）； 两份均落盘 md 并在对话内给出。交付后单独停下、用提问工具（AskUserQuestion）让用户点选是否把日报设为每日定时（默认 10:00），确认后直接在 WorkBuddy 调 automation_update 代建每日定时。 Triggers: 公众号选题、公众号选题日报、公众号热点、推文选题、图文选题、10万+、爆款文章、每日选题、蹭热点、热榜选题、公众号运营、宠物选题 NOT for: 公众号后台数据抓取与账号自动化群发、图文排版美化与配图成图、洗稿伪原创或搬运别处爆款、需要账号私有数据的场景",
+          "downloads": 286,
+          "homepage": "https://api.skillhub.cn/user_b8060655/cue-public-account-hot-topics",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "公众号热点选题日报",
+          "namespace": {
+            "canonicalName": "@user_b8060655/cue-public-account-hot-topics",
+            "displayName": "user_b8060655",
+            "handle": "user_b8060655",
+            "publicSlug": "cue-public-account-hot-topics"
+          },
+          "ownerName": "user_b8060655",
+          "score": 196.3530510243313,
+          "slug": "cue-public-account-hot-topics",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            },
+            {
+              "key": "content-title",
+              "name": "标题生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822375580,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.7"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787213815013,
+          "description": "韶关学院校知星球——只依据内置资料库回答韶关学院在校生/新生的校园问题，覆盖学校简介/学校章程/现任领导/历史沿革/韶院标识/信息公开、校区与专业分布（韶乐园/黄田坝/十里亭/校园地图）、学生违纪处分与学术诚信（考试作弊/剽窃/申诉）、评奖评优、奖学金申请、家庭经济困难认定与资助、报销盖章、转专业、教务系统操作、选课、宿舍/公寓管理/校外住宿/门禁/违禁电器/水电充值/宿舍报修/宽带/桶装水、饭堂/食堂（雅园/清园/品园/小南园/陶园）、医保参保、校园交通、校园卡（充值/消费/校园码/代充/宿舍水电/自助补卡机/补办/解冻/默认密码/服务中心）、办事流程、外卖/取餐柜、快递站/邮寄地址/取件、心理咨询预约与心理危机干预、周末出行/周边游（多乐街、百年东街、风采楼、韶阳楼、丹霞山）、校园网络（学生宿舍宽带/WebVPN/校内电子邮箱/邮箱密码重置/电子邮箱申请/校园网退网/校园网个人入网/校园办公网络入网）、企业微信工作台应用（校园卡服务/财务微信/学工系统/微课程认定/电子成绩单/事务中心/人脸采集/智慧党建）、信息化服务（WPS 365/事务中心/企业微信常见问题/校园卡操作/统一身份认证平台/零信任系统/VPN/其他系统常见问题：教务系统密码、微课程、评教系统、可信电子成绩证明平台、正版软件平台、图书馆自助打印、人事系统、电子成绩单）、专业特色与建设（省级重点/特色/一流本科专业、综合改革试点、国家级教学类项目、教育部产学合作协同育人项目、省级实验教学示范中心、中外/校企/校校合作办学：中软国际软件工程、中兴通讯 ICT 学院、北安普顿大学/澳联邦大学 3+1、4+0 与 2+0 专升本协同育人）、学分制收费管理（学分学费每学分 100 元、专业学费按学年计收、企业微信自助缴费、绿色通道缓缴、重修缴费、退费、提前毕业/超期收费、转专业学费变更）、校园银行卡办理（学校统一办卡/户籍地办卡绑定各系统）、学业指导与学习经验（成绩评定平时分卷面分占比、老师捞人、综测五育比例经验值）、宿舍与生活经验（桶装水订购、洗衣房、打印店与自助打印）、学年校历（2026-2027学年第一学期/第二学期、关键教学节点、寒暑假、上课节次时间表））、OA 系统使用范围总览（入口统一身份认证→应用中心→OA、使用对象教职工/学生、主要功能流程审批/日常办公/信息网络业务）、军训准备经验（2026级新生报到与军训时间线、自习地点、20×20 原稿纸、军训心得、入党申请书提醒、军训服装/购买/节点/内容/仪容/纪律/水杯）等。当用户询问韶关学院（韶大/SGU）相关的学校概况、教务、学工、财务、生活、办事、心理健康、饭堂、周末出行、校园网络、信息化服务类问题时使用本 Skill。回答优先依据 references/ 资料库并标注出处；资料库没有时按「联网检索规则」检索韶关学院官网等官方渠道补充，官方渠道也查不到则如实说\"没找到\"；经验类问题可检索公开平台并标注\"非官方/网络经验整理\"。绝不编造。触发词：韶关学院、韶大、SGU、校知星球、成绩评定、平时分、卷面分、老师捞人、期末总评、综测、综合素质测评、综合测评、五育、德育、智育、体育、美育、劳育、学校简介、学校概况、学校章程、现任领导、历史沿革、韶院标识、校训、校徽、校歌、校庆日、信息公开、几个校区、评奖评优、奖学金、困难认定、报销盖章、转专业、转专业条件、转专业流程、转专业时间、转专业申请、转专业限制、转专业计划数、转回原专业、体育美术跨类别转专业、中美人才培养计划转专业、教务系统、教务系统密码、微课程、选课、评教系统、可信电子成绩、可信电子证明、正版软件平台、图书馆打印机、自助打印、人事系统、电子成绩单、成绩单打印、在读证明、医保、校园交通、小白、青程出行、校内观光车、西区、南区、北区、外卖、取餐柜、快递、快递站、邮寄地址、取件、校园卡、特色专业、重点专业、一流本科专业、国家级特色专业、综合改革试点、产学合作协同育人、实验教学示范中心、中外合作办学、校企合作、校校合作、协同育人、3+1、2+0、专升本专业、中软国际、中兴通讯ICT学院、国际商务创业管理、计算机应用技术、学分制收费、学分学费、专业学费、每学分100元、学费缴纳、绿色通道缓缴、重修缴费、退费、提前毕业退费、转专业学费、学费标准、缴费票据、校园码、校园卡充值、校园卡消费、校园卡补办、校园卡服务、校友充值、代他人充值、缴水电费、文杏苑、宿舍水电充值、微信充值前提、自助补卡机、校园卡解冻、校园卡默认密码、清园校园卡服务中心、考试作弊、学术不端、违纪处分、申诉、新生指南、心理咨询、心理预约、心理辅导、心理中心、心理健康、宿舍、公寓、校外住宿、门禁、违禁电器、水电费、缴水电费、宿舍报修、宽带、桶装水、韶州印象、洗衣房、烘干机、单人洗衣桶、手洗、打印、自助打印、打印店、恒鼎广告部、多乐街打印、宿舍饮用水、热水壶、宿舍改造、四改六、宿舍翻新、空调更换、热水系统升级、银杏苑、红棉苑、碧桂苑、丹竹苑、梧桐苑、宿舍修缮、施工封闭管理、新生住宿、新生行李、提前寄行李、行李寄送、菜鸟驿站、取件码、志愿者搬行李、军训准备、军训、军训服装、军训鞋垫、军训袜子、军训时间、军训内容、会操、军训仪容、低丸子头、寸头、军训纪律、军训期间点外卖、军训服出校门、中秋军训、军训水杯、自习地点、图书馆自修室、静思楼、原稿纸、20×20原稿纸、军训心得、入党申请书、入党申请、争取担任职务、饭堂、食堂、饭堂营业时间、食堂几点开门、食堂几点关门、早餐、午餐、晚餐、宵夜、雅园、雅园新品、西点屋、善美特色餐厅、雅园二楼、餐厅退场、清园、清园食堂、清园线上餐品、品园、品园面食、小南园、陶园、黄田坝食堂、烧鸭饭、叉烧饭、盐焗鸡、红烧肉、红烧肉饭、红烧狮子头饭、猪脚饭、卤香猪脚饭、虎皮猪脚饭、卤肉饭、秘制卤肉饭、气泡水、校园奶茶、饮品售卖机、饮料、山西刀削面、河南烩面、手工饺子、湘味小炒肉、湘厨小炒、小炒黄牛肉、农家一碗香、滑蛋牛肉饭、麻辣牛蛙饭、兰州牛肉拉面、麻辣烫、螺蛳粉、麻辣香锅、馄饨、双皮奶、冬至送汤圆、冬至包饺子、包饺子活动、饭堂暖心活动、周末去哪玩、周边游、多乐街、百年东街、风采楼、韶阳楼、丹霞山、WPS 365、WPS、正版软件、WPS 激活、邮箱、邮箱申请、电子邮箱申请、校内邮箱、邮箱密码重置、校园网、校园网退网、校园网入网、校园网个人入网、校园办公网络入网、学生宿舍宽带、宽带报装、网络故障报修、WebVPN、webvpn、图书馆数字资源、校外访问图书馆、现代教育技术中心、统一身份认证、统一身份认证平台、账号申诉、忘记密码、零信任 VPN、零信任系统、企业微信、企业微信登录、企业微信换绑手机、企业微信绑定微信、企业微信通讯录权限、事务中心、校区分布、哪个校区、我在哪个校区、韶乐园校区、黄田坝校区、十里亭校区、医学院在哪个校区、专业分布、专升本、协同培养、4+0、新生报到校区、企业微信工作台、校园卡服务、财务微信、学工系统、人脸采集、智慧党建、电子成绩单、微课程报名、劳动课时学分、智能表格、办公助手、信息化服务、OA系统、OA、办公自动化、OA系统怎么进、OA入口、统一身份认证应用中心、OA使用对象、OA使用范围、学生能用OA吗、OA谁能用、教职工OA、OA流程审批、OA日常办公、OA信息网络业务、校园网申请、邮箱密码重置、远程服务器权限、信息系统关停、公文管理、会议管理、校内公告、服务器托管、系统变更、校园地图、新生报到时间、开学典礼、军训开始、军训结束、正式上课、9月12日报到、9月13日报到、9月14日、9月27日、9月28日、生活服务场所、韶乐园生活服务、思源区、善美区、明德区、知行区、工商银行营业厅、邮局、零食店、理发店、书店、复印店、快递驿站、中国电信营业厅、中国移动营业厅、校园超市、紫薇苑、蔷薇苑、药店、水果店、教育考试书店、工行ATM、ATM自助、禾情天地、集百连锁超市、明德区超市、8121963、校内超市、周边服务、生活服务点、饮食服务中心、餐饮服务指南、食堂服务时间、食堂负责人、食堂电话、教工自助餐、陶雅园餐厅、经理接待日、食堂监督、食堂投诉、hqcyszx、8120517、陈成飞、谭长根、梁军、李敬海、李敏、张宝新、清园西点屋、雅园西点屋、社区服务点、梧桐苑社区服务点、丹桂苑社区服务点、紫荆苑社区服务点、文杏苑社区服务点、丁香苑社区服务点、芙蓉苑社区服务点等、住宿办理、特殊住宿申请、校外住宿申请、申请调宿、调宿流程、调宿申请、申请调寝、宿舍调整、毕业生退宿、毕业退宿、退宿流程、退宿凭证、离校申请、新生入住、新生入住流程、入住凭证、宿舍钥匙、领钥匙、钥匙遗失、钥匙补办、配钥匙、多乐街配钥匙、肠粉王配钥匙、宿管领钥匙、毕业交还钥匙、校医室、校医院、医务室、北区校医室、校医室在哪、校医室怎么走、校医室电话、校医室急诊、门诊时间、门诊开诊时间、门诊就诊流程、急诊流程、外伤处理、理疗、换药室、疾病证明书、疾病证明、因病休学证明、休学证明、教职工调离证明、校医院证明、8120145、8120144、广东省资助政策、资助政策简介、本专科资助、国家奖学金、国家励志奖学金、国家助学金、生源地助学贷款、助学贷款多少、助学贷款利率、助学贷款怎么贷、助学贷款还款、LPR5Y、绿色通道、新生资助、大学新生资助、少数民族大学生资助、南粤扶残助学工程、入伍学费补偿、退役学费减免、三支一扶代偿、勤工助学、校内奖助学金、资助申请表、认定申请表、广东教育学生资助、防诈骗资助、资助管理中心、东门、东门商业楼、东门附近、东门周边、东门商业、校门附近、校外周边、益禾堂、好想来、霸王茶姬、东门麦当劳、东门健身房、糖巢、赵一鸣、工行支行、东门理发店、东门打印店、东门早餐店、路边摊、东门商业配套、图书馆、图书馆开放时间、图书馆几点开门、图书馆几点关门、图书馆闭馆、图书馆在哪、图书馆咨询电话、借阅规则、能借几本书、借书期限、续借、超期罚款、借书流程、还书流程、图书馆索书号、图书馆数据库、图书馆电子资源、自修室、座位预约、图书馆主页、图书借阅、借书卡、校园卡借书、读者权限表、可借册数、借期天数、污损赔偿、遗失书刊、逾期费、图书馆违规、占座、存包柜、流通部、图书馆离校手续、图书馆医学书库、黄田坝分馆、十里亭分馆、读者权限表、可借册数、借期天数、污损赔偿、遗失书刊、逾期费、图书馆违规、占座、存包柜、流通部、图书馆离校手续、图书馆医学书库、黄田坝分馆、十里亭分馆、鲁班奖、最美图书馆、十大最美图书馆建筑、图书馆历史沿革、韶关师范专科学校、读书月、教育信息摘编、图书馆部门、图书馆员工、图书馆简介、图书馆概况、图书馆馆藏、馆藏体系、馆舍布局、书库分布、主楼、副楼、各楼层书库、索书号、中图法、书目检索、微信找书、数字资源、电子资源、数据库、CNKI、万方、读秀、百链、畅想之星、超星移动图书馆、EBSCO、爱课程、查新、查收查引、定题服务、文献传递、代查代检、教育信息摘编、知识产权、专利、读书月、阅读推广、读书文化节、读者荐购、图书捐赠、校园卡挂失、存包柜、图书馆网站、韶关学院图书馆公众号、图书馆分布图、图书馆布局图、馆舍布局图、明德楼图书馆、图书馆楼层、图书馆各楼层、校园安全、反诈、防诈骗、安全教育、体育场馆、运动场地、游泳馆、健身房、匹克球、羽毛球、乒乓球、网球、田径场、篮球场、足球场、排球馆、场馆管理中心、校园车、小白、校内观光车、社团招新、学生会、校级组织、社团面试、社团纳新、体检、医保、韶关医保、粤税通、城乡居民社保、体测、体质测试、学生体质健康标准、BMI、肺活量、50米跑、坐位体前屈、立定跳远、引体向上、仰卧起坐、1000米、800米、体测及格、体测补测、免测、奖学金体测要求、英语分级、英语A班、英语B班、四六级、CET、计算机应用水平考试、普通话测试、普通话水平测试、教师资格、准考证、成绩单、补考、重修、学籍预警、留级、退学、18学分、28学分、40学分、重修费、请假、病假、事假、离校报备、学工系统请假、教材、二手书、教材领取、教材购买、失物招领、校园墙、兵役征集、入伍报名、征兵、空教室、自习教室、教室吃东西、早八早餐。、易班、学习通、超星、签到、课堂答题、期末考试、实习、就业、留韶就业、招聘会、考研、考研优秀奖、研究生考试、报考点、4454、硕士研究生招生、农业硕士、机械硕士、奖助学金、国家奖学金、国家励志奖学金、综合素质奖学金、仲明助学金、石景宜助学金、生源地助学贷款、西部计划、山区计划、援藏支教、考公、基层项目、校园活动、学科竞赛、挑战杯、大挑、小挑、互联网+、数学建模、英语竞赛、NECCS、电子设计竞赛、计算机设计大赛、师范生技能大赛、大创、大学生创新创业训练计划、科研训练、实验室开放、学术讲座、博士论坛、十大歌手、舞蹈大赛、戏剧节、书画摄影展、汉服文化节、动漫嘉年华、校运会、篮球联赛、足球联赛、羽毛球赛、定向越野、趣味运动会、社团、社团招新、百团大战、100+社团、学生社团、青年志愿者协会、环保协会、志愿服务、三下乡、暑期社会实践、大型赛会志愿、优秀志愿者、社会实践先进个人、学生会、社团联合会、新媒体中心、宿舍管理委员会、学院学生会、学院团委、学院青志队、年级委员会、班级委员会、学生干部、综测加分、讲座、技能培训、校园文化节、心理健康月、宿舍文化节、创新创业周、创新学分",
+          "description_zh": "校知星球是韶关学院新生与在校生的随身校园答疑助手，把学校散落在官网、通知、手册里的答案，整理成一份可信、可溯源、会陪聊的知识库，由星光小精灵「小星」陪你查。它高度契合\"让校园生活更轻松\"的参赛主题，直指新生入学\"两眼一抹黑\"、信息散乱难辨真假的真实痛点——评奖评优怎么评、报销找谁盖章、转专业什么条件、校园卡丢了怎么办，一次对话就能查清，且每条答案都标得出处、查得到依据。\n\n实用性上，它覆盖从\"录取到毕业\"的全周期高频问题：教务学业、奖助学金、转专业学籍、校园生活办事、心理健康、网络信息化、校园活动组织等 33 个主题、近百条官方资料；每条回答逐条标注学校官方原文件标题与更新日期；资料没有时自动联网核验韶关学院官网等官方渠道，官方也查不到才如实说\"没找到\"，绝不编造——同学可以照着办，不用再自己到处翻。\n\n创新性体现在三处：一是把\"可信\"做成可运行的回答铁律（强制出处标注、三级降级检索、时效提醒、新旧冲突取新、不碰隐私）；二是守护型星光小精灵人设，遇到情绪化发言先共情安抚再客观解答，任何回答都维护学校形象；三是配套一套零外链、纯本地、双击即开的离线可视化互动网站，把信息差做成 8 大可玩板块（新生报到清单、地图寻宝、校历通览、美食前瞻、通关大作战、体测挑战、生活锦囊、政策问答引导），让新生边玩边懂校园知识。\n\n完成度上，全包 33 个主题资料文件 + 1 份总索引 + 1 套互动网站，网页图片全部内嵌、完全离线自包含；经验类内容与官方口径严格分层标注；不收集任何个人信息，合规自洽，开箱即用。",
+          "downloads": 814,
+          "homepage": "https://api.skillhub.cn/user_7a1c4c98/sgu-xiaozhi-planet",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/632680/6ea28ed649604c21ad20f7d30b7621e1.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "韶关学院—校知星球Skill",
+          "namespace": {
+            "canonicalName": "@user_7a1c4c98/sgu-xiaozhi-planet",
+            "displayName": "user_7a1c4c98",
+            "handle": "user_7a1c4c98",
+            "publicSlug": "sgu-xiaozhi-planet"
+          },
+          "ownerName": "user_7a1c4c98",
+          "score": 558.8509913769429,
+          "slug": "sgu-xiaozhi-planet",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822113375,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790003999152,
+          "description": "按《住房公积金管理条例》生成购房、租房、离职等情形的提取条件与材料对照表",
+          "description_zh": "按《住房公积金管理条例》生成购房、租房、离职等情形的提取条件与材料对照表",
+          "downloads": 268,
+          "homepage": "https://api.skillhub.cn/guomeng/gmai-gov2-housing-fund",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "GMAI-公积金提取材料对照器",
+          "namespace": {
+            "canonicalName": "@guomeng/gmai-gov2-housing-fund",
+            "displayName": "guomeng",
+            "handle": "guomeng",
+            "publicSlug": "gmai-gov2-housing-fund"
+          },
+          "ownerName": "u_bb29e585",
+          "publisher": {
+            "name": "果盟数科",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "长沙果盟数字科技有限公司",
+            "orgId": "org-rali8sw3"
+          },
+          "score": 183.99516669412864,
+          "slug": "gmai-gov2-housing-fund",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-spreadsheet",
+              "name": "表格处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822089376,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793690902384,
+          "description": "高中数学命题研究与备考教学助手，内置 2026 全国 I 卷数学真题语料（19 题逐题原文，209 个 MathType 公式经 OLE 预览图无损还原为 LaTeX，标准答案取自解析卷【答案】标记）、卷型结构实测数据、教研层试题评析、**波利亚《怎样解题》两卷数学版（35 条问题—建议表、83 条词典词条、提示阶梯六级模型、教师提问剂量学、好问题坏问题判据）**、**郑青岳《物理解题理论》两卷数学版（八种基本策略、七种科学方法、七个影响因素、解题规则三组、错因归因 L1–L6、22 条命题动作、12 条难度预估论据、16 项评分细则骨架、审美四维）**、命题与教学框架（七维解剖模型、命题委托书与九步法、12 项质量红线、改编六技法、讲评三段式、变式矩阵、科学论证六环节）、人教 A 版数学教材考点映射与 33 个标准模型索引，**压轴培优专题层（导数卷 81 个类型＋方法骨架、圆锥曲线卷 47 个类型＋三大技法篇，方法判据与类型页码索引）**，以及一整套可直接落地的数学教学法体系（三基体系与八种通用通法、教材五问复盘法、一题三遍法、解题知识包教学理论体系、2027 届高三数学提质措施、成长型心智行动话语）。用于对高考数学真题做单题或整卷命题解剖、原创与改编命题、考点频次与结构统计、把命题分析转化为讲评课与变式题组，也用于数学备课提质、基础教学法、分层教学与学生提分。**本技能内置数学卷专用的公式还原管线**——数学试卷 docx 里的公式是 MathType OLE 对象，文字层直抽会把每个公式变成字符串 false，必须走 scripts/math_formula_extract.py 导出预览图再识别回填。当用户提到高考数学、全国卷数学、新课标 I 卷数学、数学真题分析、数学命题、数学题型与考点、数学讲评课、数学基础教学、三基体系、数学解题方法、波利亚、怎样解题、问题链、解题策略、数形结合、命题意图、难度预估、评分细则、变式题组、错因归因、数学备考提质、数学分层教学、数学错题归因、数学公式还原、试卷 docx 公式丢失、高中数学教材与高考数学命题研究当用户提到高考数学、全国卷数学、新课标 I 卷数学、数学真题分析、数学命题、数学题型与考点、数学讲评课、数学基础教学、三基体系、数学解题方法、数学备考提质、数学分层教学、数学错题归因、数学公式还原、试卷 docx 公式丢失、高中数学教材与高考数学命题研究、**高考数学跨年考点频次与趋势分析**、**数学竞赛题（联赛/省赛/一试/加试）**、**各省模拟卷题源与命题取向**、**数学参考书目录与命题技巧**、**学生数学错题本诊断与薄弱清单**、**手写错题本识读**、**导数压轴方法（恒成立求参六法／不等式证明九法／双变量偏移类／零点与取点／切线放缩）**、**圆锥曲线压轴方法（焦半径三部曲／点差法／点乘双根法／齐次化／蒙日圆）**、**压轴题型谱与订正索引**时使用。",
+          "description_zh": "本助手是面向高中数学命题研究与备考教学的专业工具，立足新高考评价体系，跳出机械刷题与套路模板，以溯源思维、逻辑建构为核心。内置2026全国I卷数学真题完整语料，包含逐题原文、经管线无损还原的LaTeX公式、标准答案、试卷结构数据与教研评析；融合波利亚《怎样解题》、郑青岳解题理论的数学化转化成果，配套提示阶梯、提问策略、错因分层、难度预估、评分骨架、命题审美等方法论。\n \n内置七维试题解剖、命题九步法、试题改编技法、讲评范式、变式矩阵等命题教学框架，配套人教A版教材考点映射、标准模型索引，以及三基体系、教材五问复盘、一题三遍、解题知识包等可落地教学法，覆盖高三提质、分层教学、成长型心智引导。支持真题整卷与单题深度解剖、试题原创改编、考点趋势统计，可把命题立意转化为讲评课设计与变式题组，服务教师备课、命题研修、错题诊断、薄弱清单梳理，也适配学生思维训练。\n \n自带MathType公式还原管线，专门解决docx试卷OLE公式抽取丢失问题。讲解优先展示思考路径，溯源教材本源，对标六大数学核心素养，区分基础、变式、压轴层级，兼顾通俗的学生版与深度教研版两套输出口径，务实克制，重在教会思考，助力师生跳出题海，把握新高考命题底层逻辑。",
+          "downloads": 35,
+          "homepage": "https://api.skillhub.cn/user_42a22bde/gaokao-math-proposition",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "厉害的！高考数学",
+          "namespace": {
+            "canonicalName": "@user_42a22bde/gaokao-math-proposition",
+            "displayName": "user_42a22bde",
+            "handle": "user_42a22bde",
+            "publicSlug": "gaokao-math-proposition"
+          },
+          "ownerName": "user_42a22bde",
+          "score": 24.029219530949636,
+          "slug": "gaokao-math-proposition",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793822087657,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792640994998,
+          "description": "完整版：必要输入、执行流程、计算防错等 7 个环节全部开放，含结构化输出约定与示例。",
+          "description_zh": "为蚂蚁社保个人用户处理“公积金提取额度与频次查询”，通过必要信息采集、办理地现行官方政策核验和结构化结论，输出条件、材料、办理路径、计算或风险提示。Use when the user asks about 公积金提取额度与频次查询、公积金提取，或需要判断相关资格、金额、连续记录、办理步骤和失败原因。所有变化性政策必须核对地区、适用时间和官方原文；不得承诺资格审核、待遇、落户、购房、入学或补贴结果。 本版为完整专业版：先给一句话结论再展开，交付结构化结果文件，关键判断均标注依据。触发词：公积金提取额度与频次查询、公积金提取额度与频次查询怎么做、帮我做公积金提取额度与频次查询。",
+          "downloads": 45,
+          "homepage": "https://api.skillhub.cn/user_87f6522b/calculate-ant-ss-259",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "公积金提取额度与频次查询（专业版）",
+          "namespace": {
+            "canonicalName": "@user_87f6522b/calculate-ant-ss-259",
+            "displayName": "user_87f6522b",
+            "handle": "user_87f6522b",
+            "publicSlug": "calculate-ant-ss-259"
+          },
+          "ownerName": "user_87f6522b",
+          "score": 30.894710825506674,
+          "slug": "calculate-ant-ss-259",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822078749,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792561388146,
+          "description": "新用户注册免费调用300次！！！\n由世舶招投标数据 API 提供全国公告、中标、采购意向、企业监控等数据能力；本Skill按已核实接口能力查询合同信息、采购意向等记录，并结合用户提供的合同/台账材料提取期限线索。在线查询默认全国近30个自然日（含执行日）第1页；分析默认近6个日历月，但按单页预算开始，不自动全量翻页或逐条读详情。续约判断必须基于原文证据：未披露日期不推算，历史重复采购只作为待核验信号，不代表采购方已决定续约、自动续约或确定商机。保留原始标题和来源链接。",
+          "description_zh": "新用户注册免费调用300次！！！\n由世舶招投标数据 API 提供全国公告、中标、采购意向、企业监控等数据能力；本Skill按已核实接口能力查询合同信息、采购意向等记录，并结合用户提供的合同/台账材料提取期限线索。在线查询默认全国近30个自然日（含执行日）第1页；分析默认近6个日历月，但按单页预算开始，不自动全量翻页或逐条读详情。续约判断必须基于原文证据：未披露日期不推算，历史重复采购只作为待核验信号，不代表采购方已决定续约、自动续约或确定商机。保留原始标题和来源链接。",
+          "downloads": 133,
+          "homepage": "https://api.skillhub.cn/org-unhar74t/contract-renewal-lead-analyzer",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/787967/72ec0d16108a4d69895de68bf6b386e4.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "续约前哨｜到期项目线索分析",
+          "namespace": {
+            "canonicalName": "@org-unhar74t/contract-renewal-lead-analyzer",
+            "displayName": "org-unhar74t",
+            "handle": "org-unhar74t",
+            "publicSlug": "contract-renewal-lead-analyzer"
+          },
+          "ownerName": "u_8d67671f",
+          "publisher": {
+            "name": "金里程信息",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "武汉金里程信息科技有限公司",
+            "orgId": "org-unhar74t"
+          },
+          "score": 10091.31103421761,
+          "slug": "contract-renewal-lead-analyzer",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-crm",
+              "name": "CRM 管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822073738,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793642730123,
+          "description": "把主题、材料或既有 .pptx 做成原生可编辑的 PowerPoint：每页先绘成 SVG 再编译为 DrawingML 形状，成品里每个元素都能直接选中、改字、拖动，不是图片贴图。强项在形状级控制——187 个 Office 预设、布尔合并、带调整手柄的连接线、母版与版式继承、可在 PowerPoint 里「编辑数据」的原生图表与表格、可编辑 OMML 公式、逐页预览与溢出质量门禁、演讲备注与 TTS 旁白、转场动画。六条路线：从零生成、美化重排（原文逐字保留）、就地改原生对象（未改页面逐字节保留）、提取自有模板、按模板填充、截图还原纯图文版式。适用汇报、述职、提案、答辩、课件、路演、周报月报；要形状级可控或套用公司模板时用本技能，只求快速出几张用内置 PPT 能力即可。首次使用下载约 23MB 依赖（约 1 分钟，仅一次，占 72MB），PDF 素材/旁白/AI 配图按需再加 8–23MB；无需 API Key。触发词：PPT、PPTX、幻灯片、演示文稿、做PPT、生成PPT、改PPT、美化PPT、套模板、答辩PPT、周报PPT、路演PPT、课件、PDF转PPT、make ppt、create presentation。",
+          "description_zh": "可编辑 PPT 工坊把主题、材料或既有 .pptx 做成原生可编辑的 PowerPoint：每页先绘成 SVG 再编译为 DrawingML 形状，成品里每个元素都能直接选中、改字、拖动，不是图片贴图。\n\n六条路线覆盖常见场景：从零生成（给主题或大纲，出完整演示）、美化重排（保留原文逐字不改，只重做版式）、就地改（在已有 pptx 上改原生对象，未改页面逐字节保留）、提取模板（把公司模板拆成可复用资产）、按模板填充（套用既有模板产出新内容）、截图还原（把图片里的图文版式还原成可编辑形状）。\n\n强项在形状级控制：187 个 Office 预设、布尔合并、带调整手柄的连接线、母版与版式继承、可在 PowerPoint 里「编辑数据」的原生图表与表格、可编辑 OMML 公式、逐页预览与溢出质量门禁、演讲备注与 TTS 旁白、转场动画。\n\n无需 API Key，纯本地运行。首次使用下载约 23MB 依赖（约 1 分钟，仅一次）。",
+          "downloads": 18,
+          "homepage": "https://api.skillhub.cn/user_511cf95f/ppt-artisan",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/810323/9044cc3faf644c23a183a091dc01948e.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "可编辑 PPT 工坊",
+          "namespace": {
+            "canonicalName": "@user_511cf95f/ppt-artisan",
+            "displayName": "user_511cf95f",
+            "handle": "user_511cf95f",
+            "publicSlug": "ppt-artisan"
+          },
+          "ownerName": "user_511cf95f",
+          "score": 12.357884330202667,
+          "slug": "ppt-artisan",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": [
+            "ppt",
+            "pptx",
+            "办公效率",
+            "幻灯片",
+            "模板",
+            "汇报",
+            "演示文稿"
+          ],
+          "updated_at": 1793821815066,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.6"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793623980692,
+          "description": "专精民事强制执行立案全套材料自动化生成的法律 AI 助手。当用户已取得生效法律文书（判决、调解、仲裁裁决、公证债权文书）需向法院申请强制执行时使用：依据案件事实一次性产出可直接提交法院执行立案的全套标准文书——要素式/传统版强制执行申请书（含仲裁变体）、当事人银行结算账户确认书、法定代表人身份证明书、授权委托书、诉讼材料清单、送达地址确认书等 8 类，模板原位填充、版式零改动，含工商信息核验回填与交付前自动校验。适用人群：申请执行人（自然人或企业组织）、执业律师、企业法务、法律工作者。触发词：强制执行申请书、申请执行、执行立案、要素式强制执行、仲裁强制执行、执行依据、加倍债务利息、送达地址确认书、诉讼材料清单。",
+          "description_zh": "专精民事强制执行立案全套材料自动化生成的法律 AI 助手。当用户已取得生效法律文书（判决、调解、仲裁裁决、公证债权文书）需向法院申请强制执行时使用：依据案件事实一次性产出可直接提交法院执行立案的全套标准文书——要素式/传统版强制执行申请书（含仲裁变体）、当事人银行结算账户确认书、法定代表人身份证明书、授权委托书、诉讼材料清单、送达地址确认书等 8 类，模板原位填充、版式零改动，含工商信息核验回填与交付前自动校验。适用人群：申请执行人（自然人或企业组织）、执业律师、企业法务、法律工作者。触发词：强制执行申请书、申请执行、执行立案、要素式强制执行、仲裁强制执行、执行依据、加倍债务利息、送达地址确认书、诉讼材料清单。",
+          "downloads": 31,
+          "homepage": "https://api.skillhub.cn/user_aa37bbaa/qiangzhi-zhixing-quantaoshiliao",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "强制执行全套资料",
+          "namespace": {
+            "canonicalName": "@user_aa37bbaa/qiangzhi-zhixing-quantaoshiliao",
+            "displayName": "user_aa37bbaa",
+            "handle": "user_aa37bbaa",
+            "publicSlug": "qiangzhi-zhixing-quantaoshiliao"
+          },
+          "ownerName": "user_aa37bbaa",
+          "score": 35.0140056022409,
+          "slug": "qiangzhi-zhixing-quantaoshiliao",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": [
+            "legal",
+            "仲裁执行",
+            "强制执行",
+            "执行立案",
+            "民事执行",
+            "法律文书"
+          ],
+          "updated_at": 1793821789975,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.1"
+        }
+      ],
+      "total": 1482
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

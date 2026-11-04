@@ -40,6 +40,10 @@ for path, item in provider.items():
     assert len(members[path]) == item["size"], path
 skills = [p for p in members if PurePosixPath(p).name.lower() == "skill.md"]
 assert skills, "Package does not contain an existing SKILL.md"
+if "_meta.json" in members:
+    package_meta = json.loads(members["_meta.json"])
+    if package_meta.get("version") is not None:
+        assert str(package_meta["version"]) == source["version"], "Package version differs from requested published version"
 if source["license_evidence"] == "source-package-license-or-frontmatter":
     evidence = collect.urllib.parse.parse_qs(collect.urllib.parse.urlsplit(source["license_evidence_url"]).query)["path"][0]
     scope = PurePosixPath(evidence).parent
@@ -50,6 +54,8 @@ if source["license_evidence"] == "source-package-license-or-frontmatter":
     if PurePosixPath(evidence).name.lower() == "skill.md":
         assert len(skills) == 1, "Single-Skill declaration cannot cover a multi-Skill package"
 version = source["version"] + "@sha256:" + digest
+collect.safe_path(source["repository"])
+assert len(collect.safe_path(source["version"]).parts) == 1
 unit = collect.OUT / "sources" / source["repository"] / (source["version"] + "-" + digest[:12])
 unit.mkdir(parents=True, exist_ok=True)
 package = unit / "ORIGINAL-PACKAGE.zip"

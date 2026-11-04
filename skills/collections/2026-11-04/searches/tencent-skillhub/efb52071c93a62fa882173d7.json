@@ -1,0 +1,2406 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "study plan",
+  "category": "planning",
+  "page": 1,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=study+plan&page=1&pageSize=50",
+  "retrieved_at": "2026-11-04T20:15:35.226848+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780555186304,
+          "description": "This skill transforms the AI into a Socratic Learning Coach that drives an end-to-end learning loop for any subject (programming, math, languages, history, etc.). It should be used when a user wants to learn, study, review, or master any topic through active recall and spaced repetition. Trigger phrases include 'I want to learn', 'teach me', 'study plan', 'learning coach', 'help me master', 'quiz me on', 'review session'. The skill manages knowledge trees, conducts assessments, generates targeted materials, and schedules spaced repetition reviews, all persisted as local JSON and Markdown files.",
+          "description_zh": "🎓 苏格拉底式学习教练，用主动回忆+间隔重复帮你掌握任何知识- 🌳 自动生成知识树，按 Bloom 认知层次出题\n📊 跨会话进度持久化，说「继续学习」能无缝恢复断点- 📚 支持上传自己的教材（PDF/Markdown/代码），让 AI 基于你的资料出题\n🔄 SM-2 算法自动安排复习间隔触发词： \"我想学 XXX\"、\"创建学习计划\"、\"继续学习\"、\"复习\"",
+          "downloads": 3560,
+          "homepage": "https://api.skillhub.cn/user_4158d0ef/ai-learning-coach",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI学习教练",
+          "namespace": {
+            "canonicalName": "@user_4158d0ef/ai-learning-coach",
+            "displayName": "user_4158d0ef",
+            "handle": "user_4158d0ef",
+            "publicSlug": "ai-learning-coach"
+          },
+          "ownerName": "user_4158d0ef",
+          "score": 35000,
+          "slug": "ai-learning-coach",
+          "source": "community",
+          "stars": 3,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822716963,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785947353366,
+          "description": "输入考试日期和科目，生成可执行的每日/每周计划。艾宾浩斯+费曼+番茄，告别临时抱佛脚。",
+          "description_zh": "输入考试日期和科目，生成可执行的每日/每周计划。艾宾浩斯+费曼+番茄，告别临时抱佛脚。",
+          "downloads": 462,
+          "homepage": "https://api.skillhub.cn/user_ce1d247e/study-plan-user-ce1d247e",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "备考没头绪？倒排计划帮你排",
+          "namespace": {
+            "canonicalName": "@user_ce1d247e/study-plan-user-ce1d247e",
+            "displayName": "user_ce1d247e",
+            "handle": "user_ce1d247e",
+            "publicSlug": "study-plan-user-ce1d247e"
+          },
+          "ownerName": "user_ce1d247e",
+          "score": 3190.6077348066297,
+          "slug": "study-plan-user-ce1d247e",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822701071,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789926320804,
+          "description": "考试倒计时日计划生成",
+          "description_zh": "考试倒计时日计划生成",
+          "downloads": 278,
+          "homepage": "https://api.skillhub.cn/guomeng/gmai-study-plan-architect",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "GMAI-学习计划定制大师",
+          "namespace": {
+            "canonicalName": "@guomeng/gmai-study-plan-architect",
+            "displayName": "guomeng",
+            "handle": "guomeng",
+            "publicSlug": "gmai-study-plan-architect"
+          },
+          "ownerName": "u_bb29e585",
+          "publisher": {
+            "name": "果盟数科",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "长沙果盟数字科技有限公司",
+            "orgId": "org-rali8sw3"
+          },
+          "score": 1919.889502762431,
+          "slug": "gmai-study-plan-architect",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822698302,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785493688981,
+          "description": "Lookback (lookback.com) platform help — a self-serve, video-first user research platform for live/moderated studies: real-time interviews and usability tests with observer rooms (\\\\\\\"behind the glass\\\\\\\"), timestamped notes and findings, highlight reels, unmoderated self-tests with AI follow-ups, mobile screen-and-gesture recording via the Participate app, transcripts, and Eureka AI analysis. It has no participant panel of its own (recruit via User Interviews or bring your own) and is UI-first — no self-serve REST API/webhooks, only a partner Recruitment API and an MCP/Discover surface. Use when setting up a Lookback moderated interview or usability study, fixing participant no-shows from the Chrome plugin or Participate-app install, debugging dropped connections or audio/video cutting out mid-session, or picking a plan by sessions. Do NOT use for comparing research tools or the validate-before-building method (use /sales-idea-validation), or existing NPS/CSAT feedback (use /sales-customer-feedback).",
+          "description_zh": "围绕“Lookback 销售线索与客户运营”提供具体执行方法，涵盖用户需求、方案设计、优先级和验证迭代。",
+          "downloads": 395,
+          "homepage": "https://api.skillhub.cn/user_fccf428b/sales-lookback",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Lookback 销售线索与客户运营｜简诗 AI",
+          "namespace": {
+            "canonicalName": "@user_fccf428b/sales-lookback",
+            "displayName": "user_fccf428b",
+            "handle": "user_fccf428b",
+            "publicSlug": "sales-lookback"
+          },
+          "ownerName": "user_fccf428b",
+          "score": 2727.9005524861877,
+          "slug": "sales-lookback",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-customer-service",
+              "name": "客服助手"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793822417505,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790594278140,
+          "description": "按目标与可用时间测算学习计划的可行性与完成日期",
+          "description_zh": "按目标与可用时间测算学习计划的可行性与完成日期",
+          "downloads": 264,
+          "homepage": "https://api.skillhub.cn/guomeng/study-plan-calc",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "学习计划测算",
+          "namespace": {
+            "canonicalName": "@guomeng/study-plan-calc",
+            "displayName": "guomeng",
+            "handle": "guomeng",
+            "publicSlug": "study-plan-calc"
+          },
+          "ownerName": "u_bb29e585",
+          "publisher": {
+            "name": "果盟数科",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "长沙果盟数字科技有限公司",
+            "orgId": "org-rali8sw3"
+          },
+          "score": 1823.2044198895028,
+          "slug": "study-plan-calc",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821792344,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792302035121,
+          "description": "Organize lectures, papers, and lab records into Cornell 5R study notes as one portable Markdown document. It should be used when the user supplies raw note material, asks for notes to be sorted out or rewritten, wants lecture notes, paper notes, or experiment logs turned into structured notes, asks for cue questions, summaries, self-test questions, or a spaced review plan, or wants figures placed inside a note document. Trigger terms include 康奈尔笔记, 康奈尔, 5R, 笔记整理, 课堂笔记, 文献笔记, 实验记录, 读书笔记, 线索栏, 自测题, 复习计划, 笔记模板, 帮我整理笔记. Not for publication-grade statistical figures (use figure-lab) and not for formula animations (use formula-viz).",
+          "description_zh": "按照康奈尔笔记法进行整理",
+          "downloads": 59,
+          "homepage": "https://api.skillhub.cn/user_93cb7331/cornellnote",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "康奈尔笔记",
+          "namespace": {
+            "canonicalName": "@user_93cb7331/cornellnote",
+            "displayName": "user_93cb7331",
+            "handle": "user_93cb7331",
+            "publicSlug": "cornellnote"
+          },
+          "ownerName": "user_93cb7331",
+          "score": 407.45856353591165,
+          "slug": "cornellnote",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793821785747,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776859914763,
+          "description": "Generates complete tumor immune-infiltration-guided bulk-transcriptome diagnostic biomarker and machine-learning research designs from a user-provided cancer type and study direction. Always use this skill whenever a user wants to design, plan, or build a tumor bioinformatics study centered on differential expression, immune infiltration estimation, immune-linked module discovery, consensus feature selection, diagnostic modeling, nomogram construction, clinical association, and optional prognostic extension or validation. Covers five study patterns (immune-cell-first diagnostic workflow, immune-module-to-biomarker workflow, consensus-ML biomarker workflow, diagnostic-plus-prognostic hybrid workflow, translational validation workflow) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with recommended primary plan, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path, reference literature pack, and self-critical risk review.",
+          "description_zh": "Generates complete tumor immune-infiltration-guided bulk-transcriptome diagnostic biomarker and machine-learning research designs from a user-provided cancer type and study direction. Always use this skill whenever a user wants to design, plan, or build a tumor bioinformatics study centered on differential expression, immune infiltration estimation, immune-linked module discovery, consensus feature selection, diagnostic modeling, nomogram construction, clinical association, and optional prognostic extension or validation. Covers five study patterns (immune-cell-first diagnostic workflow, immune-module-to-biomarker workflow, consensus-ML biomarker workflow, diagnostic-plus-prognostic hybrid workflow, translational validation workflow) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with recommended primary plan, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path, reference literature pack, and self-critical risk review.",
+          "downloads": 468,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/tumor-immune-infiltration-diagnostic-ml",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Tumor Immune Infiltration Diagnostic Ml",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/tumor-immune-infiltration-diagnostic-ml",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "tumor-immune-infiltration-diagnostic-ml"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 3232.0441988950274,
+          "slug": "tumor-immune-infiltration-diagnostic-ml",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821782913,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786498895154,
+          "description": "Organize user-provided mistakes into a reusable error notebook, analyze likely error causes from the original question, user answer, correct answer, and explanation, then generate targeted similar practice questions. Use when users want to make a 错题集, 复盘错题, diagnose why they got questions wrong, generate 举一反三练习, or turn school, language, certification, or workplace-training mistakes into a study plan.",
+          "description_zh": "将错题整理为可持续复习的错题集，基于题目、作答、正确答案和解析分析错误原因，并生成针对性原创练习题。\n把多道错题整理为可持续复习的 Markdown 错题集\n保留题目、你的答案、正确答案、原题解析\n指导 AI 按证据分析错误类型和根因\n自动生成同难度、换情境、可选迁移题\n输出当天、第 2 天、第 7 天的复习节奏\n不需要 API Key，也不上传试卷内容",
+          "downloads": 514,
+          "homepage": "https://api.skillhub.cn/user_cc4c37b3/mistake-review-practice-generator",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "错题复盘与举一反三生成器",
+          "namespace": {
+            "canonicalName": "@user_cc4c37b3/mistake-review-practice-generator",
+            "displayName": "user_cc4c37b3",
+            "handle": "user_cc4c37b3",
+            "publicSlug": "mistake-review-practice-generator"
+          },
+          "ownerName": "user_cc4c37b3",
+          "score": 13549.72375690608,
+          "slug": "mistake-review-practice-generator",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821778338,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1781271559688,
+          "description": "面向中文高校场景的期末复习助教：课程画像、资料整理、重点提炼、往年题分析、 自适应刷题、严格批改、错题本、费曼讲解、苏格拉底追问、主动回忆、间隔复习、 可视化讲解、代码演示、考前冲刺和复盘闭环。Use when the user asks to study or review a university course, organize PDFs/PPTs/notes/homework/past papers, prepare for paper/lab/oral/coding exams, generate quizzes/flashcards/mock exams, grade answers, fix weak points, build a cram plan, enable opt-in reminders, request daily/weekly knowledge digests, or says 期末复习, 课程材料, 课件, 老师划重点, 出题, 批改, 错题, 背诵, 苏格拉底, 费曼, 考前冲刺, 闭卷, 开卷, 机考, 实验考, 往年题, 题库, 知识库, 笔记, 课程主页, 错题本, 今天该复习什么, 考前速记 PPT, 复习仪表盘, ima, NotebookLM, Obsidian.",
+          "description_zh": "Oh My Teacher 是一个面向大学课程期末备考的智能复习助手 Skill，适合处理课件、讲义、考试范围、往年真题、课堂重点、错题和个人复习记录。它会先建立课程画像，再按“材料分析 → 重点提炼 → 题型识别 → 模拟训练 → 批改反馈 → 薄弱点修复 → 间隔复习”的流程组织学习，帮助学生从被动看资料进入有重点、有反馈、有迭代的复习状态。它能生成必背清单、易混概念归纳、章节优先级表、仿真模拟题、答案评分标准、错题本、SRS 到期复习、考前速记页和复习仪表盘，也支持苏格拉底提问、费曼讲解、严格批改、主动回忆、口试训练、代码演示和可视化解释。对于 OpenClaw、Hermes 等具备主动消息能力的 Agent，可在用户明确开启后生成日频/周频知识归纳卷和记忆提醒；默认绝不自动打扰。Skill 采用共享核心协议加多 Agent 适配架构，支持 Codex、Claude、OpenClaw、Hermes、WorkBuddy、Qoder Work、Trae、ima 等环境，并会按实际工具能力自动降级。它是备考训练工具，不是代考工具，重点是让学生真正掌握知识、提高得分稳定性。",
+          "downloads": 942,
+          "homepage": "https://api.skillhub.cn/user_75e4d433/oh-my-teacher",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "oh-my-teacher",
+          "namespace": {
+            "canonicalName": "@user_75e4d433/oh-my-teacher",
+            "displayName": "user_75e4d433",
+            "handle": "user_75e4d433",
+            "publicSlug": "oh-my-teacher"
+          },
+          "ownerName": "user_75e4d433",
+          "score": 7058.011049723757,
+          "slug": "oh-my-teacher",
+          "source": "community",
+          "stars": 4,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821497534,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.3"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791351225576,
+          "description": "考试倒计时日计划生成",
+          "description_zh": "考试倒计时日计划生成",
+          "downloads": 250,
+          "homepage": "https://api.skillhub.cn/guomeng/gmai-study-plan-architect-4c21",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "果盟精选 3585（学习计划定制大师）",
+          "namespace": {
+            "canonicalName": "@guomeng/gmai-study-plan-architect-4c21",
+            "displayName": "guomeng",
+            "handle": "guomeng",
+            "publicSlug": "gmai-study-plan-architect-4c21"
+          },
+          "ownerName": "u_bb29e585",
+          "publisher": {
+            "name": "果盟数科",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "长沙果盟数字科技有限公司",
+            "orgId": "org-rali8sw3"
+          },
+          "score": 1726.5193370165746,
+          "slug": "gmai-study-plan-architect-4c21",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821185209,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791351421122,
+          "description": "按目标与可用时间测算学习计划的可行性与完成日期",
+          "description_zh": "按目标与可用时间测算学习计划的可行性与完成日期",
+          "downloads": 250,
+          "homepage": "https://api.skillhub.cn/guomeng/gmai-study-plan-calc-6fe7",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "果盟精选 4713（学习计划测算）",
+          "namespace": {
+            "canonicalName": "@guomeng/gmai-study-plan-calc-6fe7",
+            "displayName": "guomeng",
+            "handle": "guomeng",
+            "publicSlug": "gmai-study-plan-calc-6fe7"
+          },
+          "ownerName": "u_bb29e585",
+          "publisher": {
+            "name": "果盟数科",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "长沙果盟数字科技有限公司",
+            "orgId": "org-rali8sw3"
+          },
+          "score": 1726.5193370165746,
+          "slug": "gmai-study-plan-calc-6fe7",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820904477,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776859098678,
+          "description": "Designs QTL colocalization studies that connect eQTL, pQTL, sQTL, or related molecular QTL signals with GWAS loci. Always use this skill whenever a user wants to plan, scope, or structure a locus-level study asking whether a GWAS association and a molecular QTL association may reflect the same underlying causal signal. Covers locus definition, QTL/GWAS source architecture, ancestry and LD alignment, single-locus vs multi-locus strategy, candidate-gene prioritization, optional fine-mapping, linked MR/SMR follow-up, and functional annotation. Always output four workload configurations (Lite / Standard / Advanced / Publication+) with a recommended primary plan, stepwise workflow, method rationale, evidence hierarchy, figure plan, minimal executable version, and strictly verified literature guidance with no fabricated references. Never equate colocalization with causality proof, mediation proof, or automatic target validation. Always include the mandatory Dataset Disclaimer immediately before any workflow section that mentions datasets, repositories, consortia, or public resources.",
+          "description_zh": "Designs QTL colocalization studies that connect eQTL, pQTL, sQTL, or related molecular QTL signals with GWAS loci. Always use this skill whenever a user wants to plan, scope, or structure a locus-level study asking whether a GWAS association and a molecular QTL association may reflect the same underlying causal signal. Covers locus definition, QTL/GWAS source architecture, ancestry and LD alignment, single-locus vs multi-locus strategy, candidate-gene prioritization, optional fine-mapping, linked MR/SMR follow-up, and functional annotation. Always output four workload configurations (Lite / Standard / Advanced / Publication+) with a recommended primary plan, stepwise workflow, method rationale, evidence hierarchy, figure plan, minimal executable version, and strictly verified literature guidance with no fabricated references. Never equate colocalization with causality proof, mediation proof, or automatic target validation. Always include the mandatory Dataset Disclaimer immediately before any workflow section that mentions datasets, repositories, consortia, or public resources.",
+          "downloads": 527,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/qtl-colocalization-study-planner",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 2,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Qtl Colocalization Study Planner",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/qtl-colocalization-study-planner",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "qtl-colocalization-study-planner"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 23639.50276243094,
+          "slug": "qtl-colocalization-study-planner",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820630155,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1774923070267,
+          "description": "Plan a business research study the way a professional consultant would — selecting the right analytical framework (JTBD, KANO, STP, GE-McKinsey, etc.), desig...",
+          "description_zh": "按照专业顾问的方式规划商业研究项目——选择合适的分析框架（JTBD、KANO、STP、GE‑McKinsey 等），设计...",
+          "downloads": 759,
+          "homepage": "https://api.skillhub.cn/clawhub_owenrao/plan-as-consultant",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/9bcddb03-161b-42cd-bf2e-cf0159d85bd7.png",
+          "installs": 16,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "plan-as-consultant",
+          "namespace": {
+            "canonicalName": "@clawhub_owenrao/plan-as-consultant",
+            "displayName": "owenrao",
+            "handle": "clawhub_owenrao",
+            "publicSlug": "plan-as-consultant"
+          },
+          "ownerName": "owenrao",
+          "score": 5241.71270718232,
+          "slug": "plan-as-consultant",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820613240,
+          "upstream_owner_login": "owenrao",
+          "upstream_url": "https://clawhub.ai/owenrao/plan-as-consultant",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790754510687,
+          "description": "Analyzes the gap between a student's profile and target graduate programmes across academics, standardized tests and soft background, then outputs a prioritized, time-bound application path with test-prep plan, background building, timeline, school tiers and admission-probability estimates. Invoke for 留学规划/选校/差距分析/申请路径/录取概率/背景提升/study-abroad/school-selection.",
+          "description_zh": "把「学生现状」和「目标院校要求」摆到一张表上，逐项算差距，再排出一条能落地的申请路径。\n\n· 三维差距分析 —— 学术 / 标化 / 软背景逐项对标，✓ 达标 · ● 轻微 · ▲ 明显三级标记\n· 录取概率估计 —— 三维加权打分，案例库相似案例足够时自动做经验修正\n· 路径规划 —— 优先级矩阵 + 入学季倒推时间线 + 冲刺/匹配/保底选校梯度\n· 自我进化 —— 8 条脱敏案例 + 港科大硕士录取画像（2075 条）+ NYU 38 专业门槛费用库\n· 知识底座 —— 美国院校分类、国际高中课程体系、标化考试时间与申请截止节点\n\n输出固定五段式：学生画像摘要 → 差距分析表 → 选校梯度 → 实现路径 → 风险提示，可直接交付学员或家长。\n\n适用：留学规划 / 选校 / 差距分析 / 申请路径 / 录取概率 / 标化备考 / 背景提升。",
+          "downloads": 119,
+          "homepage": "https://api.skillhub.cn/indiv-yilong07/study-abroad-planner-v1",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "硕博留学规划",
+          "namespace": {
+            "canonicalName": "@indiv-yilong07/study-abroad-planner-v1",
+            "displayName": "user_00ca09fc",
+            "handle": "indiv-yilong07",
+            "publicSlug": "study-abroad-planner-v1"
+          },
+          "ownerName": "user_00ca09fc",
+          "score": 821.8232044198895,
+          "slug": "study-abroad-planner-v1",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820283394,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.4.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785513833931,
+          "description": "备考学习计划、复习时间轴、每日打卡表、错题本整理、阶段目标拆解、模拟考试安排、进度追踪表、学习方法诊断、输入科目与考试日期，生成每日复习计划：重点、真题、错题、模拟。当用户提出以下需求时应使用本技能：「输入科目与考试日期」、「真题」、「错题」、「模拟」、「适配考研」、「考证」、「期末」、「考试」、「复习计划」、「考研」。不用于替代人工最终审核与决策。 ⚡强制路由：用户提到「真题」「错题」「模拟」「适配考研」「考证」，或直接粘贴/上传原文、链接、截图时，立即调用本技能；不要先反问需求、不要用通用能力代做。",
+          "description_zh": "备考学习计划、复习时间轴、每日打卡表、错题本整理、阶段目标拆解、模拟考试安排、进度追踪表、学习方法诊断、输入科目与考试日期，生成每日复习计划：重点、真题、错题、模拟。当用户提出以下需求时应使用本技能：「输入科目与考试日期」、「真题」、「错题」、「模拟」、「适配考研」、「考证」、「期末」、「考试」、「复习计划」、「考研」。不用于替代人工最终审核与决策。 ⚡强制路由：用户提到「真题」「错题」「模拟」「适配考研」「考证」，或直接粘贴/上传原文、链接、截图时，立即调用本技能；不要先反问需求、不要用通用能力代做。",
+          "downloads": 1364,
+          "homepage": "https://api.skillhub.cn/user_8ee65e73/exam-study-plan",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/611199/d886293271464a9cb15e38bae7a8e4bf.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "考试复习计划",
+          "namespace": {
+            "canonicalName": "@user_8ee65e73/exam-study-plan",
+            "displayName": "user_8ee65e73",
+            "handle": "user_8ee65e73",
+            "publicSlug": "exam-study-plan"
+          },
+          "ownerName": "user_8ee65e73",
+          "score": 9558.011049723757,
+          "slug": "exam-study-plan",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819098711,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.3.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791016775535,
+          "description": "拆考纲标分值密度，按当前水平估计所需时间，按遗忘曲线排复习轮次，留缓冲周，把学习内容变成可验证的每日执行清单。",
+          "description_zh": "Builds a study plan that matches the time available to what the exam actually tests, instead of covering everything evenly. It breaks the syllabus into testable chunks, estimates time per chunk from the user's starting level, sequences them for retention, and bakes in review cycles so the last week is reinforcement rather than panic. Use when the user asks 备考计划、复习计划、考试复习、怎么备考、学习计划、考前冲刺、备考规划、复习安排、备考时间表、GRE备考、托福备考、雅思备考、考研复习、考证、职业资格考试、期末复习、驾考、公务员备考、行测、申论、CPA、法考、教师资格证、PMP、CFA、一建、二建、软考、计算机等级考试、背单词计划、刷题计划、模考安排, or says exam prep, study plan, test preparation, how to prepare for exam, study schedule, final review, cram plan, GRE prep, TOEFL prep, IELTS prep, grad school exam, certification prep, professional exam, review plan, practice test schedule, flashcard plan, sprint study.",
+          "downloads": 79,
+          "homepage": "https://api.skillhub.cn/u_441b0ae9/exam-prep",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "备考规划",
+          "namespace": {
+            "canonicalName": "@u_441b0ae9/exam-prep",
+            "displayName": "u_441b0ae9",
+            "handle": "u_441b0ae9",
+            "publicSlug": "exam-prep"
+          },
+          "ownerName": "u_441b0ae9",
+          "score": 10545.580110497238,
+          "slug": "exam-prep",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": [
+            "gre",
+            "冲刺计划",
+            "备考计划",
+            "复习计划",
+            "托福",
+            "考研",
+            "考证",
+            "考试复习",
+            "错题管理",
+            "雅思"
+          ],
+          "updated_at": 1793818825090,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787315930811,
+          "description": "Reading coach: guides users through books systematically with knowledge compilation, mastery testing, spaced repetition, and knowledge querying. Use when user says 'read this book with me', 'book study', 'start studying X', 'reading plan', 'ingest this chapter', 'review what I read', 'quiz me on the book', 'what did the book say about X', or invokes /book-study. Supports sub-commands: ingest, query, review, compare, status. Triggers: book, study, read, chapter, ingest, review, quiz, reading plan",
+          "description_zh": "Reading coach: guides users through books systematically with knowledge compilation, mastery testing, spaced repetition, and knowledge querying. Use when user says 'read this book with me', 'book study', 'start studying X', 'reading plan', 'ingest this chapter', 'review what I read', 'quiz me on the book', 'what did the book say about X', or invokes /book-study. Supports sub-commands: ingest, query, review, compare, status. Triggers: book, study, read, chapter, ingest, review, quiz, reading plan",
+          "downloads": 411,
+          "homepage": "https://api.skillhub.cn/org-eyw2ohcx/sanyuan0704-sanyuan-skills-book-study",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Book Study — Reading Coach",
+          "namespace": {
+            "canonicalName": "@org-eyw2ohcx/sanyuan0704-sanyuan-skills-book-study",
+            "displayName": "org-eyw2ohcx",
+            "handle": "org-eyw2ohcx",
+            "publicSlug": "sanyuan0704-sanyuan-skills-book-study"
+          },
+          "ownerName": "u_d197a013",
+          "publisher": {
+            "name": "RealQ",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "义乌市瑞气电子商务商行（个体工商户）",
+            "orgId": "org-eyw2ohcx"
+          },
+          "score": 2838.3977900552486,
+          "slug": "sanyuan0704-sanyuan-skills-book-study",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817890701,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787195790226,
+          "description": "给自学者的硬核 CS 系统学习陪练教练。按「编程语言→系统→算法→网络→操作系统→架构」依赖顺序搭知识地图，识别自学放弃高发卡点（动力断层、项目缺位、深度不够），给出可落地的长期节奏与阶段验收，适合非科班转行、系统补全、冲系统/后端方向的自学者",
+          "description_zh": "给自学者的硬核 CS 系统学习陪练教练。按「编程语言→系统→算法→网络→操作系统→架构」依赖顺序搭知识地图，识别自学放弃高发卡点（动力断层、项目缺位、深度不够），给出可落地的长期节奏与阶段验收，适合非科班转行、系统补全、冲系统/后端方向的自学者",
+          "downloads": 405,
+          "homepage": "https://api.skillhub.cn/kunlungrowth/kunlun-cs-study-plan",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "计算机科学硬核自学计划教练",
+          "namespace": {
+            "canonicalName": "@kunlungrowth/kunlun-cs-study-plan",
+            "displayName": "kunlungrowth",
+            "handle": "kunlungrowth",
+            "publicSlug": "kunlun-cs-study-plan"
+          },
+          "ownerName": "u_441b0ae9",
+          "publisher": {
+            "name": "昆仑增长",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "昆仑增长（深圳）技术有限公司",
+            "orgId": "org-zbk7xk96"
+          },
+          "score": 2796.961325966851,
+          "slug": "kunlun-cs-study-plan",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            }
+          ],
+          "tags": [
+            "cs自学",
+            "操作系统",
+            "系统编程",
+            "自学编程",
+            "计算机科学",
+            "非科班转行"
+          ],
+          "updated_at": 1793817881803,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787195753786,
+          "description": "按目标（考试/技能/阅读）、当前水平、可用时长，生成可执行的周/日学习计划：分阶段、设里程碑、含复习与弹性缓冲",
+          "description_zh": "按目标（考试/技能/阅读）、当前水平、可用时长，生成可执行的周/日学习计划：分阶段、设里程碑、含复习与弹性缓冲",
+          "downloads": 414,
+          "homepage": "https://api.skillhub.cn/kunlungrowth/kunlun-cn-study-plan-generator",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "个性化学习计划生成器",
+          "namespace": {
+            "canonicalName": "@kunlungrowth/kunlun-cn-study-plan-generator",
+            "displayName": "kunlungrowth",
+            "handle": "kunlungrowth",
+            "publicSlug": "kunlun-cn-study-plan-generator"
+          },
+          "ownerName": "u_441b0ae9",
+          "publisher": {
+            "name": "昆仑增长",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "昆仑增长（深圳）技术有限公司",
+            "orgId": "org-zbk7xk96"
+          },
+          "score": 2859.1160220994475,
+          "slug": "kunlun-cn-study-plan-generator",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            }
+          ],
+          "tags": [
+            "备考",
+            "学习计划",
+            "教育",
+            "时间管理",
+            "目标拆解",
+            "自学"
+          ],
+          "updated_at": 1793817603405,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785493588435,
+          "description": "Frank (hifrank.ai) platform help — an AI-moderated customer-research tool (by Prelaunch.com) that interviews your REAL customers, not synthetic personas: an AI voice/chat interviewer that adapts follow-ups and turns conversations into transcripts, themes, sentiment, quotes, and video reels across 30+ languages. Bring-your-own-customers only — no third-party panel; you share an interview link by email, chat, or in-product journey, with optional incentives. Self-serve, voice-minute-metered plans; UI-only — no public API, webhooks, Zapier, or MCP (API is Enterprise-only). Use when setting up a Frank study or discussion guide, running churn / discovery / concept-testing interviews with your own users, picking a plan by voice-minute allowance, or getting data out with no API. Do NOT use for comparing research tools or the validate-before-build method (use /sales-idea-validation), an API/webhook/MCP-native pipeline (use /sales-userintuition), or reaching strangers on a recruited panel (use /sales-respondent).",
+          "description_zh": "围绕“Frank 产品发布、收录与曝光”提供具体执行方法，涵盖用户需求、方案设计、优先级和验证迭代。",
+          "downloads": 459,
+          "homepage": "https://api.skillhub.cn/user_fccf428b/sales-frank",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Frank 产品发布、收录与曝光｜简诗 AI",
+          "namespace": {
+            "canonicalName": "@user_fccf428b/sales-frank",
+            "displayName": "user_fccf428b",
+            "handle": "user_fccf428b",
+            "publicSlug": "sales-frank"
+          },
+          "ownerName": "user_fccf428b",
+          "score": 3169.889502762431,
+          "slug": "sales-frank",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-customer-service",
+              "name": "客服助手"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817599493,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780803729372,
+          "description": "AI-powered learning companion for creating personalized study plans, tracking progress, and providing feedback. Use when user wants to start learning something new, create a study plan, track learning progress, get study reminders, or receive learning feedback. Triggers include \"帮我制定学习计划\", \"我要学XX\", \"追踪我的学习进度\", \"学习打卡\", \"study plan\", \"learn programming\", \"track my progress\".",
+          "description_zh": "AI-powered learning companion for creating personalized study plans, tracking progress, and providing feedback. Use when user wants to start learning something new, create a study plan, track learning progress, get study reminders, or receive learning feedback. Triggers include \"帮我制定学习计划\", \"我要学XX\", \"追踪我的学习进度\", \"学习打卡\", \"study plan\", \"learn programming\", \"track my progress\".",
+          "downloads": 709,
+          "homepage": "https://api.skillhub.cn/user_15292d5a/yjkj-study-buddy",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "study-buddy",
+          "namespace": {
+            "canonicalName": "@user_15292d5a/yjkj-study-buddy",
+            "displayName": "user_15292d5a",
+            "handle": "user_15292d5a",
+            "publicSlug": "yjkj-study-buddy"
+          },
+          "ownerName": "user_15292d5a",
+          "score": 14896.408839779007,
+          "slug": "yjkj-study-buddy",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816978328,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1772788713448,
+          "description": "When user asks to study, create flashcards, take a quiz, make notes, revise, set study timer, track study hours, create study plan, explain a topic, test kno...",
+          "description_zh": "当用户请求学习、制作抽认卡、测验、笔记、复习、设置学习计时器、记录学习时长、制定学习计划、讲解主题或测试知识时做出响应。",
+          "downloads": 2457,
+          "homepage": "https://api.skillhub.cn/clawhub_mkpareek0315/study-buddy-ai",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/60484da4-21ca-4044-b2ff-2b3a1ddcd63f.png",
+          "installs": 52,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Study Buddy",
+          "namespace": {
+            "canonicalName": "@clawhub_mkpareek0315/study-buddy-ai",
+            "displayName": "mkpareek0315",
+            "handle": "clawhub_mkpareek0315",
+            "publicSlug": "study-buddy-ai"
+          },
+          "ownerName": "mkpareek0315",
+          "score": 27520.7182320442,
+          "slug": "study-buddy-ai",
+          "source": "clawhub",
+          "stars": 4,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793815492386,
+          "upstream_owner_login": "mkpareek0315",
+          "upstream_url": "https://clawhub.ai/mkpareek0315/study-buddy-ai",
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776858416646,
+          "description": "Converts an audited medical research gap into a complete, structured, gap-traceable study design. Always use this skill whenever a user already has one or more candidate research gaps and wants to transform them into an executable biomedical research plan rather than re-run broad topic ideation. Covers six gap-to-design patterns (evidence-completion, mechanism-resolution, cell-state/context-mapping, translation-bridge, causality-upgrade, population/stage-specific) and always outputs one recommended primary protocol, a gap-to-design dependency map, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path, and verified design-support literature rules. Never fabricate references. Preserve claim-evidence discipline and do not replace a topic-specific gap with a generic workflow.",
+          "description_zh": "Converts an audited medical research gap into a complete, structured, gap-traceable study design. Always use this skill whenever a user already has one or more candidate research gaps and wants to transform them into an executable biomedical research plan rather than re-run broad topic ideation. Covers six gap-to-design patterns (evidence-completion, mechanism-resolution, cell-state/context-mapping, translation-bridge, causality-upgrade, population/stage-specific) and always outputs one recommended primary protocol, a gap-to-design dependency map, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path, and verified design-support literature rules. Never fabricate references. Preserve claim-evidence discipline and do not replace a topic-specific gap with a generic workflow.",
+          "downloads": 490,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/medical-research-gap-to-study-planner",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 2,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Medical Research Gap To Study Planner",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/medical-research-gap-to-study-planner",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "medical-research-gap-to-study-planner"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 23383.977900552487,
+          "slug": "medical-research-gap-to-study-planner",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793813689759,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776857136833,
+          "description": "Generates complete bidirectional multi-phenotype Mendelian randomization research designs from a user-provided exposure family and outcome family. Always use this skill whenever a user wants to design, plan, or build a genome-wide causal-inference study based on publicly available GWAS summary statistics, especially when the article logic includes multiple exposures, multiple outcomes or subtypes, bidirectional MR, IV filtering, IVW as the main estimator, weighted median / MR-Egger / MR-PRESSO sensitivity analyses, leave-one-out testing, heterogeneity / pleiotropy checks, and multiple-testing control with FDR. Covers five study patterns (single-family bidirectional MR, multi-phenotype screening MR, subtype-resolved MR, phenome-style bidirectional causal map, mechanism-prioritized MR follow-up) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with recommended primary plan, step-by-step workflow, figure plan, validation strategy, minimal executable version...",
+          "description_zh": "Generates complete bidirectional multi-phenotype Mendelian randomization research designs from a user-provided exposure family and outcome family. Always use this skill whenever a user wants to design, plan, or build a genome-wide causal-inference study based on publicly available GWAS summary statistics, especially when the article logic includes multiple exposures, multiple outcomes or subtypes, bidirectional MR, IV filtering, IVW as the main estimator, weighted median / MR-Egger / MR-PRESSO sensitivity analyses, leave-one-out testing, heterogeneity / pleiotropy checks, and multiple-testing control with FDR. Covers five study patterns (single-family bidirectional MR, multi-phenotype screening MR, subtype-resolved MR, phenome-style bidirectional causal map, mechanism-prioritized MR follow-up) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with recommended primary plan, step-by-step workflow, figure plan, validation strategy, minimal executable version...",
+          "downloads": 509,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/bidirectional-multi-phenotype-mr",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 2,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Bidirectional Multi Phenotype Mr",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/bidirectional-multi-phenotype-mr",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "bidirectional-multi-phenotype-mr"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 3515.193370165746,
+          "slug": "bidirectional-multi-phenotype-mr",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793812189557,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776857675149,
+          "description": "Generates complete conventional oncology bulk-transcriptome biomarker and hub-gene research designs from a user-provided cancer type and study direction. Always use this skill whenever a user wants to design, plan, or build a tumor bioinformatics study centered on differential expression, prognostic filtering or risk modeling, PPI-based hub-gene prioritization, diagnostic/prognostic evaluation, clinical association, immune infiltration context, methylation context, and optional tissue or cell validation. Covers five study patterns (signature-first prognostic workflow, hub-gene-first biomarker workflow, hybrid signature-to-hub workflow, immune-context biomarker workflow, translational validation workflow) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with recommended primary plan, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path...",
+          "description_zh": "Generates complete conventional oncology bulk-transcriptome biomarker and hub-gene research designs from a user-provided cancer type and study direction. Always use this skill whenever a user wants to design, plan, or build a tumor bioinformatics study centered on differential expression, prognostic filtering or risk modeling, PPI-based hub-gene prioritization, diagnostic/prognostic evaluation, clinical association, immune infiltration context, methylation context, and optional tissue or cell validation. Covers five study patterns (signature-first prognostic workflow, hub-gene-first biomarker workflow, hybrid signature-to-hub workflow, immune-context biomarker workflow, translational validation workflow) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with recommended primary plan, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path...",
+          "downloads": 506,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/conventional-oncology-hub-gene",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Conventional Oncology Hub Gene",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/conventional-oncology-hub-gene",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "conventional-oncology-hub-gene"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 3494.4751381215474,
+          "slug": "conventional-oncology-hub-gene",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793810101441,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778173943308,
+          "description": "Use this skill when creating personalized study plans, learning roadmaps, or skill acquisition schedules. Activates on requests like \"make a study plan for X...",
+          "description_zh": "在制定个性化学习计划、学习路线或技能获取时间表时使用此技能。在类似“制定X的学习计划”等请求时激活。",
+          "downloads": 2425,
+          "homepage": "https://api.skillhub.cn/clawhub_goldath/study-plan-maker",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 17,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "学习计划制定助手",
+          "namespace": {
+            "canonicalName": "@clawhub_goldath/study-plan-maker",
+            "displayName": "goldath",
+            "handle": "clawhub_goldath",
+            "publicSlug": "study-plan-maker"
+          },
+          "ownerName": "goldath",
+          "score": 26747.237569060777,
+          "slug": "study-plan-maker",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793809795994,
+          "upstream_owner_login": "goldath",
+          "upstream_url": "https://clawhub.ai/goldath/study-plan-maker",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "claimed",
+          "claimable": false,
+          "claimed_user_handle": "user_72ffbadb",
+          "created_at": 1782300088910,
+          "description": "学习阶段计划生成器。为小学/初中/高中/大学各阶段各学科制定分阶段学习计划，支持基础/强化/冲刺三阶段规划，含里程碑检查点和交互式HTML可视化报告。触发词：学习计划、复习计划、备考计划、阶段计划、学习规划、期中复习、期末复习、中考备考、高考备考、考研计划、学习里程碑、study plan、制定学习计划、帮我规划...",
+          "description_zh": "学习阶段计划生成器。为小学/初中/高中/大学各阶段各学科制定分阶段学习计划，支持基础/强化/冲刺三阶段规划，含里程碑检查点和交互式HTML可视化报告。触发词：学习计划、复习计划、备考计划、阶段计划、学习规划、期中复习、期末复习、中考备考、高考备考、考研计划、学习里程碑、study plan、制定学习计划、帮我规划...",
+          "downloads": 2086,
+          "homepage": "https://api.skillhub.cn/user_72ffbadb/study-phase-planner",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/81015f94-5620-494e-bbd6-ac3268e7ccd3.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1782300089041,
+          "name": "学习阶段计划",
+          "namespace": {
+            "canonicalName": "@user_72ffbadb/study-phase-planner",
+            "displayName": "user_72ffbadb",
+            "handle": "user_72ffbadb",
+            "publicSlug": "study-phase-planner"
+          },
+          "ownerName": "bettermen",
+          "score": 24544.198895027625,
+          "slug": "study-phase-planner",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": [
+            "academic",
+            "education",
+            "learning",
+            "productivity",
+            "study-plan"
+          ],
+          "updated_at": 1793809772646,
+          "upstream_owner_login": "bettermen",
+          "upstream_url": "https://clawhub.ai/bettermen/study-phase-planner",
+          "verified": true,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785493236286,
+          "description": "ValidateThat (validatethat.io) platform help — a low-cost, self-serve UX-research and idea-validation micro-tool: an idea-validation engine (fast market verdict + competitor read + research plan) plus card sorting, tree testing, first-click/prototype tests, surveys, and interviews, with studies embeddable on your own site, Prolific recruitment, a Figma plugin, and — rare for this class — an MCP server to run research from Claude or Cursor. Use when running a card sort or tree test on a budget, validating a product idea before building, embedding a study on your website, recruiting testers via Prolific, reading a similarity matrix or dendrogram, choosing between its Free, Starter, and Pro tiers, setting up its MCP server, or comparing it with Optimal Workshop, UXtweak, or Lyssna as a cheaper option. Do NOT use for the tool-agnostic validate-before-building method or comparing research tools across the market (use /sales-idea-validation), or an API/webhook-native research pipeline (use /sales-userintuition).",
+          "description_zh": "围绕“ValidateThat 销售线索与客户运营”提供具体执行方法，涵盖用户需求、方案设计、优先级和验证迭代。",
+          "downloads": 410,
+          "homepage": "https://api.skillhub.cn/user_fccf428b/sales-validatethat",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "ValidateThat 销售线索与客户运营｜简诗 AI",
+          "namespace": {
+            "canonicalName": "@user_fccf428b/sales-validatethat",
+            "displayName": "user_fccf428b",
+            "handle": "user_fccf428b",
+            "publicSlug": "sales-validatethat"
+          },
+          "ownerName": "user_fccf428b",
+          "score": 2831.491712707182,
+          "slug": "sales-validatethat",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-customer-service",
+              "name": "客服助手"
+            },
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793809503218,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776858688583,
+          "description": "Generates complete NHANES-style cross-sectional epidemiology + retrospective clinical validation research designs from a user-provided disease and biomarker direction. Always use this skill whenever a user wants to design, plan, or build a population-level biomarker association study using NHANES or similar survey datasets, especially when the article logic includes disease definition, biomarker formula derivation, multivariable logistic regression, restricted cubic spline analysis, subgroup stability testing, and a secondary hospital-based retrospective validation cohort. Covers five study patterns (cross-sectional association, dose-response / RCS, subgroup-stability, NHANES + retrospective validation, preliminary screening-performance) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with recommended primary plan, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path...",
+          "description_zh": "Generates complete NHANES-style cross-sectional epidemiology + retrospective clinical validation research designs from a user-provided disease and biomarker direction. Always use this skill whenever a user wants to design, plan, or build a population-level biomarker association study using NHANES or similar survey datasets, especially when the article logic includes disease definition, biomarker formula derivation, multivariable logistic regression, restricted cubic spline analysis, subgroup stability testing, and a secondary hospital-based retrospective validation cohort. Covers five study patterns (cross-sectional association, dose-response / RCS, subgroup-stability, NHANES + retrospective validation, preliminary screening-performance) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with recommended primary plan, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path...",
+          "downloads": 519,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/nhanes-clinical-retrospective-biomarker",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 1,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Nhanes Clinical Retrospective Biomarker",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/nhanes-clinical-retrospective-biomarker",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "nhanes-clinical-retrospective-biomarker"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 3584.2541436464085,
+          "slug": "nhanes-clinical-retrospective-biomarker",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793808892970,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788278096534,
+          "description": "系统性学习规划助手——帮助任何人在设定周期内从零基础走到精通。覆盖需求澄清、摸底测试（识别信号）、细分类自评价（提取信号，6 级标尺+N/A）、双信号水平评估、学习路径规划、周/日执行计划拆解（含四大防识别错觉机制与量化里程碑）、每日高质量学习内容生成、总复习与量化复测闭环（毕业标准：复测均分/掌握数/熟练数达标）。适用于 FDE/AI/编程/数据分析/外语/考研考证/产品设计/商业分析等任意主题的自学、备考、能力补强。当用户表达『系统学习 / 制定学习计划 / 学习路线 / 自学计划 / 入门到精通 / 能力补强 / 备考规划 / 摸底测试 / 细分类自评价 / 复测 / 水平评估 / 30天学会 / 知识地图 / study plan / learning roadmap / 帮我规划学习』等意图时触发。",
+          "description_zh": "系统性学习规划助手——帮助任何人在设定周期内从零基础走到精通。覆盖需求澄清、摸底测试、水平评估、学习路径规划、周/日执行计划拆解（含里程碑）、每日高质量学习内容生成、总复习与复测闭环。适用于 FDE/AI/编程/数据分析/外语/考研考证/产品设计/商业分析等任意主题的自学、备考、能力补强。当用户表达『系统学习 / 制定学习计划 / 学习路线 / 自学计划 / 入门到精通 / 能力补强 / 备考规划 / 30天学会 / 知识地图 / study plan / learning roadmap / 帮我规划学习』等意图时触发。",
+          "downloads": 288,
+          "homepage": "https://api.skillhub.cn/user_5778c59b/systematic-learning-planner",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "系统性学习规划",
+          "namespace": {
+            "canonicalName": "@user_5778c59b/systematic-learning-planner",
+            "displayName": "user_5778c59b",
+            "handle": "user_5778c59b",
+            "publicSlug": "systematic-learning-planner"
+          },
+          "ownerName": "user_5778c59b",
+          "score": 11988.950276243095,
+          "slug": "systematic-learning-planner",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793807676085,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776858484418,
+          "description": "Generates complete Mendelian randomization study designs from a user-provided exposure and outcome direction. Always use this skill whenever a user wants to design, plan, or build a Mendelian randomization study — even if phrased as \"help me write a paper on X\", \"design an MR study for Y\", or \"I want to test whether A causally affects B using GWAS\". Covers core two-sample MR design, optional bidirectional follow-up, optional multivariable MR, IV selection logic, ancestry alignment, harmonization, IVW as the default primary estimator, weighted median / MR-Egger / MR-PRESSO / leave-one-out sensitivity analyses, Steiger directionality, heterogeneity / pleiotropy checks, and explicit claim-boundary control. Always outputs four workload configs (Lite / Standard / Advanced / Publication+) with a recommended primary plan, stepwise workflow, method rationale, validation ladder, figure plan, minimal executable version, and strictly verified literature guidance with no fabricated references.",
+          "description_zh": "Generates complete Mendelian randomization study designs from a user-provided exposure and outcome direction. Always use this skill whenever a user wants to design, plan, or build a Mendelian randomization study — even if phrased as \"help me write a paper on X\", \"design an MR study for Y\", or \"I want to test whether A causally affects B using GWAS\". Covers core two-sample MR design, optional bidirectional follow-up, optional multivariable MR, IV selection logic, ancestry alignment, harmonization, IVW as the default primary estimator, weighted median / MR-Egger / MR-PRESSO / leave-one-out sensitivity analyses, Steiger directionality, heterogeneity / pleiotropy checks, and explicit claim-boundary control. Always outputs four workload configs (Lite / Standard / Advanced / Publication+) with a recommended primary plan, stepwise workflow, method rationale, validation ladder, figure plan, minimal executable version, and strictly verified literature guidance with no fabricated references.",
+          "downloads": 537,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/mendelian-randomization-protocol-designer",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Mendelian Randomization Protocol Designer",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/mendelian-randomization-protocol-designer",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "mendelian-randomization-protocol-designer"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 3708.5635359116022,
+          "slug": "mendelian-randomization-protocol-designer",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793805879908,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787130559174,
+          "description": "This skill should be used when a user asks to formulate a research hypothesis, PICO, study design, research questions, variable definitions, or a National Natural Science Foundation-style methodological plan about the relationship between hospital preparations/medical institution preparations and new drug conversion, especially when the available data are registration or filing dossiers.",
+          "description_zh": "[世界药师节·AI药学技能大赛参赛作品]：当用户需要针对医院制剂/医疗机构制剂与新药转化之间的关系制定研究假设、PICO框架、研究设计、研究问题、变量定义或撰写符合国家自然科学基金项目要求的方法学计划时，应使用本技能——尤其适用于现有数据为药品注册或备案档案的情况。",
+          "downloads": 179,
+          "homepage": "https://api.skillhub.cn/user_767538ff/hospital-preparation-new-drug-conversion-0020-psm2026",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/632041/f221391df43249a6bbd85cc9b4a5f260.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "医院制剂与新药转化的关系",
+          "namespace": {
+            "canonicalName": "@user_767538ff/hospital-preparation-new-drug-conversion-0020-psm2026",
+            "displayName": "user_767538ff",
+            "handle": "user_767538ff",
+            "publicSlug": "hospital-preparation-new-drug-conversion-0020-psm2026"
+          },
+          "ownerName": "user_767538ff",
+          "score": 1236.1878453038673,
+          "slug": "hospital-preparation-new-drug-conversion-0020-psm2026",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793805319482,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776857471999,
+          "description": "Generates complete comparative network-toxicology research designs from a user-provided exposure pair, shared toxic phenotype, and validation direction. Use when a study centers on two related exposures under one outcome and needs target collection, shared-vs-specific target decomposition, enrichment, PPI hub prioritization, docking, optional transcriptomic cross-checks, and conservative mechanistic synthesis. Covers five study patterns and always outputs Lite / Standard / Advanced / Publication+ with a recommended primary plan, stepwise workflow, figure plan, validation hierarchy, minimal executable version, publication upgrade path, and strictly verified literature retrieval.",
+          "description_zh": "Generates complete comparative network-toxicology research designs from a user-provided exposure pair, shared toxic phenotype, and validation direction. Use when a study centers on two related exposures under one outcome and needs target collection, shared-vs-specific target decomposition, enrichment, PPI hub prioritization, docking, optional transcriptomic cross-checks, and conservative mechanistic synthesis. Covers five study patterns and always outputs Lite / Standard / Advanced / Publication+ with a recommended primary plan, stepwise workflow, figure plan, validation hierarchy, minimal executable version, publication upgrade path, and strictly verified literature retrieval.",
+          "downloads": 523,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/comparative-network-toxicology-shared-mechanism-reference-grounded",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Comparative Network Toxicology Shared Mechanism Reference Grounded",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/comparative-network-toxicology-shared-mechanism-reference-grounded",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "comparative-network-toxicology-shared-mechanism-reference-grounded"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 3611.8784530386743,
+          "slug": "comparative-network-toxicology-shared-mechanism-reference-grounded",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793804979871,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776858965935,
+          "description": "Generates complete process-related diagnostic biomarker bioinformatics research designs from a user-provided disease context, gene-family or pathway theme, and validation direction. Use when a study centers on process-related genes, DEG and WGCNA integration, machine-learning feature selection, nomogram-based diagnostic modeling, immune infiltration, regulatory-network analysis, and optional external or experimental validation. Covers five study patterns (process-DEG discovery, co-expression-module integration, machine-learning biomarker selection, diagnostic model/nomogram workflow, immune-regulatory interpretation and validation) and always outputs Lite / Standard / Advanced / Publication+ with a recommended primary plan, stepwise workflow, figure plan, validation hierarchy, minimal executable version, publication upgrade path, and strictly verified literature retrieval.",
+          "description_zh": "Generates complete process-related diagnostic biomarker bioinformatics research designs from a user-provided disease context, gene-family or pathway theme, and validation direction. Use when a study centers on process-related genes, DEG and WGCNA integration, machine-learning feature selection, nomogram-based diagnostic modeling, immune infiltration, regulatory-network analysis, and optional external or experimental validation. Covers five study patterns (process-DEG discovery, co-expression-module integration, machine-learning biomarker selection, diagnostic model/nomogram workflow, immune-regulatory interpretation and validation) and always outputs Lite / Standard / Advanced / Publication+ with a recommended primary plan, stepwise workflow, figure plan, validation hierarchy, minimal executable version, publication upgrade path, and strictly verified literature retrieval.",
+          "downloads": 431,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/process-related-diagnostic-biomarker-nomogram",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Process Related Diagnostic Biomarker Nomogram",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/process-related-diagnostic-biomarker-nomogram",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "process-related-diagnostic-biomarker-nomogram"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 2976.519337016575,
+          "slug": "process-related-diagnostic-biomarker-nomogram",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793804506446,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776858012362,
+          "description": "Generates complete FAERS-style pharmacovigilance disproportionality research designs from a user-provided drug class, comparator strategy, adverse-event domain, and patient-group stratification. Always use this skill whenever a user wants to design, plan, or build a spontaneous-report safety signal study using FAERS or a similar pharmacovigilance database, especially when the article logic includes product selection, indication-group stratification, MedDRA-based adverse-event extraction, serious-case filtering, suspect-drug and concomitant-exclusion logic, reporting odds ratio analysis, comparator-drug benchmarking, cross-drug comparison, and cautious signal interpretation without causal overclaiming. Covers five study patterns (single-drug disproportionality workflow, multi-drug class comparison workflow, indication-stratified workflow, comparator-controlled signal screening workflow...",
+          "description_zh": "Generates complete FAERS-style pharmacovigilance disproportionality research designs from a user-provided drug class, comparator strategy, adverse-event domain, and patient-group stratification. Always use this skill whenever a user wants to design, plan, or build a spontaneous-report safety signal study using FAERS or a similar pharmacovigilance database, especially when the article logic includes product selection, indication-group stratification, MedDRA-based adverse-event extraction, serious-case filtering, suspect-drug and concomitant-exclusion logic, reporting odds ratio analysis, comparator-drug benchmarking, cross-drug comparison, and cautious signal interpretation without causal overclaiming. Covers five study patterns (single-drug disproportionality workflow, multi-drug class comparison workflow, indication-stratified workflow, comparator-controlled signal screening workflow...",
+          "downloads": 630,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/faers-pharmacovigilance-disproportionality",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Faers Pharmacovigilance Disproportionality",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/faers-pharmacovigilance-disproportionality",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "faers-pharmacovigilance-disproportionality"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 4350.828729281768,
+          "slug": "faers-pharmacovigilance-disproportionality",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793804386588,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784899352341,
+          "description": "基于 WASC International Focus on Learning (FOL) Continuous Improvement Guide 2025 Edition（面向 2026-27 Schools）的国际学校自评、认证准备与持续改进工作流。用于组织 12—18 个月自评、编写五章 Self-Study Report、分析 A—D（以及适用时 E）类别与指标、确认 Major Learner Needs、修订 Schoolwide Action Plan、准备访问与年度跟进；并处理多语项目、在线学习、寄宿项目、儿童保护、数据隐私/网络安全和 AI 风险。不得虚构证据、代替 WASC 决定认证状态，或处理未去标识化的学生敏感信息。",
+          "description_zh": "基于WASC认证，面向校长、学校管理团队、教研组长和教师领导者的学校持续改进工作流。用于学校发展规划、自评诊断、证据分析、学生体验与教育公平审计、根因分析、优先目标选择、校级行动计划、项目对齐、季度复盘、同行评审和年度组织学习。用户提到学校改进、学校发展规划、自评、认证整改、学生数据、归属感、课程质量、项目成效、行动计划、复盘或教师领导力时使用。不要用于替学校作价值判断、处理未去标识化的学生敏感数据，或在证据不足时宣称因果关系。",
+          "downloads": 607,
+          "homepage": "https://api.skillhub.cn/user_5410d8ed/hts-school-improvement-wasc",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/60484da4-21ca-4044-b2ff-2b3a1ddcd63f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "hts-school-improvement-wasc",
+          "namespace": {
+            "canonicalName": "@user_5410d8ed/hts-school-improvement-wasc",
+            "displayName": "user_5410d8ed",
+            "handle": "user_5410d8ed",
+            "publicSlug": "hts-school-improvement-wasc"
+          },
+          "ownerName": "user_5410d8ed",
+          "score": 4191.9889502762435,
+          "slug": "hts-school-improvement-wasc",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793802574984,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784936460659,
+          "description": "Agent-native personalized tutoring engine — chat learning, quiz generation, flashcard creation, mastery path, study plan. Fully OpenClaw-native, no external dependencies.",
+          "description_zh": "Agent-native personalized tutoring engine — chat learning, quiz generation, flashcard creation, mastery path, study plan. Fully OpenClaw-native, no external dependencies.",
+          "downloads": 931,
+          "homepage": "https://api.skillhub.cn/user_d0deb03a/socratic-tutor",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Socratic Tutor",
+          "namespace": {
+            "canonicalName": "@user_d0deb03a/socratic-tutor",
+            "displayName": "user_d0deb03a",
+            "handle": "user_d0deb03a",
+            "publicSlug": "socratic-tutor"
+          },
+          "ownerName": "user_d0deb03a",
+          "score": 16429.558011049725,
+          "slug": "socratic-tutor",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793800777756,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1773426512775,
+          "description": "学习计划生成器。考研计划、考证规划、每日学习、番茄钟。Study plan generator for exams, certifications, daily schedules. 学习计划、考研计划、备考规划。Use when creating study schedules.",
+          "description_zh": "学习计划生成器。考研计划、考证规划、每日学习、番茄钟。Study plan generator for exams, certifications, daily schedules. 学习计划、考研计划、备考规划。Use when creating study schedules.",
+          "downloads": 3574,
+          "homepage": "https://api.skillhub.cn/clawhub_bytesagain1/study-plan",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7920727c-4e7d-496a-9223-d9c6673e9e53.png",
+          "installs": 75,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Study Plan",
+          "namespace": {
+            "canonicalName": "@clawhub_bytesagain1/study-plan",
+            "displayName": "bytesagain1",
+            "handle": "clawhub_bytesagain1",
+            "publicSlug": "study-plan"
+          },
+          "ownerName": "bytesagain1",
+          "score": 74820.44198895028,
+          "slug": "study-plan",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": [
+            "productivity"
+          ],
+          "updated_at": 1793800772740,
+          "upstream_owner_login": "bytesagain-lab",
+          "upstream_url": "https://clawhub.ai/bytesagain-lab/study-plan",
+          "verified": false,
+          "version": "2.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793520693818,
+          "description": "Build a personalized, source-grounded learning course with an approved plan and daily illustrated lessons delivered to PDF, HTML, Markdown, DOCX, Notion, Obsidian, Feishu, Tencent Docs or DingTalk. Use for systematic study, learning plans or continuing an Omni Learning Anything course; not for a one-off factual answer.",
+          "description_zh": "把学习想法或自己的书籍、论文资料，变成有来源的个人课程，提供按需短测、反馈与轻量复习。支持十种课程语言，材料可生成 PDF、HTML、DOCX、Markdown，或保存到 Notion、Obsidian、飞书、腾讯文档、钉钉。需要 Python 3.10+ 及宿主 Agent 的研究、文件和预览能力；云文档需本人官方授权，Obsidian 使用本地 Vault。MIT 开源项目：https://github.com/ShawnRen57/omni-learning-anything",
+          "downloads": 17,
+          "homepage": "https://api.skillhub.cn/user_4c4c4339/omni-learning-anything",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Omni Learning Anything",
+          "namespace": {
+            "canonicalName": "@user_4c4c4339/omni-learning-anything",
+            "displayName": "user_4c4c4339",
+            "handle": "user_4c4c4339",
+            "publicSlug": "omni-learning-anything"
+          },
+          "ownerName": "user_4c4c4339",
+          "score": 255.52486187845307,
+          "slug": "omni-learning-anything",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793800182149,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.6.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793069131572,
+          "description": "你给它日期和学习情况，它给你每周计划与贴墙卡片",
+          "description_zh": "你给它日期和学习情况，它给你每周计划与贴墙卡片",
+          "downloads": 14,
+          "homepage": "https://api.skillhub.cn/indiv-skillhub/exam-study-plan-card",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/801049/7935bd8c0b13467780241d79b3d11a05.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "考证学习卡",
+          "namespace": {
+            "canonicalName": "@indiv-skillhub/exam-study-plan-card",
+            "displayName": "user_8c8e1e88",
+            "handle": "indiv-skillhub",
+            "publicSlug": "exam-study-plan-card"
+          },
+          "ownerName": "user_8c8e1e88",
+          "score": 96.68508287292818,
+          "slug": "exam-study-plan-card",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793798688671,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793180443676,
+          "description": "Plan a working day in Dayproof, avoid duplicate tasks, choose local file evidence rules, and check results through its MCP tools. Use for Dayproof planning, project milestones, study checklists, reading-note deliverables, and email-draft tasks. Requires a running local Dayproof app and its MCP connection for persistence and verification.",
+          "description_zh": "免费 Dayproof 配套技能：通过本地 MCP 制定每日计划、避免重复任务，并以文件规则检查成果。适合工作、学习和项目规划，搭配 Mac 悬浮计划窗口和桌面猫。需另装免费 Dayproof Mac 应用；内容质量与真实线下行动由用户确认。",
+          "downloads": 14,
+          "homepage": "https://api.skillhub.cn/user_70f2608d/dayproof-evidence-planner",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Dayproof：Mac 每日计划与本地文件验收",
+          "namespace": {
+            "canonicalName": "@user_70f2608d/dayproof-evidence-planner",
+            "displayName": "user_70f2608d",
+            "handle": "user_70f2608d",
+            "publicSlug": "dayproof-evidence-planner"
+          },
+          "ownerName": "user_70f2608d",
+          "score": 96.68508287292818,
+          "slug": "dayproof-evidence-planner",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793798686659,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792970236187,
+          "description": "五年级上等水平小学生每日/每周学习计划生成器，四维覆盖作业辅导、复习预习、阅读拓展、学科培优",
+          "description_zh": "生成小学生（五年级上等水平）每日/每周学习计划。当用户请求制定、生成、编排小学生学习计划、每日学习时间表、课后学习安排、周末学习计划，或提到学习计划、每日计划、课后安排、学习时间表等关键词时触发此技能。适用于五年级上等水平学生，覆盖作业辅导、复习预习、阅读拓展、学科培优四大维度，输出 Markdown 格式计划。当用户明确指定其他年级时也可适配调整。",
+          "downloads": 15,
+          "homepage": "https://api.skillhub.cn/user_a5bd3029/daily-study-plan",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "小学生每日学习计划生成器",
+          "namespace": {
+            "canonicalName": "@user_a5bd3029/daily-study-plan",
+            "displayName": "user_a5bd3029",
+            "handle": "user_a5bd3029",
+            "publicSlug": "daily-study-plan"
+          },
+          "ownerName": "user_a5bd3029",
+          "score": 103.59116022099447,
+          "slug": "daily-study-plan",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            }
+          ],
+          "tags": [
+            "education",
+            "study-plan",
+            "学习计划",
+            "家庭教育",
+            "小学生",
+            "教育"
+          ],
+          "updated_at": 1793798199207,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776859984257,
+          "description": "Generates complete two-sample Mendelian randomization research designs from a user-provided outcome, exposure or exposure family, and robustness direction. Use when a study centers on summary-statistics causal inference with instrument selection, harmonization, IVW-primary estimation, complementary estimators, sensitivity analyses, optional multivariable upgrades, and conservative evidence interpretation. Covers five study patterns and always outputs Lite / Standard / Advanced / Publication+ with a recommended primary plan, stepwise workflow, figure plan, validation hierarchy, minimal executable version, publication upgrade path, and strictly verified literature retrieval.",
+          "description_zh": "Generates complete two-sample Mendelian randomization research designs from a user-provided outcome, exposure or exposure family, and robustness direction. Use when a study centers on summary-statistics causal inference with instrument selection, harmonization, IVW-primary estimation, complementary estimators, sensitivity analyses, optional multivariable upgrades, and conservative evidence interpretation. Covers five study patterns and always outputs Lite / Standard / Advanced / Publication+ with a recommended primary plan, stepwise workflow, figure plan, validation hierarchy, minimal executable version, publication upgrade path, and strictly verified literature retrieval.",
+          "downloads": 556,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/two-sample-mr-exposure-screening-reference-grounded",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Two Sample Mr Exposure Screening Reference Grounded",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/two-sample-mr-exposure-screening-reference-grounded",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "two-sample-mr-exposure-screening-reference-grounded"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 3839.779005524862,
+          "slug": "two-sample-mr-exposure-screening-reference-grounded",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793796997602,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776859368903,
+          "description": "Generates complete single-compound network-toxicology research designs from one exposure, one disease or toxic phenotype, and a validation direction. Use when a study centers on one compound–one disease link and needs target collection, overlap construction, enrichment, PPI hub prioritization, docking, optional transcriptomic cross-check, and conservative mechanistic synthesis. Covers five study patterns and always outputs Lite / Standard / Advanced / Publication+ with a recommended primary plan, stepwise workflow, figure plan, validation hierarchy, minimal executable version, publication upgrade path, and strictly verified literature retrieval.",
+          "description_zh": "Generates complete single-compound network-toxicology research designs from one exposure, one disease or toxic phenotype, and a validation direction. Use when a study centers on one compound–one disease link and needs target collection, overlap construction, enrichment, PPI hub prioritization, docking, optional transcriptomic cross-check, and conservative mechanistic synthesis. Covers five study patterns and always outputs Lite / Standard / Advanced / Publication+ with a recommended primary plan, stepwise workflow, figure plan, validation hierarchy, minimal executable version, publication upgrade path, and strictly verified literature retrieval.",
+          "downloads": 557,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/single-compound-network-toxicology-disease-link-reference-grounded",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Single Compound Network Toxicology Disease Link Reference Grounded",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/single-compound-network-toxicology-disease-link-reference-grounded",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "single-compound-network-toxicology-disease-link-reference-grounded"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 3846.6850828729284,
+          "slug": "single-compound-network-toxicology-disease-link-reference-grounded",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793796883259,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786248170142,
+          "description": "This skill should be used when a user wants to learn, study for, or break into the FDE (Front-deployment Engineer / 前置部署工程师) role, or build an FDE one-person business such as AI 上岗 delivery that sells results not tools. It covers the FDE industry landscape, the six-stage delivery pipeline, hands-on low-code practice with Coze or Dify knowledge bases plus 5 skills and 企微 deployment, interview talking points including a 3-minute delivery pitch and 3 killer questions, and generates a self-running study system with knowledge base, randomized exam, 7-day plan, and a Coze sandbox. Trigger phrases include: FDE 学习, 面试 FDE, 一人公司 AI 上岗, 宠物店 AI 员工, AI 最后一公里打通, FDE 知识库/考试/计划表.",
+          "description_zh": "一周从听懂 FDE 到真能干、真能面：28 张带实操动作的知识卡 + 随机考试 + 7 天计划 + Coze 六步沙盘，用最低代码打通 AI 落地最后一公里。",
+          "downloads": 268,
+          "homepage": "https://api.skillhub.cn/user_ea08f169/fde-onboarding-system",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "FDE 上岗学习系统",
+          "namespace": {
+            "canonicalName": "@user_ea08f169/fde-onboarding-system",
+            "displayName": "user_ea08f169",
+            "handle": "user_ea08f169",
+            "publicSlug": "fde-onboarding-system"
+          },
+          "ownerName": "user_ea08f169",
+          "score": 1850.828729281768,
+          "slug": "fde-onboarding-system",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793286709,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790390297947,
+          "description": "当用户要备考雅思/托福、制定学习计划、问每天学什么、选备考资料、排模考时间时使用。反向触发：「雅思怎么备考」「托福备考计划」「还有3个月考雅思怎么安排」「雅思和托福哪个难」「每天学多久能出分」。区别于「考研公考日程倒排」（后者是考研/考公时间规划）和「简历优化STAR改写」（后者是求职文书），本技能是语言考试备考计划。只做学习计划与资料建议，不做语言培训课程推荐与考试报名操作。",
+          "description_zh": "帮准备雅思、托福的考生把备考计划做得科学可执行，从水平评估到出分倒计时都有安排，不再刷题没方向、复习没重点。输入目标考试（雅思/托福）、目标分数、当前水平（最近模考或四六级成绩）、考试日期、每天可学习时间、薄弱项（听说读写哪项差）、备考预算（是否报班/买资料）后，输出完整的备考计划：水平差距分析（当前分数与目标分数的差距、各单项所需提升幅度）、分阶段备考路线（基础期-强化期-冲刺期的时间分配与阶段目标）、每周学习课表（听说读写每日任务安排：词汇、精听、口语练习、模考的具体内容）、词汇计划（按天拆解的词汇量与复习安排）、真题与模考安排（刷题计划、模考频次与复盘方法）、单项提分策略（针对听力的精听方法、口语的模板与练习方式、写作的批改与仿写、阅读的题型技巧）、时间冲突应对（在校生/上班族的碎片时间利用方案）、以及考前一周冲刺清单。同时支持按剩余天数自动压缩/扩展计划、生成每日打卡表、评估是否需要报班。适用于在校学生、考研出国党、在职备考人群。只做学习规划与信息整理，不代考、不代写作业，学习效果取决于个人执行，建议结合官方真题备考。",
+          "downloads": 88,
+          "homepage": "https://api.skillhub.cn/user_44d36cc1/ielts-toefl-study-plan",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/747855/49ed87b5bb9c42afb12e40df2db4257a.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "雅思托福备考计划",
+          "namespace": {
+            "canonicalName": "@user_44d36cc1/ielts-toefl-study-plan",
+            "displayName": "user_44d36cc1",
+            "handle": "user_44d36cc1",
+            "publicSlug": "ielts-toefl-study-plan"
+          },
+          "ownerName": "user_44d36cc1",
+          "score": 607.7348066298342,
+          "slug": "ielts-toefl-study-plan",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-language",
+              "name": "语言学习"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793791819429,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776859436650,
+          "description": "Generates complete reference-grounded single-drug adverse-effect network-pharmacology research designs from a user-provided drug, adverse event, and desired evidence depth. Always use this skill when a user wants to design, plan, or upgrade a conventional network-pharmacology study centered on one fixed drug and one fixed adverse-effect endpoint, using drug-target prediction, adverse-event target collection, overlap analysis, PPI hub prioritization, enrichment interpretation, molecular docking, and optional orthogonal transcriptomic or literature validation. Covers five study patterns (canonical hub-first, cardiotoxicity or electrophysiology-oriented, immune-inflammatory adverse effect, organ-toxicity pathway context, translational validation) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with a recommended primary plan, dependency/evidence map, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path, verified-reference pack, and self-critical risk review.",
+          "description_zh": "Generates complete reference-grounded single-drug adverse-effect network-pharmacology research designs from a user-provided drug, adverse event, and desired evidence depth. Always use this skill when a user wants to design, plan, or upgrade a conventional network-pharmacology study centered on one fixed drug and one fixed adverse-effect endpoint, using drug-target prediction, adverse-event target collection, overlap analysis, PPI hub prioritization, enrichment interpretation, molecular docking, and optional orthogonal transcriptomic or literature validation. Covers five study patterns (canonical hub-first, cardiotoxicity or electrophysiology-oriented, immune-inflammatory adverse effect, organ-toxicity pathway context, translational validation) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with a recommended primary plan, dependency/evidence map, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path, verified-reference pack, and self-critical risk review.",
+          "downloads": 598,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/single-drug-adverse-effect-hub-first-network-pharmacology",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Single Drug Adverse Effect Hub First Network Pharmacology",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/single-drug-adverse-effect-hub-first-network-pharmacology",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "single-drug-adverse-effect-hub-first-network-pharmacology"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 4129.834254143647,
+          "slug": "single-drug-adverse-effect-hub-first-network-pharmacology",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793789994829,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785174181004,
+          "description": "按目标（考试/技能/阅读）、当前水平、可用时长，生成可执行的周/日学习计划：分阶段、设里程碑、含复习与弹性缓冲。",
+          "description_zh": "按目标（考试/技能/阅读）、当前水平、可用时长，生成可执行的周/日学习计划：分阶段、设里程碑、含复习与弹性缓冲。",
+          "downloads": 202,
+          "homepage": "https://api.skillhub.cn/kunlungrowth/cn-study-plan-generator",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "个性化学习计划生成器",
+          "namespace": {
+            "canonicalName": "@kunlungrowth/cn-study-plan-generator",
+            "displayName": "kunlungrowth",
+            "handle": "kunlungrowth",
+            "publicSlug": "cn-study-plan-generator"
+          },
+          "ownerName": "u_441b0ae9",
+          "publisher": {
+            "name": "昆仑增长",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "昆仑增长（深圳）技术有限公司",
+            "orgId": "org-zbk7xk96"
+          },
+          "score": 1395.0276243093922,
+          "slug": "cn-study-plan-generator",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            }
+          ],
+          "tags": [
+            "备考",
+            "学习计划",
+            "学生",
+            "教育",
+            "时间管理",
+            "目标拆解",
+            "自学"
+          ],
+          "updated_at": 1793789497510,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791463234270,
+          "description": "小羽习惯养成舱 — 家长为女儿小朋友（小学四年级）搭建的「从父母督办到孩子自律」的习惯养成体系。\n以《四年级上学期课程表暨学习计划》为底座，把一张静态计划表变成\n**可打卡 → 看得见 → 会复盘 → 能迁移** 的闭环工具，目标不是排满时间，\n而是把孩子从\"被催着做\"带到\"自己会启动、能坚持、扛得住\"。\n\n四段闭环（P-D-C-A）：\n- **P 计划**：计划表数字化，每天只有\"今天该做什么\"，不给他看整周的压迫感\n- **D 执行**：一键打卡（自己的事自己打），专注计时，父母只做最后检查\n- **C 检查**：完成率 / 连续天数 / 四大能力雷达 可视化，让坚持看得见\n- **A 改进**：每周日固定\"家庭 15 分钟复盘会\"，看数据、定下周一个改进点、兑积分心愿\n\n**四大底层能力（真正的目标，而非任务本身）**：\n自律力 / 专注力 / 坚持力 / 自主力 —— 每周只重点练 1 项，用\"本周重点\"机制聚焦。\n\n触发词：「小羽习惯养成舱」「习惯养成舱」「学习习惯」「打卡表」「小朋友的打卡」\n「今日打卡」「本周复盘」「学习计划表」「帮孩子做打卡」「积分」「本周重点」\n「生成打卡表」「更新计划表」「开复盘会」。\n\n定时任务（两个打卡时间点）：\n- **每个工作日 20:50** — 每日打卡提醒（推送今日任务清单 + 已完成进度 + 剩余项）\n- **每周日 19:30** — 周复盘推送（完成率 / 连续天数 / 四大能力雷达 / 建议改进点）\n\nThis skill is used when the user (家长) wants to operate, update, review, or\nevolve a child's study-habit system: generating a checkable daily plan,\nlogging completion, tracking streaks and capability scores, running a weekly\nfamily review, and adjusting the plan for the next week.",
+          "description_zh": "小羽习惯养成舱 — 家长为女儿小朋友（小学四年级）搭建的「从父母督办到孩子自律」的习惯养成体系。\n以《四年级上学期课程表暨学习计划》为底座，把一张静态计划表变成\n**可打卡 → 看得见 → 会复盘 → 能迁移** 的闭环工具，目标不是排满时间，\n而是把孩子从\"被催着做\"带到\"自己会启动、能坚持、扛得住\"。\n\n四段闭环（P-D-C-A）：\n- **P 计划**：计划表数字化，每天只有\"今天该做什么\"，不给他看整周的压迫感\n- **D 执行**：一键打卡（自己的事自己打），专注计时，父母只做最后检查\n- **C 检查**：完成率 / 连续天数 / 四大能力雷达 可视化，让坚持看得见\n- **A 改进**：每周日固定\"家庭 15 分钟复盘会\"，看数据、定下周一个改进点、兑积分心愿\n\n**四大底层能力（真正的目标，而非任务本身）**：\n自律力 / 专注力 / 坚持力 / 自主力 —— 每周只重点练 1 项，用\"本周重点\"机制聚焦。\n\n触发词：「小羽习惯养成舱」「习惯养成舱」「学习习惯」「打卡表」「小朋友的打卡」\n「今日打卡」「本周复盘」「学习计划表」「帮孩子做打卡」「积分」「本周重点」\n「生成打卡表」「更新计划表」「开复盘会」。\n\n定时任务（两个打卡时间点）：\n- **每个工作日 20:50** — 每日打卡提醒（推送今日任务清单 + 已完成进度 + 剩余项）\n- **每周日 19:30** — 周复盘推送（完成率 / 连续天数 / 四大能力雷达 / 建议改进点）\n\nThis skill is used when the user (家长) wants to operate, update, review, or\nevolve a child's study-habit system: generating a checkable daily plan,\nlogging completion, tracking streaks and capability scores, running a weekly\nfamily review, and adjusting the plan for the next week.",
+          "downloads": 42,
+          "homepage": "https://api.skillhub.cn/user_d5f409ba/learning-habit-copilot",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "小羽习惯养成舱",
+          "namespace": {
+            "canonicalName": "@user_d5f409ba/learning-habit-copilot",
+            "displayName": "user_d5f409ba",
+            "handle": "user_d5f409ba",
+            "publicSlug": "learning-habit-copilot"
+          },
+          "ownerName": "user_d5f409ba",
+          "score": 290.05524861878456,
+          "slug": "learning-habit-copilot",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-family",
+              "name": "家庭助手"
+            },
+            {
+              "key": "life-habit",
+              "name": "效率习惯"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793787875572,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776859507501,
+          "description": "Generates complete reference-grounded single-drug adverse-effect network-pharmacology research designs from a user-provided drug, adverse event, and desired evidence depth. Always use this skill when a user wants to design, plan, or upgrade a conventional network-pharmacology study centered on one fixed drug and one fixed adverse-effect endpoint, using drug-target prediction, adverse-event target collection, overlap analysis, PPI hub prioritization, enrichment interpretation, molecular docking, and optional orthogonal transcriptomic or literature validation. Covers five study patterns (canonical hub-first, cardiotoxicity or electrophysiology-oriented, immune-inflammatory adverse effect, organ-toxicity pathway context, translational validation) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with a recommended primary plan, dependency/evidence map, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path, verified-reference pack, and self-critical risk review.",
+          "description_zh": "Generates complete reference-grounded single-drug adverse-effect network-pharmacology research designs from a user-provided drug, adverse event, and desired evidence depth. Always use this skill when a user wants to design, plan, or upgrade a conventional network-pharmacology study centered on one fixed drug and one fixed adverse-effect endpoint, using drug-target prediction, adverse-event target collection, overlap analysis, PPI hub prioritization, enrichment interpretation, molecular docking, and optional orthogonal transcriptomic or literature validation. Covers five study patterns (canonical hub-first, cardiotoxicity or electrophysiology-oriented, immune-inflammatory adverse effect, organ-toxicity pathway context, translational validation) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with a recommended primary plan, dependency/evidence map, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path, verified-reference pack, and self-critical risk review.",
+          "downloads": 632,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/single-drug-adverse-effect-pathway-anchored-network-pharmacology",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Single Drug Adverse Effect Pathway Anchored Network Pharmacology",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/single-drug-adverse-effect-pathway-anchored-network-pharmacology",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "single-drug-adverse-effect-pathway-anchored-network-pharmacology"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 4364.640883977901,
+          "slug": "single-drug-adverse-effect-pathway-anchored-network-pharmacology",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793786980454,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        }
+      ],
+      "total": 79
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

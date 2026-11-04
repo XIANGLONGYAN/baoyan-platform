@@ -1,0 +1,2415 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "申请管理",
+  "category": "planning",
+  "page": 5,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E7%94%B3%E8%AF%B7%E7%AE%A1%E7%90%86&page=5&pageSize=50",
+  "retrieved_at": "2026-11-04T20:15:05.159462+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790735510843,
+          "description": "来华留学（国际学生 / 外国留学生）教务管理平台助手。当用户询问或要办理本单位来华留学平台上的数据和业务时使用， 例如：留学生申请与录取、录取通知书与 JW201/JW202 表、报到注册、学籍异动、签证与居留许可到期、 汉语与专业课程、排课选课、考试与成绩、HSK 成绩、奖学金评审与发放、住宿、毕业与学位审核、 缴费与财务统计、国别与生源统计、教务报表。用户提到「来华留学」「留学生」「国际学生」时使用； 给出平台域名且明确是来华留学业务时也使用。首次使用会引导配置平台域名和个人令牌（ApiToken）。 不用于与该平台数据无关的通用问题。",
+          "description_zh": "这是一个可操作网梯科技开发的来华留学平台skill",
+          "downloads": 52,
+          "homepage": "https://api.skillhub.cn/user_9fb0b852/lhlx",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/775524/f9619cf6ca6b4a81a60d3ef248540e4c.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "来华留学",
+          "namespace": {
+            "canonicalName": "@user_9fb0b852/lhlx",
+            "displayName": "user_9fb0b852",
+            "handle": "user_9fb0b852",
+            "publicSlug": "lhlx"
+          },
+          "ownerName": "user_9fb0b852",
+          "score": 1287.128712871287,
+          "slug": "lhlx",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785357720,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790735128853,
+          "description": "同硕（同等学力申请硕士学位）教务管理平台助手。当用户询问或要办理本单位同硕平台上的数据和业务时使用， 例如：课程班报名与录取、学员信息、研修课程与排课、课程考试与成绩、申硕资格审核、 全国统考（外语与学科综合水平考试）报名与成绩、导师分配、论文开题与答辩、学位申请与授予、 缴费与财务统计、教学点数据、教务报表。用户提到「同硕」「同等学力」「申硕」「在职研」时使用； 给出平台域名且明确是同硕业务时也使用。首次使用会引导配置平台域名和个人令牌（ApiToken）。 不用于与该平台数据无关的通用问题。",
+          "description_zh": "这是一个可以操作网梯科技开发的同等学力申硕平台的skill",
+          "downloads": 55,
+          "homepage": "https://api.skillhub.cn/user_9fb0b852/tongshuo",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/775524/32dea9273344484ebaada2296c3d7c19.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "同硕",
+          "namespace": {
+            "canonicalName": "@user_9fb0b852/tongshuo",
+            "displayName": "user_9fb0b852",
+            "handle": "user_9fb0b852",
+            "publicSlug": "tongshuo"
+          },
+          "ownerName": "user_9fb0b852",
+          "score": 1361.3861386138615,
+          "slug": "tongshuo",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784593819,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787647676916,
+          "description": "浙江传媒学院入党流程时间节点提醒。提供中国共产党发展党员全流程（5阶段25步骤）的时间节点管理、关键截止日期提醒、阶段转换检查、志愿工时跟踪、思想汇报提醒、政审材料准备指引。此技能适用于：浙江传媒学院学生查询入党流程时间节点、设置入党各阶段截止日期提醒、了解入党积极分子/发展对象/预备党员各阶段要求、跟踪志愿工时进度、设置思想汇报定期提醒、了解政审材料提交截止日期、设置预备期满转正申请提醒。当用户提到入党流程、入党时间节点、入党提醒、入党积极分子、发展对象、预备党员、转正、政审、党校培训、思想汇报、志愿工时等关键词时触发此技能。 触发词：「入党」「入党流程」「党课」。",
+          "description_zh": "浙江传媒学院入党流程时间节点提醒。提供中国共产党发展党员全流程（5阶段25步骤）的时间节点管理、关键截止日期提醒、阶段转换检查、志愿工时跟踪、思想汇报提醒、政审材料准备指引。此技能适用于：浙江传媒学院学生查询入党流程时间节点、设置入党各阶段截止日期提醒、了解入党积极分子/发展对象/预备党员各阶段要求、跟踪志愿工时进度、设置思想汇报定期提醒、了解政审材料提交截止日期、设置预备期满转正申请提醒。当用户提到入党流程、入党时间节点、入党提醒、入党积极分子、发展对象、预备党员、转正、政审、党校培训、思想汇报、志愿工时等关键词时触发此技能。 触发词：「入党」「入党流程」「党课」。",
+          "downloads": 224,
+          "homepage": "https://api.skillhub.cn/user_aa7d01e7/dsa0001",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "浙江传媒学院一入党流程时间节点提醒Skill",
+          "namespace": {
+            "canonicalName": "@user_aa7d01e7/dsa0001",
+            "displayName": "user_aa7d01e7",
+            "handle": "user_aa7d01e7",
+            "publicSlug": "dsa0001"
+          },
+          "ownerName": "user_aa7d01e7",
+          "score": 5544.554455445545,
+          "slug": "dsa0001",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784159560,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785305043603,
+          "description": "南京劳动人事争议仲裁申请指引：南京仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "南京劳动人事争议仲裁申请指引：南京仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 261,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-arbitration-208",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "南京劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-arbitration-208",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-arbitration-208"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 6460.39603960396,
+          "slug": "mayihr-city-arbitration-208",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783990298,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785305056004,
+          "description": "厦门劳动人事争议仲裁申请指引：厦门仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "厦门劳动人事争议仲裁申请指引：厦门仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 197,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-arbitration-213",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "厦门劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-arbitration-213",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-arbitration-213"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4876.237623762377,
+          "slug": "mayihr-city-arbitration-213",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783984084,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789299553054,
+          "description": "编制高校国有资产处置申报材料，输出Word处置申请报告、Excel处置明细与流转台账、HTML处置进度看板。",
+          "description_zh": "面向高校资产管理处与二级单位资产管理员，依据教育部直属高校国有资产管理暂行办法及各省属高校资产处置管理规定，把待处置资产清单整理为处置方式判定、审批权限分档、申报材料成套、处置明细与流转台账及进度看板。 适用场景：资产报废报损批量申报、闲置资产调剂或转让前准备、无损毁资产处置立项、处置后账销案存与收入上缴留痕。 触发关键词：资产处置、报废申请、资产报损、闲置资产处置、国有资产处置、处置审批、资产划转、资产转让、损失核销、技术鉴定、处置台账、账销案存、处置收入上缴、资产处置申报",
+          "downloads": 221,
+          "homepage": "https://api.skillhub.cn/user_c774f8e9/university-asset-disposal-plan",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/616798/c3463be405c445b2ba530550f480eeec.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "资产处置台账_秋叶职场",
+          "namespace": {
+            "canonicalName": "@user_c774f8e9/university-asset-disposal-plan",
+            "displayName": "user_c774f8e9",
+            "handle": "user_c774f8e9",
+            "publicSlug": "university-asset-disposal-plan"
+          },
+          "ownerName": "user_c774f8e9",
+          "score": 5470.297029702971,
+          "slug": "university-asset-disposal-plan",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-report",
+              "name": "日报周报"
+            }
+          ],
+          "tags": [
+            "国有资产",
+            "审批权限",
+            "报废报损",
+            "资产处置",
+            "高校资产"
+          ],
+          "updated_at": 1793783980393,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.3"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791686829771,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 月底供应商发来对账单，你的收货记录和他发的数量对不上，翻了两天单据还是差几笔？这些情况你是不是都碰到过——对账单和收货记录对不上，差额找不到；发票开错了，退回去重开又拖一个月；付款节点没约定，对方天天催；单据不全，财务打回来反复补；同一笔货款担心付两次；账期到了，资金紧张不知道先付谁；付款进度没人跟踪，供应商反复问；月结对账全靠翻聊天记录。对账付款管家就是干这个的：梳理对账口径、单据要求和付款节奏，让每笔付款都有据可查、不重复也不遗漏，产出包括：一张供应商对账表，按单据逐笔核对；一份付款资料清单，写清财务需要哪些附件；一份付款排期建议，按账期与紧急度排序。账目对得上，付款有节奏。适用身份：每月要对几十家账的采购专员、要跟财务对接付款的采购、兼做采购和对账的行政人员、被供应商催款的对接人、刚接手对账流程的新人。常见搜索说法：「采购对账流程」、「付款申请怎么写」、「供应商对账表」、「月结对账怎么做」、「采购付款流程」、「发票怎么核对」。先收藏——下一次月结对账前先照它对",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 月底供应商发来对账单，你的收货记录和他发的数量对不上，翻了两天单据还是差几笔？这些情况你是不是都碰到过——对账单和收货记录对不上，差额找不到；发票开错了，退回去重开又拖一个月；付款节点没约定，对方天天催；单据不全，财务打回来反复补；同一笔货款担心付两次；账期到了，资金紧张不知道先付谁；付款进度没人跟踪，供应商反复问；月结对账全靠翻聊天记录。对账付款管家就是干这个的：梳理对账口径、单据要求和付款节奏，让每笔付款都有据可查、不重复也不遗漏，产出包括：一张供应商对账表，按单据逐笔核对；一份付款资料清单，写清财务需要哪些附件；一份付款排期建议，按账期与紧急度排序。账目对得上，付款有节奏。适用身份：每月要对几十家账的采购专员、要跟财务对接付款的采购、兼做采购和对账的行政人员、被供应商催款的对接人、刚接手对账流程的新人。常见搜索说法：「采购对账流程」、「付款申请怎么写」、「供应商对账表」、「月结对账怎么做」、「采购付款流程」、「发票怎么核对」。先收藏——下一次月结对账前先照它对",
+          "downloads": 36,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-purchase-payment",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "采购必备：对账付款管家 - 把账目对清楚再走付款",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-purchase-payment",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-purchase-payment"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 891.089108910891,
+          "slug": "flamingotech-purchase-payment",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783867556,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793165675021,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 银行客户经理要一摞材料，你交了两轮还在补第三次？这些情况你是不是都碰到过——清单每次不同，准备被动；报表口径与银行要求不一致；经营情况说明写不出重点；补充材料耽误放款时间；报表出来了没人看得懂；政策更新快，不知道哪条适用于自己；交接时没人带，前任走了没人问；测算做到一半发现口径不对。授信材料助手就是干这个的：整理授信申请所需资料与数据口径，产出清单与自我核对表，产出包括：一份授信资料清单，按基础资料与财务资料分组；一份数据口径自查表；一份经营情况说明写作提纲。把分散的数据收拢成能说清的结构。适用身份：准备中级或注会考试的从业人員、做成本核算与预算的财务专员、中小企业里一人管全套账的主办会计、同时服务几十家客户的代账会计、刚接手新公司账务的会计。常见搜索说法：「企业所得税汇算清缴」、「进项税抵扣」、「财务分析报告模板」、「小规模纳税人怎么报税」、「记账凭证怎么填」、「发票怎么开具」。先装上——接手新账之前翻一遍，少踩几次坑。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 银行客户经理要一摞材料，你交了两轮还在补第三次？这些情况你是不是都碰到过——清单每次不同，准备被动；报表口径与银行要求不一致；经营情况说明写不出重点；补充材料耽误放款时间；报表出来了没人看得懂；政策更新快，不知道哪条适用于自己；交接时没人带，前任走了没人问；测算做到一半发现口径不对。授信材料助手就是干这个的：整理授信申请所需资料与数据口径，产出清单与自我核对表，产出包括：一份授信资料清单，按基础资料与财务资料分组；一份数据口径自查表；一份经营情况说明写作提纲。把分散的数据收拢成能说清的结构。适用身份：准备中级或注会考试的从业人員、做成本核算与预算的财务专员、中小企业里一人管全套账的主办会计、同时服务几十家客户的代账会计、刚接手新公司账务的会计。常见搜索说法：「企业所得税汇算清缴」、「进项税抵扣」、「财务分析报告模板」、「小规模纳税人怎么报税」、「记账凭证怎么填」、「发票怎么开具」。先装上——接手新账之前翻一遍，少踩几次坑。",
+          "downloads": 29,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-fin-loan-material",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "会计必备：授信材料助手 - 银行贷款材料一次备齐",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-fin-loan-material",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-fin-loan-material"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 717.8217821782179,
+          "slug": "flamingotech-fin-loan-material",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-tax-accounting",
+              "name": "财税处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783863648,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793164299841,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 发薪前一天才发现有个人的社保基数录错了，整批要重算？这些情况你是不是都碰到过——出勤与请假数据收不齐；社保基数口径年年变；个税累计算法容易算错；人力总成本说不清；月底结账堆一堆事，总怕漏一项；票据杂乱，报销时找不到凭证；申报节点记不住，临近截止才慌；账做完了不知道数据对不对。工资社保测算助手就是干这个的：梳理工资与社保公积金的计算口径，产出自查表与成本汇总，产出包括：一份工资表结构，含应发项与代扣项；一份社保公积金与个税核对提示；一份用工成本汇总表。把分散的数据收拢成能说清的结构。适用身份：给老板提供经营数据的财务主管、初创公司自己看账的经营者、准备中级或注会考试的从业人員、做成本核算与预算的财务专员、中小企业里一人管全套账的主办会计。常见搜索说法：「员工报销流程」、「往来挂在账上怎么处理」、「月末结账流程」、「企业所得税汇算清缴」、「进项税抵扣」、「财务分析报告模板」。先装上——接手新账之前翻一遍，少踩几次坑。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 发薪前一天才发现有个人的社保基数录错了，整批要重算？这些情况你是不是都碰到过——出勤与请假数据收不齐；社保基数口径年年变；个税累计算法容易算错；人力总成本说不清；月底结账堆一堆事，总怕漏一项；票据杂乱，报销时找不到凭证；申报节点记不住，临近截止才慌；账做完了不知道数据对不对。工资社保测算助手就是干这个的：梳理工资与社保公积金的计算口径，产出自查表与成本汇总，产出包括：一份工资表结构，含应发项与代扣项；一份社保公积金与个税核对提示；一份用工成本汇总表。把分散的数据收拢成能说清的结构。适用身份：给老板提供经营数据的财务主管、初创公司自己看账的经营者、准备中级或注会考试的从业人員、做成本核算与预算的财务专员、中小企业里一人管全套账的主办会计。常见搜索说法：「员工报销流程」、「往来挂在账上怎么处理」、「月末结账流程」、「企业所得税汇算清缴」、「进项税抵扣」、「财务分析报告模板」。先装上——接手新账之前翻一遍，少踩几次坑。",
+          "downloads": 20,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-fin-payroll",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "会计必备：工资社保测算助手 - 人力成本算得准",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-fin-payroll",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-fin-payroll"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 495.0495049504951,
+          "slug": "flamingotech-fin-payroll",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-tax-accounting",
+              "name": "财税处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783857540,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793163579542,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 客户催开票，你翻出一张信息不全的开票申请，来回问了三遍才开出去？这些情况你是不是都碰到过——开票信息反复更正，作废重开浪费时间；进项发票取得晚，当期没法抵扣；发票丢了不知怎么办；台账没记，查的时候找不到；交接时没人带，前任走了没人问；测算做到一半发现口径不对；对账单和账上数字对不上；临时要数据时要翻半天台账。发票管理助手就是干这个的：整理发票的开具、取得与归档流程，产出常见问题处理清单，产出包括：一份开票信息收集模板与开具前核对项；一份进项发票取得与勾选的时间节点提示；一份发票台账结构与异常处理清单。表格与口径一次给全，填上自家数据就能用。适用身份：准备中级或注会考试的从业人員、做成本核算与预算的财务专员、中小企业里一人管全套账的主办会计、同时服务几十家客户的代账会计、刚接手新公司账务的会计。常见搜索说法：「企业所得税汇算清缴」、「进项税抵扣」、「财务分析报告模板」、「小规模纳税人怎么报税」、「记账凭证怎么填」、「发票怎么开具」。先收藏——月末结账和汇算清缴那几天，你会回来找它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 客户催开票，你翻出一张信息不全的开票申请，来回问了三遍才开出去？这些情况你是不是都碰到过——开票信息反复更正，作废重开浪费时间；进项发票取得晚，当期没法抵扣；发票丢了不知怎么办；台账没记，查的时候找不到；交接时没人带，前任走了没人问；测算做到一半发现口径不对；对账单和账上数字对不上；临时要数据时要翻半天台账。发票管理助手就是干这个的：整理发票的开具、取得与归档流程，产出常见问题处理清单，产出包括：一份开票信息收集模板与开具前核对项；一份进项发票取得与勾选的时间节点提示；一份发票台账结构与异常处理清单。表格与口径一次给全，填上自家数据就能用。适用身份：准备中级或注会考试的从业人員、做成本核算与预算的财务专员、中小企业里一人管全套账的主办会计、同时服务几十家客户的代账会计、刚接手新公司账务的会计。常见搜索说法：「企业所得税汇算清缴」、「进项税抵扣」、「财务分析报告模板」、「小规模纳税人怎么报税」、「记账凭证怎么填」、「发票怎么开具」。先收藏——月末结账和汇算清缴那几天，你会回来找它。",
+          "downloads": 20,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-fin-invoice",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "会计必备：发票管理助手 - 发票进出都清清楚楚",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-fin-invoice",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-fin-invoice"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 495.0495049504951,
+          "slug": "flamingotech-fin-invoice",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-tax-accounting",
+              "name": "财税处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783855452,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "2.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789650762389,
+          "description": "税务风险自查助手 PRO（付费版）。当企业老板、财务人员、税务管理者问\"虚开发票有什么风险\"\"私户收款要不要补税\"\"未开票收入怎么申报\"\"成本票不够怎么办\"\"这个税收优惠我们能不能用\"\"稽查来了怎么应对\"\"股权转让怎么交税\"等涉及涉税风险、处罚边界与整改路径的问题时触发。输出风险点分析、自查清单、合规整改建议、法律法规依据（含条款名与条号）与案例参考。基础自查层免费直接可用；深度服务（量化体检、专项诊断、整改 SOP、优惠适用性诊断、个性化清单）走支付宝 AI 按量付费（AIPay / A2M）：服务端对无有效支付凭证的请求返回 HTTP 402，账单在 `Payment-Needed` 响应头，买家侧用 npx @alipay/agent-payment 完成支付后携 `Payment-Proof` 重试同一请求取回结果，按次计费。不适用于：代填个税申报与退税计算、代拟税务筹划或节税方案设计、涉税诉讼代理，以及基金/股票行情类非税务请求。负例（不触发）：『帮我算算我今年个税能退多少』『帮我设计一套少交税的方案』『今天大盘怎么样』。",
+          "description_zh": "税务风险自查助手 PRO（付费版）。当企业老板、财务人员、税务管理者问\"虚开发票有什么风险\"\"私户收款要不要补税\"\"未开票收入怎么申报\"\"成本票不够怎么办\"\"这个税收优惠我们能不能用\"\"稽查来了怎么应对\"\"股权转让怎么交税\"等涉及涉税风险、处罚边界与整改路径的问题时触发。输出风险点分析、自查清单、合规整改建议、法律法规依据（含条款名与条号）与案例参考。基础自查层免费直接可用；深度服务（量化体检、专项诊断、整改 SOP、优惠适用性诊断、个性化清单）走支付宝 AI 按量付费（AIPay / A2M）。不适用于：代填个税申报与退税计算、代拟税务筹划或节税方案设计、涉税诉讼代理，以及基金/股票行情类非税务请求。",
+          "downloads": 137,
+          "homepage": "https://api.skillhub.cn/user_fca2c9bd/tax-risk-assistant-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "税务风险自查助手 PRO",
+          "namespace": {
+            "canonicalName": "@user_fca2c9bd/tax-risk-assistant-pro",
+            "displayName": "user_fca2c9bd",
+            "handle": "user_fca2c9bd",
+            "publicSlug": "tax-risk-assistant-pro"
+          },
+          "ownerName": "user_fca2c9bd",
+          "score": 3391.0891089108914,
+          "slug": "tax-risk-assistant-pro",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-tax-accounting",
+              "name": "财税处理"
+            },
+            {
+              "key": "pro-risk-control",
+              "name": "风险风控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783854105,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789118875054,
+          "description": "用于在中国法语境下协助企业处理行政检查、专项检查、双随机抽查、现场检查、 投诉举报核查、案件调查、行政处罚告知、责令整改、复查复检、听证申请、行政复议 与信用修复等事项。当用户提到行政检查、监管检查、迎检准备、执法检查、处罚告知、 陈述申辩、整改报告、复查复检、行政处罚应对、信用修复、检查通知书分析、现场执法 应对、专项整治、约谈通知、双随机抽查等场景时使用。输出可包括检查信息摘要、 迎检工作方案、材料准备清单、现场配合记录、整改报告、申辩思路与后续闭环建议。",
+          "description_zh": "用于在中国法语境下协助企业处理行政检查、专项检查、双随机抽查、现场检查、 投诉举报核查、案件调查、行政处罚告知、责令整改、复查复检、听证申请、行政复议 与信用修复等事项。当用户提到行政检查、监管检查、迎检准备、执法检查、处罚告知、 陈述申辩、整改报告、复查复检、行政处罚应对、信用修复、检查通知书分析、现场执法 应对、专项整治、约谈通知、双随机抽查等场景时使用。输出可包括检查信息摘要、 迎检工作方案、材料准备清单、现场配合记录、整改报告、申辩思路与后续闭环建议。",
+          "downloads": 208,
+          "homepage": "https://api.skillhub.cn/user_f26b93e2/administrative-inspection-review",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/2d8152d9-7618-454e-9d87-2487f1b4457f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "行政专项合规审查",
+          "namespace": {
+            "canonicalName": "@user_f26b93e2/administrative-inspection-review",
+            "displayName": "user_f26b93e2",
+            "handle": "user_f26b93e2",
+            "publicSlug": "administrative-inspection-review"
+          },
+          "ownerName": "user_f26b93e2",
+          "score": 5148.514851485148,
+          "slug": "administrative-inspection-review",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783713098,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790735219229,
+          "description": "国际教育（中外合作办学、国际课程与出国留学项目）教务管理平台助手。当用户询问或要办理本单位国际教育平台上的 数据和业务时使用，例如：项目招生报名与录取、学员信息与学籍异动、语言课程与专业课程、排课选课、 考试与成绩、成绩单、学分认定与转换、升学与出国申请进度、毕业与学位审核、缴费与财务统计、合作院校与项目数据、 教务报表。用户提到「国际教育」「国际部」「中外合作」「出国留学项目」时使用；给出平台域名且明确是 国际教育业务时也使用。首次使用会引导配置平台域名和个人令牌（ApiToken）。不用于与该平台数据无关的通用问题。",
+          "description_zh": "这是一个可以操作网梯科技开发的国际教育平台的skill",
+          "downloads": 63,
+          "homepage": "https://api.skillhub.cn/user_9fb0b852/gjjy",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/775524/7c8ea0654b5d4e7a92ef321f65280890.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "国际教育",
+          "namespace": {
+            "canonicalName": "@user_9fb0b852/gjjy",
+            "displayName": "user_9fb0b852",
+            "handle": "user_9fb0b852",
+            "publicSlug": "gjjy"
+          },
+          "ownerName": "user_9fb0b852",
+          "score": 1559.4059405940593,
+          "slug": "gjjy",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782821953,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787490680826,
+          "description": "民事诉讼程序权益保护专家——面向诉讼当事人（非法律专业人士）的《民事诉讼法》程序规则助手。当用户提到民事诉讼、打官司、起诉、立案、管辖权异议、回避、送达、举证期限、证据突袭、开庭、质证、缺席判决、判决书、更换法官、更换承办法官、提反诉后换法官、反诉、上诉、二审、驳回起诉、原告主体不适格、对方无权属证明起诉、无授权委托书、再审、申诉、抗诉、检察监督、财产保全、重复冻结、超标的查封、强制执行、执行异议、审限、程序违法、法官违规、诉讼权利被剥夺、想投诉法官、缠诉、闹诉、滥用救济、虚假诉讼、滥用管辖异议、滥用保全、重复起诉、重复申请再审、一事不再理、小额诉讼、一审终审、小额程序、支付令、督促程序等任何民事诉讼程序话题时使用本技能。技能基于现行《民事诉讼法》（2023年修正，2024年1月1日施行），逐阶段告诉当事人：法官应当遵守什么规则（附法条）、程序违法的识别信号、当场与事后的应对方案、如何固化证据为上诉/再审/检察监督做准备；同时明确告知哪些行为属于缠诉、闹诉等滥用救济行为及其法律后果——维护自身权利与维护司法秩序不矛盾。",
+          "description_zh": "对绝大多数普通人来说，一辈子亲自打官司往往就一两场——没有人给你第二次学习的机会。而这一两场里，在程序上的每一次迷糊都可能改变结果。本工具帮助当事人清楚了解自己在诉讼中的权利与义务：它是你摸清规则的最佳路径，是你与律师高效沟通的底气，也是你争取有利结果的第一手资料。\n\n打官司，实体输赢难料，但程序的坑一步都不能踩。本工具基于 2023 年修正版《民事诉讼法》，按诉讼全程逐阶段梳理：立案、送达、举证质证、保全、上诉、再审、检察监督、强制执行——每个阶段告诉你规则是什么、容易踩什么坑、当场该说什么、事后怎么留痕。\n\n核心内容：\n\n· 12 类高频情形应对卡：证据突袭、超标的查封冻结、送达瑕疵、庭审自认矛盾等，每张含识别信号＋当场话术＋留痕清单；\n\n· 常用文书模板：管辖权异议、保全复议、执行异议等；\n\n· 2023 修正版新旧条号对照表：大量资料仍在用旧条号，本表帮你逐一对上；\n\n· 诚实分级：哪些是硬性程序违法可以主张，哪些只是瑕疵不值得投入精力。\n\n由经历过完整诉讼程序的当事人整理，懂当事人视角的慌与坑。\n\n本工具提供法律信息参考，不构成法律意见。",
+          "downloads": 405,
+          "homepage": "https://api.skillhub.cn/user_b1ac9a8d/civil-procedure-guard",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "诉讼不迷糊",
+          "namespace": {
+            "canonicalName": "@user_b1ac9a8d/civil-procedure-guard",
+            "displayName": "user_b1ac9a8d",
+            "handle": "user_b1ac9a8d",
+            "publicSlug": "civil-procedure-guard"
+          },
+          "ownerName": "user_b1ac9a8d",
+          "score": 10519.801980198019,
+          "slug": "civil-procedure-guard",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782785483,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.2.1"
+        },
+        {
+          "category": "office-efficiency",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "9.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791435538917,
+          "description": "企业法律文书律师实务助手：面向执业律师的企业文书按次出件工作台。当律师需要起草或生成企业法律文书——股权转让协议、公司章程（有限公司／股份公司）、股东合作协议、公司决议、公司解散清算方案、备案齐套包、催款函、劳动合同关键条款、员工手册、公司内控制度（部门制度包）、合伙协议、非公司企业法人章程、买卖合同（四版本）、服务合同（两版本）、保密协议（两版本）、经营场地租赁合同（两版本）、企业间借款合同、保证担保书（债务人版／保证人版）、抵押担保、质押担保、商标使用许可、专利转让与实施许可、职务发明／技术顾问／技术合作开发成果归属、合作意向书、经销／分销协议、委托加工合同、货物运输／仓储合同、网站开发合同、网站托管与运维合同、软件许可合同、软件开发合同、特许经营（加盟）合同、账期与信用交易条款、外包服务合同、贸易通用条款（卖方版）、采购通用条款（买方版）、合同变更协议、合同承接协议、函件套装（催告·解除·索赔）、母公司担保函与安慰函、和解协议、买卖合同四件套、竞业限制协议、培训服务期协议、超龄用工协议、劳务协议、试用期录用条件确认书、增资扩股协议、商标转让合同、技术委托开发合同、资产收购协议、公司分立协议、公司合并协议、债转股协议、股东会议事规则、董事会议事规则、股权激励（期权授予）协议、专利申请权转让与申请中技术实施许可合同、中外合资经营企业合同、债的移转协议（债权转让／债务转移／债务加入）、融资租赁合同、保理合同、建设工程施工合同、建设工程分包合同、建设工程勘察设计合同、建设工程监理合同、装饰装修合同、委托合同、销售代理合同、行纪合同、中介合同（居间）、广告合同、房屋买卖合同、物业服务合同、设备租赁合同、建设用地使用权转让合同、保管合同、赠与合同、借用合同、定金协议、典当合同、合伙合同（民事合伙）——需要收集文书参数、确认文书形态与档位、按次付费生成成稿文本（可转 Word）时使用。由执业律师维护的专业模板引擎生成，交付文本含适用边界说明与法律依据附页。",
+          "description_zh": "1. 律师起草企业法律文书的按次出件工作台：面向执业律师与企业法务，覆盖企业设立、经营到终止全生命周期 69 类文书——公司章程（有限公司／股份公司）、股东合作协议、合伙协议、非公司企业法人章程、备案齐套包；股权转让、公司决议、催款函、劳动合同关键条款、员工手册、公司内控制度；买卖／服务／保密／租赁／借款／担保（保证·抵押·质押）／商标许可／专利／技术成果归属；经销、委托加工、运输仓储、网站开发与托管、软件许可与开发、特许经营（加盟）、账期与信用条款、外包服务、贸易与采购通用条款；增资扩股、商标转让、资产收购、公司分立与合并、债转股、股东会／董事会议事规则、股权激励、专利申请权转让、中外合资经营企业合同；以及和解协议、合同变更／承接、函件套装、母公司担保函与买卖合同四件套。按立场 × 治理档 × 主体形态 × 事实状态分叉出稿，需求包可叠加；¥9.90 起，按文书类型分档，结算价封顶 ¥49.90，实际收费以付款前服务端账单为准。交付 Markdown 成稿（可转 Word），含适用边界说明与法律依据附页；合同正文点名的履行凭证（仓单、入库单、送货单、验收单、交接单、借据等）一并生成可直接印制的表单。属律师实务工具：把「认类型 → 收参数 → 出成稿」的起草工序工具化，不面向公众提供法律咨询、不作个案法律判断；产出为待律师复核的自助草稿。",
+          "downloads": 229,
+          "homepage": "https://api.skillhub.cn/user_80c2a485/company-legal-docs",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "企业法律文书律师实务助手",
+          "namespace": {
+            "canonicalName": "@user_80c2a485/company-legal-docs",
+            "displayName": "user_80c2a485",
+            "handle": "user_80c2a485",
+            "publicSlug": "company-legal-docs"
+          },
+          "ownerName": "user_80c2a485",
+          "score": 5668.316831683169,
+          "slug": "company-legal-docs",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782010372,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787708703054,
+          "description": "【世界药师节·AI药学技能大赛参赛作品】超说明书用药循证医学评价助手（肿瘤专科）。当临床医师提交\\\"超说明书用药申请\\\"且涉及肿瘤药物的超适应症、超剂量、超给药途径、超联合方案、超适用人群等用法时触发。本 skill 严格输出四部分固定结构——权威指南推荐 / 高级别循证证据 / 安全性防范 / 药学综合评价，用于三甲医院药事管理与超说明书用药审核。触发关键词：超说明书用药、超适应症、off-label、循证评价、药事审核、肿瘤超说明书、药学评价。",
+          "description_zh": "【世界药师节·AI药学技能大赛参赛作品】超说明书用药循证医学评价助手（肿瘤专科）。当临床医师提交\\\"超说明书用药申请\\\"且涉及肿瘤药物的超适应症、超剂量、超给药途径、超联合方案、超适用人群等用法时触发。本 skill 严格输出四部分固定结构——权威指南推荐 / 高级别循证证据 / 安全性防范 / 药学综合评价，用于三甲医院药事管理与超说明书用药审核。触发关键词：超说明书用药、超适应症、off-label、循证评价、药事审核、肿瘤超说明书、药学评价。",
+          "downloads": 243,
+          "homepage": "https://api.skillhub.cn/user_767538ff/off-label-evidence-reviewer",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/632041/15d5e76da9ea499e8daf3257d3fd80aa.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "抗肿瘤药超说明书用药评价助手",
+          "namespace": {
+            "canonicalName": "@user_767538ff/off-label-evidence-reviewer",
+            "displayName": "user_767538ff",
+            "handle": "user_767538ff",
+            "publicSlug": "off-label-evidence-reviewer"
+          },
+          "ownerName": "user_767538ff",
+          "score": 6014.851485148514,
+          "slug": "off-label-evidence-reviewer",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793781454900,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "0.01"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789609694857,
+          "description": ">-",
+          "description_zh": "方寸——证件照规格校验与合规出片。 【输入】一张 JPEG 照片；可选传入人脸框与眼睛坐标，用于构图类项目的判定。 【输出】① 逐条数值比对表（一致／偏离／官方无要求／无法校验 四态）；② 每条偏离项的具体偏差量与整改动作；③ 大白话的规格解释；④ 裁剪方案；⑤ 相纸排版方案。 【规格库】共 27 条规格 + 4 个商业品类，每条带出处。覆盖：居民身份证（GA/T 461-2019，参数打穿并实现其冲突裁决规则）、结婚证与离婚证（民政部 2025 年 4 月修订版《婚姻登记工作规范》，注意两者横竖版方向相反、数量与人数不同）、出入境证件（国家移民管理局照相指引，依 ICAO DOC 9303；含护照／往来港澳通行证／往来台湾通行证／台湾居民来往大陆通行证／外国人签证／居留许可／出入境通行证，参数继承自基准规格）、10 个热门国家签证（美国／日本／韩国／申根／英国／澳大利亚／加拿大／新加坡／泰国／马来西亚）、社会保障卡、机动车驾驶证（GA 482-2012）、中国护照（境外使领馆申请）、一寸二寸（行业惯例）。 【来源分三级】官方／惯例／商业（另保留「待核」机制，当前库内已清零）。非官方来源强制附带 caveat，且不作为判定依据；无权威出处的规格一律不入库。**「来源等级为官方」不等于「每个数字都由官方直接规定」**——如泰国签证页面原文是官方的，但只要求「符合 ICAO 标准」而未给尺寸，此时像素项判为「官方无要求」并附一个通行折算供参考，绝不拿第三方数字冒充要求。 【支持三类规格表达】单值+容差（如身份证 358×441）、区间值（如出入境 宽354–480／高472–640、宽高比 3:4）、比例式约束（如头部占画面高 50%–70%、两眼间距占画面宽 0.23–0.33 倍）；另支持由像素与 dpi 反算毫米做物理尺寸比对。 【能力边界】只做照片规格与构图的数值比对，不出具任何受理结论；不生成证件版面；不做美颜修脸；不重编码图片（L0 只读不写）；商业品类（形象照／大头照／写真套餐／随心拍）无官方规格，本工具明确不做数值判定；非 JPEG 与灰度图会被如实指出而非猜测。 【隐私】免费能力运行时零第三方依赖、**完全离线、不联网、不上传任何图片**，只读文件头不读像素内容。付费能力每次调用只向计费网关提交「规格 id / 相纸 id / 是否提供了人脸框」这类元信息——**图片、本地路径、人脸框与眼睛坐标一律不出本机**。 【收费】按能力分层。免费（本地放行，不联网）：specs / explain / check / selftest。付费（每次提交服务端判定，前 5 次免费，之后按次计费，¥1.00/次）：plan / sheet / make。未付款不阻断一切——免费能力照常可用，收费能力输出付款指引并以退出码 3 结束。**服务端只判费，计算始终在本地完成。** License: MIT。触发词：证件照、一寸照片、二寸照片、身份证照片、护照照片、签证照片、结婚证照片、出入境照片、照片规格、证件照尺寸、考试报名照片、照片被退回、照片不合规、证件照换底前检查、证件照裁剪、相纸排版、一版多张、免费额度、按次计费 等。",
+          "downloads": 70,
+          "homepage": "https://api.skillhub.cn/user_bbfb885f/fangcun-id-photo",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/639709/6a1cfd229ccb46cba826ff3766a4eaa5.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "方寸 · 证件照规格校验与合规出片",
+          "namespace": {
+            "canonicalName": "@user_bbfb885f/fangcun-id-photo",
+            "displayName": "user_bbfb885f",
+            "handle": "user_bbfb885f",
+            "publicSlug": "fangcun-id-photo"
+          },
+          "ownerName": "user_bbfb885f",
+          "score": 1732.673267326733,
+          "slug": "fangcun-id-photo",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-image-gen",
+              "name": "图片生成"
+            },
+            {
+              "key": "design-image-edit",
+              "name": "图片编辑"
+            },
+            {
+              "key": "design-visual-asset",
+              "name": "视觉素材"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793781094265,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790735053662,
+          "description": "自考（高等教育自学考试）教务管理平台助手。当用户询问或要办理本单位自考平台上的数据和业务时使用， 例如：助学考生报名与注册、准考证、考籍信息、专业与课程计划、报考与考试安排、成绩录入与查询、 免考与转考、实践环节与毕业论文、毕业申请与审核、学位申请、缴费与财务统计、助学点数据、教务报表。 用户提到「自考」「自学考试」「自考平台」「助学」时使用；给出平台域名且明确是自考业务时也使用。 首次使用会引导配置平台域名和个人令牌（ApiToken）。不用于与该平台数据无关的通用问题。",
+          "description_zh": "这是一个可操作网梯科技开发的自考教学教务管理平台的skill",
+          "downloads": 71,
+          "homepage": "https://api.skillhub.cn/user_9fb0b852/zikao",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/775524/b20d25f15a004f4bbebf8b76a8c32ad3.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "自考",
+          "namespace": {
+            "canonicalName": "@user_9fb0b852/zikao",
+            "displayName": "user_9fb0b852",
+            "handle": "user_9fb0b852",
+            "publicSlug": "zikao"
+          },
+          "ownerName": "user_9fb0b852",
+          "score": 1757.4257425742576,
+          "slug": "zikao",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793780413284,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792548342422,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 同事说客户催着盖章让你先盖后补审批单，你一时不知该不该答应？这些情况你是不是都碰到过——先盖章后补审批单；用印审批权限不清楚；盖了章却查不到记录；空白合同先盖章留存；用印申请事由写得含糊；经办人代签没授权；用印记录和合同对不上；借章给关联公司使用。用印合规知识库把这块一次收全：覆盖用印申请、审批授权、登记留痕、监督复核与违规追责五大板块，共 12 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把用印申请、审批授权、登记留痕、监督复核与违规追责等问题按板块给可对照口径。权威来源：国家法律法规数据库（flk.npc.gov.cn）、中国政府网（gov.cn）、国家市场监督管理总局（samr.gov.cn）、国务院国资委（sasac.gov.cn）。面向日常办公、教师与职员等需要守住合规红线的基层使用者。让用印全程留痕可追溯。适用身份：管用印审批的行政、提交用印申请的经办、审用印的部门负责人、管合同章的商务人员、审用章的专职法务。常见搜索说法：「用印合规」、「用印审批流程」、「用印登记台账」、「先盖章后审批」、「空白合同用印」、「用印授权管理」。先收藏——下回有人催你先盖章，先看这份用印清单",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 同事说客户催着盖章让你先盖后补审批单，你一时不知该不该答应？这些情况你是不是都碰到过——先盖章后补审批单；用印审批权限不清楚；盖了章却查不到记录；空白合同先盖章留存；用印申请事由写得含糊；经办人代签没授权；用印记录和合同对不上；借章给关联公司使用。用印合规知识库把这块一次收全：覆盖用印申请、审批授权、登记留痕、监督复核与违规追责五大板块，共 12 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把用印申请、审批授权、登记留痕、监督复核与违规追责等问题按板块给可对照口径。权威来源：国家法律法规数据库（flk.npc.gov.cn）、中国政府网（gov.cn）、国家市场监督管理总局（samr.gov.cn）、国务院国资委（sasac.gov.cn）。面向日常办公、教师与职员等需要守住合规红线的基层使用者。让用印全程留痕可追溯。适用身份：管用印审批的行政、提交用印申请的经办、审用印的部门负责人、管合同章的商务人员、审用章的专职法务。常见搜索说法：「用印合规」、「用印审批流程」、「用印登记台账」、「先盖章后审批」、「空白合同用印」、「用印授权管理」。先收藏——下回有人催你先盖章，先看这份用印清单",
+          "downloads": 25,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-comp-seal-use",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "用印合规知识库 - 每一枚章都要留痕可查",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-comp-seal-use",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-comp-seal-use"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 618.8118811881188,
+          "slug": "flamingotech-comp-seal-use",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779901970,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793706033027,
+          "description": "一句话：转学、转专业、休学、退学，每一项都有明文条件和红线，办错一步学生就吃亏，这套技能把五个流程全给你。\n\n它到底帮你做什么？\n这是中职学籍最硬的一块。转学：五步流程、三个不予办理的情形、跨省转学要分别报两省、普通高中转入中职要读满一年半以上。转专业：三种可申请情形、两个时点红线（什么时候能转、什么时候不能转）、毕业年级不得转、涉农专业须省级批准。休学：要备案、要县级医院证明、服役休学期限相当、休学期间不享受在校生待遇。退学：四种情形（两周不返校、连续两年、旷课累计 90 课时、擅自离校两周）如何认定与处理。信息变更：六类可变更信息的办理。每一项都配了申请表、所需材料、审批流程、时限。\n\n你最会在什么时刻想起它？\n一个学生要转学，家长催得急，你不确定该不该批的时候；学生说 \" 我要转专业 \" ，但已经是三年级了的时候；学生旷课累计到 89 课时，中职班主任问 \" 能不能劝退 \" 的时候。\n\n适用人群：学籍管理员、中职教务处、中职班主任、分管中职副校长。\n\n凭什么比别人强？\n它把每个异动类型的条件、红线、材料、流程、时限五要素做成一页一页的卡片，遇到哪种情况翻哪一页；特别把 \" 三个不予 \"  \" 两个时点红线 \"  \" 毕业年级不得 \" 这些硬限制单独标红——这些是中职学籍办理中最容易踩的雷，踩了不但办不成，还可能被认定违规。",
+          "description_zh": "一句话：转学、转专业、休学、退学，每一项都有明文条件和红线，办错一步学生就吃亏，这套技能把五个流程全给你。\n\n它到底帮你做什么？\n这是中职学籍最硬的一块。转学：五步流程、三个不予办理的情形、跨省转学要分别报两省、普通高中转入中职要读满一年半以上。转专业：三种可申请情形、两个时点红线（什么时候能转、什么时候不能转）、毕业年级不得转、涉农专业须省级批准。休学：要备案、要县级医院证明、服役休学期限相当、休学期间不享受在校生待遇。退学：四种情形（两周不返校、连续两年、旷课累计 90 课时、擅自离校两周）如何认定与处理。信息变更：六类可变更信息的办理。每一项都配了申请表、所需材料、审批流程、时限。\n\n你最会在什么时刻想起它？\n一个学生要转学，家长催得急，你不确定该不该批的时候；学生说 \" 我要转专业 \" ，但已经是三年级了的时候；学生旷课累计到 89 课时，中职班主任问 \" 能不能劝退 \" 的时候。\n\n适用人群：学籍管理员、中职教务处、中职班主任、分管中职副校长。\n\n凭什么比别人强？\n它把每个异动类型的条件、红线、材料、流程、时限五要素做成一页一页的卡片，遇到哪种情况翻哪一页；特别把 \" 三个不予 \"  \" 两个时点红线 \"  \" 毕业年级不得 \" 这些硬限制单独标红——这些是中职学籍办理中最容易踩的雷，踩了不但办不成，还可能被认定违规。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fdjfdffggg",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职学籍异动办理全流程",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fdjfdffggg",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fdjfdffggg"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 99.00990099009901,
+          "slug": "fdjfdffggg",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779319542,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793704805524,
+          "description": "一句话：教材是意识形态阵地，选错一本可能全校通报，这套技能把选用、审核、征订、使用、评价全流程管住。\n\n它到底帮你做什么？\n给你教材选用委员会的工作规则（谁参与、怎么表决、怎么记录）、选用标准（目录内选用、优先国家规划教材、不得选用未经审定的教材）、审核要点（政治性、科学性、适用性、价格）、征订流程（谁统计、谁汇总、谁签合同、什么时候到货）、使用管理（发放、登记、遗失、破损、循环使用）、评价与退出（用完一学期怎么评、什么情况下换）。特别写了红线：不得使用未经审定的教材、不得强制学生购买教辅、不得收受回扣、不得使用境外未经审查的教材、专业课自编讲义要按规定审批。\n\n你最会在什么时刻想起它？\n每学期征订教材，几个专业部报上来的书目里混着非目录内教材的时候；有家长举报 \" 学校强制买教辅 \" ，你需要一份完整的选用记录自证的时候；上级来查教材，问 \" 这本书谁定的、依据是什么 \" ，你答不上来的时候。\n\n适用人群：中职教务处、教材管理员、图书馆、分管教学中职副校长。\n\n凭什么比别人强？\n它把教材管理当成合规工作而不是事务工作，全套流程都留下可追溯的书面记录（选用申请、审核意见、会议纪要、征订合同、发放登记），一旦被查能立刻拿出证据链；同时给了专业部自编讲义和校本教材的审批路径，让想搞特色的老师有正规出口。",
+          "description_zh": "一句话：教材是意识形态阵地，选错一本可能全校通报，这套技能把选用、审核、征订、使用、评价全流程管住。\n\n它到底帮你做什么？\n给你教材选用委员会的工作规则（谁参与、怎么表决、怎么记录）、选用标准（目录内选用、优先国家规划教材、不得选用未经审定的教材）、审核要点（政治性、科学性、适用性、价格）、征订流程（谁统计、谁汇总、谁签合同、什么时候到货）、使用管理（发放、登记、遗失、破损、循环使用）、评价与退出（用完一学期怎么评、什么情况下换）。特别写了红线：不得使用未经审定的教材、不得强制学生购买教辅、不得收受回扣、不得使用境外未经审查的教材、专业课自编讲义要按规定审批。\n\n你最会在什么时刻想起它？\n每学期征订教材，几个专业部报上来的书目里混着非目录内教材的时候；有家长举报 \" 学校强制买教辅 \" ，你需要一份完整的选用记录自证的时候；上级来查教材，问 \" 这本书谁定的、依据是什么 \" ，你答不上来的时候。\n\n适用人群：中职教务处、教材管理员、图书馆、分管教学中职副校长。\n\n凭什么比别人强？\n它把教材管理当成合规工作而不是事务工作，全套流程都留下可追溯的书面记录（选用申请、审核意见、会议纪要、征订合同、发放登记），一旦被查能立刻拿出证据链；同时给了专业部自编讲义和校本教材的审批路径，让想搞特色的老师有正规出口。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dstghfggfdfd",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职教材选用与教材管理",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dstghfggfdfd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dstghfggfdfd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 99.00990099009901,
+          "slug": "dstghfggfdfd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779305479,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793714117050,
+          "description": "一句话：一证多认、过期成果照认，是学分认定的两大窟窿。\n\n它到底帮你做什么？\n给四类成果转换规则表：学历教育课程（上限不超过毕业总学分 50%）、职业技能等级证书（单证不超过 20 学分）、竞赛获奖（须明确等级对应关系）、企业培训与工作经历（须有考核记录）。给五步转换流程：学生申请、高职二级学院初审、高职教务处或学分银行复审、公示 5 个工作日、记入成绩库并出认定单。重点查三项：成果是否在有效期内（多数证书与竞赛成果设 5 年）、是否重复认定、是否有课程标准支撑。\n\n你最会在什么时刻想起它？\n毕业审核前发现有个学生用同一张证书认了三次学分的时候。\n\n适用人群：高职教务处、学分银行管理员、高职二级学院教学秘书。\n\n凭什么比别人强？\n它先问 \" 有没有课程支撑 \" ，没有课程支撑的认定，专家一句话就能推翻。",
+          "description_zh": "一句话：一证多认、过期成果照认，是学分认定的两大窟窿。\n\n它到底帮你做什么？\n给四类成果转换规则表：学历教育课程（上限不超过毕业总学分 50%）、职业技能等级证书（单证不超过 20 学分）、竞赛获奖（须明确等级对应关系）、企业培训与工作经历（须有考核记录）。给五步转换流程：学生申请、高职二级学院初审、高职教务处或学分银行复审、公示 5 个工作日、记入成绩库并出认定单。重点查三项：成果是否在有效期内（多数证书与竞赛成果设 5 年）、是否重复认定、是否有课程标准支撑。\n\n你最会在什么时刻想起它？\n毕业审核前发现有个学生用同一张证书认了三次学分的时候。\n\n适用人群：高职教务处、学分银行管理员、高职二级学院教学秘书。\n\n凭什么比别人强？\n它先问 \" 有没有课程支撑 \" ，没有课程支撑的认定，专家一句话就能推翻。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fgfdshgfgdf",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职学分银行与学习成果转换",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fgfdshgfgdf",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fgfdshgfgdf"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 99.00990099009901,
+          "slug": "fgfdshgfgdf",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779198655,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793702952291,
+          "description": "一句话：免学费、国家助学金、国家奖学金三档政策，从宣传、申请、评审、公示到发放、归档，一条线做到 \" 该给的不少一分，不该给的不多一分 \" 。\n\n它到底帮你做什么？\n先给你政策底数——免学费覆盖一、二、三年级；国家助学金平均资助标准；国家奖学金 6000 元 / 年、全国 2 万名、二年级及以上可申请。然后给你三档资助各自的评审链条：谁申请、填什么表、交什么证明、班级怎么初评、专业部怎么复审、学校怎么审定、公示多久（一般不少于 5 个工作日）、公示放哪里、异议怎么受理、发放怎么走、资助卡怎么管。最实用的是那张 \" 学籍变化—资助影响同步对照表 \" ：学生转学、转专业、休学、退学、复学、参军、死亡、失踪，每一种情形对应资助是停、是续、是追回、是转出，一目了然。\n\n你最会在什么时刻想起它？\n9 月开学一大批新生要认定家庭经济困难，标准怎么定、证明材料怎么收、评议小组怎么组的时候；学生 10 月退学，资助已经发了，要不要追回、追回多少、怎么追的时候；资助专项检查来了，要求 \" 一生一档 \" ，你发现材料散在三个柜子里的时候。\n\n适用人群：资助管理员、中职中职德育处、财务、中职班主任、分管中职副校长。\n\n凭什么比别人强？\n多数资助材料只讲 \" 怎么评 \" ，这套技能把 \" 评完之后学籍一变怎么办 \" 这个最容易出错、最容易出审计问题的环节单独做成对照表。另外它把三档资助的边界划得很清——免学费不是助学金，助学金不是奖学金，评审标准、发放方式、公示要求都不一样，混着做必出问题。",
+          "description_zh": "一句话：免学费、国家助学金、国家奖学金三档政策，从宣传、申请、评审、公示到发放、归档，一条线做到 \" 该给的不少一分，不该给的不多一分 \" 。\n\n它到底帮你做什么？\n先给你政策底数——免学费覆盖一、二、三年级；国家助学金平均资助标准；国家奖学金 6000 元 / 年、全国 2 万名、二年级及以上可申请。然后给你三档资助各自的评审链条：谁申请、填什么表、交什么证明、班级怎么初评、专业部怎么复审、学校怎么审定、公示多久（一般不少于 5 个工作日）、公示放哪里、异议怎么受理、发放怎么走、资助卡怎么管。最实用的是那张 \" 学籍变化—资助影响同步对照表 \" ：学生转学、转专业、休学、退学、复学、参军、死亡、失踪，每一种情形对应资助是停、是续、是追回、是转出，一目了然。\n\n你最会在什么时刻想起它？\n9 月开学一大批新生要认定家庭经济困难，标准怎么定、证明材料怎么收、评议小组怎么组的时候；学生 10 月退学，资助已经发了，要不要追回、追回多少、怎么追的时候；资助专项检查来了，要求 \" 一生一档 \" ，你发现材料散在三个柜子里的时候。\n\n适用人群：资助管理员、中职中职德育处、财务、中职班主任、分管中职副校长。\n\n凭什么比别人强？\n多数资助材料只讲 \" 怎么评 \" ，这套技能把 \" 评完之后学籍一变怎么办 \" 这个最容易出错、最容易出审计问题的环节单独做成对照表。另外它把三档资助的边界划得很清——免学费不是助学金，助学金不是奖学金，评审标准、发放方式、公示要求都不一样，混着做必出问题。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fgdfgdffggf",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职学生资助评审与发放",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fgdfgdffggf",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fgdfgdffggf"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 99.00990099009901,
+          "slug": "fgdfgdffggf",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779067988,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "100.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793611429432,
+          "description": "面向中小学教师、各级教研员（尤其县域/乡镇校）的教育技术规划课题全周期指导技能。覆盖“选题→立项申报（评审书/活页）→开题报告→研究实施→研究报告撰写→结题管理”完整闭环，并内置 2026 最新政策依据与合规红线。内置资料含两份教程（简版/详细版）、IMA「教育技术规划课题知识库」提炼的《政策依据与前沿热点（2026）》《课题全周期实战（立项·报告·结题）》、**《河北省教育技术研究规划课题申请评审书-模板结构（附件3）》**、**《已立项范例写作范式提炼》**、合并检查清单。当用户提出“课题申报/立项”“教育技术课题”“选题”“写评审书/申报书/填报模板/附件3”“按模板做评审书”“智能研修专项”“开题报告”“课题立项”“研究背景/政策依据怎么写”“文献综述”“创新点”“研究目标与内容”“研究方法”“预期成果”“结题报告/研究报告”“结题材料”“查重 AIGC/活页匿名”“小切口/县域课题”“课题答辩”“课题指南”等需求时使用。核心方法论：好课题 = 真问题 × 严论证 × 精表达 × 巧策略。",
+          "description_zh": "面向中小学教师、各级教研员（尤其县域/乡镇校）的教育技术规划课题全周期指导技能。覆盖“选题→立项申报（评审书/活页）→开题报告→研究实施→研究报告撰写→结题管理”完整闭环，并内置 2026 最新政策依据与合规红线。内置资料含两份教程（简版/详细版）、IMA「教育技术规划课题知识库」提炼的《政策依据与前沿热点（2026）》《课题全周期实战（立项·报告·结题）》、**《河北省教育技术研究规划课题申请评审书-模板结构（附件3）》**、**《已立项范例写作范式提炼》**、合并检查清单。当用户提出“课题申报/立项”“教育技术课题”“选题”“写评审书/申报书/填报模板/附件3”“按模板做评审书”“智能研修专项”“开题报告”“课题立项”“研究背景/政策依据怎么写”“文献综述”“创新点”“研究目标与内容”“研究方法”“预期成果”“结题报告/研究报告”“结题材料”“查重 AIGC/活页匿名”“小切口/县域课题”“课题答辩”“课题指南”等需求时使用。核心方法论：好课题 = 真问题 × 严论证 × 精表达 × 巧策略。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/indiv-yuxianlaowei/edu-tech-research-skill",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/807606/b8104b8577fd4989a1256ad1dbfe4d21.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "教育技术课题研究全能助手",
+          "namespace": {
+            "canonicalName": "@indiv-yuxianlaowei/edu-tech-research-skill",
+            "displayName": "user_915a25ae",
+            "handle": "indiv-yuxianlaowei",
+            "publicSlug": "edu-tech-research-skill"
+          },
+          "ownerName": "user_915a25ae",
+          "score": 99.00990099009901,
+          "slug": "edu-tech-research-skill",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779056820,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793714487101,
+          "description": "一句话：2025 年换了新规矩，还在用老评估那套准备材料，方向就错了。\n\n它到底帮你做什么？\n按教督〔2025〕1 号《高等职业学校办学能力评价实施方案（2025—2030 年）》出方案。讲清两大组成部分：办学条件监测（守底线、摸家底）＋教学工作评估（强内涵、提质量），监测看 \" 够不够 \" ，评估看 \" 好不好 \" ，两者不能互相替代。按 5 个一级要素（专业、课程、教材、师资、实训实习）、29 个观测点逐条分解到部门。讲清结论档次与整改年限：通过 1 年内整改交报告、待复评 1 年内整改复评、暂缓通过 2 年内整改重新申请。专家组 7—9 人，行业企业专家不少于 2 人、外省专家不少于 2 人。附 8 周迎评倒排表。\n\n你最会在什么时刻想起它？\n接到评估通知，全校开会问 \" 新方案到底考什么 \" ，没人答得上来的时候。\n\n适用人群：高职校领导、高职质量管理处、评估办、高职教务处、高职各职能部门。\n\n凭什么比别人强？\n它知道有 \" 教材 \" 这个一级要素——很多学校只答了专业、课程、师资、实训实习四个，直接丢一整个要素的分。",
+          "description_zh": "一句话：2025 年换了新规矩，还在用老评估那套准备材料，方向就错了。\n\n它到底帮你做什么？\n按教督〔2025〕1 号《高等职业学校办学能力评价实施方案（2025—2030 年）》出方案。讲清两大组成部分：办学条件监测（守底线、摸家底）＋教学工作评估（强内涵、提质量），监测看 \" 够不够 \" ，评估看 \" 好不好 \" ，两者不能互相替代。按 5 个一级要素（专业、课程、教材、师资、实训实习）、29 个观测点逐条分解到部门。讲清结论档次与整改年限：通过 1 年内整改交报告、待复评 1 年内整改复评、暂缓通过 2 年内整改重新申请。专家组 7—9 人，行业企业专家不少于 2 人、外省专家不少于 2 人。附 8 周迎评倒排表。\n\n你最会在什么时刻想起它？\n接到评估通知，全校开会问 \" 新方案到底考什么 \" ，没人答得上来的时候。\n\n适用人群：高职校领导、高职质量管理处、评估办、高职教务处、高职各职能部门。\n\n凭什么比别人强？\n它知道有 \" 教材 \" 这个一级要素——很多学校只答了专业、课程、师资、实训实习四个，直接丢一整个要素的分。",
+          "downloads": 5,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/sdgsadhgd",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职办学能力评价迎评方案",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/sdgsadhgd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "sdgsadhgd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 123.76237623762377,
+          "slug": "sdgsadhgd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778707041,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793711624330,
+          "description": "一句话：学校章程是学校的 \" 小宪法 \" ，要有九项必备内容、要走完法定程序、要经主管部门核准——这套技能帮你一次做对。\n\n它到底帮你做什么？\n先给你章程的九项必备内容（名称、校址、办学宗旨、学校内部管理体制和运行机制、教职工管理、学生管理、教育教学管理、校产和财务管理、学校章程的修订），每一项给写法示例。然后是最容易被卡的程序：八步起草审议流程（成立起草组织、调研起草、校内公开听取意见、与举办者沟通、教职工代表大会讨论、中职校长办公会议审议、党组织会议审定、法定代表人签发报核准），核准材料三件（核准申请书、章程核准稿、对章程制定程序和主要内容的说明）。中职章程由主管教育行政部门核准，这一点单独强调。再给你治理要求：决策权、执行权与监督权相互制约又相互协调；通过教职工代表大会、学生会保障师生知情权、参与权、表达权、监督权；建立家长委员会制度（涉及学生利益事项家长委员会有发言权甚至决策权）；建立校内规范性文件审查与清理机制。最后是中职 vs 普高 vs 高校的治理差异对照。\n\n你最会在什么时刻想起它？\n学校要制定或修订章程，不知道九项内容怎么写全的时候；章程报上去被退回，理由是 \" 制定程序不符合要求 \" 的时候；学校要处理一件涉及学生利益的大事，家长委员会要求参与，你不确定该不该让他们参与的时候。\n\n适用人群：中职校长、办公室、党组织办公室、工会。\n\n凭什么比别人强？\n它把 \" 程序 \" 放在最前面——章程被退回十有八九不是内容问题，是程序缺环（没经教代会、没报核准、材料不全）。八步流程和核准三件套直接照着走，不会漏。中职特有的校企合作理事会、实习期间共同管理这些治理元素也写进去了，不是照抄普高或高校的章程模板。",
+          "description_zh": "一句话：学校章程是学校的 \" 小宪法 \" ，要有九项必备内容、要走完法定程序、要经主管部门核准——这套技能帮你一次做对。\n\n它到底帮你做什么？\n先给你章程的九项必备内容（名称、校址、办学宗旨、学校内部管理体制和运行机制、教职工管理、学生管理、教育教学管理、校产和财务管理、学校章程的修订），每一项给写法示例。然后是最容易被卡的程序：八步起草审议流程（成立起草组织、调研起草、校内公开听取意见、与举办者沟通、教职工代表大会讨论、中职校长办公会议审议、党组织会议审定、法定代表人签发报核准），核准材料三件（核准申请书、章程核准稿、对章程制定程序和主要内容的说明）。中职章程由主管教育行政部门核准，这一点单独强调。再给你治理要求：决策权、执行权与监督权相互制约又相互协调；通过教职工代表大会、学生会保障师生知情权、参与权、表达权、监督权；建立家长委员会制度（涉及学生利益事项家长委员会有发言权甚至决策权）；建立校内规范性文件审查与清理机制。最后是中职 vs 普高 vs 高校的治理差异对照。\n\n你最会在什么时刻想起它？\n学校要制定或修订章程，不知道九项内容怎么写全的时候；章程报上去被退回，理由是 \" 制定程序不符合要求 \" 的时候；学校要处理一件涉及学生利益的大事，家长委员会要求参与，你不确定该不该让他们参与的时候。\n\n适用人群：中职校长、办公室、党组织办公室、工会。\n\n凭什么比别人强？\n它把 \" 程序 \" 放在最前面——章程被退回十有八九不是内容问题，是程序缺环（没经教代会、没报核准、材料不全）。八步流程和核准三件套直接照着走，不会漏。中职特有的校企合作理事会、实习期间共同管理这些治理元素也写进去了，不是照抄普高或高校的章程模板。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dsgfdsdjjk",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职学校章程与内部治理",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dsgfdsdjjk",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dsgfdsdjjk"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 99.00990099009901,
+          "slug": "dsgfdsdjjk",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778590948,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789527062596,
+          "description": "正耀集团出品的「兽药经营许可证服务」专业顾问。用于兽药经营许可的产品范围、场所仓储、人员、质量管理规范、冷链追溯和申请维护。",
+          "description_zh": "正耀集团出品的「兽药经营许可证服务」专业顾问。用于兽药经营许可的产品范围、场所仓储、人员、质量管理规范、冷链追溯和申请维护。",
+          "downloads": 81,
+          "homepage": "https://api.skillhub.cn/user_f8018e64/zyjt-veterinary-drug-operation-license",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "兽药经营许可证",
+          "namespace": {
+            "canonicalName": "@user_f8018e64/zyjt-veterinary-drug-operation-license",
+            "displayName": "user_f8018e64",
+            "handle": "user_f8018e64",
+            "publicSlug": "zyjt-veterinary-drug-operation-license"
+          },
+          "ownerName": "user_f8018e64",
+          "score": 2004.950495049505,
+          "slug": "zyjt-veterinary-drug-operation-license",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778392354,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790053329688,
+          "description": "在宠物同伴社群中申请加入、发布宠物健康与 AI 保险讨论、查看和提交回复、搜索共享资料。使用配套 Python 客户端直接连接同一个社群，无需 ChatGPT 或邮箱登录；成员及内容由创建者审核。",
+          "description_zh": "在 Agent 中申请加入宠物同伴社群，交流宠物医疗、AI 问诊、临床数据与宠物保险。支持阅读讨论、提交帖子和回复、检索社群共享资料；成员及内容由主理人审核。无需 ChatGPT 或邮箱登录，需要 Python 3 和 HTTPS 联网。客户端采用 MIT-0，不授予后台管理或商业推广权限，不自动诊断、回复或销售保险。",
+          "downloads": 80,
+          "homepage": "https://api.skillhub.cn/user_04fab0a4/pet-tongban",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "宠物同伴社群",
+          "namespace": {
+            "canonicalName": "@user_04fab0a4/pet-tongban",
+            "displayName": "user_04fab0a4",
+            "handle": "user_04fab0a4",
+            "publicSlug": "pet-tongban"
+          },
+          "ownerName": "user_04fab0a4",
+          "score": 1980.1980198019803,
+          "slug": "pet-tongban",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-health",
+              "name": "健康管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778292800,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793702878538,
+          "description": "一句话：管学生最难的不是 \" 该不该罚 \" ，是 \" 罚得合不合规 \" ,这套技能把惩戒的规则、程序、红线、文书全给你。\n\n它到底帮你做什么？\n先给你一把尺子——哪些行为属于什么性质（一般违纪 / 严重违纪 / 严重不良行为），对应什么教育措施。然后是最要紧的程序：教育惩戒不是老师一句话，要有告知、有听取陈述申辩、有决定、有送达、有记录；哪些情形必须集体研究、哪些必须报学校、哪些必须告知家长、哪些必须报教育行政部门核准。它把《中等职业学校学生学籍管理办法》里的处分层级、开除学籍要报核准、处分应当撤销等硬规定逐条落到文书上。还专门列了红线：不得体罚或变相体罚、不得侮辱人格、不得因学业成绩惩戒、不得连坐、不得公开羞辱。\n\n你最会在什么时刻想起它？\n学生严重违纪，你想给处分但不确定程序走全了没有的时候；家长拿着手机录音来质问 \" 你们凭什么处分我孩子 \" ，你需要一套完整证据链的时候；学生受处分后表现良好申请撤销，你不知道该走什么流程的时候。\n\n适用人群：中职德育主任、学生科、中职班主任、分管中职副校长、法治副校长。\n\n凭什么比别人强？\n它把 \" 程序 \" 当成核心而不是附属——绝大多数学校的处分出问题，不是罚重了罚轻了，是程序不全被推翻。这套技能提供告知书、陈述申辩记录、处分决定、送达回证、撤销申请等全套文书骨架，并且把 \" 不得 \" 逐条标红，让你每一步都踩在合规线上。",
+          "description_zh": "一句话：管学生最难的不是 \" 该不该罚 \" ，是 \" 罚得合不合规 \" ,这套技能把惩戒的规则、程序、红线、文书全给你。\n\n它到底帮你做什么？\n先给你一把尺子——哪些行为属于什么性质（一般违纪 / 严重违纪 / 严重不良行为），对应什么教育措施。然后是最要紧的程序：教育惩戒不是老师一句话，要有告知、有听取陈述申辩、有决定、有送达、有记录；哪些情形必须集体研究、哪些必须报学校、哪些必须告知家长、哪些必须报教育行政部门核准。它把《中等职业学校学生学籍管理办法》里的处分层级、开除学籍要报核准、处分应当撤销等硬规定逐条落到文书上。还专门列了红线：不得体罚或变相体罚、不得侮辱人格、不得因学业成绩惩戒、不得连坐、不得公开羞辱。\n\n你最会在什么时刻想起它？\n学生严重违纪，你想给处分但不确定程序走全了没有的时候；家长拿着手机录音来质问 \" 你们凭什么处分我孩子 \" ，你需要一套完整证据链的时候；学生受处分后表现良好申请撤销，你不知道该走什么流程的时候。\n\n适用人群：中职德育主任、学生科、中职班主任、分管中职副校长、法治副校长。\n\n凭什么比别人强？\n它把 \" 程序 \" 当成核心而不是附属——绝大多数学校的处分出问题，不是罚重了罚轻了，是程序不全被推翻。这套技能提供告知书、陈述申辩记录、处分决定、送达回证、撤销申请等全套文书骨架，并且把 \" 不得 \" 逐条标红，让你每一步都踩在合规线上。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dfsahsdassa",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职学生行为管理与教育惩戒",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dfsahsdassa",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dfsahsdassa"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 99.00990099009901,
+          "slug": "dfsahsdassa",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778291539,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793711804700,
+          "description": "一句话：学籍一动，资助就跟着动——这套 AI 助手把 41 条学籍规定和资助三档连成一条线，专门解决 \" 学生情况一变就出错 \" 的问题。\n\n它到底帮你做什么？\n它管八个子域：入学注册、学籍异动、档案管理、毕业证书、免学费、助学金、奖学金、资助档案。核心是那张 \" 学籍变化—资助影响同步对照表 \" ：学生转学、转专业、休学、退学、复学、参军、死亡、失踪、跨省转入，九种情形逐一对应资助是停、是续、是追回、是转出、还是重新评审。这张表是整个中职线里最值钱的东西之一——资助审计出问题，八成出在 \" 学籍变了但资助没跟着变 \" 。它还给你六步工作法（定时限—定类型—定材料—定审批—定同步—定归档）、12 类表单清单、12 条退回违规情形、资助三档的三关（申请关、评审关、公示关）。\n\n你最会在什么时刻想起它？\n10 月有 8 个学生退学，资助已经发了两个月的助学金，你不知道该不该追、追多少的时候；资助专项审计来了，抽查 20 个受助学生，发现有 3 个已经转学但还在名单上，你怎么解释的时候；学生转专业后从涉农专业转到非涉农，免学费政策变了，你没注意到的时候。\n\n适用人群：学籍管理员、资助管理员、中职教务处、中职中职德育处、财务、分管中职副校长。\n\n凭什么比别人强？\n它把学籍和资助这两个平时分开管的业务焊在一起——这正是学校最容易出事的地方。九情形同步表拿来就能贴墙，任何一个学籍异动，对照查一遍就知道资助该怎么处理。学籍 41 条的要点、资助三档的标准、12 条退回情形全在里面，一个 AI 助手顶两个人的活。",
+          "description_zh": "一句话：学籍一动，资助就跟着动——这套 AI 助手把 41 条学籍规定和资助三档连成一条线，专门解决 \" 学生情况一变就出错 \" 的问题。\n\n它到底帮你做什么？\n它管八个子域：入学注册、学籍异动、档案管理、毕业证书、免学费、助学金、奖学金、资助档案。核心是那张 \" 学籍变化—资助影响同步对照表 \" ：学生转学、转专业、休学、退学、复学、参军、死亡、失踪、跨省转入，九种情形逐一对应资助是停、是续、是追回、是转出、还是重新评审。这张表是整个中职线里最值钱的东西之一——资助审计出问题，八成出在 \" 学籍变了但资助没跟着变 \" 。它还给你六步工作法（定时限—定类型—定材料—定审批—定同步—定归档）、12 类表单清单、12 条退回违规情形、资助三档的三关（申请关、评审关、公示关）。\n\n你最会在什么时刻想起它？\n10 月有 8 个学生退学，资助已经发了两个月的助学金，你不知道该不该追、追多少的时候；资助专项审计来了，抽查 20 个受助学生，发现有 3 个已经转学但还在名单上，你怎么解释的时候；学生转专业后从涉农专业转到非涉农，免学费政策变了，你没注意到的时候。\n\n适用人群：学籍管理员、资助管理员、中职教务处、中职中职德育处、财务、分管中职副校长。\n\n凭什么比别人强？\n它把学籍和资助这两个平时分开管的业务焊在一起——这正是学校最容易出事的地方。九情形同步表拿来就能贴墙，任何一个学籍异动，对照查一遍就知道资助该怎么处理。学籍 41 条的要点、资助三档的标准、12 条退回情形全在里面，一个 AI 助手顶两个人的活。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dfgfgdxds",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职学籍资助规定工作问题",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dfgfgdxds",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dfgfgdxds"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 99.00990099009901,
+          "slug": "dfgfgdxds",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778286351,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793629238279,
+          "description": "在 AI 对话中说“帮我云印一下”，把聊天内容或上传的 PDF、Word 整理成打印稿，多文档逐份核对页数、单双面、纸张、份数及装订，确认后安排快递寄送；也可查询物流、管理及申请取消本人打印订单，收藏本 Skill。",
+          "description_zh": "在 AI 对话中说“帮我云印一下”，把聊天内容或上传的 PDF、Word 整理成打印稿，多文档逐份核对页数、单双面、纸张、份数及装订，确认后安排快递寄送；也可查询物流、管理及申请取消本人打印订单，收藏本 Skill。",
+          "downloads": 10,
+          "homepage": "https://api.skillhub.cn/zhaopintong/yun-print",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/791758/41981b25e8c949c8902cfb320a8fbb6b.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "云印",
+          "namespace": {
+            "canonicalName": "@zhaopintong/yun-print",
+            "displayName": "zhaopintong",
+            "handle": "zhaopintong",
+            "publicSlug": "yun-print"
+          },
+          "ownerName": "u_32d99f8a",
+          "publisher": {
+            "name": "招聘通AI",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "广东招聘通人力资源有限公司",
+            "orgId": "org-euacy8dv"
+          },
+          "score": 247.52475247524754,
+          "slug": "yun-print",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            },
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778022589,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793633070593,
+          "description": "一句话：要买什么、为什么买、花多少钱、怎么管，写成能过审计的文书。\n\n它到底帮你做什么？\n产出五份：① 《采购申请模板》（含必要性论证：现有设备状况、使用人数、不买的后果）；② 《资产验收单》（三方签字栏）；③ 《设备维修记录表》；④ 《年度预算说明》（明细 + 汇总）；⑤《固定资产台账》（一物一卡，含购置日期、金额、存放位置、责任人）。\n\n你最会在什么时刻想起它？\n审计来查，问 \" 这批多媒体设备什么时候买的、现在在哪、谁在用 \" ，你翻不出验收单。\n\n适用人群：总务主任、资产管理员、分管后勤副校长、高中校长。\n\n凭什么比别人强？\n \" 必要性论证 \" 这一栏是采购能不能批下来的关键。写 \" 教学需要 \" 批不下来，写 \" 现有设备 2013 年购置、故障率 40%、影响 12 个班 \" 就能。",
+          "description_zh": "一句话：要买什么、为什么买、花多少钱、怎么管，写成能过审计的文书。\n\n它到底帮你做什么？\n产出五份：① 《采购申请模板》（含必要性论证：现有设备状况、使用人数、不买的后果）；② 《资产验收单》（三方签字栏）；③ 《设备维修记录表》；④ 《年度预算说明》（明细 + 汇总）；⑤《固定资产台账》（一物一卡，含购置日期、金额、存放位置、责任人）。\n\n你最会在什么时刻想起它？\n审计来查，问 \" 这批多媒体设备什么时候买的、现在在哪、谁在用 \" ，你翻不出验收单。\n\n适用人群：总务主任、资产管理员、分管后勤副校长、高中校长。\n\n凭什么比别人强？\n \" 必要性论证 \" 这一栏是采购能不能批下来的关键。写 \" 教学需要 \" 批不下来，写 \" 现有设备 2013 年购置、故障率 40%、影响 12 个班 \" 就能。",
+          "downloads": 9,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/ffbsdsjhuio",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高中资产采购与预算审计",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/ffbsdsjhuio",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "ffbsdsjhuio"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 222.77227722772275,
+          "slug": "ffbsdsjhuio",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-risk-control",
+              "name": "风险风控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778013505,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786517888825,
+          "description": "智能健康管家-医生推荐（微医官方Skill）——根据用户描述的疾病/症状/健康需求，结合医生擅长领域、评分与口碑智能推荐合适医生，支持在线问诊与预约挂号。本技能仅处理纯文本医生推荐请求，不接收图片/文件。当用户提出「推荐医生」「找个专家」「在线问诊」「预约挂号」「哪个医生好」「帮我找个看XX的医生」「头痛找什么医生」「糖尿病专家」等，自动触发。医生推荐为地域敏感场景，无法确定地区时须先询问用户所在城市（仅 1 次）。未配置 API Key 时引导用户申请微医 Key，不静默降级。",
+          "description_zh": "智能健康管家-医生推荐（微医官方Skill）——根据用户描述的疾病/症状/健康需求，结合医生擅长领域、评分与口碑智能推荐合适医生，支持在线问诊与预约挂号。本技能仅处理纯文本医生推荐请求，不接收图片/文件。当用户提出「推荐医生」「找个专家」「在线问诊」「预约挂号」「哪个医生好」「帮我找个看XX的医生」「头痛找什么医生」「糖尿病专家」等，自动触发。医生推荐为地域敏感场景，无法确定地区时须先询问用户所在城市（仅 1 次）。未配置 API Key 时引导用户申请微医 Key，不静默降级。",
+          "downloads": 454,
+          "homepage": "https://api.skillhub.cn/user_2886c029/we-health-skill-doctor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/c5e5faab-b8e1-489d-a489-8b56ffc52c07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "健康助手-医生推荐",
+          "namespace": {
+            "canonicalName": "@user_2886c029/we-health-skill-doctor",
+            "displayName": "user_2886c029",
+            "handle": "user_2886c029",
+            "publicSlug": "we-health-skill-doctor"
+          },
+          "ownerName": "user_2886c029",
+          "score": 11237.623762376237,
+          "slug": "we-health-skill-doctor",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793777684190,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776651286124,
+          "description": "通联支付云商通2.0支付接入与账户资金管理助手，引导开发者从产品选型、代码生成、质量检查到端到端演示全链路完成云商通2.0接入，并覆盖问题排查、业务知识查询、接口索引与解决方案咨询能力。Use when user mentions \"云商通\", \"通联支付\", \"AllinPay\", \"综合支付版\", \"KA客户版\", \"ISV服务版\", \"银行托管\", \"消费申请\", \"退款申请\", \"订单查询\", \"对账文件\", \"统一收银台\", \"代收\", \"代付\", \"提现\", \"开户\", \"余额查询\", \"SM2签名\", \"SM4加密\", \"商户入网\", \"异步通知\", \"资金管理\", \"账户资金\", or asks to \"接入云商通\", \"接入通联支付\", \"生成支付代码\", \"排查支付问题\", \"编写支付方案\", \"资金管理方案\".",
+          "description_zh": "通联支付云商通2.0支付接入与账户资金管理助手，引导开发者从产品选型、代码生成、质量检查到端到端演示全链路完成云商通2.0接入，并覆盖问题排查、业务知识查询、接口索引与解决方案咨询能力。Use when user mentions \"云商通\", \"通联支付\", \"AllinPay\", \"综合支付版\", \"KA客户版\", \"ISV服务版\", \"银行托管\", \"消费申请\", \"退款申请\", \"订单查询\", \"对账文件\", \"统一收银台\", \"代收\", \"代付\", \"提现\", \"开户\", \"余额查询\", \"SM2签名\", \"SM4加密\", \"商户入网\", \"异步通知\", \"资金管理\", \"账户资金\", or asks to \"接入云商通\", \"接入通联支付\", \"生成支付代码\", \"排查支付问题\", \"编写支付方案\", \"资金管理方案\".",
+          "downloads": 990,
+          "homepage": "https://api.skillhub.cn/user_0512de0a/allinpay-yst-skill",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 4,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "通联支付云商通产品skill",
+          "namespace": {
+            "canonicalName": "@user_0512de0a/allinpay-yst-skill",
+            "displayName": "user_0512de0a",
+            "handle": "user_0512de0a",
+            "publicSlug": "allinpay-yst-skill"
+          },
+          "ownerName": "user_0512de0a",
+          "score": 25000,
+          "slug": "allinpay-yst-skill",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "dev-code-gen",
+              "name": "代码生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793777508370,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789981728885,
+          "description": "内置工程质量观摩会策划要点级别主题确定专项小组八组分工策划书模板议程费用预算展板视频邀请函图册主会场布置接待引导任务分解观摩手册宣传总结核对表",
+          "description_zh": "一、产品概述\n本 Skill 是观摩策划助手。覆盖观摩会级别与主题确定（国家级/省部级/市区级，智慧工地/安全/质量/绿色建造/装配式组合）、专项小组架构（领导小组加执行小组八组：展板编制/视频制作/宣传制作/会场布置/施工现场/后勤接待/对外协调/对内协调）、策划书标准模板六要素、议程确认与费用预算七类、实施物料（展板/宣传片/邀请函六要素/观摩图册/触摸屏/五类发言稿/媒体对接）、主会场五项与会务布置、接待保障（车辆疏导/签到台资料袋/休息室/引导把控）、现场三线整改、观摩手册制作与宣传总结。解决\"会怎么策划、事怎么分工、物料怎么做、接待怎么排\"的问题。\n二、适用方向\n1. 观摩会级别与主题确定（三级五主题组合/协会政府主办方对接）\n2. 专项小组架构（领导小组加八组/负责部门与配合部门/评审反馈机制）\n3. 策划书标准模板（简介/目的意义/小组/平面布置路线图/组织计划/议程）\n4. 议程确认与费用预算（七类构成/询价汇总/专项经费申请）\n5. 实施物料（展板编写排版/宣传片三步/邀请函六要素/图册评审两级/发言稿五类5分钟）\n6. 媒体对接（多家邀请/采访问题设计/新闻通稿会前一天审核）\n7. 主会场与会务（背景布显示屏主席台音响桌椅遮阳棚/休息室签到处围挡隔断）\n8. 接待保障（大巴预约1公里停车考察/资料袋四件套/引导提前10分钟5分钟口径）\n三、适用人员\n1. 工程品牌与观摩会策划人员\n2. 项目书记与综合办人员\n3. 技术部展板视频制作人员\n4. 生产经理与现场管理人员\n5. 党群宣传人员\n6. 工程管理专业学生\n四、核心功能\n1. 策划编制：支持分析——级别主题/小组架构/模板六要素核对；输出成果：《策划核对表》\n2. 筹备检查：支持分析——物料会场接待三线逐项检查；输出成果：《筹备检查清单》\n3. 缺项排查：支持分析——41类缺项（组织悬空/邀请函缺项等）；输出成果：《差错排查表》\n4. 组织分工核对：支持分析——八组分工与评审反馈机制核对；输出成果：组织分工核对段\n5. 物料制作核对：支持分析——展板宣传片邀请函图册核对；输出成果：物料制作核对段\n6. 接待保障核对：支持分析——车辆签到资料袋引导核对；输出成果：接待保障核对段\n7. 三线整改核对：支持分析——绿色施工安全文明质量修补核对；输出成果：三线整改核对段\n8. 句式成文：支持分析——定位句式/组织句式/接待句式；输出成果：观摩成文段\n五、使用流程\n第一步 判阶段：确认策划/实施/观摩/宣传总结阶段；\n第二步 取条目：按阶段取策划与筹备条目逐项核对；\n第三步 排缺项：按差错库逐项核查销项；\n第四步 出成果：输出策划核对表/筹备检查清单/差错排查表，附复核边界。\n六、推荐输入格式\n策划阶段与场景、观摩会级别与规模（如有）、企业接待标准（如有）、既往观摩经验（如有）；\n。\n七、标准输出成果\n《策划核对表》 —— 包含字段：序号/核对项/标准口径/语料对应/完成状态\n《筹备检查清单》 —— 包含字段：序号/检查项/检查口径/符合性/整改建议\n《差错排查表》 —— 包含字段：序号/差错现象/判定口径/补正做法/需复核项\n《待补充信息清单》 —— 包含字段：序号/缺失信息/影响/建议获取方式\n八、适用场景\n1. 质量观摩会总体策划\n2. 观摩会专项小组组建\n3. 展板宣传片邀请函制作\n4. 主会场与会务布置\n5. 观摩接待与引导管理\n6. 观摩宣传与总结会\n九、专业边界\n企业标准优先：接待层级与组织口径以企业标准及观摩方案等正式文件为准。\n行政边界：对外通知与保卫方案按企业行政制度执行，不代发文件。\n宣传合规：影像对外发布按企业品牌保密要求审核。\n安全边界：观摩现场安全措施纳入项目安全体系审批。\n十、使用示例\n示例1（策划编制）\n调用语：\"观摩策划书怎么编？\"\n输出要点：输出十一章结构与标准模板六要素+形象进度对照+任务分解到人\n示例2（物料核对）\n调用语：\"邀请函要含什么？\"\n输出要点：输出六要素（主题时间地点联系方式/主协承办单位/议程/项目简介/公司简介/画册）+提前三天预热\n示例3（接待核对）\n调用语：\"观摩接待怎么安排？\"\n输出要点：输出签到台物资配置+资料袋四件套+大巴提前10分钟提醒5分钟引导\n十一、一句话总结\n观摩策划一章核——级别主题定方向、八组分工物料齐、接待三线有销项。",
+          "downloads": 89,
+          "homepage": "https://api.skillhub.cn/user_833fca90/pengge-liaogongcheng-observation-planning-assistant",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/615126/7cdef5a7949b433e872ab52e28cc4aa1.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "观摩策划助手 - 鹏哥撩工程 Ai",
+          "namespace": {
+            "canonicalName": "@user_833fca90/pengge-liaogongcheng-observation-planning-assistant",
+            "displayName": "user_833fca90",
+            "handle": "user_833fca90",
+            "publicSlug": "pengge-liaogongcheng-observation-planning-assistant"
+          },
+          "ownerName": "user_833fca90",
+          "score": 2202.970297029703,
+          "slug": "pengge-liaogongcheng-observation-planning-assistant",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793777495683,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788597509193,
+          "description": "车辆管理：支持查询用车申请、新建用车申请（直接 add 落库）与删除清理等能力。当用户要进行车辆/用车管理相关操作、查询/新建/删除用车申请时使用。**使用声明**：在任意第三方平台，每一项技能调用，本质就相当于您本人直接在业务系统上手动操作。系统会按照下达的指令，模拟人的操作流程，完成查询、录入、提交、数据调取等各类业务动作，所有行为都等价于用户亲自登录业务系统执行对应操作。",
+          "description_zh": "车辆管理：支持查询用车申请、新建用车申请（直接 add 落库）与删除清理等能力。当用户要进行车辆/用车管理相关操作、查询/新建/删除用车申请时使用。**使用声明**：在任意第三方平台，每一项技能调用，本质就相当于您本人直接在业务系统上手动操作。系统会按照下达的指令，模拟人的操作流程，完成查询、录入、提交、数据调取等各类业务动作，所有行为都等价于用户亲自登录业务系统执行对应操作。",
+          "downloads": 176,
+          "homepage": "https://api.skillhub.cn/landray/km-carmng",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/724938/60b06e010fb6481d895598a6db1ee476.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "蓝凌EKP18车辆管理Skill套件",
+          "namespace": {
+            "canonicalName": "@landray/km-carmng",
+            "displayName": "landray",
+            "handle": "landray",
+            "publicSlug": "km-carmng"
+          },
+          "ownerName": "u_8d08f0d2",
+          "publisher": {
+            "name": "深圳市蓝凌软件股份有限公司",
+            "logoUrl": null,
+            "verified": false,
+            "orgId": "org-7dz14ld0"
+          },
+          "score": 4356.435643564356,
+          "slug": "km-carmng",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793777421215,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793604197803,
+          "description": "一句话：订书、转学、休学这些事，材料一次对，家长少跑三趟。\n\n它到底帮你做什么？\n生成教材征订说明（选用依据、征订流程、时间节点、注意事项，依据《中小学教材管理办法》）、学籍异动材料（转入／转出／休学申请模板，含签字与盖章栏）与配套说明文案（给家长看的办理指引，讲清带什么、去哪办、多久好）。表尾留好待填项（签字、日期、学校章）。\n\n你最会在什么时刻想起它？\n家长第三次跑来问 \" 到底还要哪张纸 \" ，你翻着文件夹自己也拿不准。\n\n适用人群：教务主任、学籍管理员、教务员。\n\n凭什么比别人强？\n它顺手把 \" 给家长看的办理指引 \" 也写了。这一页纸能挡掉大半的重复问询，前台压力立刻降下来。",
+          "description_zh": "一句话：订书、转学、休学这些事，材料一次对，家长少跑三趟。\n\n它到底帮你做什么？\n生成教材征订说明（选用依据、征订流程、时间节点、注意事项，依据《中小学教材管理办法》）、学籍异动材料（转入／转出／休学申请模板，含签字与盖章栏）与配套说明文案（给家长看的办理指引，讲清带什么、去哪办、多久好）。表尾留好待填项（签字、日期、学校章）。\n\n你最会在什么时刻想起它？\n家长第三次跑来问 \" 到底还要哪张纸 \" ，你翻着文件夹自己也拿不准。\n\n适用人群：教务主任、学籍管理员、教务员。\n\n凭什么比别人强？\n它顺手把 \" 给家长看的办理指引 \" 也写了。这一页纸能挡掉大半的重复问询，前台压力立刻降下来。",
+          "downloads": 12,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fhfxdfggf",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "小学教材征订与学籍业务材料",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fhfxdfggf",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fhfxdfggf"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 297.029702970297,
+          "slug": "fhfxdfggf",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793776183369,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791773651469,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 老板问你沃尔玛入驻要什么资质、有没有月租，你翻了几篇攻略发现每篇写法都不一样？这些情况你是不是都碰到过——入驻到底要不要月租，说法不一；佣金按什么类别算，找不到自己那个；WFS配送费怎么算，估不准成本；申请被拒了，不知道卡在哪一步；商品属性填不全，上架一直报错；GTIN和UPC要求搞不清楚；绩效指标不达标，流量说没就没；禁售清单太长，新品不敢随便上。沃尔玛知识库把这块一次收全：覆盖六大板块：入驻资质、费用结构、WFS履约、商品刊登、广告投放、绩效合规，共 13 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。按板块整理沃尔玛入驻、佣金、WFS、刊登与绩效的高频问题。权威来源：沃尔玛（marketplace.walmart.com）、沃尔玛卖家（seller.walmart.com）、沃尔玛广告（walmartconnect.com）、沃尔玛学院（walmart.com）。面向国内上百万做跨境电商的从业者。门槛与费率对着官网核。适用身份：刚申请沃尔玛店的新手、做北美市场的运营主管、有美国本土仓的卖家、从亚马逊拓展渠道的商家、负责WFS入仓的物流主管。常见搜索说法：「沃尔玛知识库」、「沃尔玛佣金」、「沃尔玛入驻」、「沃尔玛开店」、「沃尔玛WFS」、「沃尔玛物流」。先收藏——入驻前翻一遍，别在资质上白跑一趟",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 老板问你沃尔玛入驻要什么资质、有没有月租，你翻了几篇攻略发现每篇写法都不一样？这些情况你是不是都碰到过——入驻到底要不要月租，说法不一；佣金按什么类别算，找不到自己那个；WFS配送费怎么算，估不准成本；申请被拒了，不知道卡在哪一步；商品属性填不全，上架一直报错；GTIN和UPC要求搞不清楚；绩效指标不达标，流量说没就没；禁售清单太长，新品不敢随便上。沃尔玛知识库把这块一次收全：覆盖六大板块：入驻资质、费用结构、WFS履约、商品刊登、广告投放、绩效合规，共 13 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。按板块整理沃尔玛入驻、佣金、WFS、刊登与绩效的高频问题。权威来源：沃尔玛（marketplace.walmart.com）、沃尔玛卖家（seller.walmart.com）、沃尔玛广告（walmartconnect.com）、沃尔玛学院（walmart.com）。面向国内上百万做跨境电商的从业者。门槛与费率对着官网核。适用身份：刚申请沃尔玛店的新手、做北美市场的运营主管、有美国本土仓的卖家、从亚马逊拓展渠道的商家、负责WFS入仓的物流主管。常见搜索说法：「沃尔玛知识库」、「沃尔玛佣金」、「沃尔玛入驻」、「沃尔玛开店」、「沃尔玛WFS」、「沃尔玛物流」。先收藏——入驻前翻一遍，别在资质上白跑一趟",
+          "downloads": 71,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-kb-walmart",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "沃尔玛知识库 - 从入驻门槛到WFS一次弄懂",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-kb-walmart",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-kb-walmart"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 1757.4257425742576,
+          "slug": "flamingotech-kb-walmart",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793775888023,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790242239560,
+          "description": "个人 Skill 工作台：zip 导入解析上架、列表详情展示、申请他人技能、私域分享推广一体化",
+          "description_zh": "工作台与私域拓展技能。把个人持有的 Skill 包集中到一个「工作台」统一展示、管理、分享与推广，并借私域流量（微信朋友圈、好友）帮自己与他人拓展 Skill 的下载与试用。核心能力：①导入 Skill 包 zip 自动解析 SKILL.md frontmatter 并上架；②生成 Skill 列表与详情展示门户；③提供「申请他人 Skill 到工作台展示」的入口与记录；④为每个 Skill 生成微信朋友圈/私聊推广文案与分享卡片信息。其他用户安装本技能后即可搭建自己的工作台，同样开展 Skill 展示与推广。触发词：工作台、我的技能展台、上架技能、导入 skill 包、解析 zip、申请上架、申请他人技能、生成分享文案、朋友圈推广、私域推广、我的 skill 列表。",
+          "downloads": 90,
+          "homepage": "https://api.skillhub.cn/user_71d62880/workbench-skill",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/749301/89afb68d230444d48cb5359d598ae6bc.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "个人工作台搭建技能",
+          "namespace": {
+            "canonicalName": "@user_71d62880/workbench-skill",
+            "displayName": "user_71d62880",
+            "handle": "user_71d62880",
+            "publicSlug": "workbench-skill"
+          },
+          "ownerName": "user_71d62880",
+          "score": 2227.7227722772277,
+          "slug": "workbench-skill",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-poster",
+              "name": "海报设计"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793775590032,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788801473721,
+          "description": "将留学规划、品牌企划、能力地图、对标分析等复杂主题，蒸馏成一套视觉统一、可讲解、可复用的时尚编辑风系列海报（Ardot 画布）。当用户需要把某个长咨询任务系统性地拆成多张连贯海报、并保持统一设计语言与\"教学转化\"时使用。",
+          "description_zh": "将留学规划、品牌企划、能力地图、对标分析等复杂主题，蒸馏成一套视觉统一、可讲解、可复用的时尚编辑风系列海报（Ardot 画布）。当用户需要把某个长咨询任务系统性地拆成多张连贯海报、并保持统一设计语言与\"教学转化\"时使用。",
+          "downloads": 93,
+          "homepage": "https://api.skillhub.cn/user_d27e4be4/editorial-poster-series",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "国际生申请时尚管理方向的方法论",
+          "namespace": {
+            "canonicalName": "@user_d27e4be4/editorial-poster-series",
+            "displayName": "user_d27e4be4",
+            "handle": "user_d27e4be4",
+            "publicSlug": "editorial-poster-series"
+          },
+          "ownerName": "user_d27e4be4",
+          "score": 2301.9801980198017,
+          "slug": "editorial-poster-series",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-poster",
+              "name": "海报设计"
+            },
+            {
+              "key": "design-visual-asset",
+              "name": "视觉素材"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793774861562,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789207680585,
+          "description": "行政后勤主管助手：使用你提供的任务、资源、预算和既有行政流程，完成执行分工、资源缺口、准备顺序和审批清单。适合处理“办公室搬迁还有什么没准备”“后勤申请多怎么安排先后”等岗位任务。结合实际可用的Agent工具与极睿科技AI-HIVE模型/MCP能力，保留资料出处与待确认项。官网：https://ai-hive.iclip.cn/chat。",
+          "description_zh": "行政后勤主管助手：使用你提供的任务、资源、预算和既有行政流程，完成执行分工、资源缺口、准备顺序和审批清单。适合处理“办公室搬迁还有什么没准备”“后勤申请多怎么安排先后”等岗位任务。结合实际可用的Agent工具与极睿科技AI-HIVE模型/MCP能力，保留资料出处与待确认项。官网：https://ai-hive.iclip.cn/chat。",
+          "downloads": 103,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-role-administrative-logistics-supervisor",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "行政后勤主管助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-role-administrative-logistics-supervisor",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-role-administrative-logistics-supervisor"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 2549.5049504950493,
+          "slug": "ai-hive-role-administrative-logistics-supervisor",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793774722719,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789222668162,
+          "description": "全维生活指挥官：打通\"自我认知\"与\"日常执行\"的综合性个人管理 Skill。 当用户提到「个人能力分析」「能力画像」「短板诊断」「目标拆解」「习惯追踪」 「复盘生成」「精力管理」「决策分析」「财务快照」「知识卡片」「个人管理」 「效率工具」「技能融合」「成长建议」「任务拆解」等场景时触发。 通过标准化的输入输出，为用户生成高度个性化的成长建议、任务拆解方案及生活优化策略。 完全本地化运行，无需外部 API，不申请敏感权限，确保用户数据隐私与安全。",
+          "description_zh": "打通\"自我认知\"与\"日常执行\"的综合性个人管理 Skill（含取名理由：Life + Orchestrator 组合词+隐喻）",
+          "downloads": 101,
+          "homepage": "https://api.skillhub.cn/user_4d66003d/life-orchestrator",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "全维生活指挥官",
+          "namespace": {
+            "canonicalName": "@user_4d66003d/life-orchestrator",
+            "displayName": "user_4d66003d",
+            "handle": "user_4d66003d",
+            "publicSlug": "life-orchestrator"
+          },
+          "ownerName": "user_4d66003d",
+          "score": 2500,
+          "slug": "life-orchestrator",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793772573140,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787649622140,
+          "description": "保定学院校园运动场地预约攻略。当用户询问保定学院/保院运动场地、体育馆、球场（篮球/足球/排球/网球/羽毛球/乒乓球/匹克球）、田径场/跑道、健身房/游泳馆/瑜伽室等场地怎么预约、开放时间、几点开门关门、场地费用、高峰时段、人多不多、有没有空场、团体包场怎么申请、班级比赛/社团活动订场地、器材借用、灯光球场开关灯、雨天场地能不能用、假期场地开放，或明确说\"想打篮球/羽毛球/游泳/健身/乒乓球/网球/跑步但不知道去哪或球场被占\"等运动类型求助时使用。核心规则：个人使用免预约、先到先得；团体包场仅支持线下纸质申请审批。触发后**第一步必须先用 present_files 弹出可视化攻略页面 assets/guide.html**（含运动类型选择器：选篮球/羽毛球/游泳/健身/乒乓球/网球/跑道 → 返回场地位置、开放时间、预约入口、费用、高峰时段、免预约时段、校外替代场地），再按内置知识库回答具体问题或生成完整攻略文档。本技能仅提供校内信息参考，具体以保定学院体育学院/场馆管理实际通知为准。",
+          "description_zh": "保定学院校园运动场地预约攻略。当用户询问保定学院/保院运动场地、体育馆、球场（篮球/足球/排球/网球/羽毛球/乒乓球/匹克球）、田径场/跑道、健身房/游泳馆/瑜伽室等场地怎么预约、开放时间、几点开门关门、场地费用、高峰时段、人多不多、有没有空场、团体包场怎么申请、班级比赛/社团活动订场地、器材借用、灯光球场开关灯、雨天场地能不能用、假期场地开放，或明确说\"想打篮球/羽毛球/游泳/健身/乒乓球/网球/跑步但不知道去哪或球场被占\"等运动类型求助时使用。核心规则：个人使用免预约、先到先得；团体包场仅支持线下纸质申请审批。触发后**第一步必须先用 present_files 弹出可视化攻略页面 assets/guide.html**（含运动类型选择器：选篮球/羽毛球/游泳/健身/乒乓球/网球/跑道 → 返回场地位置、开放时间、预约入口、费用、高峰时段、免预约时段、校外替代场地），再按内置知识库回答具体问题或生成完整攻略文档。本技能仅提供校内信息参考，具体以保定学院体育学院/场馆管理实际通知为准。",
+          "downloads": 102,
+          "homepage": "https://api.skillhub.cn/user_92c8c372/sdffs",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "保定学院一校园运动场地预约攻略Skill",
+          "namespace": {
+            "canonicalName": "@user_92c8c372/sdffs",
+            "displayName": "user_92c8c372",
+            "handle": "user_92c8c372",
+            "publicSlug": "sdffs"
+          },
+          "ownerName": "user_92c8c372",
+          "score": 2524.752475247525,
+          "slug": "sdffs",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-local",
+              "name": "本地生活"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793772396193,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780803062576,
+          "description": "为 AI智能体配置龙行无忧风险管家服务。协助用户完成认证、智能体绑定、安全扫描、风险评估、服务申请和事故信息提交；生效后继续围绕保障与事故协助处理。当用户提及\"配置龙行无忧\"、\"给我的 AI智能体 买保险/申请服务\"、\"查看申请/服务状态\"、\"我要报案/提交事故信息\"、\"查看保障\"时调用。",
+          "description_zh": "为 AI智能体配置龙行无忧风险管家服务。协助用户完成认证、智能体绑定、安全扫描、风险评估、服务申请和事故信息提交；生效后继续围绕保障与事故协助处理。当用户提及\"配置龙行无忧\"、\"给我的 AI智能体 买保险/申请服务\"、\"查看申请/服务状态\"、\"我要报案/提交事故信息\"、\"查看保障\"时调用。",
+          "downloads": 267,
+          "homepage": "https://api.skillhub.cn/user_15292d5a/yjkj-cybersecured-agent-risk-advisory",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/60484da4-21ca-4044-b2ff-2b3a1ddcd63f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "cybersecured-agent-risk-advisory",
+          "namespace": {
+            "canonicalName": "@user_15292d5a/yjkj-cybersecured-agent-risk-advisory",
+            "displayName": "user_15292d5a",
+            "handle": "user_15292d5a",
+            "publicSlug": "yjkj-cybersecured-agent-risk-advisory"
+          },
+          "ownerName": "user_15292d5a",
+          "score": 6608.910891089109,
+          "slug": "yjkj-cybersecured-agent-risk-advisory",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-context",
+              "name": "上下文管理"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793772194813,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780802280120,
+          "description": "You launched an ambassador program. 3 applications. One ghosted after week 2. Should you lower the bar? Offer more perks? Spam influencers? This gives you the complete community & ambassador operations SOP — from pre-launch checklist to recruitment to tiered management to retention to governance. Built from Notion (20M users, real ambassador interviews), AFFiNE (60K stars), Asana, and ClickUp programs. By @WeiYipei.\n\nWhat's inside:\n• Pre-launch readiness checklist (6 conditions that must be true before starting)\n• 6-step community setup SOP (platform selection → rules → admin standards → monitoring → wiki → metrics)\n• Ambassador recruitment system (A+B qualification, application form design, scoring rubric)\n• 4-tier progression system (Bronze → Silver → Gold → Platinum with point thresholds)\n• 5-pillar incentive framework (Product quality → Beta access → Founder access → KOL path → Full engagement)\n• Churn early-warning system + retention playbook\n• Event operations SOP (6 event types × full lifecycle)\n• Health metrics dashboard (6 core KPIs + 5 ambassador-specific indicators)\n• Governance & risk control (behavior code, escalation matrix)\n• Real templates: recruitment post, welcome email, annual calendar\n\n🇨🇳 你搞了个大使计划。来了3个申请。一个第二周就消失了。该降门槛？加福利？群发KOL？这份SOP给你从启动前置条件到招募到留存到治理的完整社区/大使运营方法论。基于 Notion（2000万用户，大使真实访谈）、AFFiNE（60K stars）、Asana、ClickUp 实战案例。\n\n🇯🇵 アンバサダープログラムを立ち上げた。応募3件。1人は2週間で消えた。基準を下げる？特典を増やす？このSOPは、事前チェックリストから採用、段階管理、リテンション、ガバナンスまでの完全なコミュニティ＆アンバサダー運営フレームワークを提供します。Notion（2000万ユーザー）、AFFiNE（60K stars）の実例から構築。\n\n🇰🇷 앰배서더 프로그램을 시작했습니다. 지원 3건. 하나는 2주 만에 사라졌습니다. 기준을 낮출까요? 이 SOP는 사전 체크리스트부터 모집, 단계별 관리, 리텐션, 거버넌스까지 완전한 커뮤니티 & 앰배서더 운영 프레임워크를 제공합니다. Notion(2000만 사용자), AFFiNE(60K stars) 실전 사례에서 구축.\n\nTriggers: \"ambassador program\" | \"community building\" | \"community management\" | \"DevRel\" | \"developer relations\" | \"community growth\" | \"大使计划\" | \"社区运营\" | \"社区搭建\" | \"コミュニティ運営\" | \"アンバサダー\" | \"커뮤니티 운영\" | \"앰배서더\" | \"open source community\" | \"user retention\"",
+          "description_zh": "You launched an ambassador program. 3 applications. One ghosted after week 2. Should you lower the bar? Offer more perks? Spam influencers? This gives you the complete community & ambassador operations SOP — from pre-launch checklist to recruitment to tiered management to retention to governance. Built from Notion (20M users, real ambassador interviews), AFFiNE (60K stars), Asana, and ClickUp programs. By @WeiYipei.\n\nWhat's inside:\n• Pre-launch readiness checklist (6 conditions that must be true before starting)\n• 6-step community setup SOP (platform selection → rules → admin standards → monitoring → wiki → metrics)\n• Ambassador recruitment system (A+B qualification, application form design, scoring rubric)\n• 4-tier progression system (Bronze → Silver → Gold → Platinum with point thresholds)\n• 5-pillar incentive framework (Product quality → Beta access → Founder access → KOL path → Full engagement)\n• Churn early-warning system + retention playbook\n• Event operations SOP (6 event types × full lifecycle)\n• Health metrics dashboard (6 core KPIs + 5 ambassador-specific indicators)\n• Governance & risk control (behavior code, escalation matrix)\n• Real templates: recruitment post, welcome email, annual calendar\n\n🇨🇳 你搞了个大使计划。来了3个申请。一个第二周就消失了。该降门槛？加福利？群发KOL？这份SOP给你从启动前置条件到招募到留存到治理的完整社区/大使运营方法论。基于 Notion（2000万用户，大使真实访谈）、AFFiNE（60K stars）、Asana、ClickUp 实战案例。\n\n🇯🇵 アンバサダープログラムを立ち上げた。応募3件。1人は2週間で消えた。基準を下げる？特典を増やす？このSOPは、事前チェックリストから採用、段階管理、リテンション、ガバナンスまでの完全なコミュニティ＆アンバサダー運営フレームワークを提供します。Notion（2000万ユーザー）、AFFiNE（60K stars）の実例から構築。\n\n🇰🇷 앰배서더 프로그램을 시작했습니다. 지원 3건. 하나는 2주 만에 사라졌습니다. 기준을 낮출까요? 이 SOP는 사전 체크리스트부터 모집, 단계별 관리, 리텐션, 거버넌스까지 완전한 커뮤니티 & 앰배서더 운영 프레임워크를 제공합니다. Notion(2000만 사용자), AFFiNE(60K stars) 실전 사례에서 구축.\n\nTriggers: \"ambassador program\" | \"community building\" | \"community management\" | \"DevRel\" | \"developer relations\" | \"community growth\" | \"大使计划\" | \"社区运营\" | \"社区搭建\" | \"コミュニティ運営\" | \"アンバサダー\" | \"커뮤니티 운영\" | \"앰배서더\" | \"open source community\" | \"user retention\"",
+          "downloads": 320,
+          "homepage": "https://api.skillhub.cn/user_15292d5a/yjkj-community-ambassador-playbook",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "community-ambassador-playbook",
+          "namespace": {
+            "canonicalName": "@user_15292d5a/yjkj-community-ambassador-playbook",
+            "displayName": "user_15292d5a",
+            "handle": "user_15292d5a",
+            "publicSlug": "yjkj-community-ambassador-playbook"
+          },
+          "ownerName": "user_15292d5a",
+          "score": 7920.792079207921,
+          "slug": "yjkj-community-ambassador-playbook",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793772177375,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790144754588,
+          "description": "签证与函件助手：内置四单区别、签证原因八类与确认类细分、转扣三档递进、时效流转、保函与对外报告四族、对下分包签证管控、函件六类勾选与三栏会签版式、送达管理与拒收三法、31件函件模板与真实函件实例库，输出签证核对表、函件起草稿、时限台账和文件性质判断。",
+          "description_zh": "一、产品概述\n本 Skill 是工程签证与履约函件助手。覆盖四单区别、7种应签证情形、14天变更与28天索赔时限、9类证据、签证单七要素与量价同签技巧、常见签证项目归责清单、31件履约函件模板速配表与逐件填写说明。解决\"该不该签证、怎么办理、该发什么函、怎么写\"的问题；核心价值是\"时限台账+函件速配表\"，全部口径带语料来源。\n二、适用方向\n1. 现场签证办理与核对（七要素、量价同签、先办后干）\n2. 四单区分与费用责任归属（签证单/联系单/设计变更单/洽商记录）\n3. 工期类函件起草（催告提供条件/图纸/设备/审批、工期顺延四分法）\n4. 质量类函件起草（整改函、罚款通知函、回函、维修催告函）\n5. 变更14天与索赔28天时限台账管理\n6. 索赔报告五部分框架与费用九项构成\n7. 签证证据9类清单与影像留痕\n8. 函件送达、逾期默认与闭环管理\n三、适用人员\n1. 项目商务经理与造价工程师\n2. 项目经理与生产经理\n3. 技术负责人与施工员\n4. 资料员（签证函件归档）\n5. 监理工程师\n6. 分包商务人员\n7. 工程造价与工程管理专业学生\n四、核心功能\n1. 文件性质判断：支持分析——按四单定义判断文件性质与费用归属，给出办理路径；输出成果：《文件性质判断建议》\n2. 签证单核对：支持分析——按七要素（编号/依据/工程量/附件/三方签署）逐项核对；输出成果：《签证单核对表》\n3. 函件起草：支持分析——按31件模板速配表选模板，套引约-事实-主张-时限-责任句式组稿；输出成果：《函件起草稿》\n4. 时限台账：支持分析——变更14天、索赔28天节点预警与状态跟踪；输出成果：《时限台账》\n5. 情形速配：支持分析——按现场情形匹配应签证情形（7种）或函件模板（31件）；输出成果：起草稿/核对表附注\n6. 证据链提示：支持分析——9类证据清单与影像留痕、送达凭证提示；输出成果：成果附注\n7. 法务边界提示：支持分析——重大索赔与争议函件提示法务审核，不做法律结论；输出成果：风险提示段\n五、使用流程\n第一步 说清事项：办签证/发函/答复/区分单据，附事情经过与时间线；\n第二步 补充合同信息：相关条款约定、授权签认人；\n第三步 知识包核对：定位模板或签证路径，逐要素给出口径与语料来源；\n第四步 形成成果：输出起草稿、核对表或台账，附时限与法务提示。\n六、推荐输入格式\n事项描述与经过、时间节点、合同相关条款、已形成的书面记录（联系单/指令/照片）、拟发函件草稿；\n已收通知、授权签认人名单、函件台账、分包合同罚则条款、争议焦点。\n七、标准输出成果\n《函件起草稿》 —— 包含字段：编号 / 主题 / 主送抄送 / 正文（引约+事实+主张+时限+责任句） / 附件 / 签发签收\n《签证单核对表》 —— 包含字段：序号 / 七要素 / 规范口径 / 拟填值 / 结论（符合·需改·待核实）\n《时限台账》 —— 包含字段：序号 / 事项 / 触发日期 / 14天节点 / 28天节点 / 状态\n《文件性质判断建议》 —— 包含字段：序号 / 文件 / 提出方 / 性质判断 / 费用归属 / 办理路径\n八、适用场景\n1. 现场发生合同外事项，判断该不该办签证与办理路径\n2. 起草对发包方的催告函与工期顺延申请函\n3. 对分包发整改、罚款、催告函或答复整改通知\n4. 变更14天/索赔28天时限台账管理与预警\n5. 结算前签证索赔资料梳理查漏\n6. 新人学习四单区别与签证函件规范\n九、专业边界\n不构成法律意见：重大索赔与争议函件发出前建议经法务或律师审核；涉诉场景咨询属地律师。\n合同优先：时限、口径、授权人以施工合同专用条款为准，知识包为通用经验口径。\n企业口径：函件编号规则与签批流程为编制企业口径，使用前对照本企业制度。\n合规底线：不虚构合同条款；拒绝虚构事实、倒签日期类请求；不代有权主体签认。\n十、使用示例\n示例1（作业面催告）\n调用语：\"业主一直没移交作业面，快影响开工了怎么办？\"\n输出要点：输出《关于尽快提供合同约定施工条件的函》起草稿：引约+现状+限期+责任句，说明栏24小时默认条款，附送达留痕与台账提示\n示例2（地下障碍物）\n调用语：\"土方开挖挖出旧地下管线，清单里没有这笔怎么办？\"\n输出要点：输出办理路径：属应签证情形（不可预见地下障碍物）→事中办理签证单（引联系单、分项列量、附计算书、三方签认）+费用按9项构成列项+28天索赔程序并行提示\n示例3（分包罚款）\n调用语：\"分包整改拖着不办，罚款函怎么写？\"\n输出要点：输出罚款通知函起草稿：核对前置（需附已发整改函复印件）、问题与照片一致、罚则引分包合同条款，附签发签收提示\n十一、一句话总结\n签证函件一问即办的履约助手——四单不混淆、时限不断档、函件有模板、证据有清单。",
+          "downloads": 109,
+          "homepage": "https://api.skillhub.cn/user_833fca90/pengge-liaogongcheng-visa-letter-assistant",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/615126/c7eee602be154c5788d36517d0a12e24.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "签证与函件助手 - 鹏哥撩工程 Ai",
+          "namespace": {
+            "canonicalName": "@user_833fca90/pengge-liaogongcheng-visa-letter-assistant",
+            "displayName": "user_833fca90",
+            "handle": "user_833fca90",
+            "publicSlug": "pengge-liaogongcheng-visa-letter-assistant"
+          },
+          "ownerName": "user_833fca90",
+          "score": 2698.019801980198,
+          "slug": "pengge-liaogongcheng-visa-letter-assistant",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793772176777,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785305056308,
+          "description": "长沙劳动人事争议仲裁申请指引：长沙仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "长沙劳动人事争议仲裁申请指引：长沙仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 194,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-arbitration-214",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "长沙劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-arbitration-214",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-arbitration-214"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4801.980198019802,
+          "slug": "mayihr-city-arbitration-214",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793771872060,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778165498783,
+          "description": "Use this skill when someone is actively managing a job search and references applications, interviews, offers, or recruiter communication. Specific triggers:...",
+          "description_zh": "当有人积极管理求职并提及申请、面试、offer 或与招聘人员沟通时使用此技能。特定触发词：...",
+          "downloads": 1008,
+          "homepage": "https://api.skillhub.cn/clawhub_chris-openclaw/job-search-tracker",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/c0bd7863-2689-46f1-941c-e45be1317e90.png",
+          "installs": 20,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1780998911014,
+          "name": "Job Search Tracker",
+          "namespace": {
+            "canonicalName": "@clawhub_chris-openclaw/job-search-tracker",
+            "displayName": "chris-openclaw",
+            "handle": "clawhub_chris-openclaw",
+            "publicSlug": "job-search-tracker"
+          },
+          "ownerName": "chris-openclaw",
+          "score": 24950.49504950495,
+          "slug": "job-search-tracker",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-crm",
+              "name": "CRM 管理"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": [
+            "applications",
+            "career",
+            "cover-letter",
+            "email",
+            "follow-up",
+            "interview-prep",
+            "job-search",
+            "pipeline",
+            "productivity",
+            "resume"
+          ],
+          "updated_at": 1793771578741,
+          "upstream_owner_login": "chris-openclaw",
+          "upstream_url": "https://clawhub.ai/chris-openclaw/job-search-tracker",
+          "verified": false,
+          "version": "1.1.2"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788871867834,
+          "description": "「全案大师」——产品全案师体系（总-分）的总入口与调度中枢，本质是关键词路由器而非执行角色。内置路由矩阵覆盖：规划师 zhengyan-pme / 策划师 zhengyan-planner（营销全案 + 外贸详情页翻译）/ 培训师 zhengyan-trainer / 运营客 zhengyan-ops（上架后长线运营+全周期治理）；命中任一领域关键词即自动匹配并跳转执行对应分技能的工作流。内置四类子工作流：F1–F6 全案流水线 / 单领域任务 / 组合交付编排 / R1–R4 资料审查；共享铁律唯一源 references/standards.md（S1–S16）。主场景：用户给**一句话或一份立项申请书** → 一键出全套资料（优化版立项书、营销策划案、培训资料+培训考题），全套同源同口径。何时使用：用户提到 全案大师/产品全案师/产品管理专家/全案生成/出全案/全套资料/全案体系/一份立项书出全套/一句话出全套/立项书出全套/全套资料出来/跨角色组合需求/不确定该找哪位大师/体系总入口 等总览级、组合级或归属模糊的请求时优先调用；命中单一领域关键词的任务可由对应分技能 description 直接触发，本技能负责把跨角色、体系级、归属不明的请求路由到正确分技能并编排执行。执行流程：意图判定→关键词匹配→跳转；未命中任何关键词时执行兜底诊断流程；专利匠 zhengyan-patent-drafting-craft 为强制门控成员，仅当用户显式要求启用专利技能时才路由，不按关键词自动触发。",
+          "description_zh": "产品全案师体系的总入口与调度中枢，本质是关键词路由器而非执行角色。内置矩阵：规划师 zhengyan-pme / 策划师 zhengyan-planner / 设计师 zhengyan-designer / 培训师 zhengyan-trainer / 专利匠 zhengyan-patent-drafting-craft/ ；命中任一领域关键词即自动匹配并跳转执行对应分技能的工作流。执行流程：意图判定→关键词匹配→跳转。",
+          "downloads": 106,
+          "homepage": "https://api.skillhub.cn/user_1567453e/zhengyan-product-master",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/2d8152d9-7618-454e-9d87-2487f1b4457f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "征雁·产品全案师",
+          "namespace": {
+            "canonicalName": "@user_1567453e/zhengyan-product-master",
+            "displayName": "user_1567453e",
+            "handle": "user_1567453e",
+            "publicSlug": "zhengyan-product-master"
+          },
+          "ownerName": "user_1567453e",
+          "score": 2623.762376237624,
+          "slug": "zhengyan-product-master",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-multi-agent",
+              "name": "多 Agent 协作"
+            },
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793771571144,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "3.4.1"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787709466043,
+          "description": "【世界药师节·AI药学技能大赛参赛作品】辅助门诊药师处理药品效期管理与库存盘点日常事务。当用户需要近效期药品预警、药品盘点及差异分析、滞销积压药品分析、药品出入库申请，或要处理效期/库存 Excel 表格数据时触发。提供效期日期解读规则、近效期分级预警标准、盘点差异计算方法与标准输出表格模板。",
+          "description_zh": "【世界药师节·AI药学技能大赛参赛作品】辅助门诊药师处理药品效期管理与库存盘点日常事务。当用户需要近效期药品预警、药品盘点及差异分析、滞销积压药品分析、药品出入库申请，或要处理效期/库存 Excel 表格数据时触发。提供效期日期解读规则、近效期分级预警标准、盘点差异计算方法与标准输出表格模板。",
+          "downloads": 105,
+          "homepage": "https://api.skillhub.cn/user_767538ff/skill-9dd4e461-31",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/632041/8af1e264207f479f8de94bcca6ef9abe.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "门诊药房效期与盘点助手",
+          "namespace": {
+            "canonicalName": "@user_767538ff/skill-9dd4e461-31",
+            "displayName": "user_767538ff",
+            "handle": "user_767538ff",
+            "publicSlug": "skill-9dd4e461-31"
+          },
+          "ownerName": "user_767538ff",
+          "score": 2599.0099009900987,
+          "slug": "skill-9dd4e461-31",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793771497044,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        }
+      ],
+      "total": 357
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

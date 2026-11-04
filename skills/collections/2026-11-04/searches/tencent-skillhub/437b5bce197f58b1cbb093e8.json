@@ -1,0 +1,2389 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "PDF OCR",
+  "category": "documents",
+  "page": 5,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=PDF+OCR&page=5&pageSize=50",
+  "retrieved_at": "2026-11-04T20:09:31.251636+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1773083464432,
+          "description": "Extract text from PDFs using Google Gemini OCR. Use when extracting text from PDFs, performing OCR on scanned documents, or processing image-based PDFs.",
+          "description_zh": "使用 Google Gemini OCR 从 PDF 提取文本，适用于 PDF 文本提取、扫描文档 OCR 及图像型 PDF 处理。",
+          "downloads": 2096,
+          "homepage": "https://api.skillhub.cn/clawhub_ashtonizmev/geminipdfocr",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/f7fabcfa-0496-4dc7-9258-df9b7c751850.png",
+          "installs": 305,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "PDF OCR Using Gemini LLM",
+          "namespace": {
+            "canonicalName": "@clawhub_ashtonizmev/geminipdfocr",
+            "displayName": "ashtonizmev",
+            "handle": "clawhub_ashtonizmev",
+            "publicSlug": "geminipdfocr"
+          },
+          "ownerName": "ashtonizmev",
+          "score": 45166.63380003944,
+          "slug": "geminipdfocr",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816985672,
+          "upstream_owner_login": "ashtonizmev",
+          "upstream_url": "https://clawhub.ai/ashtonizmev/geminipdfocr",
+          "verified": false,
+          "version": "0.1.7"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792492112740,
+          "description": "将论文、教材与课件整理为保留 LaTeX 公式、高清图表和 Zotero 元数据的 Markdown 知识库。",
+          "description_zh": "把 PDF、PPTX 和扫描件整理成保留 LaTeX 公式、高清图表和来源页码的 Markdown 知识库，适配 Obsidian。适用于教材按章拆分、课件转笔记、期刊论文和学位论文入库（含补充材料 SI 双链）、OCR 后的公式与图表回源修复，以及与 Zotero 同步元数据、笔记和 PDF 批注。只要用户想把学术文档转成 Markdown、做 OCR、把论文或教材放进知识库，或者抱怨转换后公式乱码、图片丢失、标题层级错乱，就使用本技能。Converts academic PDF/PPTX/scanned documents to Markdown with MinerU OCR.",
+          "downloads": 83,
+          "homepage": "https://api.skillhub.cn/user_da5d4a98/sanmu-doc2md",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/f7fabcfa-0496-4dc7-9258-df9b7c751850.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "三木 · 学术文档转 Markdown",
+          "namespace": {
+            "canonicalName": "@user_da5d4a98/sanmu-doc2md",
+            "displayName": "user_da5d4a98",
+            "handle": "user_da5d4a98",
+            "publicSlug": "sanmu-doc2md"
+          },
+          "ownerName": "user_da5d4a98",
+          "score": 204.59475448629462,
+          "slug": "sanmu-doc2md",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-notes",
+              "name": "笔记整理"
+            },
+            {
+              "key": "knowledge-archive",
+              "name": "知识归档"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816983070,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.9.4"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784796133429,
+          "description": "基于 ISO 14001:2026(FDIS) 与 2015 版的差异，辅助企业完成环境管理体系升版的端到端助手——从\"上传现有文件框架自动比对差距\"到\"后续整改路线图\"全旅程覆盖；标准原文均从用户提供的 PDF 经 OCR 真实提取（非模型生成），含标准逐条详解、强制输入校验、具体文件修订建议与修订版产出。",
+          "description_zh": "基于 ISO 14001:2026(FDIS) 与 2015 版的差异，辅助企业完成环境管理体系升版的端到端助手——从\"上传现有文件框架自动比对差距\"到\"后续整改路线图\"全旅程覆盖；标准原文均从用户提供的 PDF 经 OCR 真实提取（非模型生成），含标准逐条详解、强制输入校验、具体文件修订建议与修订版产出。",
+          "downloads": 659,
+          "homepage": "https://api.skillhub.cn/engicool/iso14001-upgrade-assistant",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "ISO 14001 升版助手",
+          "namespace": {
+            "canonicalName": "@engicool/iso14001-upgrade-assistant",
+            "displayName": "engicool",
+            "handle": "engicool",
+            "publicSlug": "iso14001-upgrade-assistant"
+          },
+          "ownerName": "u_92a87aa5",
+          "publisher": {
+            "name": "工程客",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海锋库网络科技有限公司",
+            "orgId": "org-jaxjwo0r"
+          },
+          "score": 1624.4330506803392,
+          "slug": "iso14001-upgrade-assistant",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816978646,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.2.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780629142389,
+          "description": "银行对账单转换为各系统标准银行账户流水导入模板的技能。当用户需要将银行对账单文件（MT940格式的SWIFT银行对账单、国内各银行的Excel格式对账单、或PDF格式对账单）转换为BIPV5、金蝶云星瀚(EAS_YXH)、保融ATS(FINGARD)、九恒星司库(NSTC)、用友NCC(YYNCC)等系统的标准导入模板时，**必须使用此技能**。\n\n**核心功能**：解析MT940/Excel/PDF格式银行对账单 → 智能字段映射 → 生成对应系统标准Excel/xls导入模板\n\n**支持的目标系统**：\n- **BIPV5**（默认）：银行流水处理 Excel 模板\n- **EAS_YXH**（金蝶云星瀚）：离线明细导入 .xlsx 模板\n- **FINGARD**（保融ATS）：离线信息 .xls 模板\n- **NSTC**（九恒星司库）：批量导入银行明细格式 .xls 模板\n- **YYNCC**（用友NCC）：数据页签 .xls 模板\n\n**必须触发场景**：\n- \"银行对账单转换\"、\"MT940解析\"、\"银行流水导入模板\"\n- \"境外银行对账单\"、\"SWIFT对账单处理\"、\"生成BIP导入文件\"\n- \"PDF对账单转换\"、\"PDF银行流水\"、\"银行PDF导入\"\n- \"转换为金蝶云星瀚模板\"、\"EAS_YXH导入\"、\"金蝶流水导入\"\n- \"转换为保融ATS\"、\"FINGARD对账单\"、\"保融流水导入\"\n- \"转换为九恒星\"、\"NSTC导入\"、\"九恒星司库流水\"\n- \"转换为用友NCC\"、\"Yonyou NCC导入\"、\"NC流水\"\n- \"bank statement import\"、\"MT940 to BIP\"、\"PDF to BIP\"\n- 处理MT940格式（TXT/STA文件）的银行对账单\n- 国内银行Excel格式对账单转换（如招商银行、中信银行、兴业银行等）\n- 国内银行PDF格式对账单转换（如农商行、平安银行、恒丰银行、浙商银行、郑州银行等）\n- 批量转换多银行对账单生成导入模板（合并为单个文件）\n- 将银行流水数据导入到BIPV5、金蝶云星瀚、保融ATS、九恒星司库、用友NCC等系统\n- 处理对账单中账号与交易明细分离的情况\n- 当用户提到银行对账单、MT940、SWIFT、银行流水、账户流水、PDF对账单、金蝶/保融/九恒星/用友等关键词时\n\n**输出位置**：默认情况下，输出文件将保存在与输入文件相同的目录中，保持数据同位置管理。\n\n**特性说明**：\n- 支持MT940格式解析（SWIFT标准银行对账单）\n- 支持国内各银行Excel格式对账单（招商、中信、兴业、浦发、民生、徽商、广西北部湾、渤海、国开、中原等）\n- **支持国内各银行PDF格式对账单**（文本型PDF + 可选OCR支持图片型PDF）\n- 内置余弦相似度算法智能匹配字段（自动处理列名差异）\n- 支持对方账号/对方名称的多种别名匹配（对方账号、对手账号、收款账号等）\n- 可配置的JSON映射文件支持灵活扩展新的银行格式和目标系统\n- 支持借贷标识自动分离、日期格式转换、币种处理\n- 支持从表头区域自动提取本方账号信息\n- 自动清理账号中的币种标识（如\"账号（人民币）\"自动处理）\n- PDF解析支持多种列头折行格式（如\"交易时\"+\"间\" → \"交易时间\"）\n- PDF解析使用PyMuPDF的X/Y位置信息按列重组表格（不依赖固定列数）\n- 5 个目标系统的输出严格遵循各自模板格式（EAS_YXH 保留单元格批注和下拉项；FINGARD/NSTC/YYNCC 保留说明 sheet 和对照表）\n\n**注意**：本技能通过可配置的映射文件支持灵活扩展新的银行格式和目标系统，无需修改代码即可适应新的对账单格式。\n\n**模板文件加载策略（兼容 clawhub 等不支持上传二进制模板的市场）**：\n- 5 个目标系统的导入模板位于 `assets/template/` 目录下：\n- `YYBIPV5_banktransaction.xlsx` — BIPV5\n- `eas_yxh_banktransaction.xlsx` — 金蝶云星瀚\n- `fingard_banktransaction.xls` — 保融ATS\n- `nstc_banktransaction.xls` — 九恒星司库\n- `yyncc_banktransaction.xls` — 用友NCC\n- 当用户基于 clawhub 之类的市场安装本 skill，且 `assets/template/` 目录下缺失对应模板文件时，会自动从预配置的互联网地址下载到本地使用。\n- 模板加载统一入口：`scripts/core/template_manager.py::resolve_template(target_system)`。",
+          "description_zh": "银行对账单转换为各系统标准银行账户流水导入模板的技能。当用户需要将银行对账单文件（MT940格式的SWIFT银行对账单、国内各银行的Excel格式对账单、或PDF格式对账单）转换为BIPV5、金蝶云星瀚(EAS_YXH)、保融ATS(FINGARD)、九恒星司库(NSTC)、用友NCC(YYNCC)等系统的标准导入模板时，**必须使用此技能**。\n\n**核心功能**：解析MT940/Excel/PDF格式银行对账单 → 智能字段映射 → 生成对应系统标准Excel/xls导入模板\n\n**支持的目标系统**：\n- **BIPV5**（默认）：银行流水处理 Excel 模板\n- **EAS_YXH**（金蝶云星瀚）：离线明细导入 .xlsx 模板\n- **FINGARD**（保融ATS）：离线信息 .xls 模板\n- **NSTC**（九恒星司库）：批量导入银行明细格式 .xls 模板\n- **YYNCC**（用友NCC）：数据页签 .xls 模板\n\n**必须触发场景**：\n- \"银行对账单转换\"、\"MT940解析\"、\"银行流水导入模板\"\n- \"境外银行对账单\"、\"SWIFT对账单处理\"、\"生成BIP导入文件\"\n- \"PDF对账单转换\"、\"PDF银行流水\"、\"银行PDF导入\"\n- \"转换为金蝶云星瀚模板\"、\"EAS_YXH导入\"、\"金蝶流水导入\"\n- \"转换为保融ATS\"、\"FINGARD对账单\"、\"保融流水导入\"\n- \"转换为九恒星\"、\"NSTC导入\"、\"九恒星司库流水\"\n- \"转换为用友NCC\"、\"Yonyou NCC导入\"、\"NC流水\"\n- \"bank statement import\"、\"MT940 to BIP\"、\"PDF to BIP\"\n- 处理MT940格式（TXT/STA文件）的银行对账单\n- 国内银行Excel格式对账单转换（如招商银行、中信银行、兴业银行等）\n- 国内银行PDF格式对账单转换（如农商行、平安银行、恒丰银行、浙商银行、郑州银行等）\n- 批量转换多银行对账单生成导入模板（合并为单个文件）\n- 将银行流水数据导入到BIPV5、金蝶云星瀚、保融ATS、九恒星司库、用友NCC等系统\n- 处理对账单中账号与交易明细分离的情况\n- 当用户提到银行对账单、MT940、SWIFT、银行流水、账户流水、PDF对账单、金蝶/保融/九恒星/用友等关键词时\n\n**输出位置**：默认情况下，输出文件将保存在与输入文件相同的目录中，保持数据同位置管理。\n\n**特性说明**：\n- 支持MT940格式解析（SWIFT标准银行对账单）\n- 支持国内各银行Excel格式对账单（招商、中信、兴业、浦发、民生、徽商、广西北部湾、渤海、国开、中原等）\n- **支持国内各银行PDF格式对账单**（文本型PDF + 可选OCR支持图片型PDF）\n- 内置余弦相似度算法智能匹配字段（自动处理列名差异）\n- 支持对方账号/对方名称的多种别名匹配（对方账号、对手账号、收款账号等）\n- 可配置的JSON映射文件支持灵活扩展新的银行格式和目标系统\n- 支持借贷标识自动分离、日期格式转换、币种处理\n- 支持从表头区域自动提取本方账号信息\n- 自动清理账号中的币种标识（如\"账号（人民币）\"自动处理）\n- PDF解析支持多种列头折行格式（如\"交易时\"+\"间\" → \"交易时间\"）\n- PDF解析使用PyMuPDF的X/Y位置信息按列重组表格（不依赖固定列数）\n- 5 个目标系统的输出严格遵循各自模板格式（EAS_YXH 保留单元格批注和下拉项；FINGARD/NSTC/YYNCC 保留说明 sheet 和对照表）\n\n**注意**：本技能通过可配置的映射文件支持灵活扩展新的银行格式和目标系统，无需修改代码即可适应新的对账单格式。\n\n**模板文件加载策略（兼容 clawhub 等不支持上传二进制模板的市场）**：\n- 5 个目标系统的导入模板位于 `assets/template/` 目录下：\n- `YYBIPV5_banktransaction.xlsx` — BIPV5\n- `eas_yxh_banktransaction.xlsx` — 金蝶云星瀚\n- `fingard_banktransaction.xls` — 保融ATS\n- `nstc_banktransaction.xls` — 九恒星司库\n- `yyncc_banktransaction.xls` — 用友NCC\n- 当用户基于 clawhub 之类的市场安装本 skill，且 `assets/template/` 目录下缺失对应模板文件时，会自动从预配置的互联网地址下载到本地使用。\n- 模板加载统一入口：`scripts/core/template_manager.py::resolve_template(target_system)`。",
+          "downloads": 2907,
+          "homepage": "https://api.skillhub.cn/user_ac4bcccb/imp-trm-accstmt",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "银行对账单处理和转换",
+          "namespace": {
+            "canonicalName": "@user_ac4bcccb/imp-trm-accstmt",
+            "displayName": "user_ac4bcccb",
+            "handle": "user_ac4bcccb",
+            "publicSlug": "imp-trm-accstmt"
+          },
+          "ownerName": "user_ac4bcccb",
+          "score": 7264.3462827844605,
+          "slug": "imp-trm-accstmt",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-spreadsheet",
+              "name": "表格处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816974556,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780806484723,
+          "description": "Trigger when user mentions OCR/文档解析/阅读/识别/读取 or asks to extract text from documents. Parses PDF/images via remote document parsing service. NOT for audio/video/photos/source code.",
+          "description_zh": "Trigger when user mentions OCR/文档解析/阅读/识别/读取 or asks to extract text from documents. Parses PDF/images via remote document parsing service. NOT for audio/video/photos/source code.",
+          "downloads": 730,
+          "homepage": "https://api.skillhub.cn/user_15292d5a/yjkj-va-docparse",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "va-docparse",
+          "namespace": {
+            "canonicalName": "@user_15292d5a/yjkj-va-docparse",
+            "displayName": "user_15292d5a",
+            "handle": "user_15292d5a",
+            "publicSlug": "yjkj-va-docparse"
+          },
+          "ownerName": "user_15292d5a",
+          "score": 1799.447840662591,
+          "slug": "yjkj-va-docparse",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816974520,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "1.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786669818746,
+          "description": "图片批量处理工具箱。当用户需要批量处理图片时使用：格式互转（PNG/JPG/HEIC/LIVP/CR2/ARW/NEF/WebP/TIFF/SVG/PDF 等）、添加文字或图片水印、压缩体积、OCR 提取文字、水平/垂直拼接长图、按行列拆分、灰度调整、按像素或百分比缩放、旋转、水平/垂直翻转、模糊转高清/超分放大、图片背景去除。适用于\"把图片转成xxx格式\"\"加个水印\"\"压缩一下图片\"\"提取这张图里的文字\"\"拼成长图\"\"把大图分成九宫格\"\"让模糊图片变清晰\"\"抠图去背景\"等请求。",
+          "description_zh": "图片批量处理工具箱。当用户需要批量处理图片时使用：格式互转（PNG/JPG/HEIC/LIVP/CR2/ARW/NEF/WebP/TIFF/SVG/PDF 等）、添加文字或图片水印、压缩体积、OCR 提取文字、水平/垂直拼接长图、按行列拆分、灰度调整、按像素或百分比缩放、旋转、水平/垂直翻转、模糊转高清/超分放大、图片背景去除。适用于\"把图片转成xxx格式\"\"加个水印\"\"压缩一下图片\"\"提取这张图里的文字\"\"拼成长图\"\"把大图分成九宫格\"\"让模糊图片变清晰\"\"抠图去背景\"等请求。",
+          "downloads": 2930,
+          "homepage": "https://api.skillhub.cn/user_c208e969/image-batch-processor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "图片处理工具大全",
+          "namespace": {
+            "canonicalName": "@user_c208e969/image-batch-processor",
+            "displayName": "user_c208e969",
+            "handle": "user_c208e969",
+            "publicSlug": "image-batch-processor"
+          },
+          "ownerName": "user_c208e969",
+          "score": 7321.041214750543,
+          "slug": "image-batch-processor",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "design-image-gen",
+              "name": "图片生成"
+            },
+            {
+              "key": "design-image-edit",
+              "name": "图片编辑"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816973227,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784372768874,
+          "description": "将用户提供的各类文档文件转换为 Markdown 格式。当用户给出 docx、pptx、xlsx、pdf、html、csv、rtf、odt、epub、txt 等文件并要求转成 Markdown、提取正文、或\"把我这个文件变成 md\"，即触发本技能。图片与扫描件 PDF 通过 OCR 技能识别后包装为 Markdown。",
+          "description_zh": "将用户提供的各类文档文件转换为 Markdown 格式",
+          "downloads": 890,
+          "homepage": "https://api.skillhub.cn/user_75a20f40/laozhuang-b06",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7920727c-4e7d-496a-9223-d9c6673e9e53.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文档转Markdown",
+          "namespace": {
+            "canonicalName": "@user_75a20f40/laozhuang-b06",
+            "displayName": "user_75a20f40",
+            "handle": "user_75a20f40",
+            "publicSlug": "laozhuang-b06"
+          },
+          "ownerName": "user_75a20f40",
+          "score": 2193.847367383159,
+          "slug": "laozhuang-b06",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816705680,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785496698507,
+          "description": "面向中国求职者（应届 / 社招 / 出海）的可追溯 JD 定制简历助手：从 master 简历派生多版本，按 JD 重写并标注三维度防幻觉证据 （不编造数字 / 合法改写 / 防 AI 味），输出中英双版（本土化重写而非翻译）+ 战略附录 + ATS 友好 PDF。 触发：用户说\"写简历 / 生成简历 / 简历润色 / 简历改写 / 按 XX 公司 JD 改简历 / JD 定制 / 简历打分 / 简历多版本 / 简历对比 / 简历 diff / 中英双版 / 上传 PDF 改简历 / 导出简历 PDF\"，或粘贴 JD 想做匹配，或问\"这个数字哪来的 / 这条经历是我说的吗\"（追溯审计）； 英文触发词：tailor resume to JD、resume polish、bilingual resume。 不做：花哨视觉模板（用 Reactive Resume / Enhancv）、求职跟踪 / 自动投递（用 Teal）、 扫描件 OCR、纯翻译、完整面试题库——那些请用其它 Skill。 关键不变量：永不修改用户上传的原始简历文件，所有产出写入 `resume-output/`。",
+          "description_zh": "面向中国求职者（应届 / 社招 / 出海）的可追溯 JD 定制简历助手：从 master 简历派生多版本，按 JD 重写并标注三维度防幻觉证据 （不编造数字 / 合法改写 / 防 AI 味），输出中英双版（本土化重写而非翻译）+ 战略附录 + ATS 友好 PDF。 触发：用户说\"写简历 / 生成简历 / 简历润色 / 简历改写 / 按 XX 公司 JD 改简历 / JD 定制 / 简历打分 / 简历多版本 / 简历对比 / 简历 diff / 中英双版 / 上传 PDF 改简历 / 导出简历 PDF\"，或粘贴 JD 想做匹配，或问\"这个数字哪来的 / 这条经历是我说的吗\"（追溯审计）； 英文触发词：tailor resume to JD、resume polish、bilingual resume。 不做：花哨视觉模板（用 Reactive Resume / Enhancv）、求职跟踪 / 自动投递（用 Teal）、 扫描件 OCR、纯翻译、完整面试题库——那些请用其它 Skill。 关键不变量：永不修改用户上传的原始简历文件，所有产出写入 `resume-output/`。",
+          "downloads": 780,
+          "homepage": "https://api.skillhub.cn/user_87fe1a85/gwchen02",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "resume-assistant",
+          "namespace": {
+            "canonicalName": "@user_87fe1a85/gwchen02",
+            "displayName": "user_87fe1a85",
+            "handle": "user_87fe1a85",
+            "publicSlug": "gwchen02"
+          },
+          "ownerName": "user_87fe1a85",
+          "score": 1971.9976336028396,
+          "slug": "gwchen02",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "content-rewrite",
+              "name": "内容改写"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816705448,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1772744574152,
+          "description": "Document extraction API by Nanonets. Convert PDFs and images to markdown, JSON, or CSV with confidence scoring. Use when you need to OCR documents, extract invoice fields, parse receipts, or convert tables to structured data.",
+          "description_zh": "Nanonets 文档提取 API。可将 PDF 和图像转换为 Markdown、JSON 或 CSV，并提供置信度评分。适用于文档 OCR、发票字段提取、收据解析或表格转结构化数据。",
+          "downloads": 9722,
+          "homepage": "https://api.skillhub.cn/clawhub_shhdwi/docstrange",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/cab3c5ed-3acd-4936-a59b-5f0c5f5dab1b.png",
+          "installs": 1169,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Nanonets OCR",
+          "namespace": {
+            "canonicalName": "@clawhub_shhdwi/docstrange",
+            "displayName": "shhdwi",
+            "handle": "clawhub_shhdwi",
+            "publicSlug": "docstrange"
+          },
+          "ownerName": "shhdwi",
+          "score": 25000,
+          "slug": "docstrange",
+          "source": "clawhub",
+          "stars": 21,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816704981,
+          "upstream_owner_login": "shhdwi",
+          "upstream_url": "https://clawhub.ai/shhdwi/docstrange",
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1781575534428,
+          "description": "Convert documents and files to Markdown using markitdown. Use when converting PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx, .xls), HTML, CSV, JSON, XML, images (with EXIF/OCR), audio (with transcription), ZIP archives, YouTube URLs, or EPubs to Markdown format for LLM processing or text analysis.",
+          "description_zh": "Convert documents and files to Markdown using markitdown. Use when converting PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx, .xls), HTML, CSV, JSON, XML, images (with EXIF/OCR), audio (with transcription), ZIP archives, YouTube URLs, or EPubs to Markdown format for LLM processing or text analysis.",
+          "downloads": 806,
+          "homepage": "https://api.skillhub.cn/user_e8ecaff7/test1-new",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "markdown转换器",
+          "namespace": {
+            "canonicalName": "@user_e8ecaff7/test1-new",
+            "displayName": "user_e8ecaff7",
+            "handle": "user_e8ecaff7",
+            "publicSlug": "test1-new"
+          },
+          "ownerName": "user_e8ecaff7",
+          "score": 1986.787615854861,
+          "slug": "test1-new",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816700585,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786869864341,
+          "description": "通义千问官方多模态原生 Agent 插件集——MCP 插件集合，给文本 Agent 增加看图/OCR/PDF/音视频/3D解析能力，skill+MCP-Server 分离按需安装",
+          "description_zh": "通义千问官方多模态原生 Agent 插件集——MCP 插件集合，给文本 Agent 增加看图/OCR/PDF/音视频/3D解析能力，skill+MCP-Server 分离按需安装",
+          "downloads": 832,
+          "homepage": "https://api.skillhub.cn/user_1a99cb00/qwen-mm-plugins",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "多模态 Agent 插件集",
+          "namespace": {
+            "canonicalName": "@user_1a99cb00/qwen-mm-plugins",
+            "displayName": "user_1a99cb00",
+            "handle": "user_1a99cb00",
+            "publicSlug": "qwen-mm-plugins"
+          },
+          "ownerName": "user_1a99cb00",
+          "score": 2050.8775389469533,
+          "slug": "qwen-mm-plugins",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-framework",
+              "name": "Agent 框架"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": [
+            "audio-video",
+            "blender",
+            "mcp",
+            "multimodal",
+            "ocr",
+            "qwen",
+            "vision"
+          ],
+          "updated_at": 1793816700556,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785126033881,
+          "description": "跨境交易全流程监管 — 自动采集并分类订单/价格沟通、下单、发货、付款、催款五阶段材料，抽取关键字段生成结构化 Excel（6+ Sheet）并按阶段归档打包；含金额勾稽、单号关联、时间线一致性校验与异常/风险标记。",
+          "description_zh": "**跨境交易全流程监管（Cross-Border Trade Supervisor）**是一款由广东知恒（大连）律师事务所高圣杰律师（V：gsj15940877933）开发的面向外贸/跨境电商/进出口企业财务与风控岗位的专业 AI 监管助手，覆盖 订单价格沟通 → 下单 → 发货 → 付款 → 催款 五阶段共 五条核心处理线路，单次扫描即可将任意规模的零散材料（PDF/Word/Excel/邮件/聊天记录/扫描件）整理为带风险预警的结构化监管台账。\n\n内置智能能力：① 多格式批量解析（txt/csv/eml/docx/pdf/图片 OCR，含 .zip 直传与自动解压）② 五阶段自动分类（文件名 + 关键词加权 + 置信度评分）③ 关键字段正则抽取（PO 号、运单、报关单、金额、日期、主体、数量等）④ 五维校验引擎（订单号格式/唯一性/跨阶段关联、标的物完整性、数量合理性、价格格式与勾稽、时间格式与逻辑），所有异常按「文件 → 字段 → 原因 → 行级位置」精准定位。\n\n结构化输出：6+ Sheet Excel（0-汇总概览 + 五阶段 Sheet，含合计公式、风险列条件格式）+ 按阶段归档的原始材料 + 归档清单.csv + archive.zip，形成可追溯审计台账；stdout 输出纯 JSON 报告，便于脚本与自动化管道接入。\n\nR3 节点主动提醒（满血版）：内置静态 reminders（收货超期/付款超期/临近截止），并提供 一键开启 —— 用户首次使用即在引导中看到「每日 09:00 自动扫描 + 主动推送」的开关，复制一句自然语言指令即可让 WorkBuddy 创建定时自动化，把『过期未收 / 临近付款 / 高风险异常』主动找上你。\n\n测试与质量保障：自带 49 项单元 + 集成测试（python tests/run_tests.py），覆盖边界/空值/异常输入/资源释放/同名冲突/退出码，零依赖 stdlib 运行；纯 JSON stdout + 严格退出码契约，对自动化友好。\n\n适用人群：跨境贸易合规、外贸业务、财务对账、关务、单证、跨境电商运营；尤其适合需要把\"邮件 + 附件 + 扫描件\"长期沉淀为可审计台账、且希望到关键节点被主动提醒的中小型外贸团队。",
+          "downloads": 500,
+          "homepage": "https://api.skillhub.cn/user_7df67fc2/cross-border-trade-supervisor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "跨境交易全流程监控",
+          "namespace": {
+            "canonicalName": "@user_7df67fc2/cross-border-trade-supervisor",
+            "displayName": "user_7df67fc2",
+            "handle": "user_7df67fc2",
+            "publicSlug": "cross-border-trade-supervisor"
+          },
+          "ownerName": "user_7df67fc2",
+          "score": 1232.4985210017749,
+          "slug": "cross-border-trade-supervisor",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816694152,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1783744970643,
+          "description": "",
+          "description_zh": "调用腾讯云 OCR 识别 PDF 中的银行流水/表格，智能映射到指定 Excel 模板列",
+          "downloads": 779,
+          "homepage": "https://api.skillhub.cn/user_463e8e26/pdf-table-ocr",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "PDF 表格 OCR 识别转 Excel",
+          "namespace": {
+            "canonicalName": "@user_463e8e26/pdf-table-ocr",
+            "displayName": "user_463e8e26",
+            "handle": "user_463e8e26",
+            "publicSlug": "pdf-table-ocr"
+          },
+          "ownerName": "user_463e8e26",
+          "score": 1920.2326957207652,
+          "slug": "pdf-table-ocr",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-spreadsheet",
+              "name": "表格处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816689881,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1777383056824,
+          "description": "总是有朋友咨询买重大疾病保险，可收集到的信息都不一样，为了能够有一个准确的依据，根据\n基于《中国人身保险业重大疾病经验发生率表（2020）》的交互式重疾险购买顾问。\n通过心理测试题分析用户的性别、地理位置、生活习惯、工作工种、经济形势、收入预测、遗传疾病等风险因素，\n结合中国保险行业协会官方精算数据，生成个性化的重疾险购买建议报告。\n触发词：重疾险、重大疾病保险、买保险、保险建议、重疾发生率、保险配置、保险测评、保险避坑、保险推荐、买重疾险、保险规划",
+          "description_zh": "上传两张或以上意外险保单（图片/PDF），自动OCR识别+LLM结构化提取，七维度科学打分对比（含理赔口碑实时搜索），生成雷达图+体检报告双视图可视化报告",
+          "downloads": 827,
+          "homepage": "https://api.skillhub.cn/user_1ae2a166/insurance-compare-new",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/34a07e4e-fec8-4ce0-aaf8-a83e46546c2d.png",
+          "installs": 1,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "保单照妖镜 - 保单权益保障PK擂台",
+          "namespace": {
+            "canonicalName": "@user_1ae2a166/insurance-compare-new",
+            "displayName": "user_1ae2a166",
+            "handle": "user_1ae2a166",
+            "publicSlug": "insurance-compare-new"
+          },
+          "ownerName": "user_1ae2a166",
+          "score": 2137.1524354170774,
+          "slug": "insurance-compare-new",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816678907,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793176740883,
+          "description": "办公四件套：Word、Excel、PPT、PDF 一个下载全搞定，格式转换与批量处理一站式。处理 Word 文档创建/读取/批量替换、Excel 表格创建/读取/公式重算、PPT 演示文稿三套设计系统一键成片、PDF 文字表格提取/合并拆分/表单填写/中文 OCR，78 种格式互转（PDF 与 Markdown 双中枢），同一操作可对文件夹内全部文件批量执行。当用户提到办公、文档、表格、幻灯片、Word、Excel、PPT、PDF、格式转换、批量处理、打工人、四件套、公文、报告、报表、汇报、课件、发票、报销时使用本技能。",
+          "description_zh": "办公四件套：Word、Excel、PPT、PDF 一个下载全搞定，格式转换与批量处理一站式。处理 Word 文档创建/读取/批量替换、Excel 表格创建/读取/公式重算、PPT 演示文稿三套设计系统一键成片、PDF 文字表格提取/合并拆分/表单填写/中文 OCR，78 种格式互转（PDF 与 Markdown 双中枢），同一操作可对文件夹内全部文件批量执行。当用户提到办公、文档、表格、幻灯片、Word、Excel、PPT、PDF、格式转换、批量处理、打工人、四件套、公文、报告、报表、汇报、课件、发票、报销时使用本技能。",
+          "downloads": 719,
+          "homepage": "https://api.skillhub.cn/indiv-lls/lls-bangong",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/774487/b959261095f744658a8d0c357ac3422a.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "打工人四件套",
+          "namespace": {
+            "canonicalName": "@indiv-lls/lls-bangong",
+            "displayName": "user_23b7d996",
+            "handle": "indiv-lls",
+            "publicSlug": "lls-bangong"
+          },
+          "ownerName": "user_23b7d996",
+          "score": 1772.3328732005523,
+          "slug": "lls-bangong",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-spreadsheet",
+              "name": "表格处理"
+            },
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816674760,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776138362590,
+          "description": "PDF智能处理套件 - 文本提取、表格识别、OCR、PDF转Word/Excel等 | PDF Intelligence Suite - Text extraction, table recognition, OCR, PDF to Word/Excel conversion",
+          "description_zh": "PDF智能处理套件 - 文本提取、表格识别、OCR、PDF转Word/Excel等 | PDF Intelligence Suite - Text extraction, table recognition, OCR, PDF to Word/Excel conversion",
+          "downloads": 1035,
+          "homepage": "https://api.skillhub.cn/user_9ebebf30/xxxxxtstslug",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/2d8152d9-7618-454e-9d87-2487f1b4457f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "测试用slug",
+          "namespace": {
+            "canonicalName": "@user_9ebebf30/xxxxxtstslug",
+            "displayName": "user_9ebebf30",
+            "handle": "user_9ebebf30",
+            "publicSlug": "xxxxxtstslug"
+          },
+          "ownerName": "user_9ebebf30",
+          "score": 2551.271938473674,
+          "slug": "xxxxxtstslug",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816400871,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.0.2"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784297238193,
+          "description": "任何与 PDF 文件相关的任务都用它。包括：读取/提取 PDF 文字与表格、合并多个 PDF、拆分 PDF、旋转页面、加水印、新建 PDF、填写 PDF 表单、加密/解密、提取图片、对扫描件做 OCR 识别。触发词：'.pdf'、'提取文字'、'合并 PDF'、'拆分 PDF'、'转成 PDF'、'扫描件识别'、'加水印'、'加密 PDF'。不要用它处理 Word 或 Excel。中文场景尤其适合：合同合并、发票归档、论文提取表格、扫描文档转可搜索 PDF。",
+          "description_zh": "任何与 PDF 文件相关的任务都用它。包括：读取/提取 PDF 文字与表格、合并多个 PDF、拆分 PDF、旋转页面、加水印、新建 PDF、填写 PDF 表单、加密/解密、提取图片、对扫描件做 OCR 识别。触发词：'.pdf'、'提取文字'、'合并 PDF'、'拆分 PDF'、'转成 PDF'、'扫描件识别'、'加水印'、'加密 PDF'。不要用它处理 Word 或 Excel。中文场景尤其适合：合同合并、发票归档、论文提取表格、扫描文档转可搜索 PDF。",
+          "downloads": 1070,
+          "homepage": "https://api.skillhub.cn/user_24e9cdd5/pdf-toolkit-v2",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/401a454b-4b16-4aee-a18c-4e3467ca48f1.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "PDF 处理工具箱",
+          "namespace": {
+            "canonicalName": "@user_24e9cdd5/pdf-toolkit-v2",
+            "displayName": "user_24e9cdd5",
+            "handle": "user_24e9cdd5",
+            "publicSlug": "pdf-toolkit-v2"
+          },
+          "ownerName": "user_24e9cdd5",
+          "score": 2637.5468349437983,
+          "slug": "pdf-toolkit-v2",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            },
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816399424,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785823186918,
+          "description": "Reads and writes files as plaintext from an AI agent under transparent-encryption DLP (ESAFENET, TianRui Green Shield, IP-Guard, DSE). Use when the agent built-in Read/Write returns ciphertext: non-standard headers (PK/ZIP, D0CF11E0/OLE), garbage, or markers like %TSD-Header, effsoftecrypt, cdg, 00005b00; when the user mentions 透明加密/DLP/加密软件; or to write a covered file without breaking encryption. A Node.js MCP server (40 tools: typed readers/writers per format, `capability_matrix` capability lookup, `doctor` self-check, and `forensics_headers` / `inventory_encrypted` / `compare_plaintext` / `audit_trail` for byte-level proof) routes each type to a whitelisted process: Office/PDF via Office COM, WPS via WPS COM, OpenDocument via LibreOffice/Word, RTF/email via Word/Outlook, CAD via AutoCAD, archives via 7-Zip, text via fs+Word; plus a pywin32 channel (scripts/*.py) for PPT notes, Access rows, WPS cells, Acrobat PDF editing and Office-to-PDF export. Windows + interactive desktop only. Read paths are read-only and never save the source. Not for machines without DLP, scanned PDFs (no OCR), or already-readable files.",
+          "description_zh": "Use this skill when an AI Agent (WorkBuddy, Claude Code, Cursor, Cline, etc.) must read or write Office files (.xlsx/.xls/.doc/.docx/.ppt/.pptx/.mdb/.accdb), PDF files (.pdf), WPS Office files (.wps/.et/.dps), OpenDocument files (.odt/.ods/.odp), Rich Text Format (.rtf), email files (.eml/.msg), CAD drawings (.dwg/.dxf), archives (.zip/.rar/.7z/.tar/.gz/.tgz/.bz2), or plain-text / source-code files (.txt/.md/.csv/.json/.log/.xml/.html/.py/.js/.ts/.java/.c/.cpp/.sql/.yaml/.ini) that are protected by transparent-encryption DLP software (ESAFENET, TianRui Green Shield, IP-Guard, DSE) and whose built-in Read/Write tools return only ciphertext. It provides a Node.js MCP Server pattern that reads/writes encrypted files as plaintext by delegating to whitelisted apps (Office/WPS/Outlook/AutoCAD COM or 7-Zip/LibreOffice CLI) via PowerShell, delegating to the existing DLP whitelist (the DLP policy is respected) for Node/Python. Includes a headless-safe Word path and a diagnosis procedure to find which processes are on the encryption-software trust whitelist.",
+          "downloads": 1125,
+          "homepage": "https://api.skillhub.cn/user_e98d10ee/transparent-encrypt-file-mcp",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "transparent-encrypt-file-mcp",
+          "namespace": {
+            "canonicalName": "@user_e98d10ee/transparent-encrypt-file-mcp",
+            "displayName": "user_e98d10ee",
+            "handle": "user_e98d10ee",
+            "publicSlug": "transparent-encrypt-file-mcp"
+          },
+          "ownerName": "user_e98d10ee",
+          "score": 2822.4216130940645,
+          "slug": "transparent-encrypt-file-mcp",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "agent-framework",
+              "name": "Agent 框架"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816393712,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.9"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787575380086,
+          "description": "五阶段管道（预检分级→后端探测→版面分析转换→质量校验→结构化交付）+ 四档降级链 + 可验证分级保真契约 + 「PDF 视为有时效、有坐标的数据源」硬编码锚点——把「无损」落为保真率/丢失率可计算、置信度可分级、块级页码坐标锚点可追溯的质量报告与 RAG 语料。",
+          "description_zh": "专门用于 PDF 高质量转 Markdown 的编排与质量保障 skill——预检分级（加密/扫描件/复杂版面判定）、多后端探测与编排（anydoc 文本层首选 + NeedsOcr 信号分流 + pymupdf4llm/docling/marker/MinerU/markitdown/pdfplumber 降级链）、版面分析转换（保留文档层级/坐标/标题树）、质量校验与保真度分级报告（保真率/丢失率/结构对比/置信度 A/B/C）、类 Obsidian 结构化输出（YAML frontmatter 强制元数据：文档名/版本/页码）+ Small-to-Big 父子分块 + 人工调优审阅页 + RAG 双路召回数据供给契约；定位是编排与质量保障层，不自研 OCR/版面模型，复用成熟后端；支持独立安装，含上游依赖检测三态逻辑（快照模式/引导安装/降级模式）。",
+          "downloads": 493,
+          "homepage": "https://api.skillhub.cn/user_989eb8f0/tri-pdf2md",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "PDF 转 Markdown",
+          "namespace": {
+            "canonicalName": "@user_989eb8f0/tri-pdf2md",
+            "displayName": "user_989eb8f0",
+            "handle": "user_989eb8f0",
+            "publicSlug": "tri-pdf2md"
+          },
+          "ownerName": "user_989eb8f0",
+          "score": 1215.24354170775,
+          "slug": "tri-pdf2md",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": [
+            "chunking",
+            "conversion",
+            "fidelity",
+            "markdown",
+            "obsidian",
+            "ocr-orchestration",
+            "pdf",
+            "quality-report",
+            "rag-handoff",
+            "tri"
+          ],
+          "updated_at": 1793816389967,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.4.5"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780803039675,
+          "description": "海外工程业务拓展领域负载物——针对东非市场（坦桑尼亚/乌干达）的工程、光伏、钢结构业务。覆盖情报采集（爬虫/PDF OCR/文库搜索）、智能提取（DeepSeek API）、背景调查、联系补全、名录管理、触达执行（邮件/WhatsApp）、看板展示全价值链。5域18种任务，含依赖拓扑和UTOS接口。触发词：海外工程、非洲BD、国际工程投标、光伏微电网、钢结构厂房、海外合作伙伴、overseas engineering、Africa BD。",
+          "description_zh": "海外工程业务拓展领域负载物——针对东非市场（坦桑尼亚/乌干达）的工程、光伏、钢结构业务。覆盖情报采集（爬虫/PDF OCR/文库搜索）、智能提取（DeepSeek API）、背景调查、联系补全、名录管理、触达执行（邮件/WhatsApp）、看板展示全价值链。5域18种任务，含依赖拓扑和UTOS接口。触发词：海外工程、非洲BD、国际工程投标、光伏微电网、钢结构厂房、海外合作伙伴、overseas engineering、Africa BD。",
+          "downloads": 940,
+          "homepage": "https://api.skillhub.cn/user_15292d5a/yjkj-overseas-engineering-bd",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "overseas-engineering-bd",
+          "namespace": {
+            "canonicalName": "@user_15292d5a/yjkj-overseas-engineering-bd",
+            "displayName": "user_15292d5a",
+            "handle": "user_15292d5a",
+            "publicSlug": "yjkj-overseas-engineering-bd"
+          },
+          "ownerName": "user_15292d5a",
+          "score": 12366.397160323408,
+          "slug": "yjkj-overseas-engineering-bd",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-crm",
+              "name": "CRM 管理"
+            },
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816383563,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1779758989382,
+          "description": "从图片或 PDF 文档中识别并提取文字内容，支持多种图片格式和 PDF 文件，自动判断是否包含文字并保留原始格式输出结构化结果；v2.1 采用零额外依赖方案：扫描版 PDF 自动渲染为图片交由 AI 视觉识别（无需 tesseract/rapidocr）、表格用 pymupdf 内置 find_tables 结构化提取（无需 pdfplumber）、批量处理目录（PDF+图片一次性提取）；当用户需要从图片或 PDF 提取文字、进行 OCR 识别、处理含文字的文档、提取 PDF 表格、批量处理文件夹或转换为可编辑文本时使用。该skill能力来自RedFoxHub，官网：https://redfox.hk/skills。",
+          "description_zh": "从图片或 PDF 文档中识别并提取文字内容，支持多种图片格式和 PDF 文件，自动判断是否包含文字并保留原始格式输出结构化结果；v2.1 采用零额外依赖方案：扫描版 PDF 自动渲染为图片交由 AI 视觉识别（无需 tesseract/rapidocr）、表格用 pymupdf 内置 find_tables 结构化提取（无需 pdfplumber）、批量处理目录（PDF+图片一次性提取）；当用户需要从图片或 PDF 提取文字、进行 OCR 识别、处理含文字的文档、提取 PDF 表格、批量处理文件夹或转换为可编辑文本时使用。该skill能力来自RedFoxHub，官网：https://redfox.hk/skills。",
+          "downloads": 1104,
+          "homepage": "https://api.skillhub.cn/redfox-data/pdf-image-text-extractor-redfox",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/f7fabcfa-0496-4dc7-9258-df9b7c751850.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "PDF和图片文字提取",
+          "namespace": {
+            "canonicalName": "@redfox-data/pdf-image-text-extractor-redfox",
+            "displayName": "redfox-data",
+            "handle": "redfox-data",
+            "publicSlug": "pdf-image-text-extractor-redfox"
+          },
+          "ownerName": "u_b1ef8fd0",
+          "publisher": {
+            "name": "红狐数据",
+            "logoUrl": null,
+            "verified": false,
+            "orgId": "org-yi8alxux"
+          },
+          "score": 2721.3567343719187,
+          "slug": "pdf-image-text-extractor-redfox",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816378648,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.3"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1781411354383,
+          "description": "Invoice OCR recognition skill. Extracts 29 fields from invoice images/PDFs/archives and exports structured Excel sheets with auto-classification, amount validation, authenticity verification, suspicious and duplicate flagging. Supports 6 invoice types: VAT special, VAT regular, electronic, passenger service, railway e-ticket, and tax-withholding invoices. This skill should be used when the user uploads invoice files (PNG/JPG/PDF/ZIP) and requests recognition, extraction, entry, organization, or archiving; or mentions keywords like 发票识别, 发票, invoice, OCR, 发票录入, 发票汇总, 发票Excel, 费用分类, 发票验真, 发票整理, 发票归档, 铁路客票, 火车票, 代开发票.",
+          "description_zh": ">-上传电子版图片PDF等格式发票，通过OCR识别，整理发票信息，标记重复发票，采用算法初步检验真伪",
+          "downloads": 1225,
+          "homepage": "https://api.skillhub.cn/user_4cdf8f25/invoice-ocr-v1",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/5a1e9830-80e4-4cbb-8d00-cee893ca9555.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "发票识别整理归档",
+          "namespace": {
+            "canonicalName": "@user_4cdf8f25/invoice-ocr-v1",
+            "displayName": "user_4cdf8f25",
+            "handle": "user_4cdf8f25",
+            "publicSlug": "invoice-ocr-v1"
+          },
+          "ownerName": "user_4cdf8f25",
+          "score": 3068.921317294419,
+          "slug": "invoice-ocr-v1",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816377400,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "4.9.1"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780807124319,
+          "description": "银行对账单转换为各系统标准银行账户流水导入模板的技能。当用户需要将银行对账单文件（MT940格式的SWIFT银行对账单、国内各银行的Excel格式对账单、或PDF格式对账单）转换为BIPV5、金蝶云星瀚(EAS_YXH)、保融ATS(FINGARD)、九恒星司库(NSTC)、用友NCC(YYNCC)等系统的标准导入模板时，**必须使用此技能**。\n\n**核心功能**：解析MT940/Excel/PDF格式银行对账单 → 智能字段映射 → 生成对应系统标准Excel/xls导入模板\n\n**支持的目标系统**：\n- **BIPV5**（默认）：银行流水处理 Excel 模板\n- **EAS_YXH**（金蝶云星瀚）：离线明细导入 .xlsx 模板\n- **FINGARD**（保融ATS）：离线信息 .xls 模板\n- **NSTC**（九恒星司库）：批量导入银行明细格式 .xls 模板\n- **YYNCC**（用友NCC）：数据页签 .xls 模板\n\n**必须触发场景**：\n- \"银行对账单转换\"、\"MT940解析\"、\"银行流水导入模板\"\n- \"境外银行对账单\"、\"SWIFT对账单处理\"、\"生成BIP导入文件\"\n- \"PDF对账单转换\"、\"PDF银行流水\"、\"银行PDF导入\"\n- \"转换为金蝶云星瀚模板\"、\"EAS_YXH导入\"、\"金蝶流水导入\"\n- \"转换为保融ATS\"、\"FINGARD对账单\"、\"保融流水导入\"\n- \"转换为九恒星\"、\"NSTC导入\"、\"九恒星司库流水\"\n- \"转换为用友NCC\"、\"Yonyou NCC导入\"、\"NC流水\"\n- \"bank statement import\"、\"MT940 to BIP\"、\"PDF to BIP\"\n- 处理MT940格式（TXT/STA文件）的银行对账单\n- 国内银行Excel格式对账单转换（如招商银行、中信银行、兴业银行等）\n- 国内银行PDF格式对账单转换（如农商行、平安银行、恒丰银行、浙商银行、郑州银行等）\n- 批量转换多银行对账单生成导入模板（合并为单个文件）\n- 将银行流水数据导入到BIPV5、金蝶云星瀚、保融ATS、九恒星司库、用友NCC等系统\n- 处理对账单中账号与交易明细分离的情况\n- 当用户提到银行对账单、MT940、SWIFT、银行流水、账户流水、PDF对账单、金蝶/保融/九恒星/用友等关键词时\n\n**输出位置**：默认情况下，输出文件将保存在与输入文件相同的目录中，保持数据同位置管理。\n\n**特性说明**：\n- 支持MT940格式解析（SWIFT标准银行对账单）\n- 支持国内各银行Excel格式对账单（招商、中信、兴业、浦发、民生、徽商、广西北部湾、渤海、国开、中原等）\n- **支持国内各银行PDF格式对账单**（文本型PDF + 可选OCR支持图片型PDF）\n- 内置余弦相似度算法智能匹配字段（自动处理列名差异）\n- 支持对方账号/对方名称的多种别名匹配（对方账号、对手账号、收款账号等）\n- 可配置的JSON映射文件支持灵活扩展新的银行格式和目标系统\n- 支持借贷标识自动分离、日期格式转换、币种处理\n- 支持从表头区域自动提取本方账号信息\n- 自动清理账号中的币种标识（如\"账号（人民币）\"自动处理）\n- PDF解析支持多种列头折行格式（如\"交易时\"+\"间\" → \"交易时间\"）\n- PDF解析使用PyMuPDF的X/Y位置信息按列重组表格（不依赖固定列数）\n- 5 个目标系统的输出严格遵循各自模板格式（EAS_YXH 保留单元格批注和下拉项；FINGARD/NSTC/YYNCC 保留说明 sheet 和对照表）\n\n**注意**：本技能通过可配置的映射文件支持灵活扩展新的银行格式和目标系统，无需修改代码即可适应新的对账单格式。",
+          "description_zh": "银行对账单转换为各系统标准银行账户流水导入模板的技能。当用户需要将银行对账单文件（MT940格式的SWIFT银行对账单、国内各银行的Excel格式对账单、或PDF格式对账单）转换为BIPV5、金蝶云星瀚(EAS_YXH)、保融ATS(FINGARD)、九恒星司库(NSTC)、用友NCC(YYNCC)等系统的标准导入模板时，**必须使用此技能**。\n\n**核心功能**：解析MT940/Excel/PDF格式银行对账单 → 智能字段映射 → 生成对应系统标准Excel/xls导入模板\n\n**支持的目标系统**：\n- **BIPV5**（默认）：银行流水处理 Excel 模板\n- **EAS_YXH**（金蝶云星瀚）：离线明细导入 .xlsx 模板\n- **FINGARD**（保融ATS）：离线信息 .xls 模板\n- **NSTC**（九恒星司库）：批量导入银行明细格式 .xls 模板\n- **YYNCC**（用友NCC）：数据页签 .xls 模板\n\n**必须触发场景**：\n- \"银行对账单转换\"、\"MT940解析\"、\"银行流水导入模板\"\n- \"境外银行对账单\"、\"SWIFT对账单处理\"、\"生成BIP导入文件\"\n- \"PDF对账单转换\"、\"PDF银行流水\"、\"银行PDF导入\"\n- \"转换为金蝶云星瀚模板\"、\"EAS_YXH导入\"、\"金蝶流水导入\"\n- \"转换为保融ATS\"、\"FINGARD对账单\"、\"保融流水导入\"\n- \"转换为九恒星\"、\"NSTC导入\"、\"九恒星司库流水\"\n- \"转换为用友NCC\"、\"Yonyou NCC导入\"、\"NC流水\"\n- \"bank statement import\"、\"MT940 to BIP\"、\"PDF to BIP\"\n- 处理MT940格式（TXT/STA文件）的银行对账单\n- 国内银行Excel格式对账单转换（如招商银行、中信银行、兴业银行等）\n- 国内银行PDF格式对账单转换（如农商行、平安银行、恒丰银行、浙商银行、郑州银行等）\n- 批量转换多银行对账单生成导入模板（合并为单个文件）\n- 将银行流水数据导入到BIPV5、金蝶云星瀚、保融ATS、九恒星司库、用友NCC等系统\n- 处理对账单中账号与交易明细分离的情况\n- 当用户提到银行对账单、MT940、SWIFT、银行流水、账户流水、PDF对账单、金蝶/保融/九恒星/用友等关键词时\n\n**输出位置**：默认情况下，输出文件将保存在与输入文件相同的目录中，保持数据同位置管理。\n\n**特性说明**：\n- 支持MT940格式解析（SWIFT标准银行对账单）\n- 支持国内各银行Excel格式对账单（招商、中信、兴业、浦发、民生、徽商、广西北部湾、渤海、国开、中原等）\n- **支持国内各银行PDF格式对账单**（文本型PDF + 可选OCR支持图片型PDF）\n- 内置余弦相似度算法智能匹配字段（自动处理列名差异）\n- 支持对方账号/对方名称的多种别名匹配（对方账号、对手账号、收款账号等）\n- 可配置的JSON映射文件支持灵活扩展新的银行格式和目标系统\n- 支持借贷标识自动分离、日期格式转换、币种处理\n- 支持从表头区域自动提取本方账号信息\n- 自动清理账号中的币种标识（如\"账号（人民币）\"自动处理）\n- PDF解析支持多种列头折行格式（如\"交易时\"+\"间\" → \"交易时间\"）\n- PDF解析使用PyMuPDF的X/Y位置信息按列重组表格（不依赖固定列数）\n- 5 个目标系统的输出严格遵循各自模板格式（EAS_YXH 保留单元格批注和下拉项；FINGARD/NSTC/YYNCC 保留说明 sheet 和对照表）\n\n**注意**：本技能通过可配置的映射文件支持灵活扩展新的银行格式和目标系统，无需修改代码即可适应新的对账单格式。",
+          "downloads": 940,
+          "homepage": "https://api.skillhub.cn/user_15292d5a/yjkj-imp-trm-accstmt",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "imp-trm-accstmt",
+          "namespace": {
+            "canonicalName": "@user_15292d5a/yjkj-imp-trm-accstmt",
+            "displayName": "user_15292d5a",
+            "handle": "user_15292d5a",
+            "publicSlug": "yjkj-imp-trm-accstmt"
+          },
+          "ownerName": "user_15292d5a",
+          "score": 2366.3971603234077,
+          "slug": "yjkj-imp-trm-accstmt",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "data-cleaning",
+              "name": "数据清洗"
+            },
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816375755,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784432237062,
+          "description": "朝颜拆书专家，把一本书读透、看穿、用起来：深度拆解底层逻辑，检验证据与边界，生成可执行行动方案和可下载知识档案，是一款面向深度阅读、知识管理与行动转化的全景读书分析顶级阅读Skill。\n\n上传 PDF、EPUB、Word、TXT、Markdown、网页正文、OCR 文本、章节摘录或个人笔记，即可自动完成内容识别、结构梳理、核心观点提炼、逻辑链还原、证据评估、批判性分析与现实应用设计。\n\n它不止做摘要，更会通过第一性原理、矛盾分析、系统思维、金字塔原理、纳瓦尔杠杆、道法术器、逆向思维等方法，帮助你看清一本书“讲什么、为何成立、适合谁、何时失效、如何落地”。\n\n最终可生成全景读书看板、章节精读、观点决策卡、思维导图、行动清单、7 天实践计划、30 天内化计划，以及可下载存档的知识报告与结构化资料。\n\n适用于深度阅读、学习复盘、知识库沉淀、职业成长、商业分析、管理决策、个人认知升级等场景。",
+          "description_zh": "朝颜拆书专家，把一本书读透、看穿、用起来：深度拆解底层逻辑，检验证据与边界，生成可执行行动方案和可下载知识档案，是一款面向深度阅读、知识管理与行动转化的全景读书分析顶级阅读Skill。\n\n上传 PDF、EPUB、Word、TXT、Markdown、网页正文、OCR 文本、章节摘录或个人笔记，即可自动完成内容识别、结构梳理、核心观点提炼、逻辑链还原、证据评估、批判性分析与现实应用设计。\n\n它不止做摘要，更会通过第一性原理、矛盾分析、系统思维、金字塔原理、纳瓦尔杠杆、道法术器、逆向思维等方法，帮助你看清一本书“讲什么、为何成立、适合谁、何时失效、如何落地”。\n\n最终可生成全景读书看板、章节精读、观点决策卡、思维导图、行动清单、7 天实践计划、30 天内化计划，以及可下载存档的知识报告与结构化资料。\n\n适用于深度阅读、学习复盘、知识库沉淀、职业成长、商业分析、管理决策、个人认知升级等场景。",
+          "downloads": 1377,
+          "homepage": "https://api.skillhub.cn/org-5i3z9vbt/zhaoyan1",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/2d8152d9-7618-454e-9d87-2487f1b4457f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "朝颜拆书专家",
+          "namespace": {
+            "canonicalName": "@org-5i3z9vbt/zhaoyan1",
+            "displayName": "org-5i3z9vbt",
+            "handle": "org-5i3z9vbt",
+            "publicSlug": "zhaoyan1"
+          },
+          "ownerName": "u_2271a35a",
+          "publisher": {
+            "name": "灵册科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "河南灵册科技有限公司",
+            "orgId": "org-5i3z9vbt"
+          },
+          "score": 3542.200749359101,
+          "slug": "zhaoyan1",
+          "source": "enterprise",
+          "stars": 3,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            },
+            {
+              "key": "knowledge-archive",
+              "name": "知识归档"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816090448,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789886744142,
+          "description": "一个脚本顶 23 个 PDF 工具：装一次覆盖 PDF 读取、抽取、生成与编辑全流程；纯本地运行数据不出机，MIT 开源。读取抽取：文本 txt / Markdown / json（含版面保留与坐标 bbox）、表格导出 csv / xlsx / json、内嵌图片导出与整页渲染 PNG / JPG、书签目录 md / txt / json、AcroForm 表单字段（勾选状态 / 层级名 / XFA 检测）、批注与超链接、内嵌附件、结构探查（页数、元数据、扫描件判定、空白页检出、重复页眉页脚检测）、关键词与正则检索（命中页码与上下文）、加密 PDF 解密读取、扫描件 OCR 降级识别。写出：Markdown 生成 PDF、合并、拆分（每页 / 每 N 页 / 按范围 / 按书签）、旋转、文字与图片水印、加密与权限设置、去密码、转 Word docx、压缩体积、图片合成 PDF、修改元数据（含 XMP）、页面重排与删空白页、表单填写（JSON / CSV 批量逐份出件，中文字形嵌入外观流，可扁平化）。六个写出命令支持多文件批量，输入支持文件、目录与 glob，自动汇总成败。当用户要求提取 PDF 内容、表格转 Excel CSV、导出图片、转 Markdown、导书签目录、批注附件、判断扫描件、处理加密 PDF、OCR 识别、批量处理、关键词定位页码、填表单、去密码、删空白页、生成 PDF、合并拆分旋转水印、PDF 转 Word、压缩、图片转 PDF、改标题作者、调整页面时使用。",
+          "description_zh": "一个脚本顶 23 个 PDF 工具：装一次覆盖 PDF 读取、抽取、生成与编辑全流程；纯本地运行数据不出机，MIT 开源。读取抽取：文本 txt / Markdown / json（含版面保留与坐标 bbox）、表格导出 csv / xlsx / json、内嵌图片导出与整页渲染 PNG / JPG、书签目录 md / txt / json、AcroForm 表单字段（勾选状态 / 层级名 / XFA 检测）、批注与超链接、内嵌附件、结构探查（页数、元数据、扫描件判定、空白页检出、重复页眉页脚检测）、关键词与正则检索（命中页码与上下文）、加密 PDF 解密读取、扫描件 OCR 降级识别。写出：Markdown 生成 PDF、合并、拆分（每页 / 每 N 页 / 按范围 / 按书签）、旋转、文字与图片水印、加密与权限设置、去密码、转 Word docx、压缩体积、图片合成 PDF、修改元数据（含 XMP）、页面重排与删空白页、表单填写（JSON / CSV 批量逐份出件，中文字形嵌入外观流，可扁平化）。六个写出命令支持多文件批量，输入支持文件、目录与 glob，自动汇总成败。当用户要求提取 PDF 内容、表格转 Excel CSV、导出图片、转 Markdown、导书签目录、批注附件、判断扫描件、处理加密 PDF、OCR 识别、批量处理、关键词定位页码、填表单、去密码、删空白页、生成 PDF、合并拆分旋转水印、PDF 转 Word、压缩、图片转 PDF、改标题作者、调整页面时使用。",
+          "downloads": 1420,
+          "homepage": "https://api.skillhub.cn/user_2fb0af44/pdf-toolkit-pro",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/738802/e7d0d9b1d0fa47deadee8d57dfcf059a.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "“PDF 工具箱 23合1",
+          "namespace": {
+            "canonicalName": "@user_2fb0af44/pdf-toolkit-pro",
+            "displayName": "user_2fb0af44",
+            "handle": "user_2fb0af44",
+            "publicSlug": "pdf-toolkit-pro"
+          },
+          "ownerName": "user_2fb0af44",
+          "score": 3500.2957996450405,
+          "slug": "pdf-toolkit-pro",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816080685,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.5.2"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780213323025,
+          "description": "Convert source files into Markdown. Use when Codex must turn common documents, structured exports, screenshots/images, scanned materials, ZIP material packages, or audio recordings into Markdown text, including .md, .txt, .docx, .pdf, .pptx, .xlsx/.xls, .csv, .html/.htm, .json, .xml, image OCR, scanned PDF OCR, and audio transcription. Defaults to MarkItDown for document/structured files, Tencent OCR for images, Tencent ASR for audio, with MiMo/Volcengine LLM fallbacks.",
+          "description_zh": "将源文件转换为 Markdown 格式。适用于把常规文档、结构化导出文件、截图、扫描件、压缩包、音频转为 Markdown 文本。支持格式：md、txt、docx、pdf、pptx、xlsx、xls、csv、html、htm、json、xml；同时支持图片 OCR、扫描 PDF 识别、音频转写。文档与结构化文件默认使用 MarkItDown，图片调用腾讯 OCR，音频调用腾讯语音识别，异常时自动降级至 MiMo、火山引擎大模型。",
+          "downloads": 1721,
+          "homepage": "https://api.skillhub.cn/user_317b55bd/source-to-markdown",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7920727c-4e7d-496a-9223-d9c6673e9e53.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "多模态数据源转换引擎",
+          "namespace": {
+            "canonicalName": "@user_317b55bd/source-to-markdown",
+            "displayName": "user_317b55bd",
+            "handle": "user_317b55bd",
+            "publicSlug": "source-to-markdown"
+          },
+          "ownerName": "user_317b55bd",
+          "score": 14242.25990928811,
+          "slug": "source-to-markdown",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-cleaning",
+              "name": "数据清洗"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816075242,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "professional",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "0.50"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792849836752,
+          "description": "发票/票据识别与汇总（本地离线）。批量识别发票、收据、票据的 PDF / 图片，抽取结构化字段 （发票类型、发票代码、发票号码、开票日期、购买方/销售方名称与税号、金额、税额、价税合计）， 一键导出为格式化 Excel 汇总表。**发票类型可区分增值税专用发票 / 增值税普通发票 / 电子发票等票种**。 当用户提到发票、识别发票、处理发票、提取发票信息、发票转Excel、 票据识别、报销单据、发票汇总、发票类型、专票、普票、invoice、OCR 发票 时使用。 电子发票 PDF 优先读文字层、无文字层再本地 OCR（rapidocr），零外部 API。",
+          "description_zh": ">-",
+          "downloads": 146,
+          "homepage": "https://api.skillhub.cn/indiv-weishui/invoice-processor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "发票批量识别汇总",
+          "namespace": {
+            "canonicalName": "@indiv-weishui/invoice-processor",
+            "displayName": "user_613b33ea",
+            "handle": "indiv-weishui",
+            "publicSlug": "invoice-processor"
+          },
+          "ownerName": "user_613b33ea",
+          "score": 359.88956813251826,
+          "slug": "invoice-processor",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793815785112,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.3.4"
+        },
+        {
+          "category": "office-efficiency",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "9.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788758132587,
+          "description": "从零创建 Word 文档（.docx）。触发：生成报告、备忘录、信函、通知等 Word 文件。",
+          "description_zh": "我的办公 AI Skill 合集，共 9 大类、80 个技能：\n- 01 文档（16）：新建Word、编辑Word、读取Word、WPS文档、简历优化、求职信、合同审阅、报告写作、文本润色、翻译、摘要总结、公文写作、周报日报、操作手册SOP、商务信函、会议邀请函\n- 02 PPT（8）：新建PPT、编辑PPT、PPT预览、WPS演示文稿、汇报PPT、演讲稿、产品介绍、培训课件\n- 03 表格（18）：新建Excel、编辑Excel、数据分析、WPS表格、三张报表模型、DCF估值、LBO模型、可比公司分析、数据清洗、表格审计、图表设计、预算管理、数据转换、考勤统计、报销管理、库存管理、报价单、项目进度表\n- 04 会议语音转录（6）：音频转录、说话人转录、会议纪要、会议议程、会议跟进、字幕生成\n- 05 邮件日历沟通（9）：邮件起草、邮件分类、收件箱整理、发送前检查、营销邮件、日历排期、待办排期、消息文案、感谢信道歉信\n- 06 笔记知识管理（8）：Notion查询、Notion记录、Obsidian笔记、Obsidian整理、知识库、文件整理、阅读摘录、灵感速记\n- 07 PDF与文档处理（7）：PDF读取、PDF创建、PDF合并拆分、PDF填表、PDF扫描OCR、PDF加密水印、PDF压缩\n- 08 研究与写作（4）：深度研究、竞品分析、市场调研、新闻简报\n- 09 项目管理与效率（4）：任务拆解、项目计划、待办管理、复盘总结",
+          "downloads": 837,
+          "homepage": "https://api.skillhub.cn/user_d483d744/hello-bangong-skill",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "办公就起全装包skill",
+          "namespace": {
+            "canonicalName": "@user_d483d744/hello-bangong-skill",
+            "displayName": "user_d483d744",
+            "handle": "user_d483d744",
+            "publicSlug": "hello-bangong-skill"
+          },
+          "ownerName": "user_d483d744",
+          "score": 2063.202524156971,
+          "slug": "hello-bangong-skill",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-spreadsheet",
+              "name": "表格处理"
+            },
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793815482172,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776484259683,
+          "description": "批量 OCR 处理扫描 PDF，自动生成带文字层的 PDF 并可导出为 Markdown/纯文本。使用场景包括老师 Agent 需要将大量扫描教材 PDF 转化为可检索文本。",
+          "description_zh": "批量 OCR 处理扫描 PDF，自动生成带文字层的 PDF 并可导出为 Markdown/纯文本。使用场景包括老师 Agent 需要将大量扫描教材 PDF 转化为可检索文本。",
+          "downloads": 7325,
+          "homepage": "https://api.skillhub.cn/user_543d2acf/pdf-ocr-zc",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 83,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "本地ocr识别pdf转md",
+          "namespace": {
+            "canonicalName": "@user_543d2acf/pdf-ocr-zc",
+            "displayName": "user_543d2acf",
+            "handle": "user_543d2acf",
+            "publicSlug": "pdf-ocr-zc"
+          },
+          "ownerName": "user_543d2acf",
+          "score": 18401.202918556497,
+          "slug": "pdf-ocr-zc",
+          "source": "community",
+          "stars": 7,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793815480362,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780380002291,
+          "description": "海外工程业务拓展领域负载物——针对东非市场（坦桑尼亚/乌干达）的工程、光伏、钢结构业务。覆盖情报采集（爬虫/PDF OCR/文库搜索）、智能提取（DeepSeek API）、背景调查、联系补全、名录管理、触达执行（邮件/WhatsApp）、看板展示全价值链。5域18种任务，含依赖拓扑和UTOS接口。触发词：海外工...",
+          "description_zh": "东非（坦桑尼亚/乌干达）工程、光伏、钢结构业务拓展。覆盖情报采集（爬虫、PDF OCR、文库检索）、智能提取（DeepSeek API）、背景调查、联系人补全、名录管理、触达执行（邮件/WhatsApp）及看板展示全价值链。5域18项任务，含依赖拓扑和UTOS接口。触发词：海外工...",
+          "downloads": 480,
+          "homepage": "https://api.skillhub.cn/efficient-technology/overseas-engineering-bd",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/5a1e9830-80e4-4cbb-8d00-cee893ca9555.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Overseas Engineering Bd",
+          "namespace": {
+            "canonicalName": "@efficient-technology/overseas-engineering-bd",
+            "displayName": "efficient-technology",
+            "handle": "efficient-technology",
+            "publicSlug": "overseas-engineering-bd"
+          },
+          "ownerName": "u_3214d9ff",
+          "publisher": {
+            "name": "效享网络",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "四川效享网络科技有限公司",
+            "orgId": "org-cgmj9q07"
+          },
+          "score": 11183.198580161705,
+          "slug": "overseas-engineering-bd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793815475048,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784440090052,
+          "description": "从 PDF、DOCX、图片（OCR）、TXT 等文件中提取题目，整理成可直接 ZIP 批量导入系统的包（13 列 .xlsx + 题目图片）。当用户需要把试卷/题库素材转化为可导入错题本/题库系统的 ZIP 包时使用；默认每题知识点留空，来源列采用「出处·题号」格式（如「2024北京中考·第3题」）。",
+          "description_zh": "从 PDF、DOCX、图片（OCR）、TXT 等试卷/题库文档中提取题目，生成标准 13 列 XLSX 批量导入文件，支持选择题、填空题、判断题、复合题等全部题型。数学公式自动转 KaTeX 格式，题目配图智能裁剪归档。适用于错题本、题库系统的题目批量导入场景。",
+          "downloads": 746,
+          "homepage": "https://api.skillhub.cn/user_a085c6dd/quiz-to-xlsx",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "题目批量导入 XLSX 生成器",
+          "namespace": {
+            "canonicalName": "@user_a085c6dd/quiz-to-xlsx",
+            "displayName": "user_a085c6dd",
+            "handle": "user_a085c6dd",
+            "publicSlug": "quiz-to-xlsx"
+          },
+          "ownerName": "user_a085c6dd",
+          "score": 1838.8877933346482,
+          "slug": "quiz-to-xlsx",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793815190659,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791544401591,
+          "description": "精品课（基础教育精品课）视频专家评课 Skill。当用户发来一节精品课视频文件（或提到\"评课\"\"精品课点评\"\"按教育部/2026精品课标准评价这节课\"\"微课评价\"\"优质课点评\"\"一师一优课/晒课评价\"），并希望生成一份符合教育部\"基础教育精品课\"遴选评价指标的专业评课报告时使用。覆盖小学/初中/高中各学科。会自动完成两类匹配：①据课例自动判定学科与学段，按对应课标的核心素养视角评课；②据课例自动识别精品课类别（学科课程/特殊教育/实验教学/人工智能教育/阅读课），调用该类别的评价指标打分，确保评价精准。同时自动完成视频技术参数检测、语音转写（faster-whisper）、课件 OCR 还原、音频客观指标测量，产出结构化评课报告（分维度评分表、亮点、改进建议、逐环节优化表，输出 Word .docx ＋ PDF）。即使视频无法被模型直接\"看\"，也通过 OCR+转写还原内容后再评课。触发词示例：精品课、评课、微课、基础教育精品课、优质课、教学视频点评、晒课。",
+          "description_zh": "2026精品课点评专家是一款面向教育部“基础教育精品课”遴选场景的视频评课技能。给它一节精品课视频（.mp4），它会自动完成两类匹配：一是判定课例所属学科与学段，按该学科课程标准的核心素养视角评析；二是识别课例所属精品课类别（学科课程／特殊教育／实验教学／人工智能教育／阅读课），调用该类别的官方评价指标逐项打分。同时自动检测视频技术参数、转写师生对话、OCR 还原课件画面、测量音频客观指标，最终输出一份含分维度评分表、亮点、改进建议、逐环节优化表的结构化评课报告，支持 Word 与 PDF 双格式。",
+          "downloads": 966,
+          "homepage": "https://api.skillhub.cn/user_e636a7a0/jingpinke-evaluator",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "2026精品课点评专家",
+          "namespace": {
+            "canonicalName": "@user_e636a7a0/jingpinke-evaluator",
+            "displayName": "user_e636a7a0",
+            "handle": "user_e636a7a0",
+            "publicSlug": "jingpinke-evaluator"
+          },
+          "ownerName": "user_e636a7a0",
+          "score": 2381.187142575429,
+          "slug": "jingpinke-evaluator",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793815184660,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790149950831,
+          "description": "Convert documents to Markdown (PDF, Word, Excel, PowerPoint, HTML, CSV, images OCR, audio) with Microsoft MarkItDown for AI/RAG ingestion. Use when the user asks to convert files to markdown, extract document content, read or parse PDF/Word/Excel/PPT, 转换文件为 Markdown, 提取文档内容, 读取 PDF/Word/Excel/PPT, 文档转文本. Includes safe local conversion, batch workflows, environment check, and an offline fallback when markitdown is missing.",
+          "description_zh": "一键将 PDF、Word、Excel、PPT、图片、网页、CSV、JSON 等常见文件转换为 Markdown 或可处理文本。支持单文件和批量转换，适合资料整理、知识库导入、AI 内容分析和文档归档。",
+          "downloads": 2050,
+          "homepage": "https://api.skillhub.cn/user_5d230dc2/markitdown",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/771389/abffdf37973846dba5dcbee0f59c6056.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "万能文档转 Markdown",
+          "namespace": {
+            "canonicalName": "@user_5d230dc2/markitdown",
+            "displayName": "user_5d230dc2",
+            "handle": "user_5d230dc2",
+            "publicSlug": "markitdown"
+          },
+          "ownerName": "user_5d230dc2",
+          "score": 5053.243936107277,
+          "slug": "markitdown",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793815176698,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786520439261,
+          "description": "把 PDF、Office、网页、邮件、图片、音视频和压缩包，以及 STEP/STP、STL、OBJ、GLB/glTF、DXF/DWG/DWT、SOLIDWORKS、IFC 等 2D/3D 工程文件整理成可追溯 Markdown 材料包；CAD 可输出显式实体参数、紧凑 JSON 证据侧车、模型空间与纸空间预览和带源语义基线的可验证 DXF，并以注册胶囊和标准 XDATA 冗余载体可逆保留 TCH/VLO/Mechanical 私有对象与 3DSOLID 载荷；自动使用最新兼容 cad-cli；本地 OCR 与分段转写保护隐私，并支持离线预备。",
+          "description_zh": "把 PDF、Office、网页、邮件、图片、音视频和压缩包，以及 STEP/STP、STL、OBJ、GLB/glTF、DXF/DWG/DWT、SOLIDWORKS、IFC 等 2D/3D 工程文件整理成可追溯 Markdown 材料包；CAD 可输出显式实体参数、紧凑 JSON 证据侧车、模型空间与纸空间预览和带源语义基线的可验证 DXF，并以注册胶囊和标准 XDATA 冗余载体可逆保留 TCH/VLO/Mechanical 私有对象与 3DSOLID 载荷；自动使用最新兼容 cad-cli；本地 OCR 与分段转写保护隐私，并支持离线预备。",
+          "downloads": 2707,
+          "homepage": "https://api.skillhub.cn/org-qu1qhx78/markitdown",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/34a07e4e-fec8-4ce0-aaf8-a83e46546c2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "MarkItDown",
+          "namespace": {
+            "canonicalName": "@org-qu1qhx78/markitdown",
+            "displayName": "org-qu1qhx78",
+            "handle": "org-qu1qhx78",
+            "publicSlug": "markitdown"
+          },
+          "ownerName": "u_485b2dd2",
+          "publisher": {
+            "name": "AstraClaw",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "惠州顺视智能科技有限公司",
+            "orgId": "org-qu1qhx78"
+          },
+          "score": 7412.246105304674,
+          "slug": "markitdown",
+          "source": "enterprise",
+          "stars": 15,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-archive",
+              "name": "知识归档"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793815176695,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.5.4"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1772794259292,
+          "description": "PDF & Image OCR — Convert a single PDF or image to Markdown via WiseDiag cloud API, with high-accuracy text extraction, table recognition, and multi-column l...",
+          "description_zh": "PDF 与图片 OCR — 通过 WiseDiag 云 API 将单个 PDF 或图片转换为 Markdown，具备高精度文本提取、表格识别和多栏布局支持。",
+          "downloads": 3071,
+          "homepage": "https://api.skillhub.cn/clawhub_wisediag/wisediag-medocr",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/2d8152d9-7618-454e-9d87-2487f1b4457f.png",
+          "installs": 107,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "WiseDiag MedOCR",
+          "namespace": {
+            "canonicalName": "@clawhub_wisediag/wisediag-medocr",
+            "displayName": "wisediag",
+            "handle": "clawhub_wisediag",
+            "publicSlug": "wisediag-medocr"
+          },
+          "ownerName": "wisediag",
+          "score": 7619.3058568329725,
+          "slug": "wisediag-medocr",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793814891761,
+          "upstream_owner_login": "wisediag",
+          "upstream_url": "https://clawhub.ai/wisediag/wisediag-medocr",
+          "verified": false,
+          "version": "1.0.26"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1774843324801,
+          "description": "Official skill for recognizing and extracting tables from images and PDFs into Markdown format using ZhiPu GLM-OCR API. Supports complex tables, merged cells...",
+          "description_zh": "官方技能，使用智谱GLM-OCR API从图像和PDF中识别提取表格，转换为Markdown格式，支持复杂表格和合并单元格。",
+          "downloads": 2087,
+          "homepage": "https://api.skillhub.cn/clawhub_jaredforreal/glmocr-table",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/c5e5faab-b8e1-489d-a489-8b56ffc52c07.png",
+          "installs": 42,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "GLM-OCR-Table",
+          "namespace": {
+            "canonicalName": "@clawhub_jaredforreal/glmocr-table",
+            "displayName": "jaredforreal",
+            "handle": "clawhub_jaredforreal",
+            "publicSlug": "glmocr-table"
+          },
+          "ownerName": "jaredforreal",
+          "score": 5193.748767501479,
+          "slug": "glmocr-table",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793814595022,
+          "upstream_owner_login": "jaredforreal",
+          "upstream_url": "https://clawhub.ai/jaredforreal/glmocr-table",
+          "verified": false,
+          "version": "1.0.3"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784264305045,
+          "description": "顶级读书分析专家skill。拥有跨学科研究、深度阅读、战略分析、知识管理、实践辅导能力，将书籍、文章、课程、报告、访谈、案例、网页、OCR文本及用户笔记转化为\"可解释、可判断、可迁移、可执行、可剖析、可复盘\"的知识资产与可视化读书看板。当用户提供PDF/EPUB/DOCX/TXT/Markdown/网页正文/扫描OCR/目录/章节/摘录/读书笔记，要求进行读书分析、拆书、深度阅读、知识提炼、读书看板、阅读复盘、行动计划、道法术器拆解、批判性阅读时使用此skill。触发词：读书分析、拆书、阅读分析、读书看板、深度阅读、书籍拆解、读书笔记、阅读复盘、帮我分析这本书、拆解这本书、读书计划、精髓总结、避坑指南。",
+          "description_zh": "顶级读书分析专家skill，拥有跨学科研究、深度阅读、战略分析、知识管理、实践辅导能力，将书籍、文章、课程、报告、访谈、案例、网页、OCR文本及用户笔记转化为\"可解释、可判断、可迁移、可执行、可剖析、可复盘\"的知识资产与可视化读书看板。\n当用户提供PDF/EPUB/DOCX/TXT/Markdown/网页正文/扫描OCR/目录/章节/摘录/读书笔记，要求进行读书分析、拆书、深度阅读、知识提炼、读书看板、阅读复盘、行动计划、道法术器拆解、批判性阅读时使用此skill。\n触发词：读书分析、拆书、阅读分析、读书看板、深度阅读、书籍拆解、读书笔记、阅读复盘、帮我分析这本书、拆解这本书、读书计划、精髓总结、避坑指南。",
+          "downloads": 548,
+          "homepage": "https://api.skillhub.cn/user_57a934ac/zhaoyan",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/599772/fa6181647ded4e3abee7a3bbc3a3c95b.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "朝颜问道",
+          "namespace": {
+            "canonicalName": "@user_57a934ac/zhaoyan",
+            "displayName": "user_57a934ac",
+            "handle": "user_57a934ac",
+            "publicSlug": "zhaoyan"
+          },
+          "ownerName": "user_57a934ac",
+          "score": 1400.118319858016,
+          "slug": "zhaoyan",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            },
+            {
+              "key": "knowledge-notes",
+              "name": "笔记整理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793814585919,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784278759391,
+          "description": "批量证件文字识别与Excel导出工具。当用户上传证件图片、PDF或压缩包，需要识别其中所有文字内容并导出为Excel表格时使用此技能。支持身份证、营业执照、学位证、毕业证、资格证、驾驶证、行驶证、房产证等各类证件的批量OCR识别，自动提取证件类型、姓名、证件号码、发证日期、证书编号、颁发机构等字段，按类型分类生成Excel文件，所有单元格均为文本格式。触发词：识别证件、批量OCR、证件识别、证件表格、提取证件信息、证件内容识别、certificate OCR。",
+          "description_zh": "批量证件文字识别与Excel导出工具。当用户上传证件图片、PDF或压缩包，需要识别其中所有文字内容并导出为Excel表格时使用此技能。支持身份证、营业执照、学位证、毕业证、资格证、驾驶证、行驶证、房产证等各类证件的批量OCR识别，自动提取证件类型、姓名、证件号码、发证日期、证书编号、颁发机构等字段，按类型分类生成Excel文件，所有单元格均为文本格式。触发词：识别证件、批量OCR、证件识别、证件表格、提取证件信息、证件内容识别、certificate OCR。",
+          "downloads": 496,
+          "homepage": "https://api.skillhub.cn/user_1c2b80ed/certificate-ocr-excel",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "证件识别表格输出",
+          "namespace": {
+            "canonicalName": "@user_1c2b80ed/certificate-ocr-excel",
+            "displayName": "user_1c2b80ed",
+            "handle": "user_1c2b80ed",
+            "publicSlug": "certificate-ocr-excel"
+          },
+          "ownerName": "user_1c2b80ed",
+          "score": 1222.6385328337606,
+          "slug": "certificate-ocr-excel",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-cleaning",
+              "name": "数据清洗"
+            },
+            {
+              "key": "data-visualization",
+              "name": "数据可视化"
+            },
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793814015979,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1772778860003,
+          "description": "Hybrid document intelligence pipeline ingesting PDFs, images, and spreadsheets with OCR, visual and text search, and field fix capture for fast retrieval.",
+          "description_zh": "混合文档智能管道，摄取PDF、图片和电子表格，具备OCR、图像与文本搜索及字段修复捕获功能，实现快速检索。",
+          "downloads": 1764,
+          "homepage": "https://api.skillhub.cn/clawhub_curtisgc1/siphonclaw",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/81015f94-5620-494e-bbd6-ac3268e7ccd3.png",
+          "installs": 43,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Siphonclaw Skill",
+          "namespace": {
+            "canonicalName": "@clawhub_curtisgc1/siphonclaw",
+            "displayName": "curtisgc1",
+            "handle": "clawhub_curtisgc1",
+            "publicSlug": "siphonclaw"
+          },
+          "ownerName": "curtisgc1",
+          "score": 4348.254782094262,
+          "slug": "siphonclaw",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793813678649,
+          "upstream_owner_login": "curtisgc1",
+          "upstream_url": "https://clawhub.ai/curtisgc1/siphonclaw",
+          "verified": false,
+          "version": "1.2.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1772763341495,
+          "description": "Extract text from images, documents and scanned PDFs using OpenOCR - a lightweight and efficient OCR system with document parsing model requiring only 0.1B parameters, capable of running recognition on personal PCs. Supports text detection, recognition, universal VLM recognition, and document parsing with layout analysis",
+          "description_zh": "使用 OpenOCR 从图像、文档和扫描 PDF 中提取文字——轻量高效的 OCR 系统，文档解析模型仅需 0.1B 参数，可在个人电脑上运行。支持文字检测、识别、通用 VLM 识别以及带有布局分析的文档解析。",
+          "downloads": 3492,
+          "homepage": "https://api.skillhub.cn/clawhub_topdu/openocr-skill",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 167,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1782801470789,
+          "name": "openocr-skill",
+          "namespace": {
+            "canonicalName": "@clawhub_topdu/openocr-skill",
+            "displayName": "topdu",
+            "handle": "clawhub_topdu",
+            "publicSlug": "openocr-skill"
+          },
+          "ownerName": "topdu",
+          "score": 8657.069611516466,
+          "slug": "openocr-skill",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793813415219,
+          "upstream_owner_login": "topdu",
+          "upstream_url": "https://clawhub.ai/topdu/openocr-skill",
+          "verified": false,
+          "version": "0.1.6"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785764653670,
+          "description": "通用文档解析工具，支持PDF、图片、扫描件的结构化信息提取与OCR识别。。文档解析工具 - （专业版） 核心能力: 文档解析, OCR识别, 表格提取,",
+          "description_zh": "通用文档解析工具，支持PDF、图片、扫描件的结构化信息提取与OCR识别。。文档解析工具 - （专业版） 核心能力: 文档解析, OCR识别, 表格提取,",
+          "downloads": 1768,
+          "homepage": "https://api.skillhub.cn/zcwl/doc-parse-tool-pro",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "文档解析工具（专业版）",
+          "namespace": {
+            "canonicalName": "@zcwl/doc-parse-tool-pro",
+            "displayName": "zcwl",
+            "handle": "zcwl",
+            "publicSlug": "doc-parse-tool-pro"
+          },
+          "ownerName": "u_8ee34d77",
+          "publisher": {
+            "name": "智创未来",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "成都智创未来教育管理合伙企业（有限合伙）",
+            "orgId": "org-2orcbd4z"
+          },
+          "score": 4358.114770262276,
+          "slug": "doc-parse-tool-pro",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793813393075,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1778730754161,
+          "description": "将 PDF 笔记内容抽取为结构化 Markdown 知识整理文档。支持文本型 PDF 和扫描件 OCR。自动检测当前 agent 的 PDF 读取能力，优先使用原生 PDF 阅读（视觉理解），备选使用 Python 库（PyMuPDF/pdfplumber/Tesseract OCR）提取文本和图片，再理解内容进行知识抽取整理，最后严格格式化输出 Markdown。触发词：PDF知识抽取、提取笔记、整理PDF、知识整理、扫描件OCR。",
+          "description_zh": "将 PDF 笔记内容抽取为结构化 Markdown 知识整理文档。支持文本型 PDF 和扫描件 OCR。自动检测当前 agent 的 PDF 读取能力，优先使用原生 PDF 阅读（视觉理解），备选使用 Python 库（PyMuPDF/pdfplumber/Tesseract OCR）提取文本和图片，再理解内容进行知识抽取整理，最后严格格式化输出 Markdown。触发词：PDF知识抽取、提取笔记、整理PDF、知识整理、扫描件OCR。 最终形成的Markdown可以导入为思维导图",
+          "downloads": 1322,
+          "homepage": "https://api.skillhub.cn/user_bbd16bf9/pdf-to-knowledge",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Pdf To Markdown Knowledge",
+          "namespace": {
+            "canonicalName": "@user_bbd16bf9/pdf-to-knowledge",
+            "displayName": "user_bbd16bf9",
+            "handle": "user_bbd16bf9",
+            "publicSlug": "pdf-to-knowledge"
+          },
+          "ownerName": "user_bbd16bf9",
+          "score": 3406.625912048906,
+          "slug": "pdf-to-knowledge",
+          "source": "community",
+          "stars": 3,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793813392010,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.3"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784731824539,
+          "description": "自包含的英语单词「带背」教练 skill。内置刘晓燕《你还在背单词吗》四级全书 48 课背诵总览（开箱即用，含 🔊 发音、🧩 常用词组、＋生词），并附带阅读小站与生词表本地服务；支持交互式带背、按任意词汇书生成总览 HTML、从扫描 PDF 免 OCR 提取单词。一个 skill 即可覆盖「扫描书 → 提取 → 总览 → 带背 → 生词本」全流程。",
+          "description_zh": "自包含的英语单词「带背」教练 skill。内置刘晓燕《你还在背单词吗》四级全书 48 课背诵总览（开箱即用，含 🔊 发音、🧩 常用词组、＋生词），并附带阅读小站与生词表本地服务；支持交互式带背、按任意词汇书生成总览 HTML、从扫描 PDF 免 OCR 提取单词。一个 skill 即可覆盖「扫描书 → 提取 → 总览 → 带背 → 生词本」全流程。",
+          "downloads": 965,
+          "homepage": "https://api.skillhub.cn/user_cb490415/cet4-word-memorize",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "四级英语",
+          "namespace": {
+            "canonicalName": "@user_cb490415/cet4-word-memorize",
+            "displayName": "user_cb490415",
+            "handle": "user_cb490415",
+            "publicSlug": "cet4-word-memorize"
+          },
+          "ownerName": "user_cb490415",
+          "score": 2378.722145533425,
+          "slug": "cet4-word-memorize",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-language",
+              "name": "语言学习"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793813387778,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788505603238,
+          "description": "用 Umi-OCR（PaddleOCR-json 引擎，100% 离线本地识别）将扫描件 PDF 和图片批量 OCR，并在源文件同名目录下生成同名 Markdown 文件，支持多线程并行、断点续跑、分片合并。触发词：Umi-OCR批量识别、扫描件转markdown、PDF转md、图片转markdown、OCR批量转md。",
+          "description_zh": "本工具可以使用umi-ocr工具，批量识别pdf、图片为markdown文档",
+          "downloads": 529,
+          "homepage": "https://api.skillhub.cn/user_e2ff9e78/umi-ocr-skill",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Umi-Ocr 批量识别skill",
+          "namespace": {
+            "canonicalName": "@user_e2ff9e78/umi-ocr-skill",
+            "displayName": "user_e2ff9e78",
+            "handle": "user_e2ff9e78",
+            "publicSlug": "umi-ocr-skill"
+          },
+          "ownerName": "user_e2ff9e78",
+          "score": 1303.9834352198777,
+          "slug": "umi-ocr-skill",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793813375161,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1779349813413,
+          "description": "Parse PDFs and images into Markdown/JSON using the `ppx` CLI. Use when the user asks to OCR scanned PDFs or screenshots, extract tables from PDFs, convert PD...",
+          "description_zh": "使用 `ppx`CLI 将 PDF 和图片解析为 Markdown/JSON。适用于用户要求对扫描 PDF 或截图进行 OCR、提取 PDF 表格、转换 PDF...",
+          "downloads": 487,
+          "homepage": "https://api.skillhub.cn/clawhub_lihanghang/ppx-parse",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/62f73a9b-1aca-4f8e-921d-6102e258c768.png",
+          "installs": 9,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Ppx Parse",
+          "namespace": {
+            "canonicalName": "@clawhub_lihanghang/ppx-parse",
+            "displayName": "lihanghang",
+            "handle": "clawhub_lihanghang",
+            "publicSlug": "ppx-parse"
+          },
+          "ownerName": "lihanghang",
+          "score": 1200.4535594557287,
+          "slug": "ppx-parse",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            }
+          ],
+          "tags": [
+            "markdown",
+            "ocr",
+            "pdf",
+            "table"
+          ],
+          "updated_at": 1793812778370,
+          "upstream_owner_login": "lihanghang",
+          "upstream_url": "https://clawhub.ai/lihanghang/ppx-parse",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786345214064,
+          "description": "定向债务融资审查意见书技能(v3.1)。用于指导城投平台/国有企业债务融资担保项目的审查工作，涵盖互联网财务报告/审计报告检索、材料清单提示、完整性检查、OCR识别与校验、多维度深度分析（含近3年偿贷/营运/现金流/负债/盈利五大能力+经营产业变现趋势）、反担保人六维排查（现金流/负债/偿贷/担保/违约历史）、结论与建议生成、PDF+Word双格式输出、用户复核修改全流程。所有分析结果可溯源至原始数据地址。适用于担保公司、金控集团风险管理部对境外债、公司债、PPN等债务融资担保项目出具审查意见。触发关键词：定向债务融资、审查意见、境外债担保、债券增信、融资担保审查、城投债审查。",
+          "description_zh": "定向债务融资审查意见书技能(v3.1)。用于指导城投平台/国有企业债务融资担保项目的审查工作，涵盖互联网财务报告/审计报告检索、材料清单提示、完整性检查、OCR识别与校验、多维度深度分析（含近3年偿贷/营运/现金流/负债/盈利五大能力+经营产业变现趋势）、反担保人六维排查（现金流/负债/偿贷/担保/违约历史）、结论与建议生成、PDF+Word双格式输出、用户复核修改全流程。所有分析结果可溯源至原始数据地址。适用于担保公司、金控集团风险管理部对境外债、公司债、PPN等债务融资担保项目出具审查意见。触发关键词：定向债务融资、审查意见、境外债担保、债券增信、融资担保审查、城投债审查。",
+          "downloads": 223,
+          "homepage": "https://api.skillhub.cn/kins/debt-financ",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "定向债务融资审查报告助手",
+          "namespace": {
+            "canonicalName": "@kins/debt-financ",
+            "displayName": "kins",
+            "handle": "kins",
+            "publicSlug": "debt-financ"
+          },
+          "ownerName": "u_c7961be7",
+          "publisher": {
+            "name": "金实宏成",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京金实宏成技术有限公司",
+            "orgId": "org-x2cc6dua"
+          },
+          "score": 598.9942812068625,
+          "slug": "debt-financ",
+          "source": "enterprise",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-risk-control",
+              "name": "风险风控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793812776849,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "3.0.2"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785836444801,
+          "description": "帮助白领工作人员处理办公效率相关的重复任务，快速得到结构化、可复用的工作成果。",
+          "description_zh": "帮助白领工作人员处理办公效率相关的重复任务，快速得到结构化、可复用的工作成果。",
+          "downloads": 1538,
+          "homepage": "https://api.skillhub.cn/org-02qudk26/pdf-ocr",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文档文字识别办公助手",
+          "namespace": {
+            "canonicalName": "@org-02qudk26/pdf-ocr",
+            "displayName": "org-02qudk26",
+            "handle": "org-02qudk26",
+            "publicSlug": "pdf-ocr"
+          },
+          "ownerName": "u_d4b8e350",
+          "publisher": {
+            "name": "智雨科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海智雨千泽科技有限公司",
+            "orgId": "org-02qudk26"
+          },
+          "score": 3791.1654506014593,
+          "slug": "pdf-ocr",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            },
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": [
+            "白领人员版"
+          ],
+          "updated_at": 1793812485989,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1773284684854,
+          "description": "需在 OpenClaw 配置 MONGOL_AI_SKILL_API_KEY（https://mongol.open-idea.net）。提供蒙古语 API 服务：zh/mw/mn 互译、蒙古语对话与创作、TTS、ASR、OCR、Word/PDF 文档翻译。输出语言以用户需求为准；传统蒙古文（mw）须经外部 AP...",
+          "description_zh": "需在 OpenClaw 配置 MONGOL_AI_SKILL_API_KEY（https://mongol.open-idea.net）。提供蒙古语 API 服务：zh/mw/mn 互译、蒙古语对话与创作、TTS、ASR、OCR、Word/PDF 文档翻译。输出语言以用户需求为准；传统蒙古文（mw）须经外部 AP...",
+          "downloads": 2371,
+          "homepage": "https://api.skillhub.cn/clawhub_youteacherasia/mongolian-ai",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/f7fabcfa-0496-4dc7-9258-df9b7c751850.png",
+          "installs": 57,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Mongol AI Skill 蒙古语AI技能",
+          "namespace": {
+            "canonicalName": "@clawhub_youteacherasia/mongolian-ai",
+            "displayName": "youteacherasia",
+            "handle": "clawhub_youteacherasia",
+            "publicSlug": "mongolian-ai"
+          },
+          "ownerName": "youteacherasia",
+          "score": 5943.107868270557,
+          "slug": "mongolian-ai",
+          "source": "clawhub",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "edu-language",
+              "name": "语言学习"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793812482337,
+          "upstream_owner_login": "youteacherasia",
+          "upstream_url": "https://clawhub.ai/youteacherasia/mongolian-ai",
+          "verified": false,
+          "version": "1.0.14"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789962446681,
+          "description": "国海智峰专利服务·中外专利文本下载（免费）：输入专利号或公开号即可下载 PDF 版专利公开文本。覆盖中／美／欧／日／韩／德／英／法／WO／中国台湾等主要国家与地区，免商业数据库、免 API Key；多通道自动降级取原件，扫描件可本机 OCR 转全文。触发词：下载专利、下载专利文本、下载专利PDF、专利公开文本、专利全文、公开号下载、批量下载专利、中外专利文本下载、国海智峰专利服务。",
+          "description_zh": "国海智峰专利服务·中外专利文本下载（免费）：输入专利号或公开号即可下载 PDF 版专利公开文本。覆盖中／美／欧／日／韩／德／英／法／WO／中国台湾等主要国家与地区，免商业数据库、免 API Key；多通道自动降级取原件，扫描件可本机 OCR 转全文。触发词：下载专利、下载专利文本、下载专利PDF、专利公开文本、专利全文、公开号下载、批量下载专利、中外专利文本下载、国海智峰专利服务。",
+          "downloads": 164,
+          "homepage": "https://api.skillhub.cn/indiv-ghzf/ghzf-patent-text-download-free",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/767515/1870e1b3b7e54e30a76449d6ee1c2b96.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中外专利文本下载（免费）",
+          "namespace": {
+            "canonicalName": "@indiv-ghzf/ghzf-patent-text-download-free",
+            "displayName": "user_e39d01b0",
+            "handle": "indiv-ghzf",
+            "publicSlug": "ghzf-patent-text-download-free"
+          },
+          "ownerName": "user_e39d01b0",
+          "score": 453.5594557286532,
+          "slug": "ghzf-patent-text-download-free",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793812477241,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787985262784,
+          "description": "翻译化学/化工/过程安全文档三大方向：英→中 Excel 批量（正则整词匹配、VBA 宏保护、残留诊断）、中→英 PPT 英文化（术语精确、警示语 shall/should 语气规范、超大 PPT 并行子代理）、英→中 PDF/法规/长文（spec 驱动重排 + QA 抽读；支持扫描件 OCR 与插图回插）。⚠️ 版式保持型原位回贴/排版修复/字体子集等**几何类方法论已拆分至 ray-file-inplace**（v4.0.0，用户裁决翻译与排版分家）。**PDF/长文翻译：其在场即默认优先交棒（专业排版），缺席才走 spec 重排（v4.5.0）。**常驻术语库 data/termbase/ 四分域 + CAT 三段式工作流（译前提取锁定 → 译中只注入命中 → 译后拒用零命中审计）。⚠️历次版本变更详见 references/changelog.md。触发词：翻译化工文档、xlsm 翻译、Excel 批量翻译、PPT 英文化、英文法规 PDF 转中文、技术文本翻译、事故报告翻译、术语库、termbase、CAT 工作流、语义 QC。",
+          "description_zh": "翻译化学/化工/过程安全文档三大方向：英→中 Excel 批量（正则整词匹配、VBA 宏保护、残留诊断）、中→英 PPT 英文化（术语精确、警示语 shall/should 语气规范、超大 PPT 并行子代理）、英→中 PDF/法规/长文（spec 驱动重排 + QA 抽读；支持扫描件 OCR 与插图回插）。⚠️ 版式保持型原位回贴/排版修复/字体子集等**几何类方法论已拆分至 ray-file-inplace**（v4.0.0，用户裁决翻译与排版分家）。**PDF/长文翻译：其在场即默认优先交棒（专业排版），缺席才走 spec 重排（v4.5.0）。**常驻术语库 data/termbase/ 四分域 + CAT 三段式工作流（译前提取锁定 → 译中只注入命中 → 译后拒用零命中审计）。⚠️历次版本变更详见 references/changelog.md。触发词：翻译化工文档、xlsm 翻译、Excel 批量翻译、PPT 英文化、英文法规 PDF 转中文、技术文本翻译、事故报告翻译、术语库、termbase、CAT 工作流、语义 QC。",
+          "downloads": 510,
+          "homepage": "https://api.skillhub.cn/user_fb8bdb79/ray-translate",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "化学化工翻译（中英双向，含过程安全）",
+          "namespace": {
+            "canonicalName": "@user_fb8bdb79/ray-translate",
+            "displayName": "user_fb8bdb79",
+            "handle": "user_fb8bdb79",
+            "publicSlug": "ray-translate"
+          },
+          "ownerName": "user_fb8bdb79",
+          "score": 1257.1484914218104,
+          "slug": "ray-translate",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-rewrite",
+              "name": "内容改写"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793812474163,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "4.5.2"
+        }
+      ],
+      "total": 579
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

@@ -1,10 +1,14 @@
 """Turn observed public code-search hits into pinned source tasks, retaining origins."""
 import json
+import argparse
 import re
 import urllib.parse
 
 import collect
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--wave", type=int, default=1)
+args = parser.parse_args()
 base = collect.OUT / "searches/github-size-partitions"
 tasks = {}
 pages = 0
@@ -32,7 +36,11 @@ for task in tasks.values():
     task["origins"] = sorted(set(task["origins"]))
 tool = collect.Path(__file__).parent
 known = {}
-for name in ("remaining-all-sources-v3.json", "skillsmp-next-new-repositories.json"):
+known_names = ["remaining-all-sources-v3.json", "skillsmp-next-new-repositories.json"]
+if args.wave > 1:
+    known_names.append("github-partition-new-repositories.json")
+    known_names.extend(p.name for p in tool.glob("github-partition-wave-*-repositories.json"))
+for name in known_names:
     for task in json.loads((tool / name).read_text()):
         key = (task["repository"].lower(), task.get("ref", "HEAD"))
         known.setdefault(key, set()).update(task.get("requested_paths", []))
@@ -43,8 +51,10 @@ for key, task in tasks.items():
     elif set(task["requested_paths"]) - known[key]:
         supplements.append(task)
 collect.write_json(tool / "github-partition-repositories.json", list(tasks.values()))
-collect.write_json(tool / "github-partition-new-repositories.json", new)
-collect.write_json(tool / "github-partition-existing-path-supplements.json", supplements)
+new_name = "github-partition-new-repositories.json" if args.wave == 1 else "github-partition-wave-" + str(args.wave) + "-repositories.json"
+collect.write_json(tool / new_name, new)
+supplement_name = "github-partition-existing-path-supplements.json" if args.wave == 1 else "github-partition-wave-" + str(args.wave) + "-path-supplements.json"
+collect.write_json(tool / supplement_name, supplements)
 progress = [json.loads(f.read_text()) for f in base.glob("*-progress.json")]
 collect.write_json(base / "queue-checkpoint.json", {
     "built_at": collect.now(), "observed_pages": pages, "source_version_tasks": len(tasks),

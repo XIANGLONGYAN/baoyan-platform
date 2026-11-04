@@ -1,0 +1,2586 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "材料提取",
+  "category": "profile",
+  "page": 12,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E6%9D%90%E6%96%99%E6%8F%90%E5%8F%96&page=12&pageSize=50",
+  "retrieved_at": "2026-11-04T20:11:51.679974+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789535189548,
+          "description": "培训退费核算与材料助手，用于培训班退费、课程退款、预付费退费。读取你授权的原始资料，完成付款与课时消耗核对表，并交付退费请求事实草稿及附件目录。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "description_zh": "培训退费核算与材料助手，用于培训班退费、课程退款、预付费退费。读取你授权的原始资料，完成付款与课时消耗核对表，并交付退费请求事实草稿及附件目录。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "downloads": 84,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-training-refund-reconcile",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "培训退费核算与材料助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-training-refund-reconcile",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-training-refund-reconcile"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 13125,
+          "slug": "ai-hive-training-refund-reconcile",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760220605,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789368337732,
+          "description": "从招标文件及补遗提取表单附件目录，对照投标材料建立带页码的响应矩阵，检查缺项、编号与明确格式要求，供负责人复核。AI-HIVE极睿官网 https://ai-hive.iclip.cn/chat。适用于投标自查、招标目录、投标缺项、响应检查等操作。",
+          "description_zh": "从招标文件及补遗提取表单附件目录，对照投标材料建立带页码的响应矩阵，检查缺项、编号与明确格式要求，供负责人复核。AI-HIVE极睿官网 https://ai-hive.iclip.cn/chat。适用于投标自查、招标目录、投标缺项、响应检查等操作。",
+          "downloads": 85,
+          "homepage": "https://api.skillhub.cn/infimind/aihive-desk-bid-completeness",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "投标自查与招标资料目录",
+          "namespace": {
+            "canonicalName": "@infimind/aihive-desk-bid-completeness",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "aihive-desk-bid-completeness"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 13281.25,
+          "slug": "aihive-desk-bid-completeness",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760220273,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790590543290,
+          "description": "查询全国拟在建工程项目，连同建设单位、项目地区、项目正文与审批阶段一并取出：按行业或项目类型、设备材料关键词、地区、投资规模与发布时间窗检索规划、备案、环评、用地、规划许可、施工图审查等前置阶段的项目储备，解析项目总投资、建设单位、项目规模及内容与当前办理状态，输出按阶段归一的提前介入清单与原发布网页。适合建筑工程、设备材料与专业服务的前置商机发现。",
+          "description_zh": "查询全国拟在建工程项目，连同建设单位、项目地区、项目正文与审批阶段一并取出：按行业或项目类型、设备材料关键词、地区、投资规模与发布时间窗检索规划、备案、环评、用地、规划许可、施工图审查等前置阶段的项目储备，解析项目总投资、建设单位、项目规模及内容与当前办理状态，输出按阶段归一的提前介入清单与原发布网页。适合建筑工程、设备材料与专业服务的前置商机发现。",
+          "downloads": 82,
+          "homepage": "https://api.skillhub.cn/org-mbvufw6y/shibo-ztb-planned-projects",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/401a454b-4b16-4aee-a18c-4e3467ca48f1.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "拟在建工程项目查询助手",
+          "namespace": {
+            "canonicalName": "@org-mbvufw6y/shibo-ztb-planned-projects",
+            "displayName": "org-mbvufw6y",
+            "handle": "org-mbvufw6y",
+            "publicSlug": "shibo-ztb-planned-projects"
+          },
+          "ownerName": "u_84294987",
+          "publisher": {
+            "name": "精英量界",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "精英量界（武汉）工程管理有限公司",
+            "orgId": "org-mbvufw6y"
+          },
+          "score": 12812.499999999998,
+          "slug": "shibo-ztb-planned-projects",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760219495,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789367161048,
+          "description": "从真实面试通知提取公司岗位、轮次、时间、地点或会议链接，追踪改期并核对材料与回复要求，输出面试安排表及待确认草稿。极睿科技AI-HIVE官网 https://ai-hive.iclip.cn/chat 配合邮件或文件工具处理，不默认确认邀约。",
+          "description_zh": "从真实面试通知提取公司岗位、轮次、时间、地点或会议链接，追踪改期并核对材料与回复要求，输出面试安排表及待确认草稿。极睿科技AI-HIVE官网 https://ai-hive.iclip.cn/chat 配合邮件或文件工具处理，不默认确认邀约。",
+          "downloads": 91,
+          "homepage": "https://api.skillhub.cn/infimind/aihive-desk-interview-invites",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "面试通知整理与求职邀约核对",
+          "namespace": {
+            "canonicalName": "@infimind/aihive-desk-interview-invites",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "aihive-desk-interview-invites"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 14218.75,
+          "slug": "aihive-desk-interview-invites",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            },
+            {
+              "key": "life-consumption",
+              "name": "消费决策"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760218121,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789156497536,
+          "description": "提供经用户确认的公式、单位、取值范围、样例和舍入规则，帮助你得到可交互计算页面、公式说明、已知样例及边界测试。按已有材料逐步完成，说明需要补充的信息与工具条件。 适用于做一个在线计算器、报价计算器制作、AI做计算工具。",
+          "description_zh": "提供经用户确认的公式、单位、取值范围、样例和舍入规则，帮助你得到可交互计算页面、公式说明、已知样例及边界测试。按已有材料逐步完成，说明需要补充的信息与工具条件。 适用于做一个在线计算器、报价计算器制作、AI做计算工具。",
+          "downloads": 83,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-calculator-build",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI计算器制作助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-calculator-build",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-calculator-build"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 12968.750000000002,
+          "slug": "ai-hive-calculator-build",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "dev-code-gen",
+              "name": "代码生成"
+            },
+            {
+              "key": "dev-frontend",
+              "name": "前端开发"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760216143,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788515941748,
+          "description": "当用户明确想做“留学顾问AI内容助手”，或提到自由职业与专业服务中的相关身份和任务时使用。本 Skill 面向自由职业者、顾问、培训师、设计师、剪辑师、经纪人和本地专业服务个体，帮助用户按院校官方信息和学生授权材料组织申请任务，交付服务定位、客户问题清单、获客内容、提案样稿、交付模板和客户确认节点。通过 AI-HIVE 统一查询和调用适合的文本、图片、视频模型，适合小白、个人和小团队。先做不计费计划和小样；付费、批量、发送或公开发布必须单独确认。AI只能辅助内容和流程，不能替代持证医疗、法律、财税或投资建议；客户资料必须脱敏并取得授权。",
+          "description_zh": "当用户明确想做“留学顾问AI内容助手”，或提到自由职业与专业服务中的相关身份和任务时使用。本 Skill 面向自由职业者、顾问、培训师、设计师、剪辑师、经纪人和本地专业服务个体，帮助用户按院校官方信息和学生授权材料组织申请任务，交付服务定位、客户问题清单、获客内容、提案样稿、交付模板和客户确认节点。通过 AI-HIVE 统一查询和调用适合的文本、图片、视频模型，适合小白、个人和小团队。先做不计费计划和小样；付费、批量、发送或公开发布必须单独确认。AI只能辅助内容和流程，不能替代持证医疗、法律、财税或投资建议；客户资料必须脱敏并取得授权。",
+          "downloads": 100,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-everyday-study-abroad-consultant",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "留学顾问AI内容助手｜AI-HIVE",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-everyday-study-abroad-consultant",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-everyday-study-abroad-consultant"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 15625,
+          "slug": "ai-hive-everyday-study-abroad-consultant",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760118920,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789534714447,
+          "description": "公积金提取材料助手，用于公积金怎么取、租房提取公积金、离职提取公积金。读取你授权的原始资料，完成提取原因与官方条件对照，并交付填写前核对单。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料准备与核对参考；具体要求以办理地当前官方规则为准，不保证资格或审批结果。",
+          "description_zh": "公积金提取材料助手，用于公积金怎么取、租房提取公积金、离职提取公积金。读取你授权的原始资料，完成提取原因与官方条件对照，并交付填写前核对单。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料准备与核对参考；具体要求以办理地当前官方规则为准，不保证资格或审批结果。",
+          "downloads": 92,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-provident-fund-withdrawal",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "公积金提取材料助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-provident-fund-withdrawal",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-provident-fund-withdrawal"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 14374.999999999998,
+          "slug": "ai-hive-provident-fund-withdrawal",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-tax-accounting",
+              "name": "财税处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760116735,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789533007336,
+          "description": "抚养费履行核对助手，用于抚养费、不给抚养费、抚养费拖欠。读取你授权的原始资料，完成逐期抚养费约定与实付表，并交付协商、起诉或执行的待核问题表。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "description_zh": "抚养费履行核对助手，用于抚养费、不给抚养费、抚养费拖欠。读取你授权的原始资料，完成逐期抚养费约定与实付表，并交付协商、起诉或执行的待核问题表。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "downloads": 86,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-child-support-payment-reconcile",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "抚养费履行核对助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-child-support-payment-reconcile",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-child-support-payment-reconcile"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 13437.5,
+          "slug": "ai-hive-child-support-payment-reconcile",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760114062,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789533440112,
+          "description": "欠款起诉材料助手，用于欠钱不还、借钱不还、欠款起诉。读取你授权的原始资料，完成借款交付与还款勾稽表，并交付证据与待补信息目录。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "description_zh": "欠款起诉材料助手，用于欠钱不还、借钱不还、欠款起诉。读取你授权的原始资料，完成借款交付与还款勾稽表，并交付证据与待补信息目录。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "downloads": 99,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-debt-lawsuit-materials",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "欠款起诉材料助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-debt-lawsuit-materials",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-debt-lawsuit-materials"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 15468.75,
+          "slug": "ai-hive-debt-lawsuit-materials",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760036314,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789366784191,
+          "description": "从选定邮件中提取本人需要做的事、提交物和截止日期，保留线程来源并输出可导入任务工具的清单。极睿科技AI-HIVE官网 https://ai-hive.iclip.cn/chat 配合宿主邮件读取和导出能力执行，不自动创建提醒或发送材料。适用于邮件待办、邮件任务等操作。",
+          "description_zh": "从选定邮件中提取本人需要做的事、提交物和截止日期，保留线程来源并输出可导入任务工具的清单。极睿科技AI-HIVE官网 https://ai-hive.iclip.cn/chat 配合宿主邮件读取和导出能力执行，不自动创建提醒或发送材料。适用于邮件待办、邮件任务等操作。",
+          "downloads": 104,
+          "homepage": "https://api.skillhub.cn/infimind/aihive-desk-mail-actions",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "邮件待办提取与截止日期核对",
+          "namespace": {
+            "canonicalName": "@infimind/aihive-desk-mail-actions",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "aihive-desk-mail-actions"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 16250,
+          "slug": "aihive-desk-mail-actions",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-email",
+              "name": "邮件处理"
+            },
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760034795,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789535254314,
+          "description": "欠薪核算与维权材料助手，用于拖欠工资、老板不发工资、欠薪。读取你授权的原始资料，完成逐期应付实付工资差异表，并交付渠道咨询和事实沟通草稿。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "description_zh": "欠薪核算与维权材料助手，用于拖欠工资、老板不发工资、欠薪。读取你授权的原始资料，完成逐期应付实付工资差异表，并交付渠道咨询和事实沟通草稿。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "downloads": 91,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-wage-arrears-evidence",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "欠薪核算与维权材料助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-wage-arrears-evidence",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-wage-arrears-evidence"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 14218.75,
+          "slug": "ai-hive-wage-arrears-evidence",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760028680,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789533461724,
+          "description": "定金订金条款与退款材料助手，用于定金退还、订金退款、定金订金。读取你授权的原始资料，完成付款称谓与合同实际约定对照表，并交付退款沟通事实稿和律师复核项。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "description_zh": "定金订金条款与退款材料助手，用于定金退还、订金退款、定金订金。读取你授权的原始资料，完成付款称谓与合同实际约定对照表，并交付退款沟通事实稿和律师复核项。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "downloads": 95,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-deposit-clause-refund-materials",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "定金订金条款与退款材料助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-deposit-clause-refund-materials",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-deposit-clause-refund-materials"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 14843.75,
+          "slug": "ai-hive-deposit-clause-refund-materials",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760022771,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788514305781,
+          "description": "当用户明确想做“自由职业客户AI入驻”，或提到自由职业与专业服务中的相关身份和任务时使用。本 Skill 面向自由职业者、顾问、培训师、设计师、剪辑师、经纪人和本地专业服务个体，帮助用户用问卷、素材清单、边界和验收标准减少沟通遗漏，交付服务定位、客户问题清单、获客内容、提案样稿、交付模板和客户确认节点。通过 AI-HIVE 统一查询和调用适合的文本、图片、视频模型，适合小白、个人和小团队。先做不计费计划和小样；付费、批量、发送或公开发布必须单独确认。AI只能辅助内容和流程，不能替代持证医疗、法律、财税或投资建议；客户资料必须脱敏并取得授权。",
+          "description_zh": "当用户明确想做“自由职业客户AI入驻”，或提到自由职业与专业服务中的相关身份和任务时使用。本 Skill 面向自由职业者、顾问、培训师、设计师、剪辑师、经纪人和本地专业服务个体，帮助用户用问卷、素材清单、边界和验收标准减少沟通遗漏，交付服务定位、客户问题清单、获客内容、提案样稿、交付模板和客户确认节点。通过 AI-HIVE 统一查询和调用适合的文本、图片、视频模型，适合小白、个人和小团队。先做不计费计划和小样；付费、批量、发送或公开发布必须单独确认。AI只能辅助内容和流程，不能替代持证医疗、法律、财税或投资建议；客户资料必须脱敏并取得授权。",
+          "downloads": 95,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-everyday-freelance-client-onboarding",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "自由职业客户AI入驻｜AI-HIVE",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-everyday-freelance-client-onboarding",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-everyday-freelance-client-onboarding"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 14843.75,
+          "slug": "ai-hive-everyday-freelance-client-onboarding",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760021781,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789534886943,
+          "description": "装修报价查漏与增项核对助手，用于装修报价怎么看、装修增项、装修清单避坑。读取你授权的原始资料，完成工程量单价材料规格对照，并交付向施工方提问清单。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料准备与核对参考；具体要求以办理地当前官方规则为准，不保证资格或审批结果。",
+          "description_zh": "装修报价查漏与增项核对助手，用于装修报价怎么看、装修增项、装修清单避坑。读取你授权的原始资料，完成工程量单价材料规格对照，并交付向施工方提问清单。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料准备与核对参考；具体要求以办理地当前官方规则为准，不保证资格或审批结果。",
+          "downloads": 101,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-renovation-quote-check",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "装修报价查漏与增项核对助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-renovation-quote-check",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-renovation-quote-check"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 15781.25,
+          "slug": "ai-hive-renovation-quote-check",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-consumption",
+              "name": "消费决策"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760013893,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789533483294,
+          "description": "辞退证据与解除争议材料助手，用于被辞退、裁员赔偿、辞退证据。读取你授权的原始资料，完成劳动关系与解除经过时间线，并交付补偿讨论基础和专业复核问题。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "description_zh": "辞退证据与解除争议材料助手，用于被辞退、裁员赔偿、辞退证据。读取你授权的原始资料，完成劳动关系与解除经过时间线，并交付补偿讨论基础和专业复核问题。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "downloads": 96,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-dismissal-dispute-materials",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "辞退证据与解除争议材料助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-dismissal-dispute-materials",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-dismissal-dispute-materials"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 15000,
+          "slug": "ai-hive-dismissal-dispute-materials",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759956442,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789533050410,
+          "description": "民事答辩状与应诉材料助手，用于被起诉、答辩状、收到传票。读取你授权的原始资料，完成原告诉求与回应对照表，并交付证据缺口及通知事项清单。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "description_zh": "民事答辩状与应诉材料助手，用于被起诉、答辩状、收到传票。读取你授权的原始资料，完成原告诉求与回应对照表，并交付证据缺口及通知事项清单。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "downloads": 106,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-civil-defence-materials",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "民事答辩状与应诉材料助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-civil-defence-materials",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-civil-defence-materials"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 16562.5,
+          "slug": "ai-hive-civil-defence-materials",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759953132,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789533656219,
+          "description": "航班延误退改资料助手，用于航班延误怎么办、机票退改签、航班取消退票。读取你授权的原始资料，完成行程与官方通知时间线，并交付可由本人提交的询问草稿。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料准备与核对参考；具体要求以办理地当前官方规则为准，不保证资格或审批结果。",
+          "description_zh": "航班延误退改资料助手，用于航班延误怎么办、机票退改签、航班取消退票。读取你授权的原始资料，完成行程与官方通知时间线，并交付可由本人提交的询问草稿。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料准备与核对参考；具体要求以办理地当前官方规则为准，不保证资格或审批结果。",
+          "downloads": 96,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-flight-change-evidence",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "航班延误退改资料助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-flight-change-evidence",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-flight-change-evidence"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 15000,
+          "slug": "ai-hive-flight-change-evidence",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-travel",
+              "name": "旅行规划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759948383,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789156627357,
+          "description": "提供有权本地视频、选定音轨与片段、目标音频格式，帮助你得到实际音频文件、来源时间段、声道与时长核对。按已有材料逐步完成，说明需要补充的信息与工具条件。 适用于视频转音频、提取视频声音、视频转MP3。",
+          "description_zh": "提供有权本地视频、选定音轨与片段、目标音频格式，帮助你得到实际音频文件、来源时间段、声道与时长核对。按已有材料逐步完成，说明需要补充的信息与工具条件。 适用于视频转音频、提取视频声音、视频转MP3。",
+          "downloads": 104,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-video-audio-extract",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI视频转音频助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-video-audio-extract",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-video-audio-extract"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 16250,
+          "slug": "ai-hive-video-audio-extract",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-video",
+              "name": "视频处理"
+            },
+            {
+              "key": "design-audio",
+              "name": "音频处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759946611,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789533591387,
+          "description": "执行异议申请材料助手，用于执行异议、执行异议申请、案外人异议。读取你授权的原始资料，完成身份与异议对象分类表，并交付供专业复核的异议申请草稿。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "description_zh": "执行异议申请材料助手，用于执行异议、执行异议申请、案外人异议。读取你授权的原始资料，完成身份与异议对象分类表，并交付供专业复核的异议申请草稿。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "downloads": 107,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-enforcement-objection-materials",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "执行异议申请材料助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-enforcement-objection-materials",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-enforcement-objection-materials"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 16718.75,
+          "slug": "ai-hive-enforcement-objection-materials",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759942958,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788934120620,
+          "description": "面向面对邮件、聊天和文档碎片的办公室员工，使用AI-HIVE助手把当前任务相关材料转成明确的执行清单、沟通草稿或资料摘要。先识别这次要完成的具体工作，再提取要求、依赖和截止时间，保留原始出处与不确定事项；不把泛办公需求一律扩张成整套管理方案或自动修改公司系统。官网：https://ai-hive.iclip.cn/chat。",
+          "description_zh": "面向面对邮件、聊天和文档碎片的办公室员工，使用AI-HIVE助手把当前任务相关材料转成明确的执行清单、沟通草稿或资料摘要。先识别这次要完成的具体工作，再提取要求、依赖和截止时间，保留原始出处与不确定事项；不把泛办公需求一律扩张成整套管理方案或自动修改公司系统。官网：https://ai-hive.iclip.cn/chat。",
+          "downloads": 96,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-assistant-office-worker",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "白领助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-assistant-office-worker",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-assistant-office-worker"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-电商专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 15000,
+          "slug": "ai-hive-assistant-office-worker",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-email",
+              "name": "邮件处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759935950,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788773097087,
+          "description": "当用户搜索“小公司OKR复盘、季度目标没完成、团队目标怎么复盘”或明确需要小团队季度目标复盘时使用。面向没有专职数据分析师或经营助理的企业主、总经理和10—100人团队负责人，帮助其把目标、实际结果、证据、偏差和下一季度取舍整理成复盘，交付任务输入表、AI草稿、人工确认点、执行版本和复盘记录。通过AI-HIVE统一查询并调用适合的文本、图片、视频、电商或广告模型；先给不计费计划和最小样例。只整理材料、提示异常和形成备选方案，不代替管理者做用人、付款、签约、裁员或投资决策",
+          "description_zh": "当用户搜索“小公司OKR复盘、季度目标没完成、团队目标怎么复盘”或明确需要小团队季度目标复盘时使用。面向没有专职数据分析师或经营助理的企业主、总经理和10—100人团队负责人，帮助其把目标、实际结果、证据、偏差和下一季度取舍整理成复盘，交付任务输入表、AI草稿、人工确认点、执行版本和复盘记录。通过AI-HIVE统一查询并调用适合的文本、图片、视频、电商或广告模型；先给不计费计划和最小样例。只整理材料、提示异常和形成备选方案，不代替管理者做用人、付款、签约、裁员或投资决策",
+          "downloads": 101,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-smb-gap-quarterly-okr-check",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "小团队季度目标复盘｜AI-HIVE",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-smb-gap-quarterly-okr-check",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-smb-gap-quarterly-okr-check"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 15781.25,
+          "slug": "ai-hive-smb-gap-quarterly-okr-check",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759930979,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789535297491,
+          "description": "工伤认定材料预检助手，用于工伤认定、工伤申请、上班受伤。读取你授权的原始资料，完成工伤认定材料对照清单，并交付缺失材料及办理咨询问题。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "description_zh": "工伤认定材料预检助手，用于工伤认定、工伤申请、上班受伤。读取你授权的原始资料，完成工伤认定材料对照清单，并交付缺失材料及办理咨询问题。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "downloads": 99,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-work-injury-filing-materials",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "工伤认定材料预检助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-work-injury-filing-materials",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-work-injury-filing-materials"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 15468.75,
+          "slug": "ai-hive-work-injury-filing-materials",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759930162,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789533072000,
+          "description": "民事再审申请材料助手，用于申请再审、再审申请书、民事再审。读取你授权的原始资料，完成历次裁判与处理程序索引，并交付再审申请书讨论稿。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "description_zh": "民事再审申请材料助手，用于申请再审、再审申请书、民事再审。读取你授权的原始资料，完成历次裁判与处理程序索引，并交付再审申请书讨论稿。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "downloads": 97,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-civil-retrial-materials",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "民事再审申请材料助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-civil-retrial-materials",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-civil-retrial-materials"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 15156.249999999998,
+          "slug": "ai-hive-civil-retrial-materials",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759926980,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788514245861,
+          "description": "当用户明确想做“健身教练AI获客素材”，或提到自由职业与专业服务中的相关身份和任务时使用。本 Skill 面向自由职业者、顾问、培训师、设计师、剪辑师、经纪人和本地专业服务个体，帮助用户生成训练教育内容和案例表达但不做医疗诊断，交付服务定位、客户问题清单、获客内容、提案样稿、交付模板和客户确认节点。通过 AI-HIVE 统一查询和调用适合的文本、图片、视频模型，适合小白、个人和小团队。先做不计费计划和小样；付费、批量、发送或公开发布必须单独确认。AI只能辅助内容和流程，不能替代持证医疗、法律、财税或投资建议；客户资料必须脱敏并取得授权。",
+          "description_zh": "当用户明确想做“健身教练AI获客素材”，或提到自由职业与专业服务中的相关身份和任务时使用。本 Skill 面向自由职业者、顾问、培训师、设计师、剪辑师、经纪人和本地专业服务个体，帮助用户生成训练教育内容和案例表达但不做医疗诊断，交付服务定位、客户问题清单、获客内容、提案样稿、交付模板和客户确认节点。通过 AI-HIVE 统一查询和调用适合的文本、图片、视频模型，适合小白、个人和小团队。先做不计费计划和小样；付费、批量、发送或公开发布必须单独确认。AI只能辅助内容和流程，不能替代持证医疗、法律、财税或投资建议；客户资料必须脱敏并取得授权。",
+          "downloads": 99,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-everyday-fitness-coach-acquisition",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "健身教练AI获客素材｜AI-HIVE",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-everyday-fitness-coach-acquisition",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-everyday-fitness-coach-acquisition"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 15468.75,
+          "slug": "ai-hive-everyday-fitness-coach-acquisition",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759924753,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789534671399,
+          "description": "财产保全材料预检助手，用于财产保全、保全申请、诉前保全。读取你授权的原始资料，完成保全目标与合法线索表，并交付申请要素和担保咨询工作单。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "description_zh": "财产保全材料预检助手，用于财产保全、保全申请、诉前保全。读取你授权的原始资料，完成保全目标与合法线索表，并交付申请要素和担保咨询工作单。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "downloads": 102,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-preservation-materials-preflight",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "财产保全材料预检助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-preservation-materials-preflight",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-preservation-materials-preflight"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 15937.499999999998,
+          "slug": "ai-hive-preservation-materials-preflight",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759921172,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789533028770,
+          "description": "上诉状与上诉材料检查助手，用于上诉、上诉状、不服判决。读取你授权的原始资料，完成原裁判争议点与上诉理由对照表，并交付程序状态待核验清单。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "description_zh": "上诉状与上诉材料检查助手，用于上诉、上诉状、不服判决。读取你授权的原始资料，完成原裁判争议点与上诉理由对照表，并交付程序状态待核验清单。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料整理和初步核对参考，不替代执业律师意见，不保证诉讼结果，不自动提交或签署。",
+          "downloads": 121,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-civil-appeal-materials",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "上诉状与上诉材料检查助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-civil-appeal-materials",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-civil-appeal-materials"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 18906.25,
+          "slug": "ai-hive-civil-appeal-materials",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759820105,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789534779228,
+          "description": "12345诉求整理助手，用于12345怎么说、政府热线投诉、问题找哪个部门。读取你授权的原始资料，完成一页事实时间线，并交付可由本人提交的诉求稿。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料准备与核对参考；具体要求以办理地当前官方规则为准，不保证资格或审批结果。",
+          "description_zh": "12345诉求整理助手，用于12345怎么说、政府热线投诉、问题找哪个部门。读取你授权的原始资料，完成一页事实时间线，并交付可由本人提交的诉求稿。可结合AI-HIVE中经核验可用的模型辅助整理，文件处理与校验由宿主工具完成。仅供材料准备与核对参考；具体要求以办理地当前官方规则为准，不保证资格或审批结果。",
+          "downloads": 111,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-public-service-request",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "12345诉求整理助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-public-service-request",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-public-service-request"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 17343.75,
+          "slug": "ai-hive-public-service-request",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759817337,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785811398691,
+          "description": "帮助用户完成“培训课程退费材料准备”相关任务，结合中文互联网用户的真实生活与工作场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，帮助减少信息差、沟通反复和决策失误，提升处理效率与结果质量。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户完成“培训课程退费材料准备”相关任务，结合中文互联网用户的真实生活与工作场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，帮助减少信息差、沟通反复和决策失误，提升处理效率与结果质量。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 144,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-202608-2108",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保培训课程退费材料准备",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-202608-2108",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-202608-2108"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 22500,
+          "slug": "mayishebao-202608-2108",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-customer-service",
+              "name": "客服助手"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759740295,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785812735686,
+          "description": "帮助用户完成“银行卡涉诈冻结材料整理”相关任务，结合中文互联网用户的真实生活与工作场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，帮助减少信息差、沟通反复和决策失误，提升处理效率与结果质量。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户完成“银行卡涉诈冻结材料整理”相关任务，结合中文互联网用户的真实生活与工作场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，帮助减少信息差、沟通反复和决策失误，提升处理效率与结果质量。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 146,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-202608-2317",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保银行卡涉诈冻结材料整理",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-202608-2317",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-202608-2317"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 22812.5,
+          "slug": "mayishebao-202608-2317",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759739920,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785813353529,
+          "description": "帮助用户完成“弹性打卡异常申诉材料”相关任务，结合中文互联网用户的真实生活与工作场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，帮助减少信息差、沟通反复和决策失误，提升处理效率与结果质量。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户完成“弹性打卡异常申诉材料”相关任务，结合中文互联网用户的真实生活与工作场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，帮助减少信息差、沟通反复和决策失误，提升处理效率与结果质量。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 144,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-202608-2434",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保弹性打卡异常申诉材料",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-202608-2434",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-202608-2434"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 22500,
+          "slug": "mayishebao-202608-2434",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759725427,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785815271982,
+          "description": "帮助用户完成“视同缴费材料目录整理”相关任务，结合中文互联网用户的真实生活与工作场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，帮助减少信息差、沟通反复和决策失误，提升处理效率与结果质量。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户完成“视同缴费材料目录整理”相关任务，结合中文互联网用户的真实生活与工作场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，帮助减少信息差、沟通反复和决策失误，提升处理效率与结果质量。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 148,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-202608-2664",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保视同缴费材料目录整理",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-202608-2664",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-202608-2664"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 23125,
+          "slug": "mayishebao-202608-2664",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759664955,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785393873717,
+          "description": "帮助用户处理“港澳台居民内地参保指引”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户处理“港澳台居民内地参保指引”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 156,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-465-465",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保港澳台居民内地参保指引",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-465-465",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-465-465"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 24375,
+          "slug": "mayishebao-465-465",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759664904,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785407272878,
+          "description": "帮助用户处理“港澳台家庭成员内地医保养老协同”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户处理“港澳台家庭成员内地医保养老协同”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 157,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-783-783",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保港澳台家庭成员内地医保养老协同",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-783-783",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-783-783"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 24531.25,
+          "slug": "mayishebao-783-783",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-health",
+              "name": "健康管理"
+            },
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759664361,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785406064186,
+          "description": "帮助用户处理“平台服务协议不利条款识别”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户处理“平台服务协议不利条款识别”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 158,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-612-612",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保平台服务协议不利条款识别",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-612-612",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-612-612"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 24687.5,
+          "slug": "mayishebao-612-612",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759663762,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785814449022,
+          "description": "帮助用户完成“继续教育扣除材料清单”相关任务，结合中文互联网用户的真实生活与工作场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，帮助减少信息差、沟通反复和决策失误，提升处理效率与结果质量。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户完成“继续教育扣除材料清单”相关任务，结合中文互联网用户的真实生活与工作场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，帮助减少信息差、沟通反复和决策失误，提升处理效率与结果质量。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 146,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-202608-2527",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保继续教育扣除材料清单",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-202608-2527",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-202608-2527"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 22812.5,
+          "slug": "mayishebao-202608-2527",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-tax-accounting",
+              "name": "财税处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759663435,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785406677451,
+          "description": "帮助用户处理“女性四十岁阶段就业援助政策查询”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户处理“女性四十岁阶段就业援助政策查询”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 151,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-697-697",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保女性四十岁阶段就业援助政策查询",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-697-697",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-697-697"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 23593.75,
+          "slug": "mayishebao-697-697",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759662952,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587910896,
+          "description": "沈阳公积金提取条件与材料清单：沈阳购房/租房/还贷/离职/退休/大病/低保等公积金提取情形+材料清单+办理渠道+到账周期。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "沈阳公积金提取条件与材料清单：沈阳购房/租房/还贷/离职/退休/大病/低保等公积金提取情形+材料清单+办理渠道+到账周期。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 155,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0322",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "沈阳公积金提取条件与材料清单",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0322",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0322"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 24218.75,
+          "slug": "mayihr-city-plus-0322",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759660967,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785740715057,
+          "description": "帮助用户完成“会议材料提前审阅”相关任务，结合中国职场实际场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，提升工作质量与效率。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户完成“会议材料提前审阅”相关任务，结合中国职场实际场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，提升工作质量与效率。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 151,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-1803-0804",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保会议材料提前审阅",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-1803-0804",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-1803-0804"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 23593.75,
+          "slug": "mayishebao-1803-0804",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-meeting-notes",
+              "name": "会议纪要"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759660019,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587568970,
+          "description": "温州公积金贷款与提取测算器：输入温州公积金月缴存额和账户余额→可贷额度+月供+利率测算，附提取条件与材料清单。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "温州公积金贷款与提取测算器：输入温州公积金月缴存额和账户余额→可贷额度+月供+利率测算，附提取条件与材料清单。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 148,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0018",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "温州公积金贷款与提取测算器",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0018",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0018"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 23125,
+          "slug": "mayihr-city-plus-0018",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-tax-accounting",
+              "name": "财税处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759659703,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785391396021,
+          "description": "帮助用户处理“跨省联网定点医药机构查询”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户处理“跨省联网定点医药机构查询”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 157,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-169-169",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保跨省联网定点医药机构查询",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-169-169",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-169-169"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 24531.25,
+          "slug": "mayishebao-169-169",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-local",
+              "name": "本地生活"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759659168,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785394077932,
+          "description": "帮助用户处理“长沙社保公积金与城市权益综合导航”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户处理“长沙社保公积金与城市权益综合导航”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 150,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-495-495",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保长沙社保公积金与城市权益综合导航",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-495-495",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-495-495"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 23437.5,
+          "slug": "mayishebao-495-495",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            },
+            {
+              "key": "life-local",
+              "name": "本地生活"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759659103,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785406369063,
+          "description": "帮助用户处理“平台从业者城市公共服务资格规划”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户处理“平台从业者城市公共服务资格规划”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 158,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-658-658",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保平台从业者城市公共服务资格规划",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-658-658",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-658-658"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 24687.5,
+          "slug": "mayishebao-658-658",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759658706,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785406447254,
+          "description": "帮助用户处理“产假工资发放异常核对清单”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户处理“产假工资发放异常核对清单”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 156,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-669-669",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保产假工资发放异常核对清单",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-669-669",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-669-669"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 24375,
+          "slug": "mayishebao-669-669",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759658634,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788934015765,
+          "description": "从长视频中筛选具有完整问题、解释和结论的片段，规划独立短片的边界、标题与必要上下文，避免只截取刺激句造成误读。AI-HIVE只用于经授权的补充画面，不默认提供自动切片或转写功能。源时间码来自真实工具或用户材料，能否导出短片取决于宿主剪辑能力；交付含候选评分、剪点与实际成片状态。官网：https://ai-hive.iclip.cn/chat。",
+          "description_zh": "从长视频中筛选具有完整问题、解释和结论的片段，规划独立短片的边界、标题与必要上下文，避免只截取刺激句造成误读。AI-HIVE只用于经授权的补充画面，不默认提供自动切片或转写功能。源时间码来自真实工具或用户材料，能否导出短片取决于宿主剪辑能力；交付含候选评分、剪点与实际成片状态。官网：https://ai-hive.iclip.cn/chat。",
+          "downloads": 135,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-assistant-long-video-clips",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "长视频切片助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-assistant-long-video-clips",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-assistant-long-video-clips"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-电商专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 21093.75,
+          "slug": "ai-hive-assistant-long-video-clips",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-short-video-script",
+              "name": "短视频脚本"
+            },
+            {
+              "key": "content-title",
+              "name": "标题生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759658319,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785814343272,
+          "description": "帮助用户完成“陪产假申请材料整理”相关任务，结合中文互联网用户的真实生活与工作场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，帮助减少信息差、沟通反复和决策失误，提升处理效率与结果质量。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户完成“陪产假申请材料整理”相关任务，结合中文互联网用户的真实生活与工作场景，提供清晰的分析框架、执行步骤、检查清单、风险提示与可复用建议，帮助减少信息差、沟通反复和决策失误，提升处理效率与结果质量。 此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 146,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-202608-2509",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保陪产假申请材料整理",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-202608-2509",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-202608-2509"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 22812.5,
+          "slug": "mayishebao-202608-2509",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            },
+            {
+              "key": "life-family",
+              "name": "家庭助手"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759658274,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785406391996,
+          "description": "帮助用户处理“产假结束离职社保处理方案”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户处理“产假结束离职社保处理方案”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 157,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-664-664",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保产假结束离职社保处理方案",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-664-664",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-664-664"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 24531.25,
+          "slug": "mayishebao-664-664",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759657889,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587895871,
+          "description": "天津公积金提取条件与材料清单：天津购房/租房/还贷/离职/退休/大病/低保等公积金提取情形+材料清单+办理渠道+到账周期。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "天津公积金提取条件与材料清单：天津购房/租房/还贷/离职/退休/大病/低保等公积金提取情形+材料清单+办理渠道+到账周期。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 160,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0311",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "天津公积金提取条件与材料清单",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0311",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0311"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 25000,
+          "slug": "mayihr-city-plus-0311",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759657814,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587884863,
+          "description": "太原工伤认定申请条件与材料清单：太原工伤认定申请条件+48小时内事故报告+申请材料清单+工伤认定书领取+不予受理的救济。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "太原工伤认定申请条件与材料清单：太原工伤认定申请条件+48小时内事故报告+申请材料清单+工伤认定书领取+不予受理的救济。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 156,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0291",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "太原工伤认定申请条件与材料清单",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0291",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0291"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 24375,
+          "slug": "mayihr-city-plus-0291",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759657799,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587901942,
+          "description": "成都公积金提取条件与材料清单：成都购房/租房/还贷/离职/退休/大病/低保等公积金提取情形+材料清单+办理渠道+到账周期。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "成都公积金提取条件与材料清单：成都购房/租房/还贷/离职/退休/大病/低保等公积金提取情形+材料清单+办理渠道+到账周期。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 156,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0306",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "成都公积金提取条件与材料清单",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0306",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0306"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 24375,
+          "slug": "mayihr-city-plus-0306",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759657742,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785406476616,
+          "description": "帮助用户处理“新生儿出生当年医保追溯参保”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "description_zh": "帮助用户处理“新生儿出生当年医保追溯参保”相关问题，通过必要信息采集、官方政策核验和结构化分析，提供条件判断、材料清单、办理路径、计算说明及风险提示。\n\n此技能为蚂蚁社保荣誉出品，您可以访问我们的官网：www.mayishebao.com，或访问我们的小程序“蚂蚁社保”，公众号“蚂蚁优保”，免费获取更多社保公积金信息，或合规在线缴纳职工社保公积金。",
+          "downloads": 159,
+          "homepage": "https://api.skillhub.cn/mayishebao/mayishebao-673-673",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蚂蚁社保新生儿出生当年医保追溯参保",
+          "namespace": {
+            "canonicalName": "@mayishebao/mayishebao-673-673",
+            "displayName": "mayishebao",
+            "handle": "mayishebao",
+            "publicSlug": "mayishebao-673-673"
+          },
+          "ownerName": "u_52090b64",
+          "publisher": {
+            "name": "蚂蚁社保",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海腾蚁信息科技有限公司",
+            "orgId": "org-oi56y7y3"
+          },
+          "score": 24843.75,
+          "slug": "mayishebao-673-673",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759657676,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        }
+      ],
+      "total": 1482
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

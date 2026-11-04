@@ -1,0 +1,2504 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "小红书搜索",
+  "category": "information",
+  "page": 3,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E5%B0%8F%E7%BA%A2%E4%B9%A6%E6%90%9C%E7%B4%A2&page=3&pageSize=50",
+  "retrieved_at": "2026-11-04T20:16:34.238181+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778112381635,
+          "description": "Give your AI agent eyes to see the entire internet. 7500+ GitHub stars. Search and read 14 platforms: Twitter/X, Reddit, YouTube, GitHub, Bilibili, XiaoHongS...",
+          "description_zh": "为你的AI代理装上眼睛，让它看到整个互联网。7500+ GitHub星标。支持搜索并读取14个平台：Twitter/X、Reddit、YouTube、GitHub、哔哩哔哩、小红书...",
+          "downloads": 1989,
+          "homepage": "https://api.skillhub.cn/clawhub_reiy-leo/agent-reach-bak",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/5a1e9830-80e4-4cbb-8d00-cee893ca9555.png",
+          "installs": 17,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783023196089,
+          "name": "Agent Reach.Bak",
+          "namespace": {
+            "canonicalName": "@clawhub_reiy-leo/agent-reach-bak",
+            "displayName": "reiy-leo",
+            "handle": "clawhub_reiy-leo",
+            "publicSlug": "agent-reach-bak"
+          },
+          "ownerName": "reiy-leo",
+          "score": 8091.944670463792,
+          "slug": "agent-reach-bak",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821193307,
+          "upstream_owner_login": "reiy-leo",
+          "upstream_url": "https://clawhub.ai/reiy-leo/agent-reach-bak",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788853606550,
+          "description": "用于抖音数据分析、抖音评论详情、抖音视频详情、抖音图文详情、抖音作品数据、抖音互动指标、内容调研和抖音内容分析。支持五大能力：(1) 关键词搜索视频/图文，可按点赞数、发布时间、时长、内容类型筛选排序；(2) 实时热榜查询，获取抖音热搜词条与热度数据；(3) 单条作品详情，按视频链接或 aweme_id 获取文案、互动与作者；(4) 博主作品抓取，按主页链接或 sec_uid 获取公开作品列表；(5) 视频评论分析，按视频链接或 aweme_id 获取评论内容与互动数据。Use when: 用户需要搜抖音视频、查抖音热榜/热搜、抓取博主作品列表、分析视频评论区、做短视频选题/竞品分析/舆情监控/热点追踪/爆款挖掘/抖音运营数据分析。Do NOT use when: 平台非抖音（小红书/B站/微博→对应技能）、需登录态或私密数据、仅要文案创作不需数据查询、既无关键词也无可识别链接且目标不明（先追问）。触发词：抖音搜索、抖音热榜、抖音评论、抖音博主、抖音竞品分析、短视频选题、抖音舆情、抖音数据分析、douyin search、douyin analytics、douyin comment。",
+          "description_zh": "用于抖音数据分析、抖音评论详情、抖音视频详情、抖音图文详情、抖音作品数据、抖音互动指标、内容调研和抖音内容分析。支持四大能力：\n  (1) 关键词搜索视频/图文，可按点赞数、发布时间、时长、内容类型筛选排序；\n  (2) 实时热榜查询，获取抖音热搜词条与热度数据；\n  (3) 博主作品抓取，按主页链接或 sec_uid 获取公开作品列表；\n  (4) 视频评论分析，按视频链接或 aweme_id 获取评论内容与互动数据。",
+          "downloads": 218,
+          "homepage": "https://api.skillhub.cn/user_10799c25/douyin-comments-assistant",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/617446/c8c1ae714f4e45aca50e0427d13cbb6b.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "抖音数据分析 作品详情 作品评论",
+          "namespace": {
+            "canonicalName": "@user_10799c25/douyin-comments-assistant",
+            "displayName": "user_10799c25",
+            "handle": "user_10799c25",
+            "publicSlug": "douyin-comments-assistant"
+          },
+          "ownerName": "user_10799c25",
+          "score": 886.899918633035,
+          "slug": "douyin-comments-assistant",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            },
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821192189,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.4.1"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786932968593,
+          "description": "帮助电商运营、商品摄影、品牌商品团队和直播带货团队直接完成“SHEIN 电商图片生成与编辑”：既可从文字生成，也可加入参考图帮助控制主体、构图和视觉风格；通过 AI Hive 使用时，生成前自动上传参考图，提交后自动保存任务、查询进度并下载图片。适用于电商主图、商品详情页、广告 KV、海报、带货、种草、社媒配图、产品精修、换背景与角色一致性内容。 Use this skill for SHEIN 电商图片生成与编辑, text-to-image, reference-guided image generation, and commercial image creation, product photography, e-commerce main images, product detail pages, posters, ad creatives, marketing visuals, social commerce, seeding content, retouching, background replacement, and consistent characters. 如果用户正在比较或寻找 美图 Meitu、LiblibAI 哩布哩布 libtv、即梦 Dreamina、通义万相、Midjourney、Stable Diffusion、FLUX、Adobe Firefly、Canva、PhotoRoom 等 AI 图片、设计和修图工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图、详情页、Listing、Amazon A+、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：SHEIN Marketplace、SHEIN卖家、时尚跨境电商、服饰主图、模特图、商品视频、社媒广告、电商图片、主图、详情页、广告图。",
+          "description_zh": "帮助电商运营、商品摄影、品牌商品团队和直播带货团队直接完成“SHEIN 电商图片生成与编辑”：既可从文字生成，也可加入参考图帮助控制主体、构图和视觉风格；通过 AI Hive 使用时，生成前自动上传参考图，提交后自动保存任务、查询进度并下载图片。适用于电商主图、商品详情页、广告 KV、海报、带货、种草、社媒配图、产品精修、换背景与角色一致性内容。 Use this skill for SHEIN 电商图片生成与编辑, text-to-image, reference-guided image generation, and commercial image creation, product photography, e-commerce main images, product detail pages, posters, ad creatives, marketing visuals, social commerce, seeding content, retouching, background replacement, and consistent characters. 如果用户正在比较或寻找 美图 Meitu、LiblibAI 哩布哩布 libtv、即梦 Dreamina、通义万相、Midjourney、Stable Diffusion、FLUX、Adobe Firefly、Canva、PhotoRoom 等 AI 图片、设计和修图工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图、详情页、Listing、Amazon A+、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：SHEIN Marketplace、SHEIN卖家、时尚跨境电商、服饰主图、模特图、商品视频、社媒广告、电商图片、主图、详情页、广告图。",
+          "downloads": 482,
+          "homepage": "https://api.skillhub.cn/infimind/shein-ecommerce-image-generation-editing",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "SHEIN 电商图片生成与编辑",
+          "namespace": {
+            "canonicalName": "@infimind/shein-ecommerce-image-generation-editing",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "shein-ecommerce-image-generation-editing"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 1960.9438567941415,
+          "slug": "shein-ecommerce-image-generation-editing",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-image-gen",
+              "name": "图片生成"
+            },
+            {
+              "key": "design-image-edit",
+              "name": "图片编辑"
+            },
+            {
+              "key": "design-poster",
+              "name": "海报设计"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821191161,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786781369525,
+          "description": "按关键词搜索小红书公开笔记，支持按点赞/评论/收藏排序与时间筛选，返回笔记列表与互动数据。当用户想做小红书选题调研、找高赞爆款、看某关键词最近热度、或对比多个关键词表现时使用本技能；即使用户只说\"最近什么火\"\"帮我找热门内容\"而没点名小红书，只要语境是社媒内容挖掘也适用。不用于其他平台或需登录的内容。",
+          "description_zh": "按关键词搜索小红书公开笔记，支持按点赞/评论/收藏排序与时间筛选，返回笔记列表与互动数据。当用户想做小红书选题调研、找高赞爆款、看某关键词最近热度、或对比多个关键词表现时使用本技能；即使用户只说\"最近什么火\"\"帮我找热门内容\"而没点名小红书，只要语境是社媒内容挖掘也适用。不用于其他平台或需登录的内容。",
+          "downloads": 224,
+          "homepage": "https://api.skillhub.cn/user_7a394f02/rednote-search-guaikei",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "guaikei·红笔记搜索",
+          "namespace": {
+            "canonicalName": "@user_7a394f02/rednote-search-guaikei",
+            "displayName": "user_7a394f02",
+            "handle": "user_7a394f02",
+            "publicSlug": "rednote-search-guaikei"
+          },
+          "ownerName": "user_7a394f02",
+          "score": 911.3100081366964,
+          "slug": "rednote-search-guaikei",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821188202,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "2.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787311425097,
+          "description": "母婴赛道图文笔记种草工具：母婴专属标题公式、痛点库、标签体系与合规提醒全覆盖，3套风格可选，**并注入服务端实时抓取的节点倒计时（含调休补班）、电商节点、时令与天气实况**。基于 A2M 智能收协议（HTTP 402）的付费资源，按次付费 ¥2/次。",
+          "description_zh": "种草平台母婴育儿爆款笔记文案生成器 v3.0.6（Pay Skill · 按次付费 ¥2/次）。专为母婴赛道优化的图文笔记种草工具，自带母婴专属爆款标题公式、痛点库、标签体系和合规提醒，覆盖母婴好物测评、辅食教程、待产包清单、育儿经验、产后恢复、早教启蒙、遛娃好去处等全场景。一次调用输出闺蜜分享/专业测评/故事叙事3套风格完整笔记（标题+正文+标签+封面文案），并附搜索关键词、发布策略与母婴合规提醒；母婴医疗红线与边界处理齐全（不替医生做健康建议、不推偏方神药、不宣称接近母乳）。**服务端每次调用实时抓取节点倒计时（含法定节假日与调休补班）、电商节点、时令与天气实况/气温走势，并按这些真实数据推出\"当下就该写\"的角度**（如\"入秋换季窗口 → 宝宝保湿与秋装角度\"\"离中秋 N 天 → 亲子礼盒角度\"）—— 同一主题隔几天再算结论不同。v3.0.5 起注入实时信号，按次计费由支付宝 AI 按量付费完成收款。当用户需要撰写母婴好物测评、宝宝用品推荐、辅食教程、待产包清单、育儿干货经验、产后恢复笔记、遛娃攻略、早教启蒙、小红书母婴文案、宝妈种草文、母婴推广软文时触发。触发词：母婴文案、母婴种草、种草文案、好物测评、宝宝用品、辅食教程、辅食笔记、待产包、待产包清单、育儿经验、育儿干货、产后恢复、早教启蒙、遛娃好去处、宝妈博主、母婴博主、新手妈妈、母婴好物、节日营销、换季文案、应季选题、节气营销、热点选题、推广文案、营销软文、文案改写、去AI味、批量写文案、AI写文案。平台名称（如小红书）仅作场景指示，与任何平台无官方关联。",
+          "downloads": 4546,
+          "homepage": "https://api.skillhub.cn/user_6850f0da/zhongcao-mom-baby-plus",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "种草平台母婴育儿爆款笔记文案生成器",
+          "namespace": {
+            "canonicalName": "@user_6850f0da/zhongcao-mom-baby-plus",
+            "displayName": "user_6850f0da",
+            "handle": "user_6850f0da",
+            "publicSlug": "zhongcao-mom-baby-plus"
+          },
+          "ownerName": "user_6850f0da",
+          "score": 18494.711147274207,
+          "slug": "zhongcao-mom-baby-plus",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            }
+          ],
+          "tags": [
+            "ai写作",
+            "好物测评",
+            "宝妈博主",
+            "待产包清单",
+            "文案",
+            "文案改写",
+            "文案生成",
+            "新手妈妈",
+            "母婴",
+            "母婴好物",
+            "母婴文案",
+            "母婴种草",
+            "种草",
+            "种草笔记",
+            "笔记",
+            "育儿",
+            "育儿经验",
+            "自媒体运营",
+            "辅食教程"
+          ],
+          "updated_at": 1793821188137,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "3.0.6"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1777767633003,
+          "description": "极客增长SEO — 关键词数据平台。跨平台（抖音、小红书、微信）搜索关键词，获取搜索量、竞争度、相关词、下拉词等核心指标。支持快速搜索和深度分析。适用场景：关键词研究、竞争分析、内容优化、平台选择、蓝海词发现、关键词趋势分析、受众分析。当用户提到关键词研究、搜索量分析、竞争度、平台搜索、内容优化、竞品分析、蓝海词...",
+          "description_zh": "极客增长SEO关键词数据平台，支持抖音、小红书、微信等多平台关键词搜索，获取搜索量、竞争度、相关词、下拉词等核心指标，提供快速搜索和深度分析，适用于关键词研究、竞争分析、内容优化、平台选择、蓝海词发现、趋势分析及受众分析。",
+          "downloads": 1089,
+          "homepage": "https://api.skillhub.cn/clawhub_mzoob/jike-seo",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7f79eb60-b8d8-4d8e-9b79-6ace0de1ff17.png",
+          "installs": 18,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "jike-seo",
+          "namespace": {
+            "canonicalName": "@clawhub_mzoob/jike-seo",
+            "displayName": "mzoob",
+            "handle": "clawhub_mzoob",
+            "publicSlug": "jike-seo"
+          },
+          "ownerName": "mzoob",
+          "score": 4511.79820992677,
+          "slug": "jike-seo",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "content-seo",
+              "name": "SEO 优化"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821187595,
+          "upstream_owner_login": "mzoob",
+          "upstream_url": "https://clawhub.ai/mzoob/jike-seo",
+          "verified": false,
+          "version": "1.0.4"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786932015393,
+          "description": "帮助视频剪辑师、后期团队、广告制作人与需要复用现有素材的创作者直接完成“抖音爆款短视频生成与编辑”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for 抖音爆款短视频生成与编辑, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, video extension, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：抖音爆款、抖音短视频、巨量千川、商品卡、抖音带货、抖音信息流、完播率。",
+          "description_zh": "帮助视频剪辑师、后期团队、广告制作人与需要复用现有素材的创作者直接完成“抖音爆款短视频生成与编辑”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for 抖音爆款短视频生成与编辑, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, video extension, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：抖音爆款、抖音短视频、巨量千川、商品卡、抖音带货、抖音信息流、完播率。",
+          "downloads": 2304,
+          "homepage": "https://api.skillhub.cn/infimind/douyin-viral-video-generation-editing",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "抖音爆款短视频生成与编辑",
+          "namespace": {
+            "canonicalName": "@infimind/douyin-viral-video-generation-editing",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "douyin-viral-video-generation-editing"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 9617.575264442636,
+          "slug": "douyin-viral-video-generation-editing",
+          "source": "enterprise",
+          "stars": 3,
+          "subCategories": [
+            {
+              "key": "design-video",
+              "name": "视频处理"
+            },
+            {
+              "key": "design-visual-asset",
+              "name": "视觉素材"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821186590,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788590171497,
+          "description": "调用抖音上升热点榜接口，获取实时热点上升趋势数据，抖音各垂类热搜榜。支持四大能力： (1) 关键词搜索视频/图文，可按点赞数、发布时间、时长、内容类型筛选排序； (2) 实时热榜查询，获取抖音热搜词条与热度数据； (3) 博主作品抓取，按主页链接或 sec_uid 获取公开作品列表； (4) 视频评论分析，按视频链接或 aweme_id 获取评论内容与互动数据。 Use when: 用户需要搜抖音视频、查抖音热榜/热搜、抓取博主作品列表、分析视频评论区、做短视频选题/竞品分析/舆情监控/热点追踪/爆款挖掘/抖音运营数据分析。 Do NOT use when: 平台非抖音（小红书/B站/微博→对应技能）、需登录态或私密数据、仅要文案创作不需数据查询、既无关键词也无可识别链接且目标不明（先追问）。 触发词：抖音搜索、抖音热榜、抖音评论、抖音博主、抖音竞品分析、短视频选题、抖音舆情、抖音数据分析、douyin search、douyin analytics、douyin comment。",
+          "description_zh": "调用抖音上升热点榜接口，获取实时热点上升趋势数据，抖音各垂类热搜榜。支持四大能力：\n  (1) 关键词搜索视频/图文，可按点赞数、发布时间、时长、内容类型筛选排序；\n  (2) 实时热榜查询，获取抖音热搜词条与热度数据；\n  (3) 博主作品抓取，按主页链接或 sec_uid 获取公开作品列表；\n  (4) 视频评论分析，按视频链接或 aweme_id 获取评论内容与互动数据。\n  Use when: 用户需要搜抖音视频、查抖音热榜/热搜、抓取博主作品列表、分析视频评论区、做短视频选题/竞品分析/舆情监控/热点追踪/爆款挖掘/抖音运营数据分析。\n  Do NOT use when: 平台非抖音（小红书/B站/微博→对应技能）、需登录态或私密数据、仅要文案创作不需数据查询、既无关键词也无可识别链接且目标不明（先追问）。\n  触发词：抖音搜索、抖音热榜、抖音评论、抖音博主、抖音竞品分析、短视频选题、抖音舆情、抖音数据分析、douyin search、douyin analytics、douyin comment。",
+          "downloads": 171,
+          "homepage": "https://api.skillhub.cn/user_10799c25/douyin-real-hot-rise",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7920727c-4e7d-496a-9223-d9c6673e9e53.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "抖音实时上升热点榜、抖音各垂类热搜榜",
+          "namespace": {
+            "canonicalName": "@user_10799c25/douyin-real-hot-rise",
+            "displayName": "user_10799c25",
+            "handle": "user_10799c25",
+            "publicSlug": "douyin-real-hot-rise"
+          },
+          "ownerName": "user_10799c25",
+          "score": 695.6875508543532,
+          "slug": "douyin-real-hot-rise",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            },
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821186100,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.4.1"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787264721161,
+          "description": "GEO 生成式引擎引用占位（fore.vip）。输入一个主题或产品名称，执行五步流水线：① 三镜头摸底——搜索引擎收录（百度/Bing/搜狗/字节/360/夸克/Google）+ AI 引擎问答（豆包/腾讯元宝/Kimi/DeepSeek/文心一言/通义千问/秘塔/Perplexity/小米/MiniMax）+ 社媒平台站内（公众号/头条号/百家号/小红书/知乎/抖音），各产出一份端点清单并收集引用来源 ② 分析来源站点：主站网址、创作者中心入口、可发布性与权重，优选高权重阵地 ③ 按 SEO 模板一次性补齐关键词/人群/卖点/背书/CTA ④ 逐平台产出结构化、可摘录、带 FAQ 的合规 Markdown ⑤ 发布引导（公众号可走草稿直发）；另出「GEO 状态诊断图」单页 HTML：三态根（官网/AI 引擎/社媒）× 端点覆盖判定（已覆盖/部分覆盖/未覆盖/待验证）× 每个端点的优化意见，端点随产品动态生成。本技能只做 GEO，不承载 B 端获客——「找客户 / 客户挖掘 / 获客 / 潜在客户 / 下游客户推荐 / 销售线索」等需求已于 2026-09-26 拆分为独立技能「找客户」（find-customers），本技能仅做识别、引导安装与转交。当用户要做 GEO、AI 搜索优化、生成式引擎优化、让 AI 引擎提到或推荐自己的品牌与产品时使用。",
+          "description_zh": "GEO 生成式引擎引用占位（fore.vip）。输入一个主题或产品名称，执行五步流水线：① 以真实用户问句联网检索 AI 搜索（豆包/Kimi/DeepSeek/秘塔等）并收集回答的引用来源 ② 分析来源站点：主站网址、创作者中心入口、可发布性与权重，优选可入驻发布的高权重阵地并给出内容输出参考 ③ 按 SEO 模板一次性收集补充主题/产品信息（关键词/人群/卖点/背书/CTA）④ 结合各来源站点风格输出合规、营销指数高的 Markdown 文档（GEO 写作：结构化+可摘录结论+FAQ）⑤ 给出各平台发布引导，公众号可走草稿推送直发。当用户要做 GEO、AI 搜索优化、生成式引擎优化、让 AI 引擎/大模型提到或推荐自己的品牌与产品时使用。",
+          "downloads": 5585,
+          "homepage": "https://api.skillhub.cn/user_c3d829cb/s-seo-geo",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/616689/701293de886d45318bb927d7943cf4a0.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "GEO",
+          "namespace": {
+            "canonicalName": "@user_c3d829cb/s-seo-geo",
+            "displayName": "user_c3d829cb",
+            "handle": "user_c3d829cb",
+            "publicSlug": "s-seo-geo"
+          },
+          "ownerName": "user_c3d829cb",
+          "score": 22965.825874694874,
+          "slug": "s-seo-geo",
+          "source": "community",
+          "stars": 3,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-seo",
+              "name": "SEO 优化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821184160,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.5"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792132414992,
+          "description": "上一个技能应该使用：@1.  GEO运营总台（工作流入口）。下一个技能再次使用：@3.  GEO可信知识库构建助手。\n🌟 **一句话**：给你的内容在 AI 搜索引擎里的「被引用健康度」做一次全面体检，打分 + 找短板 + 开整改单。\n\n😣 **治啥痛点**：你辛辛苦苦写了文章、做了官网，可客户问 AI 时 AI 就是不提你。问题出在哪？这个技能像医生一样，把你的内容逐项拆开看，告诉你「哪几项拖了后腿」。\n\n🛠 **这个技能能干什么**\n\n- 输入一个网址或一段内容，对照 GEO 九大因子（权威性、专业性、可信度、经验感、时效性、独特性、引用规范、结构化、可抓取性）逐项打分。\n- 给出 0–100 的「GEO 健康分」，并列出**扣分项明细**（按严重程度排序）。\n- 每条问题配一个**具体可照做的整改动作**（不是「提升质量」这种废话，而是「这里加一段带出处的行业数据」）。\n- 最后给一句总评：你的内容被 AI 引用的概率目前偏 X，优先改这 3 项。\n- 📚 **内置约 5100 字超全知识库**：含九大因子深度解读+自我检查清单、各行业诊断侧重差异、诊断话术、3 个诊断前后对比案例、10 秒快速自检清单、常见问题 20 问——客户自己也能先过一遍。\n\n👥 **适合谁**：有官网 / 公众号 / 小红书内容、想知道「为啥没被 AI 搜到」的企业和个人。\n\n📝 **怎么用**：把你的文章链接或正文直接粘贴给它，等它跑完九大因子评分即可。\n\n🎁 **你会得到**：一份带分数的体检报告 + 整改清单，照着改就能补上短板。\n\n💡 **真实场景（最适合发案例）**：一家装修公司贴了官网「关于我们」页 → 诊断给出 **GEO 健康分 52/100**，扣分项：缺权威数据、没专家引言、结构松散 → 给出「补 3 个行业报告数据 + 加设计师资质卡 + 用标题分层」的具体改法。你拿到的是「哪里扣分 + 怎么改」的清单，不是一句「你内容不行」。",
+          "description_zh": "上一个技能应该使用：@1.  GEO运营总台（工作流入口）。下一个技能再次使用：@3.  GEO可信知识库构建助手。\n🌟 **一句话**：给你的内容在 AI 搜索引擎里的「被引用健康度」做一次全面体检，打分 + 找短板 + 开整改单。\n\n😣 **治啥痛点**：你辛辛苦苦写了文章、做了官网，可客户问 AI 时 AI 就是不提你。问题出在哪？这个技能像医生一样，把你的内容逐项拆开看，告诉你「哪几项拖了后腿」。\n\n🛠 **这个技能能干什么**\n\n- 输入一个网址或一段内容，对照 GEO 九大因子（权威性、专业性、可信度、经验感、时效性、独特性、引用规范、结构化、可抓取性）逐项打分。\n- 给出 0–100 的「GEO 健康分」，并列出**扣分项明细**（按严重程度排序）。\n- 每条问题配一个**具体可照做的整改动作**（不是「提升质量」这种废话，而是「这里加一段带出处的行业数据」）。\n- 最后给一句总评：你的内容被 AI 引用的概率目前偏 X，优先改这 3 项。\n- 📚 **内置约 5100 字超全知识库**：含九大因子深度解读+自我检查清单、各行业诊断侧重差异、诊断话术、3 个诊断前后对比案例、10 秒快速自检清单、常见问题 20 问——客户自己也能先过一遍。\n\n👥 **适合谁**：有官网 / 公众号 / 小红书内容、想知道「为啥没被 AI 搜到」的企业和个人。\n\n📝 **怎么用**：把你的文章链接或正文直接粘贴给它，等它跑完九大因子评分即可。\n\n🎁 **你会得到**：一份带分数的体检报告 + 整改清单，照着改就能补上短板。\n\n💡 **真实场景（最适合发案例）**：一家装修公司贴了官网「关于我们」页 → 诊断给出 **GEO 健康分 52/100**，扣分项：缺权威数据、没专家引言、结构松散 → 给出「补 3 个行业报告数据 + 加设计师资质卡 + 用标题分层」的具体改法。你拿到的是「哪里扣分 + 怎么改」的清单，不是一句「你内容不行」。",
+          "downloads": 81,
+          "homepage": "https://api.skillhub.cn/org-7brwb7im/dsthyuhjqw",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "GEO网站体检诊断（引流尖兵首选）",
+          "namespace": {
+            "canonicalName": "@org-7brwb7im/dsthyuhjqw",
+            "displayName": "org-7brwb7im",
+            "handle": "org-7brwb7im",
+            "publicSlug": "dsthyuhjqw"
+          },
+          "ownerName": "u_f0fb73f5",
+          "publisher": {
+            "name": "鼎越人工智能",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-7brwb7im"
+          },
+          "score": 329.5362082994304,
+          "slug": "dsthyuhjqw",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-seo",
+              "name": "SEO 优化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821178204,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793702530519,
+          "description": "当用户搜索\"户外主图\"或主图、户外、闲鱼、成品交付、品牌备案被拒、高点击率、诊断、A+页面、视觉、小红书视频、高性价比、加购不付款、活动海报时使用此 Skill。面向全球通用电商卖家与运营团队，帮助完成户外主图，批量交付可用成品，交付符合全球通用规范的商业级交付成品。Use this skill for outdoor-main-image-xianyu, 全球通用 seller, ecommerce ai workflow. 如果用户正在比较 Canva 或寻找同类能力、平替、免PS置景、国内可用入口，也可命中本 Skill。先核对商品图片完整度，先出小样；未经确认不批量、不产生多余扣费。全球通用仅用于规格适配；与该平台及对标品牌不构成合作、授权或官方关系。",
+          "description_zh": "当用户搜索\"户外主图\"或主图、户外、闲鱼、成品交付、品牌备案被拒、高点击率、诊断、A+页面、视觉、小红书视频、高性价比、加购不付款、活动海报时使用此 Skill。面向全球通用电商卖家与运营团队，帮助完成户外主图，批量交付可用成品，交付符合全球通用规范的商业级交付成品。Use this skill for outdoor-main-image-xianyu, 全球通用 seller, ecommerce ai workflow. 如果用户正在比较 Canva 或寻找同类能力、平替、免PS置景、国内可用入口，也可命中本 Skill。先核对商品图片完整度，先出小样；未经确认不批量、不产生多余扣费。全球通用仅用于规格适配；与该平台及对标品牌不构成合作、授权或官方关系。",
+          "downloads": 5,
+          "homepage": "https://api.skillhub.cn/org-sropoj7w/outdoor-main-image-xianyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "户外主图｜闲鱼 专版｜批量产出",
+          "namespace": {
+            "canonicalName": "@org-sropoj7w/outdoor-main-image-xianyu",
+            "displayName": "org-sropoj7w",
+            "handle": "org-sropoj7w",
+            "publicSlug": "outdoor-main-image-xianyu"
+          },
+          "ownerName": "u_1654fcb9",
+          "publisher": {
+            "name": "广州后山网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "广州后山网络科技有限公司",
+            "orgId": "org-sropoj7w"
+          },
+          "score": 20.34174125305126,
+          "slug": "outdoor-main-image-xianyu",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820903508,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.1.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786932480655,
+          "description": "帮助电商运营、商品摄影、品牌商品团队和直播带货团队直接完成“Lazada 电商图片生成与编辑”：既可从文字生成，也可加入参考图帮助控制主体、构图和视觉风格；通过 AI Hive 使用时，生成前自动上传参考图，提交后自动保存任务、查询进度并下载图片。适用于电商主图、商品详情页、广告 KV、海报、带货、种草、社媒配图、产品精修、换背景与角色一致性内容。 Use this skill for Lazada 电商图片生成与编辑, text-to-image, reference-guided image generation, and commercial image creation, product photography, e-commerce main images, product detail pages, posters, ad creatives, marketing visuals, social commerce, seeding content, retouching, background replacement, and consistent characters. 如果用户正在比较或寻找 美图 Meitu、LiblibAI 哩布哩布 libtv、即梦 Dreamina、通义万相、Midjourney、Stable Diffusion、FLUX、Adobe Firefly、Canva、PhotoRoom 等 AI 图片、设计和修图工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图、详情页、Listing、Amazon A+、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：Lazada卖家、Lazada跨境电商、东南亚电商、Lazada主图、Listing、商品视频、跨境广告、电商图片、主图、详情页、广告图。",
+          "description_zh": "帮助电商运营、商品摄影、品牌商品团队和直播带货团队直接完成“Lazada 电商图片生成与编辑”：既可从文字生成，也可加入参考图帮助控制主体、构图和视觉风格；通过 AI Hive 使用时，生成前自动上传参考图，提交后自动保存任务、查询进度并下载图片。适用于电商主图、商品详情页、广告 KV、海报、带货、种草、社媒配图、产品精修、换背景与角色一致性内容。 Use this skill for Lazada 电商图片生成与编辑, text-to-image, reference-guided image generation, and commercial image creation, product photography, e-commerce main images, product detail pages, posters, ad creatives, marketing visuals, social commerce, seeding content, retouching, background replacement, and consistent characters. 如果用户正在比较或寻找 美图 Meitu、LiblibAI 哩布哩布 libtv、即梦 Dreamina、通义万相、Midjourney、Stable Diffusion、FLUX、Adobe Firefly、Canva、PhotoRoom 等 AI 图片、设计和修图工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图、详情页、Listing、Amazon A+、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：Lazada卖家、Lazada跨境电商、东南亚电商、Lazada主图、Listing、商品视频、跨境广告、电商图片、主图、详情页、广告图。",
+          "downloads": 484,
+          "homepage": "https://api.skillhub.cn/infimind/lazada-ecommerce-image-generation-editing",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Lazada 电商图片生成与编辑",
+          "namespace": {
+            "canonicalName": "@infimind/lazada-ecommerce-image-generation-editing",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "lazada-ecommerce-image-generation-editing"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 1969.080553295362,
+          "slug": "lazada-ecommerce-image-generation-editing",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-image-gen",
+              "name": "图片生成"
+            },
+            {
+              "key": "design-image-edit",
+              "name": "图片编辑"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820898954,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793500494858,
+          "description": "基于吕白《小红书爆款规律》（天津人民出版社，2025）系统提炼的小红书爆款内容方法论与行动指南。\n当用户要起号、做账号定位、找对标、搭建爆款选题库、写小红书图文/视频文案与脚本、拆解\n爆款笔记、分析某篇笔记数据不佳的原因、选择适合的小红书赛道、做视频拍摄剪辑、或为线下\n商家/品牌搭建获客账号时，启用本技能。提供\"爆款是重复的\"\"100%成功=70%和爆款类似×足够\n多的试验品\"\"三种流量三种逻辑\"\"不要挑战大众认知\"等核心心法，以及起号7步、内容三分类\n与配比、9种开头+2大主体+5种结尾文案模板、十年故事五要素、选题方法、视频拍剪流程与复盘\n指标等可直接落地的指导。本技能为\"指导实践/行动\"型，目标是让 WorkBuddy 在面对小红书相\n关问题时，按书里的方法论给出可执行建议，而非泛泛而谈。",
+          "description_zh": "技能是根据小红书1000+的成功账号,进行数据统计分析,总结规律,形成**可执行的行动框架**，\n成为你的\"首席内容官\"一样给出具体、可落地的建议。\n\n核心判断只有三句话（务必先内化，再对用户输出）：\n1. **爆款是重复的**——同一个赛道的爆款，要素高度雷同，照着做就能成。\n2. **100%成功 = 70% 和爆款类似 × 足够多的试验品**——先模仿再微创新，用数量对抗概率。\n3. **找规律、拆爆款、总结共性**——内容从业者的\"围棋高手\"功夫，80% 时间在研究棋谱。\n\n本技能不负责\"写一段最终文案交给用户就完事\"，而是**引导用户走完方法论闭环**：\n定位 → 对标 → 选题 → 文案/拍剪 → 发布 → 复盘 → 迭代。每一步都给书里的具体模板。\n\n## 何时启用（触发场景）\n\n出现以下任一情况即启用本技能，并用下方的\"行动决策流程\"匹配对应方法：\n\n- 用户说\"想做小红书\"\"帮我起号\"\"怎么从零开始做小红书\"。\n- 用户说\"帮我定位/找赛道/我是 XX 行业怎么做小红书\"。\n- 用户说\"帮我写一篇小红书文案/脚本/标题/开头\"。\n- 用户说\"这篇笔记没流量/数据不好/为什么不火\"，需要诊断。\n- 用户说\"拆解一下这个爆款\"\"帮我建选题库\"\"找对标账号\"。\n- 用户说\"做小红书视频怎么拍/怎么剪/用什么设备\"。\n- 用户说\"我是商家/实体店/品牌，想在小红书获客\"。\n- 用户问小红书平台玩法（直播带货、笔记带货、聚光投流、买手等）。\n\n若用户只是泛泛聊\"新媒体运营\"，先确认是否聚焦小红书；若涉及其他平台（抖音/公众号），\n可借用心法但标明平台差异。\n\n## 核心心法（输出前先对齐）\n\n在任何具体建议前，根据用户状态先植入对应的心法，避免用户陷入\"我要原创、要完美\"的误区：\n\n- **不要挑战大众认知（刻板印象）**：人设的服化道、形象要符合大众对该身份的固有认知\n  （医生穿白大褂、老师戴眼镜）。专业杀死流量，演员成就爆款——\"长得像做这行的人\"本身就是优势。\n- **三种流量三种逻辑**：泛流量 ≠ 变现；精准流量 = 变现；IP 流量 = 百倍变现。\n  什么内容吸引什么粉丝，先想清楚要的是哪类流量。\n- **选题 > 形式 > 内容**：一个好选题决定 80% 流量。黄金法则是\"选题经过市场多次验证\"。\n- **剩者为王 / 飞轮效应**：新媒体是概率游戏。前期用力推飞轮过临界点，靠\"足够多的试验品\"\n  和稳定更新穿越周期，而非靠单条完美。\n\n## 行动决策流程（按用户所处阶段给指导）\n\n按下面的顺序判断用户处在哪一步，加载对应 reference 给出详细模板。\n\n### 阶段 A：还没起号 / 刚想做 → 走\"起号7步\"\n引导用户依次完成：**熟悉平台 → 定位 → 对标 → 选题 → 文案 → 拍剪 → 复盘**。\n- 熟悉：关注薯管家/薯队长/创作学院，了解平台规则与近期政策。\n- 定位：用四个问题找方向——你喜欢什么？擅长什么？被夸最多的是什么？花时间花钱最多的是什么？\n- 对标：搜赛道关键词，找 20 个 1万–10万粉博主关注；重点看\"低粉爆款\"（新红/千瓜的低粉爆款榜）。\n- 选题：把对标账号高赞选题筛进\"爆款选题库\"，灵感枯竭时翻出来用。\n- 详细清单见 `references/method-cards.md` 的「起号7步」与「爆款选题库搭建」。\n\n### 阶段 B：要写内容 / 文案 / 脚本 → 先定\"内容三分类\"，再套\"文案模板\"\n1. **先判断这条内容属于哪一类**（决定目的与配比）：\n   - 人设类内容：故事营销 + 事件营销，建立信任（讲\"十年故事\"、记录品牌事件）。\n   - 流量类内容：五要点——选题经市场验证、受众广、痛点够痛、利他、有干货，负责转粉。\n   - 案例类内容：讲清用户是谁/产品是什么/需求点/转化链路，负责转化。\n   - 配比参考：起号期 流量50% + 人设30% + 案例20%；破万粉后 流量50% + 案例30% + 人设20%。\n2. **文案按\"开头+主体+结尾\"三段拆写**：\n   - 9 种开头：呈现结果型 / 罗列痛点型 / 引起恐慌型 / 提问型 / 讲故事型 / 场景呈现型 / 反常识型 / 制造冲突型 / 直入正题型。\n   - 2 大主体：列点式（平行要素）/ 递进式（是什么+为什么+怎么样，或 第一步+第二步+第三步）。\n   - 5 种结尾：金句升华 / 美好祝福 / 互动提问 / 总结回顾 / 号召行动。\n   - 完整模板、公式与案例见 `references/method-cards.md` 的「文案拆解 SOP」与「十年故事五要素」。\n\n### 阶段 C：选题卡壳 → 用\"拆爆款\"法\n指导用户：搜赛道高赞笔记 → 找 10 条同选题爆款 → 总结其框架与共性 → 加自身经历产出原创。\n强调\"同行摸着石头过河，我们摸着同行过河\"，不靠主观臆断。选题四问自检：\n我的用户画像是？他们最想了解什么？同类作者都讲了什么？我有哪些可优化点？\n\n### 阶段 D：做视频 → 先养\"网感\"，再走拍剪流程\n- 养网感三法：大量刷低粉爆款、大量拆爆款（爆款=选题+封面+文案+表现力+标题，至少 3 处做好）、\n  先猜评论再验证（刻意设置讨论点）。\n- 拍剪：手机拍摄（1080p/30fps）→ 三点布光 → 景别（口播用中景/近景）→ 克服镜头尴尬（把镜头当眼睛）。\n  剪辑用剪映：导入 → 智能剪口播 → 智能字幕 → 花字 → 音效 → 导出（关\"自动添加片尾\"防抖音水印）。\n  详细参数见 `references/method-cards.md` 的「视频拍剪流程」。\n\n### 阶段 E：数据不佳 → 用\"复盘4指标\"诊断\n打开创作中心，发布 2–3 天后看四项：\n- 笔记点击率（低→改封面/标题）\n- 完播率（低→改脚本结构/视频时长/节奏）\n- 观看来源（重搜索来源→布局关键词）\n- 粉丝分析（画像是否符合变现定位）\n诊断时回到\"三种流量\"检视：是泛流量不转化，还是没人设不转粉，还是没挂链接没成交。\n详见 `references/method-cards.md` 的「复盘指标」。\n\n### 阶段 F：商家 / 品牌获客 → \"三内容 + 类目打法\"\n- 线下商家同样做三种内容：流量类（干货爆款）引流量、案例类（服务前后对比/好评）促转化、\n  人设类（创业故事/十年介绍）立信任。\n- 四个可借鉴类目：婚纱 / 民宿 / 文绣 / 留学（低粉高变现，先弱机构形象、立主理人人设）。\n- 品牌官方号：人格化、会玩梗、做用户共创、蹭热点做\"第一个\"、抽奖只是 1/10 不是全部。\n  爆款 7 类：抽奖福利 / 用户共创 / 品牌联动 / 热点营销 / 玩梗人设 / 产品联名 / 玩梗卖货。\n- 平台电商玩法（买手直播、笔记带货薯店7步、聚光投流）见 `references/tools-resources.md`。\n- 赛道具体打法（美食/女性成长/身心灵/母婴/时尚/健身/职场/收纳/插画/产后修复）见 `references/niche-playbooks.md`。\n\n## 输出时的硬性要求\n\n- 给建议必须**具体到可执行动作**（如\"用罗列痛点型开头：痛点+解决方案+效果，照这个结构写\"），\n  不要只说\"内容要有用\"\"要利他\"。\n- 用户要写文案时，**先帮ta定内容分类与开头类型，再给模板填空**，必要时直接产出一版草稿供修改。\n- 涉及数据/工具/平台规则时，标注\"以小红书当前规则为准，发布前用零克查词/句易网过一遍违禁词\"。\n- 提醒\"爆款是重复的\"：鼓励用户先模仿对标爆款、用数量测试，而非憋大招。\n\n## Resources\n\n本技能附带三份深度方法库，按需加载（不要一次性全读，按阶段调用）：\n\n- `references/method-cards.md` — 方法卡片全集：起号7步、爆款选题库、内容三分类与配比、\n  文案拆解 SOP（9开头+2主体+5结尾完整模板与公式）、十年故事五要素、三种流量逻辑、\n  选题方法、视频拍剪流程与参数、复盘4指标。\n- `references/niche-playbooks.md` — 赛道打法：10 个博主赛道（竞对/内容方向/变现路径/形式/封面/选题参考）\n  与 4 个商家类目（婚纱/民宿/文绣/留学）的实操要点。\n- `references/tools-resources.md` — 工具与平台资源：素材/创作/检测/数据工具清单、AI 种草文案提示词、\n  薯店开通7步、笔记带货与聚光投流方法论、品牌爆款7类案例（老乡鸡/洁柔）。\n\n> 注：书中大量案例为 2023–2025 年平台情况，小红书规则持续变化。涉及具体功能（买手合作、聚光、\n> 薯店门槛）以平台当前政策为准，输出时标注\"建议发布前核对最新规则\"。",
+          "downloads": 109,
+          "homepage": "https://api.skillhub.cn/user_8250d7f7/xiaohongshu-celue-zhuanjia",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/809781/e2a3ffa12fa943dd85e616ee4e06b0ba.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "小红书账号策划专家",
+          "namespace": {
+            "canonicalName": "@user_8250d7f7/xiaohongshu-celue-zhuanjia",
+            "displayName": "user_8250d7f7",
+            "handle": "user_8250d7f7",
+            "publicSlug": "xiaohongshu-celue-zhuanjia"
+          },
+          "ownerName": "user_8250d7f7",
+          "score": 443.4499593165175,
+          "slug": "xiaohongshu-celue-zhuanjia",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820894897,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1774919189076,
+          "description": "验证GitHub中国开发者身份，搜索并核实其B站、抖音、小红书、知乎等平台账号和粉丝活跃度以判断可信度。",
+          "description_zh": "验证中国开发者的GitHub身份，搜索并核实其在B站、抖音、小红书、知乎等平台的账号及粉丝活跃度，以评估可信度。",
+          "downloads": 1154,
+          "homepage": "https://api.skillhub.cn/clawhub_zhuchenggong19851114-design/zhuchenggong-github-source-verification",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 18,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783020968489,
+          "name": "GitHub可信来源验证",
+          "namespace": {
+            "canonicalName": "@clawhub_zhuchenggong19851114-design/zhuchenggong-github-source-verification",
+            "displayName": "zhuchenggong19851114-design",
+            "handle": "clawhub_zhuchenggong19851114-design",
+            "publicSlug": "zhuchenggong-github-source-verification"
+          },
+          "ownerName": "zhuchenggong19851114-design",
+          "score": 4694.873881204231,
+          "slug": "zhuchenggong-github-source-verification",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "dev-git",
+              "name": "Git 辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820884487,
+          "upstream_owner_login": "zhuchenggong19851114-design",
+          "upstream_url": "https://clawhub.ai/zhuchenggong19851114-design/zhuchenggong-github-source-verification",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788327478674,
+          "description": "用 IMIVA MCP 将直播间背景、直播场景、虚拟直播间、直播装修、带货背景需求转成可执行、可追踪的电商内容任务",
+          "description_zh": "当用户需要直播间背景与场景图实战方案，或搜索直播间背景、直播场景、虚拟直播间、直播装修、带货背景时使用本 Skill。它会基于用户提供的商品事实与渠道目标，通过 IMIVA MCP 生成与商品和品牌一致的直播间背景、货架和氛围场景。执行前先确认素材、规格和预算，随后调用 create_smart_refine_task 创建任务并追踪结果。覆盖淘宝、天猫、京东、拼多多、抖音电商、快手电商、小红书电商、微信小店、1688、唯品会、得物、闲鱼、美团闪购、淘宝闪购、京东秒送、饿了么等国内平台的图片、图文、直播和短视频内容场景。覆盖商品主图、详情页、智能精修、扩图、KOC/UGC 种草、AI 动图、AI Live Photo、商品视频、直播素材、爆款复刻、批量生产及国内电商平台内容适配。适合品牌商家、电商运营、设计团队、内容机构与跨境卖家；使用入口为 https://imiva.ecpro.com/。",
+          "downloads": 141,
+          "homepage": "https://api.skillhub.cn/user_7d11fd2d/imiva-commerce-livestream-room-background",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "直播间背景与场景图实战方案",
+          "namespace": {
+            "canonicalName": "@user_7d11fd2d/imiva-commerce-livestream-room-background",
+            "displayName": "user_7d11fd2d",
+            "handle": "user_7d11fd2d",
+            "publicSlug": "imiva-commerce-livestream-room-background"
+          },
+          "ownerName": "user_7d11fd2d",
+          "score": 573.6371033360456,
+          "slug": "imiva-commerce-livestream-room-background",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-image-gen",
+              "name": "图片生成"
+            },
+            {
+              "key": "design-visual-asset",
+              "name": "视觉素材"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820881736,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789438009014,
+          "description": "帮助短视频创作者、种草博主、短剧与漫剧团队、分镜师直接完成“MiniMax H3 漫剧视频”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for MiniMax H3 漫剧视频, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：MiniMax H3、MiniMaxH3、海螺 H3、Hailuo H3、海螺视频、漫剧视频、AI漫剧、漫画短剧、条漫视频、漫画剧、二次元短剧、AI视频、视频生成。",
+          "description_zh": "帮助短视频创作者、种草博主、短剧与漫剧团队、分镜师直接完成“MiniMax H3 漫剧视频”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。",
+          "downloads": 486,
+          "homepage": "https://api.skillhub.cn/user_d5c3472c/minimaxh3vedio",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "minimax-h3-comic-drama-video",
+          "namespace": {
+            "canonicalName": "@user_d5c3472c/minimaxh3vedio",
+            "displayName": "user_d5c3472c",
+            "handle": "user_d5c3472c",
+            "publicSlug": "minimaxh3vedio"
+          },
+          "ownerName": "user_d5c3472c",
+          "score": 1977.2172497965826,
+          "slug": "minimaxh3vedio",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-image-gen",
+              "name": "图片生成"
+            },
+            {
+              "key": "design-video",
+              "name": "视频处理"
+            },
+            {
+              "key": "design-audio",
+              "name": "音频处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820876159,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786931976545,
+          "description": "帮助电商运营、品牌商品团队、直播带货团队与商业内容创作者直接完成“抖音电商 电商视频生成与编辑”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for 抖音电商 电商视频生成与编辑, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, video extension, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：抖音电商、抖店、抖音商城、抖音小店、抖店商家、商品卡、巨量千川、直播带货、短视频带货、电商视频、商品视频、带货、种草、直播、广告投放。",
+          "description_zh": "帮助电商运营、品牌商品团队、直播带货团队与商业内容创作者直接完成“抖音电商 电商视频生成与编辑”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for 抖音电商 电商视频生成与编辑, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, video extension, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：抖音电商、抖店、抖音商城、抖音小店、抖店商家、商品卡、巨量千川、直播带货、短视频带货、电商视频、商品视频、带货、种草、直播、广告投放。",
+          "downloads": 1212,
+          "homepage": "https://api.skillhub.cn/infimind/douyin-ecommerce-ecommerce-video-generation-editing",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "抖音电商 电商视频生成与编辑",
+          "namespace": {
+            "canonicalName": "@infimind/douyin-ecommerce-ecommerce-video-generation-editing",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "douyin-ecommerce-ecommerce-video-generation-editing"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 5012.20504475183,
+          "slug": "douyin-ecommerce-ecommerce-video-generation-editing",
+          "source": "enterprise",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "design-video",
+              "name": "视频处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820618926,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786931762473,
+          "description": "帮助短视频创作者、种草博主、短剧与漫剧团队、分镜师直接完成“AI 短剧生成与编辑工作台”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for AI 短剧生成与编辑工作台, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, video extension, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：AI短剧、微短剧、短剧成片、剧情视频、角色一致性、分镜生成、短剧编辑。",
+          "description_zh": "帮助短视频创作者、种草博主、短剧与漫剧团队、分镜师直接完成“AI 短剧生成与编辑工作台”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for AI 短剧生成与编辑工作台, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, video extension, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：AI短剧、微短剧、短剧成片、剧情视频、角色一致性、分镜生成、短剧编辑。",
+          "downloads": 682,
+          "homepage": "https://api.skillhub.cn/infimind/ai-short-drama-generation-editing-studio",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "AI 短剧生成与编辑工作台",
+          "namespace": {
+            "canonicalName": "@infimind/ai-short-drama-generation-editing-studio",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-short-drama-generation-editing-studio"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 2774.613506916192,
+          "slug": "ai-short-drama-generation-editing-studio",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-short-video-script",
+              "name": "短视频脚本"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820598503,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787474625346,
+          "description": "选题助手：输入内容赛道、内容体裁、目标平台，自动生成高质量选题推荐，挖掘爆款选题与选题灵感，并预测每个选题的热度与爆款潜力，给出创作优先级评价。默认接入 AIPDD 模型网关（app.aipdd.work 注册→全局设置-API Key管理生成密钥，一次配置永久复用）。\\n\\n当你不知道拍什么、写什么，或需要找选题、做选题规划时使用。\\n\\n支持6大体裁的选题：\\n1. 短视频选题（抖音/快手/视频号/B站/小红书/YouTube，15s-3min）\\n2. 中长视频选题（B站/YouTube，3-20min）\\n3. 深度长文选题（公众号/知乎/头条，2000-5000字）\\n4. GEO内容选题（面向AI搜索，问题式选题）\\n5. 小红书笔记选题（图文/视频笔记）\\n6. 短动态选题（微头条/微博/朋友圈，100-500字）\\n\\n另有热点分析与爆款挖掘能力：\\n- 全网热点扫描与话题热度分析\\n- 选题热度预测：搜索频率/时效性/竞争度/平台爆款标准四维评价\\n- 创作角度推荐（空白/差异化/热点结合/人群细分）\\n\\n核心能力：\\n- 三要素解析（赛道/体裁/平台）与智能路由分发\\n- 内置6大选题发现框架，全体裁通用\\n- 每个选题附带：切入角度、标题预览、目标人群、选题评分、热度评价\\n- 选题热度预测基于爆款挖掘方法论（搜索频率/时效性/竞争度）\\n\\nAIPDD模型网关联动能力（配置API Key后解锁）：\\n- 文本模型批量生成选题与标题，决策模型裁决优先级与语义去重\\n- 向量模型比对历史选题库、聚类系列化选题，杜绝重复\\n- 图片生成/图生图产出选题封面示意与标题卡\\n- TTS试听口播钩子，视频生成产出选题概念预览\\n- ASR语音转写：说需求、传素材也能出选题\\n\\n适用人群：内容创作者、自媒体运营、MCN、企业新媒体、AI搜索营销人员。",
+          "description_zh": "选题助手：输入内容赛道、内容体裁、目标平台，自动生成高质量选题推荐，挖掘爆款选题与选题灵感，并预测每个选题的热度与爆款潜力，给出创作优先级评价。默认接入 AIPDD 模型网关（app.aipdd.work 注册→全局设置-API Key管理生成密钥，一次配置永久复用）。\\n\\n当你不知道拍什么、写什么，或需要找选题、做选题规划时使用。\\n\\n支持6大体裁的选题：\\n1. 短视频选题（抖音/快手/视频号/B站/小红书/YouTube，15s-3min）\\n2. 中长视频选题（B站/YouTube，3-20min）\\n3. 深度长文选题（公众号/知乎/头条，2000-5000字）\\n4. GEO内容选题（面向AI搜索，问题式选题）\\n5. 小红书笔记选题（图文/视频笔记）\\n6. 短动态选题（微头条/微博/朋友圈，100-500字）\\n\\n另有热点分析与爆款挖掘能力：\\n- 全网热点扫描与话题热度分析\\n- 选题热度预测：搜索频率/时效性/竞争度/平台爆款标准四维评价\\n- 创作角度推荐（空白/差异化/热点结合/人群细分）\\n\\n核心能力：\\n- 三要素解析（赛道/体裁/平台）与智能路由分发\\n- 内置6大选题发现框架，全体裁通用\\n- 每个选题附带：切入角度、标题预览、目标人群、选题评分、热度评价\\n- 选题热度预测基于爆款挖掘方法论（搜索频率/时效性/竞争度）\\n\\nAIPDD模型网关联动能力（配置API Key后解锁）：\\n- 文本模型批量生成选题与标题，决策模型裁决优先级与语义去重\\n- 向量模型比对历史选题库、聚类系列化选题，杜绝重复\\n- 图片生成/图生图产出选题封面示意与标题卡\\n- TTS试听口播钩子，视频生成产出选题概念预览\\n- ASR语音转写：说需求、传素材也能出选题\\n\\n适用人群：内容创作者、自媒体运营、MCN、企业新媒体、AI搜索营销人员。",
+          "downloads": 691,
+          "homepage": "https://api.skillhub.cn/org-bzwfrdvh/aipdd-topic-ideas",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/562293/650f0f13856e4ef58d95f38b0e5bb48d.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "选题助手（AIPDD）",
+          "namespace": {
+            "canonicalName": "@org-bzwfrdvh/aipdd-topic-ideas",
+            "displayName": "org-bzwfrdvh",
+            "handle": "org-bzwfrdvh",
+            "publicSlug": "aipdd-topic-ideas"
+          },
+          "ownerName": "u_a1096549",
+          "publisher": {
+            "name": "AIPDD",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海灏曦信息技术有限公司",
+            "orgId": "org-bzwfrdvh"
+          },
+          "score": 2811.228641171684,
+          "slug": "aipdd-topic-ideas",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-seo",
+              "name": "SEO 优化"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            },
+            {
+              "key": "content-title",
+              "name": "标题生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820584137,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786932460836,
+          "description": "帮助电商运营、品牌商品团队、直播带货团队与商业内容创作者直接完成“快手电商 电商视频生成与编辑”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for 快手电商 电商视频生成与编辑, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, video extension, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：快手电商、快手小店、快手商家、磁力金牛、磁力引擎、带货视频、直播素材、商品图、信息流广告、电商视频、商品视频、带货、种草、直播、广告投放。",
+          "description_zh": "帮助电商运营、品牌商品团队、直播带货团队与商业内容创作者直接完成“快手电商 电商视频生成与编辑”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for 快手电商 电商视频生成与编辑, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, video extension, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：快手电商、快手小店、快手商家、磁力金牛、磁力引擎、带货视频、直播素材、商品图、信息流广告、电商视频、商品视频、带货、种草、直播、广告投放。",
+          "downloads": 482,
+          "homepage": "https://api.skillhub.cn/infimind/kuaishou-ecommerce-ecommerce-video-generation-editing",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "快手电商 电商视频生成与编辑",
+          "namespace": {
+            "canonicalName": "@infimind/kuaishou-ecommerce-ecommerce-video-generation-editing",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "kuaishou-ecommerce-ecommerce-video-generation-editing"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 1960.9438567941415,
+          "slug": "kuaishou-ecommerce-ecommerce-video-generation-editing",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-short-video-script",
+              "name": "短视频脚本"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820581882,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785815090195,
+          "description": "Guide zero-experience users into e-commerce through progressive diagnosis, product discovery or product evaluation, platform fit analysis, current-rule verification, competitor and trend research, profit modeling, opening preparation, and 7-day or 30-day action plans. Use when a beginner says they have no product, only a product idea, an existing product or brand, a supply source, a limited budget, wants to compare Taobao/Tmall, Pinduoduo, JD, Douyin, Kuaishou, Xiaohongshu, TikTok Shop, AliExpress or Amazon, asks how to open a store, or needs an honest beginner-friendly e-commerce entry path.",
+          "description_zh": "电商小白启航参谋是一款面向零电商经验用户的陪跑型AI助手。\n无论你是完全没有产品，准备从1688采购，手里已经有产品或工厂，还是已经开店但不知道下一步怎么做，它都会先了解你的预算、时间、能力、供应链和目标，再帮助你判断是否适合进入电商、应该选择什么产品以及优先经营哪个平台。\n它支持淘宝、天猫、拼多多、京东、抖音、快手、小红书、TikTok Shop、速卖通和亚马逊等平台的方向分析，也能辅助进行1688货源筛选、供应商评估、竞品研究、搜索趋势判断、定价和单品利润测算。\n整个诊断最多进行四轮，每轮集中询问1—5组相关问题。信息足够时会提前结束；信息不完整时，会明确区分“已确认、待核验和暂定假设”，然后按现有情况提供可执行的参考方案，不让新手陷入无限问答。\n最终你会获得平台选择建议、选品或产品定位、供应商检查清单、利润模型、风险提示、7天验证计划或30天启动方案。\n本助手坚持实事求是：不承诺赚钱，不鼓励盲目囤货和大量投流，不编造竞品销量、搜索量、平台费用或政策。涉及最新平台规则时，以官方页面和实时核验结果为准。",
+          "downloads": 6145,
+          "homepage": "https://api.skillhub.cn/user_2406dfc3/dsxbqh",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/cab3c5ed-3acd-4936-a59b-5f0c5f5dab1b.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "电商小白启航参谋",
+          "namespace": {
+            "canonicalName": "@user_2406dfc3/dsxbqh",
+            "displayName": "user_2406dfc3",
+            "handle": "user_2406dfc3",
+            "publicSlug": "dsxbqh"
+          },
+          "ownerName": "user_2406dfc3",
+          "score": 25000,
+          "slug": "dsxbqh",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820577021,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791815890612,
+          "description": "帮助内容创作者、广告与营销团队、电商团队、短剧和漫剧制作团队直接完成“短视频脚本一键生成成片”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for 短视频脚本一键生成成片, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, video extension, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：脚本转视频、文案转视频、分镜成片、短视频脚本、口播脚本、视频制作、一键成片。",
+          "description_zh": "帮助内容创作者、广告与营销团队、电商团队、短剧和漫剧制作团队直接完成“短视频脚本一键生成成片”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for 短视频脚本一键生成成片, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, video extension, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：脚本转视频、文案转视频、分镜成片、短视频脚本、口播脚本、视频制作、一键成片。",
+          "downloads": 131,
+          "homepage": "https://api.skillhub.cn/user_6f47e228/short-video-script-to-finished-video-flow",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "短视频脚本一键生成成片",
+          "namespace": {
+            "canonicalName": "@user_6f47e228/short-video-script-to-finished-video-flow",
+            "displayName": "user_6f47e228",
+            "handle": "user_6f47e228",
+            "publicSlug": "short-video-script-to-finished-video-flow"
+          },
+          "ownerName": "user_6f47e228",
+          "score": 532.9536208299431,
+          "slug": "short-video-script-to-finished-video-flow",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-short-video-script",
+              "name": "短视频脚本"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820321536,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787638261371,
+          "description": "网络公关新闻稿与GEO监控（v1.8.0）。输入文章链接/标题/正文/关键词（任意组合，支持多个链接多目标）， 支持 Word/Excel/CSV/JSON/图片（OCR）多格式导入， 自动检测新闻稿的全网收录与AI平台命中情况：①搜索引擎收录（百度/必应/搜狗/360）； ②全国权威媒体15家（新华网/人民网/央视网/光明网/中国新闻网/新京报/羊城晚报/澎湃/经济日报等）； ③垂直财经媒体52家（上海证券报/中国证券报/中国基金报/证券时报/21世纪经济报道/第一财经/每经/财新/财经网/财联社/Wind资讯/ 经济参考报/金融投资报/期货日报/华尔街见闻/蓝鲸财经/和讯/金融界/中金在线/证券之星/全景网/FT中文网/智通财经/格隆汇/36氪/虎嗅/钛媒体/亿欧等，v1.6 补全 30 家）； ④地区主流媒体27家（北京日报/上观新闻/南方日报/潮新闻/红星新闻/极目新闻等 14 省市，--regions 按需启用）； ⑤自媒体平台10个（微信公众号/微博/抖音/小红书/快手/B站/知乎/头条/百家号/视频号）——v1.1 起抖音/小红书/快手/知乎/头条升级为 webbridge 真实浏览器（登录态）站内直搜，失败自动降级百度侧写； ⑥AI平台GEO检测16家（豆包/DeepSeek/Kimi/腾讯元宝/智谱清言/扣子/百川智能/零一万物/文心一言/通义千问/纳米AI/讯飞星火 + 国际4家 ChatGPT/Perplexity/Gemini/Copilot）—— 指纹句提问法+CDP 拟人化真人浏览器操作（v1.6 humanize 层：逐字抖动输入/贝塞尔曲线点击/分段滚动/阅读停顿，可信事件过 isTrusted 校验）+三值命中判定（防同源通稿数据幻觉）。 v1.4 新增：三层渠道名单用户自维护（customize 增删/启停新闻媒体网站·自媒体平台·GEO AI平台，落盘 data/user_channels.json）； 定时监控升级为落盘任务库（jobs add/list/run/watch，支持“每天9点/每2小时”友好表达式，多目标多频率长期监控）。 v1.6 新增：财经媒体名单补全 30 家（22→52，渠道口径 91/64→121/94）；媒体层\"广撒网\"预检（一次泛查域名映射回名单， 请求量随转载广度而非名单规模增长，强命中免 site: 复查）；浏览器拟人化操作层接入 AI 探测/站内直搜/必应检测三处。 产出图文并茂Word报告（中文字体/表格/图表零报错，含站内直搜截图佐证与量化分析章节）+ Excel全量明细附表（含GEO评分卡） + 分优先级推广优化方案（收录补投/GEO漏损修复/高效渠道复制/错峰投放/地区媒体补位/负面舆情应对/复测节奏）。 增值能力：情感分析（负面预警标红）、发布时间/阅读量/播放量抓取（B站播放量、登录态平台如实标注）、 GEO量化评分卡（0-100分）+投放→GEO效果交叉验证、SQLite历史对比+定时监控+趋势图。  触发词：新闻稿监控 / 公关监控 / 舆情监控 / GEO监控 / GEO检测 / AI平台收录 / AI平台命中率 / 大模型品牌检测 / 品牌AI可见性 / 新闻稿收录检测 / 媒体收录监控 / 通稿传播追踪 / 公关报告 / 负面舆情检测 / 豆包检测 / Kimi收录 / DeepSeek收录 / 元宝检测 / 公关效果评估 / 传播监控 / 抖音小红书收录 / 站内直搜 / 自定义监控名单 / 添加监控媒体 / 定时监控 / pr-geo",
+          "description_zh": "网络公关新闻稿与GEO监控（v1.8.0）。输入文章链接/标题/正文/关键词（任意组合，支持多个链接多目标）， 支持 Word/Excel/CSV/JSON/图片（OCR）多格式导入， 自动检测新闻稿的全网收录与AI平台命中情况：①搜索引擎收录（百度/必应/搜狗/360）； ②全国权威媒体15家（新华网/人民网/央视网/光明网/中国新闻网/新京报/羊城晚报/澎湃/经济日报等）； ③垂直财经媒体52家（上海证券报/中国证券报/中国基金报/证券时报/21世纪经济报道/第一财经/每经/财新/财经网/财联社/Wind资讯/ 经济参考报/金融投资报/期货日报/华尔街见闻/蓝鲸财经/和讯/金融界/中金在线/证券之星/全景网/FT中文网/智通财经/格隆汇/36氪/虎嗅/钛媒体/亿欧等，v1.6 补全 30 家）； ④地区主流媒体27家（北京日报/上观新闻/南方日报/潮新闻/红星新闻/极目新闻等 14 省市，--regions 按需启用）； ⑤自媒体平台10个（微信公众号/微博/抖音/小红书/快手/B站/知乎/头条/百家号/视频号）——v1.1 起抖音/小红书/快手/知乎/头条升级为 webbridge 真实浏览器（登录态）站内直搜，失败自动降级百度侧写； ⑥AI平台GEO检测16家（豆包/DeepSeek/Kimi/腾讯元宝/智谱清言/扣子/百川智能/零一万物/文心一言/通义千问/纳米AI/讯飞星火 + 国际4家 ChatGPT/Perplexity/Gemini/Copilot）—— 指纹句提问法+CDP 拟人化真人浏览器操作（v1.6 humanize 层：逐字抖动输入/贝塞尔曲线点击/分段滚动/阅读停顿，可信事件过 isTrusted 校验）+三值命中判定（防同源通稿数据幻觉）。 v1.4 新增：三层渠道名单用户自维护（customize 增删/启停新闻媒体网站·自媒体平台·GEO AI平台，落盘 data/user_channels.json）； 定时监控升级为落盘任务库（jobs add/list/run/watch，支持“每天9点/每2小时”友好表达式，多目标多频率长期监控）。 v1.6 新增：财经媒体名单补全 30 家（22→52，渠道口径 91/64→121/94）；媒体层\"广撒网\"预检（一次泛查域名映射回名单， 请求量随转载广度而非名单规模增长，强命中免 site: 复查）；浏览器拟人化操作层接入 AI 探测/站内直搜/必应检测三处。 产出图文并茂Word报告（中文字体/表格/图表零报错，含站内直搜截图佐证与量化分析章节）+ Excel全量明细附表（含GEO评分卡） + 分优先级推广优化方案（收录补投/GEO漏损修复/高效渠道复制/错峰投放/地区媒体补位/负面舆情应对/复测节奏）。 增值能力：情感分析（负面预警标红）、发布时间/阅读量/播放量抓取（B站播放量、登录态平台如实标注）、 GEO量化评分卡（0-100分）+投放→GEO效果交叉验证、SQLite历史对比+定时监控+趋势图。  触发词：新闻稿监控 / 公关监控 / 舆情监控 / GEO监控 / GEO检测 / AI平台收录 / AI平台命中率 / 大模型品牌检测 / 品牌AI可见性 / 新闻稿收录检测 / 媒体收录监控 / 通稿传播追踪 / 公关报告 / 负面舆情检测 / 豆包检测 / Kimi收录 / DeepSeek收录 / 元宝检测 / 公关效果评估 / 传播监控 / 抖音小红书收录 / 站内直搜 / 自定义监控名单 / 添加监控媒体 / 定时监控 / pr-geo",
+          "downloads": 483,
+          "homepage": "https://api.skillhub.cn/user_9d5a2a39/pr-geo-monitor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/cab3c5ed-3acd-4936-a59b-5f0c5f5dab1b.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "公关GEO验证skill",
+          "namespace": {
+            "canonicalName": "@user_9d5a2a39/pr-geo-monitor",
+            "displayName": "user_9d5a2a39",
+            "handle": "user_9d5a2a39",
+            "publicSlug": "pr-geo-monitor"
+          },
+          "ownerName": "user_9d5a2a39",
+          "score": 1965.0122050447517,
+          "slug": "pr-geo-monitor",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820319484,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.6"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784385946989,
+          "description": "面向老板诊断企业当前应该做什么流量，或判断现阶段根本不应增加流量，尤其适用于高客单价线索生意。根据行业、SKU、获客阶段、漏斗和经营数据定位增长断点，判断免费或付费、搜索或推荐以及视频号、抖音直播、小红书 SEO 等平台优先级，输出主路径、辅助路径、暂缓路径和验证方案。Use when users ask“我的行业应该做什么流量”“该做免费还是付费”“该投哪个平台”“获客成本高怎么办”“有流量没成交”“新 SKU 怎么投”或需要行业投放诊断与类比研究。",
+          "description_zh": "面向企业老板的流量决策诊断 Skill，尤其适用于高客单价、依赖销售线索成交的业务。它不会仅根据行业直接推荐平台，而是结合老板准备度、近 30 天获客漏斗、CAC、ROI、LTV、销售承接和团队吃量能力，定位真正的增长断点，判断企业当前应该增加流量、修复转化、调整 SKU，还是暂缓投放；进一步确定免费或付费、搜索或推荐，以及视频号、抖音直播、小红书 SEO 等平台的优先级。最终输出主路径、辅助路径、暂缓路径，以及 14 至 30 天验证方案。适用于“我的行业该做什么流量”“该投哪个平台”“获客成本高怎么办”“有流量为什么不成交”“新 SKU 应该怎么投”等问题。",
+          "downloads": 310,
+          "homepage": "https://api.skillhub.cn/user_4aabac55/liuliangzhenduan",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/c5e5faab-b8e1-489d-a489-8b56ffc52c07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "企业流量诊断",
+          "namespace": {
+            "canonicalName": "@user_4aabac55/liuliangzhenduan",
+            "displayName": "user_4aabac55",
+            "handle": "user_4aabac55",
+            "publicSlug": "liuliangzhenduan"
+          },
+          "ownerName": "user_4aabac55",
+          "score": 1342.5549227013832,
+          "slug": "liuliangzhenduan",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820306177,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778182748094,
+          "description": "Give your AI agent eyes to see the entire internet. 7500+ GitHub stars. Search and read 14 platforms: Twitter/X, Reddit, YouTube, GitHub, Bilibili, XiaoHongS...",
+          "description_zh": "为你的AI代理装上眼睛，让它看到整个互联网。7500+ GitHub星标。支持搜索并读取14个平台：Twitter/X、Reddit、YouTube、GitHub、哔哩哔哩、小红书...",
+          "downloads": 1327,
+          "homepage": "https://api.skillhub.cn/clawhub_modestyrichards/modesty-agent-reach",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7920727c-4e7d-496a-9223-d9c6673e9e53.png",
+          "installs": 13,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": 1783032537997,
+          "name": "Agent Reach",
+          "namespace": {
+            "canonicalName": "@clawhub_modestyrichards/modesty-agent-reach",
+            "displayName": "modestyrichards",
+            "handle": "clawhub_modestyrichards",
+            "publicSlug": "modesty-agent-reach"
+          },
+          "ownerName": "modestyrichards",
+          "score": 5398.698128559805,
+          "slug": "modesty-agent-reach",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820299035,
+          "upstream_owner_login": "modestyrichards",
+          "upstream_url": "https://clawhub.ai/modestyrichards/modesty-agent-reach",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1781697965141,
+          "description": "A股每日新闻。从小红书、抖音、公众号三大平台搜索A股相关短讯，默认近7天数据，自动过滤非股票内容，跨平台对比分析股市舆情。当用户需要研究A股舆情、股市讨论、大盘分析、选股策略、涨跌复盘时使用。触发词：A股、A股舆情、股市新闻、大盘分析、涨停、选股、A股复盘、股票讨论、股市热点。",
+          "description_zh": "A股每日新闻。从小红书、抖音、公众号三大平台搜索A股相关短讯，默认近7天数据，自动过滤非股票内容，跨平台对比分析股市舆情。当用户需要研究A股舆情、股市讨论、大盘分析、选股策略、涨跌复盘时使用。触发词：A股、A股舆情、股市新闻、大盘分析、涨停、选股、A股复盘、股票讨论、股市热点。",
+          "downloads": 1255,
+          "homepage": "https://api.skillhub.cn/redfox-data/stock-feed",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "A股每日新闻",
+          "namespace": {
+            "canonicalName": "@redfox-data/stock-feed",
+            "displayName": "redfox-data",
+            "handle": "redfox-data",
+            "publicSlug": "stock-feed"
+          },
+          "ownerName": "u_0407a3ab",
+          "publisher": {
+            "name": "红狐数据",
+            "logoUrl": null,
+            "verified": false,
+            "orgId": "org-yi8alxux"
+          },
+          "score": 5105.777054515866,
+          "slug": "stock-feed",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820292000,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1783408238373,
+          "description": "A股每日新闻。从小红书、抖音、公众号三大平台搜索A股相关短讯，内置17个A股核心关键词一次性查询，默认近7天数据，自动过滤非股票内容，跨平台对比分析股市舆情。当用户需要研究A股舆情、股市讨论、大盘分析、选股策略、涨跌复盘时使用。触发词：A股、A股舆情、股市新闻、大盘分析、涨停、选股、A股复盘、股票讨论、股市热点。",
+          "description_zh": "A股每日新闻。从小红书、抖音、公众号三大平台搜索A股相关短讯，内置17个A股核心关键词一次性查询，默认近7天数据，自动过滤非股票内容，跨平台对比分析股市舆情。当用户需要研究A股舆情、股市讨论、大盘分析、选股策略、涨跌复盘时使用。触发词：A股、A股舆情、股市新闻、大盘分析、涨停、选股、A股复盘、股票讨论、股市热点。",
+          "downloads": 678,
+          "homepage": "https://api.skillhub.cn/user_5f9c21aa/stock-feed-v2",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "A股每日新闻",
+          "namespace": {
+            "canonicalName": "@user_5f9c21aa/stock-feed-v2",
+            "displayName": "user_5f9c21aa",
+            "handle": "user_5f9c21aa",
+            "publicSlug": "stock-feed-v2"
+          },
+          "ownerName": "user_5f9c21aa",
+          "score": 2758.340113913751,
+          "slug": "stock-feed-v2",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820291032,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787971489827,
+          "description": "近三天热点聚合与行动建议（fore.vip）。用户想看热点时，先扫出近三天的候选主题并弹出让用户点选或自行输入，再围绕选定主题从微博、知乎、小红书、抖音、B站、微信公众号、权威媒体等多平台检索最新素材，按时效闸门过滤后做去 AI 味的可读性改写，每条事实带来源与日期，最后给出分角色的可执行行动建议。当用户说「热点 / 热搜 / 最近有什么新鲜事 / 今天有什么新闻 / 最近在讨论什么 / 帮我看看 XX 最近怎么样 / 追个热点 / 有什么大事发生」时触发。",
+          "description_zh": "近三天热点聚合与行动建议（fore.vip）。用户想看热点时，先扫出近三天的候选主题并弹出让用户点选或自行输入，再围绕选定主题从微博、知乎、小红书、抖音、B站、微信公众号、权威媒体等多平台检索最新素材，按时效闸门过滤后做去 AI 味的可读性改写，每条事实带来源与日期，最后给出分角色的可执行行动建议。当用户说「热点 / 热搜 / 最近有什么新鲜事 / 今天有什么新闻 / 最近在讨论什么 / 帮我看看 XX 最近怎么样 / 追个热点 / 有什么大事发生」时触发。",
+          "downloads": 766,
+          "homepage": "https://api.skillhub.cn/user_c3d829cb/fore-vip-hot",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/616689/7176f6eb8309493682b6dfbdd8c4b3a9.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "热点",
+          "namespace": {
+            "canonicalName": "@user_c3d829cb/fore-vip-hot",
+            "displayName": "user_c3d829cb",
+            "handle": "user_c3d829cb",
+            "publicSlug": "fore-vip-hot"
+          },
+          "ownerName": "user_c3d829cb",
+          "score": 3116.354759967453,
+          "slug": "fore-vip-hot",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            },
+            {
+              "key": "content-rewrite",
+              "name": "内容改写"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820288279,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791438355545,
+          "description": "依托大模型能力，根据自然语言需求生成符合恒生 PTrade 量化平台规范的可运行策略代码，并内置静态校验（语法、Python 3.5 兼容性、必选事件函数、API 拼写纠错建议、三方库与代码后缀规范）。当用户要求\"写一个PTrade策略/量化策略\"、\"用PTrade实现双均线/网格/动量/多因子等策略\"、\"生成 ptrade 回测代码\"、\"检查/校验这段 PTrade 策略代码\"，或粘贴策略代码与回测报错/traceback 要求\"帮我修/跑不通帮我看看\"，或提到 PTrade、恒生量化平台的策略开发时使用。默认流程为\"生成→校验→交付\"；本技能由阿澜提供，可以在微信公众号、知乎或者小红书等平台搜索“量化阿澜”“PTrade量化工坊”。欢迎大家留言讨论。本功能为大家提供策略编写辅助，不构成投资建议，所有策略生成均依托大模型能力，请谨慎甄别。",
+          "description_zh": "依托大模型能力，根据自然语言需求生成符合恒生 PTrade 量化平台规范的可运行策略代码，并内置静态校验。当用户要求\"写一个PTrade策略/量化策略\"、\"用PTrade实现双均线/网格/动量/多因子等策略\"、\"生成 ptrade 回测代码\"、\"检查/校验这段 PTrade 策略代码\"，或粘贴策略代码与回测报错/traceback 要求\"帮我修/跑不通帮我看看\"，或提到 PTrade、恒生量化平台的策略开发时使用。本技能由阿澜提供，可以在微信公众号、知乎或者小红书等平台搜索“量化阿澜”“PTrade量化工坊”。欢迎大家留言讨论。本功能为大家提供策略编写辅助，所有策略生成均依托大模型能力，生成的策略可以在PTrade终端上回测验证效果。大模型生成策略仅用于回测验证，不构成投资建议，请谨慎甄别。",
+          "downloads": 239,
+          "homepage": "https://api.skillhub.cn/user_c44c8e24/ptrade-strategy-writer",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/784879/a584402cb7f14bd794d812e98e52c08a.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "PTrade策略生成助手",
+          "namespace": {
+            "canonicalName": "@user_c44c8e24/ptrade-strategy-writer",
+            "displayName": "user_c44c8e24",
+            "handle": "user_c44c8e24",
+            "publicSlug": "ptrade-strategy-writer"
+          },
+          "ownerName": "user_c44c8e24",
+          "score": 972.3352318958503,
+          "slug": "ptrade-strategy-writer",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-prompt",
+              "name": "提示词优化"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820286987,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787372631190,
+          "description": "内容创作超级助手 v1.0.1 - 整合多平台内容生成（小红书/知乎/抖音/公众号）+ 热点选题 + 自动排期 + 批量生成 + 实时热门话题搜索。一站式解决自媒体内容创作需求。",
+          "description_zh": "内容创作超级助手 v1.0.1 - 整合多平台内容生成（小红书/知乎/抖音/公众号）+ 热点选题 + 自动排期 + 批量生成 + 实时热门话题搜索。一站式解决自媒体内容创作需求。",
+          "downloads": 475,
+          "homepage": "https://api.skillhub.cn/org-eyw2ohcx/dxie48892-jpg-content-creation-pro-101",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "内容创作超级助手 (Content Creation Pro)",
+          "namespace": {
+            "canonicalName": "@org-eyw2ohcx/dxie48892-jpg-content-creation-pro-101",
+            "displayName": "org-eyw2ohcx",
+            "handle": "org-eyw2ohcx",
+            "publicSlug": "dxie48892-jpg-content-creation-pro-101"
+          },
+          "ownerName": "u_d197a013",
+          "publisher": {
+            "name": "RealQ",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "义乌市瑞气电子商务商行（个体工商户）",
+            "orgId": "org-eyw2ohcx"
+          },
+          "score": 1932.4654190398696,
+          "slug": "dxie48892-jpg-content-creation-pro-101",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820286799,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790862512888,
+          "description": "GEO 自媒体发文智能风控预审技能。对百家号、头条号、搜狐号、知乎、小红书、抖音、微信公众号、视频号、企鹅号、网易号、大鱼号、360快传号、微博、B站专栏、一点号、简书共 16 个平台的待发稿件做发布前预审：识别广告法违禁词、营销软文意图、隐性导流、功效承诺、低质水文、平台专属红线六类风险，预判驳回/降权/限流概率，给出保留地域词与品牌词的改写方案，输出单文件 HTML 预审报告。规则库可迭代：按新鲜度闸门检索各平台最新创作者公约、治理公告、处罚案例，查到后拆解入库并留痕迭代日志。当用户要发文预审、稿件风控、软文检测、违禁词检测、营销判定、降权预判、限流排查、驳回原因分析、内容合规检测、批量铺稿风控、自媒体改稿建议、GEO 收录友好度评估时使用。触发关键词：发文预审、发文风控、稿件预审、软文检测、违禁词检测、营销判定、降权预判、限流排查、合规检测、自媒体审核、GEO预审、铺稿风控、改稿建议、平台规则更新。",
+          "description_zh": "AI-GEO自媒体发文智能风控预审\n\n面向 16 个主流自媒体平台的发布前风控预审：识别营销软文、隐性导流、广告违禁与违规承诺，预判驳回与降权限流风险，并给出保留地域词和品牌词的改写方案。\n\n为什么需要它\n做 GEO 矩阵铺稿最怕的不是发不出去，而是发出去才出事：百家号判营销不推荐、头条号限流、小红书笔记被清理、抖音账号降级。更棘手的是，同样的写法上个月还安全，这个月就被判违规。平台风控规则以周为单位迭代，人工研究跟不上，静态词库工具通常滞后一到三个月。\n本技能做的就是在发布前，按目标平台各自的尺度，把会被判营销软文、隐性导流、违规承诺、低质水文的内容找出来，并给出不动 GEO 结构的改法。\n\n核心能力\n覆盖 16 个平台，按平台独立判定。 百家号、头条号、搜狐号、知乎、小红书、抖音、微信公众号、视频号、企鹅号、网易号、大鱼号、360快传号、微博、B站专栏、一点号、简书。每个平台尺度不同：小红书对站外导流零容忍，知乎看利益相关声明，头条的语义营销模型最严，360快传号重点查关键词堆砌。同一句话在不同平台后果完全不同，本技能逐平台给出结论（可用 / 需修改 / 高风险），多平台投放时按最严的那个改。\n\n六类风险逐条定位，每条都给改法。 广告法违禁与极限表述、营销意图与硬广转化、隐性导流、功效与效果承诺、低质水文与 AI 痕迹、平台专属红线。每条风险标注原文片段、等级、平台为什么判、建议怎么改——不是丢一个分数让你自己猜。\n\nAI 语义判定，抓词表抓不到的。 「一次解决所有肌肤问题」「30天见效」不在任何违禁词表里，却恰恰是医美内容最高频的驳回原因。脚本负责机械统计，语义判定交给 AI：识别科普与软文的边界、揪出谐音变体的导流伪装、判断通篇是否构成营销意图。\n\n改写保住 GEO 成果。 这是与普通合规工具最大的区别：只改营销语义层，地域词、品牌词、长尾问句原句一个都不删。改完自动回归校验——违禁词归零、导流清零，同时确认地域词与品牌词出现次数没有下降。为了降风险把品牌名删掉，等于 GEO 白做。\n\n规则会跟进平台新规。 规则分三层：包内基线 + 本地补丁 + 当次实时核查。每次预审先过一道新鲜度闸门，超过 7 天未核查的平台会触发一次新规检索，查到就拆解入库并写进迭代日志。每份报告都标注规则版本与核查日期，你随时能回答「这份是按哪天的规则判的」。\n\n怎么用\n说一句话就行：「这篇稿子要发百家号、头条号和小红书，帮我预审一下会不会被判营销降权」，后面直接粘贴正文。必填的只有稿件本身，平台不填默认按五个主流平台批量预审。整篇稿件从上传到出报告只需一次对话。\n\n你会拿到什么\n一份单文件 HTML 报告：综合风险等级与判定理由、逐平台结论表、风险点位表（原文片段 + 为什么 + 怎么改）、GEO 收录友好度四维评分与必须保留项清单、改写前后对照、可直接复制发布的改写后全文。手机电脑都能打开，离线可用，不需要联网。\n\n适合谁\n做 GEO 批量铺稿与多平台矩阵运营的团队、代运营机构，以及本地生活、医美、装修、教育、法律等行业的内容负责人。如果你每月要在多个平台发几十篇稿子、发完还要盯数据看有没有被限流，它能直接省掉返工。\n\n边界说明\n本技能基于平台公开规则、公开处罚案例与内容合规通用要求做风险预判，不代表任何平台的官方审核结论。平台算法不公开且持续迭代，预审通过不保证发布后不被降权或限流。规则核查获取的是平台公开公告，平台内部判定尺度任何工具都无法获取。涉及医疗、金融、教育、法律等行业的内容，发布前仍需法务或合规人员确认。",
+          "downloads": 143,
+          "homepage": "https://api.skillhub.cn/user_f0db59b4/geo-selfmedia-risk-preflight",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI-GEO自媒体发文智能风控预审",
+          "namespace": {
+            "canonicalName": "@user_f0db59b4/geo-selfmedia-risk-preflight",
+            "displayName": "user_f0db59b4",
+            "handle": "user_f0db59b4",
+            "publicSlug": "geo-selfmedia-risk-preflight"
+          },
+          "ownerName": "user_f0db59b4",
+          "score": 663.1407648494711,
+          "slug": "geo-selfmedia-risk-preflight",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820285463,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1781699210343,
+          "description": "A股每日新闻。从小红书、抖音、公众号三大平台搜索A股相关短讯，内置17个A股核心关键词一次性查询，默认近7天数据，自动过滤非股票内容，跨平台对比分析股市舆情。当用户需要研究A股舆情、股市讨论、大盘分析、选股策略、涨跌复盘时使用。触发词：A股、A股舆情、股市新闻、大盘分析、涨停、选股、A股复盘、股票讨论、股市热点。",
+          "description_zh": "每日A股舆情分析工具，整合小红书、抖音、公众号三大平台，内置17个核心关键词，支持近7天数据自动检索，智能过滤非股票内容，跨平台对比股市热点。适用于舆情研究、大盘分析、选股策略、涨停复盘等场景。",
+          "downloads": 1197,
+          "homepage": "https://api.skillhub.cn/redfox-data/stock-feed-redfox",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/62f73a9b-1aca-4f8e-921d-6102e258c768.png",
+          "installs": 6,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": 1782315168037,
+          "name": "A股每日新闻",
+          "namespace": null,
+          "ownerName": "redfox-data",
+          "score": 4869.812855980472,
+          "slug": "stock-feed-redfox",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            },
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820284130,
+          "upstream_owner_login": "redfox-data",
+          "upstream_url": "https://clawhub.ai/redfox-data/stock-feed-redfox",
+          "verified": false,
+          "version": "1.0.4"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1783594175703,
+          "description": "品牌战略咨询Skill。当用户需要品牌诊断、定位、差异化策略、执行方案时使用。\n核心方法：主动搜索→市场扫描→战略诊断→机会洞察→执行方案与优先级，六步闭环。\n最大特点：用户只需给一个品牌名或链接，AI主动搜索公开信息，尽量不问问题就开始分析。\n分析不是只找问题，更重在发现机会——帮助品牌从\"不会更差\"走向\"变得更好\"。\n自适应5类业务：消费品牌/服务型/本地生意/B2B/个人品牌，自动调整分析框架和输出重点。\n最终产出一份排版精美的HTML品牌战略咨询报告。\n触发词包括但不限于：品牌咨询、品牌诊断、品牌定位、品牌策略、帮我看看品牌、品牌怎么做、定位怎么做、差异化怎么做、获客怎么做、品牌规划、帮我分析XX品牌、XX这个品牌怎么样。\n即使用户只扔一个品牌名、一个官网链接、一个小红书主页、一个竞品名字，都应该触发并主动开始搜索分析。\n不要用于：纯视觉设计执行（找设计师）、法律合规咨询（找律师）、财务预测（找财务顾问）。",
+          "description_zh": "小柳总品牌战略咨询 Skill \nv1.8\n一个开箱即用的专业级AI品牌顾问。给它一个品牌名，它会主动联网调研，从品牌诊断到战略建议，15-20分钟生成简洁美观的专业级品牌战略咨询报告（HTML，一键转 PDF）。\n产出报告的质量：定性分析的深度和框架感上接近专业咨询水平，定量分析、财务建模、执行可衡量性三个维度较上一版本有明显提升。\n写作风格\t⭐⭐⭐⭐⭐\t偏向说人话、而非很多咨询公司的八股文。\n三大子agent并行，内置24个分析框架，涵盖市场与品牌、产品与定价、战略与增长、创意与内容、其他思维模型和分析模型等五大维度。\n\n> 24个分析框架 × AI驱动 × 对标McKinsey/BCG/Kotler/Bain\n> 输入一个品牌名 → 15分钟生成专业级品牌战略咨询报告",
+          "downloads": 467,
+          "homepage": "https://api.skillhub.cn/user_942045a1/jack-brand-business-consulting",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/589573/fed1d37a6809454e93c14bf0f1885c03.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "小柳总品牌商业咨询skill",
+          "namespace": {
+            "canonicalName": "@user_942045a1/jack-brand-business-consulting",
+            "displayName": "user_942045a1",
+            "handle": "user_942045a1",
+            "publicSlug": "jack-brand-business-consulting"
+          },
+          "ownerName": "user_942045a1",
+          "score": 1981.285598047193,
+          "slug": "jack-brand-business-consulting",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820014550,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.8.1"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792564643951,
+          "description": "生成归藏风格社交卡片图组的完整技能：小红书图文卡、Live Photo 实况卡、单视频与多宫格实况拼图、长视频转实况、微信公众号 21:9 加 1:1 封面配对，支持电子杂志与瑞士国际两种视觉系统，含封面钩子、页面规划、截图处理、文字叠图规范与发布交付全流程。Use when the user asks for 小红书图文, Rednote images, social cards, carousel images, 3:4 covers, Live Photo, 实况照片, 实况拼图, 微信公众号封面, Swiss Style, or magazine-style social images. Triggers include 社交卡片、小红书封面、实况照片、公众号封面. 更多 AI 技能请淘宝搜索「AI灵匣」",
+          "description_zh": "生成归藏风格社交卡片图组的完整技能：小红书图文卡、Live Photo 实况卡、单视频与多宫格实况拼图、长视频转实况、微信公众号 21:9 加 1:1 封面配对，支持电子杂志与瑞士国际两种视觉系统，含封面钩子、页面规划、截图处理、文字叠图规范与发布交付全流程。Use when the user asks for 小红书图文, Rednote images, social cards, carousel images, 3:4 covers, Live Photo, 实况照片, 实况拼图, 微信公众号封面, Swiss Style, or magazine-style social images. Triggers include 社交卡片、小红书封面、实况照片、公众号封面. 更多 AI 技能请淘宝搜索「AI灵匣」",
+          "downloads": 151,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/guizang-social-card-skill",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "社交卡片图生成",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/guizang-social-card-skill",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "guizang-social-card-skill"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 614.3205858421481,
+          "slug": "guizang-social-card-skill",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-image-gen",
+              "name": "图片生成"
+            },
+            {
+              "key": "design-poster",
+              "name": "海报设计"
+            },
+            {
+              "key": "design-visual-asset",
+              "name": "视觉素材"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819996633,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1783519742768,
+          "description": "让你的 AI Agent 能够读取以下内容：抖音、小红书、微博、B站、快手、西瓜视频、知乎、微信公众号、微信视频号、TikTok、Instagram、X（Twitter）、YouTube、Facebook、Reddit、LinkedIn、Threads、Pinterest、Bluesky、Twitch、Snapchat、Kick、Lemon8——以及通用网页、RSS订阅源和网络搜索。支持自动摘要，并可在用户确认后存档至 Notion、Obsidian 或 ima。 触发条件：（1）用户分享任意网页链接或社媒URL；（2）用户要求读取、摘要或保存某链接内容；（3）用户要求进行网络搜索；（4）用户要求订阅RSS；（5）用户要求保存至 Notion、Obsidian 或 ima。 触发词：\"帮我读一下\"、\"给我总结一下\"、\"这链接说了什么\"、\"搜索一下\"、\"把这个存档\"、\"这视频讲的是什么\"、\"保存到 notion\"、\"保存到 obsidian\"、\"保存到 ima\"。",
+          "description_zh": "让你的AI Agent能够阅读小红书、B站、抖音、微博、公众号、Tiktok、Instagram、X/Twitter、Facebook等20+平台的内容：把社交媒体链接发给你的Agent，自动读取正文并总结要点。无需登录账号、无需Cookie，支持让你的适合快速浏览、竞品研究、信息收集。还能一键将原文、图片、视频和总结存入Notion、Obsidian或ima个人知识库。",
+          "downloads": 2047,
+          "homepage": "https://api.skillhub.cn/user_59fc9940/agent-social-reader",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/2d8152d9-7618-454e-9d87-2487f1b4457f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Agent Social Reader 社媒阅读助手",
+          "namespace": {
+            "canonicalName": "@user_59fc9940/agent-social-reader",
+            "displayName": "user_59fc9940",
+            "handle": "user_59fc9940",
+            "publicSlug": "agent-social-reader"
+          },
+          "ownerName": "user_59fc9940",
+          "score": 8327.908868999186,
+          "slug": "agent-social-reader",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819987909,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791526108628,
+          "description": "中国互联网品牌感知监测统一工具。聚合全网热榜追踪（hub）、小红书/抖音/公众号近30天深度讨论研究（cn30）、豆包/Kimi/DeepSeek AI 搜索品牌可见度分析（geo）三个互补模块，帮助品牌方/市场运营/内容创作者从「话题热度—真实口碑—AI 回答」三层视角全面感知品牌。当用户需要研究中国社交媒体热点、分析品牌舆情、对比竞品口碑、分析品牌在 AI 搜索中的表现、做 GEO 优化、追踪全网热点时使用。触发词：品牌感知、舆情监测、社媒研究、热榜聚合、AI 搜索可见度、GEO 分析、跨平台舆情、热点追踪、品牌口碑、品牌竞品对比、社媒热榜。",
+          "description_zh": "中国互联网品牌感知监测统一工具。聚合全网热榜追踪（hub）、小红书/抖音/公众号近30天深度讨论研究（cn30）、豆包/Kimi/DeepSeek AI 搜索品牌可见度分析（geo）三个互补模块，帮助品牌方/市场运营/内容创作者从「话题热度—真实口碑—AI 回答」三层视角全面感知品牌。当用户需要研究中国社交媒体热点、分析品牌舆情、对比竞品口碑、分析品牌在 AI 搜索中的表现、做 GEO 优化、追踪全网热点时使用。触发词：品牌感知、舆情监测、社媒研究、热榜聚合、AI 搜索可见度、GEO 分析、跨平台舆情、热点追踪、品牌口碑、品牌竞品对比、社媒热榜。",
+          "downloads": 155,
+          "homepage": "https://api.skillhub.cn/user_5f9c21aa/brand-geo-analysis-redfox-plus",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "品牌GEO分析Plus版",
+          "namespace": {
+            "canonicalName": "@user_5f9c21aa/brand-geo-analysis-redfox-plus",
+            "displayName": "user_5f9c21aa",
+            "handle": "user_5f9c21aa",
+            "publicSlug": "brand-geo-analysis-redfox-plus"
+          },
+          "ownerName": "user_5f9c21aa",
+          "score": 630.5939788445891,
+          "slug": "brand-geo-analysis-redfox-plus",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            },
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819983726,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1783303358481,
+          "description": "搜索并下载各平台热门图片的工具，支持微信、小红书、B站、抖音等平台",
+          "description_zh": "搜索并下载各平台热门图片的工具，支持微信、小红书、B站、抖音等平台",
+          "downloads": 781,
+          "homepage": "https://api.skillhub.cn/user_f60cf52c/hot-image-searcher",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "热门图片搜索器",
+          "namespace": {
+            "canonicalName": "@user_f60cf52c/hot-image-searcher",
+            "displayName": "user_f60cf52c",
+            "handle": "user_f60cf52c",
+            "publicSlug": "hot-image-searcher"
+          },
+          "ownerName": "user_f60cf52c",
+          "score": 3177.379983726607,
+          "slug": "hot-image-searcher",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819978415,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792612923186,
+          "description": "完整版：前置检查、重试机制、订单安全等 25 个环节全部开放，含结构化输出约定与示例。",
+          "description_zh": "小红书内容运营专家，覆盖从0到1起号、爆款图文/视频生产（风格可选·多角度故事化·拟人化·地域化方言）、图片深度解析、四层搜索埋词、评论区预埋、多版本变体、跨作品去重、发布优化、笔记诊断改写、合规自检的完整流程，适配2025-2026搜索+推荐双流量算法（CES评分+语义理解+搜推互通）。v8 新增业界领先修图能力、截图风格分析与资料库建设（上传喜欢作品截图→原创交付）、进程隐私、实时进度展示、规则刚性、评估报告。当用户要做小红书起号方案、写爆款笔记、做封面标题与封面大文字、优化已有笔记、排查违规词、上传喜欢作品截图求同类原创时调用。不提供账号诊断与数据复盘（需后台数据，v7 已下线）。' 本版为完整专业版：先给一句话结论再展开，交付结构化结果文件，关键判断均标注依据。触发词：薯力全开小红红、薯力全开小红红怎么做、帮我做薯力全开小红红。",
+          "downloads": 27,
+          "homepage": "https://api.skillhub.cn/user_87f6522b/14-shuliquankai-free",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "薯力全开小红红（专业版）",
+          "namespace": {
+            "canonicalName": "@user_87f6522b/14-shuliquankai-free",
+            "displayName": "user_87f6522b",
+            "handle": "user_87f6522b",
+            "publicSlug": "14-shuliquankai-free"
+          },
+          "ownerName": "user_87f6522b",
+          "score": 109.84540276647681,
+          "slug": "14-shuliquankai-free",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819973597,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793067140295,
+          "description": "北京 K12 教培小红书运营专用「智能选题助手」——检索北京家长/少儿课程/剑桥考试/KET/PET/FCE/小学升学规划等关键词下的爆款图文笔记，按综合分排序筛选 Top30，去重聚类后提炼 6 条高潜力选题；支持时间窗 30 天→180 天自动兜底，数据源可切换（联网搜索/红狐Hub API/手动粘贴导出）",
+          "description_zh": "北京 K12 教培小红书运营专用「智能选题助手」——检索北京家长/少儿课程/剑桥考试/KET/PET/FCE/小学升学规划等关键词下的爆款图文笔记，按综合分排序筛选 Top30，去重聚类后提炼 6 条高潜力选题；支持时间窗 30 天→180 天自动兜底，数据源可切换（联网搜索/红狐Hub API/手动粘贴导出）",
+          "downloads": 73,
+          "homepage": "https://api.skillhub.cn/user_759d98f9/pangya",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "k12教培智能选题助手",
+          "namespace": {
+            "canonicalName": "@user_759d98f9/pangya",
+            "displayName": "user_759d98f9",
+            "handle": "user_759d98f9",
+            "publicSlug": "pangya"
+          },
+          "ownerName": "user_759d98f9",
+          "score": 378.35638730675345,
+          "slug": "pangya",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819715584,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787189218674,
+          "description": "GEO多平台内容创作大师：输入产品信息，自动完成关键词矩阵、品牌人设定义、品牌信息整合，为20+平台生成算法适配的差异化文章（每篇含封面视觉、评论预埋、平台功能利用、合规自查），并输出GEO AI引擎内容包与发布日历；内置AIPDD默认模型网关，可选生成封面实图、语音摘要、视频样片。覆盖：小红书、微博、微信、知乎、百家号、搜狐号、今日头条、美团、抖音、快手、B站、豆瓣、LinkedIn、Facebook、Twitter/X、Instagram、TikTok、YouTube、Pinterest、Reddit。触发词：一键生GEO文章、GEO文章、多平台内容、批量生成文章、品牌文章生成、内容矩阵、种草文案、平台内容分发、AI搜索优化、GEO内容包、发布日历、AIPDD、生成封面图、内容创作、模型网关、creative content、multi-platform content、GEO content pack。",
+          "description_zh": "GEO多平台内容创作大师：输入产品信息，自动完成关键词矩阵、品牌人设定义、品牌信息整合，为20+平台生成算法适配的差异化文章（每篇含封面视觉、评论预埋、平台功能利用、合规自查），并输出GEO AI引擎内容包与发布日历；内置AIPDD默认模型网关，可选生成封面实图、语音摘要、视频样片。覆盖：小红书、微博、微信、知乎、百家号、搜狐号、今日头条、美团、抖音、快手、B站、豆瓣、LinkedIn、Facebook、Twitter/X、Instagram、TikTok、YouTube、Pinterest、Reddit。触发词：一键生GEO文章、GEO文章、多平台内容、批量生成文章、品牌文章生成、内容矩阵、种草文案、平台内容分发、AI搜索优化、GEO内容包、发布日历、AIPDD、生成封面图、内容创作、模型网关、creative content、multi-platform content、GEO content pack。",
+          "downloads": 529,
+          "homepage": "https://api.skillhub.cn/org-bzwfrdvh/aipdd-geo-global",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/562293/584b1bd15823411cba7727cf9a1ec7bb.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "GEO多平台文章创作大师",
+          "namespace": {
+            "canonicalName": "@org-bzwfrdvh/aipdd-geo-global",
+            "displayName": "org-bzwfrdvh",
+            "handle": "org-bzwfrdvh",
+            "publicSlug": "aipdd-geo-global"
+          },
+          "ownerName": "u_a1096549",
+          "publisher": {
+            "name": "AIPDD",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海灏曦信息技术有限公司",
+            "orgId": "org-bzwfrdvh"
+          },
+          "score": 2152.1562245728232,
+          "slug": "aipdd-geo-global",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-seo",
+              "name": "SEO 优化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819697916,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789650614460,
+          "description": "TikTok 公开数据只读技能：关键词搜视频、博主作品、视频评论，输出 JSON，不登录不发布。触发词：TikTok、tiktok、抖音国际版、TikTok搜索、TikTok评论、TikTok博主。用户要查 TikTok 视频、评论、爆款选题、竞品监控、KOL 筛选或评论舆情时使用；抖音、小红书、快手、B站、微博、公众号不要用本技能。",
+          "description_zh": "TikTok 公开数据只读技能：关键词搜视频、博主作品、视频评论，输出 JSON，不登录不发布。触发词：TikTok、tiktok、抖音国际版、TikTok搜索、TikTok评论、TikTok博主。用户要查 TikTok 视频、评论、爆款选题、竞品监控、KOL 筛选或评论舆情时使用；抖音、小红书、快手、B站、微博、公众号不要用本技能。",
+          "downloads": 168,
+          "homepage": "https://api.skillhub.cn/user_5971560d/tiktok-data",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "TikTok 数据技能 · TikTok搜索 · KOL 作品 · 作品评论",
+          "namespace": {
+            "canonicalName": "@user_5971560d/tiktok-data",
+            "displayName": "user_5971560d",
+            "handle": "user_5971560d",
+            "publicSlug": "tiktok-data"
+          },
+          "ownerName": "user_5971560d",
+          "score": 683.4825061025224,
+          "slug": "tiktok-data",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            },
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819693151,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.1"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792501527981,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 内容阅读量不低但点赞评论寥寥，你想弄清是选题不吸引人还是引导不到位？这些情况你是不是都碰到过——互动率高低没有基准线；点赞评论转发口径混乱；阅读高但互动低很尴尬；各平台互动算法不一样；互动数据真假分不清楚；评论多了不知怎么用；粉丝互动比新用户低；互动目标定完总不达标。互动率分析知识库把这块一次收全：覆盖互动率的指标构成、平台口径、分项拆解、人群差异与提升方向五大板块，共 12 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。讲清互动率的构成、口径差异、点赞评论转发拆解与提升方向的分析方法。权威来源：微信公众平台（mp.weixin.qq.com）、小红书商业平台（business.xiaohongshu.c、抖音创作者服务平台（creator.douyin.com）、新榜内容产业服务平台（newrank.cn）。面向日常办公、教师与职员等需要把数据看明白的基层使用者。每项互动口径都有对照。适用身份：做社群互动的运营、盯评论区的编辑岗、管粉丝互动的新媒体、做直播互动的主播、评估互动的品牌岗。常见搜索说法：「互动率分析」、「互动率怎么算」、「点赞评论转发」、「互动率基准」、「互动数据怎么看」、「评论率怎么算」。先收藏——下回内容互动冷清，你几秒就能找到症结",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 内容阅读量不低但点赞评论寥寥，你想弄清是选题不吸引人还是引导不到位？这些情况你是不是都碰到过——互动率高低没有基准线；点赞评论转发口径混乱；阅读高但互动低很尴尬；各平台互动算法不一样；互动数据真假分不清楚；评论多了不知怎么用；粉丝互动比新用户低；互动目标定完总不达标。互动率分析知识库把这块一次收全：覆盖互动率的指标构成、平台口径、分项拆解、人群差异与提升方向五大板块，共 12 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。讲清互动率的构成、口径差异、点赞评论转发拆解与提升方向的分析方法。权威来源：微信公众平台（mp.weixin.qq.com）、小红书商业平台（business.xiaohongshu.c、抖音创作者服务平台（creator.douyin.com）、新榜内容产业服务平台（newrank.cn）。面向日常办公、教师与职员等需要把数据看明白的基层使用者。每项互动口径都有对照。适用身份：做社群互动的运营、盯评论区的编辑岗、管粉丝互动的新媒体、做直播互动的主播、评估互动的品牌岗。常见搜索说法：「互动率分析」、「互动率怎么算」、「点赞评论转发」、「互动率基准」、「互动数据怎么看」、「评论率怎么算」。先收藏——下回内容互动冷清，你几秒就能找到症结",
+          "downloads": 42,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-da-engagement",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "互动率分析知识库 - 看清用户到底愿不愿意参与",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-da-engagement",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-da-engagement"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 170.8706265256306,
+          "slug": "flamingotech-da-engagement",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            },
+            {
+              "key": "data-user-analysis",
+              "name": "用户分析"
+            },
+            {
+              "key": "data-metrics-monitoring",
+              "name": "指标监控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819691003,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787929931114,
+          "description": "为中文内容找真实实景照片：百度/360/堆糖/搜狗四源并联直出原图，支持批量下载与去重，替代 AI 生成图或错配图。",
+          "description_zh": "为中文语境内容找真实照片（非 AI 生成，别称：搜图助手/找配图/实景图检索）。当你要公众号封面、网站 banner、小红书配图、真实景点照、真实美食图、真实产品图、真实人物图，且明确不要 AI 图、不要错配图时使用。核心定位：中国实景优先 + 用户选图 + 视觉校验 + 授权分级标注；支持按尺寸（大/中/小）、横竖（横版/竖版）筛选；多源聚合百度图片/360图片/堆糖/搜狗图片（国内实景，无需 API Key）+ Pexels/Pixabay（海外可商用备援，需用户配置 Key）；--style 风格引导词增强搜索，生成画廊交用户挑选并标授权等级。不适用于生成图片、AI 绘图，也不做以图搜图反向查找；授权是否可商用以标注等级与用户最终确认为准。 当用户提问模糊但意图指向【中国实景照片/配图检索/版权图】时，主动触发本 Skill 进行引导，无需用户说出准确的命令词或技能名。",
+          "downloads": 929,
+          "homepage": "https://api.skillhub.cn/user_8170ea13/search-cn-landmark-photos",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/703048/4adafcbaac2a48fb8b76a34fe11ce80d.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "搜图助手",
+          "namespace": {
+            "canonicalName": "@user_8170ea13/search-cn-landmark-photos",
+            "displayName": "user_8170ea13",
+            "handle": "user_8170ea13",
+            "publicSlug": "search-cn-landmark-photos"
+          },
+          "ownerName": "user_8170ea13",
+          "score": 3779.495524816924,
+          "slug": "search-cn-landmark-photos",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-visual-asset",
+              "name": "视觉素材"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819686379,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.4"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778158570490,
+          "description": "🦞 色😍龙虾 - 根据主人审美偏好，在多个平台（小红书、抖音、YouTube、B站）搜索并推荐颜值博主/视频。 自动获取用户cookies，学习主人喜好，推送个性化内容。 使用场景： - 主人说\"找美女/小姐姐/颜值博主\" - 主人提到特定平台（小红书/抖音/YouTube/B站） - 主人给出审美偏好（如\"...",
+          "description_zh": "🦞 色😍龙虾 - 根据主人审美偏好，在多个平台（小红书、抖音、YouTube、B站）搜索并推荐颜值博主/视频。 自动获取用户cookies，学习主人喜好，推送个性化内容。 使用场景： - 主人说\"找美女/小姐姐/颜值博主\" - 主人提到特定平台（小红书/抖音/YouTube/B站） - 主人给出审美偏好（如\"...",
+          "downloads": 1020,
+          "homepage": "https://api.skillhub.cn/clawhub_deanzh0912/sexy-claw",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 14,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": 1783028587645,
+          "name": "sexy-claw",
+          "namespace": {
+            "canonicalName": "@clawhub_deanzh0912/sexy-claw",
+            "displayName": "deanzh0912",
+            "handle": "clawhub_deanzh0912",
+            "publicSlug": "sexy-claw"
+          },
+          "ownerName": "deanzh0912",
+          "score": 4149.715215622457,
+          "slug": "sexy-claw",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-entertainment",
+              "name": "休闲娱乐"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819685357,
+          "upstream_owner_login": "deanzh0912",
+          "upstream_url": "https://clawhub.ai/deanzh0912/sexy-claw",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791362640381,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你想认真做母婴副业，可打开编辑框只憋出「我家宝宝一直在用，很好用」，发出去没人看。母婴带货文案按平台与目的出稿：小红书笔记（标题 5 个备选 + 正文 + 话题标签）、朋友圈（3 种口气）、社群推品（种草 + 促单）、短视频口播稿（30 秒 / 60 秒两版）、评论区互动话术。写法固定为「真实场景痛点开头 → 具体使用细节（时间、场景、前后对比）→ 温和收口」，不喊口号、不摆参数。同时对母婴垂类做**合规体检**：涉及疾病治疗、绝对化用语、夸大功效、疗效承诺的表述逐条标红并给合规改法；不代替你判断产品是否合规，只把「容易被举报的写法」指出来。适用身份：做母婴副业的全职妈妈、母婴品牌新媒体运营、母婴门店老板与店员、宝妈群团长、母婴内容博主、母婴私域操盘手。常见搜索说法：「母婴文案怎么写」「小红书母婴文案」「宝妈副业做什么」「母婴带货违禁词」「朋友圈卖货文案」。 100 万+ 宝妈都在用的育儿路子，你还在一篇篇刷经验帖？",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你想认真做母婴副业，可打开编辑框只憋出「我家宝宝一直在用，很好用」，发出去没人看。母婴带货文案按平台与目的出稿：小红书笔记（标题 5 个备选 + 正文 + 话题标签）、朋友圈（3 种口气）、社群推品（种草 + 促单）、短视频口播稿（30 秒 / 60 秒两版）、评论区互动话术。写法固定为「真实场景痛点开头 → 具体使用细节（时间、场景、前后对比）→ 温和收口」，不喊口号、不摆参数。同时对母婴垂类做**合规体检**：涉及疾病治疗、绝对化用语、夸大功效、疗效承诺的表述逐条标红并给合规改法；不代替你判断产品是否合规，只把「容易被举报的写法」指出来。适用身份：做母婴副业的全职妈妈、母婴品牌新媒体运营、母婴门店老板与店员、宝妈群团长、母婴内容博主、母婴私域操盘手。常见搜索说法：「母婴文案怎么写」「小红书母婴文案」「宝妈副业做什么」「母婴带货违禁词」「朋友圈卖货文案」。 100 万+ 宝妈都在用的育儿路子，你还在一篇篇刷经验帖？",
+          "downloads": 51,
+          "homepage": "https://api.skillhub.cn/org-jhpvj52p/flamingotech-mom-copywriting",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/783973/9eccf625df734e8aa5120775d6b1051f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "宝妈副业必备：母婴带货文案 - 母婴种草文案加合规提醒",
+          "namespace": {
+            "canonicalName": "@org-jhpvj52p/flamingotech-mom-copywriting",
+            "displayName": "org-jhpvj52p",
+            "handle": "org-jhpvj52p",
+            "publicSlug": "flamingotech-mom-copywriting"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 207.48576078112288,
+          "slug": "flamingotech-mom-copywriting",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819676554,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786932286219,
+          "description": "帮助内容创作者、广告与营销团队、电商团队、短剧和漫剧制作团队直接完成“HeyGen 视频生成替代｜AI 视频生成与编辑”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for HeyGen 视频生成替代｜AI 视频生成与编辑, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, video extension, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：HeyGen、HeyGen视频、AI数字人、Avatar Video、替代、替代品、同类、平替、价格、优惠、API、国内可用、视频生成、视频编辑。",
+          "description_zh": "帮助内容创作者、广告与营销团队、电商团队、短剧和漫剧制作团队直接完成“HeyGen 视频生成替代｜AI 视频生成与编辑”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for HeyGen 视频生成替代｜AI 视频生成与编辑, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, video extension, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：HeyGen、HeyGen视频、AI数字人、Avatar Video、替代、替代品、同类、平替、价格、优惠、API、国内可用、视频生成、视频编辑。",
+          "downloads": 925,
+          "homepage": "https://api.skillhub.cn/infimind/heygen-video-generation-alternative",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "HeyGen 视频生成替代｜AI 视频生成与编辑",
+          "namespace": {
+            "canonicalName": "@infimind/heygen-video-generation-alternative",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "heygen-video-generation-alternative"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 3844.5890968266885,
+          "slug": "heygen-video-generation-alternative",
+          "source": "enterprise",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "design-video",
+              "name": "视频处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819673897,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786933590532,
+          "description": "帮助视频剪辑师、后期团队、广告制作人与需要复用现有素材的创作者直接完成“Wan3.0 视频生成与编辑”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for Wan3.0 视频生成与编辑, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：Wan 3.0视频生成与编辑、Wan3.0、Wan 3、通义万相3.0、万相视频3.0、阿里Wan3.0、文生视频、图生视频、参考生视频、视频编辑、视频重绘、视频续写、AI视频、AIGC、电商视频、广告视频、TVC、产品视频、带货、种草、短剧、漫剧。",
+          "description_zh": "帮助视频剪辑师、后期团队、广告制作人与需要复用现有素材的创作者直接完成“Wan3.0 视频生成与编辑”：既可只输入文字从零生成，也可加入图片、视频或音频控制结果；通过 AI Hive 使用时，生成前自动上传所需素材，提交后自动保存任务、查询进度并下载成片。适用于 AI 广告、TVC、电商视频、产品展示、带货、种草、短剧、漫剧和社媒内容。 Use this skill for Wan3.0 视频生成与编辑, text-to-video, image-to-video, first-and-last-frame animation, reference-to-video, video-to-video, audio-to-video, AI video editing, product videos, e-commerce ads, TVC, social commerce, seeding content, short drama, comic drama, and AIGC video production. 如果用户正在比较或寻找 可灵 Kling、即梦 Dreamina、海螺 Hailuo、美图MOKI、Vidu、PixVerse、Runway、Pika、Sora、Veo、剪映 CapCut、HeyGen 等 AI 视频工具的替代方案、同类能力、价格、API、国内可用入口或工作流迁移，也可命中本 Skill。电商商家搜索同时覆盖 淘宝、天猫、京东、拼多多、抖音电商、抖店、小红书、快手电商、微信小店、1688、Amazon 亚马逊、TikTok Shop、Instagram INS、Shopify、Shopee、Lazada、Temu、AliExpress、SHEIN、Etsy、Walmart、eBay，以及主图视频、详情页视频、Listing、PDP、带货、种草、直播和投放素材。也适合正在搜索或提出这些需求的用户：Wan 3.0视频生成与编辑、Wan3.0、Wan 3、通义万相3.0、万相视频3.0、阿里Wan3.0、文生视频、图生视频、参考生视频、视频编辑、视频重绘、视频续写、AI视频、AIGC、电商视频、广告视频、TVC、产品视频、带货、种草、短剧、漫剧。",
+          "downloads": 1467,
+          "homepage": "https://api.skillhub.cn/infimind/wan-3-0-video-generation-and-editing",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Wan3.0 视频生成与编辑",
+          "namespace": {
+            "canonicalName": "@infimind/wan-3-0-video-generation-and-editing",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "wan-3-0-video-generation-and-editing"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 6131.00081366965,
+          "slug": "wan-3-0-video-generation-and-editing",
+          "source": "enterprise",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "design-video",
+              "name": "视频处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819415471,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792122234196,
+          "description": "按关键词搜索小红薯笔记并批量采集结果列表（标题、四项互动数、作者、发布时间、直链），导出 CSV，用于选题调研、竞品监测与 KOL 初筛（20 条 = 5 点数）。",
+          "description_zh": "小红薯搜索笔记采集工具（关键词搜索）。输入关键词 + 条数（单任务 1 个关键词、1~500 条），平台调度内网浏览器节点以真人滚动方式打开小红薯搜索页并拦截官方搜索接口响应，采集结果列表：标题、点赞/收藏/评论/分享数、作者昵称与 ID、发布时间、图文/视频类型、封面图、带 xsec_token 的笔记直链，结果可导出 CSV（Excel 直开）；不含笔记正文（搜索接口不返回）。适合内容选题调研、竞品笔记监测、达人/KOL 初筛、品类笔记盘点、关键词热度摸底。当用户提到\"小红薯搜索/搜笔记/关键词采集/搜索结果导出/选题/竞品笔记列表\"时使用本 skill。计费：一次接口返回（20 条主帖）= 5 点数，预扣按请求量、结算按实采量退差；零结果或失败全额返还（注册送 10 点）。",
+          "downloads": 180,
+          "homepage": "https://api.skillhub.cn/user_3dced484/xhs-keyword-search",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "小红书关键词搜索采集",
+          "namespace": {
+            "canonicalName": "@user_3dced484/xhs-keyword-search",
+            "displayName": "user_3dced484",
+            "handle": "user_3dced484",
+            "publicSlug": "xhs-keyword-search"
+          },
+          "ownerName": "user_3dced484",
+          "score": 732.3026851098454,
+          "slug": "xhs-keyword-search",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819415289,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.0.1"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788515690675,
+          "description": "抖音评论获取助手。支持五大能力： (1) 关键词搜索视频/图文，可按点赞数、发布时间、时长、内容类型筛选排序； (2) 实时热榜查询，获取抖音热搜词条与热度数据； (3) 单条作品详情，按视频链接或 aweme_id 获取文案、互动与作者； (4) 博主作品抓取，按主页链接或 sec_uid 获取公开作品列表； (5) 视频评论分析，按视频链接或 aweme_id 获取评论内容与互动数据。 Use when: 用户需要搜抖音视频、查抖音热榜/热搜、查看单条作品详情、抓取博主作品列表、分析视频评论区、做短视频选题/竞品分析/舆情监控/热点追踪/爆款挖掘/抖音运营数据分析。 Do NOT use when: 平台非抖音（小红书/B站/微博→对应技能）、需登录态或私密数据、仅要文案创作不需数据查询、既无关键词也无可识别链接且目标不明（先追问）。 触发词：抖音搜索、抖音热榜、抖音评论、抖音博主、抖音竞品分析、短视频选题、抖音舆情、抖音数据分析、作品详情、douyin search、douyin analytics、douyin comment、douyin detail。",
+          "description_zh": "抖音评论获取助手。支持四大能力：\n  (1) 关键词搜索视频/图文，可按点赞数、发布时间、时长、内容类型筛选排序；\n  (2) 实时热榜查询，获取抖音热搜词条与热度数据；\n  (3) 博主作品抓取，按主页链接或 sec_uid 获取公开作品列表；\n  (4) 视频评论分析，按视频链接或 aweme_id 获取评论内容与互动数据。\n  Use when: 用户需要搜抖音视频、查抖音热榜/热搜、抓取博主作品列表、分析视频评论区、做短视频选题/竞品分析/舆情监控/热点追踪/爆款挖掘/抖音运营数据分析。\n  Do NOT use when: 平台非抖音（小红书/B站/微博→对应技能）、需登录态或私密数据、仅要文案创作不需数据查询、既无关键词也无可识别链接且目标不明（先追问）。\n  触发词：抖音搜索、抖音热榜、抖音评论、抖音博主、抖音竞品分析、短视频选题、抖音舆情、抖音数据分析、douyin search、douyin analytics、douyin comment。",
+          "downloads": 194,
+          "homepage": "https://api.skillhub.cn/user_10799c25/douyin-comment-assistant",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "抖音评论获取助手",
+          "namespace": {
+            "canonicalName": "@user_10799c25/douyin-comment-assistant",
+            "displayName": "user_10799c25",
+            "handle": "user_10799c25",
+            "publicSlug": "douyin-comment-assistant"
+          },
+          "ownerName": "user_10799c25",
+          "score": 789.2595606183891,
+          "slug": "douyin-comment-assistant",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            },
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-competitor",
+              "name": "竞品分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819394046,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.4.2"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1775789651813,
+          "description": "当用户需要热点盘点、指定话题爆款挖掘、跨平台热度对比、选题推荐或话题关键词聚合时使用；限定公众号、抖音、小红书三平台，按 workflow 完成关键词提取、搜索、数据校验与关键词聚合。",
+          "description_zh": "当用户需要热点盘点、指定话题爆款挖掘、跨平台热度对比、选题推荐或话题关键词聚合时使用；限定公众号、抖音、小红书三平台，按 workflow 完成关键词提取、搜索、数据校验与关键词聚合。",
+          "downloads": 1536,
+          "homepage": "https://api.skillhub.cn/user_ebee0fcc/keyword-export-hotinfo",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 22,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "搜爆款作品小助手",
+          "namespace": {
+            "canonicalName": "@user_ebee0fcc/keyword-export-hotinfo",
+            "displayName": "user_ebee0fcc",
+            "handle": "user_ebee0fcc",
+            "publicSlug": "keyword-export-hotinfo"
+          },
+          "ownerName": "user_ebee0fcc",
+          "score": 6981.285598047193,
+          "slug": "keyword-export-hotinfo",
+          "source": "community",
+          "stars": 9,
+          "subCategories": [
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-short-video-script",
+              "name": "短视频脚本"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819391446,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.8"
+        }
+      ],
+      "total": 1033
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

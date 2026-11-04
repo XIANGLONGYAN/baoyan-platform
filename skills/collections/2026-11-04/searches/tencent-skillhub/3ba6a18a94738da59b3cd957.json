@@ -1,0 +1,2577 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "申请管理",
+  "category": "planning",
+  "page": 7,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E7%94%B3%E8%AF%B7%E7%AE%A1%E7%90%86&page=7&pageSize=50",
+  "retrieved_at": "2026-11-04T20:15:19.930449+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791772146832,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 有人要个只读账号，你顺手给了全库权限，三个月后没人记得这个账号是谁在用？这些情况你是不是都碰到过——权限随手就给，久了谁有什么说不清；离职的人账号还开着，没人回收；应用账号用超级权限跑，出事范围很大；权限申请全靠口头，没有记录；不知道最小权限该给到哪一层；生产库随便连，出了事追不到人；账号几个人共用，分不清谁操作；定期审计没人做，整改也落不下去。权限管家就是干这个的：按最小权限原则梳理账号与授权范围，形成一份可执行的权限申请与回收流程，产出包括：一份权限分级表，写清每类角色能做什么；一份权限申请与审批模板，含用途与时限；一份定期审计清单，逐账号核对回收。权限给得准，边界守得住。适用身份：每天处理权限申请的 DBA、兼做权限管理的运维工程师、要做权限审计整改的负责人、刚接手发现权限混乱的后端、给外包同事开临时账号的人。常见搜索说法：「数据库权限管理」、「最小权限原则」、「数据库账号怎么开」、「权限申请流程」、「账号回收流程」、「数据库权限审计」。先收藏——下一次有人来要权限你就照它办。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 有人要个只读账号，你顺手给了全库权限，三个月后没人记得这个账号是谁在用？这些情况你是不是都碰到过——权限随手就给，久了谁有什么说不清；离职的人账号还开着，没人回收；应用账号用超级权限跑，出事范围很大；权限申请全靠口头，没有记录；不知道最小权限该给到哪一层；生产库随便连，出了事追不到人；账号几个人共用，分不清谁操作；定期审计没人做，整改也落不下去。权限管家就是干这个的：按最小权限原则梳理账号与授权范围，形成一份可执行的权限申请与回收流程，产出包括：一份权限分级表，写清每类角色能做什么；一份权限申请与审批模板，含用途与时限；一份定期审计清单，逐账号核对回收。权限给得准，边界守得住。适用身份：每天处理权限申请的 DBA、兼做权限管理的运维工程师、要做权限审计整改的负责人、刚接手发现权限混乱的后端、给外包同事开临时账号的人。常见搜索说法：「数据库权限管理」、「最小权限原则」、「数据库账号怎么开」、「权限申请流程」、「账号回收流程」、「数据库权限审计」。先收藏——下一次有人来要权限你就照它办。",
+          "downloads": 32,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-dba-privilege",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "DBA必备：权限管家 - 每个账号该给什么权限说清楚",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-dba-privilege",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-dba-privilege"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 844.7729672650474,
+          "slug": "flamingotech-dba-privilege",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-security-scan",
+              "name": "安全扫描"
+            },
+            {
+              "key": "itops-permission",
+              "name": "权限检查"
+            },
+            {
+              "key": "itops-devops",
+              "name": "DevOps"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761006533,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792829800756,
+          "description": "为应用后端接入审批制用户管理的扩展技能：基于预置审批模块提供申请、批准、驳回、移除四类状态流转，管理员可列出全部用户并按角色分配权限；讲清主程序中 Mixin 的接入位置与自动生成的公开端点（查询是否已批准、提交申请、设置状态、移除条目、列出审批），迁移初始化的先后依赖，匿名身份永不获批等边界行为，以及前端审批流程与管理员看板的实现要点；被驳回用户不能重复申请、移除后可重新申请，未注册的已登录用户查询返回未批准而不报错。Use when 需要给应用加上用户申请加入与管理员审批的准入流程时使用。Triggers include 用户审批、准入管理、管理员审批、权限分配、注册审核。淘宝搜索「AI灵匣」",
+          "description_zh": "为应用后端接入审批制用户管理的扩展技能：基于预置审批模块提供申请、批准、驳回、移除四类状态流转，管理员可列出全部用户并按角色分配权限；讲清主程序中 Mixin 的接入位置与自动生成的公开端点（查询是否已批准、提交申请、设置状态、移除条目、列出审批），迁移初始化的先后依赖，匿名身份永不获批等边界行为，以及前端审批流程与管理员看板的实现要点；被驳回用户不能重复申请、移除后可重新申请，未注册的已登录用户查询返回未批准而不报错。Use when 需要给应用加上用户申请加入与管理员审批的准入流程时使用。Triggers include 用户审批、准入管理、管理员审批、权限分配、注册审核。淘宝搜索「AI灵匣」",
+          "downloads": 17,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/extension-user-approval",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "用户审批模块集成",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/extension-user-approval",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "extension-user-approval"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 448.78563885955646,
+          "slug": "extension-user-approval",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761002353,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792502117674,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 员工在上班路上出了车祸想报工伤，你不确定这算不算工伤又怕错过申报时间？这些情况你是不是都碰到过——上下班路上摔伤算工伤吗；工伤认定要多久内申报；工伤和医保分不清；工伤期间工资怎么发；伤残等级怎么鉴定；没缴工伤保险怎么办；工伤赔付项目有哪些；工伤员工能辞退吗。工伤合规知识库把这块一次收全：覆盖工伤认定、申报流程、劳动能力鉴定、待遇赔付与预防管理五大板块，共 12 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。讲清工伤认定情形、申报时限、劳动能力鉴定与赔付项目的合规要点。权威来源：人力资源和社会保障部（mohrss.gov.cn）、应急管理部（mem.gov.cn）、中国政府网（gov.cn）、全国人大网（npc.gov.cn）。面向日常办公、教师与职员等需要守住合规红线的基层使用者。每类情形都有认定口径。适用身份：管工伤申报的HR、负责安全生产的管理员、车间与工地负责人、处理员工关系的人事、工伤社保经办人员。常见搜索说法：「工伤认定怎么申请」、「上下班路上算工伤吗」、「工伤认定时限」、「工伤期间工资」、「伤残等级鉴定」、「没交工伤保险怎么办」。先收藏——下回遇到工伤，你几秒就能对照申报时限",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 员工在上班路上出了车祸想报工伤，你不确定这算不算工伤又怕错过申报时间？这些情况你是不是都碰到过——上下班路上摔伤算工伤吗；工伤认定要多久内申报；工伤和医保分不清；工伤期间工资怎么发；伤残等级怎么鉴定；没缴工伤保险怎么办；工伤赔付项目有哪些；工伤员工能辞退吗。工伤合规知识库把这块一次收全：覆盖工伤认定、申报流程、劳动能力鉴定、待遇赔付与预防管理五大板块，共 12 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。讲清工伤认定情形、申报时限、劳动能力鉴定与赔付项目的合规要点。权威来源：人力资源和社会保障部（mohrss.gov.cn）、应急管理部（mem.gov.cn）、中国政府网（gov.cn）、全国人大网（npc.gov.cn）。面向日常办公、教师与职员等需要守住合规红线的基层使用者。每类情形都有认定口径。适用身份：管工伤申报的HR、负责安全生产的管理员、车间与工地负责人、处理员工关系的人事、工伤社保经办人员。常见搜索说法：「工伤认定怎么申请」、「上下班路上算工伤吗」、「工伤认定时限」、「工伤期间工资」、「伤残等级鉴定」、「没交工伤保险怎么办」。先收藏——下回遇到工伤，你几秒就能对照申报时限",
+          "downloads": 28,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-comp-injury",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "工伤合规知识库 - 工伤认定与赔付一次理清",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-comp-injury",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-comp-injury"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 739.1763463569166,
+          "slug": "flamingotech-comp-injury",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760920950,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792331727264,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你开的离职证明只写了已离职，新公司要写清岗位年限才给办入职？这些情况你是不是都碰到过——缺法定必备要素总踩坑；工作年限写得不准；解除原因表述含糊；出具时间超了时限；岗位名称写得不对；暗含负面评价引议；复印件盖章不规范；竞业限制没写清很费劲。离职证明检测知识库把这块一次收全：覆盖离职证明的法定要素、工作年限、解除原因与出具时限四大板块，共 12 条收录条目、10 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。梳理离职证明的必备要素、表述风险与出具时限，给可对照的核查清单。权威来源：人力资源和社会保障部（mohrss.gov.cn）、中国人大网法律法规库（npc.gov.cn）、国家法律法规数据库（flk.npc.gov.cn）、中国政府网（gov.cn）。面向日常办公、教师与职员等需要经常产出与检查内容的基层使用者。每个要素都有法律对照。适用身份：开证明的HR的人、离职的员工等从业者、新公司背调人群体、管社保的专员群体、劳动仲裁申请人群体。常见搜索说法：「离职证明知识库」、「离职证明怎么写」、「离职证明模板」、「离职证明必备」、「离职证明时限」、「离职证明要素」。先收藏——下回开离职证明，你几秒就能写全法定要素",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你开的离职证明只写了已离职，新公司要写清岗位年限才给办入职？这些情况你是不是都碰到过——缺法定必备要素总踩坑；工作年限写得不准；解除原因表述含糊；出具时间超了时限；岗位名称写得不对；暗含负面评价引议；复印件盖章不规范；竞业限制没写清很费劲。离职证明检测知识库把这块一次收全：覆盖离职证明的法定要素、工作年限、解除原因与出具时限四大板块，共 12 条收录条目、10 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。梳理离职证明的必备要素、表述风险与出具时限，给可对照的核查清单。权威来源：人力资源和社会保障部（mohrss.gov.cn）、中国人大网法律法规库（npc.gov.cn）、国家法律法规数据库（flk.npc.gov.cn）、中国政府网（gov.cn）。面向日常办公、教师与职员等需要经常产出与检查内容的基层使用者。每个要素都有法律对照。适用身份：开证明的HR的人、离职的员工等从业者、新公司背调人群体、管社保的专员群体、劳动仲裁申请人群体。常见搜索说法：「离职证明知识库」、「离职证明怎么写」、「离职证明模板」、「离职证明必备」、「离职证明时限」、「离职证明要素」。先收藏——下回开离职证明，你几秒就能写全法定要素",
+          "downloads": 29,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-qc-resignation",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "离职证明检测知识库 - 离职证明要素与合规一次查清",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-qc-resignation",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-qc-resignation"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 765.5755015839493,
+          "slug": "flamingotech-qc-resignation",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760920295,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793020734691,
+          "description": "仲裁申请书起草技能（小律同学AI 出品）。核对仲裁协议与机构管辖，结构化仲裁请求、事实与理由、证据目录、保全申请与送达信息，通过 MCP `draft_document` 起草并审核；适用于商事仲裁立案。需要起诉状、答辩状、上诉状转对应技能；需要仲裁条款效力分析转「条款审查」；需要仲裁策略转「诉讼策略」。触发词：仲裁申请书, 商事仲裁, 仲裁请求, 仲裁条款, arbitration application。",
+          "description_zh": "仲裁申请书起草技能（小律同学AI 出品）。核对仲裁协议与机构管辖，结构化仲裁请求、事实与理由、证据目录、保全申请与送达信息，通过 MCP `draft_document` 起草并审核；适用于商事仲裁立案。需要起诉状、答辩状、上诉状转对应技能；需要仲裁条款效力分析转「条款审查」；需要仲裁策略转「诉讼策略」。触发词：仲裁申请书, 商事仲裁, 仲裁请求, 仲裁条款, arbitration application。",
+          "downloads": 29,
+          "homepage": "https://api.skillhub.cn/xiaolv-ai/xiaolv-arbitration-application",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "仲裁申请书",
+          "namespace": {
+            "canonicalName": "@xiaolv-ai/xiaolv-arbitration-application",
+            "displayName": "xiaolv-ai",
+            "handle": "xiaolv-ai",
+            "publicSlug": "xiaolv-arbitration-application"
+          },
+          "ownerName": "u_224bee6a",
+          "publisher": {
+            "name": "小律同学",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "广东小律同学人工智能科技有限公司",
+            "orgId": "org-tz5v519f"
+          },
+          "score": 765.5755015839493,
+          "slug": "xiaolv-arbitration-application",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760917331,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791644169558,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 月底统计考勤，十几个人有漏打卡，假单散在聊天记录里，你一条条对到头晕？这些情况你是不是都碰到过——漏打卡补卡申请一堆，分不清真假；假单在聊天记录里，月底找不全；年假还剩几天，员工问你算不出；加班和调休混着记，越记越乱；考勤口径没人统一，各部门各算各的；病假要不要证明，每次现问；考勤表导出后还要手工改半天；月底算完有人来吵，说少算了。考勤管家就是干这个的：把打卡异常、请假审批、加班与调休的记录口径整理成一套每月能顺利结算的规则，产出包括：一份考勤异常对照表，标清每种情况怎么记；一张假期余额计算表，按入职日期累进；一份请假审批与留痕模板，含证明要求。异常有说明，假期算得清。适用身份：每月统计考勤的人事专员、兼管考勤的行政专员、小公司手工记考勤的行政、刚接手考勤工作的新人、门店排班兼考勤的店长。常见搜索说法：「考勤怎么统计」、「请假流程怎么走」、「年假怎么算」、「考勤异常怎么处理」、「调休加班怎么算」、「考勤表模板」。先收藏——下一次月底算考勤你会轻松很多",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 月底统计考勤，十几个人有漏打卡，假单散在聊天记录里，你一条条对到头晕？这些情况你是不是都碰到过——漏打卡补卡申请一堆，分不清真假；假单在聊天记录里，月底找不全；年假还剩几天，员工问你算不出；加班和调休混着记，越记越乱；考勤口径没人统一，各部门各算各的；病假要不要证明，每次现问；考勤表导出后还要手工改半天；月底算完有人来吵，说少算了。考勤管家就是干这个的：把打卡异常、请假审批、加班与调休的记录口径整理成一套每月能顺利结算的规则，产出包括：一份考勤异常对照表，标清每种情况怎么记；一张假期余额计算表，按入职日期累进；一份请假审批与留痕模板，含证明要求。异常有说明，假期算得清。适用身份：每月统计考勤的人事专员、兼管考勤的行政专员、小公司手工记考勤的行政、刚接手考勤工作的新人、门店排班兼考勤的店长。常见搜索说法：「考勤怎么统计」、「请假流程怎么走」、「年假怎么算」、「考勤异常怎么处理」、「调休加班怎么算」、「考勤表模板」。先收藏——下一次月底算考勤你会轻松很多",
+          "downloads": 37,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-hrops-attendance",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "办公室人事必备：考勤管家 - 考勤异常和假单一次对清楚",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-hrops-attendance",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-hrops-attendance"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 976.7687434002113,
+          "slug": "flamingotech-hrops-attendance",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760861803,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792587136941,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 执法检查问你要排污许可证和台账记录，你才发现登记管理也要按规办理？这些情况你是不是都碰到过——要不要办排污许可拿不准；重点管理简化管理分不清；许可证到期忘了延续；台账记录保存年限不懂；超标排放了不知道咋办；排污口设置不规范；自动监测数据不会用；排污登记不会网上办。排污合规知识库把这块一次收全：覆盖排污许可分类、申请与延续、按证排污、自行监测、台账记录与排污登记等板块，共 12 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。梳理排污许可分类管理、持证排污、自行监测、台账记录与排污登记等要点。权威来源：中华人民共和国生态环境部（www.mee.gov.cn）、全国排污许可证管理信息平台（permit.mee.gov.c、中国政府网（www.gov.cn）、全国人大网（www.npc.gov.cn）。面向日常办公、教师与职员等需要守住合规红线的基层使用者。每个环节都有官方依据。适用身份：管排污许可的环保专员、运维污水站的站长、做排污申报的经办人、管自动监测的技术员、做台账记录的操作工。常见搜索说法：「排污合规」、「排污许可证办理」、「排污登记管理」、「重点管理简化管理」、「排污台账保存」、「自行监测要求」。先收藏——下回执法查排污，你几秒就能翻出证与台账",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 执法检查问你要排污许可证和台账记录，你才发现登记管理也要按规办理？这些情况你是不是都碰到过——要不要办排污许可拿不准；重点管理简化管理分不清；许可证到期忘了延续；台账记录保存年限不懂；超标排放了不知道咋办；排污口设置不规范；自动监测数据不会用；排污登记不会网上办。排污合规知识库把这块一次收全：覆盖排污许可分类、申请与延续、按证排污、自行监测、台账记录与排污登记等板块，共 12 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。梳理排污许可分类管理、持证排污、自行监测、台账记录与排污登记等要点。权威来源：中华人民共和国生态环境部（www.mee.gov.cn）、全国排污许可证管理信息平台（permit.mee.gov.c、中国政府网（www.gov.cn）、全国人大网（www.npc.gov.cn）。面向日常办公、教师与职员等需要守住合规红线的基层使用者。每个环节都有官方依据。适用身份：管排污许可的环保专员、运维污水站的站长、做排污申报的经办人、管自动监测的技术员、做台账记录的操作工。常见搜索说法：「排污合规」、「排污许可证办理」、「排污登记管理」、「重点管理简化管理」、「排污台账保存」、「自行监测要求」。先收藏——下回执法查排污，你几秒就能翻出证与台账",
+          "downloads": 26,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-comp-discharge",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "排污合规知识库 - 持证按证排污台账留得住",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-comp-discharge",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-comp-discharge"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 686.378035902851,
+          "slug": "flamingotech-comp-discharge",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760857629,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791809780823,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 员工离职快一年才来要加班费，你记得时效是一年却说不准从哪一天开始算？这些情况你是不是都碰到过——仲裁时效是一年还是六十日分不清；员工离职快一年才来讨加班费；不知道该去哪个仲裁委提交申请；申请书要素不全被退回重交；工资流水考勤这些证据怎么留；裁决要等多久，能不能提前起诉；终局裁决和普通裁决分不清楚；裁决生效后对方不履行怎么执行。劳动仲裁知识库把这块一次收全：覆盖申请受理、管辖与时效、证据准备、开庭审理、裁决与救济六大板块，共 14 条收录条目、13 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把劳动仲裁的申请条件、管辖、时效、证据清单与开庭流程逐项对照给出。权威来源：中国人大网法律数据库（npc.gov.cn）、人力资源和社会保障部（mohrss.gov.cn）、最高人民法院官网（court.gov.cn）、司法部法律援助与普法专栏（moj.gov.cn）。给要走流程、办手续的普通人备着。时效期限与流程节点都在手边。适用身份：准备申请仲裁的在职或离职员工、中小企业负责人事行政的专员、刚接手员工关系模块的HR、要处理裁员纠纷的创业公司老板、给企业做用工合规的外部顾问。常见搜索说法：「劳动仲裁知识库」、「劳动仲裁时效」、「劳动仲裁流程」、「劳动仲裁申请书」、「劳动仲裁管辖」、「终局裁决」。先收藏——下回谈仲裁，先把时效和管辖核对一遍",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 员工离职快一年才来要加班费，你记得时效是一年却说不准从哪一天开始算？这些情况你是不是都碰到过——仲裁时效是一年还是六十日分不清；员工离职快一年才来讨加班费；不知道该去哪个仲裁委提交申请；申请书要素不全被退回重交；工资流水考勤这些证据怎么留；裁决要等多久，能不能提前起诉；终局裁决和普通裁决分不清楚；裁决生效后对方不履行怎么执行。劳动仲裁知识库把这块一次收全：覆盖申请受理、管辖与时效、证据准备、开庭审理、裁决与救济六大板块，共 14 条收录条目、13 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把劳动仲裁的申请条件、管辖、时效、证据清单与开庭流程逐项对照给出。权威来源：中国人大网法律数据库（npc.gov.cn）、人力资源和社会保障部（mohrss.gov.cn）、最高人民法院官网（court.gov.cn）、司法部法律援助与普法专栏（moj.gov.cn）。给要走流程、办手续的普通人备着。时效期限与流程节点都在手边。适用身份：准备申请仲裁的在职或离职员工、中小企业负责人事行政的专员、刚接手员工关系模块的HR、要处理裁员纠纷的创业公司老板、给企业做用工合规的外部顾问。常见搜索说法：「劳动仲裁知识库」、「劳动仲裁时效」、「劳动仲裁流程」、「劳动仲裁申请书」、「劳动仲裁管辖」、「终局裁决」。先收藏——下回谈仲裁，先把时效和管辖核对一遍",
+          "downloads": 40,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-kb-labor-arbitration",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "劳动仲裁知识库 - 从申请受理到一裁两审一次排清",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-kb-labor-arbitration",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-kb-labor-arbitration"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 1055.9662090813094,
+          "slug": "flamingotech-kb-labor-arbitration",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760852617,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791751127524,
+          "description": "Zoom 应用鉴权（authentication）的正确实现工作流，涵盖应用类型选择、OAuth 授权模式选型、scope 权限规划、token 交换与刷新机制设计，以及鉴权失败排查与环境假设核对；按五步推进——先厘清应用模型与授权关系、再选对 grant 流程、再定最小 scope、再定义 token 存储与刷新行为，最后才进入深度参考文档；并列出常见踩坑（未澄清角色就选 grant、刷新后未保存新 refresh token、把鉴权失败误判为 API 失败等）。Use when the user 需要配置 Zoom 应用凭证、选择 OAuth 授权方式、申请接口权限、排查登录鉴权报错，或提到 Zoom 鉴权、token 刷新等场景。Triggers include Zoom鉴权、OAuth配置、凭证接入、token刷新。如需知识管理完整工作流套件，淘宝搜索「AI灵匣」店铺获取完整版。",
+          "description_zh": "Zoom 应用鉴权（authentication）的正确实现工作流，涵盖应用类型选择、OAuth 授权模式选型、scope 权限规划、token 交换与刷新机制设计，以及鉴权失败排查与环境假设核对；按五步推进——先厘清应用模型与授权关系、再选对 grant 流程、再定最小 scope、再定义 token 存储与刷新行为，最后才进入深度参考文档；并列出常见踩坑（未澄清角色就选 grant、刷新后未保存新 refresh token、把鉴权失败误判为 API 失败等）。Use when the user 需要配置 Zoom 应用凭证、选择 OAuth 授权方式、申请接口权限、排查登录鉴权报错，或提到 Zoom 鉴权、token 刷新等场景。Triggers include Zoom鉴权、OAuth配置、凭证接入、token刷新。如需知识管理完整工作流套件，淘宝搜索「AI灵匣」店铺获取完整版。",
+          "downloads": 40,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/setup-zoom-oauth",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Zoom 接入鉴权配置",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/setup-zoom-oauth",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "setup-zoom-oauth"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 1055.9662090813094,
+          "slug": "setup-zoom-oauth",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "dev-backend",
+              "name": "后端开发"
+            },
+            {
+              "key": "dev-script",
+              "name": "脚本工具"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760846257,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791642599036,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 同事催着问报销款什么时候到，你说已经提交了，可流程卡在谁那儿你自己也不知道？这些情况你是不是都碰到过——报销单交上去就没音，卡在哪一环不知道；审批人出差了，单子一压就是一周；同一笔款该走现金还是转账说不清；付款完了回单没留，月底对不上账；付款对象写错一个字，钱打不出去；急单和常规单混在一起，先付哪个全凭催；付完没通知申请人，又被问一遍；流程全靠口头传，新人来了谁也讲不明白。付款流程管家就是干这个的：把从单据受理、审批流转到付款执行、回单归档的整条流程理顺，标清每一步谁来做，产出包括：一张报销到付款的全流程图，标清节点与责任人；一份审批超时提醒话术，催办不伤和气；一份付款回单归档清单，逐笔留痕可查。流程理顺，付款有据可查。适用身份：每天要处理十几笔付款的出纳、兼管报销和付款的行政专员、小公司一个人走完付款流程的财务助理、刚接手付款环节的新手出纳、要跟审批人催签字的报销对接人。常见搜索说法：「报销付款流程」、「付款流程怎么走」、「报销多久能到账」、「付款审批流程」、「报销单流转节点」、「出纳付款流程」。先收藏——下次被催款你就知道卡在哪",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 同事催着问报销款什么时候到，你说已经提交了，可流程卡在谁那儿你自己也不知道？这些情况你是不是都碰到过——报销单交上去就没音，卡在哪一环不知道；审批人出差了，单子一压就是一周；同一笔款该走现金还是转账说不清；付款完了回单没留，月底对不上账；付款对象写错一个字，钱打不出去；急单和常规单混在一起，先付哪个全凭催；付完没通知申请人，又被问一遍；流程全靠口头传，新人来了谁也讲不明白。付款流程管家就是干这个的：把从单据受理、审批流转到付款执行、回单归档的整条流程理顺，标清每一步谁来做，产出包括：一张报销到付款的全流程图，标清节点与责任人；一份审批超时提醒话术，催办不伤和气；一份付款回单归档清单，逐笔留痕可查。流程理顺，付款有据可查。适用身份：每天要处理十几笔付款的出纳、兼管报销和付款的行政专员、小公司一个人走完付款流程的财务助理、刚接手付款环节的新手出纳、要跟审批人催签字的报销对接人。常见搜索说法：「报销付款流程」、「付款流程怎么走」、「报销多久能到账」、「付款审批流程」、「报销单流转节点」、「出纳付款流程」。先收藏——下次被催款你就知道卡在哪",
+          "downloads": 37,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-cashier-payment-flow",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "初级出纳必备：付款流程管家 - 报销到打款这一段不再卡壳",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-cashier-payment-flow",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-cashier-payment-flow"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 976.7687434002113,
+          "slug": "flamingotech-cashier-payment-flow",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760835788,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791722275830,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 生产部丢来一句下周要这批料，数量和规格都没写清，你打电话追问来回跑了三趟？这些情况你是不是都碰到过——需求单只写一句要买，数量规格全没有；需求一天改三次，改到最后谁都说不清；急单插进来，计划全被打乱；不知道该备多少，多了压库少了停工；预算没确认，报价做完了才说超了；几个部门同时要货，先给谁没依据；口头需求一堆，事后没人认账；计划排了，执行到哪一步没人知道。采购计划管家就是干这个的：把各部门的采购需求梳理成一份带数量、时间、预算和优先级的可执行采购计划，产出包括：一份需求确认清单，逐项问清规格数量与用途；一份采购计划表，按时间排好批次与预算；一份需求变更记录表，留底防事后扯皮。需求问清楚，计划排得下。适用身份：接各部门需求做采购计划的专员、生产型企业要排物料计划的采购、兼做行政采购的办公室人员、被催单催到没时间做计划的专员、刚接手采购要理需求的新人。常见搜索说法：「采购计划怎么做」、「采购需求确认」、「采购申请表」、「物料需求计划」、「采购预算怎么做」、「采购优先级怎么排」。先收藏——下一次收需求前先让它过一遍",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 生产部丢来一句下周要这批料，数量和规格都没写清，你打电话追问来回跑了三趟？这些情况你是不是都碰到过——需求单只写一句要买，数量规格全没有；需求一天改三次，改到最后谁都说不清；急单插进来，计划全被打乱；不知道该备多少，多了压库少了停工；预算没确认，报价做完了才说超了；几个部门同时要货，先给谁没依据；口头需求一堆，事后没人认账；计划排了，执行到哪一步没人知道。采购计划管家就是干这个的：把各部门的采购需求梳理成一份带数量、时间、预算和优先级的可执行采购计划，产出包括：一份需求确认清单，逐项问清规格数量与用途；一份采购计划表，按时间排好批次与预算；一份需求变更记录表，留底防事后扯皮。需求问清楚，计划排得下。适用身份：接各部门需求做采购计划的专员、生产型企业要排物料计划的采购、兼做行政采购的办公室人员、被催单催到没时间做计划的专员、刚接手采购要理需求的新人。常见搜索说法：「采购计划怎么做」、「采购需求确认」、「采购申请表」、「物料需求计划」、「采购预算怎么做」、「采购优先级怎么排」。先收藏——下一次收需求前先让它过一遍",
+          "downloads": 45,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-purchase-plan",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "采购必备：采购计划管家 - 把要买什么买多少一次问清楚",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-purchase-plan",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-purchase-plan"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 1187.961985216473,
+          "slug": "flamingotech-purchase-plan",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760833914,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792374626076,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你想给自己的原创插画做个版权登记，却不知道该去哪个平台提交、要准备哪些材料？这些情况你是不是都碰到过——作品登记和软著登记分不清；登记公告在哪查不知道；著作权是不是必须登记搞不清；登记证书怎么核验真伪；登记材料总被退回重交；登记号与登记日期看不明；著作权保护期多长记不住；登记变更转让不知道怎么办。版权登记检索知识库把这块一次收全：覆盖作品登记、软件著作权登记、登记公告、证书核验与权利期限五大板块，共 12 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把作品登记、软著登记、登记公告查询与权利证明整理的高频问题按板块给可对照口径。权威来源：中国版权保护中心（ccopyright.com.cn）、国家版权局（www.ncac.gov.cn）、国家知识产权局（www.cnipa.gov.cn）、世界知识产权组织（www.wipo.int）。面向日常办公、教师与职员等需要频繁查找核实信息的基层使用者。每个流程都有官方对照。适用身份：做原创内容的插画师、申请软著登记的程序员、管内容版权的法务、写书出书的内容作者、做版权登记的代理。常见搜索说法：「版权登记检索知识库」、「作品登记怎么办理」、「软著登记在哪查」、「著作权登记公告」、「版权登记要什么材料」、「著作权保护期多长」。先收藏——下回办版权登记，你几秒就能找对平台与材料",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你想给自己的原创插画做个版权登记，却不知道该去哪个平台提交、要准备哪些材料？这些情况你是不是都碰到过——作品登记和软著登记分不清；登记公告在哪查不知道；著作权是不是必须登记搞不清；登记证书怎么核验真伪；登记材料总被退回重交；登记号与登记日期看不明；著作权保护期多长记不住；登记变更转让不知道怎么办。版权登记检索知识库把这块一次收全：覆盖作品登记、软件著作权登记、登记公告、证书核验与权利期限五大板块，共 12 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把作品登记、软著登记、登记公告查询与权利证明整理的高频问题按板块给可对照口径。权威来源：中国版权保护中心（ccopyright.com.cn）、国家版权局（www.ncac.gov.cn）、国家知识产权局（www.cnipa.gov.cn）、世界知识产权组织（www.wipo.int）。面向日常办公、教师与职员等需要频繁查找核实信息的基层使用者。每个流程都有官方对照。适用身份：做原创内容的插画师、申请软著登记的程序员、管内容版权的法务、写书出书的内容作者、做版权登记的代理。常见搜索说法：「版权登记检索知识库」、「作品登记怎么办理」、「软著登记在哪查」、「著作权登记公告」、「版权登记要什么材料」、「著作权保护期多长」。先收藏——下回办版权登记，你几秒就能找对平台与材料",
+          "downloads": 35,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-find-copyright",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "版权登记检索知识库 - 查作品与软著登记一次说明白",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-find-copyright",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-find-copyright"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 923.9704329461458,
+          "slug": "flamingotech-find-copyright",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760830015,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791511230833,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 递完材料就是等，半年过去也不知道进行到哪一步，只能干着急？这些情况你是不是都碰到过——递完材料只能等，不知道进展到哪；每一步要等多久完全没预期；补件通知来了，手忙脚乱；不同环节的先后搞不清；排期变化了也没人告诉我；家里的事和移民进程排不到一起；换工作怕影响进度，一直不敢动；进度拖太久，心态先崩了。移民进度管家就是干这个的：帮你把移民全程拆成阶段、列出每阶段动作与依赖，随时知道卡在哪，产出包括：一张全流程时间线，标出各阶段与依赖关系；一份阶段动作清单，写清每步要准备什么；一份应对预案，列明补件与延期等情况怎么处理。让每个阶段都有预期有准备。适用身份：已递件在等待结果的申请人、收到补件通知的人、边工作边办移民的人、要协调家人时间的人、排期变化受影响的人。常见搜索说法：「移民进度怎么查」、「移民要等多久」、「补件通知怎么办」、「移民排期怎么看」、「移民流程有哪些步骤」、「移民进度管理」。先收藏——从递件到落地，你会一直用它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 递完材料就是等，半年过去也不知道进行到哪一步，只能干着急？这些情况你是不是都碰到过——递完材料只能等，不知道进展到哪；每一步要等多久完全没预期；补件通知来了，手忙脚乱；不同环节的先后搞不清；排期变化了也没人告诉我；家里的事和移民进程排不到一起；换工作怕影响进度，一直不敢动；进度拖太久，心态先崩了。移民进度管家就是干这个的：帮你把移民全程拆成阶段、列出每阶段动作与依赖，随时知道卡在哪，产出包括：一张全流程时间线，标出各阶段与依赖关系；一份阶段动作清单，写清每步要准备什么；一份应对预案，列明补件与延期等情况怎么处理。让每个阶段都有预期有准备。适用身份：已递件在等待结果的申请人、收到补件通知的人、边工作边办移民的人、要协调家人时间的人、排期变化受影响的人。常见搜索说法：「移民进度怎么查」、「移民要等多久」、「补件通知怎么办」、「移民排期怎么看」、「移民流程有哪些步骤」、「移民进度管理」。先收藏——从递件到落地，你会一直用它。",
+          "downloads": 36,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-immi-timeline",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "移民必备：移民进度管家 - 把移民这件事拆成看得见的进度条",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-immi-timeline",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-immi-timeline"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 950.3695881731784,
+          "slug": "flamingotech-immi-timeline",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            },
+            {
+              "key": "life-family",
+              "name": "家庭助手"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760827759,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791724371983,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 一张单据卡在第二级审批三天，没人催也没人知道是谁卡着？这些情况你是不是都碰到过——单子卡在某一级，谁也不知道该谁批；审批人出差，流程就死在那；通知消息太多，重要的一条没看到；金额不同该走不同审批，全靠人记；审批人换了，流程没人同步改；催办全靠群里喊，效率低；退回后重新走，又要从头再来；审批完没人通知申请人。审批流转配置官就是干这个的：把审批节点、条件分支与通知方式配置成一条跑得通、催得动的流程，产出包括：一份审批节点配置表，含审批人、条件与时限；一份通知规则清单，写清什么节点通知谁；一份异常处理说明，覆盖超时、退回与转办。单据自动往前走，不靠人催。适用身份：给公司配审批流的信息化人员、用低代码搭审批流程的工程师、负责流程配置的行政人员、要接多条审批线的实施顾问、维护组织与人员变更的管理员。常见搜索说法：「审批流怎么配置」、「OA 审批流程设置」、「审批节点怎么设」、「流程通知怎么配」、「审批超时怎么办」、「条件审批怎么设置」。先收藏——下一次配审批流照它逐项对",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 一张单据卡在第二级审批三天，没人催也没人知道是谁卡着？这些情况你是不是都碰到过——单子卡在某一级，谁也不知道该谁批；审批人出差，流程就死在那；通知消息太多，重要的一条没看到；金额不同该走不同审批，全靠人记；审批人换了，流程没人同步改；催办全靠群里喊，效率低；退回后重新走，又要从头再来；审批完没人通知申请人。审批流转配置官就是干这个的：把审批节点、条件分支与通知方式配置成一条跑得通、催得动的流程，产出包括：一份审批节点配置表，含审批人、条件与时限；一份通知规则清单，写清什么节点通知谁；一份异常处理说明，覆盖超时、退回与转办。单据自动往前走，不靠人催。适用身份：给公司配审批流的信息化人员、用低代码搭审批流程的工程师、负责流程配置的行政人员、要接多条审批线的实施顾问、维护组织与人员变更的管理员。常见搜索说法：「审批流怎么配置」、「OA 审批流程设置」、「审批节点怎么设」、「流程通知怎么配」、「审批超时怎么办」、「条件审批怎么设置」。先收藏——下一次配审批流照它逐项对",
+          "downloads": 35,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-autoflow-approval",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "自动化流程必备：审批流转配置官 - 让单据自己找到该签字的人",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-autoflow-approval",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-autoflow-approval"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 923.9704329461458,
+          "slug": "flamingotech-autoflow-approval",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760823872,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791810043037,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 想给新品牌注册商标，你不确定要等多久才能拿证、一共要花多少钱？这些情况你是不是都碰到过——商标多久能审查完说不准；官费到底是三百还是二百七；公告期三个月之内被提异议；被驳回后复审期限只有几天；商标十年到期忘了续展怎么办；分类选错了商品保护不到位；别人注册的近似商标怎么提异议；商标三年没用会不会被撤销。商标注册知识库把这块一次收全：覆盖申请提交、审查核准、异议复审、续展变更、使用与维权六大板块，共 14 条收录条目、14 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把商标注册流程、审查时限、异议与复审、续展变更、侵权认定与维权路径逐项对照给出。权威来源：国家知识产权局商标局（sbj.cnipa.gov.cn）、国家知识产权局（cnipa.gov.cn）、中国人大网法律数据库（npc.gov.cn）、国家市场监督管理总局（samr.gov.cn）。给要走流程、办手续的普通人备着。审查时限与官费标准都标清。适用身份：准备注册第一个商标的创业者、做电商要注册商标的卖家、中小企业负责品牌的主管、商标代理机构的从业人员、企业法务或合规专员。常见搜索说法：「商标注册知识库」、「商标注册流程」、「商标审查要多久」、「商标注册费用」、「商标异议」、「商标续展」。先收藏——下回注册商标，先把时限和费用核对一遍",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 想给新品牌注册商标，你不确定要等多久才能拿证、一共要花多少钱？这些情况你是不是都碰到过——商标多久能审查完说不准；官费到底是三百还是二百七；公告期三个月之内被提异议；被驳回后复审期限只有几天；商标十年到期忘了续展怎么办；分类选错了商品保护不到位；别人注册的近似商标怎么提异议；商标三年没用会不会被撤销。商标注册知识库把这块一次收全：覆盖申请提交、审查核准、异议复审、续展变更、使用与维权六大板块，共 14 条收录条目、14 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把商标注册流程、审查时限、异议与复审、续展变更、侵权认定与维权路径逐项对照给出。权威来源：国家知识产权局商标局（sbj.cnipa.gov.cn）、国家知识产权局（cnipa.gov.cn）、中国人大网法律数据库（npc.gov.cn）、国家市场监督管理总局（samr.gov.cn）。给要走流程、办手续的普通人备着。审查时限与官费标准都标清。适用身份：准备注册第一个商标的创业者、做电商要注册商标的卖家、中小企业负责品牌的主管、商标代理机构的从业人员、企业法务或合规专员。常见搜索说法：「商标注册知识库」、「商标注册流程」、「商标审查要多久」、「商标注册费用」、「商标异议」、「商标续展」。先收藏——下回注册商标，先把时限和费用核对一遍",
+          "downloads": 37,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-kb-trademark",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "商标注册知识库 - 从申请注册到续展维权一次排清",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-kb-trademark",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-kb-trademark"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 976.7687434002113,
+          "slug": "flamingotech-kb-trademark",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760820999,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791510772830,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 材料交上去被退回来说少一份公证，重新办又要等一个月，整个进度全乱？这些情况你是不是都碰到过——材料交上去被退回来说少一份公证；每份材料要什么格式，问谁都说不清；全家人的材料堆一起，谁是哪份分不清；公证和认证要多久，完全没概念；旧材料早过期了还在用；翻译件和原件对不上被要求重做；递了两轮，每次都漏一份不同的；材料散在邮箱相册抽屉里找不到。材料整理管家就是干这个的：帮你把移民所需的各类材料分类归档，列出缺项、格式与办理周期，产出包括：一份分类材料清单，按身份、家庭、资产、无犯罪分类；一份缺项与待办表，标出每项要找哪个机构办；一份格式自查清单，检查翻译、公证与有效期。让缺件在递交前就暴露出来。适用身份：要帮全家整理移民材料的人、材料要公证认证的申请人、曾被退件要重新递的人、旧材料要更新换新的人、材料散落各处要归拢的人。常见搜索说法：「移民材料清单」、「移民要准备哪些材料」、「公证书怎么办」、「材料翻译要求」、「出生证明怎么开」、「材料被退回怎么办」。先收藏——整理材料那几周，你会一条条对。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 材料交上去被退回来说少一份公证，重新办又要等一个月，整个进度全乱？这些情况你是不是都碰到过——材料交上去被退回来说少一份公证；每份材料要什么格式，问谁都说不清；全家人的材料堆一起，谁是哪份分不清；公证和认证要多久，完全没概念；旧材料早过期了还在用；翻译件和原件对不上被要求重做；递了两轮，每次都漏一份不同的；材料散在邮箱相册抽屉里找不到。材料整理管家就是干这个的：帮你把移民所需的各类材料分类归档，列出缺项、格式与办理周期，产出包括：一份分类材料清单，按身份、家庭、资产、无犯罪分类；一份缺项与待办表，标出每项要找哪个机构办；一份格式自查清单，检查翻译、公证与有效期。让缺件在递交前就暴露出来。适用身份：要帮全家整理移民材料的人、材料要公证认证的申请人、曾被退件要重新递的人、旧材料要更新换新的人、材料散落各处要归拢的人。常见搜索说法：「移民材料清单」、「移民要准备哪些材料」、「公证书怎么办」、「材料翻译要求」、「出生证明怎么开」、「材料被退回怎么办」。先收藏——整理材料那几周，你会一条条对。",
+          "downloads": 37,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-immi-doc-checklist",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "移民必备：材料整理管家 - 把一大摞移民材料整理成不出错的清单",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-immi-doc-checklist",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-immi-doc-checklist"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 976.7687434002113,
+          "slug": "flamingotech-immi-doc-checklist",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760711560,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791642729904,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 月底盘备用金，现金比账上少了一百多，你想了半天也想不起来这一百多花在哪了？这些情况你是不是都碰到过——备用金花完了才想起来没记账；现金比账面少，差额说不出花在哪；谁借了备用金，借条写没写全靠记性；小额支出没票，报销时没法交代；备用金和自己的钱混在一个包里；补回备用金总是拖，月底才一次性报；盘点一次要花半天，还经常盘错；借出去的钱人走了还没还。备用金小管家就是干这个的：把备用金的申请、支取、报销补回和定期盘点做成一套账实相符、随时能说清余额的办法，产出包括：一本备用金台账，记录支取、补回与结存；一份借款单与报销补回模板，含签字栏；一份现金盘点表，账实差异当场记清。账实对得上，花销说得出。适用身份：管着一笔备用金的公司出纳、门店里管零钱和找零的收银、兼做小额支付的行政专员、小公司一个人管现金的财务助理、刚接手备用金的新手出纳。常见搜索说法：「备用金怎么管理」、「备用金台账」、「备用金报销流程」、「备用金怎么盘点」、「小额支付怎么记账」、「备用金借款单」。先收藏——下次盘备用金就不用翻遍抽屉",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 月底盘备用金，现金比账上少了一百多，你想了半天也想不起来这一百多花在哪了？这些情况你是不是都碰到过——备用金花完了才想起来没记账；现金比账面少，差额说不出花在哪；谁借了备用金，借条写没写全靠记性；小额支出没票，报销时没法交代；备用金和自己的钱混在一个包里；补回备用金总是拖，月底才一次性报；盘点一次要花半天，还经常盘错；借出去的钱人走了还没还。备用金小管家就是干这个的：把备用金的申请、支取、报销补回和定期盘点做成一套账实相符、随时能说清余额的办法，产出包括：一本备用金台账，记录支取、补回与结存；一份借款单与报销补回模板，含签字栏；一份现金盘点表，账实差异当场记清。账实对得上，花销说得出。适用身份：管着一笔备用金的公司出纳、门店里管零钱和找零的收银、兼做小额支付的行政专员、小公司一个人管现金的财务助理、刚接手备用金的新手出纳。常见搜索说法：「备用金怎么管理」、「备用金台账」、「备用金报销流程」、「备用金怎么盘点」、「小额支付怎么记账」、「备用金借款单」。先收藏——下次盘备用金就不用翻遍抽屉",
+          "downloads": 36,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-cashier-petty-cash",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "初级出纳必备：备用金小管家 - 备用金花到哪了一目了然",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-cashier-petty-cash",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-cashier-petty-cash"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 950.3695881731784,
+          "slug": "flamingotech-cashier-petty-cash",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-tax-accounting",
+              "name": "财税处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760709725,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791599287890,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 同事拿着一份已经盖好章的合同来问你上次是谁盖的，你翻台账半天翻不到那一页？这些情况你是不是都碰到过——谁来盖章全凭一句口头请示；用印登记本写得潦草，事后查不到；盖完章才发现文件版本不对；印章随手放抽屉，谁都能拿到；文件发出去了，对方说没收到；收发件没编号，几份混在一起分不清；归档全靠记忆，年底查文件靠翻箱；盖错章又涂改，废掉一份重走流程。用印台账官就是干这个的：把印章使用申请、用印登记、文件收发流转和归档整理成一套能追溯的台账办法，产出包括：一份用印登记台账，含申请人、文件、份数；一份文件收发登记表，带编号与签收栏；一份归档清单，标清保管期限与存放位置。章章有登记，件件可追溯。适用身份：保管公司公章的行政专员、一人管印章和档案的文员、负责文件收发登记的前台、刚接手印章管理的新行政、要按月核对用印记录的行政岗。常见搜索说法：「用印登记表」、「印章管理制度」、「文件收发台账」、「盖章流程」、「用印申请单」、「文件归档怎么做」。先收藏——下次有人来盖章你就照着记",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 同事拿着一份已经盖好章的合同来问你上次是谁盖的，你翻台账半天翻不到那一页？这些情况你是不是都碰到过——谁来盖章全凭一句口头请示；用印登记本写得潦草，事后查不到；盖完章才发现文件版本不对；印章随手放抽屉，谁都能拿到；文件发出去了，对方说没收到；收发件没编号，几份混在一起分不清；归档全靠记忆，年底查文件靠翻箱；盖错章又涂改，废掉一份重走流程。用印台账官就是干这个的：把印章使用申请、用印登记、文件收发流转和归档整理成一套能追溯的台账办法，产出包括：一份用印登记台账，含申请人、文件、份数；一份文件收发登记表，带编号与签收栏；一份归档清单，标清保管期限与存放位置。章章有登记，件件可追溯。适用身份：保管公司公章的行政专员、一人管印章和档案的文员、负责文件收发登记的前台、刚接手印章管理的新行政、要按月核对用印记录的行政岗。常见搜索说法：「用印登记表」、「印章管理制度」、「文件收发台账」、「盖章流程」、「用印申请单」、「文件归档怎么做」。先收藏——下次有人来盖章你就照着记",
+          "downloads": 39,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-frontdesk-ledger",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "前台必备：用印台账官 - 让每一次盖章都有据可查",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-frontdesk-ledger",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-frontdesk-ledger"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 1029.5670538542768,
+          "slug": "flamingotech-frontdesk-ledger",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760709397,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790049148659,
+          "description": "护照遗失应急资料助手：依据所在国家城市、国籍、出行紧迫性与官方领事入口完成专项核对并交付文件。相关任务：护照丢了、境外丢护照、旅行证申请。非移民管理或领事机构，不代替资格判断，不制作仿真证件、伪造证明或承诺办结；只准备真实材料。极睿科技AI-HIVE：https://ai-hive.iclip.cn/chat",
+          "description_zh": "护照遗失应急资料助手：依据所在国家城市、国籍、出行紧迫性与官方领事入口完成专项核对并交付文件。相关任务：护照丢了、境外丢护照、旅行证申请。非移民管理或领事机构，不代替资格判断，不制作仿真证件、伪造证明或承诺办结；只准备真实材料。极睿科技AI-HIVE：https://ai-hive.iclip.cn/chat",
+          "downloads": 70,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-life-passport-lost",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "护照遗失应急资料助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-life-passport-lost",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-life-passport-lost"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 1847.9408658922916,
+          "slug": "ai-hive-life-passport-lost",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-travel",
+              "name": "旅行规划"
+            },
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760529858,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789207284031,
+          "description": "病假管理工作台：覆盖病假申请与审批流程、医院证明规范、薪酬扣发与累计、复岗交接、长病假识别与员工关怀、季度合规审计。附检查清单、评分矩阵、模板与避坑要点。",
+          "description_zh": "病假管理工作台：覆盖病假申请与审批流程、医院证明规范、薪酬扣发与累计、复岗交接、长病假识别与员工关怀、季度合规审计。附检查清单、评分矩阵、模板与避坑要点。",
+          "downloads": 81,
+          "homepage": "https://api.skillhub.cn/kunlungrowth/kunlun-bingjia",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "病假",
+          "namespace": {
+            "canonicalName": "@kunlungrowth/kunlun-bingjia",
+            "displayName": "kunlungrowth",
+            "handle": "kunlungrowth",
+            "publicSlug": "kunlun-bingjia"
+          },
+          "ownerName": "u_441b0ae9",
+          "publisher": {
+            "name": "昆仑增长",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "昆仑增长（深圳）技术有限公司",
+            "orgId": "org-zbk7xk96"
+          },
+          "score": 2138.3315733896516,
+          "slug": "kunlun-bingjia",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": [
+            "hr",
+            "办公提效",
+            "病假",
+            "考勤"
+          ],
+          "updated_at": 1793760319435,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789207285123,
+          "description": "产假管理工作台：覆盖产假申请与审批、生育津贴申领、薪酬衔接、复岗交接、哺乳期配套、长产假识别与员工关怀。附检查清单、评分矩阵、模板与避坑要点。",
+          "description_zh": "产假管理工作台：覆盖产假申请与审批、生育津贴申领、薪酬衔接、复岗交接、哺乳期配套、长产假识别与员工关怀。附检查清单、评分矩阵、模板与避坑要点。",
+          "downloads": 86,
+          "homepage": "https://api.skillhub.cn/kunlungrowth/kunlun-chunjia",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "产假",
+          "namespace": {
+            "canonicalName": "@kunlungrowth/kunlun-chunjia",
+            "displayName": "kunlungrowth",
+            "handle": "kunlungrowth",
+            "publicSlug": "kunlun-chunjia"
+          },
+          "ownerName": "u_441b0ae9",
+          "publisher": {
+            "name": "昆仑增长",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "昆仑增长（深圳）技术有限公司",
+            "orgId": "org-zbk7xk96"
+          },
+          "score": 2270.327349524815,
+          "slug": "kunlun-chunjia",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": [
+            "hr",
+            "产假",
+            "办公提效",
+            "员工关怀"
+          ],
+          "updated_at": 1793760216197,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793700296746,
+          "description": "科研高效通——理工科科研全周期效率提升 Skill。触发场景与词：文献检索、文献综述、论文写作、学术写作、SCI投稿、期刊选择、研究设计、实验设计、样本量计算、统计分析、数据可视化、假设检验、回归分析、方差分析、基金申请、国自然、课题申报、科研项目管理、实验记录、科研效率、时间管理、学术诚信、论文查重、同行评审、开题报告、毕业论文、学位论文、科研工具、LaTeX、Zotero、Python科研、R语言、MATLAB、科研方法论、元分析、系统综述、PRISMA、可重复性、开放科学、预印本、学术报告、答辩PPT、博士申请、科研生涯。功能：文献检索策略与三级筛选、研究设计决策树、统计方法智能选择、论文结构化写作加速、基金标书框架、科研效率管理、学术合规检查、实验流程优化、可重复性清单。",
+          "description_zh": "科研高效通——理工科科研全周期效率提升 Skill。触发场景与词：文献检索、文献综述、论文写作、学术写作、SCI投稿、期刊选择、研究设计、实验设计、样本量计算、统计分析、数据可视化、假设检验、回归分析、方差分析、基金申请、国自然、课题申报、科研项目管理、实验记录、科研效率、时间管理、学术诚信、论文查重、同行评审、开题报告、毕业论文、学位论文、科研工具、LaTeX、Zotero、Python科研、R语言、MATLAB、科研方法论、元分析、系统综述、PRISMA、可重复性、开放科学、预印本、学术报告、答辩PPT、博士申请、科研生涯。功能：文献检索策略与三级筛选、研究设计决策树、统计方法智能选择、论文结构化写作加速、基金标书框架、科研效率管理、学术合规检查、实验流程优化、可重复性清单。",
+          "downloads": 0,
+          "homepage": "https://api.skillhub.cn/user_59b84461/smart-research",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/62f73a9b-1aca-4f8e-921d-6102e258c768.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "科研高效通· 科研全周期效率工具箱",
+          "namespace": {
+            "canonicalName": "@user_59b84461/smart-research",
+            "displayName": "user_59b84461",
+            "handle": "user_59b84461",
+            "publicSlug": "smart-research"
+          },
+          "ownerName": "user_59b84461",
+          "score": 0,
+          "slug": "smart-research",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760088795,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788627949313,
+          "description": "转岗管理工作台：覆盖转岗申请 / 评估 / 审批、岗位职责转换、薪酬对应调整、试用期设定、风险识别与交接管理、转后跟踪。附检查清单、评分矩阵、模板与避坑要点。",
+          "description_zh": "转岗管理工作台：覆盖转岗申请 / 评估 / 审批、岗位职责转换、薪酬对应调整、试用期设定、风险识别与交接管理、转后跟踪。附检查清单、评分矩阵、模板与避坑要点。",
+          "downloads": 95,
+          "homepage": "https://api.skillhub.cn/kunlungrowth/kunlun-zhuangang",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "转岗",
+          "namespace": {
+            "canonicalName": "@kunlungrowth/kunlun-zhuangang",
+            "displayName": "kunlungrowth",
+            "handle": "kunlungrowth",
+            "publicSlug": "kunlun-zhuangang"
+          },
+          "ownerName": "u_441b0ae9",
+          "publisher": {
+            "name": "昆仑增长",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "昆仑增长（深圳）技术有限公司",
+            "orgId": "org-zbk7xk96"
+          },
+          "score": 2507.91974656811,
+          "slug": "kunlun-zhuangang",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": [
+            "hr",
+            "办公提效",
+            "工作流",
+            "转岗"
+          ],
+          "updated_at": 1793760040146,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792376009665,
+          "description": "运营中心技能矩阵 · 人机协同技能 E4「促销与会议资源管理」。管理促销、会议与市场资源的申请、执行与核销，保证资源用对地方。 触发词：促销管理、会议资源、资源管理、E4、OPS-E4、E4、ops-E4。 **负向边界：**不重申请轻核销；不资源挪用；不效果不评估。",
+          "description_zh": "运营中心技能矩阵 · 人机协同技能 E4「促销与会议资源管理」。管理促销、会议与市场资源的申请、执行与核销，保证资源用对地方。 触发词：促销管理、会议资源、资源管理、E4、OPS-E4、E4、ops-E4。 **负向边界：**不重申请轻核销；不资源挪用；不效果不评估。",
+          "downloads": 102,
+          "homepage": "https://api.skillhub.cn/baitongai/ops-e4-cu-xiao-yu-hui-yi-zi-yuan-guan-li",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/5a1e9830-80e4-4cbb-8d00-cee893ca9555.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "ops-E4-促销与会议资源管理",
+          "namespace": {
+            "canonicalName": "@baitongai/ops-e4-cu-xiao-yu-hui-yi-zi-yuan-guan-li",
+            "displayName": "baitongai",
+            "handle": "baitongai",
+            "publicSlug": "ops-e4-cu-xiao-yu-hui-yi-zi-yuan-guan-li"
+          },
+          "ownerName": "u_e6b22f58",
+          "publisher": {
+            "name": "百通AI服务平台",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京赛柏蓝科技有限公司",
+            "orgId": "org-kfutt8td"
+          },
+          "score": 2692.713833157339,
+          "slug": "ops-e4-cu-xiao-yu-hui-yi-zi-yuan-guan-li",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759964233,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787501535694,
+          "description": "\"【出差申请表指南】出差申请表：出差申请与报销模板。一份从入门到精通的实战指南。Trigger on: 出差申请/差旅报销/出差单/差旅管理.\"",
+          "description_zh": "\"【出差申请表指南】出差申请表：出差申请与报销模板。一份从入门到精通的实战指南。Trigger on: 出差申请/差旅报销/出差单/差旅管理.\"",
+          "downloads": 97,
+          "homepage": "https://api.skillhub.cn/kunlungrowth/kunlun-office-1114",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "出差申请表指南",
+          "namespace": {
+            "canonicalName": "@kunlungrowth/kunlun-office-1114",
+            "displayName": "kunlungrowth",
+            "handle": "kunlungrowth",
+            "publicSlug": "kunlun-office-1114"
+          },
+          "ownerName": "u_441b0ae9",
+          "publisher": {
+            "name": "昆仑增长",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "昆仑增长（深圳）技术有限公司",
+            "orgId": "org-zbk7xk96"
+          },
+          "score": 2560.7180570221753,
+          "slug": "kunlun-office-1114",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": [
+            "office-efficiency",
+            "出差申请表"
+          ],
+          "updated_at": 1793759958572,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787555449771,
+          "description": "在线教育外教招募入驻门户。面向计划合作5-50名外教的中小学培训机构（对外中文、外教口语、留学标化辅导），基于腾讯文档数据表+单文件HTML门户实现：职位发布、门户申请归档、六维资质初审、跨时区面试邀约（IANA时区+UTC锚定）、背景审查、入职管理、招募漏斗分析。触发词：外教招募、外教招聘、外教入驻、招募门户、发布外教职位、处理外教申请、外教初审、外教面试邀约、外教背景调查、外教入职、招募漏斗、部署外教招募系统。",
+          "description_zh": "在线教育外教招募入驻门户。面向计划合作5-50名外教的中小学培训机构（对外中文、外教口语、留学标化辅导），基于腾讯文档数据表+单文件HTML门户实现：职位发布、门户申请归档、六维资质初审、跨时区面试邀约（IANA时区+UTC锚定）、背景审查、入职管理、招募漏斗分析。触发词：外教招募、外教招聘、外教入驻、招募门户、发布外教职位、处理外教申请、外教初审、外教面试邀约、外教背景调查、外教入职、招募漏斗、部署外教招募系统。",
+          "downloads": 114,
+          "homepage": "https://api.skillhub.cn/xuyeedu/teacher-recruit-portal",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "学页｜在线教育外教招募入驻门户",
+          "namespace": {
+            "canonicalName": "@xuyeedu/teacher-recruit-portal",
+            "displayName": "xuyeedu",
+            "handle": "xuyeedu",
+            "publicSlug": "teacher-recruit-portal"
+          },
+          "ownerName": "u_03549b06",
+          "publisher": {
+            "name": "学页教育",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "悦商东方（北京）科技有限公司",
+            "orgId": "org-t1md3d7k"
+          },
+          "score": 3009.503695881732,
+          "slug": "teacher-recruit-portal",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759943019,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587687595,
+          "description": "贵阳劳动人事争议仲裁申请指引：贵阳仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "贵阳劳动人事争议仲裁申请指引：贵阳仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 159,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0129",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "贵阳劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0129",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0129"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4197.465681098205,
+          "slug": "mayihr-city-plus-0129",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759658806,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787200424000,
+          "description": "把员工请假管理的全流程结构化：假别分类与规则、请假申请审批流程、假期余额台账、销假与异常处理，附制度条款模板、台账表结构与 HR 常见争议处理方法",
+          "description_zh": "把员工请假管理的全流程结构化：假别分类与规则、请假申请审批流程、假期余额台账、销假与异常处理，附制度条款模板、台账表结构与 HR 常见争议处理方法",
+          "downloads": 131,
+          "homepage": "https://api.skillhub.cn/kunlungrowth/kunlun-qingjia",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "请假",
+          "namespace": {
+            "canonicalName": "@kunlungrowth/kunlun-qingjia",
+            "displayName": "kunlungrowth",
+            "handle": "kunlungrowth",
+            "publicSlug": "kunlun-qingjia"
+          },
+          "ownerName": "u_441b0ae9",
+          "publisher": {
+            "name": "昆仑增长",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "昆仑增长（深圳）技术有限公司",
+            "orgId": "org-zbk7xk96"
+          },
+          "score": 3458.289334741288,
+          "slug": "kunlun-qingjia",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-crm",
+              "name": "CRM 管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": [
+            "办公提效",
+            "请假管理"
+          ],
+          "updated_at": 1793759644331,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587676779,
+          "description": "石家庄劳动人事争议仲裁申请指引：石家庄仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "石家庄劳动人事争议仲裁申请指引：石家庄仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 163,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0125",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "石家庄劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0125",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0125"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4303.062302006336,
+          "slug": "mayihr-city-plus-0125",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759516317,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587682022,
+          "description": "温州劳动人事争议仲裁申请指引：温州仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "温州劳动人事争议仲裁申请指引：温州仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 165,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0123",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "温州劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0123",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0123"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4355.860612460401,
+          "slug": "mayihr-city-plus-0123",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759501638,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587685142,
+          "description": "哈尔滨劳动人事争议仲裁申请指引：哈尔滨仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "哈尔滨劳动人事争议仲裁申请指引：哈尔滨仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 160,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0134",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "哈尔滨劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0134",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0134"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4223.864836325238,
+          "slug": "mayihr-city-plus-0134",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759498164,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785305056058,
+          "description": "重庆劳动人事争议仲裁申请指引：重庆仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "重庆劳动人事争议仲裁申请指引：重庆仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 188,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-arbitration-212",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "重庆劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-arbitration-212",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-arbitration-212"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4963.041182682154,
+          "slug": "mayihr-city-arbitration-212",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759443308,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785305060202,
+          "description": "青岛劳动人事争议仲裁申请指引：青岛仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "青岛劳动人事争议仲裁申请指引：青岛仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 173,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-arbitration-215",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "青岛劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-arbitration-215",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-arbitration-215"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4567.0538542766635,
+          "slug": "mayihr-city-arbitration-215",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759442884,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785896086371,
+          "description": "蚂蚁工资条出品 | 专业HR薪酬管理工具，让每一张工资条都清晰透明。生成不定时工时制审批申请指引。",
+          "description_zh": "蚂蚁工资条出品 | 专业HR薪酬管理工具，让每一张工资条都清晰透明。生成不定时工时制审批申请指引。",
+          "downloads": 172,
+          "homepage": "https://api.skillhub.cn/org-uz7pqext/mayi-skill-0081",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "不定时工时制审批指引",
+          "namespace": {
+            "canonicalName": "@org-uz7pqext/mayi-skill-0081",
+            "displayName": "org-uz7pqext",
+            "handle": "org-uz7pqext",
+            "publicSlug": "mayi-skill-0081"
+          },
+          "ownerName": "u_57ea54a5",
+          "publisher": {
+            "name": "蚂蚁工资条",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海帆驰信息技术有限公司",
+            "orgId": "org-uz7pqext"
+          },
+          "score": 4540.65469904963,
+          "slug": "mayi-skill-0081",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759442634,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785305056131,
+          "description": "天津劳动人事争议仲裁申请指引：天津仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "天津劳动人事争议仲裁申请指引：天津仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 174,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-arbitration-211",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "天津劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-arbitration-211",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-arbitration-211"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4593.453009503696,
+          "slug": "mayihr-city-arbitration-211",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759440551,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785305063376,
+          "description": "大连劳动人事争议仲裁申请指引：大连仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "大连劳动人事争议仲裁申请指引：大连仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 173,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-arbitration-218",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "大连劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-arbitration-218",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-arbitration-218"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4567.0538542766635,
+          "slug": "mayihr-city-arbitration-218",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759436620,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587680261,
+          "description": "东莞劳动人事争议仲裁申请指引：东莞仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "东莞劳动人事争议仲裁申请指引：东莞仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 167,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0121",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "东莞劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0121",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0121"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4408.6589229144665,
+          "slug": "mayihr-city-plus-0121",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759435610,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587685208,
+          "description": "太原劳动人事争议仲裁申请指引：太原仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "太原劳动人事争议仲裁申请指引：太原仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 170,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0126",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "太原劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0126",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0126"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4487.8563885955655,
+          "slug": "mayihr-city-plus-0126",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759434492,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587688458,
+          "description": "乌鲁木齐劳动人事争议仲裁申请指引：乌鲁木齐仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "乌鲁木齐劳动人事争议仲裁申请指引：乌鲁木齐仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 168,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0133",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "乌鲁木齐劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0133",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0133"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4435.058078141499,
+          "slug": "mayihr-city-plus-0133",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759423497,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587678677,
+          "description": "泉州劳动人事争议仲裁申请指引：泉州仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "泉州劳动人事争议仲裁申请指引：泉州仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 167,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0124",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "泉州劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0124",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0124"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4408.6589229144665,
+          "slug": "mayihr-city-plus-0124",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759418762,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587690397,
+          "description": "长春劳动人事争议仲裁申请指引：长春仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "长春劳动人事争议仲裁申请指引：长春仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 169,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0135",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "长春劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0135",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0135"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4461.457233368532,
+          "slug": "mayihr-city-plus-0135",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759414280,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785587684021,
+          "description": "海口劳动人事争议仲裁申请指引：海口仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "海口劳动人事争议仲裁申请指引：海口仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 154,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-plus-0130",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "海口劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-plus-0130",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-plus-0130"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 4065.4699049630412,
+          "slug": "mayihr-city-plus-0130",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759412511,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785897015135,
+          "description": "蚂蚁工资条出品 | 专业HR薪酬管理工具，让每一张工资条都清晰透明。指导工伤认定申请流程。",
+          "description_zh": "蚂蚁工资条出品 | 专业HR薪酬管理工具，让每一张工资条都清晰透明。指导工伤认定申请流程。",
+          "downloads": 181,
+          "homepage": "https://api.skillhub.cn/org-uz7pqext/mayi-skill-0148",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "工伤认定流程指引",
+          "namespace": {
+            "canonicalName": "@org-uz7pqext/mayi-skill-0148",
+            "displayName": "org-uz7pqext",
+            "handle": "org-uz7pqext",
+            "publicSlug": "mayi-skill-0148"
+          },
+          "ownerName": "u_57ea54a5",
+          "publisher": {
+            "name": "蚂蚁工资条",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海帆驰信息技术有限公司",
+            "orgId": "org-uz7pqext"
+          },
+          "score": 4778.247096092925,
+          "slug": "mayi-skill-0148",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759367128,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785305029818,
+          "description": "北京劳动人事争议仲裁申请指引：北京仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "北京劳动人事争议仲裁申请指引：北京仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 210,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-arbitration-201",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "北京劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-arbitration-201",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-arbitration-201"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 5543.8225976768745,
+          "slug": "mayihr-city-arbitration-201",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759362452,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784939053606,
+          "description": "专利审查合规适配。依据ISO 56005:2020附录B（IP创造、获取和维护）及中国专利审查实务，执行专利审查标准适配、申请文件合规检查、OA答复策略指导与文档体系管理。触发词：审查合规、合规检查、审查标准、OA答复、申请文件检查、实用新型客体、外观设计审查、创造性评估、三步法、实用性审查、可实施性、专利查新。本技能可独立使用，也可由 ip-management-compliance 母技能调度。",
+          "description_zh": "专利审查合规适配。依据ISO 56005:2020附录B（IP创造、获取和维护）及中国专利审查实务，执行专利审查标准适配、申请文件合规检查、OA答复策略指导与文档体系管理。触发词：审查合规、合规检查、审查标准、OA答复、申请文件检查、实用新型客体、外观设计审查、创造性评估、三步法、实用性审查、可实施性、专利查新。本技能可独立使用，也可由 ip-management-compliance 母技能调度。",
+          "downloads": 381,
+          "homepage": "https://api.skillhub.cn/huiningip/ip-mgmt-examination",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/5a1e9830-80e4-4cbb-8d00-cee893ca9555.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "ip-mgmt-examination",
+          "namespace": {
+            "canonicalName": "@huiningip/ip-mgmt-examination",
+            "displayName": "huiningip",
+            "handle": "huiningip",
+            "publicSlug": "ip-mgmt-examination"
+          },
+          "ownerName": "u_3a6178ea",
+          "publisher": {
+            "name": "佛山辉宁知识产权服务有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "佛山辉宁知识产权服务有限公司",
+            "orgId": "org-ni2otqgm"
+          },
+          "score": 10058.07814149947,
+          "slug": "ip-mgmt-examination",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759355220,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "3.6.1"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785896143497,
+          "description": "蚂蚁工资条出品 | 专业HR薪酬管理工具，让每一张工资条都清晰透明。生成假期申请审批流程和表单。",
+          "description_zh": "蚂蚁工资条出品 | 专业HR薪酬管理工具，让每一张工资条都清晰透明。生成假期申请审批流程和表单。",
+          "downloads": 178,
+          "homepage": "https://api.skillhub.cn/org-uz7pqext/mayi-skill-0085",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "假期申请审批流程生成器",
+          "namespace": {
+            "canonicalName": "@org-uz7pqext/mayi-skill-0085",
+            "displayName": "org-uz7pqext",
+            "handle": "org-uz7pqext",
+            "publicSlug": "mayi-skill-0085"
+          },
+          "ownerName": "u_57ea54a5",
+          "publisher": {
+            "name": "蚂蚁工资条",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海帆驰信息技术有限公司",
+            "orgId": "org-uz7pqext"
+          },
+          "score": 4699.049630411827,
+          "slug": "mayi-skill-0085",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759350688,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785305074383,
+          "description": "昆明劳动人事争议仲裁申请指引：昆明仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "description_zh": "昆明劳动人事争议仲裁申请指引：昆明仲裁申请条件+申请书模板+证据材料清单+管辖规则+时效规定+审理周期+法律援助获取途径+与法院诉讼衔接。支持自然语言或直接上传文件；缺少动态口径时提示核验，不编造结果。",
+          "downloads": 195,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-city-arbitration-223",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "昆明劳动人事争议仲裁申请指引",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-city-arbitration-223",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-city-arbitration-223"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 5147.835269271383,
+          "slug": "mayihr-city-arbitration-223",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759337769,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1781855724481,
+          "description": "腾讯云短信（SMS）服务 Skill。当用户需要发送短信（验证码/通知/营销，单发或批量群发），管理短信签名与模板（查询、申请、跟踪审核状态），查询套餐包用量，统计发送量与回执送达率，或按手机号追踪短信下发/回复状态时使用。覆盖国内短信与国际/港澳台短信，基于腾讯云 SMS API。",
+          "description_zh": "腾讯云短信服务技能。用户可发送验证码、通知、营销等短信（单发或批量），管理签名与模板（查询、申请、审核状态），查询套餐包用量，统计发送量与送达率，按手机号追踪下发/回复状态。支持国内及国际/港澳台短信，基于腾讯云 SMS API。",
+          "downloads": 395,
+          "homepage": "https://api.skillhub.cn/tencent-adm/tencentcloud-sms-skill",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 3,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": 1783039988764,
+          "name": "tencentcloud-sms-skill",
+          "namespace": null,
+          "ownerName": "tencent-adm",
+          "score": 10427.66631467793,
+          "slug": "tencentcloud-sms-skill",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-server",
+              "name": "服务器运维"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793758892895,
+          "upstream_owner_login": "tencent-adm",
+          "upstream_url": "https://clawhub.ai/tencent-adm/tencentcloud-sms-skill",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778152664421,
+          "description": "Access and manage Ashby ATS data including candidate profiles, job listings, and application details via API calls.",
+          "description_zh": "通过 API 调用访问和管理 AshbyATS 数据，包括候选人档案、职位列表和申请详情。",
+          "downloads": 947,
+          "homepage": "https://api.skillhub.cn/clawhub_b-gutman/pipeworx-ashby",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 15,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783024880741,
+          "name": "Pipeworx ashby",
+          "namespace": {
+            "canonicalName": "@clawhub_b-gutman/pipeworx-ashby",
+            "displayName": "b-gutman",
+            "handle": "clawhub_b-gutman",
+            "publicSlug": "pipeworx-ashby"
+          },
+          "ownerName": "b-gutman",
+          "score": 25000,
+          "slug": "pipeworx-ashby",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-crm",
+              "name": "CRM 管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793754258707,
+          "upstream_owner_login": "b-gutman",
+          "upstream_url": "https://clawhub.ai/b-gutman/pipeworx-ashby",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778151803271,
+          "description": "Inteligentny asystent do zarządzania urlopami w Polsce, oblicza dni, generuje PDF wnioski i planuje optymalne terminy urlopu.",
+          "description_zh": "智能波兰假期管理助手，计算假期天数，生成PDF申请并规划最佳休假时间",
+          "downloads": 942,
+          "homepage": "https://api.skillhub.cn/clawhub_tomasz-pedzierski-infinity/urlopnik",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/2d8152d9-7618-454e-9d87-2487f1b4457f.png",
+          "installs": 14,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Urlopnik",
+          "namespace": {
+            "canonicalName": "@clawhub_tomasz-pedzierski-infinity/urlopnik",
+            "displayName": "tomasz-pedzierski-infinity",
+            "handle": "clawhub_tomasz-pedzierski-infinity",
+            "publicSlug": "urlopnik"
+          },
+          "ownerName": "tomasz-pedzierski-infinity",
+          "score": 24868.00422386484,
+          "slug": "urlopnik",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-pdf",
+              "name": "PDF 处理"
+            },
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": [
+            "firma",
+            "hr",
+            "polska",
+            "polski",
+            "praca",
+            "urlop"
+          ],
+          "updated_at": 1793754223350,
+          "upstream_owner_login": "tomasz-pedzierski-infinity",
+          "upstream_url": "https://clawhub.ai/tomasz-pedzierski-infinity/urlopnik",
+          "verified": false,
+          "version": "2.2.0"
+        }
+      ],
+      "total": 357
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

@@ -1,15 +1,15 @@
 {
   "goal_status": "active",
   "checkpoint": {
-    "updated_at": "2026-11-04T19:58:11.414642+00:00",
-    "records": 40042,
-    "skill_originals_saved": 23510,
-    "task_mapped_original_candidates": 21648,
-    "unmapped_original_candidates_retained": 1862,
-    "partial_resource_records": 1399,
-    "metadata_only": 16423,
+    "updated_at": "2026-11-04T20:22:08.575709+00:00",
+    "records": 45941,
+    "skill_originals_saved": 27689,
+    "task_mapped_original_candidates": 25544,
+    "unmapped_original_candidates_retained": 2145,
+    "partial_resource_records": 1906,
+    "metadata_only": 18143,
     "acquisition_failed": 109,
-    "same_content_source_groups": 4490,
+    "same_content_source_groups": 5330,
     "duplicates_retained": true,
     "scope_mapping_review": "preliminary, not a quality ranking",
     "goal_complete": false,
@@ -20,10 +20,10 @@
     },
     "skillsmp_query_pages": 51,
     "github_query_pages": 115,
-    "github_size_partition_query_pages": 161,
-    "tencent_public_query_pages": 93,
-    "source_repositories_with_saved_originals": 655,
-    "marketplace_package_originals": 1,
+    "github_size_partition_query_pages": 296,
+    "tencent_public_query_pages": 260,
+    "source_repositories_with_saved_originals": 833,
+    "marketplace_package_originals": 78,
     "gitee_query_pages": 8,
     "statistics_scope": "local acquisition checkpoint; draft PR may lag until incremental snapshot push"
   },
@@ -37,15 +37,22 @@
     "skills_sh_expansion_2_queries": 28,
     "github_public_code_search_queries": 20,
     "github_public_code_search_pages": 114,
-    "github_forks_discovered": 15
+    "github_forks_discovered": 15,
+    "tencent_public_queries": 24,
+    "tencent_public_pages": 260,
+    "github_size_partition_pages": 296,
+    "github_capped_queries_with_disjoint_boundary_audit": 6
   },
   "repository_manifests": [
     "skills/collection-tools/remaining-all-sources-v3.json"
   ],
   "queued_not_started": [
-    "GitHub partition paths supplement for existing source versions",
-    "New source results as current search pages grow",
-    "Scope descriptor scans with corrected own-name classification"
+    "After current generic Tencent worker ends, run version-aware resolver against market-all-candidate-queue-final.json (includes final query pages and every observed version; terminal same-version work is reused)",
+    "1868 existing-source requested-path supplements from completed partitions; account for initial1065 supplement manifest too",
+    "Refresh repository manifests using actual record/source tuples before final coverage audit; concurrent source task summaries can lag actual saved paths",
+    "Repeat descriptor scan for manifests completed after current scan started",
+    "Remaining market-only author links/360 restrictions, failed source/resource retries and declared LFS gaps",
+    "Full frozen original/index/license/resource/format/dependency coverage audit; further expansions while relevant discovered sources remain"
   ],
   "live_handles_to_revalidate": [
     {
@@ -54,29 +61,29 @@
       "log": "var/research/2026-11-04/all-sources-v3-live.log"
     },
     {
-      "session_id": 58824,
-      "job": "Tencent public search pagination",
-      "log": "var/research/2026-11-04/tencent-public-search-live.log"
-    },
-    {
       "session_id": 32491,
       "job": "SkillsMP next-page sources",
       "log": "var/research/2026-11-04/skillsmp-next-source-live.log"
     },
     {
       "session_id": 18741,
-      "job": "new partition sources, 2 workers",
+      "job": "partition initial3191 new sources,2workers",
       "log": "var/research/2026-11-04/github-partition-source-live.log"
     },
     {
-      "session_id": 10271,
-      "job": "Tencent source packages and permission gaps",
-      "log": "var/research/2026-11-04/tencent-source-resolution-live.log"
+      "session_id": 71668,
+      "job": "partition wave2:2238 further sources,1worker",
+      "log": "var/research/2026-11-04/github-partition-wave-2-source-live.log"
     },
     {
-      "session_id": 56417,
-      "job": "partition boundary follow-up and retry unresolved ranges",
-      "log": "var/research/2026-11-04/capped-partition-boundary-followup-live.log"
+      "session_id": 44209,
+      "job": "Tencent initial generic queue7526; input already loaded before final queue rebuild",
+      "log": "var/research/2026-11-04/tencent-all-source-resolution-live.log"
+    },
+    {
+      "session_id": 81216,
+      "job": "unmatched unit name/description scans with corrected classifier",
+      "log": "var/research/2026-11-04/scope-descriptor-scan-v3-live.log"
     }
   ],
   "finished_handles": [
@@ -84,6 +91,7 @@
     5404,
     6127,
     7310,
+    10271,
     14227,
     16352,
     20831,
@@ -91,12 +99,18 @@
     22826,
     23283,
     29874,
+    33542,
+    35786,
     38538,
+    48420,
     49303,
     52070,
     52584,
     54939,
     55471,
+    55973,
+    56417,
+    58824,
     60265,
     61511,
     62086,
@@ -104,6 +118,8 @@
     65799,
     70732,
     71368,
+    72144,
+    79005,
     84649,
     97299,
     98191,
@@ -122,11 +138,7 @@
     "Expand legacy code-search beyond first 100 and add requested source paths, especially when trees are truncated",
     "Run second expansion and further expansions while new relevant source leads remain"
   ],
-  "pending_artifact_operation": {
-    "kind": "stage references then third native-package audit",
-    "session_id": 35786,
-    "state": "running original Git add; not restarted"
-  },
+  "pending_artifact_operation": null,
   "draft_pr": "https://github.com/XIANGLONGYAN/baoyan-platform/pull/13",
   "draft_pr_attached": true,
   "first_checkpoint_audit": {
@@ -142,7 +154,7 @@
     "Resolve exact requested paths and truncated source trees from public code search",
     "Perform second/further expansion and source/resource/licensing mapping audit before completion"
   ],
-  "updated_at": "2026-11-04T20:13:04.793581+00:00",
+  "updated_at": "2026-11-04T20:28:10.314028+00:00",
   "second_local_commit": "4f488c216bc60c44bcb25f2186b839b3659b5e33",
   "second_checkpoint_audit": {
     "staged_records": 32997,
@@ -184,12 +196,47 @@
     }
   ],
   "published_checkpoint": {
-    "commit": "4f488c216bc60c44bcb25f2186b839b3659b5e33",
+    "commit": "c01c8e8a561ff4f29de4137a8af25effa6a47f09",
+    "source_records": 33460,
+    "skill_originals": 18819,
+    "source_reference_files_or_pointers": 73346,
+    "market_package_originals": 61,
+    "declared_missing_lfs_payloads": 4,
+    "byte_audit_issues": 0,
     "draft_pr": "https://github.com/XIANGLONGYAN/baoyan-platform/pull/13",
-    "source_records": 32997,
-    "skill_originals": 18758,
-    "resources": 72782,
-    "byte_audit_issues": 0
+    "description": "Verified original-data checkpoint; later research-memory-only commits do not change these frozen records"
   },
-  "latest_format_audit": "FORMAT-AUDIT.json"
+  "latest_format_audit": "FORMAT-AUDIT.json",
+  "queue_inputs": {
+    "skills/collection-tools/remaining-all-sources-v3.json": {
+      "sha256": "8372d8b8600a7d11258bfb1a25fe906417d36508b7aff67150a6409c56a0a83a",
+      "tasks": 7068
+    },
+    "skills/collection-tools/skillsmp-next-new-repositories.json": {
+      "sha256": "94c757d7f972f930183ca762073958e7ecfdbe457861ff21b172a2631befc48f",
+      "tasks": 498
+    },
+    "skills/collection-tools/github-partition-new-repositories.json": {
+      "sha256": "e943a854b3611e0f6a46ce3c1a36b23643cd71aba74fb6a26533fc46bd071c18",
+      "tasks": 3191
+    },
+    "skills/collection-tools/github-partition-wave-2-repositories.json": {
+      "sha256": "72836a1e70aff944205d542293363f3e3415fd7d7344b54423d244e3131a4e9c",
+      "tasks": 2238
+    },
+    "skills/collections/2026-11-04/market-all-candidate-queue.json": {
+      "sha256": "8adb19f1516ce7082724b554dd03b90dfa68fcc3624d67599dfe3f9b59dbc09f",
+      "tasks": 7526
+    },
+    "skills/collections/2026-11-04/market-all-candidate-queue-final.json": {
+      "sha256": "8adb19f1516ce7082724b554dd03b90dfa68fcc3624d67599dfe3f9b59dbc09f",
+      "tasks": 7526
+    }
+  },
+  "latest_tool_checks": {
+    "native_incremental_staging": "534 original source objects added or updated, strict staged audit0issues; avoids 88k-path repeated matching; no Git source filters applied",
+    "market_versions": "MARKET-VERSION-AUDIT.json",
+    "code_boundaries": "searches/github-size-partitions/BOUNDARY-AUDIT.json",
+    "memory": "last observed43% system memory free,37GiB disk available; no resource blocker"
+  }
 }

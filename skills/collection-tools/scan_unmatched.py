@@ -48,7 +48,11 @@ def scan(path):
             previous["items"].append(row)
             previous["scope_mapping_version"] = "v2"
             previous["updated_at"] = collect.now()
-            collect.write_json(dest, previous)
+            # Original files/records are saved per item. Large source manifests
+            # should not rewrite a growing JSON array after every descriptor.
+            if len(previous["items"]) % 200 == 0:
+                collect.write_json(dest, previous)
+        collect.write_json(dest, previous)
         latest = {row["source_path"]: row for row in previous["items"]}
         collect.report({"scope_scan_repository": repo, "unique_paths_checked": len(latest),
                         "attempts_retained": len(previous["items"]),

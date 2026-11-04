@@ -4,6 +4,7 @@ Only GET public metadata/files/packages. Never purchase, authenticate, install,
 or execute source code. An accessible ZIP is not itself permission to archive it.
 """
 import concurrent.futures
+import argparse
 import io
 import json
 import re
@@ -32,7 +33,7 @@ def get(url):
                         "--max-filesize", str(8 * 1024 * 1024), "--write-out", "\n%{http_code}", url],
                        capture_output=True, timeout=38)
     body, _, status = p.stdout.rpartition(b"\n")
-    if status in (b"401", b"403", b"429"):
+    if status == b"429":
         STOP.set()
     if p.returncode or status != b"200":
         raise RuntimeError("public-http-" + status.decode(errors="replace"))
@@ -64,7 +65,13 @@ def permission(archive, skill_paths):
 
 def resolve(item):
     key = item["namespace"] + "/" + item["slug"]
-    checkpoint = PROGRESS / (collect.sha(key.encode()) + ".json")
+    observed = item.get("observed_version")
+    legacy = PROGRESS / (collect.sha(key.encode()) + ".json")
+    if legacy.exists():
+        old = json.loads(legacy.read_text())
+        if old.get("version") == observed and old.get("state") in ("original-archived", "metadata-only-permission-gap", "paid-listing-only"):
+            return
+    checkpoint = PROGRESS / (collect.sha((key + "@" + str(observed or "latest")).encode()) + ".json")
     if checkpoint.exists() and json.loads(checkpoint.read_text()).get("state") in ("original-archived", "metadata-only-permission-gap", "paid-listing-only"):
         return
     row = {"source": key, "checked_at": collect.now(), "automatic_execution": False}
@@ -72,7 +79,7 @@ def resolve(item):
         ns = urllib.parse.urlencode({"namespace": item["namespace"]})
         root = BASE + "/api/v1/skills/" + urllib.parse.quote(item["slug"], safe="")
         detail = json.loads(get(root + "?" + ns))
-        version = detail.get("latestVersion", {}).get("version")
+        version = observed or detail.get("latestVersion", {}).get("version")
         assert version, "No published version"
         row["version"] = version
         pricing = item.get("channel_pricing") or detail.get("pricing")
@@ -116,9 +123,10 @@ def resolve(item):
                 body = archive.read(path)
                 fm = collect.frontmatter(body.decode("utf-8-sig"))
                 repo = "skillhub.cn/" + key
-                record_key = repo + "@" + version + "/" + path
-                record = {"id": repo + "@" + version + ":" + path, "repository": repo,
-                          "source_type": "marketplace-listing", "source_commit": version, "source_version": version,
+                pinned = version + "@sha256:" + collect.sha(body)
+                record_key = repo + "@" + pinned + "/" + path
+                record = {"id": repo + "@" + pinned + ":" + path, "repository": repo,
+                          "source_type": "marketplace-listing", "source_commit": pinned, "source_version": version,
                           "source_path": path, "source_url": "https://skillhub.cn/skills/" + item["slug"] + "?" + ns,
                           "name": fm.get("name") or item["name"], "description": collect.short_metadata_excerpt(fm.get("description", "")),
                           "description_is_short_metadata_excerpt": True, "retrieved_at": collect.now(),
@@ -135,7 +143,10 @@ def resolve(item):
     collect.report({"market_source": key, "state": row["state"]})
 
 
-items = json.loads((collect.OUT / "market-direct-candidate-queue.json").read_text())
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--queue", type=collect.Path, default=collect.OUT / "market-direct-candidate-queue.json")
+args = parser.parse_args()
+items = json.loads(args.queue.read_text())
 items.sort(key=lambda r: (not any(w in (r.get("name") or "") + r["slug"] for w in ("保研", "推免", "套磁", "baoyan", "taoci", "professor")), r["slug"]))
 with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
     list(pool.map(resolve, items))
