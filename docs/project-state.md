@@ -12,7 +12,11 @@ create_goal状态active，未设token预算，目标见[skill-collection-goal](s
 
 原始资料、来源/许可/依赖、查询、缺口与索引位于[夜间集合](../skills/collections/2026-11-04/README.md)。自有收集工具在skills/collection-tools；原始外部脚本只下载不执行，无付费模型调用。Python独立CA缺失曾导致原文获取失败，已切换使用正常校验证书的系统curl并重试；没有关闭TLS校验。已核对一批本地SHA256与Git blob摘要；全量资源/相关性和两轮扩展仍未完成。
 
-采集过程可恢复记录见skills/collections/2026-11-04/progress.json。结束本轮前需重新核对工具句柄4020（market）、14162（web）是否仍活跃；日志在忽略的var/research/2026-11-04。其他种子、初轮市场查询、头信息预取、Gitee、SkillsMP、额外网页来源任务已终结；不要因日志静止或旧PID文件就重复启动活任务。若句柄已终结，再按原文/记录/缓存恢复失败或未处理项。
+采集过程可恢复记录见skills/collections/2026-11-04/progress.json。恢复时先核对工具句柄4020（market）、14162（web）、95011（公开保研代码搜索的固定版本）是否仍活跃；日志在忽略的var/research/2026-11-04。其他种子、初轮市场查询、头信息预取、Gitee、SkillsMP、额外网页来源任务已终结；不要因日志静止或旧PID文件就重复启动活任务。若句柄已终结，再按原文/记录/缓存恢复失败或未处理项。
+
+[草稿PR #13](https://github.com/XIANGLONGYAN/baoyan-platform/pull/13)已创建并attach，研究资料留在该分支，未合并main。第一批暂存审计3150条记录中1975份Skill原文、4331个引用资源与原始Git blob一致，审计结果在STAGED-AUDIT.json；这不是全量适用性/资源完备性验收。
+
+首轮关键词扩展24组查询已执行完，新的来源尚待建队和处理；GitHub直接代码搜索修正legacy不支持的is:public写法后取得100条明确public的结果，已保留观察到的版本并启动61个仓库/版本任务。100条是当前分页范围，不是全部结果。还须补精确requested_paths及截断树展开，避免仅靠目录词匹配漏项。
 
 下一步：继续发现队列，启动SkillsMP来源队列及处理市场专有/失效来源；完成潜在相关未扫描路径、依赖和失败重试、至少两轮换词/渠道/关联扩展、覆盖与缺口报告、PR。Goal仍active，不得按当前条数标complete；之前5个示例只是基线。
 

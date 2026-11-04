@@ -1,15 +1,15 @@
 {
   "goal_status": "active",
   "checkpoint": {
-    "updated_at": "2026-11-04T14:35:23.239820+00:00",
-    "records": 2952,
-    "snapshots": 1895,
-    "complete_folders": 1862,
-    "partial_folders": 33,
-    "metadata_only": 1041,
-    "failed": 16,
-    "repositories_processed": 49,
-    "same_content_source_groups": 331,
+    "updated_at": "2026-11-04T14:50:40.876794+00:00",
+    "records": 4412,
+    "snapshots": 2564,
+    "complete_folders": 2518,
+    "partial_folders": 46,
+    "metadata_only": 1818,
+    "failed": 30,
+    "repositories_processed": 70,
+    "same_content_source_groups": 483,
     "duplicates_retained": true,
     "resource_audit_complete": false,
     "scope_mapping_review": "preliminary; collection is intentionally broad",
@@ -19,7 +19,9 @@
   "completed_searches": {
     "skills_sh_initial_queries": 50,
     "skillsmp_public_api_queries": 25,
-    "gitee_api_queries": 8
+    "gitee_api_queries": 8,
+    "skills_sh_expansion_1_queries": 24,
+    "github_public_code_search_results": 100
   },
   "repository_manifests": [
     "skills/collection-tools/seeds.json",
@@ -30,18 +32,24 @@
     "skills/collection-tools/observed-version-repositories.json"
   ],
   "queued_not_started": [
-    "skills/collection-tools/skillsmp-repositories.json"
+    "skills/collection-tools/skillsmp-repositories.json",
+    "skills/collection-tools/github-code-baoyan-repositories.json"
   ],
   "live_handles_to_revalidate": [
     {
       "session_id": 4020,
-      "job": "market repository collection",
+      "job": "market source collection",
       "log": "var/research/2026-11-04/market-collection-live.log"
     },
     {
       "session_id": 14162,
-      "job": "initial web primary-source collection",
+      "job": "initial web source collection",
       "log": "var/research/2026-11-04/web-source-collection-live.log"
+    },
+    {
+      "session_id": 95011,
+      "job": "exact observed repository versions from public baoyan code search",
+      "log": "var/research/2026-11-04/github-code-baoyan-collection-live.log"
     }
   ],
   "finished_handles": [
@@ -52,7 +60,9 @@
     52584,
     5404,
     55471,
-    65799
+    65799,
+    98653,
+    3072
   ],
   "remaining": [
     "Finish discovered repository queues",
@@ -61,6 +71,19 @@
     "Inspect repository tree truncation and unprocessed potentially related SKILL paths",
     "Audit references, resources, licenses, failed retries and original file hashes",
     "Run and record at least two expansion search rounds",
-    "Produce final coverage/gaps/report and reviewable PR; keep goal active until verified"
-  ]
+    "Produce final coverage/gaps/report and reviewable PR; keep goal active until verified",
+    "Inspect public-code-search 100-result cap, preserve observed versions and expand direct baoyan/fork discovery.",
+    "Build repository queues from expansion-1 queries without dropping duplicates",
+    "Expand legacy code-search beyond first 100 and add requested source paths, especially when trees are truncated",
+    "Run second expansion and further expansions while new relevant source leads remain"
+  ],
+  "pending_artifact_operation": null,
+  "draft_pr": "https://github.com/XIANGLONGYAN/baoyan-platform/pull/13",
+  "draft_pr_attached": true,
+  "first_checkpoint_audit": {
+    "staged_source_records": 3150,
+    "skill_originals_verified": 1975,
+    "resource_originals_verified": 4331,
+    "issues": 0
+  }
 }
