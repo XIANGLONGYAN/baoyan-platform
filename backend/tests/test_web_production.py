@@ -29,6 +29,13 @@ def production_settings(directory):
     )
 
 
+def test_codex_engine_requires_closed_team_registration_in_production(tmp_path, monkeypatch):
+    monkeypatch.setenv("MODEL_PROVIDER", "codex")
+    with pytest.raises(ValueError, match="可信团队内测"):
+        create_web_app(Settings(tmp_path / "tasks", INTERNAL_KEY),
+                       account_settings=production_settings(tmp_path / "accounts"), enqueue=lambda _: None)
+
+
 @pytest.fixture
 def production_web(tmp_path, monkeypatch):
     deliveries = {}

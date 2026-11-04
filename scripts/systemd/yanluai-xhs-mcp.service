@@ -1,0 +1,28 @@
+[Unit]
+Description=Yanlu AI private Xiaohongshu MCP connector
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/var/lib/yanluai/xhs-mcp/bin/xiaohongshu-mcp-linux-amd64
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=yanluai
+Group=yanluai
+WorkingDirectory=/var/lib/yanluai/xhs-mcp
+Environment=XDG_CACHE_HOME=/var/lib/yanluai/xhs-mcp/cache
+EnvironmentFile=/etc/yanluai/xhs-mcp.env
+ExecStart=/var/lib/yanluai/xhs-mcp/bin/xiaohongshu-mcp-linux-amd64 -port 127.0.0.1:18060
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/yanluai
+
+[Install]
+WantedBy=multi-user.target

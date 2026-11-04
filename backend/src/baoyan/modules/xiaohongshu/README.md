@@ -1,6 +1,6 @@
 # 小红书查询模块 v0.1
 
-更新：2026-10-29。定位：**共用一个小红书采集账号的模块**，把一次有边界的查询做成可复用的业务 API。已接入有网站账号的工作台，任务按注册用户隔离；内部脚本 API 仍采用单操作者身份。香港内测暂未接通MCP，采集显式关闭，不能把页面部署视为采集已在线。持续订阅与逐用户小红书账号绑定尚未实现。网页启动方式见[前端说明](../../../../../frontend/README.md)。
+更新：2026-10-29。定位：**共用一个小红书采集账号的模块**，把一次有边界的查询做成可复用的业务 API。已接入有网站账号的工作台，任务按注册用户隔离；内部脚本 API 仍采用单操作者身份。2026-11-03香港MCP/浏览器已部署，操作者本机扫码后授权同步登录状态，服务器真实搜索与正文读取通过；关键词采集已开放，网页及Codex整理验收进展见项目状态。持续订阅与逐用户小红书账号绑定尚未实现。网页启动方式见[前端说明](../../../../../frontend/README.md)。
 
 本模块集中保存[小红书 MCP 连接器](connector/README.md)、研究 Skill、查询流程、后台队列和任务保存代码。底层采集由锁定的第三方 `xpzouying/xiaohongshu-mcp v2.5.5` 执行；不是小红书官方 API。本模块只开放登录检查、搜索和正文读取，不提供发布、评论、私信等操作。
 
@@ -288,3 +288,48 @@ uv run --project backend --extra api --extra model --frozen --env-file .env baoy
 # 线上启用状态
 
 `XHS_COLLECTION_ENABLED=0` 时，采集和智能调研的新任务均返回503，不入队；历史仍可查看。网页显示“采集服务尚未启用”并禁用提交，避免在尚未部署/登录MCP时制造失败任务。默认值1用于兼容已有本机验证环境；新香港部署显式设为0，完成云端采集器、扫码登录、worker和模型联合验收后再启用。此开关表示运营者是否启用功能，`/capabilities`仍只描述配置，不保证外部服务的即时健康状态。
+
+## 香港采集器与可选Codex整理（2026-11-03）
+
+服务器已有工作台后，管理员可以执行：
+
+```bash
+python3 scripts/deploy.py prepare-xhs
+python3 scripts/deploy.py prepare-codex
+```
+
+前者复用锁定v2.5.5，安装浏览器依赖，设置固定的私有AUTH_TOKEN和Cookie路径，启用仅监听127.0.0.1:18060的systemd服务；不会自动打开采集开关。后者从官方npm分发安装固定Codex CLI0.166.0及伴随资源，验证SHA512/ELF/版本；不自动登录或修改模型选择。上游API仅由后端调用，网页不暴露MCP端口或账号登录状态文件。
+
+本次香港的未登录访问重定向rednote.com，国内站二维码未能返回；已在本机扫码，并取得用户明确授权后，将本项目采集器的登录状态私密同步到香港，实际登录检查和正文读取通过。仅看到cookies.json存在不能判断已登录。失效后需要操作者重新核验与扫码，不对访问限制做无限重试。
+
+Codex是可选的可信团队内测整理引擎；基础搜索、正文和保存不依赖任何模型。配置示例：
+
+```dotenv
+MODEL_PROVIDER=codex
+CODEX_BINARY=/srv/yanluai/tools/codex
+CODEX_TIMEOUT_SECONDS=120
+# MODEL_NAME可留空，使用Codex默认模型；此模式不要求API地址或API Key。
+```
+
+操作者先在执行机器以服务用户完成官方Codex登录，例如 `runuser -u yanluai -- /srv/yanluai/tools/codex login --device-auth`，由本人在官方页面完成授权。登录由CLI管理，应用不读取/复制认证文件；共用操作者的Codex额度。当前适用于closed团队内测，生产invite模式会拒绝该配置。官方支持的自动化方式见[非交互调用](https://learn.chatgpt.com/docs/non-interactive-mode#authenticate-in-automation)；账号授权与实际调用仍需单独验证。
+
+CodexChatClient只返回回答或结构化工具提议，真实小红书调用继续由现有Python允许列表、预算、来源记录与引用检查执行。Codex在临时目录使用只读权限；shell、图像文件、apps/plugins、MCP、web和子Agent工具关闭，拒绝额外权限，且不继承应用密钥。取消/超时会终止模型进程组。运行失败时保留已取得的资料，不向网页返回原始CLI/HTTP错误。
+
+原 `MODEL_PROVIDER` 留空或API方式继续使用既有Chat Completions配置，不绑定具体厂商。capabilities仍仅描述配置，不保证登录、额度或外部服务即时可用。数据与Cookie在固定私有运行目录跨发布保留；当前备份以SQLite和workbench.env为主，认证文件另按运维流程保管，恢复机器可能需要重新登录。
+
+
+## DeepSeek接入（2026-11-04）
+
+复用既有OpenAI兼容Chat Completions接口，不新增独立服务。仅在私密后端环境填写：
+
+```dotenv
+MODEL_PROVIDER=api
+MODEL_API_BASE=https://api.deepseek.com
+MODEL_NAME=deepseek-flash
+MODEL_API_KEY=在私密配置中填写真实密钥
+MODEL_THINKING=disabled
+```
+
+MODEL_THINKING留空时不发送thinking字段；enabled/disabled仅适用于支持该字段的模型服务。DeepSeek当前默认思考开启，本轮先显式关闭，以减少内测等待；适配保留私有工具轮次所需reasoning_content，但不会将其作为网页回答返回。官方接口见[调用说明](https://api-docs.deepseek.com/)与[工具调用](https://api-docs.deepseek.com/guides/tool_calls/)。
+
+香港服务器已验证models与基础chat请求HTTP200；真实关键词总结和自主调研完成情况以[项目状态](../../../../../docs/project-state.md)为准。Codex为可选适配，本轮不依赖其服务器登录。API配置不影响同事模块现有独立DEEPSEEK_*配置；发布与密钥更新均保留用户数据库及登录会话。

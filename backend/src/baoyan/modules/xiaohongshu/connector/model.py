@@ -12,6 +12,7 @@ import ipaddress
 import json
 import math
 import os
+import shutil
 from dataclasses import dataclass
 from typing import Any, Awaitable, Callable, Literal, Mapping, Protocol
 from urllib.parse import urlsplit
@@ -49,10 +50,26 @@ class ModelSettings:
     api_base: str
     api_key: str
     model: str
+    provider: str = "api"
+    codex_binary: str | None = None
+    codex_timeout: float = 120
+    thinking_mode: Literal["enabled", "disabled"] | None = None
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> ModelSettings:
         values = os.environ if env is None else env
+        if values.get("MODEL_PROVIDER", "").strip().lower() == "codex":
+            binary = shutil.which(values.get("CODEX_BINARY", "").strip() or "codex")
+            if not binary:
+                raise ModelConfigurationError("Codex整理引擎尚未安装，请管理员配置CODEX_BINARY并登录。")
+            try:
+                timeout = float(values.get("CODEX_TIMEOUT_SECONDS", "120"))
+            except ValueError:
+                timeout = 0
+            if not math.isfinite(timeout) or not 1 <= timeout <= 600:
+                raise ModelConfigurationError("CODEX_TIMEOUT_SECONDS必须为1至600秒。")
+            return cls("", "", values.get("MODEL_NAME", "").strip() or "codex-default",
+                       provider="codex", codex_binary=os.path.abspath(binary), codex_timeout=timeout)
         names = ("MODEL_API_BASE", "MODEL_API_KEY", "MODEL_NAME")
         missing = [name for name in names if not values.get(name, "").strip()]
         if missing:
@@ -82,7 +99,19 @@ class ModelSettings:
                 "MODEL_API_BASE 必须使用 HTTPS（本机 loopback 地址允许 HTTP），"
                 "且不得包含账号、密码、查询参数或片段。"
             )
-        return cls(api_base=api_base, api_key=api_key, model=model)
+        thinking_mode = values.get("MODEL_THINKING", "").strip().lower() or None
+        if thinking_mode not in (None, "enabled", "disabled"):
+            raise ModelConfigurationError("MODEL_THINKING必须为空、enabled或disabled。")
+        return cls(api_base=api_base, api_key=api_key, model=model, thinking_mode=thinking_mode)
+
+
+def create_model_client(settings: ModelSettings, *, timeout: float = 120):
+    if settings.provider == "codex":
+        from .codex import CodexChatClient
+        return CodexChatClient(settings.codex_binary, timeout=min(timeout, settings.codex_timeout))
+    from openai import AsyncOpenAI
+    return AsyncOpenAI(base_url=settings.api_base, api_key=settings.api_key,
+                       timeout=timeout, max_retries=0)
 
 
 @dataclass(repr=False)
@@ -141,6 +170,7 @@ async def run_model(
     max_tool_calls: int = 12,
     skill_instructions: str | None = None,
     on_progress: Callable[[int, int], Awaitable[None]] | None = None,
+    thinking_mode: Literal["enabled", "disabled"] | None = None,
 ) -> ModelRunResult:
     """Run a serial function-calling conversation with explicit finite budgets.
 
@@ -162,6 +192,8 @@ async def run_model(
         raise ValueError("max_rounds must be a positive integer")
     if type(max_tool_calls) is not int or max_tool_calls < 0:
         raise ValueError("max_tool_calls must be a non-negative integer")
+    if thinking_mode not in (None, "enabled", "disabled"):
+        raise ValueError("Unsupported thinking mode")
 
     if skill_instructions is not None and (
         not isinstance(skill_instructions, str) or not skill_instructions.strip()
@@ -182,6 +214,8 @@ async def run_model(
         if on_progress is not None:
             await on_progress(round_number, used_calls)
         request: dict[str, Any] = {"model": model_name, "messages": messages}
+        if thinking_mode is not None:
+            request["extra_body"] = {"thinking": {"type": thinking_mode}}
         if tools:
             request.update(tools=tools, tool_choice="auto")
         response = await model_client.chat.completions.create(**request)
@@ -195,6 +229,13 @@ async def run_model(
             raise ModelProtocolError("模型返回了不支持的消息格式。")
 
         assistant_message: dict[str, Any] = {"role": "assistant", "content": content}
+        reasoning = getattr(message, "reasoning_content", None)
+        if reasoning is not None:
+            if not isinstance(reasoning, str):
+                raise ModelProtocolError("模型返回了不支持的推理消息格式。")
+            # Providers such as DeepSeek require this field on subsequent tool rounds.
+            # It remains in the private request transcript, never the public result.
+            assistant_message["reasoning_content"] = reasoning
         if not calls:
             messages.append(assistant_message)
             if getattr(choice, "finish_reason", None) == "length":

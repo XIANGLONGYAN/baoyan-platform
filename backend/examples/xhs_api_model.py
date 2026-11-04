@@ -1,10 +1,10 @@
-"""Let a configured API model use the read-only Xiaohongshu connector.
+"""Let a configured model use the read-only Xiaohongshu connector.
 
 Run from the project using its Python environment, for example:
     uv run --project backend --extra model --frozen python backend/examples/xhs_api_model.py '先检查小红书登录状态'
 
 Set MODEL_API_BASE, MODEL_API_KEY, MODEL_NAME and connector environment
-variables before running. No model, paid provider or research strategy is
+variables before running, or select the optional closed-team Codex provider. No model, paid provider or research strategy is
 hard-coded. The compatible endpoint must implement Chat Completions function
 calling, including tool_choice. Calls execute serially in the application.
 Use HTTPS for remote model endpoints; HTTP is allowed only for local loopback
@@ -21,6 +21,7 @@ import sys
 from baoyan.modules.xiaohongshu.connector.model import (
     ModelConfigurationError,
     ModelSettings,
+    create_model_client,
     run_model,
 )
 
@@ -33,21 +34,16 @@ async def run(args: argparse.Namespace) -> int:
     if not args.prompt.strip():
         raise ModelConfigurationError("请输入需要模型完成的任务。")
 
-    from openai import AsyncOpenAI
     from baoyan.modules.xiaohongshu.connector.client import XiaohongshuClient
 
-    async with AsyncOpenAI(
-        base_url=settings.api_base,
-        api_key=settings.api_key,
-        timeout=60.0,
-        max_retries=0,
-    ) as model_client:
+    async with create_model_client(settings, timeout=60) as model_client:
         async with XiaohongshuClient.from_env() as connector:
             result = await run_model(
                 args.prompt,
                 connector=connector,
                 model_client=model_client,
                 model_name=settings.model,
+                thinking_mode=settings.thinking_mode,
                 max_rounds=args.max_rounds,
                 max_tool_calls=args.max_tool_calls,
             )
