@@ -1,0 +1,827 @@
+{
+  "checked_at": "2026-11-04T20:38:51.288605+00:00",
+  "statistics_scope": "Live local snapshot, not a frozen final report",
+  "records_checked": 50693,
+  "record_status_counts": {
+    "collected": 29123,
+    "metadata-only": 19356,
+    "partial": 2108,
+    "acquisition-failed": 106
+  },
+  "metadata_only_reasons": {
+    "license_requires_review": 19324,
+    "source_symlink_alias": 32
+  },
+  "acquisition_failure_reasons": {
+    "source_curl_exit_28": 44,
+    "source_curl_exit_35": 51,
+    "source_curl_exit_56": 4,
+    "git_blob_integrity_mismatch": 1,
+    "source_curl_exit_16": 2,
+    "'utf-8' codec can't decode byte 0xbd in position 37: invalid start byte": 1,
+    "Invalid IPv6 URL": 1,
+    "source_network_error": 1,
+    "'utf-8' codec can't decode byte 0xb3 in position 70: invalid start byte": 1
+  },
+  "resource_gap_occurrences_by_reason": {
+    "linked_resource_absent_in_source_tree": 7280,
+    "source_curl_exit_28": 107,
+    "large_resource_not_downloaded": 55,
+    "source_curl_exit_35": 139,
+    "resource_license_requires_review": 1419,
+    "source_symlink_not_followed": 2,
+    "source_curl_exit_56": 5,
+    "source_network_error": 4,
+    "source_curl_exit_16": 2
+  },
+  "resource_gap_examples": {
+    "linked_resource_absent_in_source_tree": [
+      {
+        "record_id": "David-Li0406/meta-skill-evloving@ca3a335628981df10c36e00cb9850df2c247ab9a:skill-flow/data/skills-refined-36k/skillsmp/writing-plans-30/SKILL.md",
+        "source_url": "https://github.com/David-Li0406/meta-skill-evloving/blob/ca3a335628981df10c36e00cb9850df2c247ab9a/skill-flow/data/skills-refined-36k/skillsmp/writing-plans-30/SKILL.md",
+        "path": "skill-flow/data/skills-refined-36k/skillsmp/common-patterns/bd-commands.md"
+      },
+      {
+        "record_id": "David-Li0406/meta-skill-evloving@ca3a335628981df10c36e00cb9850df2c247ab9a:skill-flow/data/skills-refined-36k/skillsmp/writing-plans-30/SKILL.md",
+        "source_url": "https://github.com/David-Li0406/meta-skill-evloving/blob/ca3a335628981df10c36e00cb9850df2c247ab9a/skill-flow/data/skills-refined-36k/skillsmp/writing-plans-30/SKILL.md",
+        "path": "skill-flow/data/skills-refined-36k/skillsmp/writing-plans-30/resources/task-examples.md"
+      },
+      {
+        "record_id": "gabrielmoreira/agent-skills-mirror@ff2349756f61f4db45405d51d0cf0464f8fb5bf1:mirrors/repos/Dokhacgiakhoa@Agent-Skills-4-Vibe-Coding-CLI/.agent/skills/code-review-excellence/SKILL.md",
+        "source_url": "https://github.com/gabrielmoreira/agent-skills-mirror/blob/ff2349756f61f4db45405d51d0cf0464f8fb5bf1/mirrors/repos/Dokhacgiakhoa@Agent-Skills-4-Vibe-Coding-CLI/.agent/skills/code-review-excellence/SKILL.md",
+        "path": "mirrors/repos/Dokhacgiakhoa@Agent-Skills-4-Vibe-Coding-CLI/.agent/skills/code-review-excellence/sub-skills/implementation-playbook.md"
+      },
+      {
+        "record_id": "gabrielmoreira/agent-skills-mirror@ff2349756f61f4db45405d51d0cf0464f8fb5bf1:mirrors/repos/AgentTeam-TaichuAI@ScienceClaw/Skills/copywriting/SKILL.md",
+        "source_url": "https://github.com/gabrielmoreira/agent-skills-mirror/blob/ff2349756f61f4db45405d51d0cf0464f8fb5bf1/mirrors/repos/AgentTeam-TaichuAI@ScienceClaw/Skills/copywriting/SKILL.md",
+        "path": "mirrors/repos/AgentTeam-TaichuAI@ScienceClaw/Skills/copywriting/references/copy-frameworks.md"
+      },
+      {
+        "record_id": "gabrielmoreira/agent-skills-mirror@ff2349756f61f4db45405d51d0cf0464f8fb5bf1:mirrors/repos/AgentTeam-TaichuAI@ScienceClaw/Skills/copywriting/SKILL.md",
+        "source_url": "https://github.com/gabrielmoreira/agent-skills-mirror/blob/ff2349756f61f4db45405d51d0cf0464f8fb5bf1/mirrors/repos/AgentTeam-TaichuAI@ScienceClaw/Skills/copywriting/SKILL.md",
+        "path": "mirrors/repos/AgentTeam-TaichuAI@ScienceClaw/Skills/copywriting/references/natural-transitions.md"
+      }
+    ],
+    "source_curl_exit_28": [
+      {
+        "record_id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/SKILL.md",
+        "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/SKILL.md",
+        "path": "cli-tool/components/skills/workflow-automation/n8n/n8n-validation-expert/README.md"
+      },
+      {
+        "record_id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:SKILL.md",
+        "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/SKILL.md",
+        "path": "scripts/academic-research-skills/scripts/fixtures/committee_correspondence/16fd83f6aec7/source_letter.txt"
+      },
+      {
+        "record_id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:SKILL.md",
+        "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/SKILL.md",
+        "path": "scripts/academic-research-skills/shared/references/claim_standing_candidate_ledger_protocol.md"
+      },
+      {
+        "record_id": "zhubowen-bot/Guncat-Work-for-hmos@c8d772bd634735f3db966367094599332259bfc4:entry/src/main/resources/rawfile/skills/research-intelligence/SKILL.md",
+        "source_url": "https://github.com/zhubowen-bot/Guncat-Work-for-hmos/blob/c8d772bd634735f3db966367094599332259bfc4/entry/src/main/resources/rawfile/skills/research-intelligence/SKILL.md",
+        "path": "entry/src/main/resources/rawfile/skills/research-intelligence/questionnaire/references/m4-quantitative-analysis.md"
+      },
+      {
+        "record_id": "JantonioFC/skillsbank@512bb7e8cc67c53699d7697edf4376d0f4d64007:skills/azure-monitor-query-java/SKILL.md",
+        "source_url": "https://github.com/JantonioFC/skillsbank/blob/512bb7e8cc67c53699d7697edf4376d0f4d64007/skills/azure-monitor-query-java/SKILL.md",
+        "path": "skills/azure-monitor-query-java/references/acceptance-criteria.md"
+      }
+    ],
+    "large_resource_not_downloaded": [
+      {
+        "record_id": "WuXinbo-bo/Math-model-skills@ee8a616c6e4a84bb28bd7891c57ff02b8184a082:references/stage_protocols/manuscript-synthesis/SKILL.md",
+        "source_url": "https://github.com/WuXinbo-bo/Math-model-skills/blob/ee8a616c6e4a84bb28bd7891c57ff02b8184a082/references/stage_protocols/manuscript-synthesis/SKILL.md",
+        "path": "references/stage_protocols/manuscript-synthesis/templates/51mcm/simkai.ttf"
+      },
+      {
+        "record_id": "WuXinbo-bo/Math-model-skills@ee8a616c6e4a84bb28bd7891c57ff02b8184a082:references/stage_protocols/manuscript-synthesis/SKILL.md",
+        "source_url": "https://github.com/WuXinbo-bo/Math-model-skills/blob/ee8a616c6e4a84bb28bd7891c57ff02b8184a082/references/stage_protocols/manuscript-synthesis/SKILL.md",
+        "path": "references/stage_protocols/manuscript-synthesis/templates/51mcm/simsun.ttc"
+      },
+      {
+        "record_id": "WuXinbo-bo/Math-model-skills@ee8a616c6e4a84bb28bd7891c57ff02b8184a082:references/stage_protocols/manuscript-synthesis/SKILL.md",
+        "source_url": "https://github.com/WuXinbo-bo/Math-model-skills/blob/ee8a616c6e4a84bb28bd7891c57ff02b8184a082/references/stage_protocols/manuscript-synthesis/SKILL.md",
+        "path": "references/stage_protocols/manuscript-synthesis/templates/cumcm/simkai.ttf"
+      },
+      {
+        "record_id": "WuXinbo-bo/Math-model-skills@ee8a616c6e4a84bb28bd7891c57ff02b8184a082:references/stage_protocols/manuscript-synthesis/SKILL.md",
+        "source_url": "https://github.com/WuXinbo-bo/Math-model-skills/blob/ee8a616c6e4a84bb28bd7891c57ff02b8184a082/references/stage_protocols/manuscript-synthesis/SKILL.md",
+        "path": "references/stage_protocols/manuscript-synthesis/templates/cumcm/simsun.ttc"
+      },
+      {
+        "record_id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/SKILL.md",
+        "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/SKILL.md",
+        "path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/tests/data/expr_matrix.csv"
+      }
+    ],
+    "source_curl_exit_35": [
+      {
+        "record_id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:SKILL.md",
+        "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/SKILL.md",
+        "path": "scripts/academic-research-skills/scripts/check_v3_8_annotation_literal_sync.py"
+      },
+      {
+        "record_id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:SKILL.md",
+        "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/SKILL.md",
+        "path": "scripts/academic-research-skills/scripts/check_v3_9_0_triangulation.py"
+      },
+      {
+        "record_id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:SKILL.md",
+        "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/SKILL.md",
+        "path": "scripts/academic-research-skills/scripts/check_v3_9_2_phase_boundary.py"
+      },
+      {
+        "record_id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:SKILL.md",
+        "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/SKILL.md",
+        "path": "scripts/academic-research-skills/scripts/check_v3_9_4_temporal_verification.py"
+      },
+      {
+        "record_id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:SKILL.md",
+        "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/SKILL.md",
+        "path": "scripts/academic-research-skills/scripts/check_venue_disclosure_policies.py"
+      }
+    ],
+    "resource_license_requires_review": [
+      {
+        "record_id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:SKILL.md",
+        "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/SKILL.md",
+        "path": "scripts/claude-scientific-writer/docx/LICENSE.txt"
+      },
+      {
+        "record_id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:SKILL.md",
+        "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/SKILL.md",
+        "path": "scripts/claude-scientific-writer/docx/scripts/__init__.py"
+      },
+      {
+        "record_id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:SKILL.md",
+        "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/SKILL.md",
+        "path": "scripts/claude-scientific-writer/docx/scripts/accept_changes.py"
+      },
+      {
+        "record_id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:SKILL.md",
+        "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/SKILL.md",
+        "path": "scripts/claude-scientific-writer/docx/scripts/comment.py"
+      },
+      {
+        "record_id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:SKILL.md",
+        "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/SKILL.md",
+        "path": "scripts/claude-scientific-writer/docx/scripts/merge_runs.py"
+      }
+    ],
+    "source_symlink_not_followed": [
+      {
+        "record_id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:.agents/skills/writing-kea-logics/SKILL.md",
+        "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/.agents/skills/writing-kea-logics/SKILL.md",
+        "path": "CLAUDE.md"
+      },
+      {
+        "record_id": "gabrielmoreira/agent-skills-mirror@ff2349756f61f4db45405d51d0cf0464f8fb5bf1:mirrors/repos/PostHog@posthog/.agents/skills/writing-kea-logics/SKILL.md",
+        "source_url": "https://github.com/gabrielmoreira/agent-skills-mirror/blob/ff2349756f61f4db45405d51d0cf0464f8fb5bf1/mirrors/repos/PostHog@posthog/.agents/skills/writing-kea-logics/SKILL.md",
+        "path": "mirrors/repos/PostHog@posthog/CLAUDE.md"
+      }
+    ],
+    "source_curl_exit_56": [
+      {
+        "record_id": "gabrielmoreira/agent-skills-mirror@ff2349756f61f4db45405d51d0cf0464f8fb5bf1:mirrors/repos/JimLiu@baoyu-design/skills/claude-slides/SKILL.md",
+        "source_url": "https://github.com/gabrielmoreira/agent-skills-mirror/blob/ff2349756f61f4db45405d51d0cf0464f8fb5bf1/mirrors/repos/JimLiu@baoyu-design/skills/claude-slides/SKILL.md",
+        "path": "mirrors/repos/JimLiu@baoyu-design/skills/claude-slides/scripts/editor/node/compiler.cjs"
+      },
+      {
+        "record_id": "NousResearch/hermes-agent@71736c9f32597bbca9d89cede5aa136e55946b2f:optional-skills/research/osint-investigation/SKILL.md",
+        "source_url": "https://github.com/NousResearch/hermes-agent/blob/71736c9f32597bbca9d89cede5aa136e55946b2f/optional-skills/research/osint-investigation/SKILL.md",
+        "path": "optional-skills/research/osint-investigation/templates/source-template.md"
+      },
+      {
+        "record_id": "NousResearch/hermes-agent@71736c9f32597bbca9d89cede5aa136e55946b2f:optional-skills/research/research-paper-writing/SKILL.md",
+        "source_url": "https://github.com/NousResearch/hermes-agent/blob/71736c9f32597bbca9d89cede5aa136e55946b2f/optional-skills/research/research-paper-writing/SKILL.md",
+        "path": "optional-skills/research/research-paper-writing/templates/acl/acl_lualatex.tex"
+      },
+      {
+        "record_id": "NousResearch/hermes-agent@71736c9f32597bbca9d89cede5aa136e55946b2f:optional-skills/research/research-paper-writing/SKILL.md",
+        "source_url": "https://github.com/NousResearch/hermes-agent/blob/71736c9f32597bbca9d89cede5aa136e55946b2f/optional-skills/research/research-paper-writing/SKILL.md",
+        "path": "optional-skills/research/research-paper-writing/templates/acl/acl_natbib.bst"
+      },
+      {
+        "record_id": "NousResearch/hermes-agent@71736c9f32597bbca9d89cede5aa136e55946b2f:skills/productivity/microsoft-office/SKILL.md",
+        "source_url": "https://github.com/NousResearch/hermes-agent/blob/71736c9f32597bbca9d89cede5aa136e55946b2f/skills/productivity/microsoft-office/SKILL.md",
+        "path": "skills/productivity/microsoft-office/scripts/docx_template.py"
+      }
+    ],
+    "source_network_error": [
+      {
+        "record_id": "qtchen730/nature-skills@682e9f7853c599a266530a8fc64babe97bd1d478:skills/nature-experiment-log/SKILL.md",
+        "source_url": "https://github.com/qtchen730/nature-skills/blob/682e9f7853c599a266530a8fc64babe97bd1d478/skills/nature-experiment-log/SKILL.md",
+        "path": "skills/nature-experiment-log/README.md"
+      },
+      {
+        "record_id": "qtchen730/nature-skills@682e9f7853c599a266530a8fc64babe97bd1d478:skills/nature-writing/SKILL.md",
+        "source_url": "https://github.com/qtchen730/nature-skills/blob/682e9f7853c599a266530a8fc64babe97bd1d478/skills/nature-writing/SKILL.md",
+        "path": "skills/nature-writing/references/conclusion.md"
+      },
+      {
+        "record_id": "yl4869/nature-skills@ca9f57e80e8bc100eb06ebfbfff406c126e5b256:skills/nature-paper-to-patent/SKILL.md",
+        "source_url": "https://github.com/yl4869/nature-skills/blob/ca9f57e80e8bc100eb06ebfbfff406c126e5b256/skills/nature-paper-to-patent/SKILL.md",
+        "path": "skills/nature-paper-to-patent/references/disclosure/merger.md"
+      },
+      {
+        "record_id": "zhangzhendan-Berkeley/academic-ppt-craft@5bc203c5ead4579cf86279f79cb45106765c055b:skills/academic-ppt-craft/SKILL.md",
+        "source_url": "https://github.com/zhangzhendan-Berkeley/academic-ppt-craft/blob/5bc203c5ead4579cf86279f79cb45106765c055b/skills/academic-ppt-craft/SKILL.md",
+        "path": "skills/academic-ppt-craft/scripts/create_visual_examples.py"
+      }
+    ],
+    "source_curl_exit_16": [
+      {
+        "record_id": "Paul-Jeo/nature-skills@c171989db699bd601d4373912b3fb8db96ecc95b:skills/nature-paper-card/SKILL.md",
+        "source_url": "https://github.com/Paul-Jeo/nature-skills/blob/c171989db699bd601d4373912b3fb8db96ecc95b/skills/nature-paper-card/SKILL.md",
+        "path": "skills/nature-paper-card/references/card-schema.md"
+      },
+      {
+        "record_id": "NousResearch/hermes-agent@71736c9f32597bbca9d89cede5aa136e55946b2f:optional-skills/research/research-paper-writing/SKILL.md",
+        "source_url": "https://github.com/NousResearch/hermes-agent/blob/71736c9f32597bbca9d89cede5aa136e55946b2f/optional-skills/research/research-paper-writing/SKILL.md",
+        "path": "optional-skills/research/research-paper-writing/templates/neurips2025/extra_pkgs.tex"
+      }
+    ]
+  },
+  "repository_unavailable_attempts": [
+    {
+      "repository": "l4ci/skills",
+      "retrieved_at": "2026-11-04T15:46:56.899182+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "xiaofenggan01/aigc-reduce",
+      "retrieved_at": "2026-11-04T20:05:13.652608+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "jianbaixuezhang/paper-reading-skill",
+      "retrieved_at": "2026-11-04T15:52:25.128546+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "github714801013/my-skills",
+      "retrieved_at": "2026-11-04T16:09:51.975600+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "PangenomeAI/academic-skills-food-nutrition",
+      "retrieved_at": "2026-11-04T16:04:17.187158+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "stephenlzc/AI-Powered-Literature-Review-Skills",
+      "retrieved_at": "2026-11-04T16:03:38.663142+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "WenyuChiou/research-hub",
+      "retrieved_at": "2026-11-04T16:04:26.249388+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "tao-hpu/tao-ai-toolkit",
+      "retrieved_at": "2026-11-04T15:52:34.500980+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "snlcc/paper-scholar",
+      "retrieved_at": "2026-11-04T15:51:13.975604+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "andyyang12345/email-skills",
+      "retrieved_at": "2026-11-04T17:23:37.134434+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "eddiebe147/claude-settings",
+      "retrieved_at": "2026-11-04T16:06:42.298936+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "doomsday-network/awesome-student-ai-skills",
+      "retrieved_at": "2026-11-04T15:50:28.104848+00:00",
+      "error": "github_api_unavailable:404"
+    },
+    {
+      "repository": "rpamis/comet",
+      "retrieved_at": "2026-11-04T16:39:55.326438+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "briankthegreat-cyber/DFTG",
+      "retrieved_at": "2026-11-04T20:11:24.362190+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "yungho/family-doctor",
+      "retrieved_at": "2026-11-04T16:22:40.251096+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "linkfox-ai/linkfox-skills",
+      "retrieved_at": "2026-11-04T16:23:12.303182+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "XiongWenye/shanghaitech-senior",
+      "retrieved_at": "2026-11-04T19:55:28.153049+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "zhangdw156/astra",
+      "retrieved_at": "2026-11-04T17:03:03.132882+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "ganxiaozhe23/cumcm-skills-codex-ui",
+      "retrieved_at": "2026-11-04T20:30:05.202114+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "chschytzmcy/lingguard",
+      "retrieved_at": "2026-11-04T16:06:36.058100+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "keemanxp/slr-prisma",
+      "retrieved_at": "2026-11-04T16:04:23.131374+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "ahmeddsaqib/study-buddy",
+      "retrieved_at": "2026-11-04T15:58:55.537583+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "Windyskr/baoyanai",
+      "retrieved_at": "2026-11-04T14:00:49.100099+00:00",
+      "error": "github_api_unavailable:404"
+    },
+    {
+      "repository": "ruoji6/audit-skills",
+      "retrieved_at": "2026-11-04T16:04:21.559996+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "tfwuuu/nature-skills",
+      "retrieved_at": "2026-11-04T16:04:42.897734+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "zgbrenner/agentcounsel",
+      "retrieved_at": "2026-11-04T16:09:56.043309+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "dushenyan/skills",
+      "retrieved_at": "2026-11-04T16:27:04.619110+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "ethan-rio/skills",
+      "retrieved_at": "2026-11-04T16:39:51.575822+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "constructelligence-lab/construction-agent-skills",
+      "retrieved_at": "2026-11-04T15:46:03.138364+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "shijiesao/java-audit-skills",
+      "retrieved_at": "2026-11-04T16:06:36.491198+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "wlzh/skills",
+      "retrieved_at": "2026-11-04T16:04:25.718861+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "1-SKILL/shuorenhua",
+      "retrieved_at": "2026-11-04T19:56:35.438161+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "kajkowalski/nl",
+      "retrieved_at": "2026-11-04T15:57:58.560684+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "azzygoatcoder/claude-useful-skills",
+      "retrieved_at": "2026-11-04T16:04:07.682509+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "kesslerio/academic-deep-research-skill",
+      "retrieved_at": "2026-11-04T16:04:35.840336+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "ace-trump-tech/Paper-Harness",
+      "retrieved_at": "2026-11-04T16:03:48.811737+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "michael-bodo/antigravity-awesome-skills",
+      "retrieved_at": "2026-11-04T17:03:03.132175+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "zane-gao/paper-survey-builder",
+      "retrieved_at": "2026-11-04T15:43:57.728503+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "yniantongtian-oss/nature-skills",
+      "retrieved_at": "2026-11-04T15:59:30.705948+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "koukekoukej-glitch/feynman-tutor",
+      "retrieved_at": "2026-11-04T19:55:21.696836+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "swarm-ailab/swarm.ai_skills",
+      "retrieved_at": "2026-11-04T15:46:03.139022+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "belos-street/stock-analytics-agent",
+      "retrieved_at": "2026-11-04T16:04:40.187969+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "Bae-ChangHyun/cc-plugins-bch",
+      "retrieved_at": "2026-11-04T14:24:33.822342+00:00",
+      "error": "github_api_unavailable:404"
+    },
+    {
+      "repository": "9ashwin/tutor-skills",
+      "retrieved_at": "2026-11-04T17:22:29.182817+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "redbaronyyyyy-eng/humanizer-zh-academic",
+      "retrieved_at": "2026-11-04T20:08:52.464449+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "THC-ENG/mentor-analysis",
+      "retrieved_at": "2026-11-04T19:58:14.403024+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "forge-town/skills",
+      "retrieved_at": "2026-11-04T16:04:36.667312+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "antonabramovich/case-study-skill",
+      "retrieved_at": "2026-11-04T18:30:51.087339+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "alphaonedev/openclaw-graph",
+      "retrieved_at": "2026-11-04T18:30:36.042737+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "franklee16/academic-research-skills",
+      "retrieved_at": "2026-11-04T16:03:58.958389+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "aliang0315/aliang-explore",
+      "retrieved_at": "2026-11-04T15:42:18.676054+00:00",
+      "error": "github_api_unavailable:404"
+    },
+    {
+      "repository": "sundial-org/awesome-openclaw-skills",
+      "retrieved_at": "2026-11-04T16:04:01.418469+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "daxueren666/exam-review-helper",
+      "retrieved_at": "2026-11-04T16:04:34.069023+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "alfonso0512/research-writing-skill",
+      "retrieved_at": "2026-11-04T20:06:18.789109+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "fbmoulin/lex-intelligentia-skills",
+      "retrieved_at": "2026-11-04T16:20:44.638193+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "Bae-ChangHyun/cc-plugins-bch",
+      "retrieved_at": "2026-11-04T14:30:00.294159+00:00",
+      "error": "github_api_unavailable:404"
+    },
+    {
+      "repository": "CYC2002tommy/Deep-Research-Agent",
+      "retrieved_at": "2026-11-04T16:03:53.883844+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "WonderClaw/clawcv",
+      "retrieved_at": "2026-11-04T19:56:38.228240+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "404kidwiz/claude-supercode-skills",
+      "retrieved_at": "2026-11-04T15:42:17.096026+00:00",
+      "error": "github_api_unavailable:404"
+    },
+    {
+      "repository": "ZZL-Zoro/Life-Science-Evidence-Review",
+      "retrieved_at": "2026-11-04T16:04:11.671267+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "openclaw/skills",
+      "retrieved_at": "2026-11-04T16:34:25.839408+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "whynotZYP/research-summary",
+      "retrieved_at": "2026-11-04T19:55:24.856606+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "harshitsinghbhandari/domain-expansion",
+      "retrieved_at": "2026-11-04T17:40:11.454812+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "wiktorskrabel89-byte/assistantx",
+      "retrieved_at": "2026-11-04T16:21:56.213814+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "mrdanjohnson/production-ai-editor",
+      "retrieved_at": "2026-11-04T16:26:53.069871+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "TingxiYu/academic-figure-skill",
+      "retrieved_at": "2026-11-04T16:04:29.556496+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "abanou6nassif/claude-skills",
+      "retrieved_at": "2026-11-04T15:46:55.468992+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "vc999999999/ai-news-skill",
+      "retrieved_at": "2026-11-04T18:32:58.679086+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "mikezhangyl/jd-cv-grill",
+      "retrieved_at": "2026-11-04T16:22:59.702817+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "hanlulong/econ-writing-skill",
+      "retrieved_at": "2026-11-04T16:03:43.729070+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "the-utopia-studio/skills",
+      "retrieved_at": "2026-11-04T15:49:07.725377+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "Moonlit-Pages/AIGC-Detector-Rewriter-Skill",
+      "retrieved_at": "2026-11-04T16:04:38.887257+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "killvxk/pm-skills-zh",
+      "retrieved_at": "2026-11-04T16:23:06.666997+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "moontory/skills",
+      "retrieved_at": "2026-11-04T16:20:44.635707+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "cucu11039004-web/tommy-skills",
+      "retrieved_at": "2026-11-04T16:04:14.133003+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "ai-job-search-dev/ai-job-search",
+      "retrieved_at": "2026-11-04T16:08:34.794496+00:00",
+      "error": "Command '['gh', 'api', 'repos/ai-job-search-dev/ai-job-search/git/trees/87d18571398f4afc367845c2dc2415be0868865f?recursive=1']' timed out after 90 seconds"
+    },
+    {
+      "repository": "claesbackman/AI-research-feedback",
+      "retrieved_at": "2026-11-04T16:04:32.557809+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "2757517534-beep/awesome-student-ai-skills",
+      "retrieved_at": "2026-11-04T15:53:35.469238+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "xiaowu89/skill-function",
+      "retrieved_at": "2026-11-04T16:04:31.219405+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "air-hl/daily-arxiv-skill",
+      "retrieved_at": "2026-11-04T16:04:17.701084+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "ahangchen/openclaw_research_skill",
+      "retrieved_at": "2026-11-04T16:04:10.864513+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "calebprince/opskeep-skills",
+      "retrieved_at": "2026-11-04T15:45:33.332429+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "xiaonuobase/Snowy",
+      "retrieved_at": "2026-11-04T17:22:29.864387+00:00",
+      "error": "Command '['gh', 'api', 'repos/xiaonuobase/Snowy/git/trees/ec938f39d6e7da98c711eff31b97e443bd18f9ff?recursive=1']' timed out after 90 seconds"
+    },
+    {
+      "repository": "morankor/theorist-toolbox",
+      "retrieved_at": "2026-11-04T16:04:15.249594+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "harlan-gao/uni-tutor",
+      "retrieved_at": "2026-11-04T15:57:58.561266+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "JuneYaooo/gpt-image2-ppt-skills",
+      "retrieved_at": "2026-11-04T20:17:33.458387+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "genesis-plan/hongchen-lingjing",
+      "retrieved_at": "2026-11-04T16:21:56.212621+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "bydeng01/phd-application-skill",
+      "retrieved_at": "2026-11-04T15:27:33.175343+00:00",
+      "error": "github_api_unavailable:404"
+    },
+    {
+      "repository": "brycewang-stanford/Auto-Empirical-Research-Skills",
+      "retrieved_at": "2026-11-04T19:53:15.942918+00:00",
+      "error": "github_api_unavailable:422"
+    },
+    {
+      "repository": "SGloria/research-paper-pipeline",
+      "retrieved_at": "2026-11-04T16:04:07.735208+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "agentenatalie/get-job.skill",
+      "retrieved_at": "2026-11-04T20:37:30.869167+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "alchaincyf/huashu-excel",
+      "retrieved_at": "2026-11-04T20:23:59.653109+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "ganzhi-black/humanities-thesis-skill",
+      "retrieved_at": "2026-11-04T20:04:31.113623+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "aalvaaro/skills",
+      "retrieved_at": "2026-11-04T15:46:35.800184+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "frank-syncmarket/skills",
+      "retrieved_at": "2026-11-04T16:09:51.976331+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "dbmcco/claude-agent-toolkit",
+      "retrieved_at": "2026-11-04T16:22:40.601057+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "ustc-ai4science/academic-search",
+      "retrieved_at": "2026-11-04T20:05:10.899984+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "lebsral/dspy-programming-not-prompting-lms-skills",
+      "retrieved_at": "2026-11-04T15:45:48.768931+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "jiadizhunine/deeptutor",
+      "retrieved_at": "2026-11-04T19:55:23.816418+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "alchaincyf/huashu-report",
+      "retrieved_at": "2026-11-04T20:06:35.564928+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "Schimasuperbra/distill-my-mentor",
+      "retrieved_at": "2026-11-04T19:55:20.733632+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "full-stack-skills/codeguard-skills",
+      "retrieved_at": "2026-11-04T16:04:27.923123+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "housegarofalo/claude-code-base",
+      "retrieved_at": "2026-11-04T16:20:10.700732+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "nanzhipro/questskills",
+      "retrieved_at": "2026-11-04T16:06:36.492545+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "Faust-Donf/beamer-academic",
+      "retrieved_at": "2026-11-04T20:09:07.459264+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "LitLLM/LitLLM",
+      "retrieved_at": "2026-11-04T16:04:42.183914+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "dms1996/analyst-skills",
+      "retrieved_at": "2026-11-04T15:50:35.546093+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "arkangelai/skills",
+      "retrieved_at": "2026-11-04T15:42:17.924817+00:00",
+      "error": "github_api_unavailable:404"
+    },
+    {
+      "repository": "Bethww/lit-review",
+      "retrieved_at": "2026-11-04T16:04:19.951483+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "sunbigfly/ppt-agent-skills",
+      "retrieved_at": "2026-11-04T20:18:48.615971+00:00",
+      "error": "unsafe_source_path"
+    },
+    {
+      "repository": "djcloveml/paper-arch-diagram",
+      "retrieved_at": "2026-11-04T15:51:56.428840+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "iaintheardofu/war",
+      "retrieved_at": "2026-11-04T16:38:10.190833+00:00",
+      "error": "repository_head_unavailable"
+    },
+    {
+      "repository": "shushouyouce/youce",
+      "retrieved_at": "2026-11-04T16:04:43.809783+00:00",
+      "error": "github_api_unavailable"
+    },
+    {
+      "repository": "Alexander-M-Dickerson/ai-asset-pricing",
+      "retrieved_at": "2026-11-04T16:04:04.409944+00:00",
+      "error": "github_api_unavailable"
+    }
+  ],
+  "market_source_resolution_states": {
+    "metadata-only-permission-gap": 606,
+    "original-archived": 416,
+    "paid-listing-only": 23,
+    "resolution-pending": 20
+  },
+  "new_unprocessed_source_queues_remain": true,
+  "goal_complete": false
+}

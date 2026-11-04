@@ -12,7 +12,7 @@
 - `REPORT-CHECKPOINT.json`：本地统计，分开记录有初步任务映射和用途待判定的原文。
 - `repositories/`：仓库/版本处理记录，包含找到但尚未检查的Skill路径和访问限制。
 - `searches/`：市场、网页、Gitee等查询与实际响应范围；搜索命中不计作原文获取成功。
-- [COVERAGE.md](COVERAGE.md)：方向和渠道覆盖检查点。
+- [COVERAGE.md](COVERAGE.md)：方向和渠道覆盖检查点；[GAPS.md](GAPS.md)汇总原文、许可、资源和访问缺口，逐条事实仍在原始记录中。
 - `external-leads.json`：付费/需登录/源地址待解析等线索，未混入原文数量。
 - `BAOYAN-DIRECT.md`：方便人工查看的保研专用来源补查；`DEPENDENCY-HINTS.jsonl`只标记原文提及的API、登录、外部工具或收费服务，未验证运行兼容性。
 - `summary.json`：本地工作区有时间戳的统计检查点，采集进行时可能落后于逐条文件；远端草稿PR可能尚未推送最新本地原文，已暂存审计范围见STAGED-AUDIT.json，最终交付前需统一核对。
@@ -49,3 +49,5 @@ GitHub头信息/树及下载缓存位于忽略的`var/research/2026-11-04/collec
 ## 大小写路径的补充包
 
 少量源仓库同时包含`Command-Reference.md`与`command-reference.md`等路径。本机文件系统不能原样共存这些名字，因此在case-variants中分别保存字节，并提供保留原始相对路径的ZIP补充包。逐条resource_files记录原路径、本地替代位置和ZIP成员名；通过ZIP读取或在大小写敏感文件系统恢复即可得到两个原始变体。源Skill正文没有改写，原有来源条目没有删除。
+
+已确认的4个Git LFS指针，其原仓库对象不存在；另一固定MIT来源提供了与指针SHA256及长度完全一致的附件，已在lfs-payloads中补存并记录跨来源证据。原指针不改，见LFS-CROSS-SOURCE-RESOLUTION.json。

@@ -48,7 +48,6 @@
   ],
   "queued_not_started": [
     "After current generic Tencent worker ends, run version-aware resolver against market-all-candidate-queue-final.json (includes final query pages and every observed version; terminal same-version work is reused)",
-    "1868 existing-source requested-path supplements from completed partitions; account for initial1065 supplement manifest too",
     "Refresh repository manifests using actual record/source tuples before final coverage audit; concurrent source task summaries can lag actual saved paths",
     "Repeat descriptor scan for manifests completed after current scan started",
     "Remaining market-only author links/360 restrictions, failed source/resource retries and declared LFS gaps",
@@ -84,6 +83,16 @@
       "session_id": 81216,
       "job": "unmatched unit name/description scans with corrected classifier",
       "log": "var/research/2026-11-04/scope-descriptor-scan-v3-live.log"
+    },
+    {
+      "session_id": 62605,
+      "job": "1868 exact source/path supplements,12045 requested paths",
+      "log": "var/research/2026-11-04/explicit-path-supplements-live.log"
+    },
+    {
+      "session_id": 14250,
+      "job": "explicit standard-license name recovery; preserve original license fields",
+      "log": "var/research/2026-11-04/explicit-license-name-recovery-live.log"
     }
   ],
   "finished_handles": [
@@ -93,15 +102,18 @@
     7310,
     10271,
     14227,
+    15525,
     16352,
     20831,
     21999,
     22826,
     23283,
+    23448,
     29874,
     33542,
     35786,
     38538,
+    41316,
     48420,
     49303,
     52070,
@@ -119,6 +131,7 @@
     70732,
     71368,
     72144,
+    75158,
     79005,
     84649,
     97299,
@@ -138,7 +151,10 @@
     "Expand legacy code-search beyond first 100 and add requested source paths, especially when trees are truncated",
     "Run second expansion and further expansions while new relevant source leads remain"
   ],
-  "pending_artifact_operation": null,
+  "pending_artifact_operation": {
+    "kind": "commit+push LFS closure and gap inventory",
+    "state": "preparing; no app deployment"
+  },
   "draft_pr": "https://github.com/XIANGLONGYAN/baoyan-platform/pull/13",
   "draft_pr_attached": true,
   "first_checkpoint_audit": {
@@ -154,7 +170,7 @@
     "Resolve exact requested paths and truncated source trees from public code search",
     "Perform second/further expansion and source/resource/licensing mapping audit before completion"
   ],
-  "updated_at": "2026-11-04T20:28:10.314028+00:00",
+  "updated_at": "2026-11-04T20:47:46.095399+00:00",
   "second_local_commit": "4f488c216bc60c44bcb25f2186b839b3659b5e33",
   "second_checkpoint_audit": {
     "staged_records": 32997,
@@ -238,5 +254,43 @@
     "market_versions": "MARKET-VERSION-AUDIT.json",
     "code_boundaries": "searches/github-size-partitions/BOUNDARY-AUDIT.json",
     "memory": "last observed43% system memory free,37GiB disk available; no resource blocker"
+  },
+  "remote_head_verified_after_memory_commit": "6ceaa9667f29c9da3deb9b7ba4bc3838a2205511",
+  "last_worker_identity_check": {
+    "actual_alive": [
+      {
+        "session_id": 66139,
+        "pid": 69004
+      },
+      {
+        "session_id": 32491,
+        "pid": 95899
+      },
+      {
+        "session_id": 18741,
+        "pid": 99380
+      },
+      {
+        "session_id": 71668,
+        "pid": 30170
+      },
+      {
+        "session_id": 44209,
+        "pid": 25517
+      },
+      {
+        "session_id": 81216,
+        "pid": 26492
+      }
+    ],
+    "method": "exact own command lines verified; workers not restarted"
+  },
+  "new_verified_evidence": {
+    "previous4_LFS_payload_gaps": "Closed from pinned MIT source by exact OID SHA256+length; original pointers and all source occurrences retained",
+    "LFS_source_batch_API": "Anonymous200 with4object404; signed URLs never saved, no credentials",
+    "staged_lfs_payloads_verified": 4,
+    "remaining_declared_LFS_payloads_in_frozen_snapshot": 0,
+    "exact_path_source_supplements_started": 1868,
+    "exact_paths_requested": 12045
   }
 }

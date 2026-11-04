@@ -48,11 +48,20 @@ DOMAIN_REPOS = {
     "malorenn/advisor-selection-skill", "cunqiuqingling/resume-interview-agent",
     "paramchoudhary/resumeskills",
 }
-OPEN_LICENSES = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC",
+OPEN_LICENSES = {"MIT", "MIT-0", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC",
                  "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "Unlicense",
                  "GPL-3.0", "GPL-3.0-only", "GPL-3.0-or-later", "GPL-2.0",
                  "AGPL-3.0", "AGPL-3.0-only", "MPL-2.0", "LGPL-3.0"}
 LICENSE_NAMES = {"license", "license.md", "license.txt", "copying", "copying.md"}
+
+
+def normalize_declared_license(value):
+    """Recognize explicit names/IDs only; retain the literal source declaration."""
+    cleaned = " ".join(str(value or "").strip().split()).casefold()
+    for identity in OPEN_LICENSES:
+        if cleaned in (identity.casefold(), identity.casefold() + " license"):
+            return identity
+    return {"mit no attribution": "MIT-0", "apache license 2.0": "Apache-2.0"}.get(cleaned)
 
 
 def now():
@@ -366,12 +375,13 @@ def nearest_license(path, tree, index=None):
 def permit_snapshot(m, path, fm):
     license_path = nearest_license(path, m["tree"], tree_index(m))
     declared = fm.get("license", "")
+    normalized = normalize_declared_license(declared)
     data = raw(m["repository"], m["commit"], license_path) if license_path else None
     text = data.decode(errors="replace") if data else ""
     identity = m["license"]
     # A per-skill license can override the repository's generic license.
-    if declared in OPEN_LICENSES:
-        identity = declared
+    if normalized:
+        identity = normalized
     elif declared and re.search(r"proprietary|all rights reserved", declared, re.I):
         identity = "custom-review-required"
     if license_path and identity != "custom-review-required":
@@ -383,7 +393,7 @@ def permit_snapshot(m, path, fm):
             identity = "custom-review-required"
     # Agent Skills permits a license name directly in frontmatter, not only a
     # reference to a bundled file. Preserve that exact declaration as evidence.
-    allowed = identity in OPEN_LICENSES and (data is not None or declared in OPEN_LICENSES)
+    allowed = identity in OPEN_LICENSES and (data is not None or normalized is not None)
     return allowed, identity, license_path, data, declared
 
 
@@ -513,7 +523,9 @@ def snapshot(m, item, origins):
         existing = previous.get("path")
         intact = not existing or ((ROOT / existing).is_file()
                                   and sha((ROOT / existing).read_bytes()) == previous.get("sha256"))
-        refresh_policy = previous["status"] == "metadata-only" and previous.get("snapshot_policy_version") != "2026-11-04-v3"
+        new_declaration = normalize_declared_license(previous.get("declared_skill_license"))
+        refresh_declaration = bool(new_declaration and not previous.get("source_license_path") and previous.get("normalized_skill_license") != new_declaration)
+        refresh_policy = previous["status"] == "metadata-only" and (previous.get("snapshot_policy_version") != "2026-11-04-v3" or refresh_declaration)
         if previous["status"] not in ("acquisition-failed", "partial") and intact and not refresh_policy:
             previous["discovery_origins"] = origins
             if existing:
@@ -542,9 +554,11 @@ def snapshot(m, item, origins):
         record["linked_skill_paths"] = linked_skills(path, m, text)
         allowed, identity, lp, ld, declared = permit_snapshot(m, path, fm)
         record.update(license=identity, source_license_path=lp, declared_skill_license=declared)
-        record["license_evidence"] = "bundled-source-license" if lp else "skill-frontmatter" if declared in OPEN_LICENSES else "unconfirmed"
-        if not lp and declared in OPEN_LICENSES:
-            record["license_reference_url"] = "https://spdx.org/licenses/" + urllib.parse.quote(declared) + ".html"
+        normalized = normalize_declared_license(declared)
+        record["normalized_skill_license"] = normalized
+        record["license_evidence"] = "bundled-source-license" if lp else "skill-frontmatter" if normalized else "unconfirmed"
+        if not lp and normalized:
+            record["license_reference_url"] = "https://spdx.org/licenses/" + urllib.parse.quote(normalized) + ".html"
         if not allowed:
             record["snapshot_limit"] = "license_requires_review"
             record["description"] = short_metadata_excerpt(record["description"])
@@ -584,8 +598,14 @@ def snapshot(m, item, origins):
                     if content.startswith(b"version https://git-lfs.github.com/spec/v1\n"):
                         pointer = content.decode("ascii")
                         oid = re.search(r"^oid sha256:([a-f0-9]{64})$", pointer, re.M).group(1)
-                        record["resource_files"][-1].update(content_kind="git-lfs-pointer", lfs_oid_sha256=oid)
-                        record["missing_resources"].append({"path": name, "reason": "git_lfs_payload_pending"})
+                        size = int(re.search(r"^size (\d+)$", pointer, re.M).group(1))
+                        record["resource_files"][-1].update(content_kind="git-lfs-pointer", lfs_oid_sha256=oid, lfs_payload_bytes=size)
+                        payload = OUT / "lfs-payloads" / oid / PurePosixPath(name).name
+                        if payload.is_file() and payload.stat().st_size == size and sha(payload.read_bytes()) == oid:
+                            record["resource_files"][-1].update(payload_path=str(payload.relative_to(ROOT)),
+                                payload_integrity_basis="Previously acquired payload verified against source Git LFS OID and byte length")
+                        else:
+                            record["missing_resources"].append({"path": name, "reason": "git_lfs_payload_pending"})
                 except (OSError, ValueError, RuntimeError) as error:
                     record["missing_resources"].append({"path": name, "reason": str(error)[:160]})
             if record["missing_resources"]:

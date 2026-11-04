@@ -21,6 +21,7 @@ BASE = "https://api.skillhub.cn"
 STOP = threading.Event()
 CACHE = collect.ROOT / "var/research/2026-11-04/market-pages"
 PROGRESS = collect.OUT / "market-source-resolution"
+LICENSE_RULES = "2026-11-05-explicit-license-name-v2"
 
 
 def get(url):
@@ -58,8 +59,9 @@ def permission(archive, skill_paths):
             return "Apache-2.0", path
     if len(skill_paths) == 1:
         declaration = collect.frontmatter(archive.read(skill_paths[0]).decode("utf-8-sig")).get("license", "")
-        if declaration in collect.OPEN_LICENSES | {"MIT-0"}:
-            return declaration, skill_paths[0]
+        normalized = collect.normalize_declared_license(declaration)
+        if normalized:
+            return normalized, skill_paths[0]
     return None, None
 
 
@@ -69,12 +71,15 @@ def resolve(item):
     legacy = PROGRESS / (collect.sha(key.encode()) + ".json")
     if legacy.exists():
         old = json.loads(legacy.read_text())
-        if old.get("version") == observed and old.get("state") in ("original-archived", "metadata-only-permission-gap", "paid-listing-only"):
+        terminal = old.get("state") in ("original-archived", "paid-listing-only") or old.get("state") == "metadata-only-permission-gap" and old.get("license_rules") == LICENSE_RULES
+        if old.get("version") == observed and terminal:
             return
     checkpoint = PROGRESS / (collect.sha((key + "@" + str(observed or "latest")).encode()) + ".json")
-    if checkpoint.exists() and json.loads(checkpoint.read_text()).get("state") in ("original-archived", "metadata-only-permission-gap", "paid-listing-only"):
-        return
-    row = {"source": key, "checked_at": collect.now(), "automatic_execution": False}
+    if checkpoint.exists():
+        old = json.loads(checkpoint.read_text())
+        if old.get("state") in ("original-archived", "paid-listing-only") or old.get("state") == "metadata-only-permission-gap" and old.get("license_rules") == LICENSE_RULES:
+            return
+    row = {"source": key, "checked_at": collect.now(), "automatic_execution": False, "license_rules": LICENSE_RULES}
     try:
         ns = urllib.parse.urlencode({"namespace": item["namespace"]})
         root = BASE + "/api/v1/skills/" + urllib.parse.quote(item["slug"], safe="")
@@ -132,6 +137,7 @@ def resolve(item):
                           "description_is_short_metadata_excerpt": True, "retrieved_at": collect.now(),
                           "status": "metadata-only", "snapshot_limit": "license_requires_review", "license": None,
                           "license_evidence": "unconfirmed", "raw_source_readable": True, "sha256": collect.sha(body),
+                          "declared_skill_license": fm.get("license"), "normalized_skill_license": collect.normalize_declared_license(fm.get("license")),
                           "candidate_categories": collect.classify(path, fm.get("name", "") + " " + fm.get("description", "")),
                           "missing_resources": [], "automatic_execution": False,
                           "discovery_origins": ["tencent-skillhub:" + q for q in item["discovery_queries"]]}
