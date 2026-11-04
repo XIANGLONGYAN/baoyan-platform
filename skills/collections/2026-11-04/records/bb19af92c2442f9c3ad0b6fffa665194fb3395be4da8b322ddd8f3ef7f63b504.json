@@ -1,0 +1,574 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/5minbtc/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/5minbtc/SKILL.md",
+  "source_path": "skills/5minbtc/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T20:25:18.534488+00:00",
+  "source_git_blob_sha": "b1a2ee3079a118a7aded34535202167bd252a4dd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/5minbtc/backtest/results/backtest_20260527_2328.json",
+      "reason": "large_resource_not_downloaded"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "5minbtc",
+  "description": "BTC 5分钟K线实时方向预测 + 币安预测市场错价套利(paper)。v6.0 真OFI驱动: 方向由当前K线原生 in-candle OFI 净流一票决定(ofi_n=2*(tb/v)-1, REST klines[9] 聚合, 零WS依赖; WS ofi.json 做新鲜度反转保护与交叉校准), 概率=P(close>open|ofi) 经验校准表+Bayesian shrink, edge=EV=p−ask 错价检测, 方向二选一无中性。13因子自v5.9起收敛到3个有证据信号且不再决定bias。黑天鹅防护: ATR spike+FNG<25。launchd 常驻 realtime/watch/trader。⚠️ Binance 端点**人工**双向切换（引擎为单端点硬依赖，无自动故障切换；2026-09-11 曾因 data-api SSL 失败静默断档 6h）。",
+  "sha256": "67b68a272f248a3d4135aa561c58e78c99c9dff7563f5a54c0655e8187dcd11c",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/coin-vp-scanner/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/5minbtc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/5minbtc/.env.example",
+      "sha256": "571906044b3f87f63a7cf642b9bc3a45e5be2479482d490a99c824f59a7a5b86",
+      "source_git_blob_sha": "48bd450814edb10c40a29c08cdcc3c6f48c516ac",
+      "source_git_mode": "100644",
+      "bytes": 3634
+    },
+    {
+      "source_path": "skills/5minbtc/.gitignore",
+      "sha256": "c5b02f0035f6f1c520c837e656cd36d9b3f3da3f8d568b06a90bc17a5b53ce3a",
+      "source_git_blob_sha": "4062829730c20997c3fb33740dc94cc5fa638d05",
+      "source_git_mode": "100644",
+      "bytes": 626
+    },
+    {
+      "source_path": "skills/5minbtc/.npmignore",
+      "sha256": "ec67aa274a0b1f03fed16cd5d23cc66cb798c2b92d25cab5e5c5d16093aec272",
+      "source_git_blob_sha": "c7d75051287e40ea8e742e12f77b08591d8f515c",
+      "source_git_mode": "100644",
+      "bytes": 97
+    },
+    {
+      "source_path": "skills/5minbtc/5minbtc-engine-v6.0.py",
+      "sha256": "a9f005d22dfd3bb4f767c15d0adcaf3cf5d62586545bb77dd5c09160d2e6ebd0",
+      "source_git_blob_sha": "7d93c36f781db5cff086441988837caf2e2ee2d2",
+      "source_git_mode": "100644",
+      "bytes": 53472
+    },
+    {
+      "source_path": "skills/5minbtc/5minbtc-log.py",
+      "sha256": "66b134d4a73943745c3ff683d05e86f045c91098fa2a9b31defba9480fc6054c",
+      "source_git_blob_sha": "0726806ac8f1b9538d5b9254cdb2ea9657f25211",
+      "source_git_mode": "100644",
+      "bytes": 12123
+    },
+    {
+      "source_path": "skills/5minbtc/5minbtc-news.py",
+      "sha256": "4f6c417b1d26e7b867bcf6e7a3ce0b73854296a9c911cb72a8204c1e81f32d5f",
+      "source_git_blob_sha": "546fffe0f9cd206937ed097dbd4c1c00c0153ef8",
+      "source_git_mode": "100644",
+      "bytes": 8076
+    },
+    {
+      "source_path": "skills/5minbtc/README.md",
+      "sha256": "0d55e6e1b5fda1ec15ae26e50557d2700f2e750fa0615eb33e786ad0776625fa",
+      "source_git_blob_sha": "c3e6dde2af157c88f505d0364f5cd4a22115496a",
+      "source_git_mode": "100644",
+      "bytes": 15021
+    },
+    {
+      "source_path": "skills/5minbtc/backtest/README.md",
+      "sha256": "21415db750cd36ed23717504ad49322c1a9a865134a0ea9cfd18589954193686",
+      "source_git_blob_sha": "fc9e64d3c2da75e25111bc75d8ddd787f71e09e2",
+      "source_git_mode": "100644",
+      "bytes": 2731
+    },
+    {
+      "source_path": "skills/5minbtc/backtest/fetch_data.py",
+      "sha256": "977c815215b1354fddb4e681db313586f4eae52360e2c85e6c5df4ec5562fdac",
+      "source_git_blob_sha": "a070a5b830139a948f640fba31b3d202b05dde46",
+      "source_git_mode": "100644",
+      "bytes": 6131
+    },
+    {
+      "source_path": "skills/5minbtc/backtest/results/backtest_v57_20260528_1433.json",
+      "sha256": "60c561a5937bf0b9d6eff4ed130493027244818b61224151f0ff370be17d0843",
+      "source_git_blob_sha": "8f08cba9ed8e35d6fa8bbf8346fe82a281f9ed46",
+      "source_git_mode": "100644",
+      "bytes": 7291
+    },
+    {
+      "source_path": "skills/5minbtc/backtest/results/backtest_v58_1min_20260528_2018.json",
+      "sha256": "275956c077147cb9375100220919162deb71df3958ef775f0b69bc6e76505258",
+      "source_git_blob_sha": "863167e9e11a280ca5ce8185f89b0c167193e96c",
+      "source_git_mode": "100644",
+      "bytes": 3823
+    },
+    {
+      "source_path": "skills/5minbtc/backtest/results/backtest_v58_1min_20260528_2019.json",
+      "sha256": "cdbab7a2850fcb41f9ace8607685674515a13ed1c18b2a449637c1d55d7706fe",
+      "source_git_blob_sha": "add700695a32873b681b098e92d4f0f90f3bc43a",
+      "source_git_mode": "100644",
+      "bytes": 2056
+    },
+    {
+      "source_path": "skills/5minbtc/backtest/results/backtest_v58_1min_20260528_2020.json",
+      "sha256": "9fe590ccb393ca917d5b22109f26b3c872e46f6e4d43e4ec2d28222a8fc26c57",
+      "source_git_blob_sha": "8f5264733aaaf8e207cd158ed3ef59e8f98853b5",
+      "source_git_mode": "100644",
+      "bytes": 2057
+    },
+    {
+      "source_path": "skills/5minbtc/backtest/results/latest_summary.json",
+      "sha256": "8e519124779787435a75b9ccdf7dd89791ada19d44872187d4d8b91c554a6a16",
+      "source_git_blob_sha": "0459ad7e299f32020bd4749ace99a81ccc0ce309",
+      "source_git_mode": "100644",
+      "bytes": 5264
+    },
+    {
+      "source_path": "skills/5minbtc/backtest/results/latest_v57_summary.json",
+      "sha256": "29ab3dd8787b6820faf9f845af2fc83537cb141b78ec86b4d061c40e374ea624",
+      "source_git_blob_sha": "1196620bd60531f8c37b8cc98d70f53f34a9e0c4",
+      "source_git_mode": "100644",
+      "bytes": 10226
+    },
+    {
+      "source_path": "skills/5minbtc/backtest/results/latest_v58_1min_summary.json",
+      "sha256": "659d95befb210b063de6ad54770fdcd3acb89357dca25104805af1d40d0c2268",
+      "source_git_blob_sha": "de6c3f37f85c2571c419f85b7aff30a79c8d6af5",
+      "source_git_mode": "100644",
+      "bytes": 245
+    },
+    {
+      "source_path": "skills/5minbtc/backtest/run.sh",
+      "sha256": "9a8c80c98d9aeb78529d6ea47c158829f803d1df44cfac97539f2ebca87567b1",
+      "source_git_blob_sha": "7f55fe9d3c8e970ab9e6e88a19f991f132e0d60e",
+      "source_git_mode": "100755",
+      "bytes": 2845
+    },
+    {
+      "source_path": "skills/5minbtc/backtest/run_backtest.py",
+      "sha256": "5011c783e249f82aac321c2bf0ba75d08a3e1a3b5a9e1fe53ab37a365c65115e",
+      "source_git_blob_sha": "96f39326c2ab0dcc058d69161a1b4702b85ea581",
+      "source_git_mode": "100644",
+      "bytes": 20190
+    },
+    {
+      "source_path": "skills/5minbtc/backtest/run_backtest_v57.py",
+      "sha256": "de56825e60f5c013e2cd3f4ae03a1eeadb96109a63f8ad79abacda393d692557",
+      "source_git_blob_sha": "55566976852d7a585a8804c8839ebee7e8c36a4e",
+      "source_git_mode": "100644",
+      "bytes": 25600
+    },
+    {
+      "source_path": "skills/5minbtc/backtest/run_backtest_v58.py",
+      "sha256": "8fba3f4bf6cd6cfdf48d0bc4b8c44c24bcf89373a510fdd8cfec875da3cf917d",
+      "source_git_blob_sha": "99d999a727afe589123ad849f21ba3fc5db22f67",
+      "source_git_mode": "100644",
+      "bytes": 20265
+    },
+    {
+      "source_path": "skills/5minbtc/logs/archive/5minbtc-log.2026-08.jsonl.gz",
+      "sha256": "00d3d31fb38f8ea4ea707f8946541db225e9bbda2c16c0620e1f39913ae02809",
+      "source_git_blob_sha": "b86c8bbf7d19cd095cf99c7a7e52dc81debc2b7b",
+      "source_git_mode": "100644",
+      "bytes": 439482
+    },
+    {
+      "source_path": "skills/5minbtc/logs/archive/5minbtc-log.2026-09.jsonl.gz",
+      "sha256": "195663fa2680022853f73f35aceffeacfc5a0e38a5d9cf4020f95d7249415a84",
+      "source_git_blob_sha": "0c052ae0e469752f10878275881eeba1aae4a84c",
+      "source_git_mode": "100644",
+      "bytes": 651764
+    },
+    {
+      "source_path": "skills/5minbtc/references/archive.md",
+      "sha256": "10e373ab5e33355b7298b7015e66415bb86a97b3d26be34d6a793edca9762340",
+      "source_git_blob_sha": "00033538d5325a3b9eaf251e789072864dfff8a9",
+      "source_git_mode": "100644",
+      "bytes": 8103
+    },
+    {
+      "source_path": "skills/5minbtc/references/backtest-findings.md",
+      "sha256": "8b1b885405d0276a1c0a2d6679bad1f2d2b54f8247c92438c2e3e758af876df3",
+      "source_git_blob_sha": "a22adcadbf042abe2fe1729ad7ba8f8fc2d7a075",
+      "source_git_mode": "100644",
+      "bytes": 4863
+    },
+    {
+      "source_path": "skills/5minbtc/references/backtest-v58-1min-findings.md",
+      "sha256": "e4225515a6cfc54b71b45aaab595bdc2e4152bb8010cdddc4512c87a5e011318",
+      "source_git_blob_sha": "d315db101ebd24d1e2dd7f322e67b6d5f96df9f0",
+      "source_git_mode": "100644",
+      "bytes": 3185
+    },
+    {
+      "source_path": "skills/5minbtc/references/binance-api-geo.md",
+      "sha256": "3a7f127368d5d023e52641f80f829beb91bdfe3611e9eea27cff0916459bb19a",
+      "source_git_blob_sha": "b3e0679d8f39c83a19ba358f9bad56007078bb20",
+      "source_git_mode": "100644",
+      "bytes": 2465
+    },
+    {
+      "source_path": "skills/5minbtc/references/binance-endpoint-flapping.md",
+      "sha256": "bd0229a76295e30c6fa9b868348dd8ffda51072dd2176a6d084daf49697e3cd7",
+      "source_git_blob_sha": "bf47df4910b22325b6b69dc9134a9d110618021b",
+      "source_git_mode": "100644",
+      "bytes": 3431
+    },
+    {
+      "source_path": "skills/5minbtc/references/changelog.md",
+      "sha256": "d3c8107c4659ed4d698e1874fc46d5598727ca808531a5b9839b9b1d726ca13f",
+      "source_git_blob_sha": "cb9c2c908ff87f3876cbe512e22b5c3854804b5a",
+      "source_git_mode": "100644",
+      "bytes": 13297
+    },
+    {
+      "source_path": "skills/5minbtc/references/cron-llm-provider-failure.md",
+      "sha256": "727298d66732dd1a6f6547b7a1069cda920be7bb779b31429cf9779a2cce09cc",
+      "source_git_blob_sha": "bb3f26cd1455ba80321c6f7b629470e34bf17022",
+      "source_git_mode": "100644",
+      "bytes": 12724
+    },
+    {
+      "source_path": "skills/5minbtc/references/execution.md",
+      "sha256": "95b62c9d39e880794b28f470c90e1924fcf1a4c22cc4c7b6a42087d083c2f2db",
+      "source_git_blob_sha": "5b398bcfc001744347c53a4ddb65816f65983bcc",
+      "source_git_mode": "100644",
+      "bytes": 2051
+    },
+    {
+      "source_path": "skills/5minbtc/references/high-latency-network-handling.md",
+      "sha256": "e6820df24704629f36c010d2f203152e99ba2a2f46117e4677caf4cefa28e3cf",
+      "source_git_blob_sha": "722f84f26a13f190704a846004a9f181921c6c4e",
+      "source_git_mode": "100644",
+      "bytes": 3391
+    },
+    {
+      "source_path": "skills/5minbtc/references/lessons.md",
+      "sha256": "cb52b10ea652e1bd9220d0777b8ee8a364789999e765fdab00d2ceaef4e73106",
+      "source_git_blob_sha": "77cc29c93a8126643812a2b55f259a7c3d6edf8b",
+      "source_git_mode": "100644",
+      "bytes": 15096
+    },
+    {
+      "source_path": "skills/5minbtc/references/monitoring-claude-code.md",
+      "sha256": "ffa8d46b4b774863da4b3662302aac4cdd6aa918e957867989769583f93fc10c",
+      "source_git_blob_sha": "fce49ef16e755565994ef7d41f715a446d390fdf",
+      "source_git_mode": "100644",
+      "bytes": 4993
+    },
+    {
+      "source_path": "skills/5minbtc/references/news-sources.md",
+      "sha256": "8ab634ecdd5ba0ea7164f08ebac70a8100887c6da481dd2405f6d4b519787e78",
+      "source_git_blob_sha": "1b56428c0a205d0aff3e9ca69ec8e2215816d350",
+      "source_git_mode": "100644",
+      "bytes": 812
+    },
+    {
+      "source_path": "skills/5minbtc/references/output-template.md",
+      "sha256": "f1007fc7d6c6d8c4574488ab089c2585ac22d0087419f786c293600b091304fc",
+      "source_git_blob_sha": "74a88c4cd95d14b893e18e5c6aba8a2040bb4e2e",
+      "source_git_mode": "100644",
+      "bytes": 12445
+    },
+    {
+      "source_path": "skills/5minbtc/references/pitfalls.md",
+      "sha256": "882d47a2555888debc18375269bf5fbf73138db7cc79f549472e30367378a34e",
+      "source_git_blob_sha": "a7e58310fdc20250f4b054a630753584dcec2ec7",
+      "source_git_mode": "100644",
+      "bytes": 30570
+    },
+    {
+      "source_path": "skills/5minbtc/references/prediction-market-strategy.md",
+      "sha256": "5bf3b45742f374cd40979d08415f26d070bed75f646cf21628ca1c6fb657f2b9",
+      "source_git_blob_sha": "6cb8dea7adc80aa372b911dad31ff57f7b2ff459",
+      "source_git_mode": "100644",
+      "bytes": 6846
+    },
+    {
+      "source_path": "skills/5minbtc/references/prediction-trading-cli.md",
+      "sha256": "3f0cccb8b60cc9ebe9e3f40582876a9eb659b97896f9a0f76ef4c7db668f7b7c",
+      "source_git_blob_sha": "c02e5b4b87d37313d0a81551b157d300c6415e6e",
+      "source_git_mode": "100644",
+      "bytes": 7653
+    },
+    {
+      "source_path": "skills/5minbtc/references/quant-knowledge-index.md",
+      "sha256": "51e98e1e815c138d3937b917ac95b44471eee0e13acdc10cf128d303fea766cb",
+      "source_git_blob_sha": "dd9dca13a338dd63ae7c924070ca53cc53256295",
+      "source_git_mode": "100644",
+      "bytes": 3623
+    },
+    {
+      "source_path": "skills/5minbtc/references/review-procedure.md",
+      "sha256": "b5760899a3871450245529387130f35706585eaba20f7c9e4e739760ad496676",
+      "source_git_blob_sha": "228e50f2083f7cee2d0c9ede55121eb8aad3e0ae",
+      "source_git_mode": "100644",
+      "bytes": 1637
+    },
+    {
+      "source_path": "skills/5minbtc/references/scheduled-tasks.md",
+      "sha256": "79067bd62a3e204860fae058282f8229ee08b7e6e1426377d56c33c341554fb7",
+      "source_git_blob_sha": "a7531700e83a5ebb2356d053e745b3835ea72f7a",
+      "source_git_mode": "100644",
+      "bytes": 13784
+    },
+    {
+      "source_path": "skills/5minbtc/references/setup-from-scratch.md",
+      "sha256": "14d589c7eab8fd98ac3e61ee4d100d81bad8a6e0c9b564d94531d774b5e28602",
+      "source_git_blob_sha": "2468efb531c200baa5f4982bd6a9a3c0043a862b",
+      "source_git_mode": "100644",
+      "bytes": 9157
+    },
+    {
+      "source_path": "skills/5minbtc/references/skill-organization.md",
+      "sha256": "10243768918719068334789f266ce0e3fa3b58b0ee6ed3ad5052f211048761ba",
+      "source_git_blob_sha": "13054328c42410ca97a2a44db667d7baea1df1e1",
+      "source_git_mode": "100644",
+      "bytes": 3689
+    },
+    {
+      "source_path": "skills/5minbtc/references/strategy-adversarial-review.md",
+      "sha256": "a73753edd3597f530aace0fe9e53e34a253c4bd916fef6a10848c8e4a3ed44a1",
+      "source_git_blob_sha": "f9173a2c17c97e9bb5e767f623b9190aaea990ec",
+      "source_git_mode": "100644",
+      "bytes": 19391
+    },
+    {
+      "source_path": "skills/5minbtc/references/sync-procedure.md",
+      "sha256": "bb0efc8435a4b543a2714f1d8a4e823725811a0c56542b545283407c5c480721",
+      "source_git_blob_sha": "5d247999fe313ea6bab922ea1454e4051bef415b",
+      "source_git_mode": "100644",
+      "bytes": 4558
+    },
+    {
+      "source_path": "skills/5minbtc/references/telegram-push-monitor.md",
+      "sha256": "c68dd47e3f8aa6c10e3103e155bc9da6170f8ed0603f3da62a4c150901e4cd88",
+      "source_git_blob_sha": "3eaf85ab8f15d7219a97815b17c061a4dd8b4aaa",
+      "source_git_mode": "100644",
+      "bytes": 2896
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R01-factor-theory.md",
+      "sha256": "fa307def483ae9d87c027a91f05f7f97b634e72abf7f6f7055e6edacd29a66d3",
+      "source_git_blob_sha": "5c83f9979d049209b7f5870adcf7bc0bfb7b6df6",
+      "source_git_mode": "100644",
+      "bytes": 4651
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R02-strategy-theory.md",
+      "sha256": "46ff2515060c7a3c543041138b9464781458b82f2b8e5a8189132a562293d857",
+      "source_git_blob_sha": "7c68e37dbeef4e89d37ca4561f7433932aad75b6",
+      "source_git_mode": "100644",
+      "bytes": 5003
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R03-crypto-quant-defi.md",
+      "sha256": "f20a58db10ddc6209f32b61883146359e7de329bbe28e6fd8a4c70d96c12ed91",
+      "source_git_blob_sha": "87a68eee4206c4e822bd1656011c2fd783097d3d",
+      "source_git_mode": "100644",
+      "bytes": 4096
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R04-portfolio-theory.md",
+      "sha256": "ab9ba0b0dcca1a44e70f4d8a75d06960d93637e9c7a2519e23ab256004a68c75",
+      "source_git_blob_sha": "b8ba608cf7f33ec3d0b9fca58e4c76a01a417832",
+      "source_git_mode": "100644",
+      "bytes": 4884
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R05-ml-quant-trading.md",
+      "sha256": "82f4f3625004548264de98344c0f00089bfe793073a506247c514975bea226cd",
+      "source_git_blob_sha": "c498dec3251541d0b2097eefcc8bd9ee933ab36a",
+      "source_git_mode": "100644",
+      "bytes": 4577
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R06-data-sources.md",
+      "sha256": "13be480617a4fad20f18c8cfb000f816ec15d75747e8f1a30981321090b6da51",
+      "source_git_blob_sha": "d31eac38d1ff1d70149fee00c1d5a306d51add91",
+      "source_git_mode": "100644",
+      "bytes": 5198
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R07-frontier-research-2024-2026.md",
+      "sha256": "2149a8fd1f3a7101535154ef22568537ac44805a11620b38202bcbb2030bf9fd",
+      "source_git_blob_sha": "6bb6d4e1bc86d3a0242658007019cddafc6e7f56",
+      "source_git_mode": "100644",
+      "bytes": 5433
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R08-options-volatility.md",
+      "sha256": "8f0d8762f82f1fe95f96d4e9edc27393638a6a6ab793465dbf7256e30e9ddb15",
+      "source_git_blob_sha": "b3ed8a37681fac54db0433bb341f879c1121f847",
+      "source_git_mode": "100644",
+      "bytes": 6969
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R09-market-microstructure.md",
+      "sha256": "403a32dfce03bc7898100ab067e49b0e43cb691d2151d3fd206b20439d3d7eb0",
+      "source_git_blob_sha": "dd5ebcfbbd1906f01f6c89ebb390ffd57ee90d03",
+      "source_git_mode": "100644",
+      "bytes": 8817
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R10-risk-management-frontier.md",
+      "sha256": "3c9c5a67541d0856b924a14e9305f1e7fc7cb0fecc341118ea3c95a2caa08b0d",
+      "source_git_blob_sha": "508c9b21ec22b3161cdb4a44ca5d0c3d3d51d919",
+      "source_git_mode": "100644",
+      "bytes": 7470
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R11-institutional-methodology.md",
+      "sha256": "3eae32f9677ec677b5fea95209c7a11b4ea92b56426190d3423f0af4ab5ee2a4",
+      "source_git_blob_sha": "d29f7fa3fdfcc67dd5a777b8177f46ac270f0b38",
+      "source_git_mode": "100644",
+      "bytes": 5554
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R12-integration-blueprint.md",
+      "sha256": "94b30677fd78f452af3e690314fce04dea5f48e5999b8a7609a4d57a39ac637c",
+      "source_git_blob_sha": "e47644b00bf8152824dd9fa015d4e43fb3422ce1",
+      "source_git_mode": "100644",
+      "bytes": 10129
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R13-accuracy-optimization-plan.md",
+      "sha256": "f805b23732e6f739294316e2a5c305b7f61499b12c9642bc4d0b705b86e96db2",
+      "source_git_blob_sha": "f75fb14e992d4990decf0c2f529cec63b8913c9c",
+      "source_git_mode": "100644",
+      "bytes": 8963
+    },
+    {
+      "source_path": "skills/5minbtc/reports/R14-engine-audit-report.md",
+      "sha256": "4a8158a75c007f373c368af6b511893b3c29726c33e04d43da52c5c0777c295f",
+      "source_git_blob_sha": "8f1a3b90e798948de99d1c7861535d7acec9fb2d",
+      "source_git_mode": "100644",
+      "bytes": 4335
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/5minbtc-engine-server.py",
+      "sha256": "82ae81ca26a1d7122de1b0d0b6334e8cce8da2961f485985ac424d6b860b3aa0",
+      "source_git_blob_sha": "840c06a5755d56e3635a423a9438d60a0009e723",
+      "source_git_mode": "100644",
+      "bytes": 3269
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/5minbtc-monitor.py",
+      "sha256": "fc2e7b960ae5af15507f306ab3bf4a04b7771af435dd8b6b0b593a79cb0c64ba",
+      "source_git_blob_sha": "bdbd399628f01e5271302bacd8def9e655267da4",
+      "source_git_mode": "100755",
+      "bytes": 6944
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/5minbtc_day_stats.py",
+      "sha256": "de6964c2e8167e287236dd73f5118422e8b92de936bffe081038cf5a7b227f1d",
+      "source_git_blob_sha": "240833bf921a0d8155bc32c056b483a45daf0024",
+      "source_git_mode": "100755",
+      "bytes": 4277
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/5minbtc_keyless_paper.py",
+      "sha256": "228180c5d9c2a84d6b3c487c9187e1adc5db538bb7cb580bec5babb1c77f5b68",
+      "source_git_blob_sha": "4e4fc3d18b27c49704efd51ac756f003038a878a",
+      "source_git_mode": "100644",
+      "bytes": 12977
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/5minbtc_order.py",
+      "sha256": "4a07eb88e1a7bbd447e249dc99f0480a26939c85ca9f275ccd1af871156c4ded",
+      "source_git_blob_sha": "65e34c9e13a4c092de629624c984d2468ed8a9c5",
+      "source_git_mode": "100644",
+      "bytes": 4079
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/5minbtc_realtime.py",
+      "sha256": "f249b215f74048a1e2ff32228b2db6d591b5a456e9a2d7489f20c8efdee0e488",
+      "source_git_blob_sha": "fcc7b76d7f66ccaac83efa5e9d9c3996670074fb",
+      "source_git_mode": "100644",
+      "bytes": 22629
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/5minbtc_signal_stats.py",
+      "sha256": "2d9d33adaa5f5bdc372b615c6af3b2503bb64312f3afe6d1318a6b0de3e59ea7",
+      "source_git_blob_sha": "289002c845b346bd82a32a2c8d90aca5a16f4a6d",
+      "source_git_mode": "100644",
+      "bytes": 7354
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/5minbtc_trader.py",
+      "sha256": "83fd5f747d5b962f312e0676288b9dd23e477ce16afe996d92d4fb5e65206b65",
+      "source_git_blob_sha": "29bbe7140f9fab96490da8216fbdd5b1d28d0fea",
+      "source_git_mode": "100755",
+      "bytes": 61031
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/5minbtc_watch.py",
+      "sha256": "81fd37888692ea7abb89989f16990b9d0a5ae879c8a0a5df8430acb579ec42b7",
+      "source_git_blob_sha": "2db9a7c6a885317373db286b5a81d72685d4f437",
+      "source_git_mode": "100755",
+      "bytes": 15362
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/daily-review-stats.py",
+      "sha256": "e3fe91bd46a1c7e771944948dffdf5e6a1a0af762ba017050e0b09beed0750bd",
+      "source_git_blob_sha": "9035d89d73bbe8c0811e717cf21f48542f75a2e1",
+      "source_git_mode": "100755",
+      "bytes": 7846
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/engine_client.py",
+      "sha256": "daf06eb77edc4e47b1f9aea75b378e1f5ad6030d36a256172f2e06aba03632cf",
+      "source_git_blob_sha": "3801427a1dd4452abc31f469d31cfdbf48b09540",
+      "source_git_mode": "100644",
+      "bytes": 2132
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/fetch-github-repo.sh",
+      "sha256": "380182a9c6929832dde42aa5d4a3456679ab129cf2d11aa3e47e578552329a63",
+      "source_git_blob_sha": "fda4ead4a582f8c1cc5f063a505eba6d9d317924",
+      "source_git_mode": "100644",
+      "bytes": 2399
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/ofi_feed.py",
+      "sha256": "d333cf92efc5613e2b6b1e45033321df23894cd19873c205fd36bbe847852499",
+      "source_git_blob_sha": "dab0633357eca6a68ef77cfb0a7653f8a28735b8",
+      "source_git_mode": "100644",
+      "bytes": 8301
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/prediction_ws_feed.py",
+      "sha256": "60f7f0543ce55b22e22392aef407e3760f0a88820dc8f5bfb99648a5f102231f",
+      "source_git_blob_sha": "aa4fbfb70fe451b16e2a78eb893d8cf5a298b599",
+      "source_git_mode": "100755",
+      "bytes": 8094
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/telegram_push.py",
+      "sha256": "e8377244b01fbe27e3122cf192753453d28a70a048e1bb7d94eb6930774472eb",
+      "source_git_blob_sha": "05ff32e59e4b1d27c7e8604c91397392433597f5",
+      "source_git_mode": "100755",
+      "bytes": 2009
+    },
+    {
+      "source_path": "skills/5minbtc/scripts/test_engine.py",
+      "sha256": "5e025824d372b62399eac9e38fff60202c8f46bd3dab9a0fe82a596ea617e6cd",
+      "source_git_blob_sha": "65fbf46ee10a08f216bcfc05f575b9b099d5982d",
+      "source_git_mode": "100755",
+      "bytes": 9870
+    }
+  ]
+}

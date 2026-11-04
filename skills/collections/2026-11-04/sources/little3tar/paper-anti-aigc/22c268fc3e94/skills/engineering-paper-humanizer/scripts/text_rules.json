@@ -1,0 +1,1237 @@
+{
+  "rules": [
+    {
+      "id": "PUNCT-001",
+      "severity": "error",
+      "pattern": "(?<![\\\\])\"[^\"]*\"",
+      "message": "检测到 ASCII 直双引号，中文正文通常不得使用 \"...\"",
+      "fix": "按语境处理：中文引用/术语用“...”，嵌套引用用‘...’，书名/论文名/标准名用《...》，代码/命令/变量/路径用反引号或 LaTeX 等宽命令；英文整句引用在 LaTeX 中优先使用 TeX 式引号或 \\enquote{}",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "PUNCT-002",
+      "severity": "warning",
+      "pattern": "——|—|–|(?<!\\d)-{2,3}(?!\\d)",
+      "message": "检测到破折号或异常 dash，学术正文中通常暴露 AI 式解释/转折",
+      "fix": "解释关系改为“即/也就是说”或拆句；补充插入改为逗号、分号或拆句，不要改成括号；强转折改为分号/句号。数字范围、页码范围、数学负号、复合术语和代码除外",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "PUNCT-003",
+      "severity": "warning",
+      "pattern": "[）)]\\s*[（(]",
+      "message": "检测到连续括号堆砌",
+      "fix": "中文解释性括号默认清理；只保留专业缩写、英文全称、标准号、型号和必要参数",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-001",
+      "severity": "info",
+      "pattern": "本[章节]将(?:针对|详细|主要|重点)",
+      "message": "检测到章节预告句式（AIGC 高频特征）",
+      "fix": "删掉模板化预告，改成普通学生式承接，如“本章主要对……进行了设计”，后面直接接具体内容",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-002",
+      "severity": "info",
+      "pattern": "(?:具有|拥有)(?:十分|非常|极其)?重要的(?:工程|理论|实际|现实)(?:应用)?(?:价值|意义)",
+      "message": "检测到空泛价值声明（AIGC 高频特征）",
+      "fix": "改成普通说法，如“对后面的选型和计算有一定参考作用”，不要写成升华句",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-003",
+      "severity": "info",
+      "pattern": "(?:突破|攻克)了?.*?(?:技术瓶颈|关键难题)",
+      "message": "检测到 AI 敏感词组“突破技术瓶颈”",
+      "fix": "替换为“克服...技术难点”或“提出了...解决方案”，避免夸大和套话",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-004",
+      "severity": "info",
+      "pattern": "(?:提供|奠定)了?.*?(?:理论|数据|技术)(?:支撑|支持|基础)",
+      "message": "检测到 AI 升华结尾“提供数据支撑”",
+      "fix": "删掉升华尾巴，或改成“这样处理后，后续计算时比较容易对应”这类普通承接",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-005",
+      "severity": "info",
+      "pattern": "(?:虽然|尽管).*?(?:取得了|已经|已有).*?(?:但是?|然而|不过).*?(?:仍然?|依然|尚)",
+      "message": "检测到“虽然...但仍...”模板句（AIGC 高频模式）",
+      "fix": "拆成普通说明，可用“不过”“但这里还存在……”承接，不要写成整齐模板",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-006",
+      "severity": "info",
+      "pattern": "应运而生",
+      "message": "检测到 AI 敏感词“应运而生”",
+      "fix": "直接删除",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-007",
+      "severity": "info",
+      "pattern": "双重困境",
+      "message": "检测到 AI 敏感词“双重困境”",
+      "fix": "替换为“双重问题”或“局限性”",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-008",
+      "severity": "info",
+      "pattern": "旨在(?:解决|探讨|研究)",
+      "message": "检测到 AI 敏感词“旨在解决/探讨”",
+      "fix": "替换为“致力于改善”或“深入分析了”",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-009",
+      "severity": "info",
+      "pattern": "(?:行业报告|观察者|专家|一些批评者|多个来源)(?:显示|指出|认为|表明)",
+      "message": "检测到模糊归因（应引用具体文献）",
+      "fix": "替换为具体学者姓名+\\cite{xxx}引用",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-010",
+      "severity": "warning",
+      "pattern": "(?:希望这(?:些信息)?对您有帮助|请告诉我|您说得[完全]*正确|当然！|一定！)",
+      "message": "检测到 AI 协作交流残留文本",
+      "fix": "删除协作交流痕迹",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-011",
+      "severity": "warning",
+      "pattern": "(?:截至目前|截至写作时|根据我最后的|虽然具体细节有限|基于可用信息)",
+      "message": "检测到 AI 知识截止免责声明残留",
+      "fix": "删除免责声明，补充具体文献引用",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-012",
+      "severity": "info",
+      "pattern": "(?:不仅仅是|这不仅仅是关于)",
+      "message": "检测到否定式排比（AI 高频模式）",
+      "fix": "删除否定式排比，直接陈述",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-013",
+      "severity": "info",
+      "pattern": "(?:未来看起来光明|激动人心的时代|追求卓越的旅程|向正确方向迈出)",
+      "message": "检测到通用积极结论（AI 套话）",
+      "fix": "删除套话，改为具体规划或直接删除",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-014",
+      "severity": "info",
+      "pattern": "可以潜在地(?:可能)?(?:被认为)?",
+      "message": "检测到过度限定表达",
+      "fix": "简化为直接陈述",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-014a",
+      "severity": "info",
+      "pattern": "(?:为了实现这一点|由于下雨的事实|在这个时间点|在您需要帮助的情况下|系统具有处理的能力|值得注意的是数据显示)",
+      "message": "检测到 Humanizer-zh 填充短语",
+      "fix": "简化：为了实现这一点→因此/为此；由于...事实→因为；在这个时间点→目前/此时；在...情况下→若/当；系统具有...能力→系统可以；值得注意的是数据显示→数据显示",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-015",
+      "severity": "info",
+      "pattern": "彻底解决",
+      "message": "检测到绝对化词汇“彻底解决”",
+      "fix": "降级为“有效改善”或“有效降低”",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-016",
+      "severity": "info",
+      "pattern": "(?:现有研究|已有研究|相关研究)(?:表明|显示|证明|指出)",
+      "message": "检测到模糊文献综述起手式",
+      "fix": "替换为具体学者引用（如“张某等\\cite{xxx}指出”）",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-017",
+      "severity": "info",
+      "pattern": "国内(?:外)?起步较晚",
+      "message": "检测到 AI 文献综述套话“国内起步较晚”",
+      "fix": "改成“国内这方面研究相对少一些，近几年才开始围绕XXX做一些分析”这类普通说法",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-018",
+      "severity": "info",
+      "pattern": "(?:众所周知|业内公认|普遍认为)",
+      "message": "检测到虚假权威/模糊归因",
+      "fix": "必须精确到具体参考文献编号或作者姓名",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-019",
+      "severity": "info",
+      "pattern": "(?:权威专家|大量实验)(?:建议|证明|表明)",
+      "message": "检测到虚假权威声明",
+      "fix": "删除或替换为具体实验数据+文献引用",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-019a",
+      "severity": "info",
+      "pattern": "(?: hailed\\s+as|acknowledged\\s+for|renowned\\s+for)",
+      "message": "检测到英文宣传性表述（AI 常用套话）",
+      "fix": "替换为平实英文描述",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-020",
+      "severity": "warning",
+      "pattern": "(?:让我们来看|好问题|正如您所指出|非常准确地描述)",
+      "message": "检测到 AI 对话口癖残留",
+      "fix": "彻底删除",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-021",
+      "severity": "info",
+      "pattern": "(?:在某种程度上|在很大范围内|在一定程度上)",
+      "message": "检测到虚假范围限定词",
+      "fix": "删除或给出具体数值/工况区间",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-022",
+      "severity": "info",
+      "pattern": "(?:实现着|体现着|推动着|引领着|展现着)",
+      "message": "检测到虚假“着”字深度句式（模仿英文-ing）",
+      "fix": "改为普通动词陈述，如“实现了”“表现为”“说明了”，可保留“了”字",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-023",
+      "severity": "info",
+      "pattern": "(?:可以说|基本上(?:可以)?说?)",
+      "message": "检测到填充限定词",
+      "fix": "不要全删；若不影响结论，可保留“基本、比较、一定程度上”这类普通学生稿限定词",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-024",
+      "severity": "info",
+      "pattern": "具有广阔的(?:应用|发展)?前景",
+      "message": "检测到通用积极结尾套话",
+      "fix": "改成普通后续说明，如“后续如果做样机试验，还可以继续验证它的使用效果”",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-025",
+      "severity": "info",
+      "pattern": "协同难题",
+      "message": "检测到 AI 敏感词“协同难题”",
+      "fix": "替换为“协同障碍”或“控制挑战”",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-026",
+      "severity": "info",
+      "pattern": "取得了一定(?:的)?进展",
+      "message": "检测到 AI 模糊成果表述",
+      "fix": "替换为具体科研动作（如“提出了基于XX的算法”）",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-027",
+      "severity": "info",
+      "pattern": "(?:从而实现|以期(?:实现|达到)?)",
+      "message": "检测到 AI 高频啰嗦副词",
+      "fix": "替换为“以保证”、“迫使”或“以实现”",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-028",
+      "severity": "info",
+      "pattern": "(?:至关重要|深入探讨|不可磨灭|充满活力)",
+      "message": "检测到通用 AI 高频词",
+      "fix": "按降重字典替换（至关重要→重要/关键，深入探讨→分析/研究）",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-028a",
+      "severity": "info",
+      "pattern": "(?:织锦|格局)(?:的|，|。)?",
+      "message": "检测到 AI 抽象名词高频词（织锦、格局）",
+      "fix": "删除抽象名词，用具体描述替代",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-028b",
+      "severity": "info",
+      "pattern": "(?:持久的|宝贵)(?:的|证明)?",
+      "message": "检测到 AI 高频修饰词（持久的、宝贵的）",
+      "fix": "替换为具体描述或直接删除",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-028c",
+      "severity": "info",
+      "pattern": "(?:培养|获得|促进|强调)(?:了|的)?",
+      "message": "检测到 AI 高频动词（培养、获得、促进、强调）",
+      "fix": "替换为更具体的动词（发展、得到、推动、指出）",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-029",
+      "severity": "info",
+      "pattern": "(?:不断演变|不断发展)的",
+      "message": "检测到 AI 高频修饰语",
+      "fix": "删除或改为具体变化描述",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-030",
+      "severity": "info",
+      "pattern": "为了实现这一目标",
+      "message": "检测到填充短语",
+      "fix": "替换为“为此”",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-031",
+      "severity": "info",
+      "pattern": "(?:由于.*?的事实|在这个时间点|在.*?的情况下)",
+      "message": "检测到冗余填充短语",
+      "fix": "简化为“因为”/“目前”/“若/当”",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-032",
+      "severity": "info",
+      "pattern": "具有.*?的能力",
+      "message": "检测到冗余能力表述",
+      "fix": "简化为“能够”或“可以”",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-033",
+      "severity": "info",
+      "pattern": "研究人员(?:发现|认为|指出)",
+      "message": "检测到模糊归因“研究人员发现”",
+      "fix": "替换为具体学者姓名+\\cite{xxx}",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-034",
+      "severity": "info",
+      "pattern": "(?:开创性的?|令人叹为观止|无缝(?:衔接|集成|体验|融合)|卓越性能|著名的|坐落于|充满活力的)",
+      "message": "检测到宣传/广告语言",
+      "fix": "替换为平实表述（开创性→新型的/改进的，无缝→删除）",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-035",
+      "severity": "info",
+      "pattern": "似乎(?:可以|能够|表明)",
+      "message": "检测到过度限定词“似乎”",
+      "fix": "可改成“基本可以看出”“大体说明”，保留普通论文里的谨慎语气",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-036",
+      "severity": "info",
+      "pattern": "进一步加剧了这一状况",
+      "message": "检测到 AI 高频啰嗦表述",
+      "fix": "替换为“使...进一步恶化”",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-036a",
+      "severity": "info",
+      "pattern": "(?:在很大的程度上|在很大程度上)",
+      "message": "检测到填充限定短语",
+      "fix": "直接删除或给出具体程度",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-036b",
+      "severity": "info",
+      "pattern": "(?:必须提到的一点是|值得一提的是)",
+      "message": "检测到 AI 填充短语（it must be noted that）",
+      "fix": "直接删除",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-036c",
+      "severity": "info",
+      "pattern": "(?:在很大程度上不可否认|不可否认的是)",
+      "message": "检测到弱断言填充短语",
+      "fix": "直接陈述事实，无需铺垫",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-037",
+      "severity": "info",
+      "pattern": "(?:作为|代表|标志着|充当)了?(?:一个|一种)(?:提升|关键|体现|证明)",
+      "message": "检测到系动词回避（AI 喜欢用复杂结构替代简单的系动词）",
+      "fix": "改为简单的动词陈述（如“提升了”）",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-037a",
+      "severity": "info",
+      "pattern": "serves\\s+as\\s+[a-z]+\\s+testament\\s+to",
+      "message": "检测到英文系动词回避模式（serves as testament to）",
+      "fix": "改为简单的系动词（is/has）",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-038",
+      "severity": "info",
+      "pattern": "(?:面临若干挑战|挑战与遗产|尽管存在这些挑战)",
+      "message": "检测到提纲式挑战声明（AI 模板句）",
+      "fix": "改成普通问题说明，如“不过这个方法还有一些问题，比如……”",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-039",
+      "severity": "info",
+      "pattern": "所谓",
+      "message": "检测到教学式解释词“所谓”（AI 倾向过度解释）",
+      "fix": "直接删除",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-040",
+      "severity": "info",
+      "pattern": "(?:也就是|换言之|简单来说|通俗地说)",
+      "message": "检测到教学式解释短语（AI 倾向过度解释）",
+      "fix": "可改成“也就是说”“这里可以理解为”等普通解释，但不要堆得太多",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-041",
+      "severity": "info",
+      "pattern": "[（(]\\s*(?:即|例如|如)\\s*[^）)]+[）)]",
+      "message": "检测到括号内解释性文字（AI 教学痕迹）",
+      "fix": "中文解释性括号默认清理；能并入正文就并入正文，否则删除。只保留专业缩写、英文全称、标准号、型号和必要参数",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-042",
+      "severity": "info",
+      "pattern": "(?:值得指出的是|需要强调的是|不容忽视的是)",
+      "message": "检测到过度强调短语（AI 高频模式）",
+      "fix": "换成普通承接，如“这里需要说明的是”，或直接进入后面的内容",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-043",
+      "severity": "info",
+      "pattern": "(?:在很大程度上|从本质上讲|毫无疑问)",
+      "message": "检测到绝对化/过度程度限定词",
+      "fix": "直接删除或用具体描述替代",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-044",
+      "severity": "info",
+      "pattern": "(?:显然|显然地|明显地)(?:可以|能够|表明)?",
+      "message": "检测到无支撑的断言副词",
+      "fix": "可把副词换成“比较、基本、相对”等普通词，同时补出依据",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-045",
+      "severity": "info",
+      "pattern": "(?:显著地|极大地|非常|极其|特别|相当|十分)(?=\\s*(?:提升|改善|增强|优化|降低))",
+      "message": "检测到无数据支撑的程度副词",
+      "fix": "把“显著/极大”换成“明显/比较”，并尽量保留具体数值",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "STYLE-001",
+      "severity": "info",
+      "pattern": "(?:\\*\\*[^*]{2,}\\*\\*.*){3}|(?:\\\\textbf\\{[^}]+\\}.*){3}",
+      "message": "检测到单行内多处粗体标记（可能为 AI 过度强调）",
+      "fix": "减少粗体使用，仅在首次定义术语时使用",
+      "format": [
+        "latex",
+        "markdown"
+      ]
+    },
+    {
+      "id": "STYLE-002",
+      "severity": "warning",
+      "pattern": "[\\U0001F600-\\U0001F64F\\U0001F300-\\U0001F5FF\\U0001F680-\\U0001F6FF\\U0001F1E0-\\U0001F1FF\\U0001F900-\\U0001F9FF\\U0001FA00-\\U0001FA6F\\U0001FA70-\\U0001FAFF\\u2702-\\u27B0\\u2600-\\u26FF\\u2700-\\u27BF\\u231A\\u231B\\u23E9-\\u23F3\\u23F8-\\u23FA\\u25AA\\u25AB\\u25B6\\u25C0\\u25FB-\\u25FE]",
+      "message": "检测到表情符号（学术论文中不应使用）",
+      "fix": "删除表情符号",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-046",
+      "severity": "warning",
+      "pattern": "[^。、，\\n]{2,15}[、，][^。、，\\n]{2,15}[、，][^。、，\\n]{2,15}(?:[。，的]|$)",
+      "message": "检测到三段式并列结构（AI 高频节奏特征）。全文三段式超过阈值时视为 AI 痕迹，技术术语枚举亦需评估是否可压缩。",
+      "fix": "评估是否为必要技术枚举；全文三段式密度超过 2 处/千字时非必要项须调整项数或拆句",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-047",
+      "severity": "info",
+      "pattern": "这是一个(?:很好的|非常好的|绝佳的)观点",
+      "message": "检测到 AI 谄媚语气残留",
+      "fix": "彻底删除",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-048",
+      "severity": "info",
+      "pattern": "(?:非常好的|很好的)问题",
+      "message": "检测到 AI 谄媚语气残留",
+      "fix": "彻底删除",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-049",
+      "severity": "info",
+      "pattern": "[（(]\\s*(?:即|例如|如)[^）)]*$",
+      "message": "检测到括号内解释性文字（跨行，AI 教学痕迹）",
+      "fix": "中文解释性括号默认清理；能并入正文就并入正文，否则删除。只保留专业缩写、英文全称、标准号、型号和必要参数",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-050",
+      "severity": "info",
+      "pattern": "(?:标志着|代表着)了?(?:一个|一种)(?:重要的?|关键的)?(?:时刻|转变|节点|里程碑|转折点)",
+      "message": "检测到夸大意义、遗产和更广泛趋势的套话",
+      "fix": "替换为具体事实陈述",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-051",
+      "severity": "info",
+      "pattern": "(?:进一步|有待)(?:研究|探讨|分析|深化)",
+      "message": "检测到博士论文结论套话",
+      "fix": "直接结束段落，无需此类陈词滥调",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-052",
+      "severity": "info",
+      "pattern": "值得注意的是",
+      "message": "检测到偷渡论点短语（与 AIGC-042 互补覆盖）",
+      "fix": "删除此类过渡短语，使论点自然呈现",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-053",
+      "severity": "info",
+      "pattern": "(?:奠定了|成为|构建起)(?:坚实)?(的)?(?:基础|理论基石)",
+      "message": "检测到奠基隐喻",
+      "fix": "简化为“促进了”或“为...提供了”或直接删除",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-054",
+      "severity": "info",
+      "pattern": "^(?:见图\\s*\\d+|如图\\s*\\d+所示)[。，]",
+      "message": "检测到自问自答式修辞和列表后置模式",
+      "fix": "直接陈述，插入图片后立即解释",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-055",
+      "severity": "info",
+      "pattern": "(?:凸显|折射出)了",
+      "message": "检测到倒映谓词",
+      "fix": "简化表达，避免折射隐喻",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-056",
+      "severity": "info",
+      "pattern": "(?:必须要说的是|必须要承认的是)",
+      "message": "检测到作者自我强调",
+      "fix": "删除此类短语，直接陈述",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "PUNCT-004",
+      "severity": "warning",
+      "pattern": "(?:“[^”\\n]*\"|\"[^\"\\n]*”|‘[^’\\n]*\"|\"[^\"\\n]*’)",
+      "message": "检测到中英文引号混用",
+      "fix": "统一引号层级：中文正文外层用“...”，内层用‘...’；英文整句引用或代码片段不要混用中文半边引号",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "PUNCT-005",
+      "severity": "error",
+      "pattern": "§",
+      "message": "检测到西文分节符号 §，中文正文中不应出现",
+      "fix": "替换为中文表述：\"§2.1\"→\"2.1节\"，\"§2.1～§2.4\"→\"2.1节至2.4节\"",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-057",
+      "severity": "info",
+      "pattern": "(?:^|[。；！？]\\s*)(?:完成了|实现了|进行了|开展了|构建了|提出了|设计了|优化了)",
+      "message": "检测到句首动词起句（可能缺主语或源自上句省略），请确认主语是否明确",
+      "fix": "如前句已明确主语且连续动作可保留；如主语模糊则补出技术主体（如\"本系统...\"、\"控制器...\"）",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-058",
+      "severity": "info",
+      "pattern": "(?:本质上|从根本上讲|归根结底|真正的问题是|核心在于|关键在于|从本质上看)",
+      "message": "检测到权威感套话/伪洞察开头",
+      "fix": "改成普通说明，如“这里主要是……”“这个地方的问题是……”，不要写成伪洞察",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-059",
+      "severity": "info",
+      "pattern": "(?:下面(?:我们)?(?:来看|分析|介绍)|接下来(?:将)?(?:分析|介绍|讨论|阐述)|首先需要了解的是|本文将带(?:你|读者)了解|让我们(?:来看|分析))",
+      "message": "检测到引导式开场/教程式 signposting",
+      "fix": "删掉教程式口吻，改成普通论文承接，如“本节主要分析……”后接具体对象",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-060",
+      "severity": "info",
+      "pattern": "(?:无需猜测|没有多余动作|无额外配置|不留死角|不走弯路|无需人工干预)[。.!！]?$",
+      "message": "检测到口号式尾部否定碎片",
+      "fix": "改为完整技术陈述，说明系统如何降低不确定性、减少操作或省去配置",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-061",
+      "severity": "info",
+      "pattern": "(?:数据驱动型|端到端式|全流程化|跨平台化|智能化|模块化|协同化|一体化)(?:、|和|与|及|以及|[^。；，]{0,8}){2,}",
+      "message": "检测到中文化后缀堆叠（类似英文 hyphenated word pair 过度使用）",
+      "fix": "保留必要术语，其余换成普通说法，如“系统组成、控制办法、动作部件”等",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-062",
+      "severity": "info",
+      "pattern": "(?:highlighting|ensuring|showcasing|underscoring|reflecting|contributing\\s+to|fostering|cultivating)",
+      "message": "检测到英文 -ing 伪深度句式",
+      "fix": "删除分词尾巴，或改为具体依据、来源、实验现象",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-063",
+      "severity": "info",
+      "pattern": "为[^。；，]{2,40}(?:提供|奠定|形成)了?[^。；，]{0,20}(?:依据|支撑|参考|借鉴|基础|分析工具)",
+      "message": "检测到“为……提供依据/支撑/参考”式综述收束",
+      "fix": "删掉升华式尾巴，改写为文献的对象、方法、可复用信息和局限",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-064",
+      "severity": "info",
+      "pattern": "^(?:本(?:节|章|部分)|该部分|这一部分)(?:主要|将|旨在|用于|围绕|介绍|分析)|^(?:性能|安全性|可靠性|精度|效率)(?:很|十分|非常)?(?:重要|关键)[。.]?$",
+      "message": "检测到标题后的空话式重复说明（碎片化标题）",
+      "fix": "让标题承担标题功能，正文直接写技术内容、参数、实验条件或结论",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-065",
+      "severity": "warning",
+      "pattern": "(?:可划分为|由[^。；]{1,40}组成|包括[^。；]{1,60}，?负责|用于完成|用于实现|负责[^。；]{0,30}功能)",
+      "message": "检测到功能模块流水账句式",
+      "fix": "不要连续写“模块A负责B”；改为按工况、信号流或动作顺序说明部件为何承担该功能",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-066",
+      "severity": "info",
+      "pattern": "(?:首先|随后|之后|然后|最后|再依次)[^。；]{0,40}(?:随后|之后|然后|最后|再依次)",
+      "message": "检测到顺序装配/流程流水线句式",
+      "fix": "保留必要步骤，但加入约束、检查点或异常处理；避免像操作手册一样顺排",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-067",
+      "severity": "info",
+      "pattern": "(?:^|[。；！？]\\s*)(?:第一|第二|第三|第四|其一|其二|其三)[，,]",
+      "message": "检测到结论/展望机械枚举开头",
+      "fix": "减少按序号复述章节工作，改写为设计决策、验证状态和未验证边界的组合",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-068",
+      "severity": "warning",
+      "pattern": "(?:(?:满足|覆盖|符合|具备|留有)[^。；]{0,30}(?:要求|工况|裕量|安全储备|使用要求|需求)|(?:裕量充足|安全裕量|强度与刚度上均具备))",
+      "message": "检测到参数结论过圆（满足要求/覆盖工况/裕量充足）",
+      "fix": "补出取值前提和边界，但说法要普通，如“这个数值比前面算出来的载荷高了……，多出来的部分主要是……”",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-069",
+      "severity": "warning",
+      "pattern": "(?:应(?:设置|包括|根据|优先|确保|定期|明确|检查|校核)|必须|禁止|不应)[^。；]{0,60}(?:应|必须|禁止|不应)",
+      "message": "检测到安全规范口吻成串",
+      "fix": "把命令式表达改为联锁条件、传感器状态、阈值和故障后果；规范条文单独引用即可",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-070",
+      "severity": "warning",
+      "pattern": "(?:采用|选用)[^。；]{1,40}(?:方案|方式|结构|机构)[^。；]{0,40}(?:该方案|该方式|该结构|该机构)",
+      "message": "检测到“选用某方案。该方案……”模板",
+      "fix": "写成普通选择理由，如“这里选这个方案，主要是因为……，但它也有……”",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-071",
+      "severity": "info",
+      "pattern": "通过[^。；]{2,30}(?:计算|校核|分析|估算)[^。；]{0,60}(?:选用|确定|发现|表明|说明|满足|能够)",
+      "message": "检测到“通过计算/校核……表明/选用”式总结链",
+      "fix": "把计算对象、控制指标和选型边界拆开写，避免把多个章节结论压成一条顺滑长句",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-072",
+      "severity": "info",
+      "pattern": "(?:typical|should|must|can\\s+be\\s+used|in\\s+conclusion|is\\s+another\\s+key\\s+factor|one\\s+of\\s+the\\s+most\\s+important)",
+      "message": "检测到英文说明文/直译段落骨架",
+      "fix": "按中文论文语境重写，不要保留 typical/should/in conclusion 等英文说明文骨架",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-073",
+      "severity": "info",
+      "pattern": "(?:在[^。；]{0,30}背景下|随着[^。；]{0,30}逐渐|对[^。；]{0,30}提出了更高要求|短期内难以替代|基础性作用)",
+      "message": "检测到宏观背景长链",
+      "fix": "压缩宏观背景，改成“本文设计中主要面对的是……”这类普通开头",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-074",
+      "severity": "info",
+      "pattern": "(?:经历了从[^。；]{0,60}到[^。；]{0,60}(?:链条|过程)|完整(?:发展|演进)链条|勾勒出[^。；]{0,40}演进路径|正式进入工程应用阶段)",
+      "message": "检测到发展链条/演进路径叙事",
+      "fix": "只保留和本设计有关的节点，用普通时间顺序写，不要写成完整发展故事",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-075",
+      "severity": "info",
+      "pattern": "(?:(?:三缸|双缸|单缸|多缸)(?:合力|推力|载荷)|(?:该值|该方案|该结构|该设计|上述取舍|上述方案))",
+      "message": "检测到过度压缩的技术名词或抽象代词",
+      "fix": "展开成普通学生写法，如“三个缸的合力”“这个数值”“这里选的这个方案”，适当增加“的、了、这个、这样”等词",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-076",
+      "severity": "info",
+      "pattern": "^[^。；：\\n]{2,6}：[^。；：\\n]{15,}",
+      "message": "检测到标签式段落开头（短名词+冒号+长解释）。单次出现可能为正常参数标注；若全文连续 ≥3 段出现此模式则为 AI 功能模块流水账痕迹",
+      "fix": "连续出现时把标签融入正文，改为“先说……”“……这边”“……方面，主要是……”等自然承接，打散整齐的标签骨架",
+      "format": [
+        "latex",
+        "markdown",
+        "plain"
+      ]
+    },
+    {
+      "id": "AIGC-077",
+      "severity": "warning",
+      "pattern": "[刘张王李赵陈杨黄周吴徐孙马胡朱郭何罗高林郑梁谢唐韩冯于董萧程曹袁邓许傅沈曾彭吕苏卢蒋蔡贾丁魏薛叶阎余潘杜戴夏钟汪田任姜范方石姚谭廖邹熊金陆郝孔白崔康毛邱秦江史顾侯邵孟龙万段雷钱汤尹易常武乔贺赖龚文][春平明华伟强军红建国志勇刚杰敏芳丽娟玲秀英兰凤洁梅静慧雪云霞燕萍莉超峰辉斌涛鹏飞龙波亮林海东南西北]他们",
+      "message": "检测到口语化指代\"某某他们\"，学术论文中应使用\"某某等\"或\"某某等人\"",
+      "fix": "将\"某某他们\"改为\"某某等\"或\"某某等人\"",
+      "format": ["latex", "markdown", "plain"]
+    },
+    {
+      "id": "AIGC-078",
+      "severity": "warning",
+      "pattern": "(?:搞了|搞起来|搞一套|弄了|弄出来|摸清楚|摸透了)",
+      "message": "检测到口语动词\"搞/弄/摸\"，学术论文应使用正式的书面动词",
+      "fix": "\"搞了一套\"改为\"开发了/构建了\"；\"搞起来\"改为\"施工时/作业时\"；\"摸清楚了\"改为\"揭示了/明确了\"",
+      "format": ["latex", "markdown", "plain"]
+    },
+    {
+      "id": "AIGC-079",
+      "severity": "warning",
+      "pattern": "(?:说清楚了|说明了|讲清楚了|说明白了)",
+      "message": "检测到口语化研究动词\"说清楚/讲清楚\"，学术论文应使用\"阐述/描述/分析\"",
+      "fix": "将\"把……过程说清楚了\"改为\"对……进行了阐述\"或\"描述了……过程\"",
+      "format": ["latex", "markdown", "plain"]
+    },
+    {
+      "id": "AIGC-080",
+      "severity": "info",
+      "pattern": "(?:配不配得上|比不比得上|跟不跟得上)",
+      "message": "检测到口语化评价表达，学术论文应使用正式的论述方式",
+      "fix": "\"配不配得上\"改为\"是否匹配/协同配合\"；\"跟不跟得上\"改为\"是否能够适应\"",
+      "format": ["latex", "markdown", "plain"]
+    },
+    {
+      "id": "AIGC-081",
+      "severity": "info",
+      "pattern": "(?:有好几[种个]|有好些)",
+      "message": "检测到口语化数量表述",
+      "fix": "\"有好几种\"改为\"主要包括/已形成若干\"",
+      "format": ["latex", "markdown", "plain"]
+    },
+    {
+      "id": "AIGC-082",
+      "severity": "info",
+      "pattern": "(?:不怎么|不太)[^。；，]{0,10}(?:见得到|好对付|好解决|好处理|行得通)",
+      "message": "检测到口语化否定评价句式",
+      "fix": "\"不怎么见得到\"改为\"较为少见/相对有限\"；\"不太好对付\"改为\"难以应对/效果不够理想\"",
+      "format": ["latex", "markdown", "plain"]
+    },
+    {
+      "id": "AIGC-083",
+      "severity": "info",
+      "pattern": "(?:凑到[了一]块|串[了起]来|加进[来去]|拉进[来去])",
+      "message": "检测到口语化动作描述",
+      "fix": "\"凑到了一块\"改为\"集成/整合\"；\"串起来\"改为\"实现协同/串联\"；\"加进来\"改为\"引入/纳入\"",
+      "format": ["latex", "markdown", "plain"]
+    },
+    {
+      "id": "AIGC-084",
+      "severity": "info",
+      "pattern": "(?:顺着[^。；，]{0,10}往下走|沿着[^。；，]{0,10}往下[做走])",
+      "message": "检测到口语化逻辑承接",
+      "fix": "\"顺着……往下走\"改为\"基于……展开/沿用……架构\"",
+      "format": ["latex", "markdown", "plain"]
+    },
+    {
+      "id": "AIGC-085",
+      "severity": "info",
+      "pattern": "比较吃力的?|比较费劲的?|比较难搞的?",
+      "message": "检测到口语化程度评价",
+      "fix": "\"比较吃力\"改为\"适用性受限/面临较大困难\"",
+      "format": ["latex", "markdown", "plain"]
+    }
+  ],
+  "connectives": {
+    "format": [
+      "latex",
+      "markdown",
+      "plain"
+    ],
+    "severity": "info",
+    "rule_id": "AIGC-CONN",
+    "fix": "逐个评估是否改成更普通的承接，如“这里、这样一来、后面、不过”；不要只追求删除",
+    "words": [
+      "值得注意的是",
+      "综上所述",
+      "由此可见",
+      "不仅如此",
+      "更重要的是",
+      "总而言之",
+      "总的来说",
+      "显而易见",
+      "不可否认",
+      "毫无疑问",
+      "众所周知",
+      "正如前文所述",
+      "如前所述",
+      "值得指出的是",
+      "需要强调的是",
+      "不容忽视的是",
+      "在很大程度上",
+      "从本质上讲",
+      "有趣的是",
+      "总体来看",
+      "从总体布局来看",
+      "从设计完整性看",
+      "对比可知",
+      "可见",
+      "基于此",
+      "在这种情况下",
+      "由于这些原因",
+      "基于这些原因",
+      "考虑到这些点",
+      "同样地",
+      "随后",
+      "此后",
+      "在这之后",
+      "即使如此",
+      "虽然如此",
+      "另一方面",
+      "与此形成对比",
+      "首先其次再次",
+      "一方面另一方面",
+      "不仅而且",
+      "不但而且",
+      "虽然但是",
+      "尽管但是",
+      "与其不如",
+      "宁可也不",
+      "要么要么"
+    ]
+  }
+}

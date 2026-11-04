@@ -4,40 +4,114 @@
   "source_url": "https://github.com/wjm7614/ai-skills-library/blob/0817c0ef1ba3315cdf2a9ec7f2586f745ae56996/dsh-skills/scientific-toolkit-skill/references/scientific-skills/pymoo/SKILL.md",
   "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/pymoo/SKILL.md",
   "source_commit": "0817c0ef1ba3315cdf2a9ec7f2586f745ae56996",
-  "retrieved_at": "2026-11-04T16:32:12.353499+00:00",
+  "retrieved_at": "2026-11-04T20:43:47.450617+00:00",
   "source_git_blob_sha": "1f2795828674d6908f970051bd9c6c7e8914d8f0",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 0,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
   "prior_attempts": [
     {
       "retrieved_at": "2026-11-04T15:14:40.237957+00:00",
       "status": "metadata-only",
       "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T16:32:12.353499+00:00",
+      "status": "metadata-only",
+      "error": null
     }
   ],
   "name": "scientific-toolkit-skill",
-  "description": "Multi-objective optimization framework. NSGA-II, NSGA-III, MOEA/D, Pareto fronts, constraint handling, benchmarks (ZDT, DTLZ), for engineering",
+  "description": "Multi-objective optimization framework. NSGA-II, NSGA-III, MOEA/D, Pareto fronts, constraint handling, benchmarks (ZDT, DTLZ), for engineering design and optimization problems.",
   "sha256": "2fb4cb3a039138085569d9757c9ceb8dc30c316498aea4b63c7a212ec807546a",
-  "candidate_categories": [
-    "research"
-  ],
+  "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/wjm7614/ai-skills-library/0817c0ef1ba3/dsh-skills/scientific-toolkit-skill/references/scientific-skills/pymoo/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/pymoo/references/algorithms.md",
+      "sha256": "06e1b8af1a37eb0cfa535835a65d6e3a85d126194f8c7543e6799065eae925a6",
+      "source_git_blob_sha": "ca888c3daf6dc4c3f2daaa5feb29668238c2a065",
+      "source_git_mode": "100644",
+      "bytes": 6124
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/pymoo/references/constraints_mcdm.md",
+      "sha256": "67d8d2538e331aa1344f4b94a2b8b600c630efbfc80171ae741bb7e117f175c2",
+      "source_git_blob_sha": "1cc967cebcb9cdf093e912a1976f970a98c56acb",
+      "source_git_mode": "100644",
+      "bytes": 10852
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/pymoo/references/operators.md",
+      "sha256": "aefd3a1906fcc81afea224cba9f0ea0a23b9a2f1b3604004a03edc082799b655",
+      "source_git_blob_sha": "a4152f125baf43afb0e74bc78680a5593a949b1e",
+      "source_git_mode": "100644",
+      "bytes": 8815
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/pymoo/references/problems.md",
+      "sha256": "9baf6ef8ee9c4c6d67b7de5a74662534020154054f1649a716e71a59826e7338",
+      "source_git_blob_sha": "5fc679a7c55286647827f4e81f31a83a317ec478",
+      "source_git_mode": "100644",
+      "bytes": 7116
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/pymoo/references/visualization.md",
+      "sha256": "b21636950d2f69eb10d4150c0c2e47e9a70ff9da792a707293b6c176122835b0",
+      "source_git_blob_sha": "87ad45b937eca7d8c132e6f2d91951e57e694887",
+      "source_git_mode": "100644",
+      "bytes": 9229
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/pymoo/scripts/custom_problem_example.py",
+      "sha256": "9b385850d6b05f28443a28cfb41d226cddc8296bad98436616ed62d7f5e935ac",
+      "source_git_blob_sha": "dce80bf078de51c91f6b5fdab8f78f1dbacdae32",
+      "source_git_mode": "100644",
+      "bytes": 4770
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/pymoo/scripts/decision_making_example.py",
+      "sha256": "7ff21a0661ca04e5668ccd76a7342231782b07e6f7e57b9258178bf57ce09506",
+      "source_git_blob_sha": "e906d3aaca714152868708503f6f707166702524",
+      "source_git_mode": "100644",
+      "bytes": 4588
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/pymoo/scripts/many_objective_example.py",
+      "sha256": "e4bc47828e31d5d34f53ba082aad4d8cb5d0630d2cc6b88bd31d63b13ddda67c",
+      "source_git_blob_sha": "2f3cb249aafc7dcac6d74c28ce0a8192fa9ac0be",
+      "source_git_mode": "100644",
+      "bytes": 2103
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/pymoo/scripts/multi_objective_example.py",
+      "sha256": "ba237064b8aac3aae49d8f40b8bd8ac78766ddcdd2d69c4e219b35837d186d92",
+      "source_git_blob_sha": "0f5dfd64f7d57c732919decf5d5a17c2fdd26350",
+      "source_git_mode": "100644",
+      "bytes": 1731
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/pymoo/scripts/single_objective_example.py",
+      "sha256": "a69cecea739093a152370ab53b9d2d7491a584c0ed5bfb5a236d729472b0732f",
+      "source_git_blob_sha": "dd9bea1d4a12757b58f4b3d28f938afb9e8bc257",
+      "source_git_mode": "100644",
+      "bytes": 1620
+    }
+  ]
 }

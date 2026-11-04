@@ -4,21 +4,50 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/aaron-he-zhu/memory-management/SKILL.md",
   "source_path": "skills/aaron-he-zhu/memory-management/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:31:04.447314+00:00",
+  "retrieved_at": "2026-11-04T21:58:59.913600+00:00",
   "source_git_blob_sha": "70d8598b34a0cca57d03d30955843f204c1ed38b",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/references/state-model.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/references/runtime-invocation.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/references/state-model.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/references/registry-event-protocol.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:31:04.447314+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "memory-management",
-  "description": "Use when the user asks to \"remember project context\", review saved findings, initialize runtime memory, archive",
+  "description": "Use when the user asks to \"remember project context\", review saved findings, initialize runtime memory, archive stale work, reconcile notes, or erase a subject; manages authorized HOT/WARM/COLD working memory across all disciplines while preserving registry event ownership and privacy controls. Not for changing canonical registry facts - route those through the owning registry. 项目记忆/跨会话",
   "sha256": "fdcb3fd6cbdbc40a48054ce2f496ca5f6c680c0b95c2d7184146a07000ff8bc5",
   "candidate_categories": [
     "profile"
@@ -29,9 +58,65 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/aaron-he-zhu/memory-management/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/aaron-he-zhu/memory-management/references/consolidation-pass.md",
+      "sha256": "ba007b0ffb1a85ece783f3caf2d99192b48b5f5c2d8df77faf8cca4b37abffdf",
+      "source_git_blob_sha": "5938454610f231e36580e055925064f395fabe13",
+      "source_git_mode": "100644",
+      "bytes": 1974
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/memory-management/references/examples.md",
+      "sha256": "f9d2addf70792f93aca92e731f4b64ea006646e2e0b77c88bf24f961fa5026c1",
+      "source_git_blob_sha": "661e7257b462eda8beb90c29c9980775ec2ad7f1",
+      "source_git_mode": "100644",
+      "bytes": 4319
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/memory-management/references/gdpr-purge-log-template.md",
+      "sha256": "de7ca93161f6b40b090898992b16898fef130415840070d719daa00173111c3c",
+      "source_git_blob_sha": "32bb1418bc80443e4ad8ce2c5a6d20a6f67f9adf",
+      "source_git_mode": "100644",
+      "bytes": 2590
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/memory-management/references/glossary-template.md",
+      "sha256": "1a976f503d6cacbb4d3ca881de30318295902d89c50d21ae85d22bf90bcee9a3",
+      "source_git_blob_sha": "21fdb445ecf00b9b1d0595e9be4767ae6086c587",
+      "source_git_mode": "100644",
+      "bytes": 1368
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/memory-management/references/hot-cache-template.md",
+      "sha256": "7cc2b67a977b73a7f4bab569c588ee9fe8068f66b3f3204be8e076b34d5d7379",
+      "source_git_blob_sha": "5b8db78ef4238eebf40f03fddfeb59cfcd16b53e",
+      "source_git_mode": "100644",
+      "bytes": 2482
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/memory-management/references/promotion-demotion-rules.md",
+      "sha256": "29caab3e2ef9046268c5399f3b40a308aeaf0b643ddf156c7fe3dbad7e2101a3",
+      "source_git_blob_sha": "bebc0672758b68e2ddeb00904de9efafd4fa0f45",
+      "source_git_mode": "100644",
+      "bytes": 1486
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/memory-management/references/update-triggers-integration.md",
+      "sha256": "d89fe474ed59fee59f9b4f200472b8b47a03bffb4788d01d0a17cea9bd4d8b3d",
+      "source_git_blob_sha": "bade6efe15b05e31eb91f5db437c66da28d1049c",
+      "source_git_mode": "100644",
+      "bytes": 3258
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/memory-management/skill-report.json",
+      "sha256": "761b15831e60a2d3dcab0c4e6023606ba7b440392263fcc090d2d5c45f98a335",
+      "source_git_blob_sha": "361cbf1125308c05ff37d0d55314c74099c1ba71",
+      "source_git_mode": "100644",
+      "bytes": 44232
+    }
+  ]
 }

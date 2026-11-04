@@ -1,0 +1,64 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/openclaw-enhanced-memory/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/openclaw-enhanced-memory/SKILL.md",
+  "source_path": "data/openclaw-enhanced-memory/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:39:12.416579+00:00",
+  "source_git_blob_sha": "437c15431dcc75c2a2a4d2d2c40831cd779bd68a",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "enhanced-memory",
+  "description": "An enhanced memory system for OpenClaw agents that replaces the default single-file MEMORY.md with a complete memory architecture: hierarchical directory organization by category, [category:value] tag indexing with multi-tag AND search, automatic lifecycle management (active → archive, never delete), and intelligent cross-category retrieval that auto-routes queries to the right memory module. Gives your agent structured, searchable, long-lived memory out of the box.",
+  "sha256": "8abcd2434ab15b73e64d9120a234e21f07ae749d6f73690838f2eb1d47a06f0a",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/openclaw-enhanced-memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/openclaw-enhanced-memory/references/architecture.md",
+      "sha256": "82c94ebfd30e1e9fda80c5fa6af7c3b024d08d1ab188f2edf6c187c0fed9527c",
+      "source_git_blob_sha": "0ae3c39312ce018f48a8974e453edfd6a5ca2d3c",
+      "source_git_mode": "100755",
+      "bytes": 4598
+    },
+    {
+      "source_path": "data/openclaw-enhanced-memory/scripts/memory_lifecycle_manager.py",
+      "sha256": "b687bb351072af8ae8dc3a44c7446d861d557246aee01f20bbc4748b1d78e50e",
+      "source_git_blob_sha": "ac2908207df965f725c7f1e92a49fa17887ef5ef",
+      "source_git_mode": "100755",
+      "bytes": 5519
+    },
+    {
+      "source_path": "data/openclaw-enhanced-memory/scripts/memory_retrieval_strategy.py",
+      "sha256": "1d25be34af669c96b4fcd321d97cf75117f71d8bf26339969521aee540ddcf0d",
+      "source_git_blob_sha": "7dfec58f9ebc131076baadd452e1e639c84d25ab",
+      "source_git_mode": "100755",
+      "bytes": 6573
+    },
+    {
+      "source_path": "data/openclaw-enhanced-memory/scripts/memory_tag_search.py",
+      "sha256": "27d9c8327304731964ada8d1e6a0d88794101add28aaabe87822d2b0929f6290",
+      "source_git_blob_sha": "cd2c59a824cbac609789583abf7d816fa71d93f6",
+      "source_git_mode": "100755",
+      "bytes": 4181
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "openai/codex-security@e34cbc7b9f4e864165119df787964814328deb83:plugins/codex-security/skills/resolve-dependency-alert/SKILL.md",
+  "repository": "openai/codex-security",
+  "source_url": "https://github.com/openai/codex-security/blob/e34cbc7b9f4e864165119df787964814328deb83/plugins/codex-security/skills/resolve-dependency-alert/SKILL.md",
+  "source_path": "plugins/codex-security/skills/resolve-dependency-alert/SKILL.md",
+  "source_commit": "e34cbc7b9f4e864165119df787964814328deb83",
+  "retrieved_at": "2026-11-04T20:32:57.847383+00:00",
+  "source_git_blob_sha": "1044d9258a9f640e944ae25d5b60c52c8064727f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 11301,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:advisor selection:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "resolve-dependency-alert",
+  "description": "Investigate a vulnerable dependency from a scanner alert, advisory, or SBOM match. Trace what pulls it in and determine whether it can be upgraded.",
+  "sha256": "2a0e0a68e7dba39cebb5a810a9d15d10282638c6ad2c1b2f5f8ce219d3e78f23",
+  "candidate_categories": [
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/codex-security/skills/fix-finding/SKILL.md",
+    "plugins/codex-security/skills/publish-findings/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/openai/codex-security/e34cbc7b9f4e/plugins/codex-security/skills/resolve-dependency-alert/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codex-security/skills/resolve-dependency-alert/agents/openai.yaml",
+      "sha256": "0e6d5ebea26253ea7113bbe6570ee308e7f1393872fbdf28b747b9ccc90272c1",
+      "source_git_blob_sha": "3f8bcaa88f7e47b71443bbdb6656085c2e9eee1f",
+      "source_git_mode": "100644",
+      "bytes": 250
+    },
+    {
+      "source_path": "plugins/codex-security/skills/triage-finding/references/github-rest-intake.md",
+      "sha256": "3ff78c08946b3731d2672c08817ad654724df8573ae8bc1d7560c2850e17a832",
+      "source_git_blob_sha": "95b05f4ffdf4336116e5d5a6d8cc732ca279756c",
+      "source_git_mode": "100644",
+      "bytes": 12277
+    }
+  ]
+}

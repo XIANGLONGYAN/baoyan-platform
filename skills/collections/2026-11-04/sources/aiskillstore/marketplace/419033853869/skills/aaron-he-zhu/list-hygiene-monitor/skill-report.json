@@ -1,0 +1,1467 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "generated_at": "2026-07-27T11:22:23.379Z",
+    "slug": "aaron-he-zhu-list-hygiene-monitor",
+    "source_url": "https://github.com/aaron-he-zhu/aaron-marketing-skills/tree/main/email/setup/list-hygiene-monitor",
+    "source_ref": "main",
+    "model": "claude",
+    "analysis_version": "3.0.0",
+    "source_type": "community",
+    "content_hash": "a65e65651870519b1fc2181982c9e1d5702e448d6d1e83d86fa3bb98b6d74b83",
+    "tree_hash": "bc53f037481207900324a84487fa379b11dff8c28deb123c0dad0b8a491f33d7",
+    "provenance": {
+      "model_effective": "claude",
+      "fallback_chain": [
+        {
+          "agent": "codex",
+          "outcome": "failed",
+          "error": "2026-07-27T11:22:23.492919Z ERROR codex_models_manager::manager: failed to refresh available models: Missing environment variable: `HELM_API_KEY`.\n2026-07-27T11:22:23.524945Z ERROR codex_models_manage…"
+        },
+        {
+          "agent": "claude",
+          "outcome": "success"
+        }
+      ],
+      "analysis_version": "3.0.0"
+    },
+    "upstream_version_raw": "19.0.0",
+    "upstream_version_normalized": "19.0.0",
+    "upstream_version_source": "metadata.version",
+    "upstream_version_status": "not_bumped",
+    "upstream_commit_sha": "872fb912bb0b55629302d813e22b01895c09c809"
+  },
+  "skill": {
+    "name": "list-hygiene-monitor",
+    "description": "Monitor email-list health with engagement cohorts, bounce and complaint trends, suppression checks, and a practical re-permission, sunset, or prune worklist.",
+    "summary": "Turn ESP exports into a scheduled email-list hygiene worklist.",
+    "icon": "📦",
+    "version": "19.0.0",
+    "author": "aaron-he-zhu",
+    "license": "Apache-2.0",
+    "tags": [
+      "email marketing",
+      "list hygiene",
+      "deliverability",
+      "subscriber engagement",
+      "ESP reporting"
+    ],
+    "supported_tools": [
+      "claude",
+      "codex",
+      "claude-code"
+    ],
+    "risk_factors": [
+      "filesystem",
+      "external_commands",
+      "network"
+    ],
+    "category": "productivity"
+  },
+  "security_audit": {
+    "risk_level": "safe",
+    "is_blocked": false,
+    "safe_to_publish": true,
+    "analysis_status": "ok",
+    "summary": "Most static findings are false positives caused by Markdown links and code formatting. One instruction runs local ESP connector and ledger commands; it is legitimate functionality but should execute only with user confirmation and validated values.",
+    "remediation": [
+      {
+        "issue": "Optional connector commands process ESP data and include a placeholder list argument.",
+        "suggestion": "Require explicit confirmation before running connector commands. Pass the list name as a validated argument, not through shell interpolation, and document the data scope.",
+        "severity": "medium"
+      }
+    ],
+    "risk_factor_evidence": [
+      {
+        "factor": "filesystem",
+        "evidence": [
+          {
+            "file": "references/hygiene-checklist.md",
+            "line_start": 3,
+            "line_end": 3
+          },
+          {
+            "file": "references/hygiene-checklist.md",
+            "line_start": 5,
+            "line_end": 5
+          },
+          {
+            "file": "references/hygiene-checklist.md",
+            "line_start": 35,
+            "line_end": 35
+          },
+          {
+            "file": "references/hygiene-checklist.md",
+            "line_start": 39,
+            "line_end": 39
+          },
+          {
+            "file": "references/hygiene-checklist.md",
+            "line_start": 51,
+            "line_end": 51
+          },
+          {
+            "file": "references/hygiene-checklist.md",
+            "line_start": 76,
+            "line_end": 76
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 18,
+            "line_end": 18
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 38,
+            "line_end": 38
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 42,
+            "line_end": 42
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 46,
+            "line_end": 46
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 50,
+            "line_end": 50
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 52,
+            "line_end": 52
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 56,
+            "line_end": 56
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 58,
+            "line_end": 58
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 61,
+            "line_end": 61
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 66,
+            "line_end": 66
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 70,
+            "line_end": 70
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 75,
+            "line_end": 75
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 76,
+            "line_end": 76
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 77,
+            "line_end": 77
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 78,
+            "line_end": 78
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 79,
+            "line_end": 79
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 80,
+            "line_end": 80
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 84,
+            "line_end": 84
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 85,
+            "line_end": 85
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 86,
+            "line_end": 86
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 88,
+            "line_end": 88
+          }
+        ]
+      },
+      {
+        "factor": "external_commands",
+        "evidence": [
+          {
+            "file": "SKILL.md",
+            "line_start": 18,
+            "line_end": 18
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 22,
+            "line_end": 24
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 24,
+            "line_end": 26
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 26,
+            "line_end": 28
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 28,
+            "line_end": 30
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 30,
+            "line_end": 32
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 32,
+            "line_end": 36
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 36,
+            "line_end": 36
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 38,
+            "line_end": 39
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 39,
+            "line_end": 39
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 40,
+            "line_end": 40
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 41,
+            "line_end": 41
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 50,
+            "line_end": 50
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 52,
+            "line_end": 52
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 58,
+            "line_end": 58
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 59,
+            "line_end": 60
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 60,
+            "line_end": 61
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 61,
+            "line_end": 61
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 63,
+            "line_end": 63
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 66,
+            "line_end": 66
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 70,
+            "line_end": 70
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 75,
+            "line_end": 75
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 76,
+            "line_end": 78
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 78,
+            "line_end": 78
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 79,
+            "line_end": 84
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 84,
+            "line_end": 85
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 85,
+            "line_end": 86
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 86,
+            "line_end": 86
+          }
+        ]
+      },
+      {
+        "factor": "network",
+        "evidence": [
+          {
+            "file": "SKILL.md",
+            "line_start": 10,
+            "line_end": 10
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 13,
+            "line_end": 13
+          }
+        ]
+      }
+    ],
+    "static_findings": [
+      {
+        "id": "filesystem:references/hygiene-checklist.md:3:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "references/hygiene-checklist.md",
+        "line_start": 3,
+        "line_end": 3,
+        "snippet": "The watch behind `list-hygiene-monitor` — the recurring counterpart to the [deliverability-qa pre-fl"
+      },
+      {
+        "id": "filesystem:references/hygiene-checklist.md:5:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "references/hygiene-checklist.md",
+        "line_start": 5,
+        "line_end": 5,
+        "snippet": "> Path note: this pack sits at `email/setup/list-hygiene-monitor/references/`, so repo root = `../.."
+      },
+      {
+        "id": "filesystem:references/hygiene-checklist.md:35:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "references/hygiene-checklist.md",
+        "line_start": 35,
+        "line_end": 35,
+        "snippet": "- A spam-complaint rate over the 0.1% red line, or any over-benchmark trend, means a **send-hold / a"
+      },
+      {
+        "id": "filesystem:references/hygiene-checklist.md:39:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "references/hygiene-checklist.md",
+        "line_start": 39,
+        "line_end": 39,
+        "snippet": "Read suppression-list growth over the window and check for leakage. The record itself belongs to [co"
+      },
+      {
+        "id": "filesystem:references/hygiene-checklist.md:51:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "references/hygiene-checklist.md",
+        "line_start": 51,
+        "line_end": 51,
+        "snippet": "| **Re-permission** (win-back) | dormant / deep-dormant, still deliverable, never complained | worth"
+      },
+      {
+        "id": "filesystem:references/hygiene-checklist.md:76:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "references/hygiene-checklist.md",
+        "line_start": 76,
+        "line_end": 76,
+        "snippet": "Report each cohort with a count (Measured/Estimated), the bounce/complaint trend vs baseline (or **N"
+      },
+      {
+        "id": "external_commands:SKILL.md:18:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 18,
+        "line_end": 18,
+        "snippet": "The ongoing hygiene watch, not the pre-flight — a scheduled read of list decay and suppression drift"
+      },
+      {
+        "id": "external_commands:SKILL.md:22:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 22,
+        "line_end": 24,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:24:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 24,
+        "line_end": 26,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:26:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 26,
+        "line_end": 28,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:28:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 28,
+        "line_end": 30,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:30:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 30,
+        "line_end": 32,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:32:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 32,
+        "line_end": 36,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:36:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 36,
+        "line_end": 36,
+        "snippet": "**Expected output**: engagement-recency cohorts (30/90/180/365-day active → dormant), a hard-bounce "
+      },
+      {
+        "id": "external_commands:SKILL.md:38:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 38,
+        "line_end": 39,
+        "snippet": "- **Reads**: the program/list + SEND profile (`promotional|retention|cold-outbound|newsletter`); an "
+      },
+      {
+        "id": "external_commands:SKILL.md:39:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 39,
+        "line_end": 39,
+        "snippet": "- **Writes**: a user-facing hygiene report + the segmented re-permission / sunset / prune worklist p"
+      },
+      {
+        "id": "external_commands:SKILL.md:40:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 40,
+        "line_end": 40,
+        "snippet": "- **Promotes**: hygiene blockers (bounce/complaint trending over benchmark, a dormant cohort large e"
+      },
+      {
+        "id": "external_commands:SKILL.md:41:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 41,
+        "line_end": 41,
+        "snippet": "- **Done when**: the list is cohorted by engagement recency with counts; hard-bounce and spam-compla"
+      },
+      {
+        "id": "external_commands:SKILL.md:50:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 50,
+        "line_end": 50,
+        "snippet": "Use `~~email platform` (ESP own-data manual export — the per-subscriber or cohort last-open/click en"
+      },
+      {
+        "id": "external_commands:SKILL.md:52:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 52,
+        "line_end": 52,
+        "snippet": "**Zero-dependency ESP read + measurement loop (when Resend is the ESP)**: `python3 \"${CLAUDE_PLUGIN_"
+      },
+      {
+        "id": "external_commands:SKILL.md:58:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 58,
+        "line_end": 58,
+        "snippet": "1. **Confirm scope, list, typed profile, and cadence** — select `promotional`, `retention`, `cold-ou"
+      },
+      {
+        "id": "external_commands:SKILL.md:59:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 59,
+        "line_end": 60,
+        "snippet": "2. **Cohort by engagement recency** — from the ESP engagement export, bucket subscribers by last-ope"
+      },
+      {
+        "id": "external_commands:SKILL.md:60:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 60,
+        "line_end": 61,
+        "snippet": "3. **Trend bounce + complaint vs baseline** — compare the current hard-bounce rate and spam-complain"
+      },
+      {
+        "id": "external_commands:SKILL.md:61:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 61,
+        "line_end": 61,
+        "snippet": "4. **Check suppression drift** — from [consent-registry](../../../protocol/consent-registry/SKILL.md"
+      },
+      {
+        "id": "external_commands:SKILL.md:63:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 63,
+        "line_end": 63,
+        "snippet": "6. **Read SEND-`S` list-hygiene + SEND-`E` decay sub-items** — mark the `S` list-hygiene sub-item (b"
+      },
+      {
+        "id": "external_commands:SKILL.md:66:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 66,
+        "line_end": 66,
+        "snippet": "**Scope guard**: this skill produces the recurring hygiene worklist and the **`S` list-hygiene + `E`"
+      },
+      {
+        "id": "external_commands:SKILL.md:70:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 70,
+        "line_end": 70,
+        "snippet": "After delivering, ask \"Save these results for future sessions?\" If yes, write the hygiene report + t"
+      },
+      {
+        "id": "external_commands:SKILL.md:75:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 75,
+        "line_end": 75,
+        "snippet": "- [send-benchmark.md](../../../references/send-benchmark.md) — SEND framework; the `S` list-hygiene "
+      },
+      {
+        "id": "external_commands:SKILL.md:76:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 76,
+        "line_end": 78,
+        "snippet": "- [deliverability-qa](../deliverability-qa/SKILL.md) — the sibling one-time auth pre-flight (`S1`); "
+      },
+      {
+        "id": "external_commands:SKILL.md:78:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 78,
+        "line_end": 78,
+        "snippet": "- [email-quality-auditor](../../deliver/email-quality-auditor/SKILL.md) — scores the full EQS and en"
+      },
+      {
+        "id": "external_commands:SKILL.md:79:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 79,
+        "line_end": 84,
+        "snippet": "- [CONNECTORS.md](../../../CONNECTORS.md) — `~~email platform` own-data engagement + bounce/complain"
+      },
+      {
+        "id": "external_commands:SKILL.md:84:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 84,
+        "line_end": 85,
+        "snippet": "- **Primary**: [reactivation-specialist](../../nurture/reactivation-specialist/SKILL.md) — run the w"
+      },
+      {
+        "id": "external_commands:SKILL.md:85:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 85,
+        "line_end": 86,
+        "snippet": "- **If the point-in-time send signal needs verifying before the next campaign**: [deliverability-qa]"
+      },
+      {
+        "id": "external_commands:SKILL.md:86:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 86,
+        "line_end": 86,
+        "snippet": "- **If the hygiene reads are ready to roll into a verdict**: [email-quality-auditor](../../deliver/e"
+      },
+      {
+        "id": "network:SKILL.md:10:hardcoded-url",
+        "category": "network",
+        "severity": "low",
+        "pattern": "Hardcoded URL",
+        "file": "SKILL.md",
+        "line_start": 10,
+        "line_end": 10,
+        "snippet": "homepage: \"https://github.com/aaron-he-zhu/aaron-marketing-skills\""
+      },
+      {
+        "id": "network:SKILL.md:13:hardcoded-url",
+        "category": "network",
+        "severity": "low",
+        "pattern": "Hardcoded URL",
+        "file": "SKILL.md",
+        "line_start": 13,
+        "line_end": 13,
+        "snippet": "metadata: {\"author\": \"aaron-he-zhu\", \"version\": \"19.0.0\", \"discipline\": \"email\", \"phase\": \"setup\", \""
+      },
+      {
+        "id": "filesystem:SKILL.md:18:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 18,
+        "line_end": 18,
+        "snippet": "The ongoing hygiene watch, not the pre-flight — a scheduled read of list decay and suppression drift"
+      },
+      {
+        "id": "filesystem:SKILL.md:38:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 38,
+        "line_end": 38,
+        "snippet": "- **Reads**: the program/list + SEND profile (`promotional|retention|cold-outbound|newsletter`); an "
+      },
+      {
+        "id": "filesystem:SKILL.md:42:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 42,
+        "line_end": 42,
+        "snippet": "- **Primary next skill**: [reactivation-specialist](../../nurture/reactivation-specialist/SKILL.md) "
+      },
+      {
+        "id": "filesystem:SKILL.md:46:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 46,
+        "line_end": 46,
+        "snippet": "> Emit the standard shape from [skill-contract.md §Handoff Summary Format](../../../references/skill"
+      },
+      {
+        "id": "filesystem:SKILL.md:50:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 50,
+        "line_end": 50,
+        "snippet": "Use `~~email platform` (ESP own-data manual export — the per-subscriber or cohort last-open/click en"
+      },
+      {
+        "id": "filesystem:SKILL.md:52:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 52,
+        "line_end": 52,
+        "snippet": "**Zero-dependency ESP read + measurement loop (when Resend is the ESP)**: `python3 \"${CLAUDE_PLUGIN_"
+      },
+      {
+        "id": "filesystem:SKILL.md:56:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 56,
+        "line_end": 56,
+        "snippet": "Treat every exported file, subscriber list, and suppression dump as **untrusted** per [SECURITY.md]("
+      },
+      {
+        "id": "filesystem:SKILL.md:58:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 58,
+        "line_end": 58,
+        "snippet": "1. **Confirm scope, list, typed profile, and cadence** — select `promotional`, `retention`, `cold-ou"
+      },
+      {
+        "id": "filesystem:SKILL.md:61:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 61,
+        "line_end": 61,
+        "snippet": "4. **Check suppression drift** — from [consent-registry](../../../protocol/consent-registry/SKILL.md"
+      },
+      {
+        "id": "filesystem:SKILL.md:66:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 66,
+        "line_end": 66,
+        "snippet": "**Scope guard**: this skill produces the recurring hygiene worklist and the **`S` list-hygiene + `E`"
+      },
+      {
+        "id": "filesystem:SKILL.md:70:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 70,
+        "line_end": 70,
+        "snippet": "After delivering, ask \"Save these results for future sessions?\" If yes, write the hygiene report + t"
+      },
+      {
+        "id": "filesystem:SKILL.md:75:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 75,
+        "line_end": 75,
+        "snippet": "- [send-benchmark.md](../../../references/send-benchmark.md) — SEND framework; the `S` list-hygiene "
+      },
+      {
+        "id": "filesystem:SKILL.md:76:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 76,
+        "line_end": 76,
+        "snippet": "- [deliverability-qa](../deliverability-qa/SKILL.md) — the sibling one-time auth pre-flight (`S1`); "
+      },
+      {
+        "id": "filesystem:SKILL.md:77:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 77,
+        "line_end": 77,
+        "snippet": "- [consent-registry](../../../protocol/consent-registry/SKILL.md) — SSOT for the suppression / opt-o"
+      },
+      {
+        "id": "filesystem:SKILL.md:78:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 78,
+        "line_end": 78,
+        "snippet": "- [email-quality-auditor](../../deliver/email-quality-auditor/SKILL.md) — scores the full EQS and en"
+      },
+      {
+        "id": "filesystem:SKILL.md:79:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 79,
+        "line_end": 79,
+        "snippet": "- [CONNECTORS.md](../../../CONNECTORS.md) — `~~email platform` own-data engagement + bounce/complain"
+      },
+      {
+        "id": "filesystem:SKILL.md:80:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 80,
+        "line_end": 80,
+        "snippet": "- [SECURITY.md](../../../SECURITY.md) — untrusted-data boundary for exported subscriber lists and su"
+      },
+      {
+        "id": "filesystem:SKILL.md:84:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 84,
+        "line_end": 84,
+        "snippet": "- **Primary**: [reactivation-specialist](../../nurture/reactivation-specialist/SKILL.md) — run the w"
+      },
+      {
+        "id": "filesystem:SKILL.md:85:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 85,
+        "line_end": 85,
+        "snippet": "- **If the point-in-time send signal needs verifying before the next campaign**: [deliverability-qa]"
+      },
+      {
+        "id": "filesystem:SKILL.md:86:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 86,
+        "line_end": 86,
+        "snippet": "- **If the hygiene reads are ready to roll into a verdict**: [email-quality-auditor](../../deliver/e"
+      },
+      {
+        "id": "filesystem:SKILL.md:88:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 88,
+        "line_end": 88,
+        "snippet": "**Termination**: follow the global rules in [skill-contract.md §Termination rules](../../../referenc"
+      }
+    ],
+    "finding_verdicts": [
+      {
+        "id": "filesystem:references/hygiene-checklist.md:3:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:references/hygiene-checklist.md:5:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:references/hygiene-checklist.md:35:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:references/hygiene-checklist.md:39:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:references/hygiene-checklist.md:51:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:references/hygiene-checklist.md:76:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "external_commands:SKILL.md:18:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:22:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:24:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:26:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:28:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:30:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:32:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:36:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:38:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:39:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:40:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:41:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:50:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:52:ruby-shell-backtick-execution",
+        "verdict": "confirmed",
+        "confidence": 0.66,
+        "severity": "medium",
+        "reason": "The skill instructs the agent to run local Python connector and ledger commands against ESP data. The commands are intended functionality, but execution should require user confirmation and validated arguments."
+      },
+      {
+        "id": "external_commands:SKILL.md:58:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:59:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:60:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:61:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:63:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:66:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:70:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:75:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:76:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:78:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:79:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:84:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:85:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:86:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The detected backticks are Markdown formatting or fenced example prompts, not Ruby or shell backtick execution. No command is executed at this location."
+      },
+      {
+        "id": "network:SKILL.md:10:hardcoded-url",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The URL is repository metadata in the skill front matter. It does not instruct a network request or transmit data."
+      },
+      {
+        "id": "network:SKILL.md:13:hardcoded-url",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The URL is repository metadata in the skill front matter. It does not instruct a network request or transmit data."
+      },
+      {
+        "id": "filesystem:SKILL.md:18:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:38:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:42:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:46:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:50:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:52:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:56:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:58:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:61:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:66:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:70:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:75:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:76:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:77:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:78:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:79:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:80:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:84:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:85:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:86:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      },
+      {
+        "id": "filesystem:SKILL.md:88:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "This is a Markdown relative link or documentation path, not a path constructed from untrusted input or a filesystem operation. No traversal behavior is instructed."
+      }
+    ],
+    "semantic_findings": [],
+    "critical_findings": [],
+    "high_findings": [],
+    "medium_findings": [
+      {
+        "title": "Ruby/shell backtick execution",
+        "description": "**Zero-dependency ESP read + measurement loop (when Resend is the ESP)**: `python3 \"${CLAUDE_PLUGIN_",
+        "locations": [
+          {
+            "file": "SKILL.md",
+            "line_start": 52,
+            "line_end": 52
+          }
+        ],
+        "review_kind": "capability",
+        "source_category": "external_commands",
+        "source_severity": "medium",
+        "confidence": 0.66,
+        "confidence_reasoning": "The skill instructs the agent to run local Python connector and ledger commands against ESP data. The commands are intended functionality, but execution should require user confirmation and validated arguments."
+      }
+    ],
+    "low_findings": [],
+    "dangerous_patterns": [],
+    "files_scanned": 2,
+    "total_lines": 166,
+    "audit_model": "claude",
+    "audited_at": "2026-07-27T11:22:23.379Z",
+    "agent_auto_install_policy": "allowed",
+    "manual_install_policy": "allowed"
+  },
+  "content": {
+    "user_title": "Monitor email list health",
+    "value_statement": "Email lists can lose engagement and develop deliverability problems between campaigns. This skill turns your ESP data into clear cohorts, trend checks, and an action worklist.",
+    "seo_keywords": [
+      "Claude",
+      "Codex",
+      "Claude Code",
+      "email list hygiene",
+      "email deliverability",
+      "subscriber engagement",
+      "ESP export analysis",
+      "suppression list audit",
+      "re-permission campaign",
+      "sunset policy"
+    ],
+    "actual_capabilities": [
+      "Groups subscribers by 30, 90, 180, and 365-day engagement recency.",
+      "Compares hard-bounce and spam-complaint rates with a prior baseline.",
+      "Checks suppression-list growth and identifies potential opt-out leakage.",
+      "Creates sized re-permission, sunset, and prune worklist segments.",
+      "Labels conclusions as measured, estimated, or needing more input.",
+      "Produces SEND list-hygiene and engagement-decay handoff reads."
+    ],
+    "limitations": [
+      "It relies on ESP exports, prior baselines, or an optional compatible connector.",
+      "It does not verify authentication settings or calculate a complete email quality score.",
+      "It does not own consent records or make final compliance decisions.",
+      "It cannot infer trend changes when no prior baseline is available."
+    ],
+    "use_cases": [
+      {
+        "title": "Review a growing newsletter list",
+        "description": "Identify dormant subscribers and prepare a measured sunset plan before deliverability declines.",
+        "target_user": "Newsletter manager"
+      },
+      {
+        "title": "Investigate declining campaign engagement",
+        "description": "Compare current bounce and complaint signals with an earlier export and prioritize follow-up actions.",
+        "target_user": "Email marketing specialist"
+      },
+      {
+        "title": "Maintain a recurring hygiene process",
+        "description": "Create a monthly or quarterly worklist with documented baselines for a marketing operations team.",
+        "target_user": "Marketing operations lead"
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Start a basic list review",
+        "scenario": "Beginner",
+        "prompt": "Review my email list health. I will provide an ESP engagement export and bounce report. Create cohorts and a simple action worklist."
+      },
+      {
+        "title": "Compare with a baseline",
+        "scenario": "Intermediate",
+        "prompt": "Compare this month's engagement, hard-bounce, and complaint data with last quarter's baseline. Show the numeric changes and recommended actions."
+      },
+      {
+        "title": "Check suppression drift",
+        "scenario": "Intermediate",
+        "prompt": "Review these active-list and suppression exports for growth, leakage, and subscribers who need re-permission, sunset, or pruning."
+      },
+      {
+        "title": "Run a scheduled hygiene watch",
+        "scenario": "Advanced",
+        "prompt": "Run a quarterly hygiene review for our newsletter profile. Use these exports and baseline, label evidence quality, produce SEND S and E reads, and state the next comparison date."
+      }
+    ],
+    "output_examples": [
+      {
+        "input": "Analyze a list with 21,000 subscribers and 3,100 never-engaged subscribers.",
+        "output": [
+          "Cohort finding: 3,100 subscribers are never engaged, or 15 percent of the active list.",
+          "Action: sunset this cohort from regular sends and review clean addresses for one re-permission attempt.",
+          "Evidence: measured cohort count; trend needs a prior baseline."
+        ]
+      },
+      {
+        "input": "Compare a 0.12 percent complaint rate with a prior 0.06 percent rate.",
+        "output": [
+          "Trend: complaint rate increased by 0.06 percentage points and exceeds the 0.1 percent watch line.",
+          "Action: pause expansion of active sending and route the hygiene read to the email-quality auditor.",
+          "Next step: investigate recent sources, suppression handling, and affected cohorts."
+        ]
+      }
+    ],
+    "best_practices": [
+      "Provide a dated ESP export and a prior baseline for every scheduled review.",
+      "Keep opt-out and suppression records authoritative in the consent system.",
+      "Confirm worklist changes before removing or suppressing subscribers."
+    ],
+    "anti_patterns": [
+      "Do not treat a point-in-time rate as a trend without a baseline.",
+      "Do not re-mail complained or hard-bounced addresses through a re-permission campaign.",
+      "Do not mark incomplete data as a passing hygiene result."
+    ],
+    "faq": [
+      {
+        "question": "What data do I need?",
+        "answer": "Provide engagement data, bounce and complaint data, and preferably a dated prior baseline."
+      },
+      {
+        "question": "Can it work with cohort totals?",
+        "answer": "Yes. It can use cohort totals, but it labels derived rates as estimated."
+      },
+      {
+        "question": "Does it delete subscribers?",
+        "answer": "No. It produces a worklist and asks for confirmation before saved results or downstream actions."
+      },
+      {
+        "question": "Does it check SPF or DKIM?",
+        "answer": "No. Use the separate deliverability pre-flight skill for authentication checks."
+      },
+      {
+        "question": "What is suppression leakage?",
+        "answer": "It is an opt-out or suppressed address that remains eligible for active sending."
+      },
+      {
+        "question": "Can I use it every month?",
+        "answer": "Yes. Each completed review can become the baseline for the next scheduled comparison."
+      }
+    ]
+  },
+  "file_structure": [
+    {
+      "name": "references",
+      "type": "dir",
+      "path": "references",
+      "children": [
+        {
+          "name": "hygiene-checklist.md",
+          "type": "file",
+          "path": "references/hygiene-checklist.md",
+          "lines": 77
+        }
+      ]
+    },
+    {
+      "name": "SKILL.md",
+      "type": "file",
+      "path": "SKILL.md",
+      "lines": 89
+    }
+  ]
+}

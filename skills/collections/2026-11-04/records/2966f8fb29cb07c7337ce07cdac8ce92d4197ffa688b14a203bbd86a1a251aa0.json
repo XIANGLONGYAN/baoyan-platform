@@ -4,22 +4,29 @@
   "source_url": "https://github.com/jwynia/agent-skills/blob/e02ec7e226a6e4f8419fd3b88a1d8e472d421b32/skills/general/research/verification/fact-check/SKILL.md",
   "source_path": "skills/general/research/verification/fact-check/SKILL.md",
   "source_commit": "e02ec7e226a6e4f8419fd3b88a1d8e472d421b32",
-  "retrieved_at": "2026-11-04T16:19:31.788949+00:00",
+  "retrieved_at": "2026-11-04T21:23:09.501436+00:00",
   "source_git_blob_sha": "0c2dd8e7330b9d3fab7926a7f5de5ad5ebbfa932",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 180,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
     "skills.sh:initial:information:web research",
     "skills.sh:initial:language:translation"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:19:31.788949+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "fact-check",
-  "description": "Verify claims in generated output against sources. Use as a separate pass AFTER content generation to",
+  "description": "Verify claims in generated output against sources. Use as a separate pass AFTER content generation to catch hallucinations. Critical constraint - cannot be reliably combined with generation in a single pass.",
   "sha256": "cea291d6c1f40c6a66071ae86d5fb0baf7d7ee406a26acfb25b2b115f70d6167",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
@@ -28,9 +35,9 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/jwynia/agent-skills/e02ec7e226a6/skills/general/research/verification/fact-check/SKILL.md",
+  "resource_files": []
 }

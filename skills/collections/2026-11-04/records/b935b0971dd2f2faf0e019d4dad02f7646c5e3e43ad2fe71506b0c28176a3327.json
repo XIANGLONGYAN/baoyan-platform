@@ -4,21 +4,28 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/fabric/SKILL.md",
   "source_path": ".agent-skills/fabric/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:30:36.958076+00:00",
+  "retrieved_at": "2026-11-04T20:45:07.410884+00:00",
   "source_git_blob_sha": "6a5b2ceada4df90cd996f2a99a5c819b6ed26f15",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:36.958076+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "fabric",
-  "description": "Routing-first Fabric operator skill for reusable named AI transforms over stdin, files, transcripts, notes, logs, and",
+  "description": "Routing-first Fabric operator skill for reusable named AI transforms over stdin, files, transcripts, notes, logs, and cleaned web text. Use when the user wants Fabric patterns, custom pattern packs, shell-pipe composition, or `fabric --serve` workflows — not generic one-off chat prompting, repo-aware coding, or fully deterministic automation.",
   "sha256": "6cac10ce82c2d253bfb42f3292ad5676f763ed43dce92c3cb9b10ed86d3e1582",
   "candidate_categories": [
     "profile"
@@ -29,9 +36,52 @@
   "license": "CC-BY-4.0",
   "source_license_path": null,
   "declared_skill_license": "CC-BY-4.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "CC-BY-4.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/CC-BY-4.0.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/fabric/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/fabric/SKILL.toon",
+      "sha256": "7931ccac0c864e29dc8c54f07b050cfa3d1990a5aa14bc27914413b7c6a5a0f8",
+      "source_git_blob_sha": "193e2cc5fd07eb4cfb6351bff5c99d490f41772b",
+      "source_git_mode": "100644",
+      "bytes": 2578
+    },
+    {
+      "source_path": ".agent-skills/fabric/evals/evals.json",
+      "sha256": "d669f88f5d3cf87fb5e9b7878c6d3e456b12adf6d1f58c64f04c8baa528d7ce4",
+      "source_git_blob_sha": "e44a2e49887649f4353bdec11750031737a2cecc",
+      "source_git_mode": "100644",
+      "bytes": 2689
+    },
+    {
+      "source_path": ".agent-skills/fabric/references/install-and-provider-setup.md",
+      "sha256": "6e23397a56b6dfaecb3e87bea68b5960e4e968d24a5be0590186a2363e32815f",
+      "source_git_blob_sha": "c40f404246a0717d71af3618318b942fd723de8a",
+      "source_git_mode": "100644",
+      "bytes": 1818
+    },
+    {
+      "source_path": ".agent-skills/fabric/references/operator-packets-and-route-outs.md",
+      "sha256": "599821b25afe2eb223c72102c932c6a824715c794dd8713e01f058bf8f515235",
+      "source_git_blob_sha": "5f4db8180cfa0b3ce37423a9f68e4b3673cbac9c",
+      "source_git_mode": "100644",
+      "bytes": 1941
+    },
+    {
+      "source_path": ".agent-skills/fabric/references/pattern-workflow-recipes.md",
+      "sha256": "5b7f68686d8109da76c6764d74a1f35f08570dd6344c6ebd6cb1f4dbca3f9019",
+      "source_git_blob_sha": "21e9ea3e9604686641ed323af5ea29f533d8a812",
+      "source_git_mode": "100644",
+      "bytes": 1768
+    },
+    {
+      "source_path": ".agent-skills/fabric/references/routing-and-mode-selection.md",
+      "sha256": "45a6cb0edc3326e5f260f1839940a5ed3c50de311216aa8229eaa848d6347b81",
+      "source_git_blob_sha": "83f640b15e38ec23c0d51009192198c912183666",
+      "source_git_mode": "100644",
+      "bytes": 2047
+    }
+  ]
 }

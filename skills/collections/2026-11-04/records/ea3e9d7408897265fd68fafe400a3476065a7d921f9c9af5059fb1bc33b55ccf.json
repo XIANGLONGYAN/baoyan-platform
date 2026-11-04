@@ -1,0 +1,136 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/credit-risk-manager/vlm-verifier/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/credit-risk-manager/vlm-verifier/SKILL.md",
+  "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T20:38:32.308143+00:00",
+  "source_git_blob_sha": "2bd79cb17f36e67ed1ef28762393c854b9c0aba5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2",
+    "skillsmp:pagination-followup:模拟面试:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "vlm-verifier",
+  "description": "企业信贷跨模态材料核验与分析技能。基于贷款申请材料(图片、文档、流水)与基准数据源,以视觉语言模型(VLM)解析图像证据,结合LLM对文本/结构化数据的分析,实现跨模态数据交叉比对,构建结构化检测点,通过迭代推理验证材料真实性,输出可解释的跨模态核验报告。触发词包括:\"材料核验\"、\"反欺诈审查\"、\"交叉验证\"、\"材料真实性核验\"、\"VLM识别\"、\"多模态分析\"、\"欺诈检测\"、\"跨模态证据核查\"。不适用于:个人信贷材料核验、非反欺诈场景(如行业分析/估值建模)、要求输出审批意见或违约概率预测。",
+  "sha256": "accbeb8483e313b7ec5c0aa4137e76315e49d275d9988693e690918e789d6383",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/credit-risk-manager/vlm-verifier/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/PROVENANCE.md",
+      "sha256": "ad1831546e8bfb574049e5c92d8fd897406aeec939bea426e807abcda2858735",
+      "source_git_blob_sha": "66bae9ddd71a32ac8e68f52f52c921d3176a5dbf",
+      "source_git_mode": "100644",
+      "bytes": 9689
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/assets/verification-report-template.md",
+      "sha256": "359b3583d90a0c6b2d828ea13f7f2b8aa2fea8b2b6bfd5143671368a0f1cae53",
+      "source_git_blob_sha": "a394cf1656814343463e7f14ad78ca9659b60f47",
+      "source_git_mode": "100644",
+      "bytes": 3100
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/provenance/01-framework-design/README.md",
+      "sha256": "3abf10b4efbf8be6757179bc819becdf48ad939b9d27ad0061551b0217f39887",
+      "source_git_blob_sha": "75564a781463367cfa340f39339b5937404764ea",
+      "source_git_mode": "100644",
+      "bytes": 1339
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/provenance/02-expert-interview/README.md",
+      "sha256": "6d20afeb7f03929c4563a87b70b6d12631c1e170d671750a654790db4538b2b3",
+      "source_git_blob_sha": "f5ca44e1ee7a372b893779200b89aaa9356acfcd",
+      "source_git_mode": "100644",
+      "bytes": 1441
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/provenance/03-regulatory-analysis/README.md",
+      "sha256": "47de0fd06ab12d6c43b29c771b3e04553f4740a095bed79eba33f12e24c2fc7c",
+      "source_git_blob_sha": "368992eaf28f8e65923fe56f3a03b6caca19d6cc",
+      "source_git_mode": "100644",
+      "bytes": 1422
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/provenance/04-skill-synthesis/README.md",
+      "sha256": "ddb0c8551b5653ad44636b759bffb075c621350d167034fd282b733a6cfe332b",
+      "source_git_blob_sha": "d4e69d783c33d78dddce108fc6329fffff06bec3",
+      "source_git_mode": "100644",
+      "bytes": 1763
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/references/confidence-rules.md",
+      "sha256": "d7bb74b08dda18941475545a45b4f9c6d70ed102474c905d155d0dbedd8507ab",
+      "source_git_blob_sha": "ee6f43bbce63e885d99bb63e711d03291874b51a",
+      "source_git_mode": "100644",
+      "bytes": 1802
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/references/cross-validation-matrix.md",
+      "sha256": "8c5d25de6492b738efce9b124c4c7317d1282999547c75f0138e8a99d74c3dfe",
+      "source_git_blob_sha": "81a5409b94857fc4e0a2c6591be8bb5d4752e137",
+      "source_git_mode": "100644",
+      "bytes": 2653
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/references/data-sources-priority.md",
+      "sha256": "07e8287391325193bde7469c4237e93881d8b367c5a038570e1fe3ae8ac32177",
+      "source_git_blob_sha": "0b0feee40a9de4ce1707470bb5eb2317c5c0d40c",
+      "source_git_mode": "100644",
+      "bytes": 1714
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/references/fraud-patterns.md",
+      "sha256": "921f877309438a3faf54cecb24a040b2b44bc85c96d06f6799eefb9571e1e957",
+      "source_git_blob_sha": "456e5cca20dd23d859b60f29bdcc9e4197ece9d0",
+      "source_git_mode": "100644",
+      "bytes": 2215
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/scripts/requirements.txt",
+      "sha256": "70ed35357805a3413e74d84d68e7e22007422b59d5c3462b3b5d8a2c661118ec",
+      "source_git_blob_sha": "5aa8c91594d644aecbb207902b5bbd52bdaafab7",
+      "source_git_mode": "100644",
+      "bytes": 124
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/scripts/validate_fraud_report.py",
+      "sha256": "c01d617c7d9d4334717d78ea6d0814bb13d4c0d8be6fd35b46bfd207e18b82da",
+      "source_git_blob_sha": "2dcdd50089dd531c09c6fbdd65bf87936331d9b9",
+      "source_git_mode": "100644",
+      "bytes": 6838
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/tests/golden/standard-fraud-verification-report.md",
+      "sha256": "eec2bfb19c5acc8735b4630b8561429ddf1be8348d337c3f7c69728bdc4efd41",
+      "source_git_blob_sha": "0797c4942ef89cac943cd6b071203f47099d1405",
+      "source_git_mode": "100644",
+      "bytes": 5071
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/vlm-verifier/tests/test_cases.yaml",
+      "sha256": "f78dd7d9af2e146dbfe024bd1e7aacfcd376fc8600dd8358c3bddfec2fbf2ae5",
+      "source_git_blob_sha": "dac08ac14240d5447ae16505f417e5f87b55bb44",
+      "source_git_mode": "100644",
+      "bytes": 5643
+    }
+  ]
+}

@@ -4,19 +4,28 @@
   "source_url": "https://github.com/code-yeongyu/oh-my-openagent/blob/5487861bd8fa24390a1ac6a07896ee6fc9de0043/.agents/skills/security-research/SKILL.md",
   "source_path": ".agents/skills/security-research/SKILL.md",
   "source_commit": "5487861bd8fa24390a1ac6a07896ee6fc9de0043",
-  "retrieved_at": "2026-11-04T16:31:26.865832+00:00",
+  "retrieved_at": "2026-11-04T20:10:04.465134+00:00",
   "source_git_blob_sha": "326ee29d6c102da2a1f9f8d26e63df91a1c5e157",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 70696,
   "discovery_origins": [
     "skillsmp:initial:interview:mock interview",
-    "skillsmp:initial:language:english speaking"
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:pagination-followup:pdf:page2",
+    "skillsmp:pagination-followup:research proposal:page2",
+    "skillsmp:pagination-followup:website monitor:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:31:26.865832+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "security-research",
   "description": "Team Mode security research skill. Orchestrates 3 vulnerability hunters and 2 PoC engineers to audit a",
   "sha256": "28ed0e4ce6414c552f5df21690df7b596b8eb2c7968d49d6edc92cf005a45662",
@@ -30,9 +39,7 @@
   "license": "NOASSERTION",
   "source_license_path": "LICENSE.md",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

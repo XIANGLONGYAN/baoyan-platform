@@ -1,0 +1,111 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/exa-search-rust/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/exa-search-rust/SKILL.md",
+  "source_path": "data/exa-search-rust/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:09:54.427394+00:00",
+  "source_git_blob_sha": "4db4da262020f416fcffab83c2f2aea26e2f05cb",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/exa-search-rust/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "exa-search",
+  "description": "Neural web search, similar-page discovery, and URL content fetching via the Exa AI search engine. USE WHEN: user asks to search the web, find articles/repos/papers on a topic, look up recent news, find pages similar to a URL, or fetch page contents for a known URL. NOT FOR: fetching tweets (use fxtwitter), downloading videos (use yt-dlp), scraping JS-heavy or anti-bot sites (use scrapling), querying APIs directly, or searching local files/repos (use rg/find).",
+  "sha256": "c095a1d114ddc4c9182eeb514e85aae9cda2690209f1e5440d2b8673488c7220",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/exa-search-rust/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/exa-search-rust/Cargo.toml",
+      "sha256": "a17e1b209710010db311de06345d9c2a31fc082457c64c924518013cc0a5b4ea",
+      "source_git_blob_sha": "d674c2faae85a5462ed416c40f3899bc3b1f8e00",
+      "source_git_mode": "100755",
+      "bytes": 867
+    },
+    {
+      "source_path": "data/exa-search-rust/README.md",
+      "sha256": "a39471bd95bfa699b8481df2dd9bb21e0f1d65148084bc2f1b5f26f8e2219d07",
+      "source_git_blob_sha": "a1bc02c9cc59659934bd71756d2dbd60065cc351",
+      "source_git_mode": "100755",
+      "bytes": 10783
+    },
+    {
+      "source_path": "data/exa-search-rust/install.sh",
+      "sha256": "690956b9a2e6cb4c605e3fc3b8c0ad932ed46b5f813dc34807c459ff6d400f0c",
+      "source_git_blob_sha": "4a469aba02b39ebeef9bcb474dd8e4c37f28600c",
+      "source_git_mode": "100755",
+      "bytes": 1013
+    },
+    {
+      "source_path": "data/exa-search-rust/src/client.rs",
+      "sha256": "851550023d10c937fdcede3ec4d2b836854112cd8adc684adaa6548e20c56ac8",
+      "source_git_blob_sha": "3882bcaca8326df1a04b25b9aa777f0c6424fd38",
+      "source_git_mode": "100755",
+      "bytes": 3213
+    },
+    {
+      "source_path": "data/exa-search-rust/src/main.rs",
+      "sha256": "7b44f60ce6054c7265f529cef822f476884f06e22bd98fad8481b699fc626aab",
+      "source_git_blob_sha": "f5318e96a3b7bc1b3703a0ef5163fc23c2f11a07",
+      "source_git_mode": "100755",
+      "bytes": 11874
+    },
+    {
+      "source_path": "data/exa-search-rust/src/protocol.rs",
+      "sha256": "26d4cf491484ef6fd90a77808b9997b2215681cf4c153131f48e594c63cc67e4",
+      "source_git_blob_sha": "55d7e4663d0d24dc149961146f3931215c7686a1",
+      "source_git_mode": "100755",
+      "bytes": 3919
+    },
+    {
+      "source_path": "data/exa-search-rust/src/types/enums.rs",
+      "sha256": "a60088a134b61e684c65fe1c23e137374776eb2d2b314a483febf1d2d0278459",
+      "source_git_blob_sha": "4d6a445215ba74d9e93b9d211e1f251f446046b7",
+      "source_git_mode": "100755",
+      "bytes": 1092
+    },
+    {
+      "source_path": "data/exa-search-rust/src/types/mod.rs",
+      "sha256": "78cbf54b0c0db25eb55af12c36d9cf4e418a3edb03a8afe93c8ed3bb08ae84c5",
+      "source_git_blob_sha": "3a5ae1a015ba8273630bde3a27e89b8928a189ff",
+      "source_git_mode": "100755",
+      "bytes": 92
+    },
+    {
+      "source_path": "data/exa-search-rust/src/types/params.rs",
+      "sha256": "f031679b819ece04b0e0064099d666680d077b5948fbdb5939d63d4938107605",
+      "source_git_blob_sha": "7a24ef8e006e76a7be9af31bf0313f34c3e75294",
+      "source_git_mode": "100755",
+      "bytes": 11200
+    },
+    {
+      "source_path": "data/exa-search-rust/src/types/result.rs",
+      "sha256": "84ee67abff8be2b53f9eb29ccb8abac4b7488d7fddc4e2c934cc1e16574824c3",
+      "source_git_blob_sha": "65aa18556a0cb0cd1e486585f0a78f7fa6dece97",
+      "source_git_mode": "100755",
+      "bytes": 3604
+    }
+  ]
+}

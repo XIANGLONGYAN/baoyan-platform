@@ -1,0 +1,143 @@
+{
+  "id": "QuZhan51496/paper2anything@72bf82dfe7bc8c170d64ed30086e178ddad50210:paper2slides/SKILL.md",
+  "repository": "QuZhan51496/paper2anything",
+  "source_url": "https://github.com/QuZhan51496/paper2anything/blob/72bf82dfe7bc8c170d64ed30086e178ddad50210/paper2slides/SKILL.md",
+  "source_path": "paper2slides/SKILL.md",
+  "source_commit": "72bf82dfe7bc8c170d64ed30086e178ddad50210",
+  "retrieved_at": "2026-11-04T20:07:13.693697+00:00",
+  "source_git_blob_sha": "b36d0477209308daafde2c9c17fd56594b04b151",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 473,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:推免:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper2slides",
+  "description": "Turn an academic paper PDF into a presentation deck (.pptx) end-to-end. Use this skill whenever the user wants to \\\"make slides from a paper\\\", \\\"generate a deck from this PDF\\\", \\\"make a PPT from this paper\\\", \\\"generate slides from a PDF document\\\", \\\"make a deck from a research paper\\\", or supplies a research paper PDF and asks for a .pptx out. Trigger even when the user only says \\\"deck this paper\\\" or \\\"summarize as slides\\\". This is the dedicated, self-contained skill for academic-paper-to-deck flows.",
+  "sha256": "87e3341daeaaab26574373629e461a2272c9b232924fd82b7f4f592daeced950",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/QuZhan51496/paper2anything/72bf82dfe7bc/paper2slides/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "paper2slides/references/design-style.md",
+      "sha256": "f540f26b77d16e73e8995df68c9053862c7e0117d531a720b5c9098ddf53683c",
+      "source_git_blob_sha": "8dc6ccc7235aefaa28da062292abdb5150bd3fc4",
+      "source_git_mode": "100644",
+      "bytes": 33428
+    },
+    {
+      "source_path": "paper2slides/references/outline-heuristics.md",
+      "sha256": "589b0662310b1e76164709052e382ab948a3950e3f27f108dd64ea2cfd01d3cc",
+      "source_git_blob_sha": "32916d7e095732ee3d95dfe016840aa713839c25",
+      "source_git_mode": "100644",
+      "bytes": 13836
+    },
+    {
+      "source_path": "paper2slides/references/pipeline.md",
+      "sha256": "f4a27b8a20b06d353bf809f92c3f91f82a438262cda5e6cec7481c6a2c883687",
+      "source_git_blob_sha": "d20ae320ee3473ba6d21b9151948227fdcd2d883",
+      "source_git_mode": "100644",
+      "bytes": 17168
+    },
+    {
+      "source_path": "paper2slides/references/pptxgenjs.md",
+      "sha256": "5bdd573773ae26d69f7908827a7802b2b06250c8e30f71fa0944d006895acf89",
+      "source_git_blob_sha": "058d77a46296142d188b6ca13ae7115ea437f3c0",
+      "source_git_mode": "100644",
+      "bytes": 8237
+    },
+    {
+      "source_path": "paper2slides/references/qa.md",
+      "sha256": "85a20cabce6b0864452668228065d22c7f0c3d7a0e65b216decbc1f43647ebcf",
+      "source_git_blob_sha": "c026234ea7f94965474bfa0fd015ee0ea07a5e4a",
+      "source_git_mode": "100644",
+      "bytes": 5928
+    },
+    {
+      "source_path": "paper2slides/references/schemas.md",
+      "sha256": "c3d6bbc191e5cf5d9b85485bc5e55d562f0e07ca24fa075cfa34a5c4326cb8c9",
+      "source_git_blob_sha": "fbc6b321ae9fe4a94fe7cad569c9c87bcc2fcf45",
+      "source_git_mode": "100644",
+      "bytes": 19447
+    },
+    {
+      "source_path": "paper2slides/scripts/__init__.py",
+      "sha256": "e9faf05069fd86e5c73bd74dfc863fed2d7e2c20f586b1bf694e6e495131063f",
+      "source_git_blob_sha": "72d5217ec9fc68cd8dff0163e7a1842d4099a943",
+      "source_git_mode": "100644",
+      "bytes": 677
+    },
+    {
+      "source_path": "paper2slides/scripts/lib/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "paper2slides/scripts/lib/mineru_client.py",
+      "sha256": "fd3db8d8039103ecdb8f64fbab0ebd8c2c3213a4b585d90fd92b0858bf37407b",
+      "source_git_blob_sha": "7ad5e929330bde1e8d0b6d7f478dc0630ee513a6",
+      "source_git_mode": "100644",
+      "bytes": 10044
+    },
+    {
+      "source_path": "paper2slides/scripts/lib/mineru_parser.py",
+      "sha256": "285263f4a922b70326bf7938a03650668b91361e28baf56c7189e3ffe3dbef24",
+      "source_git_blob_sha": "d14ac5e23b46e69d48d16b818cc821aa3424aa46",
+      "source_git_mode": "100644",
+      "bytes": 30035
+    },
+    {
+      "source_path": "paper2slides/scripts/lib/sectionize.py",
+      "sha256": "33884f6f42fdaf934d752405649f99eaeabb2b50fe0e2b51c97c5bdb9d908767",
+      "source_git_blob_sha": "ca93d046b36786eddd3220b86fe5fd835fb071b5",
+      "source_git_mode": "100644",
+      "bytes": 2346
+    },
+    {
+      "source_path": "paper2slides/scripts/page_screenshot.py",
+      "sha256": "c4d788c2294c278ed4af010663ed04561838988f0a1313bfe94e6e4b576d6eb4",
+      "source_git_blob_sha": "69909738899308e2021b49dcbc635fef546372b1",
+      "source_git_mode": "100644",
+      "bytes": 4049
+    },
+    {
+      "source_path": "paper2slides/scripts/parse_pdf.py",
+      "sha256": "fdb59053b1f4595a392e117aa54e2b33eba0f45f5f34762048a6595e6e53cac0",
+      "source_git_blob_sha": "40168c1ed77f52989b8a318b9509ec3b56abbb43",
+      "source_git_mode": "100644",
+      "bytes": 6055
+    },
+    {
+      "source_path": "paper2slides/scripts/render_pptx.py",
+      "sha256": "a5ecfb618208182e88e49f99e1f6527e14b0c0b70248158a7439170ea2c84924",
+      "source_git_blob_sha": "51c2b32940e07133ef561e7f704c1f7e5724e9ea",
+      "source_git_mode": "100644",
+      "bytes": 13288
+    },
+    {
+      "source_path": "paper2slides/scripts/workdir.py",
+      "sha256": "ab5db6e56e5720f2094a86e0105a412d35d526141c6a8052f3eda1f823fa0875",
+      "source_git_blob_sha": "d3f8f888a50901e88aa54cfbfc5551d5e369959c",
+      "source_git_mode": "100644",
+      "bytes": 7110
+    }
+  ]
+}

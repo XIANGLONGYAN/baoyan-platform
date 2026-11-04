@@ -1,0 +1,38 @@
+{
+  "id": "maziyarpanahi/openmed@29ffa70050cc7729a0051be419a1b090699a5ed1:skills/parsing-trial-eligibility/SKILL.md",
+  "repository": "maziyarpanahi/openmed",
+  "source_url": "https://github.com/maziyarpanahi/openmed/blob/29ffa70050cc7729a0051be419a1b090699a5ed1/skills/parsing-trial-eligibility/SKILL.md",
+  "source_path": "skills/parsing-trial-eligibility/SKILL.md",
+  "source_commit": "29ffa70050cc7729a0051be419a1b090699a5ed1",
+  "retrieved_at": "2026-11-04T20:12:59.723909+00:00",
+  "source_git_blob_sha": "ceb88672467620472008307d0449d7545572ac95",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 5777,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:study plan:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "parsing-trial-eligibility",
+  "description": "Parses free-text clinical-trial eligibility criteria into structured inclusion and exclusion logic, then matches them against patient facts that OpenMed extracted. Use when the user wants to turn a ClinicalTrials.gov eligibility block into machine-readable rules, screen a synthetic patient for trial fit, or explain why a patient does or does not meet criteria. Trigger keywords: eligibility criteria, inclusion, exclusion, trial matching, patient screening, criteria parsing, eligibilityModule, age/sex gates. Pairs after OpenMed and after searching-clinicaltrials: consume the eligibilityModule text from a study, structure it, and match against conditions, medications, labs, and demographics from openmed.analyze_text. Decision-support only — never autonomous enrollment.",
+  "sha256": "2fddebb4e829b92d4bb350129e124527bccc49c9f036b763dae18503c8eda2ca",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/maziyarpanahi/openmed/29ffa70050cc/skills/parsing-trial-eligibility/SKILL.md",
+  "resource_files": []
+}

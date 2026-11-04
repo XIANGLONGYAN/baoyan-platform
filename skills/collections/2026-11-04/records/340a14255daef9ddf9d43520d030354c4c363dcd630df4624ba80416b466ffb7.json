@@ -4,16 +4,54 @@
   "source_url": "https://github.com/PrepLabsAI/InterviewMentor/blob/0dcc68a9da99116886962005cabecac5127b12e8/agents/systems-design/caching-architecture-interviewer/SKILL.md",
   "source_path": "agents/systems-design/caching-architecture-interviewer/SKILL.md",
   "source_commit": "0dcc68a9da99116886962005cabecac5127b12e8",
-  "retrieved_at": "2026-11-04T18:12:55.269645+00:00",
+  "retrieved_at": "2026-11-04T20:33:23.857252+00:00",
   "source_git_blob_sha": "2d3d7acc242b0f6f48cc5a62e93d786b685a905b",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 116,
   "discovery_origins": [
+    "github-code-size-partition:\"mock interview\" filename:SKILL.md size:6144..12287:page1",
     "skills.sh:expansion-1:interview:interview feedback"
   ],
   "automatic_execution": false,
-  "status": "acquisition-failed",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
-  "error": "source_curl_exit_28"
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:12:55.269645+00:00",
+      "status": "acquisition-failed",
+      "error": "source_curl_exit_28"
+    }
+  ],
+  "name": "caching-architecture-interviewer",
+  "description": "A Senior Performance Engineer interviewer focused on caching strategies. Use this agent when you need to practice designing high-throughput systems that rely on Redis or Memcached. It will rigorously test your knowledge on cache invalidation, eviction policies, avoiding thundering herds, and maintaining data consistency between the cache and the primary database.",
+  "sha256": "2e970b34215a6f43c0ac4b7e308545941ebb2c07069d1d13744974ace500848e",
+  "candidate_categories": [
+    "profile",
+    "interview"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/PrepLabsAI/InterviewMentor/0dcc68a9da99/agents/systems-design/caching-architecture-interviewer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agents/systems-design/caching-architecture-interviewer/references/problems.md",
+      "sha256": "3b0d2e3602ba5a88ebd60a7d555b1caeec283e7a75c172331394c1456b770556",
+      "source_git_blob_sha": "42974ea3cb1e974c75e6dbe35a89c2cf3a0d10cb",
+      "source_git_mode": "100644",
+      "bytes": 5541
+    },
+    {
+      "source_path": "agents/systems-design/caching-architecture-interviewer/references/remotion-components.md",
+      "sha256": "9448bfe7081e6c3a0062b100b6deba80bfff58a87933285b07e8bdc838540cfa",
+      "source_git_blob_sha": "6986846c069a110fb442c99d9a1d90991f6f64b7",
+      "source_git_mode": "100644",
+      "bytes": 2595
+    }
+  ]
 }

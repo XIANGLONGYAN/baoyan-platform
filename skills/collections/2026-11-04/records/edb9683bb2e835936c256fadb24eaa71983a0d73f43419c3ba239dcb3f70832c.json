@@ -4,19 +4,132 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/SKILL.md",
   "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:56:51.910493+00:00",
+  "retrieved_at": "2026-11-04T21:59:40.340823+00:00",
   "source_git_blob_sha": "0610335cb7cd3ac7cf4daa184aeada10bab41a7c",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/engage/email-creative-builder/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/nurture/email-sequence-designer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/scripts/connectors/README.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/engage/email-creative-builder/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/nurture/email-sequence-designer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/engage/email-creative-builder/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/nurture/email-sequence-designer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/influencer/scout/audience-mapper/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/engage/email-creative-builder/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/nurture/email-sequence-designer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:56:51.910493+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "list-segment-builder",
-  "description": "Use when the user asks to \"build email segments from my list\", \"make engaged / lapsed / RFM",
+  "description": "Use when the user asks to \"build email segments from my list\", \"make engaged / lapsed / RFM segments\", \"set up cart-abandoner or lifecycle-stage audiences\", or \"build a suppression list of unsubscribes and bounces\"; turns the user''s OWN list/CRM/GA4/ecommerce export into behavioral, attribute, and lifecycle-stage segments plus a suppression list, with per-segment sizes labeled Measured/Estimated, informing the SEND E (Engagement/targeting) dimension. Not for scoring EQS or running vetoes — use email-quality-auditor; not for authentication or spam-content checks — use deliverability-qa. 邮件列表分群/生命周期分群/抑制名单/流失召回",
   "sha256": "f35e6dc4806db370c191414063d843945987e21291cdd0845ed2a67a6c8a599b",
   "candidate_categories": [
     "outreach"
@@ -29,9 +142,94 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/description_ar.txt",
+      "sha256": "6eb9ee220089386741912f1f645a8c9b699cdeb3b5dff0f9d0bceb7565d73849",
+      "source_git_blob_sha": "8fcbda9d6d35639cc20587b284f98685a87f26ed",
+      "source_git_mode": "100644",
+      "bytes": 1096
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/description_cn.txt",
+      "sha256": "d39ca4431bab9048f12ab9ab76877d2b04711864692c357e5bf82550f9d6f2db",
+      "source_git_blob_sha": "9f293d9955508f8b6030fbfb861a67242711d15b",
+      "source_git_mode": "100644",
+      "bytes": 690
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/description_de.txt",
+      "sha256": "028c6346cf9068dd5d69f897cacef3e4e3fe6555c1752dae5da9f5f2f789ff7e",
+      "source_git_blob_sha": "d1473104b5d8e22d0947ad7b67569a3da8c8d62d",
+      "source_git_mode": "100644",
+      "bytes": 848
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/description_en.txt",
+      "sha256": "6217cd0f70448ee884594c089ada728a461630f87a1c91d5c298ebdf04d1f8ae",
+      "source_git_blob_sha": "4cf248d6e989b01c799efb32bbad815671e4be8d",
+      "source_git_mode": "100644",
+      "bytes": 661
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/description_es.txt",
+      "sha256": "1fe777cd1de79c4a794294898a8d955639df4f518927221182f9c0d84e6bf623",
+      "source_git_blob_sha": "e8c69504b91ee11c33d17635647ea81b85a26962",
+      "source_git_mode": "100644",
+      "bytes": 839
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/description_fr.txt",
+      "sha256": "70fe96a37cd9bd6b449f89b9262b6621abf3bd4b3de7ebee684efbd88a14c6cb",
+      "source_git_blob_sha": "b68fd3053c7da68d43c330bcc14a8c1e1b6918b2",
+      "source_git_mode": "100644",
+      "bytes": 853
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/description_it.txt",
+      "sha256": "8d071417ead322ea709eca1a9d57681a54d703c794a3e35a23bfeaa67491a73e",
+      "source_git_blob_sha": "926ce0180bb1a5fd9df33c4499ed74e132f7cc40",
+      "source_git_mode": "100644",
+      "bytes": 835
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/description_ja.txt",
+      "sha256": "9aeedca865469f0526e7f5a8ce04cdc3f6a31a208fb50fcfdbb335c5e62389ee",
+      "source_git_blob_sha": "3578a549842b3065faa2881a6ab8cd8711c21c5b",
+      "source_git_mode": "100644",
+      "bytes": 1095
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/description_ko.txt",
+      "sha256": "0f79a35ba79ee0f8cd937461df1b7873e6a580a71bcfb4f58dafcfa0bb9f97c7",
+      "source_git_blob_sha": "41be7bee77afb39653681e56ad4e0a6479c9079c",
+      "source_git_mode": "100644",
+      "bytes": 804
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/description_ru.txt",
+      "sha256": "fc9b7900a5d1baca58dac0ed426919cbf1a66297b74a5379e14ec87cdf83cc74",
+      "source_git_blob_sha": "a8b7abb4a5177d0f276aea83f664d7be4c4cd191",
+      "source_git_mode": "100644",
+      "bytes": 1412
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/description_tw.txt",
+      "sha256": "f46f1e44716e09197a0f75a3e867d160041710d95f17da0c617efafda1db114e",
+      "source_git_blob_sha": "c0c5dbe5403ce2dc537f7826d8d9396cbada7715",
+      "source_git_mode": "100644",
+      "bytes": 601
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/list-segment-builder/stats.json",
+      "sha256": "fbde038e8184ed722e208846b6d466b4705ea2c17dd57ebda12a253b980fc538",
+      "source_git_blob_sha": "d53b9118535b03b8f120ebfae1581c4f01025670",
+      "source_git_mode": "100644",
+      "bytes": 70
+    }
+  ]
 }

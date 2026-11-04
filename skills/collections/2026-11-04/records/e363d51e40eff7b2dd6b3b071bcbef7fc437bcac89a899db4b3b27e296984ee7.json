@@ -4,20 +4,27 @@
   "source_url": "https://github.com/HHU3637kr/skills/blob/e9e2a40c3cc1e1971d0fe9ff9a6eed4b3548d9f2/ios-application-dev/SKILL.md",
   "source_path": "ios-application-dev/SKILL.md",
   "source_commit": "e9e2a40c3cc1e1971d0fe9ff9a6eed4b3548d9f2",
-  "retrieved_at": "2026-11-04T18:31:58.227140+00:00",
+  "retrieved_at": "2026-11-04T22:00:10.851910+00:00",
   "source_git_blob_sha": "718dee387ea927c56a2ef3aa6ddfc0f86ca2ca68",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 146,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skillsmp:initial:mentor:导师"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:31:58.227140+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "ios-application-dev",
-  "description": "iOS application development guide covering UIKit, SnapKit, and SwiftUI. Includes touch targets, safe areas, navigation patterns",
+  "description": "iOS application development guide covering UIKit, SnapKit, and SwiftUI. Includes touch targets, safe areas, navigation patterns, Dynamic Type, Dark Mode, accessibility, collection views, common UI components, and SwiftUI design guidelines. For detailed references on specific topics, see the reference files. Use when: developing iOS apps, implementing UI, reviewing iOS code, working with UIKit/SnapKit/SwiftUI layouts, building iPhone interfaces, Swift mobile development, Apple HIG compliance, iOS accessibility implementation.",
   "sha256": "b9a18584e1e67fdeba246f9d4efe45c752e2f5c314ea6a697105008f530f7187",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
@@ -26,9 +33,73 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/HHU3637kr/skills/e9e2a40c3cc1/ios-application-dev/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "ios-application-dev/references/accessibility.md",
+      "sha256": "096d049e5b7097cf10929f16ff5c222ad6ea5e82e09b55e740ced849a301bd9d",
+      "source_git_blob_sha": "22ecab5ec46b5e4787fdf1cf347648f81796963a",
+      "source_git_mode": "100644",
+      "bytes": 6867
+    },
+    {
+      "source_path": "ios-application-dev/references/graphics-animation.md",
+      "sha256": "2b16b307373306c4a4fee5327c1058ed45b0b0a330bb59f4cbde0a6f5df488a2",
+      "source_git_blob_sha": "12b660ecba6ddba559c991bb030305337749c6f0",
+      "source_git_mode": "100644",
+      "bytes": 9183
+    },
+    {
+      "source_path": "ios-application-dev/references/layout-system.md",
+      "sha256": "3c9351fac09b7f92a4da4818c74504cea8c002d08787864270e4b2823eb92682",
+      "source_git_blob_sha": "5269285b6d5b8ddfe58d72aec00880f5f1f0988a",
+      "source_git_mode": "100644",
+      "bytes": 6886
+    },
+    {
+      "source_path": "ios-application-dev/references/metal-shader.md",
+      "sha256": "4124261ba095878e5330801033c5e0a2f92e406cc1010428dcfb1d9beeb78ac6",
+      "source_git_blob_sha": "fecc5db21435f361a688a957d16c8548a0be5ec5",
+      "source_git_mode": "100644",
+      "bytes": 5973
+    },
+    {
+      "source_path": "ios-application-dev/references/navigation-patterns.md",
+      "sha256": "a773f8f3e8f22a8321b66b40722ba0f9c172af557ccdb89a157e710e447133aa",
+      "source_git_blob_sha": "5347a826cb509a31b60d89b1ae59e62e78a9bbb2",
+      "source_git_mode": "100644",
+      "bytes": 5056
+    },
+    {
+      "source_path": "ios-application-dev/references/swift-coding-standards.md",
+      "sha256": "6b830305e0596bc23dd78589c577b939176a1427c1f702c07ba147745cdd6546",
+      "source_git_blob_sha": "b9408b87035318a33a221afd9ff0d46baf5e45f0",
+      "source_git_mode": "100644",
+      "bytes": 15218
+    },
+    {
+      "source_path": "ios-application-dev/references/swiftui-design-guidelines.md",
+      "sha256": "b72b63bdf41258733061f05d8b1b6c55897978ab852dd045d3fa608203c2c267",
+      "source_git_blob_sha": "bcbfe1af19c89cf97e365e7b434e30d975e14cdc",
+      "source_git_mode": "100644",
+      "bytes": 32986
+    },
+    {
+      "source_path": "ios-application-dev/references/system-integration.md",
+      "sha256": "1ff8bc0a9cc3bea3da831eb533bafb6b7850af89977e90b097376878c147d461",
+      "source_git_blob_sha": "754622eeaf171ee63408205f5b7dc2668ab44d79",
+      "source_git_mode": "100644",
+      "bytes": 9765
+    },
+    {
+      "source_path": "ios-application-dev/references/uikit-components.md",
+      "sha256": "fef0b3f23c19085f6edb05042b08bc28689c59c10921a1fc15793cc0167373e7",
+      "source_git_blob_sha": "cc826ba7797dfaa7ca8ef6ff03ba1e32b9c1bc02",
+      "source_git_mode": "100644",
+      "bytes": 8681
+    }
+  ]
 }

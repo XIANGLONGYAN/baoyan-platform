@@ -1,0 +1,168 @@
+{
+  "id": "Agents365-ai/365-skills@0a1679d1c9188656b104eddea9ae8d677920f13c:plugins/bbc/skills/bbc-skill/SKILL.md",
+  "repository": "Agents365-ai/365-skills",
+  "source_url": "https://github.com/Agents365-ai/365-skills/blob/0a1679d1c9188656b104eddea9ae8d677920f13c/plugins/bbc/skills/bbc-skill/SKILL.md",
+  "source_path": "plugins/bbc/skills/bbc-skill/SKILL.md",
+  "source_commit": "0a1679d1c9188656b104eddea9ae8d677920f13c",
+  "retrieved_at": "2026-11-04T20:41:15.167437+00:00",
+  "source_git_blob_sha": "69103e0bd0afa1f163f29d71e1f30e42b3a3162a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 100,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "bbc-skill",
+  "description": "Fetch Bilibili (哔哩哔哩) video comments for UP主 self-analysis. Use when the user asks to collect, download, export, or analyze comments on a Bilibili video (BV号 / URL / UID). Produces JSONL + summary.json suitable for further Claude Code analysis (sentiment, keywords, audience trends). Read-only; does not post/edit/delete.",
+  "sha256": "07ad8018ee6b91a90f295336d313ba750e3f56571bbdc233a8d3513d040241b8",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/bbc/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Agents365-ai/365-skills/0a1679d1c918/plugins/bbc/skills/bbc-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/agent-contract.md",
+      "sha256": "03ed9460ee6e19ca8dc7b144e00035d010b2de713135ac7179c33357b45b477f",
+      "source_git_blob_sha": "276af2e7aad88f58b146f31a83a67523b6ca0826",
+      "source_git_mode": "100644",
+      "bytes": 5341
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/api-endpoints.md",
+      "sha256": "21450987383c1696293364927670278231c2b88a7320a2ec20f932bb2d1e48a1",
+      "source_git_blob_sha": "28cc3badc64bcef470599d74cad22e9b35b953da",
+      "source_git_mode": "100644",
+      "bytes": 4725
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/__init__.py",
+      "sha256": "ed7d7a23783561d5bf8b0cf3aa197445da1c75cf6076eaf4a0a466870fa001e4",
+      "source_git_blob_sha": "35cfca1636ce18d7af796e4cec73159d6dfd67b2",
+      "source_git_mode": "100644",
+      "bytes": 47
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/__main__.py",
+      "sha256": "8f8abc6d2244e8b8d4807a5e5c2d2bc16d09a732def692e63e6adfbdc672762d",
+      "source_git_blob_sha": "a7cf35808e380771d8321bb9bf73ac9e4e66b7f8",
+      "source_git_mode": "100644",
+      "bytes": 86
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/api.py",
+      "sha256": "8b9e20fc6c77dd26f44938d757276be109d35ce0ca97100670418cc4a275a2b4",
+      "source_git_blob_sha": "57cc44645fc4593b925cb9669804b8c720143112",
+      "source_git_mode": "100644",
+      "bytes": 6113
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/cli.py",
+      "sha256": "99dea6ba34cb271c231a26d44f0ea05ce0a9a76ad5bcf7be8d7c49d81574108a",
+      "source_git_blob_sha": "e10687face0bf4a096ce145de2fb11df21b93a96",
+      "source_git_mode": "100644",
+      "bytes": 10642
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/cookie/__init__.py",
+      "sha256": "3676962baee03914e228c7b4924ae4e14abc525b3fa3d8a490b9d4527d99e18a",
+      "source_git_blob_sha": "d8928184b081a7933c8e630c3dfb8687622beb3d",
+      "source_git_mode": "100644",
+      "bytes": 3765
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/cookie/chrome_macos.py",
+      "sha256": "8b23fbf8d9c4cc31a6fac1fdccf967a4c5f9356a54334437b457f46bf9330e90",
+      "source_git_blob_sha": "3d2f6e2c692392cc4b2622f8a515edef3e7bf44a",
+      "source_git_mode": "100644",
+      "bytes": 4909
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/cookie/firefox.py",
+      "sha256": "c7b5916e47518eaa2a1b5f3d5aba1e8403e02ab19f0a1370aa6a5f6dd6ce9405",
+      "source_git_blob_sha": "768016984ce4d7e5f6b8abf6b103676abe4e1cd0",
+      "source_git_mode": "100644",
+      "bytes": 1969
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/cookie/netscape.py",
+      "sha256": "7f1fb7b47fb41b495bd76ff47ae9a21a503099653fe1b3cd3295cbc4be15c17f",
+      "source_git_blob_sha": "48b9e03907af54ff5e58eff12af0301d6349a283",
+      "source_git_mode": "100644",
+      "bytes": 606
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/envelope.py",
+      "sha256": "ee3612fec45ed76134a7d32e80f4d79238467e5434acc4a0f2dfaa8cbac9c3a4",
+      "source_git_blob_sha": "c81e645f6ddec0d418560d9c786715c74120e1d4",
+      "source_git_mode": "100644",
+      "bytes": 4074
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/fetch.py",
+      "sha256": "830974de9f3ddedc7eab18ec74715e6c63a2f576d31dfffb093e98ba9daaccf2",
+      "source_git_blob_sha": "21e769b28ab0d439bcd6d0065754c502c1de09bb",
+      "source_git_mode": "100644",
+      "bytes": 12632
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/fetch_user.py",
+      "sha256": "94a933ad5c2b399cd8e5c5eabb929081cf18d30fbe5b10bad932c2e1cfbc2f3c",
+      "source_git_blob_sha": "1065605a9292c64fcb24f639effa46b97825b2bc",
+      "source_git_mode": "100644",
+      "bytes": 8882
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/flatten.py",
+      "sha256": "c7c25c3e0ee359ec3d5ffe56250ba05529bfac3130c256129a9be838ad8bafb8",
+      "source_git_blob_sha": "6b46d870f22e762632141b7ae688b54d7a95fdea",
+      "source_git_mode": "100644",
+      "bytes": 2621
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/progress.py",
+      "sha256": "ee87e15892645813ee9e6cf8802f90e29f77a4b871b737878a396efb75b6ba8c",
+      "source_git_blob_sha": "061963d85093865fb14a1215e341ab181c1ca416",
+      "source_git_mode": "100644",
+      "bytes": 1817
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/schema.py",
+      "sha256": "63295edbe443a0ee651e1916408357a671ed93bf50088d03d4c0aabeb00987e5",
+      "source_git_blob_sha": "044dda0f4f6aa24285a8798b18fa491420562632",
+      "source_git_mode": "100644",
+      "bytes": 7275
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/summarize.py",
+      "sha256": "bfeed4463de6b8a76499da9da79064eda13d62e18b83b3283e8e4114fa21fedf",
+      "source_git_blob_sha": "ada01d636630241d69759c03d012146cd118ff1e",
+      "source_git_mode": "100644",
+      "bytes": 5144
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/bbc/wbi.py",
+      "sha256": "8ae2bf819d088a54139ea41634d4d742b78a9473d82fa8d29a8fa8bac1cdffd0",
+      "source_git_blob_sha": "489cf9d57df3bd4478e51ab0049eee00780f8053",
+      "source_git_mode": "100644",
+      "bytes": 2124
+    },
+    {
+      "source_path": "plugins/bbc/skills/bbc-skill/cookie-extraction.md",
+      "sha256": "c4408eae799ca09c452f80ce59a479437c10a48a74401f56d5ba04bb4c659ba1",
+      "source_git_blob_sha": "820a22a6570ded6b88aeaee0fe5b4a6f0a5e140c",
+      "source_git_mode": "100644",
+      "bytes": 3844
+    }
+  ]
+}

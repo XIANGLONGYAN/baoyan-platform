@@ -4,20 +4,27 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/deepchem/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/deepchem/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:37:15.936323+00:00",
+  "retrieved_at": "2026-11-04T21:58:57.649300+00:00",
   "source_git_blob_sha": "7846d90aa35f87a12a319fcaeb9d562a277df200",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:37:15.936323+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "deepchem",
-  "description": "Molecular ML with diverse featurizers and pre-built datasets. Use for property prediction (ADMET, toxicity) with traditional",
+  "description": "Molecular ML with diverse featurizers and pre-built datasets. Use for property prediction (ADMET, toxicity) with traditional ML or GNNs when you want extensive featurization options and MoleculeNet benchmarks. Best for quick experiments with pre-trained models, diverse molecular representations. For graph-first PyTorch workflows use torchdrug; for benchmark datasets use pytdc.",
   "sha256": "6b7cc1427592cfada3796070364ef13ea47b84e604a713d3f66bd9de8bc38028",
   "candidate_categories": [
     "research",
@@ -26,13 +33,48 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/deepchem/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/deepchem/references/api_reference.md",
+      "sha256": "5591b8ab916cc985270d077a537a08b8ae025e0ebfc0ecae38a2be57cef4964c",
+      "source_git_blob_sha": "86ae0cfec734385680096cb3bf9d0860f3bdf453",
+      "source_git_mode": "100755",
+      "bytes": 11597
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/deepchem/references/workflows.md",
+      "sha256": "15c1f96e49f5e9f1c060f2a2d57be4d96cca602c2a14b476a57b23c971054799",
+      "source_git_blob_sha": "9b98011e6912ae3b97ae005af2c39d2464ce55dd",
+      "source_git_mode": "100755",
+      "bytes": 11800
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/deepchem/scripts/graph_neural_network.py",
+      "sha256": "d38030a73729cec2c31e953a10c83c6c9a94cb044db66933f4b0379ec52abd04",
+      "source_git_blob_sha": "6863b5b9ff8be105ecb5fe21b803fcdcc207d236",
+      "source_git_mode": "100755",
+      "bytes": 9742
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/deepchem/scripts/predict_solubility.py",
+      "sha256": "aca46e6b16bf0a79eafc8c4aa93db83abb8f2e9b7372f5451455ccec631a9b6f",
+      "source_git_blob_sha": "a33ba35dce46f775a44aa52171c17b28782158f4",
+      "source_git_mode": "100755",
+      "bytes": 6546
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/deepchem/scripts/transfer_learning.py",
+      "sha256": "a87dfaa16ed5afb1c419a4ee6784ed781cc1f8338b50bbf05f1c25c1cbee8b02",
+      "source_git_blob_sha": "1665334a9ca7ef5fdfbfdac05f44283fb782a1d2",
+      "source_git_mode": "100755",
+      "bytes": 11353
+    }
+  ]
 }

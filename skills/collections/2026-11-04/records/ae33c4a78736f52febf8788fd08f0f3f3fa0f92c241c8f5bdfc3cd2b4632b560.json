@@ -1,0 +1,2701 @@
+{
+  "id": "wbh604/UZI-Skill@3dc556bdad8229fad01dc54c83d6d9402ef6218c:skills/deep-analysis/SKILL.md",
+  "repository": "wbh604/UZI-Skill",
+  "source_url": "https://github.com/wbh604/UZI-Skill/blob/3dc556bdad8229fad01dc54c83d6d9402ef6218c/skills/deep-analysis/SKILL.md",
+  "source_path": "skills/deep-analysis/SKILL.md",
+  "source_commit": "3dc556bdad8229fad01dc54c83d6d9402ef6218c",
+  "retrieved_at": "2026-11-04T20:46:45.694293+00:00",
+  "source_git_blob_sha": "e5ca4fed1146ce2dc569871ac7f2f32bd914d6f6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7518,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:决策分析:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/deep-analysis/references/task1-data-collection.md",
+      "reason": "source_curl_exit_28"
+    },
+    {
+      "path": "skills/deep-analysis/scripts/lib/pipeline/renderer/__init__.py",
+      "reason": "source_curl_exit_28"
+    },
+    {
+      "path": "skills/deep-analysis/scripts/review_stage_output.py",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "deep-analysis",
+  "description": "个股深度分析的核心工作流。当用户要求\"深度分析 / 全面分析 / 帮我看看 / 值不值得买 / DCF / 机构建模 / 首次覆盖 / 投委会备忘录\"等涉及个股研究的请求时触发。覆盖 A 股、港股、美股，产出 22 维数据 + 66 位大佬量化评审 + 6 种机构级估值建模 (DCF/Comps/LBO/3-Stmt/Merger) + 7 种研究产物 (首次覆盖/财报解读/催化剂日历/投资逻辑追踪/晨报/量化筛选/行业综述) + 6 种决策方法 (IC Memo/DD/Porter/单位经济/VCP/再平衡) + 杀猪盘检测，最终生成 Bloomberg 风格 HTML 报告 + 社交分享战报。关键词：股票、个股、深度分析、估值、DCF、comps、首次覆盖、IC memo、杀猪盘、龙虎榜、akshare。",
+  "sha256": "40969108a71bfd7a538ae5288c2fca5e9a1e7559de382e57e8e1e8bc010ebfc5",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/wbh604/UZI-Skill/3dc556bdad82/skills/deep-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/altman.svg",
+      "sha256": "51350396156ae8cbb21c5533fbc179082297a99b52778f217e2fad8089ac1c3e",
+      "source_git_blob_sha": "9f36970153827330ce908c505e1662da7a8e5e56",
+      "source_git_mode": "100644",
+      "bytes": 1773
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/andreessen.svg",
+      "sha256": "748add2d26e0a4667325f1879be0b90e671b82bd59a39d2e467e2efdf3a70f5e",
+      "source_git_blob_sha": "e15e3558a13f835738681e771da380bad2b8206a",
+      "source_git_mode": "100644",
+      "bytes": 1784
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/asness.svg",
+      "sha256": "3df71c05cb7eaf2b5334324181d472f6fe04e3ae7c6fb46b6eba2b2d9fb06588",
+      "source_git_blob_sha": "54b5cbf66627355722d5695fc597606e070abec0",
+      "source_git_mode": "100644",
+      "bytes": 1836
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/bj_cj.svg",
+      "sha256": "e9c7658f008a7e01800af4ea6414f3575126448e323fb9e70adbdb918df53c8d",
+      "source_git_blob_sha": "484a08ae64724c6ddba978fdfe6cb9dc5a40463b",
+      "source_git_mode": "100644",
+      "bytes": 1600
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/buffett.svg",
+      "sha256": "ee574bfadc69313872f0de686a4b1fb14a0b5f12604d135eeb5b337d3000b593",
+      "source_git_blob_sha": "658954e85cec912a8290f0ad1bdb4702c957ec7d",
+      "source_git_mode": "100644",
+      "bytes": 1996
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/burry.svg",
+      "sha256": "be4615e010febbb71472680ece8244d4bd1670799c71313b3442199ba4e3e9b0",
+      "source_git_blob_sha": "d26610277dec8b7e53b716b577f8561c9f84bd89",
+      "source_git_mode": "100644",
+      "bytes": 1987
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/chamath.svg",
+      "sha256": "01ef40ea80be7463141be5ba83d093b861be3c11704bc356178cb73c99365993",
+      "source_git_blob_sha": "2d1172236eafb7b428ba417f252ba250f2f0a5e8",
+      "source_git_mode": "100644",
+      "bytes": 2065
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/chanos.svg",
+      "sha256": "fca6486c2929eb92ba40e4916d05d6fbbd2b12b90ab259762cff859bacc44f04",
+      "source_git_blob_sha": "4bd3f0fcccd4fc9bf787b23f0675711c4674b409",
+      "source_git_mode": "100644",
+      "bytes": 1705
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/chen_xq.svg",
+      "sha256": "b3c2d4b468e917ca17595ec150d0fdb64515150d4ee7bc8da58ad7070ac12538",
+      "source_git_blob_sha": "add8221c040a93f5b4fddd8cac51ee0cf5d4a108",
+      "source_git_mode": "100644",
+      "bytes": 1827
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/chengdu.svg",
+      "sha256": "3c952bdb695f3d48f3fc73f746a079df846d30f41990b7117481e2f20e45ae32",
+      "source_git_blob_sha": "30fe44c57e0ec4d3aadd6aae4d162e66b1901ecf",
+      "source_git_mode": "100644",
+      "bytes": 1869
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/dalio.svg",
+      "sha256": "c82b37bf23c57a58e87b19ff16b17f2cf0c4c7cb2c4a86b13eb8b4d4a54a0d45",
+      "source_git_blob_sha": "5ad8ab56dba0b4720a2b1facca160755a5503e0b",
+      "source_git_mode": "100644",
+      "bytes": 1778
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/darvas.svg",
+      "sha256": "6194edef057b794a54bffa9a914b19ce8c0fa359a0401f2b79ee9cb837a25ef5",
+      "source_git_blob_sha": "9e03929343a8763ee23c7acf248bcc4fb89860a5",
+      "source_git_mode": "100644",
+      "bytes": 1922
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/dengxiaofeng.svg",
+      "sha256": "32b5946c77f0a0fd03187f7b346cf0da5fbceb86c93575d6aa33eab7a14e5c73",
+      "source_git_blob_sha": "3f3c38a9da03414a69518dafc1c3828c7ae7c3a8",
+      "source_git_mode": "100644",
+      "bytes": 1763
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/druck.svg",
+      "sha256": "906eef0d2b50b13a787a3cdc2a2e8aeeb318b57fd34f8cff5948eaf8f2b4eaf5",
+      "source_git_blob_sha": "ad69b277b3c625b1f9ebaafba4b5c53980ee6666",
+      "source_git_mode": "100644",
+      "bytes": 1766
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/duan.svg",
+      "sha256": "aeb04da3fafe419dd37d994604aa6503103fb78e2b12324e0c1d191739debe74",
+      "source_git_blob_sha": "228b8d6d430617b36ccf012f9c50d93381b51c8d",
+      "source_git_mode": "100644",
+      "bytes": 1698
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/fang_xx.svg",
+      "sha256": "19fd65a99e30a1dea8c729f5151ba2928d7348c5630bfbc8a1a806f6758717d7",
+      "source_git_blob_sha": "c7377e27df2304ed0f335468c574ab62d2d46ef3",
+      "source_git_mode": "100644",
+      "bytes": 1862
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/fengliu.svg",
+      "sha256": "a1c195cf0df5a908146f3f8a5ffbd9f7b3e6383f28da7f7dadd2461ba804804e",
+      "source_git_blob_sha": "b84f9423a1ec219d8a859d921a716de3afffa075",
+      "source_git_mode": "100644",
+      "bytes": 1969
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/fisher.svg",
+      "sha256": "22cb532a89e42b624909ee7a1a9f047f603b2d5f9a5bad3a9d4767a4e69622a5",
+      "source_git_blob_sha": "27c4be61533dd573803c1f3fdcd86ca4c19f2d1f",
+      "source_git_mode": "100644",
+      "bytes": 1622
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/fs_wyj.svg",
+      "sha256": "91a03a6a73eb879dd3c6ad29bf52e9ebc1f8fefc14c67c7398fdc9503d40b26c",
+      "source_git_blob_sha": "3cd262cdbcde159d4b88a0bd6e2421691d347733",
+      "source_git_mode": "100644",
+      "bytes": 1635
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/gann.svg",
+      "sha256": "681eeefb884033b2331e6b60eed630c6bd53a80fa8646303498f004bcdb2420f",
+      "source_git_blob_sha": "be39654438fa254ddb3e97e1bc5f916bff7901e6",
+      "source_git_mode": "100644",
+      "bytes": 1953
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/gerstner.svg",
+      "sha256": "88836f1b2106bc5bd1e8e9ada0f3e61500960ba882d404a4b65d1153127e86dd",
+      "source_git_blob_sha": "b2d9e644c6738feb0694605123e54ef76f644fde",
+      "source_git_mode": "100644",
+      "bytes": 1806
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/ghzw.svg",
+      "sha256": "9132dd808a6327b141a36d35b1c9f03b187ce808296ef8aa5dc1f69e0e45e56a",
+      "source_git_blob_sha": "c2a3d035ced78c2c5b17d1f82d49cc597e0e514c",
+      "source_git_mode": "100644",
+      "bytes": 1622
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/graham.svg",
+      "sha256": "c011e0a610015b67e9929a370954a990c3bb25fc4a22a4cde03e36333548a3ed",
+      "source_git_blob_sha": "1f1e87a14de9d9d610459bbd4b93a65737db4868",
+      "source_git_mode": "100644",
+      "bytes": 1695
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/gu_bl.svg",
+      "sha256": "01daf25424889c8f17a2002666e44e25a2f2b330434c306615668fe6a6716455",
+      "source_git_blob_sha": "a53a7845a4f71c0f08241da52ee3b573c31bd3b1",
+      "source_git_mode": "100644",
+      "bytes": 1965
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/gurley.svg",
+      "sha256": "067aec488240750a08039a8c304c825a0fbc08b28d480e5047270c7eb9a58bd6",
+      "source_git_blob_sha": "ee5d8ce82ffc703b638082a7050e0d890253cdec",
+      "source_git_mode": "100644",
+      "bytes": 2440
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/hu_jl.svg",
+      "sha256": "378dbc23635f8a85ce14b8143c2923acaec43714153a763bdef72372b42cc3ce",
+      "source_git_blob_sha": "8caddef551879d9ff0e2eedb97d9125b902006a1",
+      "source_git_mode": "100644",
+      "bytes": 1821
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/jensen_huang.svg",
+      "sha256": "75f8dc52e3c1994bbbbfcbf2dcc66f724b2fc4358431e6e8ad6156a19052bce3",
+      "source_git_blob_sha": "4e78734d1b7405c76acad5985648c9126e2daec6",
+      "source_git_mode": "100644",
+      "bytes": 1833
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/jiao_yy.svg",
+      "sha256": "804680a8b686df8fb5b0b09b7fc8e03004d80c693367b4afd037efb30030ff0a",
+      "source_git_blob_sha": "52e85fc4aa4303cb00fde631c940701e1c8ee1b6",
+      "source_git_mode": "100644",
+      "bytes": 1673
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/klarman.svg",
+      "sha256": "0824bb770ec33398e87b0e63b949843a8408f6d8f13876440a442fee1912327c",
+      "source_git_blob_sha": "45024bd7bd94fc4d3c200498663035690ea61c64",
+      "source_git_mode": "100644",
+      "bytes": 1924
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/lasa.svg",
+      "sha256": "ce55868ceb2803fcd2032fda561727e944a676ba9464559d06475814cf0b56a2",
+      "source_git_blob_sha": "e89a86cb821d32f16f73ac403e7416eb6e072a72",
+      "source_git_mode": "100644",
+      "bytes": 1802
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/liu_sh.svg",
+      "sha256": "25ca539937d30029d3a3471171eaca3684276c37395cef5ec7eedffa325f8e87",
+      "source_git_blob_sha": "a553b0cdc8e9094c077fd83fb7c8eda024e2c4d2",
+      "source_git_mode": "100644",
+      "bytes": 1688
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/liuyi_zl.svg",
+      "sha256": "6ffbf3034a18e631afdecf30391400a256b2b6628cf367885c1f07031f3c92c6",
+      "source_git_blob_sha": "88e1a1980b02b19c1522927e00655d4f517872e7",
+      "source_git_mode": "100644",
+      "bytes": 1604
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/livermore.svg",
+      "sha256": "6b1c77569786e0c1a231367fc3c564d27f639c56acd68d9b5d958c043c873bc4",
+      "source_git_blob_sha": "783a06ac3cbc8e11f9acdcf711b031eca97aa230",
+      "source_git_mode": "100644",
+      "bytes": 1872
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/lynch.svg",
+      "sha256": "b16e686b9cc17daf4e43d240ef6e55737a204595ea41f8e5944686842665fe7c",
+      "source_git_blob_sha": "39cc465ee55bc2cb9f782598bc22b322216afcef",
+      "source_git_mode": "100644",
+      "bytes": 1683
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/mao_lb.svg",
+      "sha256": "d08a11fe1569ff811808c7be76dae71a8c2c30eaeed2b4b67136a2e0907fd6ca",
+      "source_git_blob_sha": "f472e06d436de3da20defff8e9f6caa86852a7ba",
+      "source_git_mode": "100644",
+      "bytes": 1864
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/marks.svg",
+      "sha256": "8b9a46e4d1cf0cc524476a78f4a8427002dbabc0a15f626e43508a6cbe08bc47",
+      "source_git_blob_sha": "5684b171217247b90cf06dcc4dd12dbc4713edc6",
+      "source_git_mode": "100644",
+      "bytes": 1616
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/minervini.svg",
+      "sha256": "3ca3c255c936aae650794195ed30ee39c985c9e54443b4beff0491a6d3d3a739",
+      "source_git_blob_sha": "a8c156a2a1a830658ab1e64732593194c025c26e",
+      "source_git_mode": "100644",
+      "bytes": 1678
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/munger.svg",
+      "sha256": "5cb53e1e37ef780ecb9c5547aef8f1acbfd7ba8b99e2a2842819203327df84b1",
+      "source_git_blob_sha": "b41af05743b536a29fe922ea5ede99ca1b3a5bd2",
+      "source_git_mode": "100644",
+      "bytes": 1839
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/musk.svg",
+      "sha256": "dbd58e98572f953f1f0da09b7e42379a1dc596d057a084ffed3b5b665819376e",
+      "source_git_blob_sha": "51b17ea88e465075eb827696ba2f74b0e7ffa4b0",
+      "source_git_mode": "100644",
+      "bytes": 1640
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/naval.svg",
+      "sha256": "02c767af5464f0c8119d2c632bb444f0352835ca40f4eb8be2c23a175f13620f",
+      "source_git_blob_sha": "c3c3be75c5884503d1e3afcf2763e5dba7741498",
+      "source_git_mode": "100644",
+      "bytes": 1806
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/ningbo_st.svg",
+      "sha256": "fe686c6780d257da227aafaa67aa00b6495bbffd1353155016e15d24501ceeb9",
+      "source_git_blob_sha": "2927d42353c851afaf91201a89e64ff851df8656",
+      "source_git_mode": "100644",
+      "bytes": 1921
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/oneill.svg",
+      "sha256": "576d565b1d3582442aab2666d9631f56f396035f3330633c1af0b0b54d4b91b6",
+      "source_git_blob_sha": "86cf6efbe1c86465739edf1ae5e8be252f12b7e7",
+      "source_git_mode": "100644",
+      "bytes": 2128
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/robertson.svg",
+      "sha256": "1bc10b88355c5a96ac603bba438e842ddc5138a3b506e0b9e15128a61637173d",
+      "source_git_blob_sha": "19e8f56a4d687f18b139f4d812155d3c11a53338",
+      "source_git_mode": "100644",
+      "bytes": 1806
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/saylor.svg",
+      "sha256": "93590f84744f8388bbc701557b228223975b5db5881bb478ae456d5eaa445cca",
+      "source_git_blob_sha": "015d54670177525a9dab3ded7188df34563211de",
+      "source_git_mode": "100644",
+      "bytes": 1738
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/serenity.svg",
+      "sha256": "06982d80753f6783107128c20d67588b636f95151f260e6afb4102d8167a0606",
+      "source_git_blob_sha": "19ce1e87c3f4c28c0b3ff71a6eb9a0fb9a499d33",
+      "source_git_mode": "100644",
+      "bytes": 1794
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/shaw.svg",
+      "sha256": "2dfe74b8c60b308caac8505bcca98c9e7f85bde1d7f6a542c3deb1aa04c004b1",
+      "source_git_blob_sha": "0bd0fc2400d7f6840aa67c9cb8f1559e50cfbe21",
+      "source_git_mode": "100644",
+      "bytes": 2003
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/simons.svg",
+      "sha256": "614af00434a411bb06085e337293e3b0d41536ebf24e3cc397906080d7713179",
+      "source_git_blob_sha": "7a3a77cba6a58ad1b7cc3f0057fb80dc3ebe7716",
+      "source_git_mode": "100644",
+      "bytes": 1945
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/soros.svg",
+      "sha256": "8d5416ece3c28dd6bdcf58e84cfd9be9080907ee7b32a951fa68282ef43a2147",
+      "source_git_blob_sha": "a2cb8b32a86754688d8948c04e002e1beac2a94e",
+      "source_git_mode": "100644",
+      "bytes": 1936
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/sun_ge.svg",
+      "sha256": "5670958affba9f7e50ff70d496f7ac9b668d1d7671f53aa81851e4869ddfc441",
+      "source_git_blob_sha": "0c7acb94c2c5c5315f776179d8d9694fb942456a",
+      "source_git_mode": "100644",
+      "bytes": 1912
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/sunan.svg",
+      "sha256": "2e0b693c875a8d51face0424513eebe9babecc68c3da6c1603d7449040b93739",
+      "source_git_blob_sha": "3ce2e983c9270c9f52e97fb7dde73b7774b282ba",
+      "source_git_mode": "100644",
+      "bytes": 2275
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/templeton.svg",
+      "sha256": "cc19d6ae7a7c9adf561c023a7106ae3e1b9c41ec3ac86a1f2508d65962aa65d1",
+      "source_git_blob_sha": "e464a6959d73e7767469daf76321f3ac7cf88c86",
+      "source_git_mode": "100644",
+      "bytes": 1702
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/thiel.svg",
+      "sha256": "9fd0bf9d052e0f871d83b3dbbcca5271e73d5d8e18940897e54935826e9157ff",
+      "source_git_blob_sha": "dea4a9359568895b98ee8da109e5a62f37916e0d",
+      "source_git_mode": "100644",
+      "bytes": 2024
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/thorp.svg",
+      "sha256": "d5a1e72d1b517b8ef70385b7b1c366260f9b59a6028c28339aa21b2dd30ede66",
+      "source_git_blob_sha": "c6e71f49064f9603e7292638e41b63d85b693774",
+      "source_git_mode": "100644",
+      "bytes": 1798
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/wang_zr.svg",
+      "sha256": "caaca9df8a702421b3940aee7c7d3e16b8f17d6b5e86283dcf5c2944b22eb799",
+      "source_git_blob_sha": "2793e044b5a721993570e66c016c4aeecb988dc2",
+      "source_git_mode": "100644",
+      "bytes": 2111
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/wood.svg",
+      "sha256": "928c68081bf275481d57bfc943ae7d5515e345159249c9da025d0b18ef358590",
+      "source_git_blob_sha": "d26dea89132239a8e0deef015c01aa292290d0cd",
+      "source_git_mode": "100644",
+      "bytes": 1662
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/xiao_ey.svg",
+      "sha256": "29aa964072b46747266337c911721f2982916ff214ad134a0b3d16e65734018c",
+      "source_git_blob_sha": "e8acf906b30715e71342853bb864aa6044691b81",
+      "source_git_mode": "100644",
+      "bytes": 2104
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/xiao_xian.svg",
+      "sha256": "6843da6c0694e22589a2688023bed89d5314e9a8ed71f9592ccbc5134dce32ef",
+      "source_git_blob_sha": "f1fd66991aaae54121758907f6fff7003ba487ee",
+      "source_git_mode": "100644",
+      "bytes": 2105
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/xiezhiyu.svg",
+      "sha256": "1788eb15f6d6081692fb4babc94a44413f3a9c19caa2ff5d671a3ff2e12fc0c2",
+      "source_git_blob_sha": "59413044fb9cdcca3ae5014e6d8e5cdb3023d587",
+      "source_git_mode": "100644",
+      "bytes": 1820
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/xin_dd.svg",
+      "sha256": "92604e489391982db5390ec418e66d100d97d8b8ef91131292c3df2100d7668c",
+      "source_git_blob_sha": "0e64244d39a1f1355df56c8d23f03e7b4596667b",
+      "source_git_mode": "100644",
+      "bytes": 2105
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/yangjia.svg",
+      "sha256": "59fb48f8e816a35152421f1d80ee7178fc9dbd4949a38627f2d5faf9859df5eb",
+      "source_git_blob_sha": "28319cdee94c593432f1c7b2891f0958732a52f4",
+      "source_git_mode": "100644",
+      "bytes": 2078
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/zhang_lei.svg",
+      "sha256": "15c5997fe374a13652a1d3f753f3513265eb79400492d899a08c97b67310e69a",
+      "source_git_blob_sha": "7019d310eb283d53c46185818b0d640dd6e1bbe9",
+      "source_git_mode": "100644",
+      "bytes": 1953
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/zhang_mz.svg",
+      "sha256": "557d94149afdd1958b221ac1cc4f81a41b85493703bd3235d1d4d5265eed9f9c",
+      "source_git_blob_sha": "a4617e0aff4d02867a6ee7237c3b4a13ec3fe9e9",
+      "source_git_mode": "100644",
+      "bytes": 1689
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/zhangkun.svg",
+      "sha256": "04bff0215a80f3b007a03a36b1ab6d7b7d9ef50f5b76b157d18f438f162d7849",
+      "source_git_blob_sha": "a7c6e6c5885daaf199628e6037579a36f392efeb",
+      "source_git_mode": "100644",
+      "bytes": 1866
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/zhao_lg.svg",
+      "sha256": "1219d03bc9e9f06e01c03f1bbc7189ef8cad078ed111957ba7eaeff0983f5458",
+      "source_git_blob_sha": "2a264c598da3a07d07df0db6546791e848d7377b",
+      "source_git_mode": "100644",
+      "bytes": 1810
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/zhushaoxing.svg",
+      "sha256": "e35186269fc2929943cfa932a0679c466463031e4224067276109fe1c870248f",
+      "source_git_blob_sha": "ebda4460690d9d86ad1b8c0a8fd1abf2b72b5985",
+      "source_git_mode": "100644",
+      "bytes": 1697
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/avatars/zuoshou.svg",
+      "sha256": "ae079aa2ef84526f8685cb6d9ea1dfdd249e977c162eae292c81d862f393f928",
+      "source_git_blob_sha": "db46e1f707c043474302ff32380abae59db168e5",
+      "source_git_mode": "100644",
+      "bytes": 1868
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/data-contracts.md",
+      "sha256": "6e4ad820e983f6996e6f9ec5660a5582a0afb5b64cc4d6d1e2507bf6390c2e3f",
+      "source_git_blob_sha": "b0b32cb48e8f5d7a890aa9ab8a11b92d42e45db0",
+      "source_git_mode": "100644",
+      "bytes": 10513
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/disclaimer.md",
+      "sha256": "9595924132c8faac47543948a4d46d9b7b30e58dac18c1686299458bff241d56",
+      "source_git_blob_sha": "e929c61a5affaf2ed06c652fc620591f0ace97e7",
+      "source_git_mode": "100644",
+      "bytes": 1740
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/quality-checklist.md",
+      "sha256": "92eb0a44eedec3e0c210a88297cfbca1b4266b2eafba1fd6aeb4d82b5844db80",
+      "source_git_blob_sha": "63a29100be31e2333ed3bc260d7f926f5b3ac150",
+      "source_git_mode": "100644",
+      "bytes": 2141
+    },
+    {
+      "source_path": "skills/deep-analysis/assets/report-template.html",
+      "sha256": "1984dbf7a5c07dc35e0bd553082c7fe2ab7dffa4c5eb2e23c942fcd4c98ad7c8",
+      "source_git_blob_sha": "2d7c1962df5f1ce8728d18d6a18a580d223adf1d",
+      "source_git_mode": "100644",
+      "bytes": 130443
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/bj_cj.yaml",
+      "sha256": "500d8936ab38877a75f1fe6ddba82edd078b1b81afd5f630f760cf101ec28149",
+      "source_git_blob_sha": "7eb46403eaa186234b10e5fac2cd7f0121743385",
+      "source_git_mode": "100644",
+      "bytes": 951
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/buffett.yaml",
+      "sha256": "41f365ff3a667042a918538fac7fe7a2553ed98e00eca0c61cc1ed91015489f0",
+      "source_git_blob_sha": "5b589d9ec04894384bbb31ae98dfefda33117003",
+      "source_git_mode": "100644",
+      "bytes": 2183
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/chen_xq.yaml",
+      "sha256": "a49705455ff0f6b33f12e74f96c25bfa589c56cd7f9d0ab8ad33da0feacc2fd6",
+      "source_git_blob_sha": "87812c80cad441a7d2161dd65fa1902fe5bc5661",
+      "source_git_mode": "100644",
+      "bytes": 952
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/chengdu.yaml",
+      "sha256": "5953bb5969bc94583a639c7342ed94ca3d8c5bf5212b526eacace01eee946d1b",
+      "source_git_blob_sha": "5ba3359627591487e3cc495532d2b34b9bff3f01",
+      "source_git_mode": "100644",
+      "bytes": 952
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/dalio.yaml",
+      "sha256": "da0fa74442f6374c1fead82f16cafb9a097c5919a9da306fc17c307cd02c553a",
+      "source_git_blob_sha": "1bb2c1cab1542e3815bffbbb5483c9174939d497",
+      "source_git_mode": "100644",
+      "bytes": 2049
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/darvas.yaml",
+      "sha256": "95dc152622a31bf0ed7be97675c3ef0abdd4e2774ef18ad7a745c6bc949c6897",
+      "source_git_blob_sha": "0c54c75f7665199400166831f5c70edc2b553522",
+      "source_git_mode": "100644",
+      "bytes": 940
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/dengxiaofeng.yaml",
+      "sha256": "9b5fd3b408096841432304419fba06df7d93b069e5ddcced69991f2cf323f085",
+      "source_git_blob_sha": "12122680ee0255b58eaffe7461acc35938657e59",
+      "source_git_mode": "100644",
+      "bytes": 961
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/druck.yaml",
+      "sha256": "dcdbb81d4a364741a33c7936ea2879415d0ed2ad5a7a8ba19fb4a043f02855e9",
+      "source_git_blob_sha": "9cb172f880ffece5ad7a2b9c914295363857c3ba",
+      "source_git_mode": "100644",
+      "bytes": 943
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/duan.yaml",
+      "sha256": "40c6ebabf9784031fc54d9697c13d0d4c1d5ef4129d525ef070bece67471ce4c",
+      "source_git_blob_sha": "16cf4a1e2df0abaaf8bc8c9bf0a508b280e82084",
+      "source_git_mode": "100644",
+      "bytes": 2128
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/fang_xx.yaml",
+      "sha256": "d297aaafec458c9002fb3b5bfa9e0e9107bf8e296b3ab1604bbc289e2596bd6e",
+      "source_git_blob_sha": "deba78484826d4f1cf05b90a509543f94ff4eb81",
+      "source_git_mode": "100644",
+      "bytes": 952
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/fengliu.yaml",
+      "sha256": "e28fbcec509cf0226c93755ab105845224f4f308ecb46862306839f051d5254e",
+      "source_git_blob_sha": "15a884d7da3ca9bec1ea3053c612a395dfe44d54",
+      "source_git_mode": "100644",
+      "bytes": 948
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/fisher.yaml",
+      "sha256": "6bb2cebdb084f0ca639bbfb85a917b5011d44798db9f77810380c44204462138",
+      "source_git_blob_sha": "a760798a03d184723de738393b83f27387e42d1a",
+      "source_git_mode": "100644",
+      "bytes": 2529
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/fs_wyj.yaml",
+      "sha256": "c6ca3fe5bfae885ca9741a8e1297565a191de3dbd3378a085223a1aa834202e0",
+      "source_git_blob_sha": "39bf940ba100063882a831d9926a893d38323dab",
+      "source_git_mode": "100644",
+      "bytes": 956
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/gann.yaml",
+      "sha256": "be4d19f92bd61eaf2b8f47b89b2b5e25a7aeba75a53afc7c1f004e0860ba7481",
+      "source_git_blob_sha": "02fa28d6c47f614da470091f7a5b5dd950cf2602",
+      "source_git_mode": "100644",
+      "bytes": 933
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/graham.yaml",
+      "sha256": "2484303e02c71f0788a1bb33317d9596dbfbbd63276088d25a74dee8c22ec843",
+      "source_git_blob_sha": "643702cd48ea91a080496f8bfe055e79a8e70561",
+      "source_git_mode": "100644",
+      "bytes": 2264
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/gu_bl.yaml",
+      "sha256": "f389a377b3e7bb3de0cc08b44b7e5c92306ae53595d7521d2d1d88387c7b77d6",
+      "source_git_blob_sha": "79b853e903ff2b2f72c9cf646e14f245d826c094",
+      "source_git_mode": "100644",
+      "bytes": 948
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/hu_jl.yaml",
+      "sha256": "a86526968bec0d433c080d9440a716c26384dfcd5b1cb55afa19adcd2856b945",
+      "source_git_blob_sha": "a375ccebb965f2dbaa28444880824483af8c6db0",
+      "source_git_mode": "100644",
+      "bytes": 948
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/jiao_yy.yaml",
+      "sha256": "f9a294457519eb9eaad3694bc89d4b12adfa1b844b1a692c164a6ce037f1f21a",
+      "source_git_blob_sha": "f3ca3a42d06d370d366bcd336972e8c474034a8d",
+      "source_git_mode": "100644",
+      "bytes": 952
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/klarman.yaml",
+      "sha256": "88e678e95125ebba3c6be8a62f6816cfbeb67eac827e7be33cf5c9bcb88e2332",
+      "source_git_blob_sha": "1daad953cdcd49b8e96e3780c5c9a1d9529f546b",
+      "source_git_mode": "100644",
+      "bytes": 953
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/lasa.yaml",
+      "sha256": "fa36fe7d979e1e11f4cd6f1aff9055942aa8703312d7af7e69b82227d68e0e31",
+      "source_git_blob_sha": "1a4e10c18ceeca8a02127b7d6691c2d518fe2389",
+      "source_git_mode": "100644",
+      "bytes": 949
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/liu_sh.yaml",
+      "sha256": "769466714c4df24a85cb515f8b405744a57600e51dc6f9c3b6ee45278549dab1",
+      "source_git_blob_sha": "9ac2b6b54afc6b11e6b621b4b4b2f35b0012d20f",
+      "source_git_mode": "100644",
+      "bytes": 950
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/liuyi_zl.yaml",
+      "sha256": "b162d90504f633f8e6c73e36f9ed141154bae694fb6cd6799238aa7ae43dd1d8",
+      "source_git_blob_sha": "973af68fef8253ece75016993a1898b7cc4f63f4",
+      "source_git_mode": "100644",
+      "bytes": 957
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/livermore.yaml",
+      "sha256": "19e7083381ac218807e7e3d9e70d4fe0a3ec47e08c471bd3989526afbcb80a8e",
+      "source_git_blob_sha": "9dc77d6bacd76e8e3fd9840715eefcb2372e0693",
+      "source_git_mode": "100644",
+      "bytes": 949
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/lynch.yaml",
+      "sha256": "264176fca4ff01325d8e8a4038e2c984db0677e81e661deb18c7e9830923f5bc",
+      "source_git_blob_sha": "d2c201603527b41e90a45a15a0d52adc02678c22",
+      "source_git_mode": "100644",
+      "bytes": 2542
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/mao_lb.yaml",
+      "sha256": "af8b9992813dee9bca3fa86e8f76eea93f5e0f933dda2681c308b1e52d3b7693",
+      "source_git_blob_sha": "da76fa39d9b2d3be7eb934672ead7ea6daafd0fd",
+      "source_git_mode": "100644",
+      "bytes": 950
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/marks.yaml",
+      "sha256": "0df5e887a1f2895630e738a25f1340820181bad50e1dfd7136a4b0fe659d1a6f",
+      "source_git_blob_sha": "d3581b1a92b4531fde8bcf0efb1a9e8e28a261cd",
+      "source_git_mode": "100644",
+      "bytes": 948
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/minervini.yaml",
+      "sha256": "670492389209d2e0cf4612866a64b85f9c69ac8d9ec2ce604e5b404aab33c81c",
+      "source_git_blob_sha": "8397cb3801fb851e7f8273a71b4ac83243b318a8",
+      "source_git_mode": "100644",
+      "bytes": 952
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/munger.yaml",
+      "sha256": "6496f2f25a749416992c166e1b8a3517f9a3c0709839b2c53b3beea5707b028b",
+      "source_git_blob_sha": "b56d5e04c34de1779ed85ef8a5a1bea380977c02",
+      "source_git_mode": "100644",
+      "bytes": 2318
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/ningbo_st.yaml",
+      "sha256": "7111d2ae4182125da7c8b0510bf458a52ecf756fff4fbc450835c8313b2389da",
+      "source_git_blob_sha": "0e2e534967e86ef322b56ca5673fb2e3f8c00efc",
+      "source_git_mode": "100644",
+      "bytes": 962
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/oneill.yaml",
+      "sha256": "a6d6b7186a3144262a6a5e82a3a001826e20432c1c6b43897615ba0d9182472d",
+      "source_git_blob_sha": "487d856150c366271bbe0e52557ef31ddb0274e6",
+      "source_git_mode": "100644",
+      "bytes": 943
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/robertson.yaml",
+      "sha256": "4ed0ff91a8aefe8e774523215d29a242560922cd6c0f5bfc27ee9b61c0d62f5c",
+      "source_git_blob_sha": "4a7d50039a1e28c39a2b39bb188dbd2e8f86b7a0",
+      "source_git_mode": "100644",
+      "bytes": 945
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/shaw.yaml",
+      "sha256": "444454035837f6f6e3af7adb00b7b263152ef5d9f0bdaf81699a82cdd95f4333",
+      "source_git_blob_sha": "f9d9e9b9a2c91f31ebd4d7b88af20a7cc5e24046",
+      "source_git_mode": "100644",
+      "bytes": 936
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/simons.yaml",
+      "sha256": "2be115613af32519b9f613b68b06fec390104fb74a827881724432ecefa5d210",
+      "source_git_blob_sha": "1e99e8ef525052624764e2418257b8bbf83575f2",
+      "source_git_mode": "100644",
+      "bytes": 938
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/soros.yaml",
+      "sha256": "0d0120a5216a18526fe1bb7bb82ff175483188480b0b7ee60553ea577420e373",
+      "source_git_blob_sha": "09decaaf87e823d6c8464beae53288522fe0d3c8",
+      "source_git_mode": "100644",
+      "bytes": 2348
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/sun_ge.yaml",
+      "sha256": "f1241b8118d15e872f5be85fd3c02581cbbb645437905749720e412f1e2c1528",
+      "source_git_blob_sha": "58e6745efee44bea993f702d4fada2525c0f26d7",
+      "source_git_mode": "100644",
+      "bytes": 947
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/sunan.yaml",
+      "sha256": "04553b62fa7845f9be5634be89cb8827f2b89064f882d7d22be776ce6fb78408",
+      "source_git_blob_sha": "62ff6c18bd1030368fb4a9b7bd2f250409c6ccd6",
+      "source_git_mode": "100644",
+      "bytes": 948
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/templeton.yaml",
+      "sha256": "4b83bb6a701a8d28ff460a4b7eae64cb6a84df9d888ebc9217dd22b2bffef876",
+      "source_git_blob_sha": "320dfe7828ad55405517e16aee4896a398e4fecd",
+      "source_git_mode": "100644",
+      "bytes": 957
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/thiel.yaml",
+      "sha256": "ba0f1bc4ff00045fd8c7b24818c4b73cdbd26b36b38b7b3187d0a2c127168790",
+      "source_git_blob_sha": "6b98c04ce4137db7c44dac52f3baad58474abf05",
+      "source_git_mode": "100644",
+      "bytes": 946
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/thorp.yaml",
+      "sha256": "ff1e49489a99098e7348f6e2d06c49d2c918e3794214e8da2a2e90c2c7cdf791",
+      "source_git_blob_sha": "737e3ab2798078cd2b92d0ee59fe2c723737f6a6",
+      "source_git_mode": "100644",
+      "bytes": 933
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/wang_zr.yaml",
+      "sha256": "c72ec656fcbaea651bb7dc373d4a9a52fb34eed205be9bd407da2df5d9681227",
+      "source_git_blob_sha": "16fe227cbba4d01a0ba146383afc91145476d4e4",
+      "source_git_mode": "100644",
+      "bytes": 952
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/wood.yaml",
+      "sha256": "c13a9a8fd6fd57a66452a56fb39d90527ccbfc529cce327965e99f512997c1c9",
+      "source_git_blob_sha": "3b06b60a551d26e1d4ed64a2f92cd79e7cb107a5",
+      "source_git_mode": "100644",
+      "bytes": 2542
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/xiao_ey.yaml",
+      "sha256": "f4c850f3ab6730e3fbfb09e28b63bf0f6ee78f1a1220bc254934d28c0f7275c4",
+      "source_git_blob_sha": "0c8cfb4f390605d7604deaee80132d4a66d0894d",
+      "source_git_mode": "100644",
+      "bytes": 952
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/xiao_xian.yaml",
+      "sha256": "142ee264787549c6a163324cca26d80c74ea0148bb7eb3818c03720d5906a4c6",
+      "source_git_blob_sha": "96cca5b3da338eb1300a2622f619c07822c30d20",
+      "source_git_mode": "100644",
+      "bytes": 956
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/xiezhiyu.yaml",
+      "sha256": "02cfe23561d8b0e65e00de87da7a1f38c6c1d0a30a55f349ddb592b099956083",
+      "source_git_blob_sha": "06cd551f5154e1ec138dbf5c9294c8d8e3845ba9",
+      "source_git_mode": "100644",
+      "bytes": 953
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/xin_dd.yaml",
+      "sha256": "59cea5258323861d290c7512ea12b8d59fe1f5654939b8f2f8f8b1db0c25b7aa",
+      "source_git_blob_sha": "8de55b8c6a0c040cfd8383fa0bba44cd871190f6",
+      "source_git_mode": "100644",
+      "bytes": 950
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/yangjia.yaml",
+      "sha256": "845845dff89726c806f8f500a29d56bcca81d7a065dadf1d467360dfe0bbd582",
+      "source_git_blob_sha": "6c29fc1cb39f04388effcce164c52f7a74215908",
+      "source_git_mode": "100644",
+      "bytes": 955
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/zhang_mz.yaml",
+      "sha256": "d307b9f026c36551be3d6c8ade452228e60b854c79e6294d9fa377a613877b13",
+      "source_git_blob_sha": "1da781480611c09b5850884234612d05640c2057",
+      "source_git_mode": "100644",
+      "bytes": 2431
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/zhangkun.yaml",
+      "sha256": "a18e0decffc4276216312a7e8f4896279b33d308fadaaf13a7e04ed99fccf086",
+      "source_git_blob_sha": "39e5fc3b23f0aef44d682cd0d4c7cb1197bda345",
+      "source_git_mode": "100644",
+      "bytes": 2183
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/zhao_lg.yaml",
+      "sha256": "0f552af055c69ea1365f9b6b911000b5c83c67afbc9d4edc99db6339106ae9a1",
+      "source_git_blob_sha": "cad36c847613acd75c8d704b87f47f7a7f037686",
+      "source_git_mode": "100644",
+      "bytes": 2541
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/zhushaoxing.yaml",
+      "sha256": "ffd74c164965d747554712b431f2a8a8cbda5e9dfbde50642245428bd71a0669",
+      "source_git_blob_sha": "02ceec79e309219c8ab2858ea532351711fa0afe",
+      "source_git_mode": "100644",
+      "bytes": 959
+    },
+    {
+      "source_path": "skills/deep-analysis/personas/zuoshou.yaml",
+      "sha256": "2e396fc3fd9abb4fb14b87fcaf42a81f2fa2c75e3768dee922cfbc119e970d28",
+      "source_git_blob_sha": "949ab3290c7d2ec202c10c17c405b80e94ec4b33",
+      "source_git_mode": "100644",
+      "bytes": 955
+    },
+    {
+      "source_path": "skills/deep-analysis/references/data-sources.md",
+      "sha256": "d724a1c530300ecd325c61e7d450bf1711ae5d299196d6e23c87a43c142587a6",
+      "source_git_blob_sha": "68ec12b5f3232d6e018c36605ab415040d01e0c3",
+      "source_git_mode": "100644",
+      "bytes": 17336
+    },
+    {
+      "source_path": "skills/deep-analysis/references/fin-methods/README.md",
+      "sha256": "fcd443f476d162ebd31c674da3edb6f01a45c13aed6a69a33146c632ca99c4a3",
+      "source_git_blob_sha": "c9834dc35ffc6f134d4f79305b0523afda8f617e",
+      "source_git_mode": "100644",
+      "bytes": 5664
+    },
+    {
+      "source_path": "skills/deep-analysis/references/fin-methods/ai-readiness.md",
+      "sha256": "fffad0286f63385e5bed9a7aeb393d2099dc7fb710ef1aecb7521b0e3feebcf7",
+      "source_git_blob_sha": "b638a41af1e5cf522a0038bf8eb417c9d2f86a70",
+      "source_git_mode": "100644",
+      "bytes": 5857
+    },
+    {
+      "source_path": "skills/deep-analysis/references/fin-methods/earnings-preview.md",
+      "sha256": "ace56b4557b926c965b0b2871064f332ebda7fff76f89b15b67a896434f6429d",
+      "source_git_blob_sha": "c1b7cb7c7969a23a725edc0dba3be64962175729",
+      "source_git_mode": "100644",
+      "bytes": 5238
+    },
+    {
+      "source_path": "skills/deep-analysis/references/fin-methods/model-update.md",
+      "sha256": "dbc559bde6e3ed0a669432d76113bfddbb9e1435ff81d1fd00515d68e1d31832",
+      "source_git_blob_sha": "c8bc7f2a741f69b0582ff7868be49dc7e0bdd343",
+      "source_git_mode": "100644",
+      "bytes": 5125
+    },
+    {
+      "source_path": "skills/deep-analysis/references/fin-methods/rebalance.md",
+      "sha256": "0ac38c21edf20848234dd431b865ef2d68e7fc5952a3260e469dfcfdecdcbc99",
+      "source_git_blob_sha": "983de72471794c46bfe91f6003490eae0f064785",
+      "source_git_mode": "100644",
+      "bytes": 4827
+    },
+    {
+      "source_path": "skills/deep-analysis/references/fin-methods/returns-attribution.md",
+      "sha256": "5edb1e45156b66c42621fd3b660509ea0616e4102f3e30026c22d4c7fd002145",
+      "source_git_blob_sha": "682aaff115f65520cbb5aa5f5d6f0bf9bd1c9d01",
+      "source_git_mode": "100644",
+      "bytes": 4766
+    },
+    {
+      "source_path": "skills/deep-analysis/references/fin-methods/serenity-bottleneck.md",
+      "sha256": "dffbda4d7b6a6b455b39647d5df054dc81ab30b26b430e2f00a7a9a83db108ad",
+      "source_git_blob_sha": "3a57cc5a7f71f3dc174629797c81f0bd059d2e15",
+      "source_git_mode": "100644",
+      "bytes": 8070
+    },
+    {
+      "source_path": "skills/deep-analysis/references/task1.5-institutional-modeling.md",
+      "sha256": "05ebf56c315198018666ad3050b66073f204f8a9b55a61ce99118693275baa97",
+      "source_git_blob_sha": "2a467e2051009d3dc0749f484c9e6bdcccc8f87d",
+      "source_git_mode": "100644",
+      "bytes": 4789
+    },
+    {
+      "source_path": "skills/deep-analysis/references/task2-dimension-scoring.md",
+      "sha256": "fe4996f997b4516a70bf118900577289746a7bc91e5ed45e5b0fbaa4678be1b9",
+      "source_git_blob_sha": "e314ebbe15899bd10c2c282e5c3f10a17cac901b",
+      "source_git_mode": "100644",
+      "bytes": 4668
+    },
+    {
+      "source_path": "skills/deep-analysis/references/task2.5-qualitative-deep-dive.md",
+      "sha256": "d21c08e2f82a6161dc63ba8aa0f7ea4980544d765c3228ac4c1c0bb8c428dfbd",
+      "source_git_blob_sha": "9d220e21879ce1d726a7e626b2d558ec101e3596",
+      "source_git_mode": "100644",
+      "bytes": 22258
+    },
+    {
+      "source_path": "skills/deep-analysis/references/task3-agent-evaluation.md",
+      "sha256": "7ce4c3dc0f7158881d03c98c6d92137cf08ea5b0280c094648d93d55019c40cc",
+      "source_git_blob_sha": "36403b5f281daf22a31b03d97eef91ac94ff6efc",
+      "source_git_mode": "100644",
+      "bytes": 7730
+    },
+    {
+      "source_path": "skills/deep-analysis/references/task3-investor-panel.md",
+      "sha256": "97488a2afbebc452ac5158cb2a6a7b8f6f4b3abb2160d8bc22c0527aa6c0f2cb",
+      "source_git_blob_sha": "6215e5bc02e18620f634d18ffd0834461ff6aa87",
+      "source_git_mode": "100644",
+      "bytes": 3579
+    },
+    {
+      "source_path": "skills/deep-analysis/references/task4-synthesis.md",
+      "sha256": "4a130de1095386d015f2b5b115c876ea9781825c7e3477fc8724fb7c35ad6e92",
+      "source_git_blob_sha": "caa65ae0b750b46e3c544f829ae3fdfcfcc55bbf",
+      "source_git_mode": "100644",
+      "bytes": 8082
+    },
+    {
+      "source_path": "skills/deep-analysis/references/task5-report-assembly.md",
+      "sha256": "0c48a5dc3c0e306ada0de0587fd3c27b64a3e777d1b6abdbc5511802d5a12efb",
+      "source_git_blob_sha": "115c5d095c3583c263535ec9ff317fa0ac5b8de3",
+      "source_git_mode": "100644",
+      "bytes": 5086
+    },
+    {
+      "source_path": "skills/deep-analysis/requirements.txt",
+      "sha256": "a909451caee9b194e320ad6d7b0465cf926e473d5e48c189d6870f717014cbe4",
+      "source_git_blob_sha": "fc3cc86771aff22d4dd3afbd9baf15b93e30ded3",
+      "source_git_mode": "100644",
+      "bytes": 736
+    },
+    {
+      "source_path": "skills/deep-analysis/run.py",
+      "sha256": "4c690d24e3aac7a1a307ccb7ab89d5ccd61eb97e7cfe5de6c957835e72aadb5f",
+      "source_git_blob_sha": "dd9070dda5593218e9b9b0b7156eda2c2f6569be",
+      "source_git_mode": "100644",
+      "bytes": 24774
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/assemble_report.py",
+      "sha256": "8c084f4fcf2186d491b224a4b163f6742714c5394dc345ccb98225701e8168de",
+      "source_git_blob_sha": "68d61c6d22b6033d9ca16a2bb4123ee8679d9062",
+      "source_git_mode": "100644",
+      "bytes": 31268
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/compute_deep_methods.py",
+      "sha256": "7319f5611654f4d4f023407b99b8561326ede685f8f54f740ca3de27f46a2f9f",
+      "source_git_blob_sha": "6b061b6b037a960460cf17f965a4e3c80a14d132",
+      "source_git_mode": "100644",
+      "bytes": 11991
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/compute_friendly.py",
+      "sha256": "a2d1c08b08466c5f8d98c99a3665a3d93bb11a88a6a4e21cf330dbf289f98679",
+      "source_git_blob_sha": "d3d61748d0dae10fdf8959feac7f740bf2aa8482",
+      "source_git_mode": "100644",
+      "bytes": 6454
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/compute_segmental.py",
+      "sha256": "c22ba0d759a5def046317fc6c4cc102e940def26be81e37cd738f2fcc1357b5d",
+      "source_git_blob_sha": "0e63fd33362b52ecafa0e1691cf1d14163d3cc23",
+      "source_git_mode": "100755",
+      "bytes": 3610
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_basic.py",
+      "sha256": "0b29f1958426ae7e8e2efcf053981c2ea1cc8cfc9e8d9321602ecd0d5532fbde",
+      "source_git_blob_sha": "dda5a2949172caf5f833a8cf5935225d4aacde9a",
+      "source_git_mode": "100644",
+      "bytes": 3759
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_capital_flow.py",
+      "sha256": "d92fdac22e1fee2363e27e21984aa98159969eef1b5a8bf5fc9f48546b8ecfbe",
+      "source_git_blob_sha": "78fa734fac0e7bc68fd646bd19ba6a55bc5c4116",
+      "source_git_mode": "100644",
+      "bytes": 11231
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_chain.py",
+      "sha256": "a32ad36c671241efe1977e4132f74570290e5590e32c4ed225bb356ade0d1362",
+      "source_git_blob_sha": "7a4c2e303836522969730d3b5198386f5427e412",
+      "source_git_mode": "100644",
+      "bytes": 6796
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_contests.py",
+      "sha256": "2c9bb22f418ad6c4f32f050bae9cf1532e7453610867e770d027f09f08806bc9",
+      "source_git_blob_sha": "61b73aa52e578bb289155c8914b1cbe79b41afbb",
+      "source_git_mode": "100644",
+      "bytes": 12209
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_events.py",
+      "sha256": "e241f28ec2bdba4ce5a61c2c8caaafed7a488382fd19645b14125d9d9ad3c775",
+      "source_git_blob_sha": "e703e6426d6638bbaa49a5d9403d39ffc9be27af",
+      "source_git_mode": "100644",
+      "bytes": 13700
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_financials.py",
+      "sha256": "6af272cf0e034630da99b70f90ca2d183cdb386131ad75553e453f61983a53ce",
+      "source_git_blob_sha": "6b22def1e84eb2e545398d35dbeb7ca6775bff54",
+      "source_git_mode": "100644",
+      "bytes": 35293
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_fund_holders.py",
+      "sha256": "fe0e7774b4adcd35031dc5ff1ae14a5dd143477dc7258fc6e5364ff06329b750",
+      "source_git_blob_sha": "95ee8a232127b4e71b4a2a077ce4f60cbc15c950",
+      "source_git_mode": "100644",
+      "bytes": 17231
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_futures.py",
+      "sha256": "5a1a346e49c543bc94892cc5f42af54c060ff0c52ec0ba7d5dcd7fcbcdf96f0a",
+      "source_git_blob_sha": "c71168c57aa54963b388765f3d27bd5636ff689b",
+      "source_git_mode": "100644",
+      "bytes": 4701
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_governance.py",
+      "sha256": "7ec0b4711e398874a826842f980171a799fd8305cd13c1ee06546c6794b6ae52",
+      "source_git_blob_sha": "6c92ea56358932df5b7e58e5e89dcbec4e949984",
+      "source_git_mode": "100644",
+      "bytes": 1535
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_industry.py",
+      "sha256": "824ee3830e7f5439e067e8b810c14638b3be70bf2e781f9645c43cdbda3844d9",
+      "source_git_blob_sha": "704063ac50b3c387d9b6f1cb47c3ceeee8c7a4e4",
+      "source_git_mode": "100644",
+      "bytes": 10695
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_kline.py",
+      "sha256": "0afdd31ada56ea56196283626b67b30d197e26d60fc3e16c7f847a2fbb419a89",
+      "source_git_blob_sha": "43a1cc15a2e0e77432a0ce5a0503f56c41ec3558",
+      "source_git_mode": "100644",
+      "bytes": 11159
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_lhb.py",
+      "sha256": "a0671d62a68685e990ea0c7960e9f0c271df69f19ae99b5583b7ab88ccae8a75",
+      "source_git_blob_sha": "155a27a2b361472c2d050ff1d6d9c2f59ef3f7cf",
+      "source_git_mode": "100644",
+      "bytes": 4055
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_macro.py",
+      "sha256": "213ed66a2141d7040c2e5157ab8d763f39d034124b877d3fd65e11eb2e82f55b",
+      "source_git_blob_sha": "44db5ea686bc35923b04769fd851cce91036d101",
+      "source_git_mode": "100644",
+      "bytes": 3168
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_materials.py",
+      "sha256": "b4af590e72f2064e53d0911745f6b4b3abe8c9b2baae3b5d0447f2b166b30a66",
+      "source_git_blob_sha": "1d8f9f1c506548942a6c6b6cb29ea30a29468341",
+      "source_git_mode": "100644",
+      "bytes": 5686
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_moat.py",
+      "sha256": "0d466adca618ee8d34e5c8e18bad597f95a379159652a6b2ef9c76424b919427",
+      "source_git_blob_sha": "d43588e4faae0837df8a33b141b45be21c355488",
+      "source_git_mode": "100644",
+      "bytes": 7393
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_peers.py",
+      "sha256": "ac2e4964df15f569f0ad14573f135262d59819e0b6262ceb118acdeca56bbc81",
+      "source_git_blob_sha": "d9cf4a260376fa423a24fd9b86ed74f11cbd3592",
+      "source_git_mode": "100644",
+      "bytes": 16262
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_policy.py",
+      "sha256": "856898321ffaa57e71cadf22b2ac48aa6bc0e406ae32de2262e516cbc38fec1a",
+      "source_git_blob_sha": "9d98906acb2cab556dc25b8a78f66ff9c84bad91",
+      "source_git_mode": "100644",
+      "bytes": 5021
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_research.py",
+      "sha256": "087526de05e41f66b7e543dbeaa2081773ef5ff2da7f322ea13dbf8afed54aee",
+      "source_git_blob_sha": "8baff485202f33e72a707a341b3702e3050fdbbd",
+      "source_git_mode": "100644",
+      "bytes": 5590
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_sentiment.py",
+      "sha256": "cbc7c163932ee2422485193b23f90ff998ee84990e137d6339ecc35f2eb9db32",
+      "source_git_blob_sha": "3ae16c15148e9f76a3a422e3d853da82bf34c1b4",
+      "source_git_mode": "100644",
+      "bytes": 5667
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_similar_stocks.py",
+      "sha256": "aed4901a67fbacf4423e50f9ac6fe405f33b0994c3704e2654853252c71f6981",
+      "source_git_blob_sha": "72dc473d0014caf718339c2ab2422d2786ea4f18",
+      "source_git_mode": "100644",
+      "bytes": 13253
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_trap_signals.py",
+      "sha256": "1f478d40a0df352b0f05a3b56f46d1c3cb320336938764cc76026217e2a9d43a",
+      "source_git_blob_sha": "729f784a80a47ca8b2adb8183503388000f3c680",
+      "source_git_mode": "100644",
+      "bytes": 4881
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/fetch_valuation.py",
+      "sha256": "c998dcc323f46954653ff9da7ff49e588ebcb093906c7193c3c9c8547017d955",
+      "source_git_blob_sha": "14f660e4ffceb890080fc644dc80363902bb348e",
+      "source_git_mode": "100644",
+      "bytes": 16362
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/gen_pixel_avatars.py",
+      "sha256": "045ad65cab724e7ed63dc6d4af2a49132e88e29c4fceab1273f89f90e9ecbde6",
+      "source_git_blob_sha": "c7222aaaae1455a83e2cb479e0cb5dd701f8bb43",
+      "source_git_mode": "100644",
+      "bytes": 3580
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/inline_assets.py",
+      "sha256": "ceafecc426d14fc0cd76c914afeafcf54882a5d486ae24346edeb10a0dc783c1",
+      "source_git_blob_sha": "c52d296084d30cf68a07b8210b1266cde36dd6ca",
+      "source_git_mode": "100644",
+      "bytes": 2027
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/__init__.py",
+      "sha256": "ead228586a5663c01265ea413571b358058af82e5f8d9993a8e14a18e87a1d2c",
+      "source_git_blob_sha": "7eb339aab0d392c5ba55ed3c5817bf3a6928df5d",
+      "source_git_mode": "100644",
+      "bytes": 484
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/agent_analysis_validator.py",
+      "sha256": "7f77916bb1cb713fc3ca9285417e1241c3edc37dfc24112804fd95dccfa7d8b6",
+      "source_git_blob_sha": "5676a776d1a9575d84f00a6e4f87521935ef716c",
+      "source_git_mode": "100644",
+      "bytes": 11935
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/agent_review.py",
+      "sha256": "5941e17d8b5fbddf62a03039e37ffa8e291c31e1945c23ac661e6e2c70af25f8",
+      "source_git_blob_sha": "f81fb36467576ec6fc32faec10b7f710f99f5620",
+      "source_git_mode": "100644",
+      "bytes": 2898
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/analysis_profile.py",
+      "sha256": "6e355de23dfb8b1adef9d69a7344f0b45eecbd885fe5dca631c7bd3b7f9c0a43",
+      "source_git_blob_sha": "32af399b5888c413dccea2bd2cc126e09d884e66",
+      "source_git_mode": "100644",
+      "bytes": 10942
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/cache.py",
+      "sha256": "a5776e41c10d3b097624a9ee595e99e5ce339ce62fdaa894255dcb3caa52adea",
+      "source_git_blob_sha": "8272973c8c6ebf8614001cf03447f27abb815c26",
+      "source_git_mode": "100644",
+      "bytes": 5692
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/daily_screen/__init__.py",
+      "sha256": "114898a51d8de0f6d15de668ab15f517983250da3fc4913e1bcec90793f6e417",
+      "source_git_blob_sha": "3134211e6d34cfdc2766ec601b45a90896376bf8",
+      "source_git_mode": "100644",
+      "bytes": 106
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/daily_screen/events.py",
+      "sha256": "9b4460f37ac6d6f4d2de9ded248b0b123f4a71dde4469148f53b54e863429f1c",
+      "source_git_blob_sha": "904479ba6d3f4194c5d0dbfde19a66c84d947db7",
+      "source_git_mode": "100644",
+      "bytes": 5182
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/daily_screen/execution.py",
+      "sha256": "25168185045b1d9003285c5cf6ff9a134c5868f64e2c56f248a4c7fc20450cdd",
+      "source_git_blob_sha": "c492c8d7ebb110aa144d94b57d0f747ffd066f6d",
+      "source_git_mode": "100644",
+      "bytes": 3450
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/daily_screen/models.py",
+      "sha256": "434d725b6939bb7aebd47502056642e00b1680829ab1c4f9d073c9213adf128e",
+      "source_git_blob_sha": "f1da0209ca10ec66cffcc6774994390745360d9b",
+      "source_git_mode": "100644",
+      "bytes": 1980
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/daily_screen/personas.py",
+      "sha256": "017a117ce7673e55fb62ead377ec56cd8d9227a2629c885159c066ceca081c86",
+      "source_git_blob_sha": "01bc7a6ed74ec00e5bb241fbe5141cf4f552470a",
+      "source_git_mode": "100644",
+      "bytes": 11047
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/daily_screen/ranker.py",
+      "sha256": "b83cf501d1bc7aeaaf96bb2a09eb754a0a40194736c9ffa4d0bc3bea85e5f8df",
+      "source_git_blob_sha": "57b9da5c567544ceb4056461418e502c3ba91865",
+      "source_git_mode": "100644",
+      "bytes": 6046
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/daily_screen/renderer.py",
+      "sha256": "ee20e5320f3400a4bd4aadae63ee758c4e38424d3e86c6cae37daa198c1db367",
+      "source_git_blob_sha": "c1a2cab952817c927fa20719e4f47a984b29b1af",
+      "source_git_mode": "100644",
+      "bytes": 9409
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/daily_screen/runner.py",
+      "sha256": "bb82cb9f46ea48d3c9c04b3c4c9981b98e83da7c342d8032a20478d07f01ae95",
+      "source_git_blob_sha": "7cac35cf74714d1108f75f4a7866bb6598c62ada",
+      "source_git_mode": "100644",
+      "bytes": 8332
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/daily_screen/sources.py",
+      "sha256": "a70d285bfc97b6c5930353f06b6b4e05397395110639a36b7f5765b584e4d983",
+      "source_git_blob_sha": "a527498d32bd9a054fe81531f0cd752cf34038cb",
+      "source_git_mode": "100644",
+      "bytes": 11223
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/daily_screen/themes.py",
+      "sha256": "0749bb2f755bc45f624f28e50705e2f8a336e80b06e1ccc7f35c0b0951bcc08e",
+      "source_git_blob_sha": "3cd9ec29a3cb69c7b877024a7ecaf96a90c37a47",
+      "source_git_mode": "100644",
+      "bytes": 2201
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/daily_screen/tracker.py",
+      "sha256": "25c28341af184f141dc3ad60c80c13c834bc3e26a52ef4289f987d08e0190324",
+      "source_git_blob_sha": "845d3520275dbbe3cbccb1d0359259a1a602000d",
+      "source_git_mode": "100644",
+      "bytes": 830
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/daily_screen/universe.py",
+      "sha256": "a36f7aa769d6a251038cb20be5a89cb44afb1b7b191ffe0e01fc3fcf3700ddf2",
+      "source_git_blob_sha": "c7f68e0f9163b40b4efe95b9b1bbbbb5943d83ca",
+      "source_git_mode": "100644",
+      "bytes": 4551
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/data_integrity.py",
+      "sha256": "f3a1a17b315516aae19a3d72588c93b29b3e764e1b104711178e0aa02b0440c5",
+      "source_git_blob_sha": "3e9f003dc3160087b5a462a7a3aa79d0df861220",
+      "source_git_mode": "100644",
+      "bytes": 15273
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/data_source_registry.py",
+      "sha256": "d7afd1a3aae1d3baad4cb86abfbbe80b0fd9009d5ccaea92ef6d9b522d368116",
+      "source_git_blob_sha": "bc79da9105383c54e0b16eecb7824d14dfdc7b29",
+      "source_git_mode": "100644",
+      "bytes": 27462
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/data_sources.py",
+      "sha256": "aa6dc4414eb19f92fb06c38c2f3150cf94444ee70f82c569fc6412b96999382d",
+      "source_git_blob_sha": "7699547a0fa9e7ada4e71214560ac5a9fcc7f6c1",
+      "source_git_mode": "100644",
+      "bytes": 71176
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/deep_analysis_methods.py",
+      "sha256": "a1e33178f5bba2dc3d35acef22c26178d03ca87ba785648eac98bc073ea49121",
+      "source_git_blob_sha": "c442df49cf4592cceec7d33299b30f15daf52f2d",
+      "source_git_mode": "100644",
+      "bytes": 27371
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/event_integrity.py",
+      "sha256": "16c4967383438127aa8d9461447ff8c7c0c0b9dc0fbd976e5acc7f1e2c970411",
+      "source_git_blob_sha": "caee3acc39e965f738d1d76c17ace9fd8809ccb1",
+      "source_git_mode": "100644",
+      "bytes": 2821
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/feature_evidence.py",
+      "sha256": "a0677afde91bd345a9b531098d3fefb73cb7917504494853fcb96447663e36e5",
+      "source_git_blob_sha": "119cf522ffbdbc0c7b7ae94a5ac2371e8d1d282b",
+      "source_git_mode": "100644",
+      "bytes": 13168
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/fin_models.py",
+      "sha256": "e2f46ca1c6a6d2415ecd317456d5e00a5bc7203da9cb198955a19ddb1651afe1",
+      "source_git_blob_sha": "308605de825096f54b6bbab0be4f49af11433958",
+      "source_git_mode": "100644",
+      "bytes": 27081
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/fund_holdings_runner.py",
+      "sha256": "64dbbb6795bdff79f7c0966bbbe196e2ad3b63f5dde516ab02f09515d561fa11",
+      "source_git_blob_sha": "4c970c7242fb72bc0ffbfc8ca61b5ad3fa275b3d",
+      "source_git_mode": "100644",
+      "bytes": 10082
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/global_peers.py",
+      "sha256": "6a5252aa6be2c684c69d57b33d7b8264bca30c24d7024992e3545279c166fc4b",
+      "source_git_blob_sha": "41f0cc20eed87c1192ac8fba5b2f8f561d62504f",
+      "source_git_mode": "100644",
+      "bytes": 24091
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/hk_data_sources.py",
+      "sha256": "ddd57d25213559a18f75744d3689a1c9701d42df94aa20bcef5adf93783c4f74",
+      "source_git_blob_sha": "ba8aa5b8a8890b7619ba8a2e18a5fa9f6f86a81f",
+      "source_git_mode": "100644",
+      "bytes": 13066
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/hottrend.py",
+      "sha256": "163c9946158eed9d86fec0e4600602809615263ca24c6d026f63eb6693562fc6",
+      "source_git_blob_sha": "6e6da730e1b8dc90883a0c4cb59509ea8f702f1f",
+      "source_git_mode": "100644",
+      "bytes": 14368
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/i18n.py",
+      "sha256": "18d867848ab24546a000499d8632e23a5bf49cb18ab0ab02e9936aecf678f211",
+      "source_git_blob_sha": "69a22d5acde04a71f97161671f8d0387acf5a554",
+      "source_git_mode": "100644",
+      "bytes": 1535
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/industry_mapping.py",
+      "sha256": "2e897aa5d3732b3d1c6bfdf9c4c8bf34cb39e800d3ce77f5f1f9f118b9afbef4",
+      "source_git_blob_sha": "f002eb248e2ce77e03fde63238ecf63cdf53db3d",
+      "source_git_mode": "100644",
+      "bytes": 14624
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/investor_criteria.py",
+      "sha256": "9ee4f4c2f14c5fb63289a02c01be58ac9944c5a4c139fc9a7539de10f8dda64f",
+      "source_git_blob_sha": "db5c0a4f422ae5cd7812de464f5095afbd1c6267",
+      "source_git_mode": "100644",
+      "bytes": 65581
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/investor_db.py",
+      "sha256": "3021af8ef6dcc46722c3527be59a14c28805b0a4409d5bdb5ed8934460bd25d5",
+      "source_git_blob_sha": "94c66a123c12eb8a58927e493df7bd7943d65027",
+      "source_git_mode": "100644",
+      "bytes": 16440
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/investor_evaluator.py",
+      "sha256": "9cf860b720f4b51b991f32d9f11a153e93e8a7e030893172563df094d194e48c",
+      "source_git_blob_sha": "1c039482ee64a6cb18a1785534e449e2f92b4a39",
+      "source_git_mode": "100644",
+      "bytes": 21008
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/investor_knowledge.py",
+      "sha256": "2ef49999d6e13e0ad4c876f472d48e1900a5e3377b263c413d691b2d5e98dd49",
+      "source_git_blob_sha": "6c353671e921ef8c7837af597cbc2b368c16c9eb",
+      "source_git_mode": "100644",
+      "bytes": 15583
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/investor_personas.py",
+      "sha256": "1b8760b30a0df94096293793a26ea634ea10be14833b50450aa780e3aa46bb6e",
+      "source_git_blob_sha": "369a394ed538e9d74fe34099c7ab39fda2b00e8d",
+      "source_git_mode": "100644",
+      "bytes": 40277
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/investor_profile.py",
+      "sha256": "899fdb64d4ddf1b69ef4bc796f86c227225997616dff7ef9d8382b2b4864f8a7",
+      "source_git_blob_sha": "04daa85af3e7f44522f6ce9399e378efad170bb6",
+      "source_git_mode": "100644",
+      "bytes": 16809
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/junk_filter.py",
+      "sha256": "4f086e22de9d50817a9f6825879f18d32c645e79e1df5d7941d910d37d9713a4",
+      "source_git_blob_sha": "65438cdc5737ffcd257b5445fd970dc06db7f1ab",
+      "source_git_mode": "100644",
+      "bytes": 1295
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/lhb_evidence.py",
+      "sha256": "957155a660e3d0443e9498a1126f7d3d26aca4a20a5269924e324d8784417f0d",
+      "source_git_blob_sha": "b765cde01df71bcd1ae27afbd8e17b2e6d9cb422",
+      "source_git_mode": "100644",
+      "bytes": 2539
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/market_router.py",
+      "sha256": "a826e126fceafd3e3eade92998cc958f5f124aa032dbe2ad27ca525a8acd69eb",
+      "source_git_blob_sha": "6a3a1801d6193252d78a1dd02fca2b80be871e87",
+      "source_git_mode": "100644",
+      "bytes": 11538
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/mx_api.py",
+      "sha256": "f7e0d6bb28b88c8ecfef2353092a8f316c1bea97c57b8dc9314f077fded6685f",
+      "source_git_blob_sha": "8dc0af7af6bc22c61e31074d5621684d708c4d49",
+      "source_git_mode": "100644",
+      "bytes": 8583
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/name_matcher.py",
+      "sha256": "e161905ec384715a5f74642f1866f22cfde0dff3e92422a0857a2fa4cc0fe9d1",
+      "source_git_blob_sha": "3185f40b0eb394c4dce3746ca0f5c2fa6b267f3f",
+      "source_git_mode": "100644",
+      "bytes": 5847
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/net_timeout_guard.py",
+      "sha256": "6f352e3637dce97792b201973f2f772ea68461de902703d1eb42dd18b0ab72a3",
+      "source_git_blob_sha": "b57e06c0f465ee3b8955d3d5b74114220ff6938b",
+      "source_git_mode": "100644",
+      "bytes": 1762
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/network_preflight.py",
+      "sha256": "090fb398fed26f999c6efe137ea1a4544f49a86aeb0eea9c3b4c2ce4659bc212",
+      "source_git_blob_sha": "5d586fb35900690f07f4b0f93d12f77c2aa7d664",
+      "source_git_mode": "100644",
+      "bytes": 17059
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/news_providers.py",
+      "sha256": "0f8f58186d02d09deffcd6f629072895fe0da2781c5e83097d12bd6a6f09b90a",
+      "source_git_blob_sha": "c443aaf8e26b0ba29420b8c86765c03b7e698c72",
+      "source_git_mode": "100644",
+      "bytes": 10133
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/panel_evidence.py",
+      "sha256": "607374358efecb30e27bc006eb2a920675a045e16c68ad82c8b5726a65471a0d",
+      "source_git_blob_sha": "6a2022b4a856c8919e6bc198369652d819ea4598",
+      "source_git_mode": "100644",
+      "bytes": 5434
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/panel_status.py",
+      "sha256": "07b4e8bd53176ef779844491b47a700d6576b79947b6c92916861366b80f7620",
+      "source_git_blob_sha": "02b5bdcf225c711c7ac904dc7c84b009d1ff7b36",
+      "source_git_mode": "100644",
+      "bytes": 816
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/personas.py",
+      "sha256": "acaadc0cfdf86c44262382f6266ac932c52ac62f349571d2199e84a502265ff5",
+      "source_git_blob_sha": "0bacf34952863eb2deb9abad324d804ec550a015",
+      "source_git_mode": "100644",
+      "bytes": 10078
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/MIGRATION.md",
+      "sha256": "de8c53895b03afd5dead9447aeb44f5f4f33b4f6cf30598efdd45af507b1c3cf",
+      "source_git_blob_sha": "3a79cb1a8b0f505163185bba4869ac5dc2bc60b1",
+      "source_git_mode": "100644",
+      "bytes": 14637
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/__init__.py",
+      "sha256": "877b25f45168120b096200fe239ea2fa9d898dd7db1811458568d9d405e3e664",
+      "source_git_blob_sha": "8dd2e8c836e79363c9e0882e22f299ee4e5cea90",
+      "source_git_mode": "100644",
+      "bytes": 1164
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/base_fetcher.py",
+      "sha256": "3b8a2dc7957fa1a886d327d26d761bee35ad9714f017395c285fa7ccd61e9efe",
+      "source_git_blob_sha": "959d67937c482d0dbaa09191e660887e4bb7a9af",
+      "source_git_mode": "100644",
+      "bytes": 4260
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/collect.py",
+      "sha256": "49509228842c587749c0555008d4688e63d48ca14bd96d127836323282bb0fbe",
+      "source_git_blob_sha": "e6b856a9a652679733dce4dc25544815c0b30af7",
+      "source_git_mode": "100644",
+      "bytes": 15395
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/compare.py",
+      "sha256": "fd797cd5ad4199068f94ecd1b6dd156920033a25601dd37ed4514fe0097dcb10",
+      "source_git_blob_sha": "1615b1c672021a168809613e13cdc889064443b0",
+      "source_git_mode": "100644",
+      "bytes": 6289
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/fetchers/__init__.py",
+      "sha256": "dac762ddee8a82a437525eb1bcf150a57ed5bd1052a3ba516483600199ae58c3",
+      "source_git_blob_sha": "6d938bfa73da20808524a3c93b8020c33c35bf5f",
+      "source_git_mode": "100644",
+      "bytes": 765
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/fetchers/registry.py",
+      "sha256": "93f44f4e2e7451a352a56fd687ea501dcd34ea826a66b9e78df54eae574632c4",
+      "source_git_blob_sha": "c937056b21df377b079a02a063b1c40f7308e785",
+      "source_git_mode": "100644",
+      "bytes": 11780
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/preflight_helpers.py",
+      "sha256": "10058e6b1c551d8b207ec04a2ea6759636d343549c256488295984dcc5437656",
+      "source_git_blob_sha": "f1701c60a435c94db692fbdec97c03c75c58f82c",
+      "source_git_mode": "100644",
+      "bytes": 10933
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/process_runner.py",
+      "sha256": "a455ca883ac907be29b0845792311ae2006a01fc1f77a0051c05e8052e76adc7",
+      "source_git_blob_sha": "a3b67e2076d3c3cb6a9a0398f525f919979aa5aa",
+      "source_git_mode": "100644",
+      "bytes": 5575
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/base.py",
+      "sha256": "8f78081d18f673ddd3cc4d911881efe3d30a6e0e27ace4760f0d0f2caaf02801",
+      "source_git_blob_sha": "4e65314113c7a801e880cc8eae0bfbc2dd911a42",
+      "source_git_mode": "100644",
+      "bytes": 2842
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/basic_header.py",
+      "sha256": "54b12b1ceb1e9cc9740812d476fba507bb9f31b22c94254f3d97116214f7d5bb",
+      "source_git_blob_sha": "3320ce82f54965241a247da645ad7d118fad061a",
+      "source_git_mode": "100644",
+      "bytes": 2197
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/capital_flow.py",
+      "sha256": "7073114b41b1067e43c9b1e587adf83ac3f789d8a1e6c4f22203ed783c477f05",
+      "source_git_blob_sha": "ca1182674e19a56a3f92067d0fe1163e091ae5b6",
+      "source_git_mode": "100644",
+      "bytes": 1890
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/chain.py",
+      "sha256": "541b03c6c9f3ed1dc0e5b392f75f005c38372e3e83ed8963d5a2131955d6b376",
+      "source_git_blob_sha": "59ed1b6f78ee84a1938d05a6338049f444d32ba6",
+      "source_git_mode": "100644",
+      "bytes": 1613
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/contests.py",
+      "sha256": "83233457593c3fbb1cbafed04b526d62fa86a21a70bfac0701b8a06c62200bab",
+      "source_git_blob_sha": "3a8aff86fb2fc86ce3c692bb280cbe8f39526126",
+      "source_git_mode": "100644",
+      "bytes": 1394
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/events.py",
+      "sha256": "a0a840fd6ff18ecd153b250cc40d69804a1684addb5a154fda05ec7b6e98bfaf",
+      "source_git_blob_sha": "567aafe7008a1883dacd48e092c6c6b166c3f105",
+      "source_git_mode": "100644",
+      "bytes": 1883
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/financials.py",
+      "sha256": "45b8cbf82c8b1272d6f2d7d34473d88d329c10e5b259422fb581d53f282c4c58",
+      "source_git_blob_sha": "73645bf75d9238e18bfcf0834b41ef8e6372bfdd",
+      "source_git_mode": "100644",
+      "bytes": 1890
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/fund.py",
+      "sha256": "c5448e4f3ee73498e061cec8fe46fc9a9f7ce90132e8a334e52931f38d189135",
+      "source_git_blob_sha": "27c800d6c8fa2650fafca90998ecfc185ea25f8d",
+      "source_git_mode": "100644",
+      "bytes": 13217
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/futures.py",
+      "sha256": "6fc5e2c9651ea038a348bf145044dd46a0f4b2d2153419fb8341dedd38d994bd",
+      "source_git_blob_sha": "23d3c8da72302cdaf903af4f00385e64961a9b2f",
+      "source_git_mode": "100644",
+      "bytes": 927
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/governance.py",
+      "sha256": "98024024b8842685de9bc3c9d4821a8d2b4aa5e827e5382b858c6b49a7721faf",
+      "source_git_blob_sha": "f26e66b7cc088ada4737c02b668cb8f522833e47",
+      "source_git_mode": "100644",
+      "bytes": 990
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/industry.py",
+      "sha256": "fe2877ee20282f7b615d25f28a7d705bf34452e3c333292dc3881d5d736f57e7",
+      "source_git_blob_sha": "4bdf52e9328ddbca39d86e71b6ba3fff2d853b4f",
+      "source_git_mode": "100644",
+      "bytes": 2082
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/kline.py",
+      "sha256": "750758c3b68b0eb491526ae5901167ec959438954b0c3886940cc86a146372f3",
+      "source_git_blob_sha": "48a32c526013ca3eaf98f90c1bb324984e9315ae",
+      "source_git_mode": "100644",
+      "bytes": 1952
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/lhb.py",
+      "sha256": "2118836d6e0272d14dbc7259a425032573d2ef2fe7ff2a2045570b908f0ca73d",
+      "source_git_blob_sha": "4c9aec79142cae859671da0b02ae4d8598ff4e87",
+      "source_git_mode": "100644",
+      "bytes": 1449
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/macro.py",
+      "sha256": "689982381e386adb8d11b8c8c639dab12d4d872004e167dd3211986aa25289ea",
+      "source_git_blob_sha": "b0c50842aeb4e24cd862e5d1bce4cc4f07e15fa0",
+      "source_git_mode": "100644",
+      "bytes": 972
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/materials.py",
+      "sha256": "58b1d7e303761394858fc74406baffea0a297e30017bcc4e7d724804fe3ae7ab",
+      "source_git_blob_sha": "c1dd747202369001d53b6f9d848a7143a9a9878e",
+      "source_git_mode": "100644",
+      "bytes": 1575
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/moat.py",
+      "sha256": "62b47ee9e7021c414e2e97e594e35074d242a2aa28a19b1ecfdd437872238381",
+      "source_git_blob_sha": "d8d28230c7e1315992cbd2288a88d3c3b4dd1e7c",
+      "source_git_mode": "100644",
+      "bytes": 2327
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/peers.py",
+      "sha256": "f5da76ce1c2e5b7fce7bca9a0a8314cf558ac2638422bef3536651397106197f",
+      "source_git_blob_sha": "40a213151cfa9762f8e4a1c921a0e7c9f64c738e",
+      "source_git_mode": "100644",
+      "bytes": 2215
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/policy.py",
+      "sha256": "4c92b3d3f0e261984d0a7af959050222049374ea4d6d0fdc3e4b273e713564b8",
+      "source_git_blob_sha": "1b8d74be4aa201145207c3a1196026253a7093ba",
+      "source_git_mode": "100644",
+      "bytes": 1194
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/registry.py",
+      "sha256": "d1a60e5254d845fbe86d886f42d38b37725ad144c2c637c947d598affdfc3a45",
+      "source_git_blob_sha": "37f7e5a320bd97f883ce63ce90f45aa7c5342af6",
+      "source_git_mode": "100644",
+      "bytes": 1989
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/research.py",
+      "sha256": "feb7edb9b341c2b192d1887241b8ee4e130a3592def7254e6117df8ea7ff8c82",
+      "source_git_blob_sha": "a4d8540aede872359046fe7f99de1fb51caf7a70",
+      "source_git_mode": "100644",
+      "bytes": 1809
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/sentiment.py",
+      "sha256": "d20b97b7d0191a33e05c0b37cbf644165789acbd405addbd6a13eb3f1424e392",
+      "source_git_blob_sha": "288584c42b4ffa12febf1c2947895e6c16fe5c77",
+      "source_git_mode": "100644",
+      "bytes": 1861
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/trap.py",
+      "sha256": "1e6cc24677f4efb12f7201308fe17d4269845ced78bc7ccb80a4995427032a7b",
+      "source_git_blob_sha": "c64ceeb8a4b6e4c8698e6c58c2f76f75e1675f8d",
+      "source_git_mode": "100644",
+      "bytes": 1830
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/renderer/valuation.py",
+      "sha256": "0f61ff33118f7ef9e11c782f153dfe2bc02e17a919c70d494bcaf221b96baf23",
+      "source_git_blob_sha": "88bc901ff0d99cd312b5c40eebf09f0981616621",
+      "source_git_mode": "100644",
+      "bytes": 1381
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/run.py",
+      "sha256": "290f5ad9031ed97545ffd249f5db93877cefb2ad89b7eb08a147e3c36e4ec764",
+      "source_git_blob_sha": "2c48b6655b28c1243aa78a2dd0e469a7357c6294",
+      "source_git_mode": "100644",
+      "bytes": 5351
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/schema.py",
+      "sha256": "76ba33d1a296004b96824b0af9e2422c2370188e0892878ab148101daa1aeacf",
+      "source_git_blob_sha": "488e1ca51fe48b39462b09e876450c6777fa912c",
+      "source_git_mode": "100644",
+      "bytes": 6058
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/score.py",
+      "sha256": "189a62fa5085be42ee38751f0f8548d5b25b12b62fdeb5ef98db0672d5ba3e55",
+      "source_git_blob_sha": "5d37fac5a1cbdfb9f10aee72bd815f81a4ab7568",
+      "source_git_mode": "100644",
+      "bytes": 6152
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/score_fns.py",
+      "sha256": "98e518570cff0cee9730af940b3305c552173a0e96594596b04a80d7301ebf90",
+      "source_git_blob_sha": "a09563de124895dff4db2e1592fc79a9d91da95b",
+      "source_git_mode": "100644",
+      "bytes": 70312
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/synthesize.py",
+      "sha256": "48f45ec4a92db68320b1d723337aca0a377f3ec1957a13b0751afbe46f9eb6c3",
+      "source_git_blob_sha": "9f4fddcf7ebfb90f6fec91584c87429953cdfe08",
+      "source_git_mode": "100644",
+      "bytes": 708
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/pipeline/validators.py",
+      "sha256": "9af73d8e66434df493fa8f002db7a61236ec11681ae211a8dd5cae493782a81f",
+      "source_git_blob_sha": "12e6745062f8040ec98c33724ece5dfcfc8d7822",
+      "source_git_mode": "100644",
+      "bytes": 4860
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/playwright_fallback.py",
+      "sha256": "440e20d7150767498077b7d80cb7593c13c09a702855f2569b3149f9b0297b04",
+      "source_git_blob_sha": "1e34296c503d9f1938d8d821da18886b32f3d63d",
+      "source_git_mode": "100644",
+      "bytes": 27254
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/portfolio_runner.py",
+      "sha256": "52fefae48396ed355fe3039ba78cbac685ee03f67484a7b1ddb472615055bd2f",
+      "source_git_blob_sha": "f59a0ebda66551388afa6287b6111d74141d287a",
+      "source_git_mode": "100644",
+      "bytes": 17984
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/providers/__init__.py",
+      "sha256": "6a245bb30acfe53e6aab0c32c7064266e067d51228394d251999e78d06d1fa7b",
+      "source_git_blob_sha": "3880f003103705e99f9beb0c51038202529b710a",
+      "source_git_mode": "100644",
+      "bytes": 6182
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/providers/__main__.py",
+      "sha256": "d4509d0088ed07f28f8600b81b72b0a74164b9743a66d24eb044ec38bed5c99c",
+      "source_git_blob_sha": "b1d8001bcd489bd60aa80d1ad296bd44936a0aa1",
+      "source_git_mode": "100644",
+      "bytes": 2640
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/providers/akshare_provider.py",
+      "sha256": "916f25b1d8c2771ec884c487ffabe9075795f3760357a6811597949716a663fd",
+      "source_git_blob_sha": "12c055581b556d42ff33bc782584faacf94622e4",
+      "source_git_mode": "100644",
+      "bytes": 1397
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/providers/baostock_provider.py",
+      "sha256": "79feb1a32e7c9f71a57f21e8839f318e5cb83c21d9ee2dc196e04fd72bbbd219",
+      "source_git_blob_sha": "234c4815577d86eb708d3ed1989caf271a80cd9d",
+      "source_git_mode": "100644",
+      "bytes": 3621
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/providers/direct_http_provider.py",
+      "sha256": "ea3165be8ff2f381bfcb31ededeeca9d80e8852c4c3befeccd6865df6928f6ef",
+      "source_git_blob_sha": "8f8daeb18a22ff382df94bc70969efd931760e34",
+      "source_git_mode": "100644",
+      "bytes": 10931
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/providers/efinance_provider.py",
+      "sha256": "f9834fbee798939afd38260d324e3501ef646b7fc6e4f79d8d092e45e10f8dc0",
+      "source_git_blob_sha": "882268107626b1519886f4d823cf8b36727134e7",
+      "source_git_mode": "100644",
+      "bytes": 3197
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/providers/tushare_provider.py",
+      "sha256": "cb12bb000cffc13757c3f7c1154440e951c540e271912950f6f2ce6888f1747e",
+      "source_git_blob_sha": "0ed5d13e21470d659204fe243080c90ddd07dbb2",
+      "source_git_mode": "100644",
+      "bytes": 6824
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/quant_signal.py",
+      "sha256": "019c5664238511e363cbf4dace17a094010fc31c8cfe535231445142bfb05469",
+      "source_git_blob_sha": "cd956ee84bd369205adc0354f70640eae9fcafa2",
+      "source_git_mode": "100644",
+      "bytes": 15415
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/report/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/report/dim_viz.py",
+      "sha256": "53d803f407e08ba5a51cb9bec98b9dd5bc07f687933ce6a12e441908a5b24136",
+      "source_git_blob_sha": "a2adae31b284cb3a2c40bc8431b9c09a2ccb329e",
+      "source_git_mode": "100644",
+      "bytes": 41126
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/report/global_peers.py",
+      "sha256": "8c45430e8fdf74096aee2275069cdb71e885e52cda53b5602021d2c62880fdd7",
+      "source_git_blob_sha": "cde08794b13d07fa5bc52bf7e1ea1c2b00a70930",
+      "source_git_mode": "100644",
+      "bytes": 8818
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/report/institutional.py",
+      "sha256": "46185fd2abdb7d38b00f60883c07a1f0b6aa992b3f54994207b81a9a1e160036",
+      "source_git_blob_sha": "36ef6fa2196539707dda6a5c21312299deb5737c",
+      "source_git_mode": "100644",
+      "bytes": 37618
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/report/panel_cards.py",
+      "sha256": "aa2c4148138f2c2ff30b772acac9fc7bded99287719086ae2b786b02d1b2818d",
+      "source_git_blob_sha": "4111eae4a655b7f8d6b2714750ef672ef10f0158",
+      "source_git_mode": "100644",
+      "bytes": 8623
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/report/security.py",
+      "sha256": "76c81a81257f691a42f548c3d5d4059323347331a26cc87ba5c58df780da8ecb",
+      "source_git_blob_sha": "23f74577c843e60255901156b57856ff8d9bb2f1",
+      "source_git_mode": "100644",
+      "bytes": 1277
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/report/segmental.py",
+      "sha256": "647c8cd1f178be147ed76acaef832d2764e4c8671a456911d37aaa6ad0fc71c2",
+      "source_git_blob_sha": "ff969514203ed7c6d6109c490a87aea6589b46ad",
+      "source_git_mode": "100644",
+      "bytes": 22835
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/report/special_cards.py",
+      "sha256": "9f5232be67dd0f3ba6f6f25d51c34dd9f38a7a009b13debd471244404abdd3b5",
+      "source_git_blob_sha": "440ca2bbee8b74342fc8ae4211f7fbbf17b1454c",
+      "source_git_mode": "100644",
+      "bytes": 27737
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/report/svg_primitives.py",
+      "sha256": "2b13c6fdc9bfc1a5182a39c74d75d8c14ce1d52c26b7e88ae32975d1b547f93e",
+      "source_git_blob_sha": "d5599cac1ab97b582a56a14f4550c01e634124cd",
+      "source_git_mode": "100644",
+      "bytes": 29508
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/research_workflow.py",
+      "sha256": "e2dd6657ce314d3048ee2b10ad9dc5614418660f35270396d02387d3a74639f3",
+      "source_git_blob_sha": "a71fcae732790cfd681dd642dff685314358dd6b",
+      "source_git_mode": "100644",
+      "bytes": 31743
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/seat_db.py",
+      "sha256": "719aa75bbd0f80c6fa4972e7a50a34ef22117a00faca438018e0cb84029039cb",
+      "source_git_blob_sha": "10f135b9e2bbb2f0244caffe1c34142e5f73e71d",
+      "source_git_mode": "100644",
+      "bytes": 10591
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/segmental_model.py",
+      "sha256": "3b157f39473cf0daf743d8959b9bd1b19c807b961c016a6b4ad4592063265a28",
+      "source_git_blob_sha": "5740ab4c01b4e676e52e0dec5b6a3f12b6959f9c",
+      "source_git_mode": "100644",
+      "bytes": 19599
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/self_review.py",
+      "sha256": "f064ad2fe5e5d45e9ae66e59bf2ea13ee43068c10836414dce04e53394f03262",
+      "source_git_blob_sha": "529dc95bfbf2f7e68138b09a4c9c310ec9468a5c",
+      "source_git_mode": "100644",
+      "bytes": 30646
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/stock_features.py",
+      "sha256": "6cc176f4da833eae10a1c0ed4477a2961f667b96285f17b8a9e0671874c3585c",
+      "source_git_blob_sha": "4f4ad55d348bfd079b9ab3639b24a2b71780af95",
+      "source_git_mode": "100644",
+      "bytes": 37995
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/stock_style.py",
+      "sha256": "792b5735ccb9fc23fbac40b636169ca94b19836c12e37ed6ce8f515900da36fe",
+      "source_git_blob_sha": "848f33d50f01616194f225a48b1edebb65ab765f",
+      "source_git_mode": "100644",
+      "bytes": 15379
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/tier1/__init__.py",
+      "sha256": "faa84eb3fc26a0642d763afb83c9cdae0e2573580e864d09f591cc2957231a08",
+      "source_git_blob_sha": "d85b35f99e7b98ea639d146a935ddcae0fb56b0a",
+      "source_git_mode": "100644",
+      "bytes": 1275
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/tier1/ai_readiness.py",
+      "sha256": "e02aaa7cdf61f2585b599e09ed9a0b588ce10950c31bbd99adb0447d63a17def",
+      "source_git_blob_sha": "01a2926ae7f76607e355de91bcd4f79c49e7e579",
+      "source_git_mode": "100644",
+      "bytes": 12263
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/tier1/earnings_preview.py",
+      "sha256": "fd147d6d5103040ce13ddc81a0873e7d3def50ac91e80f3899677a01f58e72ee",
+      "source_git_blob_sha": "1827df63e706f7068200f4f7581bfecf65cfe15f",
+      "source_git_mode": "100644",
+      "bytes": 18183
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/tier1/model_update.py",
+      "sha256": "00c8d73685d83905ad3f3f39da1f821ade9d3092c5d6edc6c61158ed91119f2d",
+      "source_git_blob_sha": "4a196911114a5ac37a6a86af632d629aabc4874a",
+      "source_git_mode": "100644",
+      "bytes": 22865
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/tier1/rebalance.py",
+      "sha256": "7faeba437fe4e97a69edd0b9df6021c2eb8c7740920f6c5c96885e826d5f2287",
+      "source_git_blob_sha": "b67a7a5fc6cfe2dfec27805ec10efe3302702de7",
+      "source_git_mode": "100644",
+      "bytes": 15227
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/tier1/returns_attrib.py",
+      "sha256": "86eb5b8d8d9e87cc8982f6ed06dae4de7b1f10e0a564266fe2f0fe3aeed0320b",
+      "source_git_blob_sha": "e140c9bb4b0b46746f10ddf033a7bce42e46220e",
+      "source_git_mode": "100644",
+      "bytes": 10363
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/update_check.py",
+      "sha256": "85aa2369f3a3dbf2869d2bd4f56b8b30b05f35aa9a24bae2134b21c38677c3ab",
+      "source_git_blob_sha": "55192788d9c3f35c969511452c07cfdb1998f488",
+      "source_git_mode": "100644",
+      "bytes": 6278
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/valuation_fields.py",
+      "sha256": "07bf474c02b2fd2ce18a927491b0fb7d1d8120eabb24c62de8ab1b7f51b3ef64",
+      "source_git_blob_sha": "ee4c84cc4774a8f316fc16d2b01c200f20548c64",
+      "source_git_mode": "100644",
+      "bytes": 638
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/versus_runner.py",
+      "sha256": "c97606f7644f05a8b944f8c4f12ce8dae30e2f4f09137195d73076627e605601",
+      "source_git_blob_sha": "89691558674cf7f5c564917973ad9b6ff385e744",
+      "source_git_mode": "100644",
+      "bytes": 17889
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/web_search.py",
+      "sha256": "a541c5f93eb251417b3420eab128a63f1f5fc2d4368e40f362079e18f9809289",
+      "source_git_blob_sha": "8c27a0b07286621006e74e560605857c51de7acb",
+      "source_git_mode": "100644",
+      "bytes": 10840
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/lib/xueqiu_browser.py",
+      "sha256": "cbc940e73890683b1446773fa570ba31035e46e193015fde090452ae44913bb9",
+      "source_git_blob_sha": "1d9b2b8062948e2fa2f3ba3a6cdac529cedb0af3",
+      "source_git_mode": "100644",
+      "bytes": 11572
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/preview_with_mock.py",
+      "sha256": "53182d81f7db6e64cec271012c113caff0babf973a05152201af8242a473aa7d",
+      "source_git_blob_sha": "dd0416a0590c468d9955fa19ed6ad4e2f097965e",
+      "source_git_mode": "100644",
+      "bytes": 33048
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/prewarm_cache.py",
+      "sha256": "5ccd6b999d372084d9782af919b1f6ccd66fd3d78a314e57ae61acfcfaf29f0c",
+      "source_git_blob_sha": "52f23fb95917bdc76e6c584897d62cd43904957e",
+      "source_git_mode": "100644",
+      "bytes": 9478
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/render_panel_web.py",
+      "sha256": "28a30886a262513c3eeba8168dd9769b16a1145e769569cf7fc5809768e3bb1c",
+      "source_git_blob_sha": "95e5e6fc4313d436460e76777cc7234ae36e051a",
+      "source_git_mode": "100644",
+      "bytes": 13298
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/render_share_card.py",
+      "sha256": "b635776959cd096d9052fdb1c5deacd3d73214b2e806ff0a010dd2985ce7b352",
+      "source_git_blob_sha": "b99b2da14ef3b72343bb5d9ee33ffea18f1e50dc",
+      "source_git_mode": "100644",
+      "bytes": 2026
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/render_war_report.py",
+      "sha256": "dc332b78af51e5086afc685736b593ccd6be7be3b22db345ccbe1033e41248c1",
+      "source_git_blob_sha": "b603448bb2561fe58a7cad818592e959ad424907",
+      "source_git_mode": "100644",
+      "bytes": 523
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/run_real_test.py",
+      "sha256": "d06fce3ecfdfc9b9d453ba9824804c1bc3cde5640caac755c223e7ad819347a5",
+      "source_git_blob_sha": "14805a70045a94a74f47d6c8c9a56f352176355a",
+      "source_git_mode": "100644",
+      "bytes": 45446
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/screen.py",
+      "sha256": "a9489273436d76b53e1e413b3e761230fdec40a22d8ad9a536e4b18531fa154e",
+      "source_git_blob_sha": "cd095c3cb9f421f3028daf1391b5d3f671492ec7",
+      "source_git_mode": "100644",
+      "bytes": 2127
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/pipeline/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/pipeline/test_all_renderers.py",
+      "sha256": "210d394ee1430cdcd20cee5da72872e32cc3af67fc7bb63662dad807526a3e73",
+      "source_git_blob_sha": "9839f47642f49dd5d93ed93024cce6e8e3830941",
+      "source_git_mode": "100644",
+      "bytes": 5776
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/pipeline/test_base_fetcher.py",
+      "sha256": "e85416ffd5793d9a9620a699f6acf01d245630d13adda05f72914daca3a2f664",
+      "source_git_blob_sha": "ed022f586e39a2caf476b0cdf534a0f4474632e9",
+      "source_git_mode": "100644",
+      "bytes": 3183
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/pipeline/test_collect.py",
+      "sha256": "228cbd1b2ca4af9f0be83225819d72a8c9e5a600aff56c3fe43eb97fcf00e3ae",
+      "source_git_blob_sha": "62f8d2ca9e21a2527a19d07406065dfbab7c87fb",
+      "source_git_mode": "100644",
+      "bytes": 1878
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/pipeline/test_compare.py",
+      "sha256": "11647c76ac30fb4d738d82f40b5352d378995c6efba2f9827acf1e0c53788ee6",
+      "source_git_blob_sha": "89527b78af88880b8178bcc4d72487ac814dae76",
+      "source_git_mode": "100644",
+      "bytes": 3096
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/pipeline/test_fetcher_registry.py",
+      "sha256": "d7ee089fca3f69945eb629d6f7efcf0ef8cb68b7bb075c6bbf99c686818f6c5c",
+      "source_git_blob_sha": "56a64c748bccea9a91796826652c433dff68af99",
+      "source_git_mode": "100644",
+      "bytes": 4603
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/pipeline/test_fund_renderer.py",
+      "sha256": "0a0d0f2028d3d4417f008bd5c9445472676528ce5329ad396fe0f0fdd4aded18",
+      "source_git_blob_sha": "ea654b9262b11c4eef4e38c2f52b267955eb1726",
+      "source_git_mode": "100644",
+      "bytes": 5092
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/pipeline/test_process_runner.py",
+      "sha256": "c83e431c93bccb75f89b9f196aa3820b6debfd328eafed3895a115f9968d8574",
+      "source_git_blob_sha": "dafa0b7dada09d1d5b0464b3660246566ae224ca",
+      "source_git_mode": "100644",
+      "bytes": 1827
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/pipeline/test_renderer_registry.py",
+      "sha256": "b9bd83db35e6208827abba36a0eaef98d34ab6525b3cc9bbeee3f69615778602",
+      "source_git_blob_sha": "2eee0da2ccd4b49aea2d1d6314a6b1ad291fb20a",
+      "source_git_mode": "100644",
+      "bytes": 4119
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/pipeline/test_run_pipeline.py",
+      "sha256": "076c341cf4d3a33933ac676b4d39de9fdd3d287ba29b402af62664de5fa27b00",
+      "source_git_blob_sha": "2c27f59cf9b90e906b5ef286b167f361e0adc6c2",
+      "source_git_mode": "100644",
+      "bytes": 1250
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/pipeline/test_run_py_integration.py",
+      "sha256": "35e8e6c207ee99b05c1906e12199e823fe572b849503b66f72e1377290eb98f8",
+      "source_git_blob_sha": "b1c9263c65dfbc791df0e98461e3ea4ca8f2250e",
+      "source_git_mode": "100644",
+      "bytes": 1538
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/pipeline/test_schema.py",
+      "sha256": "e559ad1cbbde33cc832f22af474469fa28cf5744e42055d6aabe1342c13b9e73",
+      "source_git_blob_sha": "03e2c71fd3c5b3c3cb0e12e426d0c1c087e46fb3",
+      "source_git_mode": "100644",
+      "bytes": 2962
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/pipeline/test_validators.py",
+      "sha256": "cc5748215f1da214588413a79fb6939e563e26afcf0c0391e6e3cb082f5d830a",
+      "source_git_blob_sha": "1362208f3267736f0c614eba3f775eea9a329f9e",
+      "source_git_mode": "100644",
+      "bytes": 6058
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_agent_review_freshness.py",
+      "sha256": "6d6a61963921559107e1eb11de77df83e028296311722825bccaa9abfe2c48c0",
+      "source_git_blob_sha": "a09a224265105cd1a75cbe4f69aa67da3bae4f0b",
+      "source_git_mode": "100644",
+      "bytes": 2630
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_announcement_identity.py",
+      "sha256": "943439d18f362f47b1df234435e2a75fbf18008877a2aa93f8ed13c8800f5cc6",
+      "source_git_blob_sha": "3a7b52058792277deba75d1f966040e06463de57",
+      "source_git_mode": "100644",
+      "bytes": 6715
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_audit_regressions.py",
+      "sha256": "ce3a97cb9da9407b25a67106ff2cf334f6673b3d6788ff545379ad7969a30172",
+      "source_git_blob_sha": "f75a42b4d0c3c16624cc7177a9a63061c3363560",
+      "source_git_mode": "100644",
+      "bytes": 10452
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_basic_name_fallback.py",
+      "sha256": "a52af0d971d565051173c80d3aea5cc136ab30798f85ae4e71993dcc8fd4d17d",
+      "source_git_blob_sha": "911072d9b73c03e32c646952b4dcae383d8aabca",
+      "source_git_mode": "100644",
+      "bytes": 4869
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_daily_screen.py",
+      "sha256": "d052145338efad33e8aa406d86301a3cbb2ff2971f43cb0a1c39e7829949dc48",
+      "source_git_blob_sha": "10b31f68e4add9f41e0dc631158b127b864f525f",
+      "source_git_mode": "100644",
+      "bytes": 3440
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_daily_screen_sources.py",
+      "sha256": "f837c6bb79ff28fb3c350d83889edc117e6a70004f514255441400611100c158",
+      "source_git_blob_sha": "c869eef508abc532a942273e317978012ae1db18",
+      "source_git_mode": "100644",
+      "bytes": 12637
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_feature_evidence_and_holdings.py",
+      "sha256": "5e10cb38aeecd467f15b7b66acc86b8610b094173eda5754f53a7e07218d70c2",
+      "source_git_blob_sha": "f10c4f28dbefe2da9799988b7ebdc880ca2eca44",
+      "source_git_mode": "100644",
+      "bytes": 14865
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_global_peer_comparison.py",
+      "sha256": "6a5fa4627814986ed8a95acd07c0f1033f425cd77f56f959fa38c1e83ccdde17",
+      "source_git_blob_sha": "c4d2c6a93d4ac7ad32b032186fc2bf0d6d7d9f46",
+      "source_git_mode": "100644",
+      "bytes": 20772
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_html_escape_boundary.py",
+      "sha256": "63922b1fe3627e001585a8451ff9d5cff0c3b089c65a79dbacdf6880fbca16be",
+      "source_git_blob_sha": "087ee29cc74cbdf16d193409d73dd7520cbc6c08",
+      "source_git_mode": "100644",
+      "bytes": 1629
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_issue100_101_review_integrity.py",
+      "sha256": "36dc9259ea8dd0b476a1399654793eb75fa1a7bb45259d0b17cf0f410c7c75bd",
+      "source_git_blob_sha": "1024b602cf4e32f92d20d78ac886c209b726c451",
+      "source_git_mode": "100644",
+      "bytes": 3190
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_issue73_74_robustness.py",
+      "sha256": "62c0b9825bfe5e10c1e83d1c1600253d4ceba739e439743747fb5b8f558f0ea6",
+      "source_git_blob_sha": "0d3e19fe573f5abf0797ac341f871bb70399dbce",
+      "source_git_mode": "100644",
+      "bytes": 3902
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_issue76_hermes_trigger_docs.py",
+      "sha256": "8178a4ae09922acd1fbd40014d5af475ac0498d3639c20c8621a63508cdb114d",
+      "source_git_blob_sha": "156e3b75e6b4abf61575c088bed1df809b479355",
+      "source_git_mode": "100644",
+      "bytes": 2584
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_issue87_em_direct_and_comps.py",
+      "sha256": "2ab13b4cc8eee4bd42ac38c3aa611e10a4dc1ecd50d1b3193fc659caf7d1d0ae",
+      "source_git_blob_sha": "9b0c71f50ee3f46b9c53b28e4c2864f02845bfcd",
+      "source_git_mode": "100644",
+      "bytes": 1984
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_issue90_us_financials_ttm.py",
+      "sha256": "5713ab3c2dd57900be063021a60d99707089700041bfaaebac7645a69a80c026",
+      "source_git_blob_sha": "70aee379a7e7a1b55ad1e456afb35e7d8d63a5a0",
+      "source_git_mode": "100644",
+      "bytes": 3430
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_lhb_date_format_fix.py",
+      "sha256": "79c1eac06e687455788134973aa473abf15fb7d90cc621e3889db702e03086fa",
+      "source_git_blob_sha": "d173cb6ae078188326688a88b93d82e8be164c86",
+      "source_git_mode": "100644",
+      "bytes": 8119
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_loss_making_stock_recovery.py",
+      "sha256": "be31645273682ac1d0d96d779c5cd283d570b079fae7fa1b824a73dc8ec93eab",
+      "source_git_blob_sha": "c57d1c08cc0c27c90e071a6e71a7f93068442efa",
+      "source_git_mode": "100644",
+      "bytes": 11803
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_market_status.py",
+      "sha256": "c3a7098eb4daec99daea16963ebcf28e2d4efe0ae680478f2915c07a9026c5c0",
+      "source_git_blob_sha": "81a45b9e69d8ed1f9edd9fd014061f4f86ccc8f8",
+      "source_git_mode": "100644",
+      "bytes": 1763
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_mx_coverage_fallback.py",
+      "sha256": "400396bba04fb29dd70c1e6f421f30f83d222e34ab4cb94285ffac151141994c",
+      "source_git_blob_sha": "15451c7244c3892c3b7563b9374bd5a4afa31a92",
+      "source_git_mode": "100644",
+      "bytes": 5808
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_no_regressions.py",
+      "sha256": "57017cbe6d7a5c59b36002396853dcf790efc1ac11998f7f6c625028b4e5d6c3",
+      "source_git_blob_sha": "ebff7ef32e25b0c85173f97fa8c64dc612bbfccb",
+      "source_git_mode": "100644",
+      "bytes": 44102
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_panel_evidence_status.py",
+      "sha256": "1897af97a8535487ed83597c7a475803ee6a8e2d73fcdb0d1e8be55e06715581",
+      "source_git_blob_sha": "30d9a51254c798a1858fa620b2c13b4c16042d3f",
+      "source_git_mode": "100644",
+      "bytes": 5248
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_panel_model_gates.py",
+      "sha256": "913b0ed0ca03053d29ee89c9c642746c3a2c743294436833c81587dafdc2d47d",
+      "source_git_blob_sha": "f84f5006ff63ebe060e45533a3e6aabee6b86e55",
+      "source_git_mode": "100644",
+      "bytes": 9696
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_panel_web.py",
+      "sha256": "6684b15bd63fb5f452eb0c8434b49917e0ffcaed73d458d9ba25a62a2c08cff6",
+      "source_git_blob_sha": "365f0b04d98055f44b72f99995ac6d59667ea4ec",
+      "source_git_mode": "100644",
+      "bytes": 2148
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_pr75_pipeline_market_metadata.py",
+      "sha256": "966b0ed4ef5a0180ef577127ab8db74e998d3580204cc51616216a3249f7fff1",
+      "source_git_blob_sha": "68899aa2f53dbad78a525a9e755422d48cc1b10a",
+      "source_git_mode": "100644",
+      "bytes": 4679
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_pr88_missing_data_truthfulness.py",
+      "sha256": "97f5b84ee7c373439da1228c4eabf0dc6b632ef36f619e7a207ff9cd0d6debb9",
+      "source_git_blob_sha": "c35170e7569888705a0307a6c2f4416ddfebeb23",
+      "source_git_mode": "100644",
+      "bytes": 7394
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_pr93_template_rendering.py",
+      "sha256": "b08bb749f89e6634679de3b4938e874d8e16ad269874d781a2e5bfaf2e4e41ae",
+      "source_git_blob_sha": "7b7bb0a480b68d32c376fa8497c51833c69581a7",
+      "source_git_mode": "100644",
+      "bytes": 682
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_pr_integration_regressions.py",
+      "sha256": "1f9039177f49d594e4daa653508ff20966b3ef1b2c0b6c5cc61af66f1c5af677",
+      "source_git_blob_sha": "026c925de8662e8a81c96c44fa1e5c484baee3cb",
+      "source_git_mode": "100644",
+      "bytes": 8761
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_providers_chain.py",
+      "sha256": "c829713d86495dc1374e076402affc8ae842700ed33e6a98b159deff9ca3324c",
+      "source_git_blob_sha": "38587ec8481cd1600bd7889dbc20dd756fa4a897",
+      "source_git_mode": "100644",
+      "bytes": 4850
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_serenity_rules.py",
+      "sha256": "774f3a52ae4e7694ae8c7b86ace6c5158f406a1a4ea0544a9ca8e37910c25123",
+      "source_git_blob_sha": "49b233db7fbb3fe53d73024fcb357e3505ee9dd9",
+      "source_git_mode": "100644",
+      "bytes": 9359
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_short_mandate_consensus.py",
+      "sha256": "37ac57e41906eee8546b1ecbcb9ae04e54e21ad6ff7efb799a2b39e2e3a7ae7f",
+      "source_git_blob_sha": "3d8c04d1120e3f6dadc0e15c8b1bcde31e964525",
+      "source_git_mode": "100644",
+      "bytes": 3371
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_tier1_ai_readiness.py",
+      "sha256": "8b037bb51ebcb8d62b2189a8205b3831408e110729908754b551507752ed7804",
+      "source_git_blob_sha": "23d1a46558c694bf101c5ba11c85ffd9abcf6587",
+      "source_git_mode": "100644",
+      "bytes": 4707
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_tier1_earnings_preview.py",
+      "sha256": "4d4be2794eef808fe5e8208c94b83d05c13c7920c5dfce0a354289db5f3b18f6",
+      "source_git_blob_sha": "3cd3b69ca1a54042e3deef8afe54c82dc7e5ad56",
+      "source_git_mode": "100644",
+      "bytes": 5810
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_tier1_model_update.py",
+      "sha256": "54f718416dbd10f41537552ded75f0f212c995f06f7bdfb41c5c2f12c8b5d639",
+      "source_git_blob_sha": "d59214a15436898d5046a31cc9651e524ec0df67",
+      "source_git_mode": "100644",
+      "bytes": 6251
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_tier1_rebalance.py",
+      "sha256": "61a8ebee88547d6fce2a8d194eb1689340524f34fbe9256ec762ae0b6b1de3a3",
+      "source_git_blob_sha": "b2c9f9927b968c096c4a8f482bebbcef298054f5",
+      "source_git_mode": "100644",
+      "bytes": 7189
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_tier1_returns.py",
+      "sha256": "bca09bd87c7a889cbb96520562b31c10b9f1994140b9b2fabff324bd6a451263",
+      "source_git_blob_sha": "cfdd386b3a6ccb3a8d6087941fa4dbccfb4669de",
+      "source_git_mode": "100644",
+      "bytes": 7185
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_10_4_fixes.py",
+      "sha256": "58a245ca82342616d6cace725a7905471c0a2157d37ad300e24a9d4e7ea9591a",
+      "source_git_blob_sha": "935d6db7a1de59f84d96451f3110663cb771a630",
+      "source_git_mode": "100644",
+      "bytes": 11648
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_11_scoring_calibration.py",
+      "sha256": "714e781a7758ce2c1d85dc00ab998c7657915c072e35613caf2562378d848645",
+      "source_git_blob_sha": "594314546294d5ef8fab5675e5eed0e82cfddea8",
+      "source_git_mode": "100644",
+      "bytes": 7251
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_12_1_data_fixes.py",
+      "sha256": "83dbc71b6f57a78fc7a86ef5e2426d80993daad610fd638e663ed2de04c0bd36",
+      "source_git_blob_sha": "c57fe85ea1b9ff20e2c3856f1533360b6ff01aa8",
+      "source_git_mode": "100644",
+      "bytes": 9050
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_12_hottrend.py",
+      "sha256": "275a1685d170fef514e0da4e756d38996a0472f31220712af59456b2690d6bf6",
+      "source_git_blob_sha": "bea3c34a6f1fa5cd70a8a0bb288edbd187cfa874",
+      "source_git_mode": "100644",
+      "bytes": 9954
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_13_3_investor_rules.py",
+      "sha256": "08a5ded2c32c06d0d9b17e9c93f38bdfff523bec884894f6a25b91c73b196330",
+      "source_git_blob_sha": "04abc64bf8630cb958ff3e94055e4724ce5613d5",
+      "source_git_mode": "100644",
+      "bytes": 10848
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_13_4_new_sources.py",
+      "sha256": "9933666a94c1555215165e27985a89a1d1c9e066a2a6889821a511974ceb6765",
+      "source_git_blob_sha": "8aace19a083fad9297a502807f43ff086d73784e",
+      "source_git_mode": "100644",
+      "bytes": 3786
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_13_5_preflight_adaptive.py",
+      "sha256": "754150a768b0e60f6bb72f61977753f6698ef607df77bcf8c8c402e2ae53462d",
+      "source_git_blob_sha": "d413374253371356161d387d9aaff7ae06a17d82",
+      "source_git_mode": "100644",
+      "bytes": 8827
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_13_6_news_futures.py",
+      "sha256": "d128a66b3f31a0d8c0b446f6ddd5b22d3e1a1c77745256329277dd0a45f2f742",
+      "source_git_blob_sha": "160e1b79d0aa5a908050990c9094bdc53df975fc",
+      "source_git_mode": "100644",
+      "bytes": 3423
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_13_7_wire_new_sources.py",
+      "sha256": "9ba14c4857e430a0d944dd14c6174a045bc419b305b113191c3f8e77e9bfe5cd",
+      "source_git_blob_sha": "1f65486622fdc6157fa2ead3b2b6c3fc611bfb82",
+      "source_git_mode": "100644",
+      "bytes": 8449
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_13_playwright_strategy.py",
+      "sha256": "1a53e6757041dd33e379b54b3ccb0ecd804b47311220c038ca683d69d061a38d",
+      "source_git_blob_sha": "ec95a0e520af5c3b1a716a260755c3a08530f990",
+      "source_git_mode": "100644",
+      "bytes": 19152
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_14_0_update_check.py",
+      "sha256": "96076fa1323c86c167a92981059103109e55e15bfc5d307874a62a89a90e588b",
+      "source_git_blob_sha": "803939a00b4f0ea480c11b3c008f5491a98e62f9",
+      "source_git_mode": "100644",
+      "bytes": 6314
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_15_0_persona_layer.py",
+      "sha256": "2f289e75aceaac2429889232fcbf3d3557429c280466a28e2c40621991fcf8b5",
+      "source_git_blob_sha": "e5cedf1c9218941e698d505a8ccb9d15444cefb9",
+      "source_git_mode": "100644",
+      "bytes": 5568
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_15_1_fund_lite_rendering.py",
+      "sha256": "8ce2490fe1fbdc47d5798891a334e695a0a1a684d67eece9d998257d8f593e2d",
+      "source_git_blob_sha": "81fdbfcafc53b9c765100f5a061316025ca8ab96",
+      "source_git_mode": "100644",
+      "bytes": 8795
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_15_2_network_enhance.py",
+      "sha256": "f4c9be14e9f578430a0aee084a29db8c55672e66cd839d7ef4d35492e78013a4",
+      "source_git_blob_sha": "1d80707b041daf427697e519d42398e3a93d114e",
+      "source_git_mode": "100644",
+      "bytes": 6576
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_15_3_capital_flow_cache.py",
+      "sha256": "45f2855b35a75a28927f7cd9b6243948a4e45e5b048a08ecaacf1acc16bb806e",
+      "source_git_blob_sha": "7eeb4ecfeb79c68a0ad39ee3a14da1ed88b4412d",
+      "source_git_mode": "100644",
+      "bytes": 4253
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v2_15_4_school_scores.py",
+      "sha256": "23c57c1838202a93a039bdb019056326d2777fa6f52ba4d1f032f9a49fde5adf",
+      "source_git_blob_sha": "9939232aad28041bc3cb10664ca08531d05aedcd",
+      "source_git_mode": "100644",
+      "bytes": 9886
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_3_2_issue_fixes.py",
+      "sha256": "bc9fa04c87d48c69cdbd66f87a3f8b9eea4aea1c95e5f9bfeb077044f92b6f66",
+      "source_git_blob_sha": "6d368d1e6f5d60dd91099df0228ce41e68715b03",
+      "source_git_mode": "100644",
+      "bytes": 3413
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_3_3_pr_fixes.py",
+      "sha256": "3c73002512b21d5c2a321fc9895abdabada751403cb2462e5b4a8c7e23b3488c",
+      "source_git_blob_sha": "71bca8b29df32512e8400ddb9572eea8bf4ae3dd",
+      "source_git_mode": "100644",
+      "bytes": 4634
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_3_4_minirackerguard.py",
+      "sha256": "00e0efb1ad9a9dd4d6c8846241f6ff15ec9bec826f76ae98956208a79e9f02f5",
+      "source_git_blob_sha": "ae0256c130e1f4d63efd7cc1f8d714894b3b77de",
+      "source_git_mode": "100644",
+      "bytes": 6373
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_4_0_fund_holdings.py",
+      "sha256": "be071f88169f90097455f90500560933398ff91f60cccd2ecf0d3b505ec6d5c9",
+      "source_git_blob_sha": "27d526db358099f564155de0629d90b9324966af",
+      "source_git_mode": "100644",
+      "bytes": 4852
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_4_1_verdict_granularity.py",
+      "sha256": "d97067468cd158a7e6e245a884db3a23471bb9c078009d6e26d5d630cdddd3d9",
+      "source_git_blob_sha": "733d818d57f1c9e1917c01442e6d89ca5ada7f04",
+      "source_git_mode": "100644",
+      "bytes": 3202
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_4_2_baostock_fallback.py",
+      "sha256": "e1de8ed1c727ebe4f894ffa19f8b5379692723862750a7a3cad42ad571e672f3",
+      "source_git_blob_sha": "1a32fa2ab7c5d03e41263e50fcb808542a539dcf",
+      "source_git_mode": "100644",
+      "bytes": 3723
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_4_3_mutual_fund_classification.py",
+      "sha256": "7193e76e1a47db499bb4f819439d44b9b82d05dfe39cf11c40f5e083175a4d83",
+      "source_git_blob_sha": "7564e98b1caca481df799be1e49bf7b2a32ecb07",
+      "source_git_mode": "100644",
+      "bytes": 3497
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_4_4_banner_ux.py",
+      "sha256": "02c98813c0fd64cf113aad564592a0249a6c89c8265d7371d33852514f06f864",
+      "source_git_blob_sha": "bdd0f6fce94083ff3e9222ab71d9627fae29c2c8",
+      "source_git_mode": "100644",
+      "bytes": 6291
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_4_5_youzi_lhb_and_lowconf.py",
+      "sha256": "f886f66e1c91f39cda91ca33f7fa05548f28f29fb22c4167d759777fb64d075e",
+      "source_git_blob_sha": "65bff26c9f15e5a8109a4ebce7a2728d29e9b36f",
+      "source_git_mode": "100644",
+      "bytes": 5887
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_5_0_school_lock.py",
+      "sha256": "bd393ac45efb3290f5267bc7102a646ddc0daded3417f57f69b5cd30e23b2110",
+      "source_git_blob_sha": "e26c574d21c49c5dc8f88225218cab1378e7638d",
+      "source_git_mode": "100644",
+      "bytes": 5915
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_6_0_phase_a_visual.py",
+      "sha256": "e687782c4690750c8123b0251f503acd18b5c4081eb1406ef7b1f9cf46417ef5",
+      "source_git_blob_sha": "8b2416483801b5f2125c343ec755cc7ec938bebe",
+      "source_git_mode": "100644",
+      "bytes": 5531
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_6_0_phase_b_versus.py",
+      "sha256": "57ab40df202f6d3024b491e4d193ea9ce18e281430d943a3b27ce5cb7826c08c",
+      "source_git_blob_sha": "6f8f97698e011a46ad3fa41d02d46cde3e2d3ed8",
+      "source_git_mode": "100644",
+      "bytes": 6603
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_6_0_phase_c_portfolio.py",
+      "sha256": "889bea1198b155bc4acd7e998abe894b1c4f951fd1ac4fd6d52203d177b39f37",
+      "source_git_blob_sha": "69c54fb3e692309eaa6322821b0dba3be1d849a8",
+      "source_git_mode": "100644",
+      "bytes": 6572
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_6_1_install_hermes.py",
+      "sha256": "03b43afb1012ab50bf82e48c31562f6170003eb48975c51fd94d28f685b3c906",
+      "source_git_blob_sha": "dcaee642c550b28aca965ef3bc34c37cc4034d50",
+      "source_git_mode": "100644",
+      "bytes": 4844
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_6_2_cninfo_and_pip.py",
+      "sha256": "84c2c70a6e92489041687b354751a53d7a4f551e935401f41fad3bea14eca688",
+      "source_git_blob_sha": "4990d4c2cad8706bb560abd8a70a45c3d2945ccd",
+      "source_git_mode": "100644",
+      "bytes": 7329
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_7_0_new_tech_investors.py",
+      "sha256": "a2b406f077878fd08ce179da2336684468cac9757b06810f0309475f3d59bde5",
+      "source_git_blob_sha": "639b57a0e6d58002d676ccac45bd387c8dc783b3",
+      "source_git_mode": "100644",
+      "bytes": 8585
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_7_2_html_escape.py",
+      "sha256": "da042c59f7079209b2efce892d68a2fdc5dfbd434c106f901fdb0a46007495d4",
+      "source_git_blob_sha": "87af967cbceab8370f9cb98448463092f781d9bc",
+      "source_git_mode": "100644",
+      "bytes": 4016
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_8_0_serenity_dupont_indicators.py",
+      "sha256": "927a9fd9ab3b16459a3b3a331c6d53b930894ef55fd8faf96bee641ab3699f60",
+      "source_git_blob_sha": "e6e544cf3645755834d52e2b3af6a86075789ef8",
+      "source_git_mode": "100644",
+      "bytes": 8957
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_8_1_audit_fixes.py",
+      "sha256": "66c572453a06322e1030c5efc56e806dd84fa8f9a1c4a0600c37fad7594e82ab",
+      "source_git_blob_sha": "d1aee7968e44417b48e17cde7828b22923b1e797",
+      "source_git_mode": "100644",
+      "bytes": 5775
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_9_0_ghzw.py",
+      "sha256": "aab1240a6fc3da70f82a314c0d66c17bcb0f7d61d4c3597680c4307904aec52f",
+      "source_git_blob_sha": "7c4f842ff0b92b7ea58ae0389a4bb888debec2a8",
+      "source_git_mode": "100644",
+      "bytes": 5115
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_9_1_toc_collapse.py",
+      "sha256": "9af4f96ea8a5bcd455cc300cd7ddba0c9f0170076459325e43b08e6ca7dd09c6",
+      "source_git_blob_sha": "cf3dc3bbb8cdd107801b66c023a2b789a82273fe",
+      "source_git_mode": "100644",
+      "bytes": 3128
+    },
+    {
+      "source_path": "skills/deep-analysis/scripts/tests/test_v3_9_2_flow_bugfixes.py",
+      "sha256": "fc6589a7231c1c31767ac9de12588eb716224dbd2c0a33cc6ef930c20ce71ee7",
+      "source_git_blob_sha": "5c60c2d68027d55cff704bf8b58c515c32d2e9a7",
+      "source_git_mode": "100644",
+      "bytes": 6084
+    }
+  ]
+}

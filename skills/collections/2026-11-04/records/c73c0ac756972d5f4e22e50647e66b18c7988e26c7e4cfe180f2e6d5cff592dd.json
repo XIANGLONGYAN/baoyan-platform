@@ -4,20 +4,27 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/generate-image/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/generate-image/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:32:39.067907+00:00",
+  "retrieved_at": "2026-11-04T20:44:30.749038+00:00",
   "source_git_blob_sha": "4282ab777044706c640bd7b00ea222498425647c",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:39.067907+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "generate-image",
-  "description": "Generate or edit images using AI models (FLUX, Gemini). Use for general-purpose image generation including photos",
+  "description": "Generate or edit images using AI models (FLUX, Gemini). Use for general-purpose image generation including photos, illustrations, artwork, visual assets, concept art, and any image that is not a technical diagram or schematic. For flowcharts, circuits, pathways, and technical diagrams, use the scientific-schematics skill instead.",
   "sha256": "ea57ef47cba9990ed7331974fd3b71d5ac084628240003c83548ee7c596ec883",
   "candidate_categories": [
     "research"
@@ -25,13 +32,20 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/generate-image/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/generate-image/scripts/generate_image.py",
+      "sha256": "bdaaa937e0965919b1e272a1af36aff90d4a89ae9ece19984ab10b032b7618df",
+      "source_git_blob_sha": "1dd71d119e3a145abfe571e30afafaa7364555dd",
+      "source_git_mode": "100644",
+      "bytes": 8787
+    }
+  ]
 }

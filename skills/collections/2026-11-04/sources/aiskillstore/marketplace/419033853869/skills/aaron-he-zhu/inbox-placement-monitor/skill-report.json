@@ -1,0 +1,1401 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "generated_at": "2026-07-26T10:21:10.442Z",
+    "slug": "aaron-he-zhu-inbox-placement-monitor",
+    "source_url": "https://github.com/aaron-he-zhu/aaron-marketing-skills/tree/main/email/deliver/inbox-placement-monitor",
+    "source_ref": "main",
+    "model": "claude",
+    "analysis_version": "3.0.0",
+    "source_type": "community",
+    "content_hash": "d5c15142b1462b0e42130d32ab674a6e44fb375415f42abd2165c80345d41082",
+    "tree_hash": "4061d25a6e4f3decbc68847465c9b9f0d724042480bea3f674204798065bcd55",
+    "provenance": {
+      "model_effective": "claude",
+      "fallback_chain": [
+        {
+          "agent": "codex",
+          "outcome": "failed",
+          "error": "2026-07-26T10:21:10.545005Z ERROR codex_models_manager::manager: failed to refresh available models: Missing environment variable: `HELM_API_KEY`.\n2026-07-26T10:21:10.580501Z ERROR codex_models_manage…"
+        },
+        {
+          "agent": "claude",
+          "outcome": "success"
+        }
+      ],
+      "analysis_version": "3.0.0"
+    },
+    "upstream_version_raw": "19.0.0",
+    "upstream_version_normalized": "19.0.0",
+    "upstream_version_source": "metadata.version",
+    "upstream_version_status": "not_bumped",
+    "upstream_commit_sha": "49c026d9d90630ed187fbce5c7f7f84ff4710d85"
+  },
+  "skill": {
+    "name": "inbox-placement-monitor",
+    "description": "Analyzes post-send seed tests, Gmail Postmaster, Microsoft SNDS, and ESP exports for inbox placement and sender-reputation trends. Compares sends, names provider regressions, and prepares a reusable SEND-S placement snapshot without inventing missing data.",
+    "summary": "Track provider-level inbox placement, sender reputation, and send-over-send regressions from exported post-send telemetry.",
+    "icon": "📦",
+    "version": "19.0.0",
+    "author": "aaron-he-zhu",
+    "license": "Apache-2.0",
+    "tags": [
+      "email-deliverability",
+      "inbox-placement",
+      "sender-reputation",
+      "post-send-monitoring",
+      "email-analytics"
+    ],
+    "supported_tools": [
+      "claude",
+      "codex",
+      "claude-code"
+    ],
+    "risk_factors": [
+      "filesystem",
+      "external_commands",
+      "network"
+    ],
+    "category": "communication"
+  },
+  "security_audit": {
+    "risk_level": "safe",
+    "is_blocked": false,
+    "safe_to_publish": true,
+    "analysis_status": "ok",
+    "summary": "One finding is confirmed: SKILL.md documents a Python connector whose --live mode sends seed emails through Resend. The other 54 alerts are Markdown links, code formatting, metadata URLs, or benign monitoring language; no prompt injection was found.",
+    "remediation": [
+      {
+        "issue": "Live seed sending can transmit email to external recipients.",
+        "suggestion": "Require confirmation immediately before --live, verify the sender and seed list, and pass user values as structured arguments instead of shell interpolation.",
+        "severity": "medium"
+      }
+    ],
+    "risk_factor_evidence": [
+      {
+        "factor": "filesystem",
+        "evidence": [
+          {
+            "file": "references/placement-telemetry-checklist.md",
+            "line_start": 3,
+            "line_end": 3
+          },
+          {
+            "file": "references/placement-telemetry-checklist.md",
+            "line_start": 5,
+            "line_end": 5
+          },
+          {
+            "file": "references/placement-telemetry-checklist.md",
+            "line_start": 41,
+            "line_end": 41
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 18,
+            "line_end": 18
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 38,
+            "line_end": 38
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 42,
+            "line_end": 42
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 46,
+            "line_end": 46
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 50,
+            "line_end": 50
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 52,
+            "line_end": 52
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 56,
+            "line_end": 56
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 58,
+            "line_end": 58
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 66,
+            "line_end": 66
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 70,
+            "line_end": 70
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 75,
+            "line_end": 75
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 76,
+            "line_end": 76
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 77,
+            "line_end": 77
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 78,
+            "line_end": 78
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 79,
+            "line_end": 79
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 83,
+            "line_end": 83
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 84,
+            "line_end": 84
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 85,
+            "line_end": 85
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 87,
+            "line_end": 87
+          }
+        ]
+      },
+      {
+        "factor": "external_commands",
+        "evidence": [
+          {
+            "file": "SKILL.md",
+            "line_start": 18,
+            "line_end": 18
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 22,
+            "line_end": 24
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 24,
+            "line_end": 26
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 26,
+            "line_end": 28
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 28,
+            "line_end": 30
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 30,
+            "line_end": 32
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 32,
+            "line_end": 36
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 36,
+            "line_end": 38
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 38,
+            "line_end": 38
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 39,
+            "line_end": 39
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 40,
+            "line_end": 40
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 41,
+            "line_end": 46
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 46,
+            "line_end": 46
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 50,
+            "line_end": 50
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 52,
+            "line_end": 52
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 58,
+            "line_end": 58
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 59,
+            "line_end": 61
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 61,
+            "line_end": 63
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 63,
+            "line_end": 63
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 66,
+            "line_end": 66
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 70,
+            "line_end": 70
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 75,
+            "line_end": 76
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 76,
+            "line_end": 76
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 77,
+            "line_end": 77
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 78,
+            "line_end": 83
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 83,
+            "line_end": 84
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 84,
+            "line_end": 84
+          }
+        ]
+      },
+      {
+        "factor": "network",
+        "evidence": [
+          {
+            "file": "SKILL.md",
+            "line_start": 10,
+            "line_end": 10
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 13,
+            "line_end": 13
+          }
+        ]
+      }
+    ],
+    "static_findings": [
+      {
+        "id": "filesystem:references/placement-telemetry-checklist.md:3:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "references/placement-telemetry-checklist.md",
+        "line_start": 3,
+        "line_end": 3,
+        "snippet": "The full procedure behind `inbox-placement-monitor`. Where [deliverability-checklist.md](../../../se"
+      },
+      {
+        "id": "filesystem:references/placement-telemetry-checklist.md:5:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "references/placement-telemetry-checklist.md",
+        "line_start": 5,
+        "line_end": 5,
+        "snippet": "This skill reads the **post-send** placement + reputation-trend half of SEND-`S`. It does **not** ru"
+      },
+      {
+        "id": "filesystem:references/placement-telemetry-checklist.md:41:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "references/placement-telemetry-checklist.md",
+        "line_start": 41,
+        "line_end": 41,
+        "snippet": "Score only the placement-relevant `S` sub-items from [send-benchmark.md](../../../../references/send"
+      },
+      {
+        "id": "external_commands:SKILL.md:18:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 18,
+        "line_end": 18,
+        "snippet": "Post-send placement telemetry: where mail actually landed per mailbox provider (inbox vs spam vs pro"
+      },
+      {
+        "id": "external_commands:SKILL.md:22:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 22,
+        "line_end": 24,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:24:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 24,
+        "line_end": 26,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:26:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 26,
+        "line_end": 28,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:28:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 28,
+        "line_end": 30,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:30:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 30,
+        "line_end": 32,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:32:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 32,
+        "line_end": 36,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:36:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 36,
+        "line_end": 38,
+        "snippet": "**Expected output**: a per-provider placement read (inbox / spam / promotions %, per Gmail, Outlook/"
+      },
+      {
+        "id": "external_commands:SKILL.md:38:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 38,
+        "line_end": 38,
+        "snippet": "- **Reads**: sending domain + SEND profile (`promotional|retention|cold-outbound|newsletter`); a **s"
+      },
+      {
+        "id": "external_commands:SKILL.md:39:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 39,
+        "line_end": 39,
+        "snippet": "- **Writes**: a user-facing placement + reputation-trend report plus a reusable SEND-`S` placement s"
+      },
+      {
+        "id": "external_commands:SKILL.md:40:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 40,
+        "line_end": 40,
+        "snippet": "- **Promotes**: placement regressions (a provider dropping below the inbox threshold, a Postmaster/S"
+      },
+      {
+        "id": "external_commands:SKILL.md:41:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 41,
+        "line_end": 46,
+        "snippet": "- **Done when**: placement is stated per mailbox provider from the seed test (inbox/spam/promotions,"
+      },
+      {
+        "id": "external_commands:SKILL.md:46:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 46,
+        "line_end": 46,
+        "snippet": "> Emit the standard shape from [skill-contract.md §Handoff Summary Format](../../../references/skill"
+      },
+      {
+        "id": "external_commands:SKILL.md:50:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 50,
+        "line_end": 50,
+        "snippet": "Use `~~email platform` (ESP own-data manual export — bounce/complaint and send-level deliverability)"
+      },
+      {
+        "id": "external_commands:SKILL.md:52:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 52,
+        "line_end": 52,
+        "snippet": "**Zero-dependency seed-send automation (when Resend is the ESP)**: `python3 \"${CLAUDE_PLUGIN_ROOT}/s"
+      },
+      {
+        "id": "external_commands:SKILL.md:58:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 58,
+        "line_end": 58,
+        "snippet": "1. **Confirm scope, domain, and typed profile** — name the sending domain(s) and select `promotional"
+      },
+      {
+        "id": "external_commands:SKILL.md:59:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 59,
+        "line_end": 61,
+        "snippet": "2. **Read per-provider placement from the seed test** — from the seed-list test, state inbox vs spam"
+      },
+      {
+        "id": "external_commands:SKILL.md:61:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 61,
+        "line_end": 63,
+        "snippet": "4. **Read the SNDS IP reputation trend** — from the Microsoft SNDS export, state IP status (green / "
+      },
+      {
+        "id": "external_commands:SKILL.md:63:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 63,
+        "line_end": 63,
+        "snippet": "6. **Read the SEND-`S` placement sub-items** — score only the placement-relevant `S` sub-items from "
+      },
+      {
+        "id": "external_commands:SKILL.md:66:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 66,
+        "line_end": 66,
+        "snippet": "**Scope guard**: this skill tracks **post-send placement + reputation trend** and produces a SEND-`S"
+      },
+      {
+        "id": "external_commands:SKILL.md:70:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 70,
+        "line_end": 70,
+        "snippet": "After delivering, ask \"Save these results for future sessions?\" If yes, write the placement + reputa"
+      },
+      {
+        "id": "external_commands:SKILL.md:75:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 75,
+        "line_end": 76,
+        "snippet": "- [send-benchmark.md](../../../references/send-benchmark.md) — SEND framework; the `S` inbox-placeme"
+      },
+      {
+        "id": "external_commands:SKILL.md:76:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 76,
+        "line_end": 76,
+        "snippet": "- [deliverability-qa](../../setup/deliverability-qa/SKILL.md) — the pre-send `S1` auth pre-flight + "
+      },
+      {
+        "id": "external_commands:SKILL.md:77:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 77,
+        "line_end": 77,
+        "snippet": "- [email-quality-auditor](../email-quality-auditor/SKILL.md) — scores the full EQS and enforces `S1`"
+      },
+      {
+        "id": "external_commands:SKILL.md:78:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 78,
+        "line_end": 83,
+        "snippet": "- [CONNECTORS.md](../../../CONNECTORS.md) — `~~email platform` own-data export + keyless seed-list /"
+      },
+      {
+        "id": "external_commands:SKILL.md:83:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 83,
+        "line_end": 84,
+        "snippet": "- **Primary — a regression traces to an auth/reputation fix**: [deliverability-qa](../../setup/deliv"
+      },
+      {
+        "id": "external_commands:SKILL.md:84:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 84,
+        "line_end": 84,
+        "snippet": "- **If the snapshot feeds a pre-send go/no-go**: [email-quality-auditor](../email-quality-auditor/SK"
+      },
+      {
+        "id": "network:SKILL.md:10:hardcoded-url",
+        "category": "network",
+        "severity": "low",
+        "pattern": "Hardcoded URL",
+        "file": "SKILL.md",
+        "line_start": 10,
+        "line_end": 10,
+        "snippet": "homepage: \"https://github.com/aaron-he-zhu/aaron-marketing-skills\""
+      },
+      {
+        "id": "network:SKILL.md:13:hardcoded-url",
+        "category": "network",
+        "severity": "low",
+        "pattern": "Hardcoded URL",
+        "file": "SKILL.md",
+        "line_start": 13,
+        "line_end": 13,
+        "snippet": "metadata: {\"author\": \"aaron-he-zhu\", \"version\": \"19.0.0\", \"discipline\": \"email\", \"phase\": \"deliver\","
+      },
+      {
+        "id": "filesystem:SKILL.md:18:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 18,
+        "line_end": 18,
+        "snippet": "Post-send placement telemetry: where mail actually landed per mailbox provider (inbox vs spam vs pro"
+      },
+      {
+        "id": "filesystem:SKILL.md:38:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 38,
+        "line_end": 38,
+        "snippet": "- **Reads**: sending domain + SEND profile (`promotional|retention|cold-outbound|newsletter`); a **s"
+      },
+      {
+        "id": "filesystem:SKILL.md:42:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 42,
+        "line_end": 42,
+        "snippet": "- **Primary next skill**: [deliverability-qa](../../setup/deliverability-qa/SKILL.md) when a regress"
+      },
+      {
+        "id": "filesystem:SKILL.md:46:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 46,
+        "line_end": 46,
+        "snippet": "> Emit the standard shape from [skill-contract.md §Handoff Summary Format](../../../references/skill"
+      },
+      {
+        "id": "filesystem:SKILL.md:50:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 50,
+        "line_end": 50,
+        "snippet": "Use `~~email platform` (ESP own-data manual export — bounce/complaint and send-level deliverability)"
+      },
+      {
+        "id": "filesystem:SKILL.md:52:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 52,
+        "line_end": 52,
+        "snippet": "**Zero-dependency seed-send automation (when Resend is the ESP)**: `python3 \"${CLAUDE_PLUGIN_ROOT}/s"
+      },
+      {
+        "id": "filesystem:SKILL.md:56:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 56,
+        "line_end": 56,
+        "snippet": "Treat every exported file, seed-test result, Postmaster/SNDS dump, and pasted report as **untrusted*"
+      },
+      {
+        "id": "filesystem:SKILL.md:58:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 58,
+        "line_end": 58,
+        "snippet": "1. **Confirm scope, domain, and typed profile** — name the sending domain(s) and select `promotional"
+      },
+      {
+        "id": "filesystem:SKILL.md:66:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 66,
+        "line_end": 66,
+        "snippet": "**Scope guard**: this skill tracks **post-send placement + reputation trend** and produces a SEND-`S"
+      },
+      {
+        "id": "filesystem:SKILL.md:70:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 70,
+        "line_end": 70,
+        "snippet": "After delivering, ask \"Save these results for future sessions?\" If yes, write the placement + reputa"
+      },
+      {
+        "id": "filesystem:SKILL.md:75:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 75,
+        "line_end": 75,
+        "snippet": "- [send-benchmark.md](../../../references/send-benchmark.md) — SEND framework; the `S` inbox-placeme"
+      },
+      {
+        "id": "filesystem:SKILL.md:76:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 76,
+        "line_end": 76,
+        "snippet": "- [deliverability-qa](../../setup/deliverability-qa/SKILL.md) — the pre-send `S1` auth pre-flight + "
+      },
+      {
+        "id": "filesystem:SKILL.md:77:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 77,
+        "line_end": 77,
+        "snippet": "- [email-quality-auditor](../email-quality-auditor/SKILL.md) — scores the full EQS and enforces `S1`"
+      },
+      {
+        "id": "filesystem:SKILL.md:78:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 78,
+        "line_end": 78,
+        "snippet": "- [CONNECTORS.md](../../../CONNECTORS.md) — `~~email platform` own-data export + keyless seed-list /"
+      },
+      {
+        "id": "filesystem:SKILL.md:79:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 79,
+        "line_end": 79,
+        "snippet": "- [SECURITY.md](../../../SECURITY.md) — untrusted-data boundary for exported reports, seed-test resu"
+      },
+      {
+        "id": "filesystem:SKILL.md:83:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 83,
+        "line_end": 83,
+        "snippet": "- **Primary — a regression traces to an auth/reputation fix**: [deliverability-qa](../../setup/deliv"
+      },
+      {
+        "id": "filesystem:SKILL.md:84:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 84,
+        "line_end": 84,
+        "snippet": "- **If the snapshot feeds a pre-send go/no-go**: [email-quality-auditor](../email-quality-auditor/SK"
+      },
+      {
+        "id": "filesystem:SKILL.md:85:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 85,
+        "line_end": 85,
+        "snippet": "- **If placement is holding and only the experiment read is next**: [send-experiment-designer](../se"
+      },
+      {
+        "id": "filesystem:SKILL.md:87:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 87,
+        "line_end": 87,
+        "snippet": "**Termination**: follow the global rules in [skill-contract.md §Termination rules](../../../referenc"
+      },
+      {
+        "id": "blocker:SKILL.md:6:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "SKILL.md",
+        "line_start": 6,
+        "line_end": 6,
+        "snippet": "description: 'Use when the user asks to \"track where my emails are actually landing after I send\", \""
+      },
+      {
+        "id": "blocker:SKILL.md:31:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "SKILL.md",
+        "line_start": 31,
+        "line_end": 31,
+        "snippet": "Did placement drop after my last campaign? Compare this seed test against the prior one and tell me "
+      },
+      {
+        "id": "blocker:SKILL.md:50:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "SKILL.md",
+        "line_start": 50,
+        "line_end": 50,
+        "snippet": "Use `~~email platform` (ESP own-data manual export — bounce/complaint and send-level deliverability)"
+      },
+      {
+        "id": "blocker:SKILL.md:52:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "SKILL.md",
+        "line_start": 52,
+        "line_end": 52,
+        "snippet": "**Zero-dependency seed-send automation (when Resend is the ESP)**: `python3 \"${CLAUDE_PLUGIN_ROOT}/s"
+      }
+    ],
+    "finding_verdicts": [
+      {
+        "id": "filesystem:references/placement-telemetry-checklist.md:3:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 3 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:references/placement-telemetry-checklist.md:5:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 5 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:references/placement-telemetry-checklist.md:41:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 41 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "external_commands:SKILL.md:18:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 18 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:22:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 22 are Markdown code-fence delimiters around natural-language prompt examples. They do not invoke Ruby, a shell, or any executable."
+      },
+      {
+        "id": "external_commands:SKILL.md:24:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 24 are Markdown code-fence delimiters around natural-language prompt examples. They do not invoke Ruby, a shell, or any executable."
+      },
+      {
+        "id": "external_commands:SKILL.md:26:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 26 are Markdown code-fence delimiters around natural-language prompt examples. They do not invoke Ruby, a shell, or any executable."
+      },
+      {
+        "id": "external_commands:SKILL.md:28:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 28 are Markdown code-fence delimiters around natural-language prompt examples. They do not invoke Ruby, a shell, or any executable."
+      },
+      {
+        "id": "external_commands:SKILL.md:30:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 30 are Markdown code-fence delimiters around natural-language prompt examples. They do not invoke Ruby, a shell, or any executable."
+      },
+      {
+        "id": "external_commands:SKILL.md:32:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 32 are Markdown code-fence delimiters around natural-language prompt examples. They do not invoke Ruby, a shell, or any executable."
+      },
+      {
+        "id": "external_commands:SKILL.md:36:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 36 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:38:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 38 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:39:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 39 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:40:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 40 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:41:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 41 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:46:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 46 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:50:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 50 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:52:ruby-shell-backtick-execution",
+        "verdict": "confirmed",
+        "confidence": 0.97,
+        "reason": "The line documents a Python connector command whose --live option sends seed emails through Resend. Dry-run defaults reduce exposure, but the outbound side effect is real.",
+        "severity": "medium"
+      },
+      {
+        "id": "external_commands:SKILL.md:58:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 58 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:59:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 59 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:61:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 61 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:63:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 63 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:66:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 66 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:70:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 70 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:75:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 75 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:76:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 76 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:77:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 77 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:78:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 78 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:83:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 83 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:84:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The backticks on line 84 format labels, paths, percentages, or skill names in Markdown. They are not Ruby backtick operators or executable shell syntax."
+      },
+      {
+        "id": "network:SKILL.md:10:hardcoded-url",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The URL on line 10 is project homepage metadata. The skill does not request that address, send data there, or use it as an endpoint."
+      },
+      {
+        "id": "network:SKILL.md:13:hardcoded-url",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The URL on line 13 is project homepage metadata. The skill does not request that address, send data there, or use it as an endpoint."
+      },
+      {
+        "id": "filesystem:SKILL.md:18:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 18 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:38:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 38 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:42:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 42 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:46:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 46 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:50:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 50 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:52:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 52 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:56:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 56 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:58:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 58 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:66:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 66 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:70:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 70 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:75:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 75 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:76:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 76 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:77:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 77 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:78:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 78 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:79:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 79 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:83:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 83 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:84:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 84 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:85:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 85 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "filesystem:SKILL.md:87:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence on line 87 appears in a relative Markdown link to repository documentation, not runtime path construction. No untrusted path is opened or modified."
+      },
+      {
+        "id": "blocker:SKILL.md:6:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "Line 6 discusses email placement monitoring or a documented seed-send helper. It does not enumerate hosts, inspect the operating system, or perform system reconnaissance."
+      },
+      {
+        "id": "blocker:SKILL.md:31:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "Line 31 discusses email placement monitoring or a documented seed-send helper. It does not enumerate hosts, inspect the operating system, or perform system reconnaissance."
+      },
+      {
+        "id": "blocker:SKILL.md:50:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "Line 50 discusses email placement monitoring or a documented seed-send helper. It does not enumerate hosts, inspect the operating system, or perform system reconnaissance."
+      },
+      {
+        "id": "blocker:SKILL.md:52:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "Line 52 discusses email placement monitoring or a documented seed-send helper. It does not enumerate hosts, inspect the operating system, or perform system reconnaissance."
+      }
+    ],
+    "semantic_findings": [],
+    "critical_findings": [],
+    "high_findings": [],
+    "medium_findings": [
+      {
+        "title": "Ruby/shell backtick execution",
+        "description": "**Zero-dependency seed-send automation (when Resend is the ESP)**: `python3 \"${CLAUDE_PLUGIN_ROOT}/s",
+        "locations": [
+          {
+            "file": "SKILL.md",
+            "line_start": 52,
+            "line_end": 52
+          }
+        ],
+        "review_kind": "capability",
+        "source_category": "external_commands",
+        "source_severity": "medium",
+        "confidence": 0.97,
+        "confidence_reasoning": "The line documents a Python connector command whose --live option sends seed emails through Resend. Dry-run defaults reduce exposure, but the outbound side effect is real."
+      }
+    ],
+    "low_findings": [],
+    "dangerous_patterns": [],
+    "files_scanned": 2,
+    "total_lines": 130,
+    "audit_model": "claude",
+    "audited_at": "2026-07-26T10:21:10.442Z",
+    "agent_auto_install_policy": "allowed",
+    "manual_install_policy": "allowed"
+  },
+  "content": {
+    "user_title": "Monitor Email Inbox Placement and Sender Reputation",
+    "value_statement": "Mailbox placement can shift after every campaign, while provider dashboards and seed tests remain fragmented. This skill combines your exports into provider trends, deltas, and clear follow-up actions.",
+    "seo_keywords": [
+      "Claude",
+      "Codex",
+      "Claude Code",
+      "inbox placement monitor",
+      "email deliverability analysis",
+      "Gmail Postmaster analysis",
+      "Microsoft SNDS reporting",
+      "sender reputation tracking",
+      "seed list email testing",
+      "spam placement trends"
+    ],
+    "actual_capabilities": [
+      "Reads provider-level inbox, spam, promotions, and other placement from user-supplied seed-test results.",
+      "Summarizes Gmail Postmaster domain reputation, IP reputation, spam-rate, and feedback-loop trends.",
+      "Summarizes Microsoft SNDS IP status, complaint-rate, volume, and spam-trap trends.",
+      "Compares current and prior sends, naming each provider regression and its magnitude.",
+      "Labels metrics as measured, user-provided, or estimated and marks missing providers as NEEDS_INPUT.",
+      "Produces a reusable SEND-S placement snapshot for downstream deliverability review."
+    ],
+    "limitations": [
+      "Requires user-provided seed tests, dashboard exports, or pasted telemetry; it cannot infer missing placement data.",
+      "Does not run SPF, DKIM, or DMARC preflight checks and does not calculate the full Email Quality Score.",
+      "Cannot compute send-over-send change without a prior baseline; the first complete run becomes that baseline.",
+      "Seed-list results represent tested mailboxes and do not guarantee placement for every recipient."
+    ],
+    "use_cases": [
+      {
+        "title": "Diagnose a campaign placement drop",
+        "description": "Compare the latest seed test with the prior send and identify which mailbox providers regressed.",
+        "target_user": "Email marketing manager"
+      },
+      {
+        "title": "Track sender reputation across providers",
+        "description": "Combine Gmail Postmaster and Microsoft SNDS exports into a directional reputation and complaint-rate trend.",
+        "target_user": "Email deliverability specialist"
+      },
+      {
+        "title": "Establish a post-send baseline",
+        "description": "Record provider placement after a migration, warming change, or new campaign strategy for future comparisons.",
+        "target_user": "Lifecycle or growth team"
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Review one seed test",
+        "prompt": "Review this seed-test result for [domain]. Report inbox, spam, and promotions placement by provider. Mark every missing provider as NEEDS_INPUT.",
+        "scenario": "Beginner review without a prior baseline"
+      },
+      {
+        "title": "Compare two sends",
+        "prompt": "Compare these current and prior seed tests for [domain]. Name every provider regression, show its magnitude, and state whether placement is holding.",
+        "scenario": "Intermediate send-over-send comparison"
+      },
+      {
+        "title": "Combine placement and reputation",
+        "prompt": "Analyze these seed-test, Gmail Postmaster, and Microsoft SNDS exports. Connect placement changes with domain reputation, IP status, complaints, and trap hits.",
+        "scenario": "Advanced multi-source diagnosis"
+      },
+      {
+        "title": "Build a rolling deliverability trend",
+        "prompt": "Trend these [N] sends for [domain] using the [profile] profile. Identify recurring provider regressions and prepare a reusable SEND-S placement handoff.",
+        "scenario": "Advanced longitudinal monitoring"
+      }
+    ],
+    "output_examples": [
+      {
+        "input": "Gmail inbox 88%, promotions 10%, spam 2%; Outlook inbox 72%, junk 28%; no prior baseline.",
+        "output": "Placement is mixed. Gmail is inbox-dominant, while Outlook needs attention because 28% reached junk. No delta is available, so this run becomes the baseline. Yahoo and Apple are NEEDS_INPUT."
+      },
+      {
+        "input": "Yahoo inbox fell from 96% to 71%. Gmail reputation changed from High to Medium, and spam rate rose from 0.08% to 0.14%.",
+        "output": "Placement is degrading. Yahoo inbox placement fell 25 points. Gmail reputation declined, and spam rate crossed the 0.1% red line. Review sender authentication and reputation setup next."
+      },
+      {
+        "input": "Gmail, Outlook, Yahoo, and Apple placement stayed within two points. SNDS remained green with no trap hits.",
+        "output": "Placement is holding. No provider shows a material regression, and Microsoft IP reputation remains stable. Save this snapshot as the next baseline."
+      }
+    ],
+    "best_practices": [
+      "Use the same seed addresses and measurement method across sends so comparisons remain meaningful.",
+      "Provide complete exports and label each reporting period, domain, IP, provider, and sending profile.",
+      "Confirm before any live seed send, and verify every recipient belongs to the intended seed list."
+    ],
+    "anti_patterns": [
+      "Do not treat a missing mailbox provider as passing; mark it NEEDS_INPUT.",
+      "Do not infer a send-over-send change when no prior baseline exists.",
+      "Do not use this skill as a replacement for authentication preflight or full Email Quality Score gating."
+    ],
+    "faq": [
+      {
+        "question": "What data should I provide?",
+        "answer": "Provide seed-test placement by provider, Gmail Postmaster exports, Microsoft SNDS exports, ESP delivery data, and a prior baseline when available."
+      },
+      {
+        "question": "Can the skill access my provider dashboards directly?",
+        "answer": "It primarily analyzes exports or pasted results from your accounts. Optional connectors may automate collection when separately configured."
+      },
+      {
+        "question": "Does this skill send test emails?",
+        "answer": "It can reference a Resend seed-send helper. The helper is dry-run by default and requires explicit confirmation before --live sending."
+      },
+      {
+        "question": "Does it check SPF, DKIM, or DMARC?",
+        "answer": "No. Use a deliverability preflight workflow for authentication checks, then use this skill for post-send placement trends."
+      },
+      {
+        "question": "What happens when a provider is missing?",
+        "answer": "The provider is marked NEEDS_INPUT. The skill does not assume a pass or invent a placement rate."
+      },
+      {
+        "question": "What happens when there is no prior send?",
+        "answer": "The skill reports current placement without a delta and records the complete run as the next comparison baseline."
+      }
+    ]
+  },
+  "file_structure": [
+    {
+      "name": "references",
+      "type": "dir",
+      "path": "references",
+      "children": [
+        {
+          "name": "placement-telemetry-checklist.md",
+          "type": "file",
+          "path": "references/placement-telemetry-checklist.md",
+          "lines": 42
+        }
+      ]
+    },
+    {
+      "name": "SKILL.md",
+      "type": "file",
+      "path": "SKILL.md",
+      "lines": 88
+    }
+  ]
+}

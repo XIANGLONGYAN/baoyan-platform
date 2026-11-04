@@ -1,0 +1,92 @@
+{
+  "id": "4444J99/a-i--skills@df5445878f12d78d81ec48571fa11063f9a5cd46:distributions/codex/skills/transcript-promotion/SKILL.md",
+  "repository": "4444J99/a-i--skills",
+  "source_url": "https://github.com/4444J99/a-i--skills/blob/df5445878f12d78d81ec48571fa11063f9a5cd46/distributions/codex/skills/transcript-promotion/SKILL.md",
+  "source_path": "distributions/codex/skills/transcript-promotion/SKILL.md",
+  "source_commit": "df5445878f12d78d81ec48571fa11063f9a5cd46",
+  "retrieved_at": "2026-11-04T20:30:09.252453+00:00",
+  "source_git_blob_sha": "a5f6a59db61847e28a60730e71595a455db7cd7c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 17,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "transcript-promotion",
+  "description": "Use when substantive inline content delivered during a session lives only in the JSONL transcript and needs promotion to a durable, surface-discoverable, remote-backed artifact. Triggers on \"persist this\", \"promote to a plan\", \"make this survive context exit\", \"engine log N\", or when closeout flags a deliverable as \"inline only — not file-persisted\". Provides the four-phase extract → frontmatter → propagate → register protocol. Sibling to artifact-resurfacing (which reconciles citations pointing at nothing); this one rescues content that exists without citation.",
+  "sha256": "7e6c6b087aa0f8946cbaae1e8c769a21599b6408d6120db25fbea65c9164c66a",
+  "candidate_categories": [
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/4444J99/a-i--skills/df5445878f12/distributions/codex/skills/transcript-promotion/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "distributions/codex/skills/transcript-promotion/examples/2026-05-20-engine-logs-2-and-3.md",
+      "sha256": "9eecdd964d13be41e576d8988c3cda758f72a88b8ce07a04003ae711cfb5093e",
+      "source_git_blob_sha": "19f6e8aec58e7ca32c1c8b978b67d27100af4339",
+      "source_git_mode": "100644",
+      "bytes": 5811
+    },
+    {
+      "source_path": "distributions/codex/skills/transcript-promotion/references/composition-with-artifact-resurfacing.md",
+      "sha256": "445694ddee99c01967b34ac2f6e2812d0a48611642d62e143c8738e953ff5f7b",
+      "source_git_blob_sha": "0671a35bc0fa058d3580d43651696c0e4849991d",
+      "source_git_mode": "100644",
+      "bytes": 3671
+    },
+    {
+      "source_path": "distributions/codex/skills/transcript-promotion/references/composition-with-closeout.md",
+      "sha256": "47342b0c09da908594de078272c672778c8305a2942c8438f5a2ba586da0e566",
+      "source_git_blob_sha": "1baebf327c60bc5dbd6efde8d966a41a8b2e675a",
+      "source_git_mode": "100644",
+      "bytes": 3721
+    },
+    {
+      "source_path": "distributions/codex/skills/transcript-promotion/references/engine-log-series.md",
+      "sha256": "76851bfca9cf06f8b0ef039cf2112c1140df503684291493e138c42fbcb850a1",
+      "source_git_blob_sha": "1bdb0180d35c6626a624a2c00207d38c658fca5e",
+      "source_git_mode": "100644",
+      "bytes": 2907
+    },
+    {
+      "source_path": "distributions/codex/skills/transcript-promotion/references/known-promotion-pitfalls.md",
+      "sha256": "e9dadbc9873fd5d35919ed19984a729e685601867659cdc464436b4ec8a74182",
+      "source_git_blob_sha": "3430e186139da8b23eb88bba0815e5e89d10992f",
+      "source_git_mode": "100644",
+      "bytes": 2649
+    },
+    {
+      "source_path": "distributions/codex/skills/transcript-promotion/scripts/extract-anchor-range.sh",
+      "sha256": "ef5669baf79d2475f6d5fb6ac16996cfa7ce717d521ed47a7b330b457351e105",
+      "source_git_blob_sha": "6e22d8e337a46ebf13ce9cdf42e5c7559fb73370",
+      "source_git_mode": "100755",
+      "bytes": 2391
+    },
+    {
+      "source_path": "distributions/codex/skills/transcript-promotion/scripts/propagate-via-chezmoi.sh",
+      "sha256": "e28ed45c6a8440d1c6e5fc8290a91b42b0d06c627b2b418ee647f3551a78dcb9",
+      "source_git_blob_sha": "a07ab825499955969ef4c2d0026d4cd322e81f2f",
+      "source_git_mode": "100755",
+      "bytes": 2879
+    },
+    {
+      "source_path": "distributions/codex/skills/transcript-promotion/scripts/propose-frontmatter.py",
+      "sha256": "a404ed25c36bd71f610551dcea5b70695e55671bbc7dc5a798caa73a34a3e52c",
+      "source_git_blob_sha": "f4cd7aba08874c37ac3711b1ea5f3ecc055d55d2",
+      "source_git_mode": "100755",
+      "bytes": 3782
+    }
+  ]
+}

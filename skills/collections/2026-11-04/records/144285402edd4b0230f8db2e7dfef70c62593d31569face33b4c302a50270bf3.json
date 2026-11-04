@@ -1,0 +1,123 @@
+{
+  "id": "yunshu0909/yunshu_skillshub@a64760613c728a6f8f491b72ccbd54424a7807da:coding/backend-logic-design/SKILL.md",
+  "repository": "yunshu0909/yunshu_skillshub",
+  "source_url": "https://github.com/yunshu0909/yunshu_skillshub/blob/a64760613c728a6f8f491b72ccbd54424a7807da/coding/backend-logic-design/SKILL.md",
+  "source_path": "coding/backend-logic-design/SKILL.md",
+  "source_commit": "a64760613c728a6f8f491b72ccbd54424a7807da",
+  "retrieved_at": "2026-11-04T20:18:51.850973+00:00",
+  "source_git_blob_sha": "dae903b3c6867889118d1654e39b21b56f15d8c2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 788,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2",
+    "skillsmp:pagination-followup:幻灯片:page2",
+    "skillsmp:pagination-followup:推免:page2",
+    "skillsmp:pagination-followup:模拟面试:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "backend-logic-design",
+  "description": "和用户一起把一个功能「看不见的部分」敲定：数据存哪、谁写谁读、怎么加载、怎么保存、默认值和升级、核心执行规则、出问题时怎么办、旧东西怎么迁。每条规则带编号、案例和状态（已定 / 方案里有但你没拍板 / 待你定 / AI 定），用户只回答带案例的新选择题、过目没拍过板的规则；给用户看的是按「你会问的问题」分组的问答卡片（最绕的逻辑配可点的模拟器）；最后请另一家模型只读查边界，问题闭环后封成后端逻辑包，PRD、测试用例和代码审核按规则编号追溯。触发：前端交互已定、用户说「还有很多后端逻辑 / 加载 / 配置要讲清楚」「有没有遗漏的边界条件」「规则讲清楚」；或没有界面但规则复杂的功能（调度、同步、配置、额度、迁移）。分三档用：规则多且互相影响出完整包；少量清楚的变化只出规则表；行为不变的技术修复跳过。不适用于：页面长什么样、怎么排（用 page-solution-design）；写 PRD / 测试用例（本 skill 的规则包是它们的输入）；纯代码重构、性能调优、架构巡检报告。",
+  "sha256": "351704a63ab4c0c4ea52bebbbcb462cd347d5f393cf93be28f62a5f4ba89db06",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/yunshu0909/yunshu_skillshub/a64760613c72/coding/backend-logic-design/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "coding/backend-logic-design/assets/template.html",
+      "sha256": "b03c83751c0a317b8db99385b9f1f7284188ee0194988d3b052b63d8a54452f7",
+      "source_git_blob_sha": "fded418b944b98645b9d5dec8cf9e39d071c3b84",
+      "source_git_mode": "100644",
+      "bytes": 6638
+    },
+    {
+      "source_path": "coding/backend-logic-design/examples/审核配置/cards.json",
+      "sha256": "efd92a614fbf231ed69ce04b1d03104879ae6dec4a552ab2cc5a09c804c65381",
+      "source_git_blob_sha": "939a62398f16e919ca5d6805a8cf0d5f1ac5ac26",
+      "source_git_mode": "100644",
+      "bytes": 9121
+    },
+    {
+      "source_path": "coding/backend-logic-design/examples/审核配置/rules.json",
+      "sha256": "948bd679c268591fbc8554c8375741d206b277690b7c395df8aa7f2e5a377bfc",
+      "source_git_blob_sha": "bdde459c24f3c03d3467f1d46c625147144dd21a",
+      "source_git_mode": "100644",
+      "bytes": 33653
+    },
+    {
+      "source_path": "coding/backend-logic-design/examples/审核配置/sim-挑模型.html",
+      "sha256": "e717f33e7611f88d22d644f8da8828b0a602aebb7c658d9af254613a9224dabf",
+      "source_git_blob_sha": "b19d6c38aa508dd0a0f6ef5b7721a5aa8cbb6270",
+      "source_git_mode": "100644",
+      "bytes": 3821
+    },
+    {
+      "source_path": "coding/backend-logic-design/examples/审核配置/后端规则-审核配置.md",
+      "sha256": "0225e7e300b1dac9e4957313e01ed095657dad1e0b6a8a32c4feee6710396f70",
+      "source_git_blob_sha": "7a14be78b62fadad6a086f944d9a006ce448d06d",
+      "source_git_mode": "100644",
+      "bytes": 30242
+    },
+    {
+      "source_path": "coding/backend-logic-design/examples/审核配置/后端逻辑-审核配置.html",
+      "sha256": "eabd1cc845516e1f24f03f3ddb3668609e8fabccb71e3da44aedce6c9f6df21c",
+      "source_git_blob_sha": "058b08697dfebd6f5febd8cc0946de043e69f78d",
+      "source_git_mode": "100644",
+      "bytes": 49737
+    },
+    {
+      "source_path": "coding/backend-logic-design/references/业务题模板.md",
+      "sha256": "c7d205b334c56dbd2a957dd8141ec781e7e4a261d64aa8c985709c586dc3938c",
+      "source_git_blob_sha": "80d3272e5c3a30ad55512700046d5981bc71d4d5",
+      "source_git_mode": "100644",
+      "bytes": 1164
+    },
+    {
+      "source_path": "coding/backend-logic-design/references/回流模板.md",
+      "sha256": "48f2c4d9175abb0150a6f5dcf5e07bb6eb10ccce08644356491e4f6454f1a668",
+      "source_git_blob_sha": "9d15fac1353df389a554095c8190b5832b30499b",
+      "source_git_mode": "100644",
+      "bytes": 1354
+    },
+    {
+      "source_path": "coding/backend-logic-design/references/模拟器写法.md",
+      "sha256": "f993d2f3eda32a98187a0d5b2379e602b2df2a34c5db07d5265a4c58a404af09",
+      "source_git_blob_sha": "d860df691bc3643c4c510ad1d3d5a5fe7aac27bb",
+      "source_git_mode": "100644",
+      "bytes": 2278
+    },
+    {
+      "source_path": "coding/backend-logic-design/references/规则写法.md",
+      "sha256": "3071e0f5bfcb678c679125f8a7e57720dc448f3a4c5b8ec2a01262002c768fc2",
+      "source_git_blob_sha": "2374433df72cfe3336cfa682e3b8b1172f999fc4",
+      "source_git_mode": "100644",
+      "bytes": 6924
+    },
+    {
+      "source_path": "coding/backend-logic-design/references/边界清单.md",
+      "sha256": "1e59dc7406c23d4aa69ead6c2e526838a4e67a335ef018a3660c9fa71ffe6f88",
+      "source_git_blob_sha": "146cf239e9f4b7074821cf2eb05cc8e55069f2db",
+      "source_git_mode": "100644",
+      "bytes": 5402
+    },
+    {
+      "source_path": "coding/backend-logic-design/scripts/build.py",
+      "sha256": "d343439302707f6c1ff97cd7025e68fdcccedb170c29cc204464df3dca3c9e1d",
+      "source_git_blob_sha": "c88976213d12d2f4edc14e2d3ef8f933659fc4d2",
+      "source_git_mode": "100644",
+      "bytes": 26055
+    }
+  ]
+}

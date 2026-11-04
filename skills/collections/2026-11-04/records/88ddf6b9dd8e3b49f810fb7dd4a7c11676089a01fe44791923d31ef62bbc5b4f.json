@@ -1,0 +1,78 @@
+{
+  "id": "huytran1120/vie-agentic-skills@82ab22bd228a654a7eaa218686ba3da87d277db3:skills/literature-search-arxiv/SKILL.md",
+  "repository": "huytran1120/vie-agentic-skills",
+  "source_url": "https://github.com/huytran1120/vie-agentic-skills/blob/82ab22bd228a654a7eaa218686ba3da87d277db3/skills/literature-search-arxiv/SKILL.md",
+  "source_path": "skills/literature-search-arxiv/SKILL.md",
+  "source_commit": "82ab22bd228a654a7eaa218686ba3da87d277db3",
+  "retrieved_at": "2026-11-04T20:48:06.728288+00:00",
+  "source_git_blob_sha": "92f6c478280c50b3f04847b1cb9cae8e9af41b5b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 50,
+  "discovery_origins": [
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..4607:page1",
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..6143:page1",
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:12288..24575:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page2",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..24575:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-search-arxiv",
+  "description": "Search for scientific papers, preprints, and publications on arXiv. Extract metadata, abstracts, and download full-text PDFs or HTML versions of papers. Use when the user asks to find research papers, literature, or specific arXiv IDs.",
+  "sha256": "5efe1048ae2469397c1d0ea5093173249dce877d0fa1bd28f2b1e80f073adc8e",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/huytran1120/vie-agentic-skills/82ab22bd228a/skills/literature-search-arxiv/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/literature-search-arxiv/references/citation.bib",
+      "sha256": "3f3ae780a0aa2cfb0c3fa008eecfb89d9bf68640944a6debd802df3e6222d7ea",
+      "source_git_blob_sha": "96d954c34e5c324505a8e7bf71c50a53ad15ef1d",
+      "source_git_mode": "100644",
+      "bytes": 366
+    },
+    {
+      "source_path": "skills/literature-search-arxiv/references/query_syntax.md",
+      "sha256": "648ad68a3fa7e32f8e1b7ef1762c932b80a7b447fee86f32616cad3a446a674d",
+      "source_git_blob_sha": "713d27261c8e3c91ccb686d83a163d10df974ce5",
+      "source_git_mode": "100644",
+      "bytes": 997
+    },
+    {
+      "source_path": "skills/literature-search-arxiv/scripts/download_paper.py",
+      "sha256": "dc980dc135b9e5d00e7b1853c55c00ba41833d758149ba8e8dec31249da4139e",
+      "source_git_blob_sha": "efcb2742924394dcadcfd7aac8b163c7d4c979db",
+      "source_git_mode": "100755",
+      "bytes": 3455
+    },
+    {
+      "source_path": "skills/literature-search-arxiv/scripts/download_paper_source.py",
+      "sha256": "d672a83af5d3c1f34bf11cd2a86b88ebe59c94bc6c19bd2bfb764c0992801c80",
+      "source_git_blob_sha": "38798147539395dc5102a90f19382828c4fbaa7e",
+      "source_git_mode": "100755",
+      "bytes": 2881
+    },
+    {
+      "source_path": "skills/literature-search-arxiv/scripts/search_arxiv.py",
+      "sha256": "34b8ea10bfe3e133a624339fcce260b47e8386fcfad50f81cd439b274cbafdf9",
+      "source_git_blob_sha": "b8ffa55803637e0f0ebcdd5dc675472a4d47598c",
+      "source_git_mode": "100755",
+      "bytes": 5118
+    }
+  ]
+}

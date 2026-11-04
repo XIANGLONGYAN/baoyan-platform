@@ -4,19 +4,27 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/SKILL.md",
   "source_path": "data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:55:15.487000+00:00",
+  "retrieved_at": "2026-11-04T20:46:09.181010+00:00",
   "source_git_blob_sha": "c39ffa3a5c329bfe584b110645f04ef4ab61962f",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:55:15.487000+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "obs-memory",
-  "description": "Persistent Obsidian-based memory for coding agents. Use at session start to orient from a knowledge vault",
+  "description": "Persistent Obsidian-based memory for coding agents. Use at session start to orient from a knowledge vault, during work to look up architecture/component/pattern notes, and when discoveries are made to write them back. Activate when the user mentions obsidian memory, obsidian vault, obsidian notes, or /obs commands. Provides commands: init, analyze, recap, project, note, todo, lookup, relate.",
   "sha256": "3c16f13be050aba39f9f59ffcffe111e84546350e54a4e29bc1123905711c4e9",
   "candidate_categories": [
     "profile"
@@ -27,9 +35,94 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/description_ar.txt",
+      "sha256": "2006ac75d1fef6cbb94eab6585cb9275b36edf374d6a57397978e2cdd79f9b1b",
+      "source_git_blob_sha": "b43b46ad95f263afb6da36bd888e9efb4cdcdc03",
+      "source_git_mode": "100644",
+      "bytes": 702
+    },
+    {
+      "source_path": "data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/description_cn.txt",
+      "sha256": "8dac0aff71149fcf0711a7c909d63e32e7f4b12810c8359494ce60ced58e91f1",
+      "source_git_blob_sha": "582281dd1ae4336e32852227c2ffcc5a2221b644",
+      "source_git_mode": "100644",
+      "bytes": 375
+    },
+    {
+      "source_path": "data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/description_de.txt",
+      "sha256": "0aaad61ffea1e0c0024dd9af932dfb7c6162105d4c4a613e23889fad427553e2",
+      "source_git_blob_sha": "5a49a1e7ebe7b9a8151c42f9247c030bacc0cd36",
+      "source_git_mode": "100644",
+      "bytes": 539
+    },
+    {
+      "source_path": "data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/description_en.txt",
+      "sha256": "bfd996cbd846d94b11735ddab3f9430a807045c630dfbb8b457d7df4db222c62",
+      "source_git_blob_sha": "37e0073b47131827514f86d690ed24f3ac69eaba",
+      "source_git_mode": "100644",
+      "bytes": 395
+    },
+    {
+      "source_path": "data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/description_es.txt",
+      "sha256": "b045c175808fb7251d409d877fe083cb5c9f958dcca4965b49522c2f89fc1108",
+      "source_git_blob_sha": "d951191fecb0ab63ec14138d33d7b512c53b1737",
+      "source_git_mode": "100644",
+      "bytes": 509
+    },
+    {
+      "source_path": "data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/description_fr.txt",
+      "sha256": "0aa617915315702e8ff127cccfefcdfb35a88be596753730d9b9d9fc9e5066a8",
+      "source_git_blob_sha": "53bab59550249bd33b9d421a888b0a4f7ba4ed7b",
+      "source_git_mode": "100644",
+      "bytes": 549
+    },
+    {
+      "source_path": "data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/description_it.txt",
+      "sha256": "4326598463c41b58462e92d4652c3c94c175f010e5e6ec7c5b919d84da73ac02",
+      "source_git_blob_sha": "26ced5b89a5f5317fb7b8207959961eb2b3ac5d3",
+      "source_git_mode": "100644",
+      "bytes": 485
+    },
+    {
+      "source_path": "data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/description_ja.txt",
+      "sha256": "77d6c642323067706f24145508f2fb0b1fe2d347770fdfd4263eb84de1e71080",
+      "source_git_blob_sha": "3eae0dcef1c9e2e1a4abe5c27cc0a29d1da14c6e",
+      "source_git_mode": "100644",
+      "bytes": 636
+    },
+    {
+      "source_path": "data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/description_ko.txt",
+      "sha256": "badaec283a09e3a46f4f0aeccc4bd920b4715f59538db10b8dd12c95181b215f",
+      "source_git_blob_sha": "2b722bc1f18647647ad173581acbc5da1728b705",
+      "source_git_mode": "100644",
+      "bytes": 491
+    },
+    {
+      "source_path": "data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/description_ru.txt",
+      "sha256": "1692b5da051c15ac39f5224ca1f3f2b4451eb4da5bbbcdd3228779cd5586024a",
+      "source_git_blob_sha": "d896782ecc798a5e86ae487901154699f8c3af26",
+      "source_git_mode": "100644",
+      "bytes": 852
+    },
+    {
+      "source_path": "data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/description_tw.txt",
+      "sha256": "28cb939673c8e32869d6327649258a810087500dbc066568df287eea1f380880",
+      "source_git_blob_sha": "979c0eb89736621967c9f85799d0169cb5d5c866",
+      "source_git_mode": "100644",
+      "bytes": 378
+    },
+    {
+      "source_path": "data/skills-md/adamtylerlynch/obsidian-agent-memory-skills/obs-memory/stats.json",
+      "sha256": "57c9f758a8e4d89e41bda389c065c3d30a7a09deec3d60b9706fb624aa2e6588",
+      "source_git_blob_sha": "5815c046bc67988ce8b7d9ddbaebdbef16c46359",
+      "source_git_mode": "100644",
+      "bytes": 66
+    }
+  ]
 }

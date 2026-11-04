@@ -1,0 +1,109 @@
+{
+  "id": "ziyabicilecommerce-hub/ai-cash-machine@424cab6774c6be441529f6fe5544fd0f3744d69b:.claude/skills/clinical-research/SKILL.md",
+  "repository": "ziyabicilecommerce-hub/ai-cash-machine",
+  "source_url": "https://github.com/ziyabicilecommerce-hub/ai-cash-machine/blob/424cab6774c6be441529f6fe5544fd0f3744d69b/.claude/skills/clinical-research/SKILL.md",
+  "source_path": ".claude/skills/clinical-research/SKILL.md",
+  "source_commit": "424cab6774c6be441529f6fe5544fd0f3744d69b",
+  "retrieved_at": "2026-11-04T20:16:13.832097+00:00",
+  "source_git_blob_sha": "54e8a25e4d652825f1cb789efa1b41237a590ef8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "clinical-research",
+  "description": "Use when designing a prospective clinical study before submission — selecting and classifying endpoints (primary / key-secondary / exploratory, with surrogate-endpoint flagging), estimating sample size and power for two-arm designs (means / proportions / survival), or scoring a study plan for feasibility and a GO / GO-WITH-CONDITIONS / REDESIGN / NO-GO phase-gate decision. Every output is an ESTIMATE plus a named human owner (clinician / biostatistician / regulatory owner) — never clinical fact, never a finished protocol. Distinct from ra-qm-team, which handles the regulatory/QM submission (ISO 13485, EU MDR, FDA 510(k)/PMA/QSR), not the study design.",
+  "sha256": "2ee6764353ca5dd7b2366557be898e4aea17c7223e0f9ac6799c9b21a0ef8041",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/ziyabicilecommerce-hub/ai-cash-machine/424cab6774c6/.claude/skills/clinical-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/clinical-research/assets/protocol_synopsis_template.md",
+      "sha256": "771c5a858d8003885ebf40994d4e7e1bc6eea2b95acd5443c3baadf8c547e429",
+      "source_git_blob_sha": "37daeb69a901bc28fb931127fd8ade39ee26bc47",
+      "source_git_mode": "100644",
+      "bytes": 1950
+    },
+    {
+      "source_path": ".claude/skills/clinical-research/references/endpoint_and_power.md",
+      "sha256": "cf64ef85371ed60da0154f57206f5ee930b334d8d05784ed4219148bd6a00564",
+      "source_git_blob_sha": "902e3f7e801151b919d25c42dfdfc68e4998aac5",
+      "source_git_mode": "100644",
+      "bytes": 3110
+    },
+    {
+      "source_path": ".claude/skills/clinical-research/references/study_design_canon.md",
+      "sha256": "a405ca4bb0127a1aacee1b6c2616a5e0aed35c9fe10427359c9e8483aa1a55da",
+      "source_git_blob_sha": "a1c0bb82df51a4ec5446397dbf74805c86fb365e",
+      "source_git_mode": "100644",
+      "bytes": 3078
+    },
+    {
+      "source_path": ".claude/skills/clinical-research/references/trial_operations.md",
+      "sha256": "1e2cf94b86dd44a98a96b30066f37cc8b371932cbead4b3b920268487b716428",
+      "source_git_blob_sha": "b1bbc842931b7e61a28e1a8f8a40b89f26a80392",
+      "source_git_mode": "100644",
+      "bytes": 2957
+    },
+    {
+      "source_path": ".claude/skills/clinical-research/scripts/ar_evaluator.py",
+      "sha256": "4b2c5a047f4db6cecc633c72f2e3d203adccf7a9d139448e432e6374af65a7f5",
+      "source_git_blob_sha": "de7770f5ceaef36063b42c423d0057a0d9268cfe",
+      "source_git_mode": "100644",
+      "bytes": 2754
+    },
+    {
+      "source_path": ".claude/skills/clinical-research/scripts/config_loader.py",
+      "sha256": "a11052365a00da34b26051ce07ed1119600210917b19197cd9ea1c60078c5ba1",
+      "source_git_blob_sha": "cbfc194df028267254abef0b21308500c2d4c531",
+      "source_git_mode": "100644",
+      "bytes": 4101
+    },
+    {
+      "source_path": ".claude/skills/clinical-research/scripts/endpoint_selector.py",
+      "sha256": "f203e064e5e37cb964828ba893e5396dc46cdd44d79b7646a9bc4c3ba9edd73d",
+      "source_git_blob_sha": "4d754482d03ef48cb87100112cb0556c18b50ec6",
+      "source_git_mode": "100644",
+      "bytes": 6783
+    },
+    {
+      "source_path": ".claude/skills/clinical-research/scripts/onboard.py",
+      "sha256": "7032774a75be13046bd2f3e810b882e09b1d1f24f4535eacffb3889e6bf59a48",
+      "source_git_blob_sha": "69d9b5d3a4d9ffd4ea576ff6ee30ab0b1e7354d4",
+      "source_git_mode": "100644",
+      "bytes": 5551
+    },
+    {
+      "source_path": ".claude/skills/clinical-research/scripts/phase_gate_scorer.py",
+      "sha256": "3f030a4aeefec1a38a153542c73168ac3c5a2d859376a3aefc8feb7e80bc85a3",
+      "source_git_blob_sha": "4e54dc260221af46c9948ff3c23d1aafbd061d87",
+      "source_git_mode": "100644",
+      "bytes": 9390
+    },
+    {
+      "source_path": ".claude/skills/clinical-research/scripts/sample_size_estimator.py",
+      "sha256": "c755b9d65630cef753d02d0c9a6ceffcb5531951f910937aa9498750ddc7bff5",
+      "source_git_blob_sha": "596c193efb5a5aa430c022a5a1c454f63a3c61ee",
+      "source_git_mode": "100644",
+      "bytes": 8739
+    }
+  ]
+}

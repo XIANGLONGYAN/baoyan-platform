@@ -1,0 +1,236 @@
+{
+  "id": "internet-court/internet-court-skill@462bf30efaea73c8af4ed9d6e9970d4495224ad2:vendored/solana/solana-dev/SKILL.md",
+  "repository": "internet-court/internet-court-skill",
+  "source_url": "https://github.com/internet-court/internet-court-skill/blob/462bf30efaea73c8af4ed9d6e9970d4495224ad2/vendored/solana/solana-dev/SKILL.md",
+  "source_path": "vendored/solana/solana-dev/SKILL.md",
+  "source_commit": "462bf30efaea73c8af4ed9d6e9970d4495224ad2",
+  "retrieved_at": "2026-11-04T21:39:22.475008+00:00",
+  "source_git_blob_sha": "ce82ee40a0c1373727f3424352ae1bfacbc16a2c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7057,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:决策分析:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "solana-dev",
+  "description": "Use when user asks to \"build a Solana dapp\", \"write an Anchor program\", \"create a token\", \"debug Solana errors\", \"set up wallet connection\", \"test my Solana program\", \"deploy to devnet\", or \"explain Solana concepts\" (rent, accounts, PDAs, CPIs, etc.). Also use for quick on-chain lookups via public RPC + curl — \"what's the balance of <wallet>\", \"look up transaction <sig>\", \"token balance for <account>\", \"check this address on mainnet/devnet\". End-to-end Solana development playbook covering wallet connection, Anchor/Pinocchio programs, Codama client generation, Surfpool/LiteSVM/Mollusk testing, security checklists, and JSON-RPC curl lookups against public clusters. Prefers @solana/kit v7 plugin clients (createClient + .use()), wallet connection via @solana/kit-plugin-wallet + @solana/react, web3.js v3 (Kit internals, RC) as the migration target for legacy codebases, and Surfpool for local networks and integration testing.",
+  "sha256": "2c60d85dd38dc1ca1bfdf9c43b4d51614dc859aa9899c08ae57f5bff4f2d0e18",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "vendored/solana/solana-dev/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/internet-court/internet-court-skill/462bf30efaea/vendored/solana/solana-dev/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "vendored/solana/solana-dev/LICENSE",
+      "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+      "source_git_blob_sha": "14fac913ccf80234b1848540089a3bbcb6e5283d",
+      "source_git_mode": "100644",
+      "bytes": 1056
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/anchor/migrating-v0.32-to-v1.md",
+      "sha256": "a82dbadf0f397d6f7f8c68a8534b8431114b0bbe41f663b6467a196bb73c4eb7",
+      "source_git_blob_sha": "3aeccbcaf72b38ac5874e3b87dfdacc8e13f46fb",
+      "source_git_mode": "100644",
+      "bytes": 32004
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/common-errors.md",
+      "sha256": "0aa0883f754bfb3c9bb53bb40cbf2de7db39220758ae6d46292ef0d153c644ce",
+      "source_git_blob_sha": "712f27f3270a54ef9b4ff9f931f4cc66f02b5ce6",
+      "source_git_mode": "100644",
+      "bytes": 21024
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/compatibility-matrix.md",
+      "sha256": "2414b469f022eb454ed2c3d00c345cc3486192bf5bbe954181c83d08e359e452",
+      "source_git_blob_sha": "054ec8411f76ad480bcfc5bbe42d77683c249238",
+      "source_git_mode": "100644",
+      "bytes": 15342
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/confidential-transfers.md",
+      "sha256": "3f834b7ae8bca3652981a0325ac208f77132fb8dfedaf0f06be7bd7632ca2209",
+      "source_git_blob_sha": "68e7a62bd947fe80b4a643aacec5758877f75d39",
+      "source_git_mode": "100644",
+      "bytes": 26096
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/frontend.md",
+      "sha256": "eb5600c20b72ecfcb0cf72baf067943723cb0cbcc46434884261079cc0706647",
+      "source_git_blob_sha": "7f9a5df8c650b5c570a61e18ba2451cdbad1d7f1",
+      "source_git_mode": "100644",
+      "bytes": 10538
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/idl-codegen.md",
+      "sha256": "f4a784d33a99dd3fa2283433381aa9595e6a605ec80cc7e866e1b355bbfdca75",
+      "source_git_blob_sha": "e1716413a6046274ca4573db428bc93bbfca1e52",
+      "source_git_mode": "100644",
+      "bytes": 1621
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/kit-web3-interop.md",
+      "sha256": "36d8294fdf22d02da19be68818aff3ff08f03779a1ea92396146446e2718c1ba",
+      "source_git_blob_sha": "694c481e0fa5023b2849c35c3f7943aa3e78bb30",
+      "source_git_mode": "100644",
+      "bytes": 2780
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/kit/accounts.md",
+      "sha256": "9d891a3a18ec45a6c23af279171085a16bca5b305faaf4963dcfb6b24eff7c78",
+      "source_git_blob_sha": "7047236e58dc184a3659457d5368194d3e2a32a4",
+      "source_git_mode": "100644",
+      "bytes": 3941
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/kit/advanced.md",
+      "sha256": "9a85db6f6644394dad9a1dbfb2e442c7afae65817d85120bd79dfd9e288b2f10",
+      "source_git_blob_sha": "5e4620c1038b45335c016807b4885f0b4fe8f654",
+      "source_git_mode": "100644",
+      "bytes": 15347
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/kit/codama.md",
+      "sha256": "ac18ec9c89ecde7934d43ee16a4f0e47b0fe03367007fcb142522b4754adecdd",
+      "source_git_blob_sha": "9d1731ba14457d045e537439fc5a4721c58655bf",
+      "source_git_mode": "100644",
+      "bytes": 2525
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/kit/codecs.md",
+      "sha256": "8c81a9d44098c63f4daf9d53ec5b4416c18365c4886cce1358a17ec4e5be26bf",
+      "source_git_blob_sha": "8bd823722e686ad5e36f142249eeb7587d2658d0",
+      "source_git_mode": "100644",
+      "bytes": 4065
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/kit/gotchas.md",
+      "sha256": "a1b20eb26e74903021e1271a0d2ba8d8381e90d3fbe22c3832a94076c152bee2",
+      "source_git_blob_sha": "72b16cb6da315e9ab9163478a2cd298a8600af26",
+      "source_git_mode": "100644",
+      "bytes": 6858
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/kit/overview.md",
+      "sha256": "a157a8f95cdb6e8983dba91759bff7ce871fb47e692c013b114d82f250469f28",
+      "source_git_blob_sha": "9d36929b75912efe96fea2e47f9a3db916457807",
+      "source_git_mode": "100644",
+      "bytes": 13849
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/kit/plugins.md",
+      "sha256": "1fb028bd3a63e76ba0c388f413135ddcd466b124df87967782fe17f52cd68eda",
+      "source_git_blob_sha": "5749b751696c1e29754bf034c16b6892b6b13efa",
+      "source_git_mode": "100644",
+      "bytes": 13461
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/kit/programs/compute-budget.md",
+      "sha256": "adb4f75f714d92dec9e557dda95b0024650f599c563eae66be2bc4fc14472812",
+      "source_git_blob_sha": "20e9582780cd58938d226c260b5d23dd69cdb27f",
+      "source_git_mode": "100644",
+      "bytes": 6263
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/kit/programs/system.md",
+      "sha256": "a6d61084bd3d5192f9e37b3f3b0c16b95e2ea02b98cb87725688162a50b50d3d",
+      "source_git_blob_sha": "712feacd5d7b10f04b4bcb67f18f4a193356b1c0",
+      "source_git_mode": "100644",
+      "bytes": 4041
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/kit/programs/token-2022.md",
+      "sha256": "26a841a3c7edfaff8898de2f32e18130f56d1584274ca3432458e1cfa47d1f8d",
+      "source_git_blob_sha": "ccec28b995e87596111896e6a804e14885084b8c",
+      "source_git_mode": "100644",
+      "bytes": 2510
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/kit/programs/token.md",
+      "sha256": "4f3c5052be7169497dae7d6c1f2e72b7a067a5908472133cc2b1cdf388d0ca87",
+      "source_git_blob_sha": "0255b6260db705e5d0eaf135f9186ce57e1e4ef4",
+      "source_git_mode": "100644",
+      "bytes": 7206
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/kit/react.md",
+      "sha256": "5b051912725002b47c20b81ecba59d3e4c93970f3cdc6dbd32f200e809164902",
+      "source_git_blob_sha": "8109515eae660dbb87052a0cb27bef45aa997594",
+      "source_git_mode": "100644",
+      "bytes": 8769
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/payments.md",
+      "sha256": "80a5963d409714f5502b850ea272397fbc7d7e10490a8d8bab7c6edc8261e823",
+      "source_git_blob_sha": "8418a915621ecc64275095273bf2e8296207b304",
+      "source_git_mode": "100644",
+      "bytes": 2329
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/programs/anchor.md",
+      "sha256": "e97a9ab0f52efbdbb5b606e4809cd1a04e73ade06dabd1b4c6a894e0b5ebbceb",
+      "source_git_blob_sha": "ecc1184f742038310a62c61ec5a5694dcb78515b",
+      "source_git_mode": "100644",
+      "bytes": 10380
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/programs/pinocchio.md",
+      "sha256": "26dcaae2a3c95439d6953ec2028399f91cee8fa97e27ca37b4b36dd69eb25e45",
+      "source_git_blob_sha": "5e7d6bed355b0272e3d175ea610c401faf61786f",
+      "source_git_mode": "100644",
+      "bytes": 24174
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/resources.md",
+      "sha256": "94517ae0869f1adf568783012689977b40120e35fd6de03030cf198664a28afd",
+      "source_git_blob_sha": "5742829e6f945ef0be3843790a24afc2f5ce1d1d",
+      "source_git_mode": "100644",
+      "bytes": 3904
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/rpc-quick-lookups.md",
+      "sha256": "ab4a5cc946d102a3085e0fa150ba9a5514ac3534a59586548cbe47ac3c0ba2c4",
+      "source_git_blob_sha": "ff96f46c83109f79a384a2ceee8d647b004cfe1a",
+      "source_git_mode": "100644",
+      "bytes": 4796
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/security.md",
+      "sha256": "f22d442478c2e1cbd32fd404d908149dfe82ba26ddc7737f554300d49b26f54a",
+      "source_git_blob_sha": "3200a2364391b8920fe9bc03215fa729ddf27a65",
+      "source_git_mode": "100644",
+      "bytes": 21241
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/surfpool/cheatcodes.md",
+      "sha256": "15a9c9750adf5625bb6014a75ee8cd666eb6fa0644dbe36d1a8f0854e2e928bb",
+      "source_git_blob_sha": "f4e28b2c4bc72cf8090a7ebacfabaf93cb7cdbb9",
+      "source_git_mode": "100644",
+      "bytes": 8543
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/surfpool/overview.md",
+      "sha256": "6898ad35c66d92df4874e8b02d190cc7b8c924fd62070360a3dad53ccb79984a",
+      "source_git_blob_sha": "cbf707d8efe7b4de14a18958fe4098ce1b77c4f6",
+      "source_git_mode": "100644",
+      "bytes": 24861
+    },
+    {
+      "source_path": "vendored/solana/solana-dev/references/testing.md",
+      "sha256": "c3f3ddafc26449dbc550b52024bb6cb2ff81fe06b8c26c3cacf7beb32049f554",
+      "source_git_blob_sha": "20209a021979ab414a70ec0231c34a88f7c18948",
+      "source_git_mode": "100644",
+      "bytes": 18065
+    }
+  ]
+}

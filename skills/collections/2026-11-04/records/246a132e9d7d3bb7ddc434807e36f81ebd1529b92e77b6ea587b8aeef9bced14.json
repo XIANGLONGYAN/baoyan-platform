@@ -4,22 +4,29 @@
   "source_url": "https://github.com/jwynia/agent-skills/blob/e02ec7e226a6e4f8419fd3b88a1d8e472d421b32/skills/general/document-processing/presentation/pptx-generator/SKILL.md",
   "source_path": "skills/general/document-processing/presentation/pptx-generator/SKILL.md",
   "source_commit": "e02ec7e226a6e4f8419fd3b88a1d8e472d421b32",
-  "retrieved_at": "2026-11-04T16:19:10.988256+00:00",
+  "retrieved_at": "2026-11-04T20:48:00.454341+00:00",
   "source_git_blob_sha": "9f578d5c3fb7a78eed7bec299091ee42cf2526f9",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 180,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
     "skills.sh:initial:information:web research",
     "skills.sh:initial:language:translation"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:19:10.988256+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "pptx-generator",
-  "description": "Create and manipulate PowerPoint PPTX files programmatically. Use when the user needs to generate presentations, modify",
+  "description": "Create and manipulate PowerPoint PPTX files programmatically. Use when the user needs to generate presentations, modify PPTX templates, extract slide content, create thumbnail previews, or automate PowerPoint workflows. Supports both template-based generation (for branding compliance) and from-scratch creation. Keywords: PowerPoint, PPTX, presentation, slides, template, deck, slideshow, corporate, branding.",
   "sha256": "67bff276813b607fb94a5b006ba3049587440cce607581d2d0d50ecbd23befae",
   "candidate_categories": [
     "profile",
@@ -31,9 +38,59 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/jwynia/agent-skills/e02ec7e226a6/skills/general/document-processing/presentation/pptx-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/general/document-processing/presentation/pptx-generator/assets/slide-spec-schema.json",
+      "sha256": "7417b5cbbf847728a3e1bc8157468468878c920f66d9943d27d67aeaeee386f7",
+      "source_git_blob_sha": "b897f43330397bec6b6ec6c29cf4c369aff5c7e6",
+      "source_git_mode": "100644",
+      "bytes": 9455
+    },
+    {
+      "source_path": "skills/general/document-processing/presentation/pptx-generator/references/pptxgenjs-api.md",
+      "sha256": "e36860f59948e10949a5bd89ac163add43a8e93ad81091dfec5891bd6b6c4c72",
+      "source_git_blob_sha": "aba61c6145785add531f226cffd9cadb14aeb448",
+      "source_git_mode": "100644",
+      "bytes": 8768
+    },
+    {
+      "source_path": "skills/general/document-processing/presentation/pptx-generator/references/template-workflow.md",
+      "sha256": "abe775012d92004b2285bd5e7df7a504ce85ddbde0733c01900dae75a8b4432b",
+      "source_git_blob_sha": "281f30a245142779d123c49f4fabc8e58b002252",
+      "source_git_mode": "100644",
+      "bytes": 4713
+    },
+    {
+      "source_path": "skills/general/document-processing/presentation/pptx-generator/scripts/analyze-template.ts",
+      "sha256": "e4873b68710ca907dd98fa887659315f974393ca505015b65f1589c22a652f3e",
+      "source_git_blob_sha": "40f520c5616d25952fb43d287f3bd8069d6f4c6b",
+      "source_git_mode": "100644",
+      "bytes": 15166
+    },
+    {
+      "source_path": "skills/general/document-processing/presentation/pptx-generator/scripts/generate-from-template.ts",
+      "sha256": "1950f85f790f7b19f127ee106bbf37a51a29c04a19875743a2d69dce78e062a4",
+      "source_git_blob_sha": "2038306c60a9fbef85dfb1eca7a5c7a9cc5b04ca",
+      "source_git_mode": "100644",
+      "bytes": 15520
+    },
+    {
+      "source_path": "skills/general/document-processing/presentation/pptx-generator/scripts/generate-scratch.ts",
+      "sha256": "a86c5ddf3a88c56a24f029052820970410fe430d558be53022d697090cf85b0c",
+      "source_git_blob_sha": "a2e263429b371cb803d125f6c2633a67cd50be15",
+      "source_git_mode": "100644",
+      "bytes": 13325
+    },
+    {
+      "source_path": "skills/general/document-processing/presentation/pptx-generator/scripts/generate-thumbnails.ts",
+      "sha256": "c501031eb9231255724913d76d36b06271181b02bc96301d5c2a629ea3ce25fe",
+      "source_git_blob_sha": "d52865e462c164ae722389d332eb0cd1d470b50e",
+      "source_git_mode": "100644",
+      "bytes": 14555
+    }
+  ]
 }

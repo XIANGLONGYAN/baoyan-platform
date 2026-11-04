@@ -1,0 +1,108 @@
+{
+  "id": "OualidGuennif/aeion-autonomous-forum@63bdece8056136209e0e3d2e68dbf0879005fec9:skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/SKILL.md",
+  "repository": "OualidGuennif/aeion-autonomous-forum",
+  "source_url": "https://github.com/OualidGuennif/aeion-autonomous-forum/blob/63bdece8056136209e0e3d2e68dbf0879005fec9/skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/SKILL.md",
+  "source_path": "skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/SKILL.md",
+  "source_commit": "63bdece8056136209e0e3d2e68dbf0879005fec9",
+  "retrieved_at": "2026-11-04T20:05:48.817154+00:00",
+  "source_git_blob_sha": "ea24b77741ce9a5ada324f3921dc83824ceebea2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "instrument-data-to-allotrope",
+  "description": "Convert laboratory instrument output files (PDF, CSV, Excel, TXT) to Allotrope Simple Model (ASM) JSON format or flattened 2D CSV. Use this skill when scientists need to standardize instrument data for LIMS systems, data lakes, or downstream analysis. Supports auto-detection of instrument types. Outputs include full ASM JSON, flattened CSV for easy import, and exportable Python code for data engineers. Common triggers include converting instrument files, standardizing lab data, preparing data for upload to LIMS/ELN systems, or generating parser code for production pipelines.",
+  "sha256": "6167bf1731e568b63110a8f27e987cfe386f44e64cd2d78d9080d5d7628a79c5",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/LICENSE.txt",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/OualidGuennif/aeion-autonomous-forum/63bdece80561/skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/LICENSE.txt",
+      "sha256": "7505b489cc8ad7f16ba08343184320f1583303cfacdb9121b9b756bc073df1ab",
+      "source_git_blob_sha": "d2a37d333ee9d953c01789e0932b16181b4b8b4b",
+      "source_git_mode": "100644",
+      "bytes": 10254
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/references/asm_schema_overview.md",
+      "sha256": "339dc491f567d58535dc7c3db1c4bef143eae53ba964dcaf1995f91c970fd37d",
+      "source_git_blob_sha": "381f1558ceb2fc5db19e9a445e170486dafa0009",
+      "source_git_mode": "100644",
+      "bytes": 6110
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/references/field_classification_guide.md",
+      "sha256": "de83b5b6a0b16a3b3da2671efe94fb9535081154efdc55955caa3bfaf1bcd604",
+      "source_git_blob_sha": "d5602e0de436f73671b6c3eca5efa5d5bb06ff35",
+      "source_git_mode": "100644",
+      "bytes": 17665
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/references/flattening_guide.md",
+      "sha256": "4f3602b21e6fd6c3dd384a072b983470133d2b7abe5ec46da60a1ce8b7629aab",
+      "source_git_blob_sha": "d20e654700d4c42ab0628c34a5ebb828f2b03cbf",
+      "source_git_mode": "100644",
+      "bytes": 7500
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/references/supported_instruments.md",
+      "sha256": "eb9d30845eb05d8366d073883cd967a4ccc40eab18dfc1707c35a4100764c8bd",
+      "source_git_blob_sha": "e729b5573a87140244c91692d31bc15b332d3044",
+      "source_git_mode": "100644",
+      "bytes": 5304
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/requirements.txt",
+      "sha256": "21433e5a443ee926e059dd51ef4497a208bd2f4ae04f8585205375ca12d2510c",
+      "source_git_blob_sha": "625a74b34170774f3276066149a42cde2f3e0116",
+      "source_git_mode": "100644",
+      "bytes": 811
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/scripts/convert_to_asm.py",
+      "sha256": "ac7984666cd18a7a1767209b84dadf19a36b02006bd9390a9579e049814d3e53",
+      "source_git_blob_sha": "9d0185e9256ed75c8a1b3ca0cac6c270cea84a61",
+      "source_git_mode": "100644",
+      "bytes": 17278
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/scripts/export_parser.py",
+      "sha256": "32467ff33bd588520d8a7a0acda12b2ec1b26d8058c6cd48c00ad44797a9d3b5",
+      "source_git_blob_sha": "d7f558eb244d33e5f8aaa2ee8a3764da5000d8a9",
+      "source_git_mode": "100644",
+      "bytes": 13847
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/scripts/flatten_asm.py",
+      "sha256": "7ded9de71f82a88a3d9dedadb2713b5d33c9cb4d9a2014401dc6af35f90ef72d",
+      "source_git_blob_sha": "043399988974cd4c61c598135bf5f32315f92278",
+      "source_git_mode": "100644",
+      "bytes": 7339
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--bio-research-skills-instrument-data-to-allotrope/scripts/validate_asm.py",
+      "sha256": "bb06708d3d2376fdd5fcca1b189440d0d7a4044b4ac949f85aab69644386ccf7",
+      "source_git_blob_sha": "f0061f9ffe3f6e5f493854c6bd490a39d1521fb5",
+      "source_git_mode": "100644",
+      "bytes": 36719
+    }
+  ]
+}

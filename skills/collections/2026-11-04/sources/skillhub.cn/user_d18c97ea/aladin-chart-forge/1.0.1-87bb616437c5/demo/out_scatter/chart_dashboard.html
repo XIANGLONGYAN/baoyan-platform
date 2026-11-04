@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scatter</title>
+<style>
+*{{box-sizing:border-box}}
+body{{font-family:Segoe UI,'Microsoft YaHei',sans-serif;margin:0;background:#f5f6f8;color:#222}}
+.wrap{{max-width:1100px;margin:0 auto;padding:24px}}
+header{{background:linear-gradient(135deg,#0072B2,#009E73);color:#fff;padding:22px 26px;border-radius:12px}}
+header h1{{margin:0 0 6px;font-size:22px}}
+header .sub{{opacity:.92;font-size:13px}}
+.kpis{{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap}}
+.kpi{{background:#fff;border-radius:10px;padding:14px 18px;flex:1;min-width:140px;box-shadow:0 1px 3px rgba(0,0,0,.08)}}
+.kpi .n{{font-size:24px;font-weight:700;color:#0072B2}}
+.kpi .l{{font-size:12px;color:#777;margin-top:4px}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:8px}}
+.card{{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}}
+.ctitle{{font-weight:600;font-size:14px;margin-bottom:2px}}
+.ctag{{font-size:11px;background:#eef4fb;color:#0072B2;padding:1px 7px;border-radius:8px;margin-left:6px}}
+.reason{{font-size:12px;color:#888;margin-bottom:8px}}
+.chart svg{{width:100%;height:auto}}
+section{{background:#fff;border-radius:10px;padding:18px 20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}}
+section h2{{font-size:16px;margin:0 0 12px;color:#0072B2}}
+table{{border-collapse:collapse;width:100%;font-size:12px}}
+th,td{{border:1px solid #e3e6ea;padding:6px 8px;text-align:left}}
+th{{background:#f0f4f8}}
+table td{{max-width:160px;overflow:hidden;text-overflow:ellipsis}}
+.data-tbl{{max-height:320px;overflow:auto}}
+ul.issues{{margin:0;padding-left:18px}}
+li.P0{{color:#D55E00;font-weight:600}}
+li.P1{{color:#E69F00;font-weight:600}}
+li.P2{{color:#777}}
+li.ok{{color:#009E73;list-style:none;margin-left:-18px}}
+footer{{text-align:center;color:#999;font-size:12px;margin:20px 0}}
+</style></head>
+<body><div class="wrap">
+<header><h1>scatter</h1><div class="sub">阿拉丁·智能图表数据可视化工坊 · 纯本地零依赖 · 数据不出本机</div></header>
+<div class="kpis">
+  <div class="kpi"><div class="n">1</div><div class="l">生成图表</div></div>
+  <div class="kpi"><div class="n">7×3</div><div class="l">数据规模(行×列)</div></div>
+  <div class="kpi"><div class="n">scatter</div><div class="l">数据形态</div></div>
+  <div class="kpi" style="display:flex;align-items:center;gap:10px"><div><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="52" fill="none" stroke="#eee" stroke-width="12"/><circle cx="70" cy="70" r="52" fill="none" stroke="#009E73" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7 0.0" transform="rotate(-90 70 70)"/><text x="70" y="64" text-anchor="middle" font-size="30" font-weight="700" fill="#009E73">100</text><text x="70" y="88" text-anchor="middle" font-size="14" fill="#666">等级 %s</text></svg></div><div><div style="font-size:12px;color:#777">数据质量</div></div></div>
+</div>
+<section><h2>📊 图表看板</h2><div class="grid"><div class="card"><div class="ctitle">散点图 · 身高cm vs 体重kg <span class="ctag">scatter</span></div><div class="reason">检测到两列数值且无类别列，适合看相关性与离群点</div><div class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" font-family="Segoe UI,Microsoft YaHei,sans-serif"><text x="64" y="24" font-size="15" font-weight="600" fill="#222222">散点图 · 身高cm vs 体重kg</text><text x="360" y="414" font-size="10" fill="#222222" text-anchor="middle">身高cm</text><text x="14" y="206" font-size="10" fill="#222222" text-anchor="middle" transform="rotate(-90 14 206)">体重kg</text><line x1="64" y1="364" x2="656" y2="364" stroke="#444444" stroke-width="1.2"/><line x1="64" y1="48" x2="64" y2="364" stroke="#444444" stroke-width="1.2"/><line x1="64.0" y1="48" x2="64.0" y2="364" stroke="#d9d9d9"/><line x1="64" y1="364.0" x2="656" y2="364.0" stroke="#d9d9d9"/><text x="64.0" y="380" font-size="10" fill="#222222" text-anchor="middle">160</text><text x="58" y="367.0" font-size="10" fill="#222222" text-anchor="end">55</text><line x1="212.0" y1="48" x2="212.0" y2="364" stroke="#d9d9d9"/><line x1="64" y1="285.0" x2="656" y2="285.0" stroke="#d9d9d9"/><text x="212.0" y="380" font-size="10" fill="#222222" text-anchor="middle">166.25</text><text x="58" y="288.0" font-size="10" fill="#222222" text-anchor="end">63.25</text><line x1="360.0" y1="48" x2="360.0" y2="364" stroke="#d9d9d9"/><line x1="64" y1="206.0" x2="656" y2="206.0" stroke="#d9d9d9"/><text x="360.0" y="380" font-size="10" fill="#222222" text-anchor="middle">172.5</text><text x="58" y="209.0" font-size="10" fill="#222222" text-anchor="end">71.5</text><line x1="508.0" y1="48" x2="508.0" y2="364" stroke="#d9d9d9"/><line x1="64" y1="127.0" x2="656" y2="127.0" stroke="#d9d9d9"/><text x="508.0" y="380" font-size="10" fill="#222222" text-anchor="middle">178.75</text><text x="58" y="130.0" font-size="10" fill="#222222" text-anchor="end">79.75</text><line x1="656.0" y1="48" x2="656.0" y2="364" stroke="#d9d9d9"/><line x1="64" y1="48.0" x2="656" y2="48.0" stroke="#d9d9d9"/><text x="656.0" y="380" font-size="10" fill="#222222" text-anchor="middle">185</text><text x="58" y="51.0" font-size="10" fill="#222222" text-anchor="end">88</text><circle cx="300.8" cy="268.2" r="4" fill="#E69F00" fill-opacity="0.7"><title>A: (170, 65)</title></circle><circle cx="419.2" cy="201.2" r="4" fill="#E69F00" fill-opacity="0.7"><title>B: (175, 72)</title></circle><circle cx="253.4" cy="316.1" r="4" fill="#E69F00" fill-opacity="0.7"><title>C: (168, 60)</title></circle><circle cx="537.6" cy="124.6" r="4" fill="#E69F00" fill-opacity="0.7"><title>D: (180, 80)</title></circle><circle cx="64.0" cy="364.0" r="4" fill="#E69F00" fill-opacity="0.7"><title>E: (160, 55)</title></circle><circle cx="656.0" cy="48.0" r="4" fill="#E69F00" fill-opacity="0.7"><title>F: (185, 88)</title></circle><circle cx="348.2" cy="220.4" r="4" fill="#E69F00" fill-opacity="0.7"><title>G: (172, 70)</title></circle></svg></div></div></div></section>
+<section><h2>🧭 智能图表选型建议</h2>
+<table><thead><tr><th>优先级</th><th>图表类型</th><th>标题</th><th>推荐理由</th></tr></thead><tbody><tr><td>1</td><td><b>scatter</b></td><td>散点图 · 身高cm vs 体重kg</td><td>检测到两列数值且无类别列，适合看相关性与离群点</td></tr></tbody></table></section>
+<section><h2>🔍 数据体检</h2>
+<table><thead><tr><th>列</th><th>类型</th><th>缺失数</th><th>缺失率%</th><th>最小</th><th>最大</th><th>均值</th><th>标准差</th><th>异常值</th></tr></thead><tbody><tr><td>姓名</td><td>文本</td><td>0</td><td>0.0</td><td>7</td><td colspan="3">A×1、B×1、C×1</td></tr>
+<tr><td>身高cm</td><td>数值</td><td>0</td><td>0.0</td><td>160</td><td>185</td><td>172.86</td><td>8.17</td><td>0</td></tr>
+<tr><td>体重kg</td><td>数值</td><td>0</td><td>0.0</td><td>55</td><td>88</td><td>70</td><td>11.39</td><td>0</td></tr></tbody></table>
+<div style="margin-top:10px"><b>问题清单：</b><ul class="issues"><li class="ok">未发现明显数据质量问题</li></ul></div></section>
+<section><h2>📋 原始数据</h2><div class="data-tbl"><table><thead><tr><th>姓名</th><th>身高cm</th><th>体重kg</th></tr></thead><tbody><tr><td>A</td><td>170</td><td>65</td></tr>
+<tr><td>B</td><td>175</td><td>72</td></tr>
+<tr><td>C</td><td>168</td><td>60</td></tr>
+<tr><td>D</td><td>180</td><td>80</td></tr>
+<tr><td>E</td><td>160</td><td>55</td></tr>
+<tr><td>F</td><td>185</td><td>88</td></tr>
+<tr><td>G</td><td>172</td><td>70</td></tr></tbody></table></div></section>
+<footer>由阿拉丁(aladin)出品 · 阿拉丁·智能图表数据可视化工坊 生成 · 报告纯本地生成，数据未上传</footer>
+</div></body></html>

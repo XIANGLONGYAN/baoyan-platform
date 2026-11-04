@@ -1,0 +1,63 @@
+{
+  "id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/sandbox/skills/docker-sandbox-setup/SKILL.md",
+  "repository": "aaronbassett/agent-foundry",
+  "source_url": "https://github.com/aaronbassett/agent-foundry/blob/1a7df0c93e548847e0942113013abe6b363ffd54/plugins/sandbox/skills/docker-sandbox-setup/SKILL.md",
+  "source_path": "plugins/sandbox/skills/docker-sandbox-setup/SKILL.md",
+  "source_commit": "1a7df0c93e548847e0942113013abe6b363ffd54",
+  "retrieved_at": "2026-11-04T20:27:35.587533+00:00",
+  "source_git_blob_sha": "73d9ff63c1eec80abee4a8cf9f399d9de9034321",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sandbox:docker-sandbox-setup",
+  "description": "This skill should be used when creating Docker containers for Claude Code sandboxing, configuring isolated development environments, setting up Docker volumes and persistence, configuring port forwarding for sandboxed applications, or troubleshooting Docker container issues in sandbox contexts. Provides Docker configuration knowledge specifically for running Claude Code in contained environments.",
+  "sha256": "bd9f52134e5198929d417df5407f853ec36359eef2e06d7aa2aa720692bf1527",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aaronbassett/agent-foundry/1a7df0c93e54/plugins/sandbox/skills/docker-sandbox-setup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/sandbox/skills/docker-sandbox-setup/examples/Dockerfile.template",
+      "sha256": "1d65b5177aa37f2ad9a06c5701489e1c0ae4714c170f42e42650874d047ad373",
+      "source_git_blob_sha": "e5c9a227f109da3f638c2b808957b2166a022420",
+      "source_git_mode": "100644",
+      "bytes": 5778
+    },
+    {
+      "source_path": "plugins/sandbox/skills/docker-sandbox-setup/examples/docker-compose.yml",
+      "sha256": "f273f0bc418bc2651481fd1dc05f5a49cfdbefe8e7e6550aac12fdafd9c846aa",
+      "source_git_blob_sha": "e5ec3504d4159b51be64e874ce9f9362924447cc",
+      "source_git_mode": "100644",
+      "bytes": 1969
+    },
+    {
+      "source_path": "plugins/sandbox/skills/docker-sandbox-setup/references/optimization.md",
+      "sha256": "540820c49966f26626ff766dee66a74afa991c463167c358fb616d8a24350e64",
+      "source_git_blob_sha": "edb3c048185aecaafb7eca04d70e3f91cdd57e51",
+      "source_git_mode": "100644",
+      "bytes": 11389
+    },
+    {
+      "source_path": "plugins/sandbox/skills/docker-sandbox-setup/references/troubleshooting.md",
+      "sha256": "87593b246606594098128c0f93cfea33e49a3a7f748e2a1c7d5d31d38aa00955",
+      "source_git_blob_sha": "c7c4f451397ca6d1559983532b13cd62830de91f",
+      "source_git_mode": "100644",
+      "bytes": 11325
+    }
+  ]
+}

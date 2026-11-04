@@ -1,0 +1,166 @@
+{
+  "id": "daymade/claude-code-skills@2fee8ded56cf322fc5182d77208cfd7aaf58370a:llm-wiki-setup/SKILL.md",
+  "repository": "daymade/claude-code-skills",
+  "source_url": "https://github.com/daymade/claude-code-skills/blob/2fee8ded56cf322fc5182d77208cfd7aaf58370a/llm-wiki-setup/SKILL.md",
+  "source_path": "llm-wiki-setup/SKILL.md",
+  "source_commit": "2fee8ded56cf322fc5182d77208cfd7aaf58370a",
+  "retrieved_at": "2026-11-04T20:45:44.827547+00:00",
+  "source_git_blob_sha": "d61182c17307c38770f86b695ccf7829d5ecad2e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1514,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:professor outreach:page2",
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "llm-wiki-setup",
+  "description": "Co-creates a personal investment-research LLM Wiki (Karpathy's pattern) by interviewing the user for THEIR OWN analysis framework, not a template — a living CLAUDE.md of pure markdown + wikilinks, no RAG in place of compilation. Use to build a compounding 投研第二大脑 / 投研知识库 / 个人投研 wiki, ingest research reports / earnings calls into an existing wiki, or run post-earnings prediction→fulfillment reviews.",
+  "sha256": "94c1b3f767c67bc8c031667bd7ee2fd9c28003e0437cd81485299d2ddd98090a",
+  "candidate_categories": [
+    "information",
+    "interview",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/daymade/claude-code-skills/2fee8ded56cf/llm-wiki-setup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "llm-wiki-setup/examples/investment-research-CLAUDE.md",
+      "sha256": "6313b0147696bfec057a41fe6178b00c04b04eeacf36c40024f66549ba2edffb",
+      "source_git_blob_sha": "1e906358ee143d116b2ad25b1b7aedea455452ad",
+      "source_git_mode": "100644",
+      "bytes": 13165
+    },
+    {
+      "source_path": "llm-wiki-setup/references/counter_review.md",
+      "sha256": "9f792a6c01a3c74a99472570da5c0d9489e73046c49055725976fe63497914d0",
+      "source_git_blob_sha": "c7e60ad9e3a475ef3d60a92525cc724adb382802",
+      "source_git_mode": "100644",
+      "bytes": 1271
+    },
+    {
+      "source_path": "llm-wiki-setup/references/fulfillment_sop.md",
+      "sha256": "d7358d1af2e0ece08047adff4eee47346d94351396e8118a3c27cbebddb29d03",
+      "source_git_blob_sha": "45cb79fd685ff9cafdeda1b032048a87175fdb43",
+      "source_git_mode": "100644",
+      "bytes": 2167
+    },
+    {
+      "source_path": "llm-wiki-setup/references/ingest_sop.md",
+      "sha256": "c9421b36c31f237b524a304ced2998ee56224a39931b5f011f96cee1b83a60bb",
+      "source_git_blob_sha": "2c3dd19fe15c8ea9e36133b5c4cb785b875acfd6",
+      "source_git_mode": "100644",
+      "bytes": 1703
+    },
+    {
+      "source_path": "llm-wiki-setup/references/interview.md",
+      "sha256": "c34a67a942759a3cca5484e1d7a5dfd702e742cff582e50cdddc990fa75a50f0",
+      "source_git_blob_sha": "80e6831591e7c67650aa6fb45da675db4d1c33d4",
+      "source_git_mode": "100644",
+      "bytes": 7260
+    },
+    {
+      "source_path": "llm-wiki-setup/references/prune_discipline.md",
+      "sha256": "61a40dea602d3fd6d3df43a200563aa9c34c2ae80bb883ead82fb5e20dbad28f",
+      "source_git_blob_sha": "9117f1ec958b6ab939020731d68423256a642a3e",
+      "source_git_mode": "100644",
+      "bytes": 1424
+    },
+    {
+      "source_path": "llm-wiki-setup/scripts/init_vault.py",
+      "sha256": "2a07461684879db8f3155fce54421405f75e0316fc02eec8764624cd91918b4b",
+      "source_git_blob_sha": "f6445908eb3cd2a17c389248942b63cb538b6926",
+      "source_git_mode": "100755",
+      "bytes": 5412
+    },
+    {
+      "source_path": "llm-wiki-setup/scripts/lint-vault.py",
+      "sha256": "4908efed8e47c0d96d1e0e627beed931378ed5410d82ae4953f61c6620578bbd",
+      "source_git_blob_sha": "9ae298370edd12859af521691a68648c5b5c3e8d",
+      "source_git_mode": "100755",
+      "bytes": 6348
+    },
+    {
+      "source_path": "llm-wiki-setup/templates/CLAUDE-skeleton.md",
+      "sha256": "3ded05939dfdf64799a5d2612cacc94acfab7ef7d3a86c0f6160b6b3c4d9b4f0",
+      "source_git_blob_sha": "6ec318307397da2186fd993129db4f1d733cf4b3",
+      "source_git_mode": "100644",
+      "bytes": 4314
+    },
+    {
+      "source_path": "llm-wiki-setup/templates/pre-commit.snippet",
+      "sha256": "39d5570299fb8fd4d5d8121879d5e72d57607965f898fa1c09d06b44bb159c64",
+      "source_git_blob_sha": "250b8ff51bf243e85960a50d3e60db567558a9dc",
+      "source_git_mode": "100644",
+      "bytes": 1147
+    },
+    {
+      "source_path": "llm-wiki-setup/templates/vault/raw/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "llm-wiki-setup/templates/vault/wiki/analysts/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "llm-wiki-setup/templates/vault/wiki/companies/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "llm-wiki-setup/templates/vault/wiki/industries/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "llm-wiki-setup/templates/vault/wiki/macro/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "llm-wiki-setup/templates/vault/wiki/synthesis/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "llm-wiki-setup/templates/vault/wiki/themes/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "llm-wiki-setup/tests/test_vault_tooling.py",
+      "sha256": "434322b34dd0a16705f2e7d2b8a4a3bfed4587ac2c57d4fa59ca5175bccb6968",
+      "source_git_blob_sha": "074fec0ee2e0711a7d971da075faa91755770809",
+      "source_git_mode": "100644",
+      "bytes": 8991
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/mufi-email-manager/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/mufi-email-manager/SKILL.md",
+  "source_path": "data/mufi-email-manager/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:35:14.580062+00:00",
+  "source_git_blob_sha": "502502ad00ff9152b1bf92f1dcfba017cadeff41",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mufi-email-manager",
+  "description": "한국형 이메일 통합 관리 도구. Gmail, 네이버, 다음, 카카오 메일을 IMAP/SMTP로 통합 관리. 읽지 않은 메일 요약, 키워드 필터링, 자동 답장, 일일 다이제스트 생성.",
+  "sha256": "a216e37beacc7fe13a1a8718995127374c347a2e7b59a8d9b8245a3e38986cbe",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/mufi-email-manager/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/mufi-email-manager/package.json",
+      "sha256": "8fe8dfa5f89e2251112032c865dee974d4a80b658054694b2a2e326d7c576955",
+      "source_git_blob_sha": "9da57d16e2cd5b6d6ea80d462149415cfeac0bf3",
+      "source_git_mode": "100755",
+      "bytes": 569
+    },
+    {
+      "source_path": "data/mufi-email-manager/scripts/check-all.js",
+      "sha256": "7361518a23bc9c022c0cbd14b100cd155b977961e93cd8905913051236b13fc6",
+      "source_git_blob_sha": "5634d87005daf25e33cb74790e1cc64db8d929a7",
+      "source_git_mode": "100755",
+      "bytes": 2363
+    },
+    {
+      "source_path": "data/mufi-email-manager/scripts/check.js",
+      "sha256": "e1e039236675a3f5ed8ef2d6b2697049c5462a2ae5849a1296e74f6ad77ac69d",
+      "source_git_blob_sha": "b3f761e314befcfd7dd36947202b6e5e53206a29",
+      "source_git_mode": "100755",
+      "bytes": 1906
+    },
+    {
+      "source_path": "data/mufi-email-manager/scripts/filter.js",
+      "sha256": "6e3d9376ba5e19cc98dbb3fc363876b1a707a733dbcf62ca2cfe49827bd8392a",
+      "source_git_blob_sha": "19c444b49e673c6c3a737eb316086d9dc1410f76",
+      "source_git_mode": "100755",
+      "bytes": 4241
+    },
+    {
+      "source_path": "data/mufi-email-manager/scripts/lib/config.js",
+      "sha256": "ff55f87cbf9b93edac23aace659506f603c5cd36a2620755a05c4376d47cb16d",
+      "source_git_blob_sha": "bfb6517e446e7dd7ae33ac2e2fac722b05105256",
+      "source_git_mode": "100755",
+      "bytes": 3603
+    },
+    {
+      "source_path": "data/mufi-email-manager/scripts/lib/imap-client.js",
+      "sha256": "931e7c3d70a1291843deff3111474ac2b42557ccbe3244af20a8119f2da8e5db",
+      "source_git_blob_sha": "7f3399b1d6165a0cf343bd5de4dbf1629faa6e44",
+      "source_git_mode": "100755",
+      "bytes": 4418
+    },
+    {
+      "source_path": "data/mufi-email-manager/scripts/lib/smtp-client.js",
+      "sha256": "f4d77912cb7a21549f70e91e84711579657d67094b3fc15671e8092ae7d44c00",
+      "source_git_blob_sha": "b783c9f37cff884001bf7a1fe632d93ba8b73ecb",
+      "source_git_mode": "100755",
+      "bytes": 1350
+    },
+    {
+      "source_path": "data/mufi-email-manager/scripts/reply.js",
+      "sha256": "1b7e3e35f1ffa01d02bc10641b3e76521b457d1199ce9e5c084c3959332a7848",
+      "source_git_blob_sha": "69f4eb44ebee33953b9653404c34a1078528dc87",
+      "source_git_mode": "100755",
+      "bytes": 4634
+    },
+    {
+      "source_path": "data/mufi-email-manager/scripts/summary.js",
+      "sha256": "6b20d47d441377910eb5ce46596ad9a8bd6af6fbf74eee537db9f5a03db57a16",
+      "source_git_blob_sha": "eb6c391b8807e394dc9f4e6978953e340d873731",
+      "source_git_mode": "100755",
+      "bytes": 4373
+    },
+    {
+      "source_path": "data/mufi-email-manager/scripts/templates.json",
+      "sha256": "74982a1e5669848c8422eb726062c48df8b30c4b7061ba020e516217e83de01a",
+      "source_git_blob_sha": "46b8c08273da674c60fa149f2102a3c3d64c4e41",
+      "source_git_mode": "100755",
+      "bytes": 1075
+    }
+  ]
+}

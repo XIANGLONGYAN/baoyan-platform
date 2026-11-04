@@ -4,19 +4,27 @@
   "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/931184f93d78d90841bc66971fde8cc00539e027/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/chief-of-staff/SKILL.md",
   "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/chief-of-staff/SKILL.md",
   "source_commit": "931184f93d78d90841bc66971fde8cc00539e027",
-  "retrieved_at": "2026-11-04T16:32:17.018746+00:00",
+  "retrieved_at": "2026-11-04T19:56:24.622511+00:00",
   "source_git_blob_sha": "d4b77e41d68c7ca83e2a579c9a258649c7e1693d",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 33,
   "discovery_origins": [
-    "skills.sh:expansion-1:resume:简历优化"
+    "skills.sh:expansion-1:resume:简历优化",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:32:17.018746+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "chief-of-staff",
-  "description": "C-suite orchestration layer. Routes founder questions to the right advisor role(s), triggers multi-role board meetings",
+  "description": "C-suite orchestration layer. Routes founder questions to the right advisor role(s), triggers multi-role board meetings for complex decisions, synthesizes outputs, and tracks decisions. Every C-suite interaction starts here. Loads company context automatically.",
   "sha256": "e4a798c730e9266c7f9d99975d44725793e1eaf85fa64bdbdaa14c73b7e50b76",
   "candidate_categories": [
     "mentor",
@@ -28,9 +36,23 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/dvcrn/openclaw-skills-marketplace/931184f93d78/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/chief-of-staff/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/chief-of-staff/references/routing-matrix.md",
+      "sha256": "d585154873c1fb5284f796defd98fcfe52bdd0044261ff6ac7afccd2657a7503",
+      "source_git_blob_sha": "2c94ac08357fd98728415874ebaca9171c90afb6",
+      "source_git_mode": "100644",
+      "bytes": 9695
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/chief-of-staff/references/synthesis-framework.md",
+      "sha256": "404f6437f8de400a57c67ebf1f5466dabcb40020811f7dd3640086d503a9125f",
+      "source_git_blob_sha": "51d9e72077bb197dbd1a3ea71b82821ee0959a89",
+      "source_git_mode": "100644",
+      "bytes": 7887
+    }
+  ]
 }

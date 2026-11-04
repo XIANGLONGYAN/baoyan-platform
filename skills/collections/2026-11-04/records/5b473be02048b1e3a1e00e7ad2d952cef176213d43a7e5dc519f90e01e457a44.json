@@ -4,21 +4,96 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/aaron-he-zhu/search-term-miner/SKILL.md",
   "source_path": "skills/aaron-he-zhu/search-term-miner/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:31:07.558368+00:00",
+  "retrieved_at": "2026-11-04T21:59:57.230073+00:00",
   "source_git_blob_sha": "4387da9667a620053f96a58326804e4f191b9f43",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/activate/ad-account-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/roas-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "influencer/target/budget-optimizer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/activate/ad-account-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/roas-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "influencer/target/budget-optimizer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/activate/ad-account-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "influencer/target/budget-optimizer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:31:07.558368+00:00",
+      "status": "metadata-only",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T21:59:08.225610+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "search-term-miner",
-  "description": "Use when the user asks to \"mine my search terms\", \"find new keywords from converting queries",
+  "description": "Use when the user asks to \"mine my search terms\", \"find new keywords from converting queries\", \"build a negative-keyword list\", or \"cut wasted paid spend\"; harvests converting queries into new keywords/ad-groups, builds a standing negative-keyword list and an n-gram waste report from the search-terms export, and delivers a maintenance diff (add / negate / move). Not for account structure — use campaign-architect; not for budget split — use budget-optimizer; not for computing the final RQS — use ad-account-auditor. 付费广告搜索词挖掘/否定关键词/浪费词清单",
   "sha256": "384e4bb848708ac5706d8015fb9f6c17e2236eb505210baeec491747ce2f0c22",
   "candidate_categories": [
     "information"
@@ -31,9 +106,17 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/aaron-he-zhu/search-term-miner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/aaron-he-zhu/search-term-miner/skill-report.json",
+      "sha256": "edb4ac61175e0a33c4bcbae4978b3ee7e7ed7bb8d5c57a0bb29b9fdaf9228449",
+      "source_git_blob_sha": "93dbfcb30579c155baf88096782d4dab03331cda",
+      "source_git_mode": "100644",
+      "bytes": 37985
+    }
+  ]
 }

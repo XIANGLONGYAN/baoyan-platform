@@ -4,10 +4,10 @@
   "source_url": "https://github.com/ZJU-REAL/Easel/blob/5c12e42e9019d276368130b52385b770749ffa6f/skills/builtin/skill-news-intelligence/SKILL.md",
   "source_path": "skills/builtin/skill-news-intelligence/SKILL.md",
   "source_commit": "5c12e42e9019d276368130b52385b770749ffa6f",
-  "retrieved_at": "2026-11-04T15:31:19.075197+00:00",
+  "retrieved_at": "2026-11-04T20:16:21.639887+00:00",
   "source_git_blob_sha": "1a7bf1b84d52c059716c32f6e64520fed5a01636",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 4406,
   "discovery_origins": [
     "skillsmp:initial:application_writing:个人陈述",
@@ -16,7 +16,8 @@
     "skillsmp:initial:mentor:保研",
     "skillsmp:initial:outreach:套磁",
     "skillsmp:initial:profile:个人知识库",
-    "skillsmp:initial:resume:学术简历"
+    "skillsmp:initial:resume:学术简历",
+    "skillsmp:pagination-followup:论文阅读:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -26,7 +27,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:31:19.075197+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "skill-news-intelligence",
   "description": "聚合中文行业媒体、垂类资讯和平台商业动态，按创作者赛道过滤，生成结构化情报简报与可执行选题。 当用户说“行业资讯/深度情报、最近行业动态、每日简报、选题情报、财经/科技/AI 动态”时使用。 本 SKILL 做日级深度资讯；分钟级实时热搜与快速二创选题用 skill-trending-topics。",
   "sha256": "c5251b8ef8416ad5b4fe1d1a7ffe93a18ee0a7328bc97b56af1b7c9e0dc93be5",
@@ -39,6 +46,7 @@
   "license": "Apache-2.0",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/ZJU-REAL/Easel/5c12e42e9019/skills/builtin/skill-news-intelligence/SKILL.md",
   "resource_files": [
     {
@@ -69,8 +77,5 @@
       "source_git_mode": "100644",
       "bytes": 4362
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

@@ -4,32 +4,95 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/qiskit/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/qiskit/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:38:50.688088+00:00",
+  "retrieved_at": "2026-11-04T22:01:23.268985+00:00",
   "source_git_blob_sha": "04a60415fb5a3e1bd40cbcb138a05b1b85c9da88",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:38:50.688088+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "qiskit",
-  "description": "IBM quantum computing framework. Use when targeting IBM Quantum hardware, working with Qiskit Runtime for production",
+  "description": "IBM quantum computing framework. Use when targeting IBM Quantum hardware, working with Qiskit Runtime for production workloads, or needing IBM optimization tools. Best for IBM hardware execution, quantum error mitigation, and enterprise quantum computing. For Google hardware use cirq; for gradient-based quantum ML use pennylane; for open quantum system simulations use qutip.",
   "sha256": "0c32b9185abe7e3c04cbbb532c39eb499075ceeff27b44532c6c2f95f2c35957",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/qiskit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/qiskit/references/algorithms.md",
+      "sha256": "06f48e2a63464b711d37851983ad1d050bcdc003cb8afe70c98c3ce1f01c7b3b",
+      "source_git_blob_sha": "694fff7a661f84acb01788837ba7585d733f884f",
+      "source_git_mode": "100755",
+      "bytes": 14455
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/qiskit/references/backends.md",
+      "sha256": "e1336784fcdfc487e3ba4a07d1be22061938749e5975c49eae69a96742c6b1c4",
+      "source_git_blob_sha": "3c98e4d356ed5eec797318e5470143e4b795d3ff",
+      "source_git_mode": "100755",
+      "bytes": 9551
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/qiskit/references/circuits.md",
+      "sha256": "4708eed5c9ecef6055673c101ef1642e88062f9a987f8b71eafaefa3572d632d",
+      "source_git_blob_sha": "3d6fd95b12d7f367e829659a4c51b658688e6870",
+      "source_git_mode": "100755",
+      "bytes": 3451
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/qiskit/references/patterns.md",
+      "sha256": "02e8359f367dc5618ed7ea5287100e61336eef798e642aaf8074c794de588411",
+      "source_git_blob_sha": "f68cf6d88eade0fea2c7bd0e5a56912a019492a8",
+      "source_git_mode": "100755",
+      "bytes": 13529
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/qiskit/references/primitives.md",
+      "sha256": "6fea9e6ad7ea039e44b05400d48caf80e2b3110364fb6ee545108cc3d2a27c9d",
+      "source_git_blob_sha": "1ee09f09ff7036314a99d8f4227992cca3ffc098",
+      "source_git_mode": "100755",
+      "bytes": 6055
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/qiskit/references/setup.md",
+      "sha256": "deeed00097127b28da39926a777f2b1945957969d2e02852f31efd00e398b897",
+      "source_git_blob_sha": "32a4401d83213a9a60f1f862092bbb98eacc0df7",
+      "source_git_mode": "100755",
+      "bytes": 2041
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/qiskit/references/transpilation.md",
+      "sha256": "a30b3f6e66eea9a61716cdd339d4aec1a58437cf6d7fba6915b2b6963fd5eca5",
+      "source_git_blob_sha": "983d157256dfcefaa34e9039d9da4475462146b7",
+      "source_git_mode": "100755",
+      "bytes": 7372
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/qiskit/references/visualization.md",
+      "sha256": "612660942719fb14c9d91247ccf8b4ce5c7c980117ef7d8c4955aef053f72c54",
+      "source_git_blob_sha": "a6acdb61174ac3e71cdbfb287b20e3920f70af7b",
+      "source_git_mode": "100755",
+      "bytes": 7893
+    }
+  ]
 }

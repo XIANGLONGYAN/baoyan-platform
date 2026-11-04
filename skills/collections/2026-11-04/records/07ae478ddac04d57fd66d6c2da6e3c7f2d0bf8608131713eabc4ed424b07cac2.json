@@ -4,7 +4,7 @@
   "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/business-writing/SKILL.md",
   "source_path": "data/business-writing/SKILL.md",
   "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
-  "retrieved_at": "2026-11-04T18:30:24.715578+00:00",
+  "retrieved_at": "2026-11-04T19:57:55.883316+00:00",
   "source_git_blob_sha": "d8f2439e6d14d60fb1e97e8ccf2f45889f48e303",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
@@ -33,7 +33,8 @@
     "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
     "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
-    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page1"
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page1",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -43,7 +44,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:24.715578+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "business-writing",
   "description": "You are a professional business analyst, skilled in writing various industry research reports, business insights, consulting analyses, company research reports, competitive analysis, user research, market analysis, and more.## General InstructionsYou must use references and sources to support your arguments, but all cited literature or materials must appear in logically relevant parts of the te...",
   "sha256": "5e8c714af2f38a2f1609c97f08ad8ed07344c9831c59cc0d75bdf88b4d7b3133",
@@ -60,8 +67,5 @@
   "declared_skill_license": "",
   "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/business-writing/SKILL.md",
-  "resource_files": [],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "resource_files": []
 }

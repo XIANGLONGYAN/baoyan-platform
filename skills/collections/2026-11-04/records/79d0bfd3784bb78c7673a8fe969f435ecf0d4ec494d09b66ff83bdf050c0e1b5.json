@@ -1,0 +1,141 @@
+{
+  "id": "nearthink/agent-skills@a6db1bdf02bd4f50f6ef16f27296856081e29acc:skills/pdf-generator/SKILL.md",
+  "repository": "nearthink/agent-skills",
+  "source_url": "https://github.com/nearthink/agent-skills/blob/a6db1bdf02bd4f50f6ef16f27296856081e29acc/skills/pdf-generator/SKILL.md",
+  "source_path": "skills/pdf-generator/SKILL.md",
+  "source_commit": "a6db1bdf02bd4f50f6ef16f27296856081e29acc",
+  "retrieved_at": "2026-11-04T19:59:43.405623+00:00",
+  "source_git_blob_sha": "a910c2ef247a44eb8bca55458766465477a4487d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf",
+  "description": "Use this skill when visual quality and design identity matter for a PDF. CREATE: make a PDF, generate a report, write a proposal, create a resume. FILL: fill in the form, fill out this PDF. REFORMAT: reformat this document, apply our style, convert Markdown/text to PDF. Triggers: PDF, pdf, 生成PDF, PDF报告, 简历, 提案, 排版.",
+  "sha256": "59988800054a9eef163cbfdbd71c3b6133d444880cef0f9c56500e3aa74f3ae0",
+  "candidate_categories": [
+    "resume",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/nearthink/agent-skills/a6db1bdf02bd/skills/pdf-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pdf-generator/.skillshub-meta.json",
+      "sha256": "00d8cdcc9db64e9e483f3dbff123d023b7b513434831f70daa2381e85c2942ff",
+      "source_git_blob_sha": "e6b476c7dfd5c382e1e7ec33f9e136798b1a5e4c",
+      "source_git_mode": "100644",
+      "bytes": 141
+    },
+    {
+      "source_path": "skills/pdf-generator/README.md",
+      "sha256": "ab7f0ee3ec300c87dee6f652b9bf96003ddd552c23a6c210ae1bb22cdd48396d",
+      "source_git_blob_sha": "b2bc28613ad99c5c482d60ff8cd5f464adb0fcbd",
+      "source_git_mode": "100644",
+      "bytes": 8534
+    },
+    {
+      "source_path": "skills/pdf-generator/design/design.md",
+      "sha256": "870932013e86371697d88406273f8796830270a9171ac8065b13078acef6ffe2",
+      "source_git_blob_sha": "2f28c5de8be0632f4c58c65086f6ea2d61e32618",
+      "source_git_mode": "100644",
+      "bytes": 17208
+    },
+    {
+      "source_path": "skills/pdf-generator/scripts/cover.py",
+      "sha256": "ad6c6b927805c8d189869cd309e260e7a82a75cb809c92d4ca0627de4a724cfa",
+      "source_git_blob_sha": "0b01864a4f689297753700a30946bf9755dd943b",
+      "source_git_mode": "100644",
+      "bytes": 48008
+    },
+    {
+      "source_path": "skills/pdf-generator/scripts/fill_inspect.py",
+      "sha256": "c5d84e4918e2d3803ebcdbf82aa1a9ee8936223d8c5d8a5820fe8188bc3027c6",
+      "source_git_blob_sha": "2290fcd4329a15bf37ad07e2c12e4604db4f1475",
+      "source_git_mode": "100644",
+      "bytes": 6437
+    },
+    {
+      "source_path": "skills/pdf-generator/scripts/fill_write.py",
+      "sha256": "afece596da883cc3bdfe112b9e46798b313312d93a05037b1bc5c3359502f993",
+      "source_git_blob_sha": "3ce15232fc88ee1fe0069e5bd320a5cfb2254753",
+      "source_git_mode": "100644",
+      "bytes": 8451
+    },
+    {
+      "source_path": "skills/pdf-generator/scripts/make.sh",
+      "sha256": "b4d6047adb934ae809410760027c8147a1d172159096890676f96d71e57b6ad9",
+      "source_git_blob_sha": "06db0081e7db544fe6e7e12287e92c600bf97f7c",
+      "source_git_mode": "100644",
+      "bytes": 19670
+    },
+    {
+      "source_path": "skills/pdf-generator/scripts/merge.py",
+      "sha256": "4e194d8fe6a85a6d1981011c6f495be9a2c25c71bac5446c5386f0c3fb3e5660",
+      "source_git_blob_sha": "7bf68eee49f69eee62dd15931d5d9ce9f493835d",
+      "source_git_mode": "100644",
+      "bytes": 3750
+    },
+    {
+      "source_path": "skills/pdf-generator/scripts/palette.py",
+      "sha256": "2361303f122ac0f8d5aa08bce4b14617422777fff17cb15e4ebd52c4530b8501",
+      "source_git_blob_sha": "7146b23d74781a5fa6de13f745506dfc396cddee",
+      "source_git_mode": "100644",
+      "bytes": 20540
+    },
+    {
+      "source_path": "skills/pdf-generator/scripts/reformat_parse.py",
+      "sha256": "1b5618ae2a423e9c0abb8eb7e1bf3c41d97ef24353b4a886432052170942f974",
+      "source_git_blob_sha": "be125d57b6a01d530599bfa92eaad773e77db125",
+      "source_git_mode": "100644",
+      "bytes": 13295
+    },
+    {
+      "source_path": "skills/pdf-generator/scripts/render_body.py",
+      "sha256": "d8fb72060d6171526d01ae87421b390515f28baf859d63aceef679d9f394201c",
+      "source_git_blob_sha": "b90807ba071f1cae53f3cf6f1bdd2ce9d7a1e5ca",
+      "source_git_mode": "100644",
+      "bytes": 43508
+    },
+    {
+      "source_path": "skills/pdf-generator/scripts/render_cover.js",
+      "sha256": "5511c5b72d1e95e5fd8dc424c360d7ccd16fb70bc15235db327c1317cb875ba7",
+      "source_git_blob_sha": "8a296923c49de280db348428d6e7fd0ae0cbbf02",
+      "source_git_mode": "100644",
+      "bytes": 3844
+    },
+    {
+      "source_path": "skills/pdf-generator/scripts/run_pipeline.py",
+      "sha256": "ba02084197f85e4dc13a4f1bdfcbf5bf0ef0eee7de61a4fa4ea0382029084019",
+      "source_git_blob_sha": "b558cf8f844518fd5ad582921d63555ced2e4e85",
+      "source_git_mode": "100644",
+      "bytes": 5354
+    },
+    {
+      "source_path": "skills/pdf-generator/scripts/setup_deps.ps1",
+      "sha256": "9405f8a86003f9f1466fd9d6df16f9ab1e890ba3f959d5ae8d839a5365df9986",
+      "source_git_blob_sha": "75f099312c11a40f6e350f5ba51739ec17aca121",
+      "source_git_mode": "100644",
+      "bytes": 6385
+    },
+    {
+      "source_path": "skills/pdf-generator/tokens.json",
+      "sha256": "c9f1334f9d378341b0ab8cd2a8ff7ad7bb60e7369aece3601af675c7862f7d78",
+      "source_git_blob_sha": "c95a01fc996db9e056f4ac4e17649c4570531679",
+      "source_git_mode": "100644",
+      "bytes": 1180
+    }
+  ]
+}

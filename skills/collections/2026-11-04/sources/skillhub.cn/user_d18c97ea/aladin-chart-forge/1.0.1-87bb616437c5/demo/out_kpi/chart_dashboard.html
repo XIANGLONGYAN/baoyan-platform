@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kpi</title>
+<style>
+*{{box-sizing:border-box}}
+body{{font-family:Segoe UI,'Microsoft YaHei',sans-serif;margin:0;background:#f5f6f8;color:#222}}
+.wrap{{max-width:1100px;margin:0 auto;padding:24px}}
+header{{background:linear-gradient(135deg,#0072B2,#009E73);color:#fff;padding:22px 26px;border-radius:12px}}
+header h1{{margin:0 0 6px;font-size:22px}}
+header .sub{{opacity:.92;font-size:13px}}
+.kpis{{display:flex;gap:16px;margin:18px 0;flex-wrap:wrap}}
+.kpi{{background:#fff;border-radius:10px;padding:14px 18px;flex:1;min-width:140px;box-shadow:0 1px 3px rgba(0,0,0,.08)}}
+.kpi .n{{font-size:24px;font-weight:700;color:#0072B2}}
+.kpi .l{{font-size:12px;color:#777;margin-top:4px}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:8px}}
+.card{{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}}
+.ctitle{{font-weight:600;font-size:14px;margin-bottom:2px}}
+.ctag{{font-size:11px;background:#eef4fb;color:#0072B2;padding:1px 7px;border-radius:8px;margin-left:6px}}
+.reason{{font-size:12px;color:#888;margin-bottom:8px}}
+.chart svg{{width:100%;height:auto}}
+section{{background:#fff;border-radius:10px;padding:18px 20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}}
+section h2{{font-size:16px;margin:0 0 12px;color:#0072B2}}
+table{{border-collapse:collapse;width:100%;font-size:12px}}
+th,td{{border:1px solid #e3e6ea;padding:6px 8px;text-align:left}}
+th{{background:#f0f4f8}}
+table td{{max-width:160px;overflow:hidden;text-overflow:ellipsis}}
+.data-tbl{{max-height:320px;overflow:auto}}
+ul.issues{{margin:0;padding-left:18px}}
+li.P0{{color:#D55E00;font-weight:600}}
+li.P1{{color:#E69F00;font-weight:600}}
+li.P2{{color:#777}}
+li.ok{{color:#009E73;list-style:none;margin-left:-18px}}
+footer{{text-align:center;color:#999;font-size:12px;margin:20px 0}}
+</style></head>
+<body><div class="wrap">
+<header><h1>kpi</h1><div class="sub">阿拉丁·智能图表数据可视化工坊 · 纯本地零依赖 · 数据不出本机</div></header>
+<div class="kpis">
+  <div class="kpi"><div class="n">3</div><div class="l">生成图表</div></div>
+  <div class="kpi"><div class="n">6×2</div><div class="l">数据规模(行×列)</div></div>
+  <div class="kpi"><div class="n">category+measures</div><div class="l">数据形态</div></div>
+  <div class="kpi" style="display:flex;align-items:center;gap:10px"><div><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="52" fill="none" stroke="#eee" stroke-width="12"/><circle cx="70" cy="70" r="52" fill="none" stroke="#009E73" stroke-width="12" stroke-linecap="round" stroke-dasharray="320.2 6.5" transform="rotate(-90 70 70)"/><text x="70" y="64" text-anchor="middle" font-size="30" font-weight="700" fill="#009E73">98</text><text x="70" y="88" text-anchor="middle" font-size="14" fill="#666">等级 %s</text></svg></div><div><div style="font-size:12px;color:#777">数据质量</div></div></div>
+</div>
+<section><h2>📊 图表看板</h2><div class="grid"><div class="card"><div class="ctitle">分类柱状图 <span class="ctag">bar</span></div><div class="reason">单指标 × 类别，柱状最直观</div><div class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" font-family="Segoe UI,Microsoft YaHei,sans-serif"><text x="64" y="24" font-size="15" font-weight="600" fill="#222222">分类柱状图</text><line x1="64" y1="364" x2="656" y2="364" stroke="#444444" stroke-width="1.2"/><line x1="64" y1="48" x2="64" y2="364" stroke="#444444" stroke-width="1.2"/><line x1="64" y1="364" x2="656" y2="364" stroke="#d9d9d9"/><text x="58" y="367" font-size="10" fill="#222222" text-anchor="end">0</text><line x1="64" y1="285" x2="656" y2="285" stroke="#d9d9d9"/><text x="58" y="288" font-size="10" fill="#222222" text-anchor="end">50</text><line x1="64" y1="206" x2="656" y2="206" stroke="#d9d9d9"/><text x="58" y="209" font-size="10" fill="#222222" text-anchor="end">100</text><line x1="64" y1="127" x2="656" y2="127" stroke="#d9d9d9"/><text x="58" y="130" font-size="10" fill="#222222" text-anchor="end">150</text><line x1="64" y1="48" x2="656" y2="48" stroke="#d9d9d9"/><text x="58" y="51" font-size="10" fill="#222222" text-anchor="end">200</text><rect x="78.8" y="348.2" width="63.5" height="15.8" fill="#E69F00"><title>1月: 活跃用户万=10</title></rect><rect x="177.5" y="345.0" width="63.5" height="19.0" fill="#E69F00"><title>2月: 活跃用户万=12</title></rect><rect x="276.1" y="346.6" width="63.5" height="17.4" fill="#E69F00"><title>3月: 活跃用户万=11</title></rect><rect x="374.8" y="349.8" width="63.5" height="14.2" fill="#E69F00"><title>4月: 活跃用户万=9</title></rect><rect x="473.5" y="343.5" width="63.5" height="20.5" fill="#E69F00"><title>5月: 活跃用户万=13</title></rect><rect x="572.1" y="48.0" width="63.5" height="316.0" fill="#E69F00"><title>6月: 活跃用户万=200</title></rect><text x="113.3" y="380" font-size="10" fill="#222222" text-anchor="middle">1月</text><text x="212.0" y="380" font-size="10" fill="#222222" text-anchor="middle">2月</text><text x="310.7" y="380" font-size="10" fill="#222222" text-anchor="middle">3月</text><text x="409.3" y="380" font-size="10" fill="#222222" text-anchor="middle">4月</text><text x="508.0" y="380" font-size="10" fill="#222222" text-anchor="middle">5月</text><text x="606.7" y="380" font-size="10" fill="#222222" text-anchor="middle">6月</text></svg></div></div>
+<div class="card"><div class="ctitle">占比饼图 <span class="ctag">pie</span></div><div class="reason">类别少且非负，适合看占比</div><div class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" font-family="Segoe UI,Microsoft YaHei,sans-serif"><text x="64" y="24" font-size="15" font-weight="600" fill="#222222">占比饼图</text><path d="M340.0 220.0 A130.0 130.0 0 0 1 371.7 93.9 L340.0 90.0 Z" fill="#E69F00"><title>1月: 10 (3.9%)</title></path><text x="357.9" y="75.1" font-size="10" fill="#222222" text-anchor="middle">1月 4%</text><path d="M340.0 220.0 A130.0 130.0 0 0 1 407.1 108.6 L371.7 93.9 Z" fill="#56B4E9"><title>2月: 12 (4.7%)</title></path><text x="396.1" y="85.2" font-size="10" fill="#222222" text-anchor="middle">2月 5%</text><path d="M340.0 220.0 A130.0 130.0 0 0 1 434.4 130.7 L407.1 108.6 Z" fill="#009E73"><title>3月: 11 (4.3%)</title></path><text x="431.5" y="106.3" font-size="10" fill="#222222" text-anchor="middle">3月 4%</text><path d="M340.0 220.0 A130.0 130.0 0 0 1 451.8 153.6 L434.4 130.7 Z" fill="#F0E442"><title>4月: 9 (3.5%)</title></path><text x="456.5" y="132.0" font-size="10" fill="#222222" text-anchor="middle">4月 4%</text><path d="M340.0 220.0 A130.0 130.0 0 0 1 467.0 192.2 L451.8 153.6 Z" fill="#0072B2"><title>5月: 13 (5.1%)</title></path><text x="475.8" y="166.4" font-size="10" fill="#222222" text-anchor="middle">5月 5%</text><path d="M340.0 220.0 A130.0 130.0 0 1 1 340.0 90.0 L467.0 192.2 Z" fill="#D55E00"><title>6月: 200 (78.4%)</title></path><text x="248.5" y="333.7" font-size="10" fill="#222222" text-anchor="middle">6月 78%</text></svg></div></div>
+<div class="card"><div class="ctitle">占比环图 <span class="ctag">donut</span></div><div class="reason">饼图变体，中心可放总量</div><div class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" font-family="Segoe UI,Microsoft YaHei,sans-serif"><text x="64" y="24" font-size="15" font-weight="600" fill="#222222">占比环图</text><path d="M340.0 90.0 A130.0 130.0 0 0 1 371.7 93.9 L357.4 150.7 A71.5 71.5 0 0 0 340.0 148.5 Z" fill="#E69F00"><title>1月: 10 (3.9%)</title></path><text x="357.9" y="75.1" font-size="10" fill="#222222" text-anchor="middle">1月 4%</text><path d="M371.7 93.9 A130.0 130.0 0 0 1 407.1 108.6 L376.9 158.8 A71.5 71.5 0 0 0 357.4 150.7 Z" fill="#56B4E9"><title>2月: 12 (4.7%)</title></path><text x="396.1" y="85.2" font-size="10" fill="#222222" text-anchor="middle">2月 5%</text><path d="M407.1 108.6 A130.0 130.0 0 0 1 434.4 130.7 L391.9 170.9 A71.5 71.5 0 0 0 376.9 158.8 Z" fill="#009E73"><title>3月: 11 (4.3%)</title></path><text x="431.5" y="106.3" font-size="10" fill="#222222" text-anchor="middle">3月 4%</text><path d="M434.4 130.7 A130.0 130.0 0 0 1 451.8 153.6 L401.5 183.5 A71.5 71.5 0 0 0 391.9 170.9 Z" fill="#F0E442"><title>4月: 9 (3.5%)</title></path><text x="456.5" y="132.0" font-size="10" fill="#222222" text-anchor="middle">4月 4%</text><path d="M451.8 153.6 A130.0 130.0 0 0 1 467.0 192.2 L409.8 204.7 A71.5 71.5 0 0 0 401.5 183.5 Z" fill="#0072B2"><title>5月: 13 (5.1%)</title></path><text x="475.8" y="166.4" font-size="10" fill="#222222" text-anchor="middle">5月 5%</text><path d="M467.0 192.2 A130.0 130.0 0 1 1 340.0 90.0 L340.0 148.5 A71.5 71.5 0 1 0 409.8 204.7 Z" fill="#D55E00"><title>6月: 200 (78.4%)</title></path><text x="248.5" y="333.7" font-size="10" fill="#222222" text-anchor="middle">6月 78%</text></svg></div></div></div></section>
+<section><h2>🧭 智能图表选型建议</h2>
+<table><thead><tr><th>优先级</th><th>图表类型</th><th>标题</th><th>推荐理由</th></tr></thead><tbody><tr><td>1</td><td><b>bar</b></td><td>分类柱状图</td><td>单指标 × 类别，柱状最直观</td></tr><tr><td>2</td><td><b>pie</b></td><td>占比饼图</td><td>类别少且非负，适合看占比</td></tr><tr><td>3</td><td><b>donut</b></td><td>占比环图</td><td>饼图变体，中心可放总量</td></tr></tbody></table></section>
+<section><h2>🔍 数据体检</h2>
+<table><thead><tr><th>列</th><th>类型</th><th>缺失数</th><th>缺失率%</th><th>最小</th><th>最大</th><th>均值</th><th>标准差</th><th>异常值</th></tr></thead><tbody><tr><td>月份</td><td>文本</td><td>0</td><td>0.0</td><td>6</td><td colspan="3">1月×1、2月×1、3月×1</td></tr>
+<tr><td>活跃用户万</td><td>数值</td><td>0</td><td>0.0</td><td>9</td><td>200</td><td>42.5</td><td>77.17</td><td>1</td></tr></tbody></table>
+<div style="margin-top:10px"><b>问题清单：</b><ul class="issues"><li class="P1">[P1] 检测到 1 个疑似异常值（IQR 1.5 倍）</li></ul></div></section>
+<section><h2>📋 原始数据</h2><div class="data-tbl"><table><thead><tr><th>月份</th><th>活跃用户万</th></tr></thead><tbody><tr><td>1月</td><td>10</td></tr>
+<tr><td>2月</td><td>12</td></tr>
+<tr><td>3月</td><td>11</td></tr>
+<tr><td>4月</td><td>9</td></tr>
+<tr><td>5月</td><td>13</td></tr>
+<tr><td>6月</td><td>200</td></tr></tbody></table></div></section>
+<footer>由阿拉丁(aladin)出品 · 阿拉丁·智能图表数据可视化工坊 生成 · 报告纯本地生成，数据未上传</footer>
+</div></body></html>

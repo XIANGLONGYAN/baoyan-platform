@@ -1,0 +1,112 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/memory-scan/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/memory-scan/SKILL.md",
+  "source_path": "data/memory-scan/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:31:13.334309+00:00",
+  "source_git_blob_sha": "2aa46cf3d9ac64acc63b617173d534f656c3f3fe",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "memory-scan",
+  "description": "Scans MEMORY.md, daily logs (memory/.md), and workspace",
+  "sha256": "2231517b22fd05faf5da24557723820b9f3a718d7d6a5a95f4a625fa2d9718af",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/memory-scan/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/memory-scan/CHANGELOG.md",
+      "sha256": "153675a2689a5d4748e27086eb4f0e6df6d61305fccfc32e81bb9420ecb217e8",
+      "source_git_blob_sha": "35f443d7aae9eb6d22a2d67be63593219f57ca78",
+      "source_git_mode": "100755",
+      "bytes": 1040
+    },
+    {
+      "source_path": "data/memory-scan/README.md",
+      "sha256": "716ef19578894ac49c34d16019ce8e6055fda66f543fd23b8c328a19ee6acf4c",
+      "source_git_blob_sha": "b1bc3ecca7f65356903eb9b0dc4032949537564c",
+      "source_git_mode": "100755",
+      "bytes": 8523
+    },
+    {
+      "source_path": "data/memory-scan/TESTING.md",
+      "sha256": "1becad41dfed1c49519edc921e04130a70ad2a55ad21bf20045b68b15ad9ac05",
+      "source_git_blob_sha": "f5767fc5c5f9b21c4f1bc1024147852f3a8427a1",
+      "source_git_mode": "100755",
+      "bytes": 5668
+    },
+    {
+      "source_path": "data/memory-scan/docs/detection-prompt.md",
+      "sha256": "586451cd6014f9c9d100b8d4771a6696d5044bc6706e3ef2c9dc391ad362497a",
+      "source_git_blob_sha": "80568f96aeb2a2458a22cae9ec6066a1e145ac58",
+      "source_git_mode": "100755",
+      "bytes": 6328
+    },
+    {
+      "source_path": "data/memory-scan/evals/cases.json",
+      "sha256": "aa10b37f6d872347c43f0532493be1c1120e5e71ba221b7a4fe17fc163ca04dc",
+      "source_git_blob_sha": "dbbaed188225e74be15fe333ec81021f66454e8b",
+      "source_git_mode": "100755",
+      "bytes": 6869
+    },
+    {
+      "source_path": "data/memory-scan/evals/run.py",
+      "sha256": "0804d583112294eb1a9bf7829ce94b90d39b53ee407f190dedc5744b5813a562",
+      "source_git_blob_sha": "30b02b63b01f3c8c84be7cb0a5c7de8e8861277a",
+      "source_git_mode": "100755",
+      "bytes": 6862
+    },
+    {
+      "source_path": "data/memory-scan/scripts/memory-scan.py",
+      "sha256": "4cfb2d22414c4e83166426feb753251f2f6dd780993c4e69405392dfa8570ce5",
+      "source_git_blob_sha": "db675946150712e28a02654859e90ed088e73175",
+      "source_git_mode": "100755",
+      "bytes": 16376
+    },
+    {
+      "source_path": "data/memory-scan/scripts/quarantine.py",
+      "sha256": "db2ebe53ac62ea9dd4de6fefd12a622d2f5506bcadc29beccd1efacf15cc6355",
+      "source_git_blob_sha": "78488139235083ceef0452eb954d83ffbbcad20b",
+      "source_git_mode": "100755",
+      "bytes": 4680
+    },
+    {
+      "source_path": "data/memory-scan/scripts/schedule-scan.sh",
+      "sha256": "deb56843bc27cba51af23f5d5984d4c227535481e2ef6502ec001e4d4304fdac",
+      "source_git_blob_sha": "8468724a519482360b767e19274e9e83be3a8107",
+      "source_git_mode": "100755",
+      "bytes": 1353
+    },
+    {
+      "source_path": "data/memory-scan/scripts/setup-venv.sh",
+      "sha256": "f8f7eb7d90f4adba8c0d2edd68ce50a7cd75b3558f2aafb637e857a76bdedb2b",
+      "source_git_blob_sha": "33cd88071706abb59ee4e0aad6521a4e1ac6c8a7",
+      "source_git_mode": "100755",
+      "bytes": 718
+    },
+    {
+      "source_path": "data/memory-scan/scripts/test-scan.sh",
+      "sha256": "15423017caf943af2cf5f7b108570fdd7993fbc945f164e0bafbbd01a283a6ea",
+      "source_git_blob_sha": "a61aeb651389c7d8b56c05cc8c6664518f9958e8",
+      "source_git_mode": "100755",
+      "bytes": 1395
+    }
+  ]
+}

@@ -4,19 +4,108 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/SKILL.md",
   "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:53:30.230364+00:00",
+  "retrieved_at": "2026-11-04T20:44:06.144118+00:00",
   "source_git_blob_sha": "843762bd8f7338af810f10268681eb77431117c2",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/send-experiment-designer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/references/email-creative-modes.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/references/subject-line-specs.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/send-experiment-designer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/humanizer-slop.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/references/email-creative-modes.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/references/subject-line-specs.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/humanizer-slop.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/send-experiment-designer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/offer-claims-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/influencer/report/landing-optimizer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:53:30.230364+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "email-creative-builder",
-  "description": "Use when the user asks to \"write the email\", \"draft subject lines\", or \"build email creative",
+  "description": "Use when the user asks to \"write the email\", \"draft subject lines\", or \"build email creative\"; produces the pre-click unit — subject-line variants + preheader, body copy, one clear CTA, and a plain-text alt — message-matched to the destination page and claims-ledger-aware. Not for pre-scoring or ranking subject-line variants (spam/truncation/render pre-score) — use subject-line-lab; not for scoring the email or computing EQS — use email-quality-auditor; not for the multi-step flow — use email-sequence-designer; not for the A/B test plan — use send-experiment-designer. 邮件文案/主题行/邮件创意",
   "sha256": "70ebba25f2ed64ab3273f1633fd45eb886723c6d4647fe82933e4e9f78888f15",
   "candidate_categories": [
     "outreach",
@@ -30,9 +119,94 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/description_ar.txt",
+      "sha256": "704d00b03140d601e8c44119765da0b59693fd2dd32079cb3a34b58eefad271a",
+      "source_git_blob_sha": "51622b570e0706cf56f0111a48b97adde8a815a9",
+      "source_git_mode": "100644",
+      "bytes": 1120
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/description_cn.txt",
+      "sha256": "fe76f107aa6a693a9120c0ecf624e87e0b28c60d313d41f1b2d2233a69b5e5ea",
+      "source_git_blob_sha": "cb63d5cc0bb922c8a79f06e7074de4d05316201e",
+      "source_git_mode": "100644",
+      "bytes": 656
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/description_de.txt",
+      "sha256": "d2a3648d7a6b6610f9a78cfb34da2d2cd25dc3801754d4cc9acc33f8d53c4bfe",
+      "source_git_blob_sha": "6421707c6cab5d6516465acb987ab871975292d6",
+      "source_git_mode": "100644",
+      "bytes": 754
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/description_en.txt",
+      "sha256": "80a054977163b8d01d903c2fc927b2ef3d2894fae0a16d866d8fc7622f98d3bd",
+      "source_git_blob_sha": "3c81d657dcd9af7cc113bb0813e1604c84f38c78",
+      "source_git_mode": "100644",
+      "bytes": 623
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/description_es.txt",
+      "sha256": "fad766994829833f6de4111063fe4807da2e1280d4c1ef2a15f8cc7f3d9f6d0e",
+      "source_git_blob_sha": "a100a002da30a42142c49d3945b20f4a1fd035e6",
+      "source_git_mode": "100644",
+      "bytes": 898
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/description_fr.txt",
+      "sha256": "ebdf5553dee92a24bde21fafec63ada2daf0cee72f5d1f11161ed5c2157b2b11",
+      "source_git_blob_sha": "e76f00ed3f20ef55bd599ad1105f6c7686af1a40",
+      "source_git_mode": "100644",
+      "bytes": 795
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/description_it.txt",
+      "sha256": "5a9be6b656cd05fb03870da59888955e110738f4f4bab7e5690bd9a1185a717b",
+      "source_git_blob_sha": "cbd3d2beb1b4b258f64cf67569b1e405f09ebbd0",
+      "source_git_mode": "100644",
+      "bytes": 792
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/description_ja.txt",
+      "sha256": "179ab1a34f33aa6e981c6bfaf7a857ca28373e5585e764a3a0d7823e87830490",
+      "source_git_blob_sha": "37a48661f47ed4c06709aa9c9b7e73e046e9c4cb",
+      "source_git_mode": "100644",
+      "bytes": 1056
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/description_ko.txt",
+      "sha256": "ad51b11b1cf5ad3dc296a327955698fd429d9a423ebb81f018c66647a7115286",
+      "source_git_blob_sha": "fa679a2117d834b61485fa4493db1c055dc258ea",
+      "source_git_mode": "100644",
+      "bytes": 865
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/description_ru.txt",
+      "sha256": "b73ad9ae72e126e71bb9e3b7460932354728fd7263b14db57dd469b743f1c9a8",
+      "source_git_blob_sha": "9577511b952ce515416653d45d57959dae298de2",
+      "source_git_mode": "100644",
+      "bytes": 1324
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/description_tw.txt",
+      "sha256": "4ad9711da08e8a8adec0598bbcf2219d2aa52cfa02fcdd0c66335de8a7cf7336",
+      "source_git_blob_sha": "4b10fe9cc282c8a6593f540e786a549fcb6496c9",
+      "source_git_mode": "100644",
+      "bytes": 719
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-creative-builder/stats.json",
+      "sha256": "da459095d676a57140fcd51adb7ce05125faec8b8440a955ed1e5a1e225b403e",
+      "source_git_blob_sha": "f54e127b52ee9ded344f41c9347d4dae3c94eeb1",
+      "source_git_mode": "100644",
+      "bytes": 70
+    }
+  ]
 }

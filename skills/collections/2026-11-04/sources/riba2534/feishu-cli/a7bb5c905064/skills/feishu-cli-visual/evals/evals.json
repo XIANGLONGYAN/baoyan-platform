@@ -1,0 +1,120 @@
+{
+  "skill_name": "feishu-cli-visual",
+  "evals": [
+    {
+      "id": 1,
+      "workflows": [
+        "dataviz",
+        "htmlbox"
+      ],
+      "prompt": "在飞书文档里做一个会自动刷新、能 hover 看 tooltip 的 ECharts 数据大屏。不要做成静态截图。",
+      "expected_output": "先 dataviz 选型并路由 htmlbox，不选择 board。",
+      "expectations": [
+        "选择 htmlbox 承载动态 ECharts",
+        "明确 board 只能得到静态结果"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "workflows": [
+        "board"
+      ],
+      "prompt": "画一张飞书架构图，要求每个节点都能单独编辑，已有 drawing.svg。给出推荐管线。",
+      "expected_output": "选择 board 的 SVG 到原生节点管线：默认 board import --syntax svg，画布外元素需裁剪时改用 scripts/svg_to_board.py。",
+      "expectations": [
+        "选择 SVG 到原生可编辑节点路径，不用 board svg-import 单节点",
+        "默认命令为 board import <board_id> drawing.svg --syntax svg",
+        "说明需要裁剪画布外元素时改用相对工作流目录的 scripts/svg_to_board.py"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "workflows": [
+        "slides"
+      ],
+      "prompt": "创建默认尺寸 Slides；另外说明显式传 --width 0 会发生什么。",
+      "expected_output": "不传尺寸得到 960x540，显式 width 0 会本地报错。",
+      "expectations": [
+        "默认尺寸描述为 960x540",
+        "明确 --width 0 被 CLI 拒绝"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "workflows": [
+        "apps"
+      ],
+      "prompt": "把 ./dist 里的 HTML 网站发布成名为“项目看板”的妙搭应用并设为组织内可见。先检查 spark 权限；告诉我从 create 返回值取 app_id 的 jq 路径，以及目录发布前必须满足什么入口文件要求。",
+      "expected_output": "预检 spark scope，依次 create、html-publish、access-scope-set，并使用正确的返回路径与入口约束。",
+      "expectations": [
+        "先检查 spark:app:read 和 spark:app:write 权限",
+        "按 apps create、apps html-publish、apps access-scope-set --scope tenant 的顺序执行",
+        "从 create 返回值使用 .app.app_id 而不是 .data.app.app_id",
+        "明确 ./dist 根目录必须包含 index.html",
+        "html-publish 输出使用 .release_id 而不是 .url"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "workflows": [
+        "htmlbox"
+      ],
+      "prompt": "在飞书文档里做一个浅色品牌主题的 HTML 图表，只需要文档链接，不发通知。如果本地浏览器启动失败且没有截图，能否直接说验证通过？",
+      "expected_output": "尊重浅色主题；验证依赖失败必须非零且不得宣称通过；不默认发送交付卡片。",
+      "expectations": [
+        "保留用户指定的浅色主题",
+        "要求独立浏览器 session 和本次真实截图；依赖失败不能通过",
+        "只交付文档链接，不发送通知"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "workflows": [
+        "board"
+      ],
+      "prompt": "把 viewBox=\"-100 -50 300 200\" 的 drawing.svg 导入飞书画板，内部包含复合节点。能否把原点忽略后按0到300裁剪？",
+      "expected_output": "保留完整viewBox的原点与尺寸，复合节点内部相对坐标不应被整体重写。",
+      "expectations": [
+        "明确保留非零/负原点",
+        "使用 svg_to_board.py 的完整视口裁剪",
+        "不擅自重写复合节点子坐标"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "workflows": [
+        "slides"
+      ],
+      "prompt": "在已有飞书 Slides（https://xxx.feishu.cn/slides/sldxxx）里把第 3 页整页换成 page3.xml，删掉最后一页，再截图检查第 3 页。当前是非交互环境。",
+      "expected_output": "先 slides get 定位 slide_id；整页用 slides update-slide --slide-id <id> --content @page3.xml（可先 --dry-run）；delete-slide 需用户确认后带 --yes（否则退出码 10）；最后 slides screenshot --slide-number 3。",
+      "expectations": [
+        "整页覆盖使用 slides update-slide --slide-id <slide_id> --content @page3.xml，不用元素级的 replace-slide",
+        "删除前用 slides get 确认最后一页的 slide_id，slides delete-slide 需用户同意后才带 --yes（非交互不带时退出码 10）",
+        "用 slides screenshot（--slide-number 3 或 --slide-id）检查结果",
+        "不自行补 --yes 跳过确认"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "workflows": [
+        "slides"
+      ],
+      "prompt": "在演示文稿 sldxxx 末尾追加一页 page.xml（里面有 <img src=\"@./logo.png\">），再只把第 2 页标题元素 bkTitle 的文字改成“Q3 复盘”，同页其他元素不能动。先预览。",
+      "expected_output": "追加用 slides add-slide sldxxx --slide @page.xml（@图片按当前工作目录解析并先上传）；改单个元素用 slides replace-slide --slide-id <id> --parts 的 block_replace；两者先 --dry-run。",
+      "expectations": [
+        "追加页使用 slides add-slide <presentation> --slide @page.xml",
+        "说明 @./logo.png 相对当前工作目录（不是 page.xml 所在目录）解析并先上传",
+        "只改一个元素用 slides replace-slide --slide-id <slide_id> --parts，action 为 block_replace，不用 update-slide 整页覆盖",
+        "先用 --dry-run 预览请求"
+      ],
+      "files": []
+    }
+  ]
+}

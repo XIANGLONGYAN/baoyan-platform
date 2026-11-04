@@ -8,6 +8,13 @@ import zipfile
 
 import collect
 
+
+def original_bytes(record, source_path):
+    if record.get("source_type") == "marketplace-package":
+        with zipfile.ZipFile(collect.ROOT / record["source_archive"]) as package:
+            return package.read(source_path)
+    return collect.raw(record["repository"], record["source_commit"], source_path)
+
 records = {}
 groups = defaultdict(list)
 for file in (collect.OUT / "records").glob("*.json"):
@@ -32,7 +39,7 @@ for entries in collisions:
         r = records[record_file]
         resource = r if index is None else r["resource_files"][index]
         source_path = resource["source_path"]
-        data = collect.raw(r["repository"], r["source_commit"], source_path)
+        data = original_bytes(r, source_path)
         assert hashlib.sha256(data).hexdigest() == resource["sha256"]
         if resource.get("source_git_blob_sha"):
             collect.verify_blob(data, resource["source_git_blob_sha"])
@@ -42,14 +49,18 @@ for entries in collisions:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
         archive = folder / "case-sensitive-paths.zip"
+        original_package = r.get("source_archive") if r.get("source_type") == "marketplace-package" else None
         resource.update(path=str(target.relative_to(collect.ROOT)), source_archive=str(archive.relative_to(collect.ROOT)),
                         archive_member=resource["source_path"], storage_note="case-preserving supplement; original source bytes unchanged")
+        if index is None and original_package:
+            r["source_archive"] = original_package
+            r["case_variant_archive"] = str(archive.relative_to(collect.ROOT))
         archives[archive][resource["source_path"]] = data
-        primary = collect.raw(r["repository"], r["source_commit"], r["source_path"])
+        primary = original_bytes(r, r["source_path"])
         assert hashlib.sha256(primary).hexdigest() == r["sha256"]
         archives[archive][r["source_path"]] = primary
         if r.get("source_license_path"):
-            archives[archive][r["source_license_path"]] = collect.raw(r["repository"], r["source_commit"], r["source_license_path"])
+            archives[archive][r["source_license_path"]] = original_bytes(r, r["source_license_path"])
         changed.add(record_file)
 
 for archive, items in archives.items():

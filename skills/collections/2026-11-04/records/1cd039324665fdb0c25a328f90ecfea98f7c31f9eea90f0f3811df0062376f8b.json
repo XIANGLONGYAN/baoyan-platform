@@ -1,0 +1,183 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/hk-ipo-research-assistant/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/hk-ipo-research-assistant/SKILL.md",
+  "source_path": "data/hk-ipo-research-assistant/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:18:05.618756+00:00",
+  "source_git_blob_sha": "f9c2aa085aa2776efa0e28bf53fc810b0128aced",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "hk-ipo-research-assistant",
+  "description": "港股 IPO 打新研究助手。抓取实时数据（孖展、基石、评级、暗盘、A+H折价、中签率），供 AI 分析判断。 触发词：港股打新、新股分析、IPO、孖展、保荐人、暗盘、中签率、基石投资者。 不适用：A 股打新、美股 IPO、基金申购。",
+  "sha256": "4334c70f5ae538060ac9e80ea048a58278090b59b5a95678ac6e31c38590addc",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/hk-ipo-research-assistant/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/hk-ipo-research-assistant/references/aipo-api.md",
+      "sha256": "ee61e3096d6cdf2f33c845bb90de67a6f74fd592ea0e157cb34732587a642b18",
+      "source_git_blob_sha": "b57f2c5d1d0b6d7151b430da969a1251aef97b36",
+      "source_git_mode": "100755",
+      "bytes": 8949
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/references/analysis-guide.md",
+      "sha256": "d6649f2e0c66aab942e3883be14101c9553950d1be2004f747f9b10768d85c15",
+      "source_git_blob_sha": "8540e6016cd4eefdb8a1728be79699122c65e1e7",
+      "source_git_mode": "100755",
+      "bytes": 5217
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/references/api-guide.md",
+      "sha256": "09173037c1c00f3a6543fe5f3fd945adcf69fc683dcca611abbd7f32157a753a",
+      "source_git_blob_sha": "18c9c41ae5fbe5f9772584a10053ed15c7a26a2e",
+      "source_git_mode": "100755",
+      "bytes": 3883
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/references/ipo-mechanism.md",
+      "sha256": "6e52247395ce77f20e4010d0f20ea56de1977f598b7b0be7c80fe48617156016",
+      "source_git_blob_sha": "612a9e05c6565518e36d04c9be8d9f9f2cea4321",
+      "source_git_mode": "100755",
+      "bytes": 4860
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/references/risk-preferences.md",
+      "sha256": "4c15331f72aaf974a64e93e0496dae07cffe663dd2fd54f7a3bb99bc5d590810",
+      "source_git_blob_sha": "1ba40f9577e00159a8358ae7757cd8a353a49eab",
+      "source_git_mode": "100755",
+      "bytes": 2555
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo.py",
+      "sha256": "d9eb9c85a18479c458dc784ab2e6a77a099d0079f2dcb5c2609c2b9cbc310ceb",
+      "source_git_blob_sha": "756104730c3c7ba4a0903de0fc8e634a12813892",
+      "source_git_mode": "100755",
+      "bytes": 203
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/__init__.py",
+      "sha256": "f005532ab4cf0f58493f17a58e621784e250efb3ccd97cf851676406728753b9",
+      "source_git_blob_sha": "ebc1d1f728ba57437a7c4ba456741a0f09fb9261",
+      "source_git_mode": "100755",
+      "bytes": 5184
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/__main__.py",
+      "sha256": "39ed28734ad8cfb7d67634bc2836c76c5330ac0dc1d6fef3ce2c86ab1b5ab5df",
+      "source_git_blob_sha": "f776dbc2177a1d2784b4b2bff165d99ddb86db53",
+      "source_git_mode": "100755",
+      "bytes": 21130
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/aastocks.py",
+      "sha256": "ac2a1352b4c6a03c1cbd2994429e362eeeabc2c0874ab69ac6eec5e9055c01ac",
+      "source_git_blob_sha": "590861bb4af45cf39c00647a60a151ecdcf884e5",
+      "source_git_mode": "100755",
+      "bytes": 19799
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/ah.py",
+      "sha256": "f23f34b0ed24a6d86fdb469c39a25edd110ec383f6732397e00c6b45d0423997",
+      "source_git_blob_sha": "f96e253d2641e3febf0f4c88d247a28f953a9f72",
+      "source_git_mode": "100755",
+      "bytes": 2598
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/aipo.py",
+      "sha256": "0f067618229180b3816b59d318a76a3c1f1e692285c2406aa2bb644428d2e2e2",
+      "source_git_blob_sha": "5531679128b230f59d7d0ee6983384ff9364fd29",
+      "source_git_mode": "100755",
+      "bytes": 63463
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/allotment.py",
+      "sha256": "bab365cb7eda048a786f95373213729080826119ac01a80a171888ac5eedec74",
+      "source_git_blob_sha": "a87d5cb5ce0d42783f9df5cd055719b5be07ba1d",
+      "source_git_mode": "100755",
+      "bytes": 17806
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/cache.py",
+      "sha256": "2c097116b5ec6353d09341b75c2339dd4f59f9fee6ac4fe303668bbceb9d4f7a",
+      "source_git_blob_sha": "4c62b8c8a66423a0323ab9adb4f4d1540a70111f",
+      "source_git_mode": "100755",
+      "bytes": 19297
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/etnet.py",
+      "sha256": "d8f1420b46051c8e4954ee0668abd5cd949b89923f4a67e9d18c200ea491f4ff",
+      "source_git_blob_sha": "0340198c777eb21ae904783d24dd54698e9ae2cb",
+      "source_git_mode": "100755",
+      "bytes": 11470
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/futu.py",
+      "sha256": "76e555fb11b7363c96670e0e48971c5161a8cf12b4c2e1d83535d4c3c41836c0",
+      "source_git_blob_sha": "479bfd5f4802d9d168d709d57166b4b8e2d6358e",
+      "source_git_mode": "100755",
+      "bytes": 9084
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/hkex.py",
+      "sha256": "dad22e6fa7b6666703f3be0e1b6d002a09e5fe2b77c14023a6231e9c3d137f0f",
+      "source_git_blob_sha": "15715c7d6bdaad186d2341dcfa6d510e9ded903b",
+      "source_git_mode": "100755",
+      "bytes": 8322
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/ipo_calendar.py",
+      "sha256": "9ecdc22d46da540bb9098d56f0fc1ba7b2f4e0db8ae54b5b5ad9d1267b2d9481",
+      "source_git_blob_sha": "278fde8e3380d7db563f399f881af2a823c1458a",
+      "source_git_mode": "100755",
+      "bytes": 1470
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/jisilu.py",
+      "sha256": "6b0e8a16df15db5ac973f988bbfb88673ea64bac4b5a83089d18a6305afc6828",
+      "source_git_blob_sha": "d0deea51cc1ae3b89f46e16f78b708801f868115",
+      "source_git_mode": "100755",
+      "bytes": 10375
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/sentiment.py",
+      "sha256": "0d3947a43eae417510c80186007289f0ae21c805c7565b21bdfd2afa03326c1f",
+      "source_git_blob_sha": "4c2259c29573bef1acb8ca9e406d42b07c9c7d01",
+      "source_git_mode": "100755",
+      "bytes": 18380
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/hkipo/tradesmart.py",
+      "sha256": "854c401d1ddc5b3fa11d0ea434ec961653e9b3d5e3294c02d3419cd9136611f2",
+      "source_git_blob_sha": "d18bb05629b5f468b438001d47f854033c2d5566",
+      "source_git_mode": "100755",
+      "bytes": 7893
+    },
+    {
+      "source_path": "data/hk-ipo-research-assistant/scripts/requirements.txt",
+      "sha256": "292fb33d9b4c3233238121cf039d716c7cfd258cc5d2fd9c8018b9329246fa22",
+      "source_git_blob_sha": "03de25b2b730b6866d4be2783c2e05bfb7ea0629",
+      "source_git_mode": "100755",
+      "bytes": 106
+    }
+  ]
+}

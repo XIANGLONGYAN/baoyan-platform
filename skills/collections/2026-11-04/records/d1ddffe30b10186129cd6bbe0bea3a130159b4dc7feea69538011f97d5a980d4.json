@@ -4,19 +4,27 @@
   "source_url": "https://github.com/langwatch/skills/blob/72878c75e2aa376cba02b5247ee47635db530d18/experiments/SKILL.md",
   "source_path": "experiments/SKILL.md",
   "source_commit": "72878c75e2aa376cba02b5247ee47635db530d18",
-  "retrieved_at": "2026-11-04T16:30:00.542609+00:00",
+  "retrieved_at": "2026-11-04T22:02:00.233740+00:00",
   "source_git_blob_sha": "cfb3c36494ceee7ecd331bb1b73d99c2d32c89da",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 3,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:documents:document parsing"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:30:00.542609+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "experiments",
-  "description": "Create and run LangWatch experiments for pre-deployment batch testing. Use when the user wants to test",
+  "description": "Create and run LangWatch experiments for pre-deployment batch testing. Use when the user wants to test an agent against a dataset, compare prompts or models, benchmark quality, detect regressions, or add a CI quality gate. Do not use for production monitoring or guardrails.",
   "sha256": "51a39663f84648fb1510799af6a40fb08bfda8dfe2e68f1712e666683c047047",
   "candidate_categories": [
     "information",
@@ -29,9 +37,9 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/langwatch/skills/72878c75e2aa/experiments/SKILL.md",
+  "resource_files": []
 }

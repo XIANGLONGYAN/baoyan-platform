@@ -4,7 +4,7 @@
   "source_url": "https://github.com/tools-only/X-Skills/blob/efb931b2e3f5d32b229105a9364b072ac5f51d85/research/003-name-skill_d77afba0/skill.md",
   "source_path": "research/003-name-skill_d77afba0/skill.md",
   "source_commit": "efb931b2e3f5d32b229105a9364b072ac5f51d85",
-  "retrieved_at": "2026-11-04T18:50:11.799163+00:00",
+  "retrieved_at": "2026-11-04T20:43:36.409726+00:00",
   "source_git_blob_sha": "f9b3d20683315fa5148024d18a8733e09bee55e8",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
@@ -40,14 +40,21 @@
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page5",
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page6",
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page8",
-    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page8"
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page8",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:50:11.799163+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "treatment-plans",
-  "description": "Generate concise (3-4 page), focused medical treatment plans in LaTeX/PDF format for all clinical",
+  "description": "Generate concise (3-4 page), focused medical treatment plans in LaTeX/PDF format for all clinical specialties. Supports general medical treatment, rehabilitation therapy, mental health care, chronic disease management, perioperative care, and pain management. Includes SMART goal frameworks, evidence-based interventions with minimal text citations, regulatory compliance (HIPAA), and professional formatting. Prioritizes brevity and clinical actionability.",
   "sha256": "d77afba0e9e98fd1aa3811124d2c8476917f96a039849586a557f9701a6caa42",
   "candidate_categories": [
     "research",
@@ -56,10 +63,20 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/tools-only/X-Skills/efb931b2e3f5/research/003-name-skill_d77afba0/skill.md",
+  "resource_files": [
+    {
+      "source_path": "research/003-name-skill_d77afba0/README.md",
+      "sha256": "9bb726aabf50e490c5fb2f2720b6fb61bb31bd2c0fd56d3383efcaef8c3b50ac",
+      "source_git_blob_sha": "518dd07b06559091551f67e14d2ee703797708dd",
+      "source_git_mode": "100644",
+      "bytes": 1057
+    }
+  ]
 }

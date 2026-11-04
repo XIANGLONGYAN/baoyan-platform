@@ -4,21 +4,28 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/korean-patent-search/SKILL.md",
   "source_path": ".agent-skills/korean-patent-search/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:30:41.110613+00:00",
+  "retrieved_at": "2026-11-04T21:58:23.427966+00:00",
   "source_git_blob_sha": "590a7e1501ca99cc25200e77f864440a94b42548",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:41.110613+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "korean-patent-search",
-  "description": "Search Korean patent and utility-model publications through the official KIPRIS Plus Open API with keyword search",
+  "description": "Search Korean patent and utility-model publications through the official KIPRIS Plus Open API with keyword search plus application-number detail lookup.",
   "sha256": "d8788592ace7397e8bf8a9f5d8b4bbab24aad8bb25d6a65974d68b5bddcdfeb1",
   "candidate_categories": [
     "information"
@@ -29,9 +36,31 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/korean-patent-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/korean-patent-search/instruction.md",
+      "sha256": "e0007794b28838794388b33757cf7c954917f1e9f63ea34ef28aaf316c612853",
+      "source_git_blob_sha": "7774c6fbe16592032e1d75f04d59f703165b3ebb",
+      "source_git_mode": "100644",
+      "bytes": 3314
+    },
+    {
+      "source_path": ".agent-skills/korean-patent-search/scripts/patent_search.py",
+      "sha256": "10d6ae3d190c86707d409421f1ca6477926a1e9b6b640ab68fff204fd0bc2d13",
+      "source_git_blob_sha": "06597b99b422741a098477bb2ba8654fcc94a7f3",
+      "source_git_mode": "100644",
+      "bytes": 14252
+    },
+    {
+      "source_path": ".agent-skills/korean-patent-search/skill.json",
+      "sha256": "d2846388867707fdacd22f2e0ef78482fc99051ff37fea9b64fa003c8ae7de70",
+      "source_git_blob_sha": "577e6280d7d4192ec7fd50dd870f56ba84c89660",
+      "source_git_mode": "100644",
+      "bytes": 542
+    }
+  ]
 }

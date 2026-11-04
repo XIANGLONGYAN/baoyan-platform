@@ -1,0 +1,892 @@
+{
+  "id": "zLanqing/codex-claude-academic-skills@7ed6377f0efb6a38951b48ef03b19d996e454b1f:office-academic-skill/SKILL.md",
+  "repository": "zLanqing/codex-claude-academic-skills",
+  "source_url": "https://github.com/zLanqing/codex-claude-academic-skills/blob/7ed6377f0efb6a38951b48ef03b19d996e454b1f/office-academic-skill/SKILL.md",
+  "source_path": "office-academic-skill/SKILL.md",
+  "source_commit": "7ed6377f0efb6a38951b48ef03b19d996e454b1f",
+  "retrieved_at": "2026-11-04T20:13:02.719099+00:00",
+  "source_git_blob_sha": "bc08ed4d21536bfff60500a065558a98d59c3a98",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 5653,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:论文阅读:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "office-academic-skill",
+  "description": "Chinese-first academic Word and PowerPoint workflow for paper reading reports, thesis or group-meeting PPTs, editable DOCX/PPTX generation, Office file inspection, template matching, speaker notes, and layout quality checks. Use when the user asks to read papers into Word reports, create or polish PPT/PPTX, convert paper/thesis materials into slides, edit DOCX/PPTX, inspect Office files, or produce Chinese academic presentation/report deliverables. Preserve English paper titles, formulas, variable names, software commands, and references.",
+  "sha256": "81408a5882f102435b2cd1e7ed77d7a50098416fd99ae9de0aad51e47abc42e8",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zLanqing/codex-claude-academic-skills/7ed6377f0efb/office-academic-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "office-academic-skill/agents/openai.yaml",
+      "sha256": "d2ba3c34bb8247ddc6987587b67539be3adaf1569d7113a585eb75873643c12a",
+      "source_git_blob_sha": "c11e44b76de5a0bb619fb13769453c89e65c09bf",
+      "source_git_mode": "100644",
+      "bytes": 258
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/docx-js.md",
+      "sha256": "83b4a2f88d058a10509fbc0b3b12b6933c407805f4d4afc955cd3fb939c16428",
+      "source_git_blob_sha": "c6d7b2ddd642ea97ca7fd8acb187b1db6fe5ebd9",
+      "source_git_mode": "100644",
+      "bytes": 16509
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml.md",
+      "sha256": "e2e65ea095400ead316289a7fb0080bcb9e48fc066704be7b81b6aa181fe5ac8",
+      "source_git_blob_sha": "17a47b180075db8ba33b3c8441d693051c9a6351",
+      "source_git_mode": "100644",
+      "bytes": 23345
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "sha256": "41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354",
+      "source_git_blob_sha": "6454ef9a94d52512e4905df61280a3fd1dafc0a4",
+      "source_git_mode": "100644",
+      "bytes": 74984
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412",
+      "source_git_blob_sha": "afa4f463e3140a3f626c73f7966d689270d89b2c",
+      "source_git_mode": "100644",
+      "bytes": 6956
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "sha256": "29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40",
+      "source_git_blob_sha": "64e66b8abd496d2e450c08110e40607e90b3fe13",
+      "source_git_mode": "100644",
+      "bytes": 51302
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026",
+      "source_git_blob_sha": "687eea8297caa298581aa06c40ca40ef7b8a58bc",
+      "source_git_mode": "100644",
+      "bytes": 624
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "sha256": "5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9",
+      "source_git_blob_sha": "6ac81b06b7a3ef916d677953084ae225504a77bc",
+      "source_git_mode": "100644",
+      "bytes": 152039
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c",
+      "source_git_blob_sha": "1dbf05140d07fa014f18a5630acc0613d8058e52",
+      "source_git_mode": "100644",
+      "bytes": 1231
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88",
+      "source_git_blob_sha": "f1af17db4e83b1c40152577eca4a575ab63a1ca7",
+      "source_git_mode": "100644",
+      "bytes": 8862
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "sha256": "bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614",
+      "source_git_blob_sha": "0a185ab6ed0c2dd9b383a403c56c909bbab8b9a1",
+      "source_git_mode": "100644",
+      "bytes": 14795
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "sha256": "d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff",
+      "source_git_blob_sha": "14ef488865f3ae6150776220ebbcf4788f89066a",
+      "source_git_mode": "100644",
+      "bytes": 83612
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8",
+      "source_git_blob_sha": "c20f3bf14720d34247e8e1302dc3c40f7b832099",
+      "source_git_mode": "100644",
+      "bytes": 1269
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2",
+      "source_git_blob_sha": "ac60252262534e7b87523fd04d252f085b38bec0",
+      "source_git_mode": "100644",
+      "bytes": 7328
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "sha256": "e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece",
+      "source_git_blob_sha": "424b8ba8d1f9ebb22ba72cdd174c8a2ade0ecf89",
+      "source_git_mode": "100644",
+      "bytes": 6382
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281",
+      "source_git_blob_sha": "2bddce29214882eb9fdf2be8a50ed5bdd0c69dfc",
+      "source_git_mode": "100644",
+      "bytes": 1248
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4",
+      "source_git_blob_sha": "8a8c18ba2d5caa7e60a365e77ae0d1b872141bb0",
+      "source_git_mode": "100644",
+      "bytes": 880
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285",
+      "source_git_blob_sha": "5c42706a0d53c5e8b96818d9c29a292d1504f720",
+      "source_git_mode": "100644",
+      "bytes": 2608
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368",
+      "source_git_blob_sha": "853c341c87feb51e10d757aea28b4185ae4c2731",
+      "source_git_mode": "100644",
+      "bytes": 3507
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b",
+      "source_git_blob_sha": "da835ee82d5cc31be9fa9792512930f7ae3fb5ce",
+      "source_git_mode": "100644",
+      "bytes": 7507
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "sha256": "3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a",
+      "source_git_blob_sha": "87ad2658fa51cb4c172f82d0fdf33a492a750eca",
+      "source_git_mode": "100644",
+      "bytes": 23313
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637",
+      "source_git_blob_sha": "9e86f1b2be0d431cd3c250ddeaf4efabdbcb088b",
+      "source_git_mode": "100644",
+      "bytes": 1367
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "sha256": "beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578",
+      "source_git_blob_sha": "d0be42e757f3cce533c1c80770239f0097d3de6b",
+      "source_git_mode": "100644",
+      "bytes": 242277
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "sha256": "f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763",
+      "source_git_blob_sha": "8821dd183caf9c8c3b809e0e2d9e0df56c4e9ed9",
+      "source_git_mode": "100644",
+      "bytes": 26148
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155",
+      "source_git_blob_sha": "ca2575c753be78cdaa96de56b3ff8770173c324d",
+      "source_git_mode": "100644",
+      "bytes": 25279
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e",
+      "source_git_blob_sha": "dd079e603f5770176212776a1d565b108875cf64",
+      "source_git_mode": "100644",
+      "bytes": 535
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519",
+      "source_git_blob_sha": "3dd6cf625a740398c2a4dc8abbe18e25e0ac5e9f",
+      "source_git_mode": "100644",
+      "bytes": 5712
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831",
+      "source_git_blob_sha": "f1041e34ef365926f5670b896f5bb23e553ac36d",
+      "source_git_mode": "100644",
+      "bytes": 4010
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "sha256": "c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd",
+      "source_git_blob_sha": "9c5b7a633411c2313ce839f748e4623bb0a70efe",
+      "source_git_mode": "100644",
+      "bytes": 171367
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "sha256": "a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2",
+      "source_git_blob_sha": "0f13678d80a762375223f060e23b56c7b2eac89e",
+      "source_git_mode": "100644",
+      "bytes": 4646
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "sha256": "9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a",
+      "source_git_blob_sha": "a6de9d2733d3f0eea12ae87b24122495df1f0928",
+      "source_git_mode": "100644",
+      "bytes": 1963
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "sha256": "451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8",
+      "source_git_blob_sha": "10e978b661fc291cbeea9ab0c248601cf216f96d",
+      "source_git_mode": "100644",
+      "bytes": 2515
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "sha256": "6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24",
+      "source_git_blob_sha": "4248bf7a39c793c9f319bae7d09f92983efe5368",
+      "source_git_mode": "100644",
+      "bytes": 2856
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "sha256": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26",
+      "source_git_blob_sha": "56497467120b52b742756379959d4b2536be6df7",
+      "source_git_mode": "100644",
+      "bytes": 1344
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/mce/mc.xsd",
+      "sha256": "3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413",
+      "source_git_blob_sha": "ef725457cf39116672e285d021be69b7ad022574",
+      "source_git_mode": "100644",
+      "bytes": 3127
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/microsoft/wml-2010.xsd",
+      "sha256": "568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2",
+      "source_git_blob_sha": "f65f777730d82162f4248f03c703b1b85fda5fe2",
+      "source_git_mode": "100644",
+      "bytes": 26549
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/microsoft/wml-2012.xsd",
+      "sha256": "0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74",
+      "source_git_blob_sha": "6b00755a9a8733f0fb171a47b25d0d7b4c70dee8",
+      "source_git_mode": "100644",
+      "bytes": 3745
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/microsoft/wml-2018.xsd",
+      "sha256": "be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad",
+      "source_git_blob_sha": "f321d333a5e6ef98cbdfeeeaa334923e4cfc8a6c",
+      "source_git_mode": "100644",
+      "bytes": 901
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/microsoft/wml-cex-2018.xsd",
+      "sha256": "fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081",
+      "source_git_blob_sha": "364c6a9b8df6e252bb5ae39e2ca031fcbfc4e8a5",
+      "source_git_mode": "100644",
+      "bytes": 1778
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/microsoft/wml-cid-2016.xsd",
+      "sha256": "127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d",
+      "source_git_blob_sha": "fed9d15b7f504e14ac82793d79db2d7ad83d56ed",
+      "source_git_mode": "100644",
+      "bytes": 1002
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "sha256": "842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604",
+      "source_git_blob_sha": "680cf15400cd57ce2bf17a58ecd29caa0d8a8422",
+      "source_git_mode": "100644",
+      "bytes": 600
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/schemas/microsoft/wml-symex-2015.xsd",
+      "sha256": "16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b",
+      "source_git_blob_sha": "89ada90837b2db3f3d453212ae426520acedbbea",
+      "source_git_mode": "100644",
+      "bytes": 745
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/scripts/pack.py",
+      "sha256": "6fe762f45aff8c63fd95b9fcb1337b28921d6fa454e18a0e8158d4c8708d6d00",
+      "source_git_blob_sha": "68bc0886f6ef74e6e1d3fe6da0d6a296858a42d8",
+      "source_git_mode": "100644",
+      "bytes": 5596
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/scripts/unpack.py",
+      "sha256": "0bd17f76a1a4c388aba42c6d1d39015fa84e405c3e0692397fe12762bd632b58",
+      "source_git_blob_sha": "4938798813e52daf03ab859f3c2faeece7f3aeea",
+      "source_git_mode": "100644",
+      "bytes": 1037
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/scripts/validate.py",
+      "sha256": "1ec252de8b14b07d16966c48906ccb1c45c68bcd23557ad31d8c50a27f5f8c0f",
+      "source_git_blob_sha": "508c5891faba622051a8d5566c118de7892d95bf",
+      "source_git_mode": "100644",
+      "bytes": 1959
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/scripts/validation/__init__.py",
+      "sha256": "83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987",
+      "source_git_blob_sha": "db092ece7e21de98f87bd81471578259a1bc642f",
+      "source_git_mode": "100644",
+      "bytes": 336
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/scripts/validation/base.py",
+      "sha256": "f2c70d481613456e32b43869d1604b05c236c8da34b5b3967677a661cac7ba63",
+      "source_git_blob_sha": "0681b199c2f0539763eb115596acd82ca9c53bf3",
+      "source_git_mode": "100644",
+      "bytes": 39892
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/scripts/validation/docx.py",
+      "sha256": "e65d6cda0525866a24cc847b2e883bd2416ae6f87b3f5b9e2784dfbb0ec13093",
+      "source_git_blob_sha": "602c47087ada8d5a10e90abc864f1225abcb2345",
+      "source_git_mode": "100644",
+      "bytes": 9996
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/scripts/validation/pptx.py",
+      "sha256": "00bf2623da1177b3948143a4ade2f1cda7cb389dee31960861913fa42ef1b00f",
+      "source_git_blob_sha": "66d5b1e2dba6d1b3dbcb290fa6ef1699980435e6",
+      "source_git_mode": "100644",
+      "bytes": 12327
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/ooxml/scripts/validation/redlining.py",
+      "sha256": "97abfdff4f08f43f9a4bb5c8a2f8fd483398b5b339592724e8635153b5507967",
+      "source_git_blob_sha": "7ed425edf5336306b9eec87164e034d87decebb8",
+      "source_git_mode": "100644",
+      "bytes": 11179
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/scripts/__init__.py",
+      "sha256": "83e262a425814b72add701272b99ddcf9635251c5d4672bf9fc38d2b03f00d85",
+      "source_git_blob_sha": "bf9c56272f9c7a372e6581127d292728ccea046d",
+      "source_git_mode": "100644",
+      "bytes": 65
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/scripts/document.py",
+      "sha256": "9e1e091f987d72a8fa2d8e3046f06fdb71e6a1626dea7239582ed429c471d754",
+      "source_git_blob_sha": "02ac943a05f8a27da7d85b6db414178a023966e4",
+      "source_git_mode": "100644",
+      "bytes": 50137
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/scripts/templates/comments.xml",
+      "sha256": "87e218a3a295016ec855f2cd74495c416072f29c4846e86b527aec0a4d93ba21",
+      "source_git_blob_sha": "b5dace0ef98998ba6ba55b781ef9c549c11b5f97",
+      "source_git_mode": "100644",
+      "bytes": 2635
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/scripts/templates/commentsExtended.xml",
+      "sha256": "86bf401354c111102033ed147763faccb82479598f17777a3384c2f3e9fa0014",
+      "source_git_blob_sha": "b4cf23e356918d30f4bbd3ed3ee7a47c1ab5c13d",
+      "source_git_mode": "100644",
+      "bytes": 2643
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/scripts/templates/commentsExtensible.xml",
+      "sha256": "af5d057e16462ca172cea845e502bafb4f3e1b474a8d5848ffe92214853a4935",
+      "source_git_blob_sha": "e32a05e0c3ce9419b48c0ee121daa195070797b4",
+      "source_git_mode": "100644",
+      "bytes": 2739
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/scripts/templates/commentsIds.xml",
+      "sha256": "20168f7b237af091332f8348c548eb7f755f583185bb198359c5978155099d67",
+      "source_git_blob_sha": "d04bc8e06dfd7370d39c29d10c7c968d17860d43",
+      "source_git_mode": "100644",
+      "bytes": 2651
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/scripts/templates/people.xml",
+      "sha256": "61db9900b579acd4c4f84ff7f40df47e77e9e780c40d5f5ef6a7beba41d62ec5",
+      "source_git_blob_sha": "a839cafeb3e5e7af2d6ee5c4f0ca71112e004041",
+      "source_git_mode": "100644",
+      "bytes": 147
+    },
+    {
+      "source_path": "office-academic-skill/references/office-docx/scripts/utilities.py",
+      "sha256": "62a4b689056501b91e2df2d1f4e6335818e421c7390e48050717ea8f461a0ed0",
+      "source_git_blob_sha": "d92dae611d442cdfd498b2271a8221f98837be0a",
+      "source_git_mode": "100644",
+      "bytes": 13694
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/html2pptx.md",
+      "sha256": "70f6a6f2f097cf35dc6f9020a6f8c2b4b76c86804d613f03f360dcf17bfc7159",
+      "source_git_blob_sha": "d1421eac77638a98a4a9116cc4efa6b924ad03eb",
+      "source_git_mode": "100644",
+      "bytes": 19906
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml.md",
+      "sha256": "09868e9f1786765421ecf3f0f49c77006738efda82a76df43ed87f7a9bfe2467",
+      "source_git_blob_sha": "951b3cf65aeae566dc8fe927ee7a69f5cc4b9580",
+      "source_git_mode": "100644",
+      "bytes": 10388
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "sha256": "41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354",
+      "source_git_blob_sha": "6454ef9a94d52512e4905df61280a3fd1dafc0a4",
+      "source_git_mode": "100644",
+      "bytes": 74984
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412",
+      "source_git_blob_sha": "afa4f463e3140a3f626c73f7966d689270d89b2c",
+      "source_git_mode": "100644",
+      "bytes": 6956
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "sha256": "29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40",
+      "source_git_blob_sha": "64e66b8abd496d2e450c08110e40607e90b3fe13",
+      "source_git_mode": "100644",
+      "bytes": 51302
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026",
+      "source_git_blob_sha": "687eea8297caa298581aa06c40ca40ef7b8a58bc",
+      "source_git_mode": "100644",
+      "bytes": 624
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "sha256": "5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9",
+      "source_git_blob_sha": "6ac81b06b7a3ef916d677953084ae225504a77bc",
+      "source_git_mode": "100644",
+      "bytes": 152039
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c",
+      "source_git_blob_sha": "1dbf05140d07fa014f18a5630acc0613d8058e52",
+      "source_git_mode": "100644",
+      "bytes": 1231
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88",
+      "source_git_blob_sha": "f1af17db4e83b1c40152577eca4a575ab63a1ca7",
+      "source_git_mode": "100644",
+      "bytes": 8862
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "sha256": "bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614",
+      "source_git_blob_sha": "0a185ab6ed0c2dd9b383a403c56c909bbab8b9a1",
+      "source_git_mode": "100644",
+      "bytes": 14795
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "sha256": "d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff",
+      "source_git_blob_sha": "14ef488865f3ae6150776220ebbcf4788f89066a",
+      "source_git_mode": "100644",
+      "bytes": 83612
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8",
+      "source_git_blob_sha": "c20f3bf14720d34247e8e1302dc3c40f7b832099",
+      "source_git_mode": "100644",
+      "bytes": 1269
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2",
+      "source_git_blob_sha": "ac60252262534e7b87523fd04d252f085b38bec0",
+      "source_git_mode": "100644",
+      "bytes": 7328
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "sha256": "e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece",
+      "source_git_blob_sha": "424b8ba8d1f9ebb22ba72cdd174c8a2ade0ecf89",
+      "source_git_mode": "100644",
+      "bytes": 6382
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281",
+      "source_git_blob_sha": "2bddce29214882eb9fdf2be8a50ed5bdd0c69dfc",
+      "source_git_mode": "100644",
+      "bytes": 1248
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4",
+      "source_git_blob_sha": "8a8c18ba2d5caa7e60a365e77ae0d1b872141bb0",
+      "source_git_mode": "100644",
+      "bytes": 880
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285",
+      "source_git_blob_sha": "5c42706a0d53c5e8b96818d9c29a292d1504f720",
+      "source_git_mode": "100644",
+      "bytes": 2608
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368",
+      "source_git_blob_sha": "853c341c87feb51e10d757aea28b4185ae4c2731",
+      "source_git_mode": "100644",
+      "bytes": 3507
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b",
+      "source_git_blob_sha": "da835ee82d5cc31be9fa9792512930f7ae3fb5ce",
+      "source_git_mode": "100644",
+      "bytes": 7507
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "sha256": "3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a",
+      "source_git_blob_sha": "87ad2658fa51cb4c172f82d0fdf33a492a750eca",
+      "source_git_mode": "100644",
+      "bytes": 23313
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637",
+      "source_git_blob_sha": "9e86f1b2be0d431cd3c250ddeaf4efabdbcb088b",
+      "source_git_mode": "100644",
+      "bytes": 1367
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "sha256": "beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578",
+      "source_git_blob_sha": "d0be42e757f3cce533c1c80770239f0097d3de6b",
+      "source_git_mode": "100644",
+      "bytes": 242277
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "sha256": "f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763",
+      "source_git_blob_sha": "8821dd183caf9c8c3b809e0e2d9e0df56c4e9ed9",
+      "source_git_mode": "100644",
+      "bytes": 26148
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155",
+      "source_git_blob_sha": "ca2575c753be78cdaa96de56b3ff8770173c324d",
+      "source_git_mode": "100644",
+      "bytes": 25279
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e",
+      "source_git_blob_sha": "dd079e603f5770176212776a1d565b108875cf64",
+      "source_git_mode": "100644",
+      "bytes": 535
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519",
+      "source_git_blob_sha": "3dd6cf625a740398c2a4dc8abbe18e25e0ac5e9f",
+      "source_git_mode": "100644",
+      "bytes": 5712
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831",
+      "source_git_blob_sha": "f1041e34ef365926f5670b896f5bb23e553ac36d",
+      "source_git_mode": "100644",
+      "bytes": 4010
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "sha256": "c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd",
+      "source_git_blob_sha": "9c5b7a633411c2313ce839f748e4623bb0a70efe",
+      "source_git_mode": "100644",
+      "bytes": 171367
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "sha256": "a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2",
+      "source_git_blob_sha": "0f13678d80a762375223f060e23b56c7b2eac89e",
+      "source_git_mode": "100644",
+      "bytes": 4646
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "sha256": "9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a",
+      "source_git_blob_sha": "a6de9d2733d3f0eea12ae87b24122495df1f0928",
+      "source_git_mode": "100644",
+      "bytes": 1963
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "sha256": "451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8",
+      "source_git_blob_sha": "10e978b661fc291cbeea9ab0c248601cf216f96d",
+      "source_git_mode": "100644",
+      "bytes": 2515
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "sha256": "6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24",
+      "source_git_blob_sha": "4248bf7a39c793c9f319bae7d09f92983efe5368",
+      "source_git_mode": "100644",
+      "bytes": 2856
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "sha256": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26",
+      "source_git_blob_sha": "56497467120b52b742756379959d4b2536be6df7",
+      "source_git_mode": "100644",
+      "bytes": 1344
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/mce/mc.xsd",
+      "sha256": "3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413",
+      "source_git_blob_sha": "ef725457cf39116672e285d021be69b7ad022574",
+      "source_git_mode": "100644",
+      "bytes": 3127
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/microsoft/wml-2010.xsd",
+      "sha256": "568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2",
+      "source_git_blob_sha": "f65f777730d82162f4248f03c703b1b85fda5fe2",
+      "source_git_mode": "100644",
+      "bytes": 26549
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/microsoft/wml-2012.xsd",
+      "sha256": "0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74",
+      "source_git_blob_sha": "6b00755a9a8733f0fb171a47b25d0d7b4c70dee8",
+      "source_git_mode": "100644",
+      "bytes": 3745
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/microsoft/wml-2018.xsd",
+      "sha256": "be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad",
+      "source_git_blob_sha": "f321d333a5e6ef98cbdfeeeaa334923e4cfc8a6c",
+      "source_git_mode": "100644",
+      "bytes": 901
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/microsoft/wml-cex-2018.xsd",
+      "sha256": "fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081",
+      "source_git_blob_sha": "364c6a9b8df6e252bb5ae39e2ca031fcbfc4e8a5",
+      "source_git_mode": "100644",
+      "bytes": 1778
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/microsoft/wml-cid-2016.xsd",
+      "sha256": "127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d",
+      "source_git_blob_sha": "fed9d15b7f504e14ac82793d79db2d7ad83d56ed",
+      "source_git_mode": "100644",
+      "bytes": 1002
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "sha256": "842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604",
+      "source_git_blob_sha": "680cf15400cd57ce2bf17a58ecd29caa0d8a8422",
+      "source_git_mode": "100644",
+      "bytes": 600
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/schemas/microsoft/wml-symex-2015.xsd",
+      "sha256": "16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b",
+      "source_git_blob_sha": "89ada90837b2db3f3d453212ae426520acedbbea",
+      "source_git_mode": "100644",
+      "bytes": 745
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/scripts/pack.py",
+      "sha256": "6fe762f45aff8c63fd95b9fcb1337b28921d6fa454e18a0e8158d4c8708d6d00",
+      "source_git_blob_sha": "68bc0886f6ef74e6e1d3fe6da0d6a296858a42d8",
+      "source_git_mode": "100644",
+      "bytes": 5596
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/scripts/unpack.py",
+      "sha256": "0bd17f76a1a4c388aba42c6d1d39015fa84e405c3e0692397fe12762bd632b58",
+      "source_git_blob_sha": "4938798813e52daf03ab859f3c2faeece7f3aeea",
+      "source_git_mode": "100644",
+      "bytes": 1037
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/scripts/validate.py",
+      "sha256": "1ec252de8b14b07d16966c48906ccb1c45c68bcd23557ad31d8c50a27f5f8c0f",
+      "source_git_blob_sha": "508c5891faba622051a8d5566c118de7892d95bf",
+      "source_git_mode": "100644",
+      "bytes": 1959
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/scripts/validation/__init__.py",
+      "sha256": "83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987",
+      "source_git_blob_sha": "db092ece7e21de98f87bd81471578259a1bc642f",
+      "source_git_mode": "100644",
+      "bytes": 336
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/scripts/validation/base.py",
+      "sha256": "f2c70d481613456e32b43869d1604b05c236c8da34b5b3967677a661cac7ba63",
+      "source_git_blob_sha": "0681b199c2f0539763eb115596acd82ca9c53bf3",
+      "source_git_mode": "100644",
+      "bytes": 39892
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/scripts/validation/docx.py",
+      "sha256": "e65d6cda0525866a24cc847b2e883bd2416ae6f87b3f5b9e2784dfbb0ec13093",
+      "source_git_blob_sha": "602c47087ada8d5a10e90abc864f1225abcb2345",
+      "source_git_mode": "100644",
+      "bytes": 9996
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/scripts/validation/pptx.py",
+      "sha256": "00bf2623da1177b3948143a4ade2f1cda7cb389dee31960861913fa42ef1b00f",
+      "source_git_blob_sha": "66d5b1e2dba6d1b3dbcb290fa6ef1699980435e6",
+      "source_git_mode": "100644",
+      "bytes": 12327
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/ooxml/scripts/validation/redlining.py",
+      "sha256": "97abfdff4f08f43f9a4bb5c8a2f8fd483398b5b339592724e8635153b5507967",
+      "source_git_blob_sha": "7ed425edf5336306b9eec87164e034d87decebb8",
+      "source_git_mode": "100644",
+      "bytes": 11179
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/scripts/html2pptx.js",
+      "sha256": "ee0f1519f0de9ffe5bc254975d591bebcc3481a52f7edf8fbbff604121655f78",
+      "source_git_blob_sha": "766ef2183c0fb5d2353cd3025ab22528457aa6a0",
+      "source_git_mode": "100644",
+      "bytes": 38334
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/scripts/inventory.py",
+      "sha256": "adead8fe6270e520c397cec9fbee4d606ab10bb80f749e018b42ec894c60d2e5",
+      "source_git_blob_sha": "edda390e721f3e621002eb1986f50f1046d9a6ba",
+      "source_git_mode": "100644",
+      "bytes": 38126
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/scripts/rearrange.py",
+      "sha256": "c04ac37916f398ba621b2d9e1e4c1a69225eaad6d7fb0ad116c237ddeb1b2b68",
+      "source_git_blob_sha": "2519911f152beb7c2cf300354b5c4a88a1ea3c10",
+      "source_git_mode": "100644",
+      "bytes": 8514
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/scripts/replace.py",
+      "sha256": "8a590747551be847a904e3296fb2f35aa4e7feeb4970a61596c2375306462820",
+      "source_git_blob_sha": "8f7a8b1ba38c62fa190c158f96182ed795b9ddc1",
+      "source_git_mode": "100644",
+      "bytes": 13594
+    },
+    {
+      "source_path": "office-academic-skill/references/office-pptx/scripts/thumbnail.py",
+      "sha256": "c21fd950b6ada7bd2f029885d3e56bc66b7ff061cc8404c492eb301664aa9e5d",
+      "source_git_blob_sha": "5c7fdf1977e6496cbb9ea83729e7b1df1a36c310",
+      "source_git_mode": "100644",
+      "bytes": 15484
+    },
+    {
+      "source_path": "office-academic-skill/references/report-structure.md",
+      "sha256": "08be06d95297c5be11bb50a58016e31572a021431116fc11242ef115a5760101",
+      "source_git_blob_sha": "9c5740021cec94440f00342d0b83acc70c7b2f68",
+      "source_git_mode": "100644",
+      "bytes": 3894
+    },
+    {
+      "source_path": "office-academic-skill/references/thesis-defense-pptx/requirements.txt",
+      "sha256": "b9fc8c32b1b1b003805e1ef96c5eb08ea74b700ca29b4573136df507b9e633b1",
+      "source_git_blob_sha": "728c3062abc58509f74f8a9e3a730abf130db5e1",
+      "source_git_mode": "100644",
+      "bytes": 58
+    },
+    {
+      "source_path": "office-academic-skill/references/thesis-defense-pptx/scripts/clone_template_deck.ps1",
+      "sha256": "c2e3310c4e556361e582a3399c89a0bbee0f2153693da40803607a3fa040ffbb",
+      "source_git_blob_sha": "3681cacb77d7ba60a42fb2923a6aad962fef96cb",
+      "source_git_mode": "100644",
+      "bytes": 2682
+    },
+    {
+      "source_path": "office-academic-skill/references/thesis-defense-pptx/scripts/dump_pptx_content.py",
+      "sha256": "52319a17cf1d8f4999bb52120de0e770a183f5b785eab5005437256e8960a3e9",
+      "source_git_blob_sha": "61bfdef2a9d6d095257be7ef15f896ade30ea69f",
+      "source_git_mode": "100644",
+      "bytes": 4933
+    },
+    {
+      "source_path": "office-academic-skill/references/thesis-defense-pptx/scripts/export_pptx_png.ps1",
+      "sha256": "94f69e75b4c85070ae604ef57124c7b1e82c233768722fdc5503a280d7e55de8",
+      "source_git_blob_sha": "d91c0ab5961e93e55d570f38f0e88ea0d43df77f",
+      "source_git_mode": "100644",
+      "bytes": 1709
+    },
+    {
+      "source_path": "office-academic-skill/references/thesis-defense-pptx/scripts/extract_thesis_context.py",
+      "sha256": "c6328b7212556e31ad0fe4f41c89f16e2cebe23b4aa026a806f321c3bd716c30",
+      "source_git_blob_sha": "5e65b74ac87e9e984e34187e3c902f7354bc0c7c",
+      "source_git_mode": "100644",
+      "bytes": 5488
+    },
+    {
+      "source_path": "office-academic-skill/references/thesis-defense-pptx/scripts/inspect_pptx_overflow.ps1",
+      "sha256": "7717944e0b4c617e3c312ba04fdebd412ab9dc45ab89e5f91222c5937934114f",
+      "source_git_blob_sha": "d0bf5b62889c070c3b79c3220bf514e9d659ccd5",
+      "source_git_mode": "100644",
+      "bytes": 3985
+    },
+    {
+      "source_path": "office-academic-skill/references/thesis-defense-pptx/scripts/make_contact_sheet.py",
+      "sha256": "fea85be505432e53ceb8ed6fddb35d69337e0c15dbb584dcb7219036c822d1a8",
+      "source_git_blob_sha": "e35fc6caf63d69e400ee033110cbcc446ad89995",
+      "source_git_mode": "100644",
+      "bytes": 2306
+    },
+    {
+      "source_path": "office-academic-skill/references/thesis-defense-pptx/scripts/pptx_template_tools.py",
+      "sha256": "f857f9a87f69ba3e159cf24d1fde1003a692d7540db4bb6a1554441f8d879817",
+      "source_git_blob_sha": "0667d9a22cb975ef17d4ea3cf037fee50264a662",
+      "source_git_mode": "100644",
+      "bytes": 10042
+    },
+    {
+      "source_path": "office-academic-skill/references/thesis-defense-pptx/scripts/scan_pptx_text.py",
+      "sha256": "aaaa96a14709a8ddd7421b1b56da693d39d2ea3f362e4f16dbff03d57656b331",
+      "source_git_blob_sha": "1c1abd0150760403695d8dcc324d8341b13a29f5",
+      "source_git_mode": "100644",
+      "bytes": 2454
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/geopandas/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/geopandas/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:37:37.694527+00:00",
+  "retrieved_at": "2026-11-04T21:57:13.469524+00:00",
   "source_git_blob_sha": "4cd7601a7a8ce5cc76caafdb713f368853bc99d2",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
@@ -34,14 +34,22 @@
     "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
     "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
     "github-code:initial:mentor:保研:page1",
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:37:37.694527+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "geopandas",
-  "description": "Python library for working with geospatial vector data including shapefiles, GeoJSON, and GeoPackage files. Use when",
+  "description": "Python library for working with geospatial vector data including shapefiles, GeoJSON, and GeoPackage files. Use when working with geographic data for spatial analysis, geometric operations, coordinate transformations, spatial joins, overlay operations, choropleth mapping, or any task involving reading/writing/analyzing vector geographic data. Supports PostGIS databases, interactive maps, and integration with matplotlib/folium/cartopy. Use for tasks like buffer analysis, spatial joins between datasets, dissolving boundaries, clipping data, calculating areas/distances, reprojecting coordinate systems, creating maps, or converting between spatial file formats.",
   "sha256": "7e2a4dfd2635c5dbbc123ccdacafca110cfe470cdf4217a67f88be61538d3524",
   "candidate_categories": [
     "application_writing",
@@ -50,13 +58,55 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "BSD-3-Clause",
   "source_license_path": null,
   "declared_skill_license": "BSD-3-Clause license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "BSD-3-Clause",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/BSD-3-Clause.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/geopandas/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/geopandas/references/crs-management.md",
+      "sha256": "3e78919eef20638352689a2419b28ad7367bbd0f64686f438f3496625db6f48d",
+      "source_git_blob_sha": "b347bd8a5d1fe11a718c8a8d62c751ff23f34fb9",
+      "source_git_mode": "100755",
+      "bytes": 4835
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/geopandas/references/data-io.md",
+      "sha256": "8bfd8fc74b34e79fd42f31daef06ca582a500469c711371a6eba04cd6f8f59dc",
+      "source_git_blob_sha": "4b6460518be760dffdb0408075901fc30a90711c",
+      "source_git_mode": "100755",
+      "bytes": 3690
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/geopandas/references/data-structures.md",
+      "sha256": "9cd950173409b04e3c57b40b24e296646931de938ebcc86b8bf6806a97fcaab8",
+      "source_git_blob_sha": "3950295c322432b05583cd6d232a4678320c49ca",
+      "source_git_mode": "100755",
+      "bytes": 1638
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/geopandas/references/geometric-operations.md",
+      "sha256": "f9d55230cae612770de98fb873f32d004d06f4e24624541dc9513be229c176f3",
+      "source_git_blob_sha": "1f5cdf722a47ecf8cace76be84e0dab98a1085bb",
+      "source_git_mode": "100755",
+      "bytes": 4183
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/geopandas/references/spatial-analysis.md",
+      "sha256": "9e846073426fdb00da1f04465036e3c992b5fb3f556f2e264c8db56e1f9e4924",
+      "source_git_blob_sha": "558d09438ed36582d7c51a70e0b61c417494533f",
+      "source_git_mode": "100755",
+      "bytes": 4816
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/geopandas/references/visualization.md",
+      "sha256": "b84ea68adec0fe229bb46973efc2747de69465f6bcc9ad835d526860bbfeddc4",
+      "source_git_blob_sha": "e587ca7ea9e62afa44c45cd8ded0e55f9fa8caa8",
+      "source_git_mode": "100755",
+      "bytes": 5415
+    }
+  ]
 }

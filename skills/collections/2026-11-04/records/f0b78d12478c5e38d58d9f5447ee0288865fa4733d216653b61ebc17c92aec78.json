@@ -1,0 +1,114 @@
+{
+  "id": "khoih-prog/skills@8ed31b437d83431543da83b5bb6643f31f347a55:skills/1688aiinfra/1688-product-search/SKILL.md",
+  "repository": "khoih-prog/skills",
+  "source_url": "https://github.com/khoih-prog/skills/blob/8ed31b437d83431543da83b5bb6643f31f347a55/skills/1688aiinfra/1688-product-search/SKILL.md",
+  "source_path": "skills/1688aiinfra/1688-product-search/SKILL.md",
+  "source_commit": "8ed31b437d83431543da83b5bb6643f31f347a55",
+  "retrieved_at": "2026-11-04T20:17:43.514683+00:00",
+  "source_git_blob_sha": "a7b8676742273b6584c46f03edcbd1cfa8b9d1d1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "1688-product-search",
+  "description": "1688商品搜索SKILL：提供完整的1688商品搜索能力，包括类目查询、关键词搜索、图片搜索、商品详情、相关性商品、拉取货盘底池等9个核心接口。 支持多语言搜索和商品推荐，使用1688开放平台官方API，统一鉴权，Token全局缓存共享。",
+  "sha256": "d858ce370f5d988178f44dac580a590da4b95df9a5c399bab540a205cf567028",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/khoih-prog/skills/8ed31b437d83/skills/1688aiinfra/1688-product-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/1688aiinfra/1688-product-search/_meta.json",
+      "sha256": "20cb34832895bf8993675864a01b5f1bb1d6b0dc28e888c7d4da9cf499f4919e",
+      "source_git_blob_sha": "53b532157149eb5efed210a6c9ec6a1f2892636d",
+      "source_git_mode": "100644",
+      "bytes": 295
+    },
+    {
+      "source_path": "skills/1688aiinfra/1688-product-search/references/api.md",
+      "sha256": "527eac3269a0fc6395b0c9831c83fb7a32ec31010a8529bc14e3a6d15595efe1",
+      "source_git_blob_sha": "75f0ed79cec11cffc7af2632d4329f903bd9afef",
+      "source_git_mode": "100644",
+      "bytes": 3528
+    },
+    {
+      "source_path": "skills/1688aiinfra/1688-product-search/scripts/auth.py",
+      "sha256": "5ab93b8c11111ddc870a5274e22bce6fd74c8ca024488ddb74dfba2d8a2cc776",
+      "source_git_blob_sha": "77cc4a777aa7bf68780efda01a7429b51cab3e97",
+      "source_git_mode": "100644",
+      "bytes": 4270
+    },
+    {
+      "source_path": "skills/1688aiinfra/1688-product-search/scripts/auth_fixed.py",
+      "sha256": "00de5678823d3ef6f9f7950e62933b24888b2fe4eef1e6bdcfe05a29ab239da8",
+      "source_git_blob_sha": "e1f97ccdc94d558004f2f3c1870d039018bc0ddc",
+      "source_git_mode": "100644",
+      "bytes": 5027
+    },
+    {
+      "source_path": "skills/1688aiinfra/1688-product-search/scripts/fixed_image_upload.py",
+      "sha256": "b0fcbf57b6d88658a2de1ef2b1c574289f2d3ddd93d77f0dbe0cd8efa45a0b50",
+      "source_git_blob_sha": "1a138b8ea95d92de07215aab4f441b8b40ca9326",
+      "source_git_mode": "100644",
+      "bytes": 3564
+    },
+    {
+      "source_path": "skills/1688aiinfra/1688-product-search/scripts/image_search_handler.py",
+      "sha256": "e4c763278fc90ff89e010547697bc9afb0e3711abfbd9a1f5f42c014ab2c0bd1",
+      "source_git_blob_sha": "20bca2fbaddf0af623568065029118aaec2b41d1",
+      "source_git_mode": "100644",
+      "bytes": 6326
+    },
+    {
+      "source_path": "skills/1688aiinfra/1688-product-search/scripts/image_utils.py",
+      "sha256": "c64bd4fa97895e9f35983b542ff2428fde243670ba5ca29cbbd0fff7aa82594a",
+      "source_git_blob_sha": "1447fb138fd92ae8cf7bd39a5e398187bae118ca",
+      "source_git_mode": "100644",
+      "bytes": 2770
+    },
+    {
+      "source_path": "skills/1688aiinfra/1688-product-search/scripts/product_search.py",
+      "sha256": "49c20cfee37267633dfd3d750294f058b3908bd261e038cf16be64c895292e81",
+      "source_git_blob_sha": "a32e77b4e648bfd91e847b15872ae25e4ab29ac9",
+      "source_git_mode": "100644",
+      "bytes": 28025
+    },
+    {
+      "source_path": "skills/1688aiinfra/1688-product-search/scripts/product_search_fixed.py",
+      "sha256": "9b6d8057ff91bf6be87c878ff5267e685a51004b245a1c06b5eb3be6e7ee0168",
+      "source_git_blob_sha": "043f7ea6c752068b18209f795084f52804da1567",
+      "source_git_mode": "100644",
+      "bytes": 3880
+    },
+    {
+      "source_path": "skills/1688aiinfra/1688-product-search/scripts/product_search_updated.py",
+      "sha256": "da22812d9ece63349c9c854ac678b84626ecede5036fd3455d99c380be07d8d0",
+      "source_git_blob_sha": "dc87a9cc25f68b05c80e25bc551d3086c1f86929",
+      "source_git_mode": "100644",
+      "bytes": 20208
+    },
+    {
+      "source_path": "skills/1688aiinfra/1688-product-search/scripts/smart_recommend.py",
+      "sha256": "ac6ba4377e7d0c62dc5658123ee0f8264662713bad325818e3f364e3ea452532",
+      "source_git_blob_sha": "a70eff70d82f9e97e1b6e40b8bee27a8af6e0013",
+      "source_git_mode": "100644",
+      "bytes": 3288
+    }
+  ]
+}

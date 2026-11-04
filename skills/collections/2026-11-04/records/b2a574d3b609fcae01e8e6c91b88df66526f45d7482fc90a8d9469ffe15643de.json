@@ -1,0 +1,68 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/lulu-monitor/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/lulu-monitor/SKILL.md",
+  "source_path": "data/lulu-monitor/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:26:11.326284+00:00",
+  "source_git_blob_sha": "f06611656cda0effe4dd8cb9894a11d938fc22e2",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/lulu-monitor/screenshot.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "lulu-monitor",
+  "description": "AI-powered LuLu Firewall companion for macOS. Monitors firewall alerts, analyzes connections with AI, sends Telegram notifications with Allow/Block buttons. Use when setting up LuLu integration, handling firewall callbacks, or troubleshooting LuLu Monitor issues.",
+  "sha256": "6ffb0d547b5d80ca9ef82a63b3e58828f8044a17cf442d84b76625db33c9e776",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/lulu-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/lulu-monitor/scripts/check-prerequisites.sh",
+      "sha256": "af2459a440b874ee185d598a90cd063545580f69b03925bef9c55a07e9db6a8a",
+      "source_git_blob_sha": "29da2711421e936eafd688cdf109a4dfba77ca2c",
+      "source_git_mode": "100755",
+      "bytes": 2774
+    },
+    {
+      "source_path": "data/lulu-monitor/scripts/configure.sh",
+      "sha256": "27882ed3bdf07e1a03af07bea7e4be1fa16f20a2be2096f18c33b717c3a9a481",
+      "source_git_blob_sha": "04b59ae44ac339c95c72f5dba43c5386020827fa",
+      "source_git_mode": "100755",
+      "bytes": 1339
+    },
+    {
+      "source_path": "data/lulu-monitor/scripts/install.sh",
+      "sha256": "e0b002f81f9d02614f47e54cb635b9fa5a7555e1f2780b1780626373c35e643b",
+      "source_git_blob_sha": "889a008b5734c23c8fb3be658fb7b4904a2778cc",
+      "source_git_mode": "100755",
+      "bytes": 2970
+    },
+    {
+      "source_path": "data/lulu-monitor/scripts/uninstall.sh",
+      "sha256": "4d0e0041990766ce158486598a841ebf643181cd155a749051c1bd2f869270f4",
+      "source_git_blob_sha": "293835120285663a01d48affac5ee151da85b83f",
+      "source_git_mode": "100755",
+      "bytes": 985
+    }
+  ]
+}

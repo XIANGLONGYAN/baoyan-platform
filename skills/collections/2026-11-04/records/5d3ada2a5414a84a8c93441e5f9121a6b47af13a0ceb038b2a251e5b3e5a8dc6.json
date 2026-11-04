@@ -1,0 +1,127 @@
+{
+  "id": "SunnyBoy-y/LearnGraph@a2ed26a48840229328975bec438fa67bb858d68b:backend/app/skills/pdf_processing/SKILL.md",
+  "repository": "SunnyBoy-y/LearnGraph",
+  "source_url": "https://github.com/SunnyBoy-y/LearnGraph/blob/a2ed26a48840229328975bec438fa67bb858d68b/backend/app/skills/pdf_processing/SKILL.md",
+  "source_path": "backend/app/skills/pdf_processing/SKILL.md",
+  "source_commit": "a2ed26a48840229328975bec438fa67bb858d68b",
+  "retrieved_at": "2026-11-04T20:25:30.965891+00:00",
+  "source_git_blob_sha": "13e2a69e6eaa5c9a80b1e40ccdad8a14d9526f48",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 338,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:幻灯片:page2",
+    "skillsmp:pagination-followup:自我介绍:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-processing",
+  "description": "PDF 元信息、正文/页抽取（大文件 --pages 分段）、合并拆分、页面渲染 PNG；扫描件/图片型 PDF（无文本层）需先渲染为图片走视觉模型识别（本包不做 OCR）；Word/HTML/表格类不属本 Skill（→ document-conversion / spreadsheet-analysis）。",
+  "sha256": "2076d2ff95aafd2ad482af15221a86ae06fa43860a17cb8372c440e8a120ac87",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/SunnyBoy-y/LearnGraph/a2ed26a48840/backend/app/skills/pdf_processing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "backend/app/skills/pdf_processing/references/best-combinations.md",
+      "sha256": "eaca77b167be0ee05c56c23ecdaa70c981d1b3762a52facda068e152c24ea551",
+      "source_git_blob_sha": "218fca34c5b5c4446e516da4bb3c1d0719df4a1a",
+      "source_git_mode": "100644",
+      "bytes": 1730
+    },
+    {
+      "source_path": "backend/app/skills/pdf_processing/references/input-output-contract.md",
+      "sha256": "1ba7d71ca6024877e26137e18872979cfe31266cc607bc5290d96206ba61c7a5",
+      "source_git_blob_sha": "90ddeb393282e92f7192d30b5c62a11713814d41",
+      "source_git_mode": "100644",
+      "bytes": 1486
+    },
+    {
+      "source_path": "backend/app/skills/pdf_processing/references/troubleshooting.md",
+      "sha256": "e1c7fc81fb41537b486a7269d0f62bb6be6f7c8d2f0f4084c7767d40b4884fb5",
+      "source_git_blob_sha": "d169e6f94c5a240f98dd1ee0cab04f070dea1e60",
+      "source_git_mode": "100644",
+      "bytes": 1240
+    },
+    {
+      "source_path": "backend/app/skills/pdf_processing/scripts/pdf_extract_text.md",
+      "sha256": "7fbbe175dc862d3e4c4c91e85e457a030d7aa0f82edb1e64db1f2aac1df58911",
+      "source_git_blob_sha": "d68df48b706d5705328cfc48c1ce5a7809ad0da0",
+      "source_git_mode": "100644",
+      "bytes": 1224
+    },
+    {
+      "source_path": "backend/app/skills/pdf_processing/scripts/pdf_extract_text.py",
+      "sha256": "6418a18087409476e1f58c830a27036c1daf7831e790556df783aef6b5cf5d9a",
+      "source_git_blob_sha": "3c9c67d6264b2cb707d2c6c8098128902f7b06db",
+      "source_git_mode": "100644",
+      "bytes": 3533
+    },
+    {
+      "source_path": "backend/app/skills/pdf_processing/scripts/pdf_info.md",
+      "sha256": "8655c21031827c37e7a4d90458bc85a8b6f6ef41f6e1c6d8991b0990c430553c",
+      "source_git_blob_sha": "b908488f073774085d36e1e93024123e19f75273",
+      "source_git_mode": "100644",
+      "bytes": 743
+    },
+    {
+      "source_path": "backend/app/skills/pdf_processing/scripts/pdf_info.py",
+      "sha256": "090fc20b8cf2531549e78a90a9b43f69c2ae499c663d60c75dfb83673d320564",
+      "source_git_blob_sha": "13a52578102c6ec379af6f8d69ba12f52c09eb3b",
+      "source_git_mode": "100644",
+      "bytes": 1889
+    },
+    {
+      "source_path": "backend/app/skills/pdf_processing/scripts/pdf_merge.md",
+      "sha256": "340ff9d1e7f9dbcf74f7e28bc1fc3ba546e9a9d6f4d965159907489e62f30ded",
+      "source_git_blob_sha": "a033fc9fd6f8b0f40364c617883b43bc99d41ca3",
+      "source_git_mode": "100644",
+      "bytes": 864
+    },
+    {
+      "source_path": "backend/app/skills/pdf_processing/scripts/pdf_merge.py",
+      "sha256": "c40894f65b5ec8f51096bc330fec73f46325eb295ff7f3272bee4c71b8a271cc",
+      "source_git_blob_sha": "83f47fcce4439f26a4254e1f3e499d662491c467",
+      "source_git_mode": "100644",
+      "bytes": 1995
+    },
+    {
+      "source_path": "backend/app/skills/pdf_processing/scripts/pdf_split.md",
+      "sha256": "0e017a76a811bf32c635a91990b3b720c8caffe9631c058f37da428884f4b0ee",
+      "source_git_blob_sha": "8d5b77624ac3852ddf381e01fd26b7a69e949cae",
+      "source_git_mode": "100644",
+      "bytes": 803
+    },
+    {
+      "source_path": "backend/app/skills/pdf_processing/scripts/pdf_split.py",
+      "sha256": "d8f144813bd6bf0dbfc7c6e7da665c74ea196e7dbb85781e45d003425f1536b7",
+      "source_git_blob_sha": "2eb45eada1f951f9149761559884a19449e9713d",
+      "source_git_mode": "100644",
+      "bytes": 2750
+    },
+    {
+      "source_path": "backend/app/skills/pdf_processing/scripts/pdf_to_png.md",
+      "sha256": "9e0b42a89466b50d744ece871d40526a5c3a6c9f914767d661ce578d8fd787a0",
+      "source_git_blob_sha": "a8589539da1f3f4fa2c4718c930c822cf71e3c64",
+      "source_git_mode": "100644",
+      "bytes": 1038
+    },
+    {
+      "source_path": "backend/app/skills/pdf_processing/scripts/pdf_to_png.py",
+      "sha256": "a51cde71188e2b24baff627f37b5b5812d3a9b5cb8c237f0b981d8d296effeab",
+      "source_git_blob_sha": "3d912ea1c63d7b94c8027e8a5afc9c1e192664f0",
+      "source_git_mode": "100644",
+      "bytes": 2742
+    }
+  ]
+}

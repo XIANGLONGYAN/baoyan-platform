@@ -1,0 +1,113 @@
+{
+  "id": "zjunlp/Skills@0a76d47c37fcb9badc654a872341a2185c45902e:skills/skill-collections/ml-model-pipeline/training-machine-learning-models/SKILL.md",
+  "repository": "zjunlp/Skills",
+  "source_url": "https://github.com/zjunlp/Skills/blob/0a76d47c37fcb9badc654a872341a2185c45902e/skills/skill-collections/ml-model-pipeline/training-machine-learning-models/SKILL.md",
+  "source_path": "skills/skill-collections/ml-model-pipeline/training-machine-learning-models/SKILL.md",
+  "source_commit": "0a76d47c37fcb9badc654a872341a2185c45902e",
+  "retrieved_at": "2026-11-04T21:22:32.437440+00:00",
+  "source_git_blob_sha": "f42c8b115c6b876e726f1643ed2bf02942c0c261",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8,
+  "discovery_origins": [
+    "github-code-size-partition:\"presentation slides\" filename:SKILL.md size:18432..24575:page7",
+    "github-code-size-partition:\"presentation slides\" filename:SKILL.md size:24576..49151:page4"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "training-machine-learning-models",
+  "description": "Build train machine learning models with automated workflows. Analyzes datasets, selects model types (classification, regression), configures parameters, trains with cross-validation, and saves model artifacts. Use when asked to \"train model\" or \"evalua... Trigger with relevant phrases based on skill purpose.",
+  "sha256": "979713b690462958e9a72c0f1a19329ef2a618f34aae85a7aa76676d0ce92622",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Skills/0a76d47c37fc/skills/skill-collections/ml-model-pipeline/training-machine-learning-models/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skill-collections/ml-model-pipeline/training-machine-learning-models/assets/README.md",
+      "sha256": "faa2c3c53a65e5d652e774223f7705a83e2f42334edf70bbc0c1d97be253cd32",
+      "source_git_blob_sha": "0fa18b904ad9badd1ae4163cbfc48846551436a2",
+      "source_git_mode": "100644",
+      "bytes": 377
+    },
+    {
+      "source_path": "skills/skill-collections/ml-model-pipeline/training-machine-learning-models/assets/evaluation_report_template.md",
+      "sha256": "8413f6bfc8b75db93df796501bd13d49e7f0e1755a1e0e6ba427bb0e15c260ba",
+      "source_git_blob_sha": "e37c0967b79d9d925dfb60a63d56e3e29f24953d",
+      "source_git_mode": "100644",
+      "bytes": 6662
+    },
+    {
+      "source_path": "skills/skill-collections/ml-model-pipeline/training-machine-learning-models/assets/example_dataset.csv",
+      "sha256": "56a1da02a5290d505836bf2b5ef94af63a3c77edea644ebb915a76a701e0fe22",
+      "source_git_blob_sha": "aa0ab8792c6e133b816c380a665c3e5235741c57",
+      "source_git_mode": "100644",
+      "bytes": 1175
+    },
+    {
+      "source_path": "skills/skill-collections/ml-model-pipeline/training-machine-learning-models/assets/requirements.txt",
+      "sha256": "1950a9f5df1a020130e0420c6457d47e37b3e47f02bad2876712c56f5801d622",
+      "source_git_blob_sha": "31a050ac71e0278d96f3f29e5a57f14b80374308",
+      "source_git_mode": "100644",
+      "bytes": 2939
+    },
+    {
+      "source_path": "skills/skill-collections/ml-model-pipeline/training-machine-learning-models/references/README.md",
+      "sha256": "75d63fb5df7075b91f22e57f9e77304cf62318e8da963205bffe82c785453f62",
+      "source_git_blob_sha": "d7cda53f2a07dd97d6340c40f580387c4676f060",
+      "source_git_mode": "100644",
+      "bytes": 545
+    },
+    {
+      "source_path": "skills/skill-collections/ml-model-pipeline/training-machine-learning-models/scripts/README.md",
+      "sha256": "fe3cc157e241a3bacad1428d7165710812a8236476310c8127a3ca96bb4b28ce",
+      "source_git_blob_sha": "ca906495f558f1b2567c7948021d469d94a8ce85",
+      "source_git_mode": "100644",
+      "bytes": 652
+    },
+    {
+      "source_path": "skills/skill-collections/ml-model-pipeline/training-machine-learning-models/scripts/evaluate_model.py",
+      "sha256": "804fc26e9e73911eb2d0eee48674bd28df39ff5970823d61a3bb119fb39f685a",
+      "source_git_blob_sha": "a7595df9bc5fc2d69bc59d2755965e06b7a09158",
+      "source_git_mode": "100644",
+      "bytes": 2872
+    },
+    {
+      "source_path": "skills/skill-collections/ml-model-pipeline/training-machine-learning-models/scripts/load_model.py",
+      "sha256": "03f860e664c86249bdebf6969a21f0bf5d6e809f223142c50304a040a48b3580",
+      "source_git_blob_sha": "fb11ef62ee34d7f586540795a6684d803efdc20a",
+      "source_git_mode": "100644",
+      "bytes": 2854
+    },
+    {
+      "source_path": "skills/skill-collections/ml-model-pipeline/training-machine-learning-models/scripts/preprocess_data.py",
+      "sha256": "f4d829afd3aa6bf094f3d9d0b29aed96fd3d1e1638763c908dd10db56e6c256d",
+      "source_git_blob_sha": "c32492dc1123cca798cb0c83f0cdf59b05e9d896",
+      "source_git_mode": "100644",
+      "bytes": 2922
+    },
+    {
+      "source_path": "skills/skill-collections/ml-model-pipeline/training-machine-learning-models/scripts/save_model.py",
+      "sha256": "db68b9521ee447760ed9a1f65372e04eb5b0065d1d7d31767383d9a9a7d52cc4",
+      "source_git_blob_sha": "fcb8998ac3edfd9b598cb552ddd19025fa43e665",
+      "source_git_mode": "100644",
+      "bytes": 2832
+    },
+    {
+      "source_path": "skills/skill-collections/ml-model-pipeline/training-machine-learning-models/scripts/train_model.py",
+      "sha256": "a0adaf4163874961714380d903a05a4de2323dd83a8fb521c578fb5c6cbbe94f",
+      "source_git_blob_sha": "0a4c1133867f0895a68f4a5b0f2ed1792e31ebcc",
+      "source_git_mode": "100644",
+      "bytes": 2958
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "tdupu/agent-skills-public@1e1b9ba1e6bcf20c31f0bacc799ecdc68b502257:skills/check-latex/SKILL.md",
+  "repository": "tdupu/agent-skills-public",
+  "source_url": "https://github.com/tdupu/agent-skills-public/blob/1e1b9ba1e6bcf20c31f0bacc799ecdc68b502257/skills/check-latex/SKILL.md",
+  "source_path": "skills/check-latex/SKILL.md",
+  "source_commit": "1e1b9ba1e6bcf20c31f0bacc799ecdc68b502257",
+  "retrieved_at": "2026-11-04T19:59:17.287537+00:00",
+  "source_git_blob_sha": "996284fc8814c9234351abbb1e9439f15943736e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "check-latex",
+  "description": "Produce the evidence block the human adjudicator needs to approve or reject a notes.tex (or any notes-tier .tex) change before push/merge. Given a .tex file, a branch, or a diff, it (a) verifies the document COMPILES — degrading gracefully to \"toolchain unavailable\" when no TeX build tool is present, never faking a compile result; (b) summarizes the SEMANTIC diff (which sections, theorems, and equations were touched); (c) emits the approve/reject evidence (files touched, compile status, semantic summary, exact diff pointer) as check-latex-report.{json,md}. Trigger on \"check-latex X\", \"screen this .tex\", \"run the latex gate on this branch\", \"is this notes.tex diff safe to merge\", or whenever a covered .tex edit needs the LaTeX HARD GATE evidence before adjudication happens. This is the runnable artifact the latex-gate (F1b) calls and the he-86wu gate-release consumes. Composes the notes-tier sub-skills check-latex-style, check-citations/clean-citations, and check-labels-and-refs when present.",
+  "sha256": "6b4a52c18aac0b3bc736c537ee44400e1e16cf36eef9bad68059669487495898",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/tdupu/agent-skills-public/1e1b9ba1e6bc/skills/check-latex/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/check-latex/check-latex.sh",
+      "sha256": "41e0bd53b7f7fd22d038f91a2657c281d7e909d676a6fb44ad68e1e8ac2465fc",
+      "source_git_blob_sha": "938392c0f7012236fae26821a6407c25f1ff07a9",
+      "source_git_mode": "100755",
+      "bytes": 12894
+    },
+    {
+      "source_path": "skills/check-latex/scope.py",
+      "sha256": "db2f7ccd057f76a391203ebab8b179ea378019c218002f83033cf7bbf498c305",
+      "source_git_blob_sha": "d31e00b75caa0eadd6861da819828d648ab7c9ee",
+      "source_git_mode": "100644",
+      "bytes": 10879
+    }
+  ]
+}

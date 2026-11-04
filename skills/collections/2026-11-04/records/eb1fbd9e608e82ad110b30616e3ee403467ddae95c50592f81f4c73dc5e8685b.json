@@ -4,19 +4,27 @@
   "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/931184f93d78d90841bc66971fde8cc00539e027/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cro-advisor/SKILL.md",
   "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cro-advisor/SKILL.md",
   "source_commit": "931184f93d78d90841bc66971fde8cc00539e027",
-  "retrieved_at": "2026-11-04T16:32:27.015931+00:00",
+  "retrieved_at": "2026-11-04T19:56:00.624699+00:00",
   "source_git_blob_sha": "e52a3786104975ed26e4799dd47a1be96c07cf80",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 33,
   "discovery_origins": [
-    "skills.sh:expansion-1:resume:简历优化"
+    "skills.sh:expansion-1:resume:简历优化",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:32:27.015931+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "cro-advisor",
-  "description": "Revenue leadership for B2B SaaS companies. Revenue forecasting, sales model design, pricing strategy, net",
+  "description": "Revenue leadership for B2B SaaS companies. Revenue forecasting, sales model design, pricing strategy, net revenue retention, and sales team scaling. Use when designing the revenue engine, setting quotas, modeling NRR, evaluating pricing, building board forecasts, or when user mentions CRO, chief revenue officer, revenue strategy, sales model, ARR growth, NRR, expansion revenue, churn, pricing strategy, or sales capacity.",
   "sha256": "b4ca76823260e11e91e7ae3a96a3f146a6304a3c808dc8b1b07af70aafe8ce40",
   "candidate_categories": [
     "mentor"
@@ -27,9 +35,44 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/dvcrn/openclaw-skills-marketplace/931184f93d78/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cro-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cro-advisor/references/nrr_playbook.md",
+      "sha256": "32911edbb12348244cf5c41f122c38a3f1a4764b4df554f1330108185ece6313",
+      "source_git_blob_sha": "ea3851a86a7a0677245bb84da11a8e6ac487be16",
+      "source_git_mode": "100644",
+      "bytes": 15504
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cro-advisor/references/pricing_strategy.md",
+      "sha256": "9afcdbea2b1ee7c920c04565af5c7431bb01e21fab047880521e4b2196c6f837",
+      "source_git_blob_sha": "5c12b2b38f26981cdcd00e5ceeaa4ac7d0e8655c",
+      "source_git_mode": "100644",
+      "bytes": 15234
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cro-advisor/references/sales_playbook.md",
+      "sha256": "ba4adfcbfab175e8bac9bdd01bf6a9ec9964e4a439b6bfa4dd2e31e2039a5b5f",
+      "source_git_blob_sha": "769a14289ef69e4db6eeb8310e4154a9266a4ab0",
+      "source_git_mode": "100644",
+      "bytes": 16845
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cro-advisor/scripts/churn_analyzer.py",
+      "sha256": "f6993329bba60b8a3eb1ea8c1dc3ac9ca43efa5705dbdc083b7578eb032f93ab",
+      "source_git_blob_sha": "be16abff5991adddfba722e9badb8a16d4318f0d",
+      "source_git_mode": "100644",
+      "bytes": 29896
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cro-advisor/scripts/revenue_forecast_model.py",
+      "sha256": "d545233dc76f306cbbdfec45be84f426ab454c826ec1833b850c28bcb146e911",
+      "source_git_blob_sha": "fd9a7a36fcbaf26770f9b95effc81a3f9659f9f3",
+      "source_git_mode": "100644",
+      "bytes": 22484
+    }
+  ]
 }

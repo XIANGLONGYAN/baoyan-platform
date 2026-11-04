@@ -1,0 +1,128 @@
+{
+  "id": "ahmet-cetinkaya/dotfiles@b02647b5cbbf2cd9c2cb84345d8d05c1d413f836:agent-ctrl/profiles/godot/skills/godot-animation-player/SKILL.md",
+  "repository": "ahmet-cetinkaya/dotfiles",
+  "source_url": "https://github.com/ahmet-cetinkaya/dotfiles/blob/b02647b5cbbf2cd9c2cb84345d8d05c1d413f836/agent-ctrl/profiles/godot/skills/godot-animation-player/SKILL.md",
+  "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/SKILL.md",
+  "source_commit": "b02647b5cbbf2cd9c2cb84345d8d05c1d413f836",
+  "retrieved_at": "2026-11-04T20:47:26.483036+00:00",
+  "source_git_blob_sha": "3e96b610e9f6f72689996a75f7774daba8258f54",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "godot-animation-player",
+  "description": "Expert patterns for AnimationPlayer including track types (Value, Method, Audio, Bezier), root motion extraction, animation callbacks, procedural animation generation, call mode optimization, and RESET tracks. Use for timeline-based animations, cutscenes, or UI transitions. Trigger keywords: AnimationPlayer, Animation, track_insert_key, root_motion, animation_finished, RESET_track, call_mode, animation_set_next, queue, blend_times.",
+  "sha256": "124baf9f505d17348bce652016e5ae65f731974b5a69110bec6e0a18a00ca395",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "agent-ctrl/profiles/godot/skills/godot-master/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ahmet-cetinkaya/dotfiles/b02647b5cbbf/agent-ctrl/profiles/godot/skills/godot-animation-player/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/scripts/active_animation_culler.gd",
+      "sha256": "ec7ac012ef1595836f79878be97af879bb6467d00b6e0167eed15165e2806a4e",
+      "source_git_blob_sha": "930a58ca08e573913bc34d73e34371f9dd38e5bf",
+      "source_git_mode": "100644",
+      "bytes": 651
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/scripts/animation_sequencer.gd",
+      "sha256": "3210b7e2efa29ce9e4d9e8c447d67169366745f7eb6d5e9a7456db7dc00806f0",
+      "source_git_blob_sha": "8778445f330df6a86cc6ca1cea5d2481d4202150",
+      "source_git_mode": "100644",
+      "bytes": 2555
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/scripts/audio_sync_tracks.gd",
+      "sha256": "a111aa254e02434c6e1a8b6b09aba6624ee2fdca15d0467f01d525de8ba8deda",
+      "source_git_blob_sha": "6ee475016c3144981389afd794da19472eb9ea31",
+      "source_git_mode": "100644",
+      "bytes": 1012
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/scripts/bezier_curve_extraction.gd",
+      "sha256": "38a418f9c4ba95df32902cee27ecb89831379a0b4d6c143975596651495c1c3f",
+      "source_git_blob_sha": "647818ca711b7074843e32a493a4edb1f15d537d",
+      "source_git_mode": "100644",
+      "bytes": 852
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/scripts/character_part_swapper_tracks.gd",
+      "sha256": "7083828a1ec74d2c055be1565867ba973c03df224f0df0980b49e3d8acc27c37",
+      "source_git_blob_sha": "fb561a682a8ec2e4719076dbc86722db13a5daa6",
+      "source_git_mode": "100644",
+      "bytes": 848
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/scripts/dynamic_shader_animation.gd",
+      "sha256": "99cf1cdcccf12a76bd06657ba4bee669a719bbd424591caaabcc8c810050bb05",
+      "source_git_blob_sha": "0f4002cf7eb8eeb3a9f79df77b418b52c872d730",
+      "source_git_mode": "100644",
+      "bytes": 795
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/scripts/method_track_logic.gd",
+      "sha256": "60d5a35e3898ac591b8bcd30046dcd92c9ea81a0502cc660d73efb0946d36204",
+      "source_git_blob_sha": "57b18deb3509071365eccae1821f502fc0a9a5d6",
+      "source_git_mode": "100644",
+      "bytes": 890
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/scripts/precise_audio_sync.gd",
+      "sha256": "3135fa9496260d12f762e58ca0013f2550c2878e66289db42472287015bdd3da",
+      "source_git_blob_sha": "8093feb12b2a2918147c1880434dbbf27e4f3fa6",
+      "source_git_mode": "100644",
+      "bytes": 647
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/scripts/procedural_track_modifier.gd",
+      "sha256": "ff0c91e02a286132215d07a1ccced3f97c77250d38fc92c7052c20f440183e0a",
+      "source_git_blob_sha": "bfcfbb96122dc5e313bf44f80ca908d5fa0040ff",
+      "source_git_mode": "100644",
+      "bytes": 703
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/scripts/programmatic_anim.gd",
+      "sha256": "5c8cbed13ecaaa7950aae4087f8acc67144c764b7f3095c882fad192f722c791",
+      "source_git_blob_sha": "966ac84f0c360cef37184a172cb8193478995fb8",
+      "source_git_mode": "100644",
+      "bytes": 1111
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/scripts/reset_track_orchestrator.gd",
+      "sha256": "61cbdd2ad24083eb677f70c6cf5e5e574cba011d0c4257b9d0eab7434a30f6e9",
+      "source_git_blob_sha": "ba53ebf343d62c9a3fa186882344e0eeb28dfca3",
+      "source_git_mode": "100644",
+      "bytes": 763
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/scripts/root_motion_physics_sync.gd",
+      "sha256": "5fb0b7d69ee0a9249f4758f8832d04dce5cb6c40dbe325176259e0927cef8d9b",
+      "source_git_blob_sha": "ecf69ae83c9c6c49f0feb933619fc4644f0ec2f2",
+      "source_git_mode": "100644",
+      "bytes": 798
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-animation-player/scripts/runtime_anim_lib_swapper.gd",
+      "sha256": "fee9babf9b9e0e11fc2ba0b7544ed7b28532c5615648e96a46fa53388fa69b2b",
+      "source_git_blob_sha": "8539485f433cd5ad9b33cc8cb0d1cb3230a408e7",
+      "source_git_mode": "100644",
+      "bytes": 709
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "guillaumemeyer/watermarks-remover@5a62be6338d2812372b1da440e55c82922f97d53:skills/remove-ai-marks/SKILL.md",
+  "repository": "guillaumemeyer/watermarks-remover",
+  "source_url": "https://github.com/guillaumemeyer/watermarks-remover/blob/5a62be6338d2812372b1da440e55c82922f97d53/skills/remove-ai-marks/SKILL.md",
+  "source_path": "skills/remove-ai-marks/SKILL.md",
+  "source_commit": "5a62be6338d2812372b1da440e55c82922f97d53",
+  "retrieved_at": "2026-11-04T20:27:03.406430+00:00",
+  "source_git_blob_sha": "4a8e681d3a00d0d063daa3a3454783c1ec9b93c7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 26287,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "remove-ai-marks",
+  "description": "Remove multi-vendor AI provenance marks: invisible Unicode (Layer A), statistical text watermarks via rewrite (Layer B, always offer), and C2PA/EXIF/XMP/container metadata on PNG/JPEG/WebP/SVG/PDF/DOCX/ODT/HTML/MD/TEX. Covers Claude, Gemini/SynthID-class, OpenAI provenance, and open-LLM sampling marks. Use when the user asks to strip watermarks, remove C2PA/Content Credentials, clean AI metadata, remove invisible Unicode, anti-detect clean AI output, or runs /remove-ai-marks (aliases: /remove-claude-marks).",
+  "sha256": "b83e5d953c9cab48230b3b6969498285403185b8c4feddd757b319a02b5a749c",
+  "candidate_categories": [
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/guillaumemeyer/watermarks-remover/5a62be6338d2/skills/remove-ai-marks/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/remove-ai-marks/references/ethics.md",
+      "sha256": "062afecad799b81a250000ac46ce4a5644ef9adb4d9da35609f6bbe49c8109bc",
+      "source_git_blob_sha": "7506562f2d37748fc5129ea89760dfe2c7c27cc4",
+      "source_git_mode": "100644",
+      "bytes": 1868
+    },
+    {
+      "source_path": "skills/remove-ai-marks/references/how-claude-marks.md",
+      "sha256": "356eadd9f2141847342c83c526d8e1362e4b6673fac6eb036982e0ced580fcab",
+      "source_git_blob_sha": "eccee755a27d507d224c2238fa1e44979d78f0b0",
+      "source_git_mode": "100644",
+      "bytes": 1645
+    },
+    {
+      "source_path": "skills/remove-ai-marks/references/mark-classes.md",
+      "sha256": "7068cbed56a197b1a6e4c0cc6429a772fabec97ce26177a06ef9d97f77b10d3c",
+      "source_git_blob_sha": "e196839f7d94cc9fad15da7dc4f4d143ea296fd1",
+      "source_git_mode": "100644",
+      "bytes": 4349
+    },
+    {
+      "source_path": "skills/remove-ai-marks/references/markdiffusion.md",
+      "sha256": "16b02ee5b3d130d418c17e3394fa616dca897ab64f839ee1c2e97bbfacb75c5b",
+      "source_git_blob_sha": "48a157991a89d08f8f1f2bbb7bc9038b2ca2b5d7",
+      "source_git_mode": "100644",
+      "bytes": 3635
+    },
+    {
+      "source_path": "skills/remove-ai-marks/references/removal-matrix.md",
+      "sha256": "4fa265f9c1fa68c874b7c7378e6556ed251442867592072abaa22bc6f7988548",
+      "source_git_blob_sha": "05803b673ec64a56af8d4bec54f4f126a31e9773",
+      "source_git_mode": "100644",
+      "bytes": 7798
+    },
+    {
+      "source_path": "skills/remove-ai-marks/references/vendor-notes.md",
+      "sha256": "0aa3e818722be8bf07b2cd187d813e6fbf5d37318abba79f8e5e17e81a9e3eb4",
+      "source_git_blob_sha": "af2072a8af4b81199b1f8731f134932d2f7c74dd",
+      "source_git_mode": "100644",
+      "bytes": 5883
+    }
+  ]
+}

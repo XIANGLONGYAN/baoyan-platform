@@ -1,0 +1,108 @@
+{
+  "id": "ahmet-cetinkaya/dotfiles@b02647b5cbbf2cd9c2cb84345d8d05c1d413f836:agent-ctrl/profiles/godot/skills/godot-genre-rhythm/SKILL.md",
+  "repository": "ahmet-cetinkaya/dotfiles",
+  "source_url": "https://github.com/ahmet-cetinkaya/dotfiles/blob/b02647b5cbbf2cd9c2cb84345d8d05c1d413f836/agent-ctrl/profiles/godot/skills/godot-genre-rhythm/SKILL.md",
+  "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-rhythm/SKILL.md",
+  "source_commit": "b02647b5cbbf2cd9c2cb84345d8d05c1d413f836",
+  "retrieved_at": "2026-11-04T21:05:36.948652+00:00",
+  "source_git_blob_sha": "070c12c01d3476738ad0c08bdacd8567c823f674",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "godot-genre-rhythm",
+  "description": "Expert blueprint for rhythm games including audio synchronization (BPM conductor, latency compensation with AudioServer.get_time_since_last_mix), note highways (scroll speed, timing windows), judgment systems (Perfect/Great/Good/Bad/Miss), scoring with combo multipliers, input processing (lane-based, hold note detection), and chart/beatmap loading. Based on DDR/osu!/Beat Saber research. Trigger keywords: rhythm_game, audio_sync, timing_judgment, note_highway, combo_system, BPM_conductor, latency_compensation.",
+  "sha256": "83e371c9ab9bc7585e438c42e437d43813d9542fdc5190236c55e6178a2c6302",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "agent-ctrl/profiles/godot/skills/godot-master/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ahmet-cetinkaya/dotfiles/b02647b5cbbf/agent-ctrl/profiles/godot/skills/godot-genre-rhythm/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-rhythm/scripts/audio_spectrum_analyzer.gd",
+      "sha256": "83bff843d0318b314d46e8c375a386525b086708dcbb261ae5c73c02841500c8",
+      "source_git_blob_sha": "4a8d99b644bb51a2ca467f881519b7b7a5c53097",
+      "source_git_mode": "100644",
+      "bytes": 632
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-rhythm/scripts/beat_synced_animator.gd",
+      "sha256": "cdc314b5f6483a420517ff2fdce5b1e8e33c2b387b82159a2e06dcad410cd95d",
+      "source_git_blob_sha": "77f22a938b9698b5e8c0ecb3d1ad9b81182f1831",
+      "source_git_mode": "100644",
+      "bytes": 478
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-rhythm/scripts/dynamic_bpm_handler.gd",
+      "sha256": "0abf37b7530e21532331c14cfebaab9bd81d2561af0aa3319c6afde5dce1d1d5",
+      "source_git_blob_sha": "2de77605c472d7e279c9eb535ed06b4f1954eb7f",
+      "source_git_mode": "100644",
+      "bytes": 712
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-rhythm/scripts/input_judge_logic.gd",
+      "sha256": "c4e28af47522799583456e7b546eadf6a96ffb8b39b69988a173caab453acf22",
+      "source_git_blob_sha": "478d4f7a2ca8f7010343b0ec86f8b5ef31baac18",
+      "source_git_mode": "100644",
+      "bytes": 712
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-rhythm/scripts/latency_calibrator.gd",
+      "sha256": "e41f3b51aa8b5be23c04dc86e5563987fa66bcdcb99da6f831e313cffa4e7eda",
+      "source_git_blob_sha": "5471ca78bbd45e2767e4e32a5cb77b5b956649db",
+      "source_git_mode": "100644",
+      "bytes": 491
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-rhythm/scripts/note_lane_manager.gd",
+      "sha256": "e19750ef29faffcd56f43ada61c6610e640da5785857dab3608c70f0088007b9",
+      "source_git_blob_sha": "f34b374ef5b0a95178cf4b1dc63ccd476cb6785f",
+      "source_git_mode": "100644",
+      "bytes": 417
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-rhythm/scripts/note_object_pool.gd",
+      "sha256": "80b46a6e3c5622f8288cac97672a9af556183fade5af2f451249dd52df959458",
+      "source_git_blob_sha": "71f3d99a23244dbed5657d0852cdef792a27004f",
+      "source_git_mode": "100644",
+      "bytes": 735
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-rhythm/scripts/rhythm_conductor.gd",
+      "sha256": "a14d29871f7fbd35b71ddc80a80d37076db7bc7eddffac085daac4f939e47e6e",
+      "source_git_blob_sha": "53da48931b22203ac287948b43a342c35d39909f",
+      "source_git_mode": "100644",
+      "bytes": 784
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-rhythm/scripts/rhythm_ui_feedback.gd",
+      "sha256": "aedfd9a4f5cdfc54eadcdc0410a85905fab77de0709a05de368ec9bb7a9fe4fb",
+      "source_git_blob_sha": "116df9542b8ad34f4b1a851ec153e54a59ed21db",
+      "source_git_mode": "100644",
+      "bytes": 803
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-rhythm/scripts/score_combo_manager.gd",
+      "sha256": "0a6d2c31e5c5fbca7a09706b9abbcb7394c41861d3df321dea65245ab0b16268",
+      "source_git_blob_sha": "d94b960d3c750e68b483c2134e112b66998f2007",
+      "source_git_mode": "100644",
+      "bytes": 504
+    }
+  ]
+}

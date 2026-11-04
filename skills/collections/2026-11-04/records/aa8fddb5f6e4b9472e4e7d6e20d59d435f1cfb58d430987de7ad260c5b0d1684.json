@@ -4,21 +4,104 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/aaron-he-zhu/inbox-placement-monitor/SKILL.md",
   "source_path": "skills/aaron-he-zhu/inbox-placement-monitor/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:31:02.372927+00:00",
+  "retrieved_at": "2026-11-04T21:58:58.292064+00:00",
   "source_git_blob_sha": "7a59c168f77cb57ca518bd917ce97419ad958e80",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "scripts/connectors/README.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:31:02.372927+00:00",
+      "status": "metadata-only",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T20:46:00.452985+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "inbox-placement-monitor",
-  "description": "Use when the user asks to \"track where my emails are actually landing after I send",
+  "description": "Use when the user asks to \"track where my emails are actually landing after I send\", \"read my seed-list inbox vs spam vs promotions results\", \"trend my Gmail Postmaster / Microsoft SNDS reputation\", or \"did placement drop after my last send\"; produces a per-provider inbox/spam/promotions placement read, a domain/IP reputation trend from Postmaster + SNDS, a send-over-send delta with named regressions, and a reusable SEND-S placement snapshot on your own exported telemetry. Not for the pre-send SPF/DKIM/DMARC auth pre-flight — use deliverability-qa; not for computing the EQS or running the vetoes — use email-quality-auditor. 邮件收件箱落点监测/收件箱vs垃圾邮件/Postmaster声誉趋势",
   "sha256": "d5c15142b1462b0e42130d32ab674a6e44fb375415f42abd2165c80345d41082",
   "candidate_categories": [
     "information",
@@ -33,9 +116,23 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/aaron-he-zhu/inbox-placement-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/aaron-he-zhu/inbox-placement-monitor/references/placement-telemetry-checklist.md",
+      "sha256": "a8b805c1c633862d360b544007480be3500053e0331cd9491a4665addb278d8d",
+      "source_git_blob_sha": "af28ed1f9e19ee53a30d6e64935ec7daaf5d840e",
+      "source_git_mode": "100644",
+      "bytes": 3810
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/inbox-placement-monitor/skill-report.json",
+      "sha256": "1211435bd40142a9978391711c4dc0304197b4b4e6a100ed60f1c70447a2763e",
+      "source_git_blob_sha": "be44aec5b1f0e7400891975b7f8f919864e4a94d",
+      "source_git_mode": "100644",
+      "bytes": 57538
+    }
+  ]
 }

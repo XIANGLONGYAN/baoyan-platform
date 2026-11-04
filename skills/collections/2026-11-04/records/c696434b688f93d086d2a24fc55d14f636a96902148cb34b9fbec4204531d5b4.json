@@ -4,19 +4,27 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/SKILL.md",
   "source_path": "data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:54:35.606723+00:00",
+  "retrieved_at": "2026-11-04T22:02:27.546342+00:00",
   "source_git_blob_sha": "c2bf0fdf06ba87646863cf4e6774c6a196e5e4d0",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:54:35.606723+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "video-scriptwriting",
-  "description": "Use this skill when writing scripts for programmatic videos, planning scene structure and timing, creating storyboards",
+  "description": "Use this skill when writing scripts for programmatic videos, planning scene structure and timing, creating storyboards in YAML format, calculating frame counts from duration, or interviewing users about video requirements. Triggers on video script, storyboard, scene planning, narration writing, video pacing, and structured video content planning.",
   "sha256": "03e3f7175e7a72a2d21ae17b65350fca903003dd4832bb9633436ccdfb458122",
   "candidate_categories": [
     "application_writing",
@@ -29,9 +37,94 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/description_ar.txt",
+      "sha256": "397d4a3ec7fb403d4099edd02beb76d9998f592bea985d788c139de2ea0c2df1",
+      "source_git_blob_sha": "768b2b54ccd98c5a8f6b3cc813ede3b308c9ca39",
+      "source_git_mode": "100644",
+      "bytes": 595
+    },
+    {
+      "source_path": "data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/description_cn.txt",
+      "sha256": "dc997ffbbb0f8ec91c337695920987bd026a5eeb657b96d299fb20ad668b1ef4",
+      "source_git_blob_sha": "f61c4a7f385a55acc6c54a647810a8d9de7b0053",
+      "source_git_mode": "100644",
+      "bytes": 310
+    },
+    {
+      "source_path": "data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/description_de.txt",
+      "sha256": "ac24398235e1a82daab3d060f09a16e755b338dfa1bbd3c4f8c1fdb9b40494d1",
+      "source_git_blob_sha": "7541ee1f274d2944d330b3b88cdefd47222786f9",
+      "source_git_mode": "100644",
+      "bytes": 391
+    },
+    {
+      "source_path": "data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/description_en.txt",
+      "sha256": "cf789594a603c408d58c1338f3da8af15a5a37273f30216739ecd3c231dbb845",
+      "source_git_blob_sha": "a52f7861490ab46a7bd957ddd7f0d9bc269a03fe",
+      "source_git_mode": "100644",
+      "bytes": 349
+    },
+    {
+      "source_path": "data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/description_es.txt",
+      "sha256": "f79ac3e000f5b79a58cdf1baaaeb1c02858f15c63b36fca513b066ff92e53049",
+      "source_git_blob_sha": "25332fac80f7bc999967ed62ce9a2e5acd21dba0",
+      "source_git_mode": "100644",
+      "bytes": 460
+    },
+    {
+      "source_path": "data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/description_fr.txt",
+      "sha256": "23bd21ad1332d290d23639eaf789ad160bfc1faaf04eaeccb9fad440004c3c68",
+      "source_git_blob_sha": "ae89b309e92ffda9bf83db4a60ea41fce205714e",
+      "source_git_mode": "100644",
+      "bytes": 492
+    },
+    {
+      "source_path": "data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/description_it.txt",
+      "sha256": "698b870d5e1e3e982683b7de32e029ce61ac73cc0d1f98f3a6155145627c1882",
+      "source_git_blob_sha": "2e03c1958eb68aee6527ce787f4b5c7e9d53ecc7",
+      "source_git_mode": "100644",
+      "bytes": 411
+    },
+    {
+      "source_path": "data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/description_ja.txt",
+      "sha256": "4227ec48370695faab380c0ad285fb81fc006004ee4c648a9ef88a0403e9f579",
+      "source_git_blob_sha": "83e7be596f131862cda0c716bee64ac150e7e667",
+      "source_git_mode": "100644",
+      "bytes": 625
+    },
+    {
+      "source_path": "data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/description_ko.txt",
+      "sha256": "31eab81c37c5c38c83fe7ee9e0f7902501480ca2a219cf1b522488df64b09cad",
+      "source_git_blob_sha": "ac9172253faa27b979c2a57e50bc1ddb2c05a85e",
+      "source_git_mode": "100644",
+      "bytes": 424
+    },
+    {
+      "source_path": "data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/description_ru.txt",
+      "sha256": "0209fb67b60f96cb721b6890119f8f3f21cdcffcaf57565d5e78ee8a51148589",
+      "source_git_blob_sha": "fe5300d95aeb017636e25d2cb8dada0f1517387e",
+      "source_git_mode": "100644",
+      "bytes": 752
+    },
+    {
+      "source_path": "data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/description_tw.txt",
+      "sha256": "6258bc4c167f3ddf2d5227be25580ab15335f1ecb84d8fdbd2284a8a0e74470a",
+      "source_git_blob_sha": "d3cbb66195e95f599f2b31cf79ec6403554464ed",
+      "source_git_mode": "100644",
+      "bytes": 313
+    },
+    {
+      "source_path": "data/skills-md/absolutelyskilled/absolutelyskilled/video-scriptwriting/stats.json",
+      "sha256": "533cede33a5c5a966e279f25e76a7f2be2acb19c081d8c9897f9178c757147ba",
+      "source_git_blob_sha": "69ea2b328d0b58b0be3d4b37cf5ffbcc0429ab6e",
+      "source_git_mode": "100644",
+      "bytes": 68
+    }
+  ]
 }

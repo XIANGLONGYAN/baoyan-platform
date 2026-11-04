@@ -4,21 +4,28 @@
   "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/clawhub/pdf/SKILL.md",
   "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/pdf/SKILL.md",
   "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
-  "retrieved_at": "2026-11-04T15:42:54.232905+00:00",
+  "retrieved_at": "2026-11-04T21:39:57.694328+00:00",
   "source_git_blob_sha": "f6a22ddf88fdc7e7b7603f4c9064cc51bd930ad9",
   "source_git_mode": "100755",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 2384,
   "discovery_origins": [
     "skillsmp:initial:application_writing:个人陈述",
     "skillsmp:initial:documents:幻灯片",
     "skillsmp:initial:planning:申请管理",
-    "skillsmp:initial:profile:个人知识库"
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:pagination-followup:决策分析:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:42:54.232905+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "pdf",
   "description": "Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and",
   "sha256": "38d8559d4899602f82f3560052132aa0c40cfca80203037729756bdb4fb8e0cb",
@@ -32,9 +39,7 @@
   "license": "custom-review-required",
   "source_license_path": "LICENSE",
   "declared_skill_license": "Proprietary. LICENSE.txt has complete terms",
+  "license_evidence": "bundled-source-license",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

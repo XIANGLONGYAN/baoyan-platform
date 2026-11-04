@@ -1,0 +1,98 @@
+{
+  "id": "akillness/jeo-skills@3f9fea12e63928cc960a068cea741b14d0538c62:.agent-skills/gbro-collage-broll/SKILL.md",
+  "repository": "akillness/jeo-skills",
+  "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/gbro-collage-broll/SKILL.md",
+  "source_path": ".agent-skills/gbro-collage-broll/SKILL.md",
+  "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
+  "retrieved_at": "2026-11-04T21:59:47.874767+00:00",
+  "source_git_blob_sha": "91df5d10b96c7e9f5a6302a7329c5e0a9e997adb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 52,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "gbro-collage-broll",
+  "description": "Turn a 5-second voiceover script, opinion statement, or abstract concept into an editorial halftone paper-collage assemble-from-empty B-roll video. Use when the user requests \"collage b-roll\", \"paper collage B-roll\", \"halftone collage\", \"collage video\", \"gbro-collage-broll\", or asks to convert voiceover lines into animated editorial collage visual metaphors. Enforces a 3-gate approval workflow (metaphor confirmation -> still frame confirmation -> video generation via Gemini Omni Flash).",
+  "sha256": "351482ec7b2a9a7134ee9af7068cf876dd76bbd50618f91553f92c1863d00946",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": ".agent-skills/gbro-collage-broll/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/gbro-collage-broll/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/gbro-collage-broll/.gitignore",
+      "sha256": "9addeec56619685bab330ff2184db9f205a1b4628f551ededcb97800b269ca3e",
+      "source_git_blob_sha": "64777da0fbb4b64e1c9bd2c05af650b9d8497a17",
+      "source_git_mode": "100644",
+      "bytes": 23
+    },
+    {
+      "source_path": ".agent-skills/gbro-collage-broll/LICENSE",
+      "sha256": "cf04042714edab0e8364b7c3012f6ad923be17cb838da1a8516d047c4f4035d3",
+      "source_git_blob_sha": "5588fb88c45712f6c9158fb1c59ea1ad66691201",
+      "source_git_mode": "100644",
+      "bytes": 1069
+    },
+    {
+      "source_path": ".agent-skills/gbro-collage-broll/README.md",
+      "sha256": "49f3f238469d796304d46652e13bbcb8ad78c63f51550282ef922a669c96294c",
+      "source_git_blob_sha": "02b0920bb9fbfcd2a8d2e53ff9593d5367c4d21f",
+      "source_git_mode": "100644",
+      "bytes": 4216
+    },
+    {
+      "source_path": ".agent-skills/gbro-collage-broll/agents/openai.yaml",
+      "sha256": "e387347e5f8802a9bf089379421e9fd35129ec2a89a9ad114a079103e87a1741",
+      "source_git_blob_sha": "099087a57e11d7858bf682300e723667ca6743f5",
+      "source_git_mode": "100644",
+      "bytes": 571
+    },
+    {
+      "source_path": ".agent-skills/gbro-collage-broll/evals/evals.json",
+      "sha256": "75dbbf272b045c71374d802ca8ff50e3db25215149065e74c9391c6fde5fbe1e",
+      "source_git_blob_sha": "085644abba7d7871c14c0c3dfa3f81ca8a47322f",
+      "source_git_mode": "100644",
+      "bytes": 1790
+    },
+    {
+      "source_path": ".agent-skills/gbro-collage-broll/scripts/check_setup.sh",
+      "sha256": "b618ac07656383b84b08d2fe0516baa9cc9c3b24edc0a44180201745a47e8293",
+      "source_git_blob_sha": "66d44174444a1219f407443b2e24d0bb027b0fdf",
+      "source_git_mode": "100755",
+      "bytes": 1539
+    },
+    {
+      "source_path": ".agent-skills/gbro-collage-broll/scripts/generate_veo_first_last.py",
+      "sha256": "1d4beaddd4d0977c2f68da34a28091c0e7d8a9cc9c2c36bafbb4ce43f0d17b55",
+      "source_git_blob_sha": "875e7634655adb7440bf1738fcb909f97e6cf434",
+      "source_git_mode": "100755",
+      "bytes": 4756
+    },
+    {
+      "source_path": ".agent-skills/gbro-collage-broll/scripts/generate_video.py",
+      "sha256": "65a0df986570871c69aab9634141b0a788bcb484b35cbd23f7806d20a1b0bd73",
+      "source_git_blob_sha": "1f92d7536f77aabaaded4bb4f8ee282637c3b94b",
+      "source_git_mode": "100755",
+      "bytes": 18772
+    },
+    {
+      "source_path": ".agent-skills/gbro-collage-broll/scripts/upload_file.py",
+      "sha256": "fefe290e28212d642bc333ce9591e0b6e474efab451695dcd628cd99535cf064",
+      "source_git_blob_sha": "e74db54abcea0e17d29e90e729450a2952276636",
+      "source_git_mode": "100755",
+      "bytes": 9737
+    }
+  ]
+}

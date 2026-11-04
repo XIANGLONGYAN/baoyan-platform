@@ -1,0 +1,36 @@
+{
+  "id": "maziyarpanahi/openmed@29ffa70050cc7729a0051be419a1b090699a5ed1:skills/extracting-lab-tables/SKILL.md",
+  "repository": "maziyarpanahi/openmed",
+  "source_url": "https://github.com/maziyarpanahi/openmed/blob/29ffa70050cc7729a0051be419a1b090699a5ed1/skills/extracting-lab-tables/SKILL.md",
+  "source_path": "skills/extracting-lab-tables/SKILL.md",
+  "source_commit": "29ffa70050cc7729a0051be419a1b090699a5ed1",
+  "retrieved_at": "2026-11-04T20:12:55.966570+00:00",
+  "source_git_blob_sha": "0543f28c980a0b753f6b2f621293e9e5c217373b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 5777,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:study plan:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "extracting-lab-tables",
+  "description": "Detects and extracts tabular laboratory panels from PDFs, scans, and images into structured rows ready for OpenMed and FHIR. Use when the user has a CBC, CMP, lipid panel, or other lab report as a scanned image / PDF / spreadsheet and needs the test name, value, unit, reference range, and abnormal flag as clean rows. Trigger keywords: lab table extraction, lab panel, OCR labs, table detection, layout analysis, header detection, reference range column, abnormal flag column, LOINC, UCUM, CBC, CMP, structured labs. Pairs before OpenMed: OCR/parse the table on-device (openmed.multimodal.ocr.ocr, read_table), de-identify embedded PHI with openmed.deidentify, then hand structured rows to LOINC/UCUM mapping and openmed.clinical lab flagging. Image/CSV/TSV intake is supported; PDF/DOCX raise UnsupportedDocumentError — render those to images or text first.",
+  "sha256": "231ad52cc6a59f83b9abe63423048e8867e95b0dbc10ec12a74623180c57ac19",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/maziyarpanahi/openmed/29ffa70050cc/skills/extracting-lab-tables/SKILL.md",
+  "resource_files": []
+}

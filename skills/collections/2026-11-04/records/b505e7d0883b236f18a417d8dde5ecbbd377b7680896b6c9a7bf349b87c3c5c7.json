@@ -4,7 +4,7 @@
   "source_url": "https://github.com/tools-only/X-Skills/blob/efb931b2e3f5d32b229105a9364b072ac5f51d85/data-analysis/195-clinical-decision-support_dba36214/skill.md",
   "source_path": "data-analysis/195-clinical-decision-support_dba36214/skill.md",
   "source_commit": "efb931b2e3f5d32b229105a9364b072ac5f51d85",
-  "retrieved_at": "2026-11-04T18:45:24.256275+00:00",
+  "retrieved_at": "2026-11-04T21:59:20.490679+00:00",
   "source_git_blob_sha": "f17538facef52db995977769be7488dd2cabd4c6",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
@@ -40,14 +40,21 @@
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page5",
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page6",
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page8",
-    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page8"
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page8",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:45:24.256275+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "clinical-decision-support",
-  "description": "Generate professional clinical decision support (CDS) documents for pharmaceutical and clinical research settings, including patient cohort",
+  "description": "Generate professional clinical decision support (CDS) documents for pharmaceutical and clinical research settings, including patient cohort analyses (biomarker-stratified with outcomes) and treatment recommendation reports (evidence-based guidelines with decision algorithms). Supports GRADE evidence grading, statistical analysis (hazard ratios, survival curves, waterfall plots), biomarker integration, and regulatory compliance. Outputs publication-ready LaTeX/PDF format optimized for drug development, clinical research, and evidence synthesis.",
   "sha256": "dba3621421dfe58a82c800dabc802166f09129ee6d64770bed16fc77482963b5",
   "candidate_categories": [
     "information",
@@ -59,10 +66,20 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT License",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/tools-only/X-Skills/efb931b2e3f5/data-analysis/195-clinical-decision-support_dba36214/skill.md",
+  "resource_files": [
+    {
+      "source_path": "data-analysis/195-clinical-decision-support_dba36214/README.md",
+      "sha256": "c2b62845400694ee09ef684a04bb79078dc2876c2747633dd8af3429b25407e9",
+      "source_git_blob_sha": "d6f4593b85f035b8c043cbc1be797539b0f40cb3",
+      "source_git_mode": "100644",
+      "bytes": 1120
+    }
+  ]
 }

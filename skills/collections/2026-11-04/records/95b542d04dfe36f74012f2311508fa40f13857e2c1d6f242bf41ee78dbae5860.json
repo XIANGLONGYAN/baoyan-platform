@@ -1,0 +1,116 @@
+{
+  "id": "cat-xierluo/legal-skills@f5dafa46cd0c4b5bb2aee8ac40f38400cb6077c7:skills/apple-smart-schedule/SKILL.md",
+  "repository": "cat-xierluo/legal-skills",
+  "source_url": "https://github.com/cat-xierluo/legal-skills/blob/f5dafa46cd0c4b5bb2aee8ac40f38400cb6077c7/skills/apple-smart-schedule/SKILL.md",
+  "source_path": "skills/apple-smart-schedule/SKILL.md",
+  "source_commit": "f5dafa46cd0c4b5bb2aee8ac40f38400cb6077c7",
+  "retrieved_at": "2026-11-04T20:20:33.478751+00:00",
+  "source_git_blob_sha": "40be7632cdf0699771bc9b0b1e7abe98e01d24be",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 775,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2",
+    "skillsmp:pagination-followup:幻灯片:page2",
+    "skillsmp:pagination-followup:模拟面试:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "apple-smart-schedule",
+  "description": "把一句自然语言(机票/高铁/开庭/会议/截止日期/聚会/看病等)或一张票据截图，自动变成苹果「日历」事件 + 一串按事件类型智能提前的「提醒事项」。在 macOS 上运行、经 iCloud 同步到 iPhone/iPad。当用户说「帮我加个日程/提醒」「机票 MU5137 8:30 起飞提醒我」「下周三下午开庭提前提醒」「G1234 高铁」「上诉期 15 号截止」「提前 2 小时提醒我」「把这个行程加到日历」等任何要把时间安排写进苹果日历或提醒事项的场景，都必须用本 skill。仅 macOS。",
+  "sha256": "5911da96cf8ffe2c79e7b3d03af3c90812a085ecb36507c48dc47bb99173ca02",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/apple-smart-schedule/LICENSE.txt",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/cat-xierluo/legal-skills/f5dafa46cd0c/skills/apple-smart-schedule/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/apple-smart-schedule/CHANGELOG.md",
+      "sha256": "3f1a112faca3d1f0072bb71896c42724f1d918a0b59f2cbddc2c8a4faa9008fa",
+      "source_git_blob_sha": "6aee23f188820f17040e1f46a8e9472974708d6e",
+      "source_git_mode": "100644",
+      "bytes": 4415
+    },
+    {
+      "source_path": "skills/apple-smart-schedule/LICENSE.txt",
+      "sha256": "57ad1bbc5b2e13df3c781b193df47ee50759bf377cdce4be4fce149e73a99e88",
+      "source_git_blob_sha": "dd7bce06282d2a378221114a28ece3c91095c383",
+      "source_git_mode": "100644",
+      "bytes": 1090
+    },
+    {
+      "source_path": "skills/apple-smart-schedule/config/config.example.json",
+      "sha256": "581c24802bf49f09dc8bc540bf7eff3ad8280326ed360ab007945a6832ca2259",
+      "source_git_blob_sha": "a3fc1c12d5748c4b0a8b31203b6045638c0ba82c",
+      "source_git_mode": "100644",
+      "bytes": 818
+    },
+    {
+      "source_path": "skills/apple-smart-schedule/references/lead-times.md",
+      "sha256": "fc4e80e1d45e349ee52de2d9b8af7510fec859c04f09273e8e00d500a64816b5",
+      "source_git_blob_sha": "c511da4605b33ca0fca2a4d2ff095e9cada994d4",
+      "source_git_mode": "100644",
+      "bytes": 3937
+    },
+    {
+      "source_path": "skills/apple-smart-schedule/scripts/create_event.sh",
+      "sha256": "5972137803964e077486fa8430ba09fc72cf3cb4ac6da2b00ae70d05a18652ec",
+      "source_git_blob_sha": "6ace64b902d9605826e20590a03adcaee98e36b7",
+      "source_git_mode": "100755",
+      "bytes": 3247
+    },
+    {
+      "source_path": "skills/apple-smart-schedule/scripts/create_reminder.sh",
+      "sha256": "c6e34d0bd77fbd5703a743d9f0211e29c4af9adce268fce25c85a8a634a93822",
+      "source_git_blob_sha": "370fffb1cc43d4f899eda5dcf02d07c0d3b756b7",
+      "source_git_mode": "100755",
+      "bytes": 2419
+    },
+    {
+      "source_path": "skills/apple-smart-schedule/scripts/find_event.sh",
+      "sha256": "7ae869dc4498979ff4aa0a8c7458e2e1c08b99128c3122248310cf46bdb6bf5c",
+      "source_git_blob_sha": "1268644eba91575cf959c0657383131e366a0dd5",
+      "source_git_mode": "100755",
+      "bytes": 4618
+    },
+    {
+      "source_path": "skills/apple-smart-schedule/scripts/list_calendars.sh",
+      "sha256": "15c920082cb6f5c712084c5f1bf1a8e904f2ec0d25aa76fede32c5f29a504e93",
+      "source_git_blob_sha": "cd45a955a8b6e2a8f0ca831611670f4dcfa03105",
+      "source_git_mode": "100755",
+      "bytes": 261
+    },
+    {
+      "source_path": "skills/apple-smart-schedule/scripts/list_reminder_lists.sh",
+      "sha256": "fe2ef0e851b4d8a6069f5ecba4aee812e7fcb15ff13a85a9ecf08ee7703d03a2",
+      "source_git_blob_sha": "ee90db1a0e6af326cb3212f7531abdd6edfaf691",
+      "source_git_mode": "100755",
+      "bytes": 343
+    },
+    {
+      "source_path": "skills/apple-smart-schedule/scripts/setup_check.sh",
+      "sha256": "bb43261e1fb8330d529bdb65a70b37674caa0d96273ba73504139a5b2b6eecef",
+      "source_git_blob_sha": "ec333ef1c2e9b28d811da93334addfe7221e8287",
+      "source_git_mode": "100755",
+      "bytes": 1583
+    },
+    {
+      "source_path": "skills/apple-smart-schedule/scripts/update_event.sh",
+      "sha256": "ba1504edd22a9c308c588637ef95f42c9cb1c3bc978187ec612cded23fc9c7da",
+      "source_git_blob_sha": "1ace406fdc7674581eeb83255bb7ec43d406dfd4",
+      "source_git_mode": "100755",
+      "bytes": 6344
+    }
+  ]
+}

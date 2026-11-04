@@ -1,0 +1,189 @@
+{
+  "id": "koala73/worldmonitor@5f6d5f93d47b157f3e720cdeb6a4da03ff05ef4a:.agents/skills/verify-worldmonitor/SKILL.md",
+  "repository": "koala73/worldmonitor",
+  "source_url": "https://github.com/koala73/worldmonitor/blob/5f6d5f93d47b157f3e720cdeb6a4da03ff05ef4a/.agents/skills/verify-worldmonitor/SKILL.md",
+  "source_path": ".agents/skills/verify-worldmonitor/SKILL.md",
+  "source_commit": "5f6d5f93d47b157f3e720cdeb6a4da03ff05ef4a",
+  "retrieved_at": "2026-11-04T20:09:25.892608+00:00",
+  "source_git_blob_sha": "f1fa5fa871c74b69a83dd5e2715328aa574ffdff",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 90143,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:research proposal:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "verify-worldmonitor",
+  "description": "Verify WorldMonitor dashboard behavior with existing browser tests or a scoped manual drive. Use for panels, map layers, settings, search, country briefs, boot, or dashboard screenshots.",
+  "sha256": "a6eb67a46a38a06862cc7ff5936ff7cbaf621bdc0e20d10073056fabae544ab0",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/koala73/worldmonitor/5f6d5f93d47b/.agents/skills/verify-worldmonitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/features/README.md",
+      "sha256": "3b642334c4e191ea9c51f41ac2925d84e3a7e9285fddecdfc76c818a0031b33c",
+      "source_git_blob_sha": "e837728cc030ed9cccbe206fe74a95072fd8c58b",
+      "source_git_mode": "100644",
+      "bytes": 3843
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/features/country-brief.md",
+      "sha256": "05e60937205981ae7f0a74f489a1555d88862876a339e29708a7e2c237da94c5",
+      "source_git_blob_sha": "ee889b8fe0219efc053e8c5c9f71357b288c4b91",
+      "source_git_mode": "100644",
+      "bytes": 9361
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/features/dashboard-boot.md",
+      "sha256": "69f8bc0bd01d868a6898130be63fcab5fd970c0584e04ed567d1b93ac43f86cb",
+      "source_git_blob_sha": "ef1ee8663229ed86b66ed55f1bd08c2e124cb082",
+      "source_git_mode": "100644",
+      "bytes": 3392
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/features/global-search.md",
+      "sha256": "53aa7b512930c0d6e15ba1bd9a1e68c9f600c2597b0e4cbdf839aded507016af",
+      "source_git_blob_sha": "178994a4c2f9963d383f0d88e80e790ab5c94122",
+      "source_git_mode": "100644",
+      "bytes": 2969
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/features/map-layers.md",
+      "sha256": "c0d51292a506b6b58e3dad1721e5eda19e75de1491d2c65d1c3a6b8aba5f36b4",
+      "source_git_blob_sha": "5b2efd9c2d4f4b7b4a7b25d5bb92794028cfdff5",
+      "source_git_mode": "100644",
+      "bytes": 6027
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/features/panel-settings.md",
+      "sha256": "da6ee1837390bd72a3b7182d75995e81ac8b4c68d706062f550728a923d8b7a5",
+      "source_git_blob_sha": "fdea9f0f84b2b4189ee504e4ffe62850892a493c",
+      "source_git_mode": "100644",
+      "bytes": 3349
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/scripts/drive.mjs",
+      "sha256": "2f7664789bf12585fa0bdd254ecfd896cd107b01b4eecc403363bff6eacfa887",
+      "source_git_blob_sha": "5e5e4aa791127f22a389d564b5d9bf90afb2113e",
+      "source_git_mode": "100755",
+      "bytes": 6624
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/scripts/wm-verify.sh",
+      "sha256": "38ca827c53db0a788e7782d70eb0e1f2c32e68f7fa6613494ee9c46b3cd01dfd",
+      "source_git_blob_sha": "12a3bf867e36df160887025402d0f379dd0b88f1",
+      "source_git_mode": "100755",
+      "bytes": 7951
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/steps/_inspect.mjs",
+      "sha256": "3b22b2544c0c4ccf962eacfbac4e8df5ab62a54939ade4960de5cedb97e1f1b3",
+      "source_git_blob_sha": "31dadc0530f9a0bcac3d9adcbcd6de7faefc8a9e",
+      "source_git_mode": "100644",
+      "bytes": 1909
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/steps/_profile.mjs",
+      "sha256": "b514d3c3406af3a1d270091d464414b2ea6cf64d947df279bda2cc4330ad152d",
+      "source_git_blob_sha": "c44ac141def2abdb50559250f496ad5911d36066",
+      "source_git_mode": "100644",
+      "bytes": 2728
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/steps/aircraft-emergencies.mjs",
+      "sha256": "bc58042d23c29f10ca9eec99533daefae99802d2d9821533a81ab5b1b1d74996",
+      "source_git_blob_sha": "cf6ce7531b053ad54e2973206305667e3ae24f94",
+      "source_git_mode": "100644",
+      "bytes": 8610
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/steps/country-brief.mjs",
+      "sha256": "61fa96cb1056f7be663342d8f9e6b7deb04a28c844ddd5594616ec93a708322d",
+      "source_git_blob_sha": "b808e605e03fa251ded12c0d203bad5a99ef9cff",
+      "source_git_mode": "100644",
+      "bytes": 2753
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/steps/dashboard-boot.mjs",
+      "sha256": "d0e010235e4d0b4401f50140b3bf5feb53306b141412ec1a3b2e1f81abc21512",
+      "source_git_blob_sha": "60ac8829898213ed1b455604e75043cf0f9f03bb",
+      "source_git_mode": "100644",
+      "bytes": 2313
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/steps/global-search.mjs",
+      "sha256": "ce1831703bfd0c665bd89f4ee7dfa312b45197766eb0ba00a0e582feb16555d2",
+      "source_git_blob_sha": "80fa8a6b63ac2f99c1d6712bb49ce1b3e8e8245e",
+      "source_git_mode": "100644",
+      "bytes": 2643
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/steps/map-layers.mjs",
+      "sha256": "117e321e9ee07f837806c2a7c4a63c5135f9bd112b75f7a5f1485ca0b79b6297",
+      "source_git_blob_sha": "a108112b438c47ba84efcc09302cb69ab9c988f1",
+      "source_git_mode": "100644",
+      "bytes": 3410
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/steps/no2-activity-brief.mjs",
+      "sha256": "7bdddba93ad02cc1fac9a904745a133eb2c60a7d0fa4bbfd7796428fe1e3466c",
+      "source_git_blob_sha": "8aea75ace006fd7a0c6c296ded10422c07190f2d",
+      "source_git_mode": "100644",
+      "bytes": 4063
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/steps/no2-activity.mjs",
+      "sha256": "c97f26275055a7c43d7e5a622042fa985187e6d49e286f3200f3dfd3554942fe",
+      "source_git_blob_sha": "97992fa9cf590c046fe7510017ce6ac7f2e03026",
+      "source_git_mode": "100644",
+      "bytes": 6688
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/steps/notam-airspace.mjs",
+      "sha256": "0571c7e7fe660f9f9e6454a66e00d0c5f7958f17767929f0fa69a46da6bd82e8",
+      "source_git_blob_sha": "6f9d63e9700b84b2fbc509b1bce4344669002522",
+      "source_git_mode": "100644",
+      "bytes": 6261
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/steps/panel-settings.mjs",
+      "sha256": "2c97fcaa1fbfdac3e35d780f19d7ebd9da90ef83688bab387af939f9e5633ea5",
+      "source_git_blob_sha": "846b24f4d45dd45e6ba54eaf62509de21aa95c6e",
+      "source_git_mode": "100644",
+      "bytes": 3050
+    },
+    {
+      "source_path": ".agents/skills/verify-worldmonitor/steps/prediction-shift-signal-modal.mjs",
+      "sha256": "c74711ec62501b2d7053411f0089b83fbc2577db274f749afd55f981f8ae20f9",
+      "source_git_blob_sha": "250e560f266418887c650434072d04e67482aa1d",
+      "source_git_mode": "100644",
+      "bytes": 1169
+    },
+    {
+      "source_path": "AGENTS.md",
+      "sha256": "9e3d49b016abbd6d1ac3f1d38321de2a10b7f7955754ab0764d864584fb5ed95",
+      "source_git_blob_sha": "7d9bb784146ebd28a3a6697906c02f0fe4c61d9f",
+      "source_git_mode": "100644",
+      "bytes": 10880
+    },
+    {
+      "source_path": "CONTRIBUTING.md",
+      "sha256": "06507f8b59141f94da393a36c91c345affb38cc57e2cb2795af75906c1598c6b",
+      "source_git_blob_sha": "1424817afa8d3b0b4c944d408d58ce49058e9fad",
+      "source_git_mode": "100644",
+      "bytes": 37231
+    }
+  ]
+}

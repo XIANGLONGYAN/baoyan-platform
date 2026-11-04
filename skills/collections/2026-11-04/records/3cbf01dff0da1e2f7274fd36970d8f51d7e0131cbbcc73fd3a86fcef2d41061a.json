@@ -4,22 +4,25 @@
   "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/brand-monitor/SKILL.md",
   "source_path": "data/brand-monitor/SKILL.md",
   "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
-  "retrieved_at": "2026-11-04T17:23:59.346767+00:00",
+  "retrieved_at": "2026-11-04T19:57:53.153855+00:00",
   "source_git_blob_sha": "ef41094211b425581baa7dfbc1f248ee8e32da41",
   "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 18,
   "discovery_origins": [
-    "skills.sh:expansion-1:interview:interview feedback"
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "data/brand-monitor/部署指南.md",
-      "reason": "source_curl_exit_28"
+      "retrieved_at": "2026-11-04T17:23:59.346767+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "brand-monitor",
   "description": "新能源汽车品牌舆情监控 - 自动搜索、分析国内平台的品牌提及情况",
   "sha256": "fbeea3d7e892dceece09b3b6b9f21677b48c5f8c5bdb67046099c8635b01d679",
@@ -32,6 +35,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/brand-monitor/SKILL.md",
   "resource_files": [
     {
@@ -229,9 +233,13 @@
       "source_git_blob_sha": "d8ab9e0bb13e26e27323f1c9ec728feccbb889e6",
       "source_git_mode": "100755",
       "bytes": 8565
+    },
+    {
+      "source_path": "data/brand-monitor/部署指南.md",
+      "sha256": "bab7155f2fb272a7bbf467e1d65ec426a7a020d49f566e361be8ed774a2c8c3f",
+      "source_git_blob_sha": "54c11f2a694c680eb50da347c86b39c3cab5fb10",
+      "source_git_mode": "100755",
+      "bytes": 14751
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

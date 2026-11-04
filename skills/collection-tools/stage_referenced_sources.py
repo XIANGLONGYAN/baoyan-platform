@@ -30,6 +30,8 @@ for filename, _ in entries:
     expected[r["path"]] = r.get("source_git_blob_sha")
     if r.get("source_archive"):
         required.append(r["source_archive"])
+    if r.get("case_variant_archive"):
+        required.append(r["case_variant_archive"])
     unit = r.get("source_root") or r["path"][:-len(r["source_path"])]
     if r.get("source_license_path"):
         required.append(unit + r["source_license_path"])

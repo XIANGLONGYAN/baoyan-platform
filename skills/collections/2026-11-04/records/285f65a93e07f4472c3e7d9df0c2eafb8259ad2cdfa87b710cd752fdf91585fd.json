@@ -1,0 +1,35 @@
+{
+  "id": "pytorch/torchtitan@22047b18abdce2c7ba3b83f4bd9aa6f21ae4d7a7:torchtitan/rl/.claude/skills/inference_perf_hillclimb/SKILL.md",
+  "repository": "pytorch/torchtitan",
+  "source_url": "https://github.com/pytorch/torchtitan/blob/22047b18abdce2c7ba3b83f4bd9aa6f21ae4d7a7/torchtitan/rl/.claude/skills/inference_perf_hillclimb/SKILL.md",
+  "source_path": "torchtitan/rl/.claude/skills/inference_perf_hillclimb/SKILL.md",
+  "source_commit": "22047b18abdce2c7ba3b83f4bd9aa6f21ae4d7a7",
+  "retrieved_at": "2026-11-04T20:46:35.910089+00:00",
+  "source_git_blob_sha": "a6c69067f4b2df4b32a9abc742004e55b75d8dd2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 5878,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:study plan:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "inference_perf_hillclimb",
+  "description": "Profiler-driven hill-climbing to close the inference throughput gap between TorchTitan's unified model (running inside vLLM) and vLLM's native model. Benchmark with generate.py --benchmark, climb optimization rungs (compile / cudagraph / fused kernels), profile torchtitan vs the native target, then patch the single biggest gap at a time and re-measure. Use when the user wants to benchmark or optimize RL inference generation speed, reproduce previous hill climbing study, or invokes /inference_perf_hillclimb.",
+  "sha256": "2f7defff7e56e54daafaad53402ef98c63f3280a03d9ce08cde0f6c10e5a2e2a",
+  "candidate_categories": [
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "BSD-3-Clause",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/pytorch/torchtitan/22047b18abdc/torchtitan/rl/.claude/skills/inference_perf_hillclimb/SKILL.md",
+  "resource_files": []
+}

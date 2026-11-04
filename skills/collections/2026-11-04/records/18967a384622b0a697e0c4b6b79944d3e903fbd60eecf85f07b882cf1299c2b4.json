@@ -4,12 +4,23 @@
   "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/slidev/SKILL.md",
   "source_path": "skills/slidev/SKILL.md",
   "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
-  "retrieved_at": "2026-11-04T17:03:39.410397+00:00",
+  "retrieved_at": "2026-11-04T19:16:41.795842+00:00",
   "source_git_blob_sha": "ab31518c99281547f0bf8d9b5d93b5ea0fe58a6e",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 2177,
   "discovery_origins": [
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:language:\"self introduction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
     "skillsmp:initial:application_writing:个人陈述",
     "skillsmp:initial:documents:幻灯片",
     "skillsmp:initial:information:推免",
@@ -19,17 +30,19 @@
     "skillsmp:initial:outreach:套磁",
     "skillsmp:initial:planning:申请管理",
     "skillsmp:initial:profile:个人知识库",
-    "skillsmp:initial:resume:学术简历"
+    "skillsmp:initial:resume:学术简历",
+    "skillsmp:pagination-followup:决策分析:page2"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "skills/slidev/references/core-headmatter.md",
-      "reason": "source_curl_exit_28"
+      "retrieved_at": "2026-11-04T17:03:39.410397+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "slidev",
   "description": "Create and present web-based slides for developers using Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, or teaching materials.",
   "sha256": "2155e0b4205a3c1e9b8706fca83b203a79d5f820bf6ee9078715b30b167e0f65",
@@ -42,6 +55,7 @@
   "license": "MIT",
   "source_license_path": "skills/slidev/LICENSE.md",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/slidev/SKILL.md",
   "resource_files": [
     {
@@ -211,6 +225,13 @@
       "source_git_blob_sha": "d7c354f9a75f2319b1b96fe1a7f74a4b2170b92c",
       "source_git_mode": "100644",
       "bytes": 2862
+    },
+    {
+      "source_path": "skills/slidev/references/core-headmatter.md",
+      "sha256": "1421e7bf36551e2c220a57c74eeec7755210916a6dc68c57de128a225fb2eb99",
+      "source_git_blob_sha": "4937f919392eb29233e2f1e98d7fa426ddb4adc9",
+      "source_git_mode": "100644",
+      "bytes": 3138
     },
     {
       "source_path": "skills/slidev/references/core-hosting.md",
@@ -422,8 +443,5 @@
       "source_git_mode": "100644",
       "bytes": 498
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

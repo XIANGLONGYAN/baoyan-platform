@@ -1,0 +1,57 @@
+{
+  "id": "PrimeIntellect-ai/prime-agent@bba5bcf3f53dff4fe42bed2356c8569dafb00966:skills/websearch/SKILL.md",
+  "repository": "PrimeIntellect-ai/prime-agent",
+  "source_url": "https://github.com/PrimeIntellect-ai/prime-agent/blob/bba5bcf3f53dff4fe42bed2356c8569dafb00966/skills/websearch/SKILL.md",
+  "source_path": "skills/websearch/SKILL.md",
+  "source_commit": "bba5bcf3f53dff4fe42bed2356c8569dafb00966",
+  "retrieved_at": "2026-11-04T20:27:15.171909+00:00",
+  "source_git_blob_sha": "72f852a1426e9e6defb441c735ae9d4363fa2167",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 22572,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "websearch",
+  "description": "Search Google via the Serper API. Configure access via /mcp, then Serper (web search). Takes one query and returns titles, URLs, snippets, and knowledge-graph data.",
+  "sha256": "bed4f728a68cd15de9190c98a82848a900f8b0cbb364147c75b7ce8986fad9c0",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/PrimeIntellect-ai/prime-agent/bba5bcf3f53d/skills/websearch/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/websearch/pyproject.toml",
+      "sha256": "dfc40160b1d4ae3043fd41321ca981770eca628474c360c5fe913f7b4cb568fc",
+      "source_git_blob_sha": "0dcdd40d18688d1f2690be7c0bfa1b037a85a19f",
+      "source_git_mode": "100644",
+      "bytes": 415
+    },
+    {
+      "source_path": "skills/websearch/src/websearch/__init__.py",
+      "sha256": "fea6738c4a8d7d36c6bd7e5945ee019cdb5b0d0bc62bdd1c581a326f72bfda37",
+      "source_git_blob_sha": "b30746f33eb58590a922db90415ee41cf01f3feb",
+      "source_git_mode": "100644",
+      "bytes": 71
+    },
+    {
+      "source_path": "skills/websearch/src/websearch/websearch.py",
+      "sha256": "f1daef7db7d1946e5745c745003c00c01a6620555634176950086a3c3377baa0",
+      "source_git_blob_sha": "560233d12b3a42653a99eda973aacac700145ba0",
+      "source_git_mode": "100644",
+      "bytes": 6860
+    }
+  ]
+}

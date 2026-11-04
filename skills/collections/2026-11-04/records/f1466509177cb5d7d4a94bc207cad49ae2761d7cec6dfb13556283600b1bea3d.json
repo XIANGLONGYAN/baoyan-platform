@@ -4,20 +4,27 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/rdkit/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/rdkit/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:38:53.381888+00:00",
+  "retrieved_at": "2026-11-04T20:43:53.009697+00:00",
   "source_git_blob_sha": "6c7013056cdea14c9714bc1f30fe6a403d83c84c",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:38:53.381888+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "rdkit",
-  "description": "Cheminformatics toolkit for fine-grained molecular control. SMILES/SDF parsing, descriptors (MW, LogP, TPSA), fingerprints, substructure search",
+  "description": "Cheminformatics toolkit for fine-grained molecular control. SMILES/SDF parsing, descriptors (MW, LogP, TPSA), fingerprints, substructure search, 2D/3D generation, similarity, reactions. For standard workflows with simpler interface, use datamol (wrapper around RDKit). Use rdkit for advanced control, custom sanitization, specialized algorithms.",
   "sha256": "17f99c8a98fef21968d103075bd709465f3f5038b508ea5c6b2c9e483a72f3e8",
   "candidate_categories": [
     "information"
@@ -25,13 +32,55 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "BSD-3-Clause",
   "source_license_path": null,
   "declared_skill_license": "BSD-3-Clause license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "BSD-3-Clause",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/BSD-3-Clause.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/rdkit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/rdkit/references/api_reference.md",
+      "sha256": "a786cd2ea7955a253eba04f376770013decde21d88806f3d22c0ff58c84a9cc5",
+      "source_git_blob_sha": "86fd4fce82d24c2e411d3dd1c5cd501ed29a2699",
+      "source_git_mode": "100755",
+      "bytes": 16789
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/rdkit/references/descriptors_reference.md",
+      "sha256": "c89ea46820a29b21b0f44f833f0cc4712a133ea9989e9311f4ba201bd99c512a",
+      "source_git_blob_sha": "2d35287c04dbeffe2fcfd178828b170eebbbf08d",
+      "source_git_mode": "100755",
+      "bytes": 11779
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/rdkit/references/smarts_patterns.md",
+      "sha256": "03760a7b75817ad49c97730cd89e535558b8c6a0a897142c873a3f1f94a45028",
+      "source_git_blob_sha": "7b7caff9f41b436ac1283a7e5331411454c5f05f",
+      "source_git_mode": "100755",
+      "bytes": 8143
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/rdkit/scripts/molecular_properties.py",
+      "sha256": "5d972db092b928f6f72a2499136f5631a4c039a333924b122dbd2895a8b4334e",
+      "source_git_blob_sha": "4444a7d57d4d9ec3eed7341f61ae02db7836a7d6",
+      "source_git_mode": "100755",
+      "bytes": 7361
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/rdkit/scripts/similarity_search.py",
+      "sha256": "0abec11698a0c92161c2253d7e7f6dd3d2dccd4699bb07f2eabeedd455a215ad",
+      "source_git_blob_sha": "4469ef1454ad7d7032d46971e1b892cc6470a991",
+      "source_git_mode": "100755",
+      "bytes": 9444
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/rdkit/scripts/substructure_filter.py",
+      "sha256": "a4a9b54faecd6ae93f4eec184fe1640c1e94185c13cf6013b81d4422d19a7ca9",
+      "source_git_blob_sha": "596cfc3ddcc38cd8d6e33b7418f0062b1807ea33",
+      "source_git_mode": "100755",
+      "bytes": 12351
+    }
+  ]
 }

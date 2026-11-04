@@ -1,0 +1,67 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/claim-expert/claim-case-registration/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/claim-expert/claim-case-registration/SKILL.md",
+  "source_path": "DianJin-SKILLS/claim-expert/claim-case-registration/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T20:37:30.880736+00:00",
+  "source_git_blob_sha": "3a91dbeeacb3e44f3b4ce0da9485d69637eee89b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2",
+    "skillsmp:pagination-followup:模拟面试:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "insurance-claim-case-registration",
+  "description": "理赔报案受理与案件登记专家。整合报案信息结构化提取、保单状态核验、重复报案检测能力，提取出险时间、事故经过、伤亡情况、保单信息等关键要素，生成标准化报案记录并分配案件编号。当客户拨打报案电话、提交报案申请或上传报案材料时触发。适用于理赔受理岗报案登记、报案信息结构化录入、案件初始档案建立场景。触发词：\"报案登记\"、\"案件登记\"、\"报案受理\"、\"录入案件\"。 触发词：理赔报案、案件录入、重复报案。",
+  "sha256": "5e5d1561a5529a5f59497938270a0effb10a4e36cf740f53db2908fb683832e7",
+  "candidate_categories": [
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/claim-expert/claim-case-registration/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-case-registration/.env.example",
+      "sha256": "12ef91f7ef028238e2b19d75cdaf3a261ca774fab57527c3078be0868a99bda3",
+      "source_git_blob_sha": "e795f4cd6a1b9dca9ad2f14909e86b829add6e53",
+      "source_git_mode": "100644",
+      "bytes": 116
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-case-registration/config.json",
+      "sha256": "802293bdd12e8dcc6e4f2342756185c448592ed2e87b6c153304d35a4e4c713e",
+      "source_git_blob_sha": "dc558ca34185d693f28be02650f83c6787504282",
+      "source_git_mode": "100644",
+      "bytes": 538
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-case-registration/requirements.txt",
+      "sha256": "c7ee46c4b1bc7411423016a5b80b15241c85424b78861a7ff23fe76df66028d8",
+      "source_git_blob_sha": "79215217386577fbfd1f7107258bdeeada5fdcb4",
+      "source_git_mode": "100644",
+      "bytes": 137
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-case-registration/scripts/validate_input.py",
+      "sha256": "937244e4423189984ce44f3f0bcb5ef7df6a42224db1cd3c7e37057849fd14f5",
+      "source_git_blob_sha": "f82d988d89d86f15035059a986ae9173abd940ef",
+      "source_git_mode": "100644",
+      "bytes": 2148
+    }
+  ]
+}

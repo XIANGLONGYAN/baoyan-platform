@@ -1,0 +1,231 @@
+{
+  "id": "google/adk-recipes@1e5ed1a5713b739ff8ba58b39454c02bf8bad118:plugins/retail/skills/product-search/SKILL.md",
+  "repository": "google/adk-recipes",
+  "source_url": "https://github.com/google/adk-recipes/blob/1e5ed1a5713b739ff8ba58b39454c02bf8bad118/plugins/retail/skills/product-search/SKILL.md",
+  "source_path": "plugins/retail/skills/product-search/SKILL.md",
+  "source_commit": "1e5ed1a5713b739ff8ba58b39454c02bf8bad118",
+  "retrieved_at": "2026-11-04T20:28:40.945315+00:00",
+  "source_git_blob_sha": "6bd001eba757502d43ee252386018a70305c6255",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 10577,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "retail-product-search",
+  "description": "Creates product search agents with semantic search and RAG on Google Cloud (Vector Search on Gemini Enterprise Agent Platform, BigQuery, embeddings). Use when the user wants to \"build a product search agent\", \"create an e-commerce search\", \"make a shopping assistant\", \"set up semantic catalog discovery\", \"ingest products into Vector Search\", or \"deploy a retail RAG agent\". Handles the full pipeline: catalog data ingestion to BigQuery, Gemini Enterprise Agent Platform Vector Search collection setup, ADK agent scaffolding, evaluation, and Cloud Run deployment.",
+  "sha256": "a8dafa07a69baa2776102c3c530907a0fd607e9f8dd95b862b2be142b3b7dbee",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/google/adk-recipes/1e5ed1a5713b/plugins/retail/skills/product-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/retail/skills/product-search/.env.example",
+      "sha256": "b8d2fcb491a3efcb6ebfd3a3264c6b0486820d97a81ee52a5060deacdcf46646",
+      "source_git_blob_sha": "f55688d0ccb02e27bd3e456b701d8164dd2a4c2d",
+      "source_git_mode": "100644",
+      "bytes": 1479
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/.gitignore",
+      "sha256": "9c68ccba1739b85d0bff94bf8d118894fb7af6db1913c738e53d092141aecd55",
+      "source_git_blob_sha": "7cf50e10ea12fd7c6c27710f4455c2f61108dad1",
+      "source_git_mode": "100644",
+      "bytes": 174
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/EVAL.yaml",
+      "sha256": "406d4efa3d3408a3e999dcd4b6cb3c818b73f5b542c986fc2f6b56397906e2f3",
+      "source_git_blob_sha": "2386e93f694771280fd50bbd305c7142a6994529",
+      "source_git_mode": "100644",
+      "bytes": 8065
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/Makefile",
+      "sha256": "b9c1303d5d7d74c0a30aeaa8e47c891a3467339a77d6647a71bdb9f79e072cf2",
+      "source_git_blob_sha": "442e70b7fcb109d15dfc2903d11d7a44cdf13db0",
+      "source_git_mode": "100644",
+      "bytes": 2112
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/README.md",
+      "sha256": "b07dc7e6540774aae0ac0541e3d9861a4bf4c0475458e717d8a7c8ba0bb01779",
+      "source_git_blob_sha": "37c54c69d584e995a4b0032881b2c97dfa5979bc",
+      "source_git_mode": "100644",
+      "bytes": 8906
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/assets/design-spec.md",
+      "sha256": "f2bfca05e6b26986edea334d30bd47552e6c917f47f5c69c61e8b088655fb6f5",
+      "source_git_blob_sha": "0dcec4972ce4d6d52acdfdc6ac4e4875003d0d73",
+      "source_git_mode": "100644",
+      "bytes": 1802
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/assets/sample-products.csv",
+      "sha256": "8016c3ef862bd20b9eb4de5be805f4b415c3abe21bc647eaa8f4b0e3113a8b50",
+      "source_git_blob_sha": "f75d8337582cddc7ebd45bb8abea97b803afb8de",
+      "source_git_mode": "100644",
+      "bytes": 649
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/pyproject.toml",
+      "sha256": "6e8cbbb4fa75ff48c422dfc7d0497a249ce63cba09b39b2b35de0677f91fb288",
+      "source_git_blob_sha": "0672fe546e6bebe5f4ee1c6a4a958698de432882",
+      "source_git_mode": "100644",
+      "bytes": 1117
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/references/agent-example.md",
+      "sha256": "0a11ec18ff0dc13dcd39af3f910a5ea5d81df55a4153ca4215d7df270d464594",
+      "source_git_blob_sha": "e07eaa0e49e8844f94e63c9286f4c8e85a7e0662",
+      "source_git_mode": "100644",
+      "bytes": 2851
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/references/architecture.md",
+      "sha256": "9697e7ba26eb1d5b80f7e8842ac20d705e5a797f32a858baa6cb806ae39129b8",
+      "source_git_blob_sha": "3a3eee625f585355c0e831d5d6a146ad1cba5f12",
+      "source_git_mode": "100644",
+      "bytes": 2251
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/references/dependencies.md",
+      "sha256": "e5a529892533d1ede4e481f0d2977bb342a1359742d4413cfb2d5b7ac527e09a",
+      "source_git_blob_sha": "e4d223fc6f682ccc8f80a55686a79e5846ba193a",
+      "source_git_mode": "100644",
+      "bytes": 1011
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/references/ingestion-scripts.md",
+      "sha256": "ab6a558e654e7eb46e95f4b94113b359e3e513c8e95e994d89a6c7ed81689d72",
+      "source_git_blob_sha": "84e7e9793e3f7328b805aff6d606348ab0a4401f",
+      "source_git_mode": "100644",
+      "bytes": 5185
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/references/install-paths.md",
+      "sha256": "f5f71856817627bb6d593095e99aa20772b0374a1063da8723ae3d45238815e3",
+      "source_git_blob_sha": "e6482a8fb82d7df0d8d4340acc450d8332510617",
+      "source_git_mode": "100644",
+      "bytes": 1897
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/references/troubleshooting.md",
+      "sha256": "03f9db980c9b6329515ac5606b27014be8ba0fe4ca45578d897c0a29f882b909",
+      "source_git_blob_sha": "6e1500c9f519eba426fd8dfd7a97dfa4b816a98d",
+      "source_git_mode": "100644",
+      "bytes": 5607
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/scripts/__init__.py",
+      "sha256": "769b4fb486eda9e761e14b3512ab0e8e92cdc81c81ac40ac6838128a4115502c",
+      "source_git_blob_sha": "e3eafa21f4ef18fba3d01089e92f9f7d3a951216",
+      "source_git_mode": "100644",
+      "bytes": 666
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/scripts/_paths.py",
+      "sha256": "e70ddcaacc2e16cfca41a7cfc9a216436173383cea78e13bb715eb95a0835447",
+      "source_git_blob_sha": "1640839cdb93dd73b40f163dac6a87a1a38f57f8",
+      "source_git_mode": "100644",
+      "bytes": 1409
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/scripts/_setup_utils.py",
+      "sha256": "77ada8c51aebe3cbe1a83a3ebaa6bc380167ef2537236c0093f3c414ff64cd0a",
+      "source_git_blob_sha": "c7847edecccbf4e49cdef2a137615b8d661d0e3a",
+      "source_git_mode": "100644",
+      "bytes": 1936
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/scripts/agent.py",
+      "sha256": "2988bb3d182a11a968d04081f37b31de9015b2ea88afe45b3734dfdde105ac29",
+      "source_git_blob_sha": "38827983dcdc4ab9fb05b48f72d1cc48d7f1234c",
+      "source_git_mode": "100644",
+      "bytes": 6493
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/scripts/bootstrap.sh",
+      "sha256": "8849bfc00eac7775778e45ae7855fccaeef0f11293df2684dcbb81c75feffb78",
+      "source_git_blob_sha": "9921e81454d6b7c740d68f7c866ef97063e70ddc",
+      "source_git_mode": "100755",
+      "bytes": 4455
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/scripts/cleanup.py",
+      "sha256": "6a5ef7dfce9f721874234d1c1d654330a0789f0bdc3470e119d30a3023680356",
+      "source_git_blob_sha": "cf9cc6987238521a0fd02d75b173256881a734b2",
+      "source_git_mode": "100644",
+      "bytes": 17747
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/scripts/config.py",
+      "sha256": "0a8439f49910bbeed504eade7d9aee1edb9f0f7cbd39cd5c6073bcff844a16ef",
+      "source_git_blob_sha": "afcedf05eb8b82bdc70188af0672df864b274da6",
+      "source_git_mode": "100644",
+      "bytes": 3358
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/scripts/ingest_bigquery.py",
+      "sha256": "2624d35f3180b3005f48039ce0ad232533c74212fe0b125533f62173a6d24965",
+      "source_git_blob_sha": "50121e1fb914f670408eaeef80050caeb588aea9",
+      "source_git_mode": "100644",
+      "bytes": 16383
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/scripts/ingest_vertex_search.py",
+      "sha256": "d6a79a52e5dc4ad612c9a0d9b42ece4c932407cb8e586524b63920e42386dd87",
+      "source_git_blob_sha": "d061cc58aee3f147969d69d8fd6e803fcf2c41d7",
+      "source_git_mode": "100644",
+      "bytes": 17523
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/scripts/retrievers.py",
+      "sha256": "e130183d17805a3fc0b91f6681b2c7a65a397d6f99f771a084c90a5f9c807447",
+      "source_git_blob_sha": "b93daef066c88d63d47b35fe60255db9411dd432",
+      "source_git_mode": "100644",
+      "bytes": 5521
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/scripts/setup.py",
+      "sha256": "023673ef5823e90eae759d3099d712a974834bb4eb8bba192ded1ea2e629d4d5",
+      "source_git_blob_sha": "e2e10503cdccf5c25792b1e1f73ab39e1d5f94ef",
+      "source_git_mode": "100644",
+      "bytes": 9962
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/scripts/validate_schema.py",
+      "sha256": "c72dfe40e581ac7069c1afb82fd65818630cd462bffa50d6dad195d5804551f1",
+      "source_git_blob_sha": "dba618933419f7eec876f13ede2222d4eed24b37",
+      "source_git_mode": "100644",
+      "bytes": 9351
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/tests/test_runnability.py",
+      "sha256": "0274e9b2226f6db678e67250bca99b4482c9dd372e8cd0861fcb1d56be2b1319",
+      "source_git_blob_sha": "88f2b2045a54e9e90494f0837e7e5488b2b202fe",
+      "source_git_mode": "100644",
+      "bytes": 879
+    },
+    {
+      "source_path": "plugins/retail/skills/product-search/uv.lock",
+      "sha256": "34277980e60c0f90fcf8847dee4d05c07a08a26495758438f6e0592f6d69c81a",
+      "source_git_blob_sha": "9c290c0426ad9d098fb8f5cafa999e4e6286ec35",
+      "source_git_mode": "100644",
+      "bytes": 450466
+    }
+  ]
+}

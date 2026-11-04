@@ -1,0 +1,352 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/insurance-agent/product-wiki/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/insurance-agent/product-wiki/SKILL.md",
+  "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T20:38:41.660263+00:00",
+  "source_git_blob_sha": "99dfb24d9fb671c331bfb130bcab16910a5a82a8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2",
+    "skillsmp:pagination-followup:模拟面试:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "DianJin-SKILLS/insurance-agent/product-wiki/references/output-template.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "insurance-agent-product-wiki",
+  "description": "保险代理人产品知识库与销售助手。上传产品文档自动入库，以LLM Wiki理念为每个产品建立独立知识页。集成学习问答、模拟演练、话术推荐三大模式。当用户提到保险产品、产品入库、话术推荐、模拟演练、学习产品、保险问答时使用此技能。 触发词：产品保障什么、话术演练、重疾和医疗区别。",
+  "sha256": "be04867f8694b329c5acbfca78b92704331b22dc5986d0b95907d33fbd09c1cd",
+  "candidate_categories": [
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/insurance-agent/product-wiki/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/.env.example",
+      "sha256": "12ef91f7ef028238e2b19d75cdaf3a261ca774fab57527c3078be0868a99bda3",
+      "source_git_blob_sha": "e795f4cd6a1b9dca9ad2f14909e86b829add6e53",
+      "source_git_mode": "100644",
+      "bytes": 116
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/config.json",
+      "sha256": "37948ac2e094b31c21b2a256517d78c290037520950e56f36d4146fefd6ce406",
+      "source_git_blob_sha": "24c70fc891b6d1f88208041e80b05fd6470f5884",
+      "source_git_mode": "100644",
+      "bytes": 471
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/install.sh",
+      "sha256": "0d97a393e525c56a491aa9fe9acac32f4f8b05141c55942888aa0aec52d596cc",
+      "source_git_blob_sha": "5d168933de4f6742929baafcf1facb44b9d41945",
+      "source_git_mode": "100644",
+      "bytes": 5602
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/product-index.md",
+      "sha256": "4c2fab714784bf6bbb11d2aa32f3b7b2c3ba5a09f17783e5fce28d2f21555bf7",
+      "source_git_blob_sha": "0706a31068f23f294f92d59550cb65d87007275a",
+      "source_git_mode": "100644",
+      "bytes": 2168
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/guo-shou-fu-sheng-dian/raw/source-text.md",
+      "sha256": "913bc15ba6fa1153494f2325e5c85c3558862206ef9709daf958a629e7840c94",
+      "source_git_blob_sha": "821a3757c74a5b45fcb766bc64a95066089fbac5",
+      "source_git_mode": "100644",
+      "bytes": 1055
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/guo-shou-fu-sheng-dian/scripts.md",
+      "sha256": "0cbc1a1b38be0e3a56c2d168a8fb19bccc14ffde7adc9ea2676c0bd22e801929",
+      "source_git_blob_sha": "a8abbe618b9b2ee6738ccab8b51789196e5eb7d5",
+      "source_git_mode": "100644",
+      "bytes": 2918
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/guo-shou-fu-sheng-dian/wiki.md",
+      "sha256": "ea990f4db7c7b591fd087450fc3eee702a9c0fddabb138b3a9e217ff47cd472c",
+      "source_git_blob_sha": "21f6ed0b68ef44b1bec5bd2e670e68c4f3a4d2bf",
+      "source_git_mode": "100644",
+      "bytes": 2820
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/hao-yi-bao-qi-xian-2025/raw/source-text.md",
+      "sha256": "780d70bfbaf3493ea6120a7a1a3af18a701b120a724b7adcb49fb0a370f22c76",
+      "source_git_blob_sha": "6fc7457006a669929faf7a01b61ec7191965dfcd",
+      "source_git_mode": "100644",
+      "bytes": 1606
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/hao-yi-bao-qi-xian-2025/scripts.md",
+      "sha256": "ef19dadb0626683de2573da29a46171f758137ce4307a6840a247007ea8121b6",
+      "source_git_blob_sha": "0c1be0440c5ccd701122d98637ed104ab7c90d78",
+      "source_git_mode": "100644",
+      "bytes": 3406
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/hao-yi-bao-qi-xian-2025/wiki.md",
+      "sha256": "dfd1d5a2037ad449340a7f9ad0bac7be7ec7d30dbddb1d8d9e377305f7c08941",
+      "source_git_blob_sha": "11daac2187da461265e4fac466f4e3a5f683888e",
+      "source_git_mode": "100644",
+      "bytes": 3402
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/jia-cheng-yi-wai-xian/raw/source-text.md",
+      "sha256": "5f563340ac3bcf69537ec39c92a07d68b5885d198a5228e39a8b9921b63eb69d",
+      "source_git_blob_sha": "2cea6c4ee2f352500597d78ca06579d2c33a064e",
+      "source_git_mode": "100644",
+      "bytes": 1174
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/jia-cheng-yi-wai-xian/scripts.md",
+      "sha256": "8fd8419cb803145ff1f53225b6cc04f06c52f1214f0ff260f4e5855588f3a926",
+      "source_git_blob_sha": "a19179d1b612ac30e0279592929aae793d9ceb0d",
+      "source_git_mode": "100644",
+      "bytes": 2841
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/jia-cheng-yi-wai-xian/wiki.md",
+      "sha256": "b540f5093b3e71ba365ae673334891317334b3cd75b2e8252c545985efdc4e2a",
+      "source_git_blob_sha": "94410639029c122eb474ce98dec96c0ed88f1d73",
+      "source_git_mode": "100644",
+      "bytes": 2929
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/ping-an-che-xian/raw/source-text.md",
+      "sha256": "d5c07608131b367eb1984654664e202ec858e9622561a0b1c6f98d429e85a12d",
+      "source_git_blob_sha": "1f329005e428e3cb016d9d016ce6b580017b3e6a",
+      "source_git_mode": "100644",
+      "bytes": 1522
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/ping-an-che-xian/scripts.md",
+      "sha256": "0c161efd1b1326ebb4289fe0f8e71d5711790acb0d13724a6e47d9a28b327e30",
+      "source_git_blob_sha": "97dffd4196a96e375306d4c8780a8d67ebc91b54",
+      "source_git_mode": "100644",
+      "bytes": 2663
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/ping-an-che-xian/wiki.md",
+      "sha256": "b90d3adbafcfdf962443e1bda2b34ecde9e64da16a5df81a83fc1e1121afcf89",
+      "source_git_blob_sha": "85ed67ee609e478db98af1faab6ca07cceada1e5",
+      "source_git_mode": "100644",
+      "bytes": 3246
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/ping-an-e-sheng-bao-yue-xiang/raw/source-text.md",
+      "sha256": "5b8f0497eaf7a93a3e28db7e772e7fb088d36a192b46c4c28b808a5e82351b47",
+      "source_git_blob_sha": "9735389e26a1fe48a3733aa1b1619947cc0c7052",
+      "source_git_mode": "100644",
+      "bytes": 1496
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/ping-an-e-sheng-bao-yue-xiang/scripts.md",
+      "sha256": "b7dbab1099c811db725db54a16e9adbc6c85ca04dc87c13036fb374e2f21d1b9",
+      "source_git_blob_sha": "924b5de587a3966acf12e4b68ea06a38976c75ee",
+      "source_git_mode": "100644",
+      "bytes": 2827
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/ping-an-e-sheng-bao-yue-xiang/wiki.md",
+      "sha256": "a2632442e206ce63d8c9a86c14a5bf9436686f154cc86f2231f3c49b7c84ba58",
+      "source_git_blob_sha": "538482ba852437d2bd4758d74d69744017c8241c",
+      "source_git_mode": "100644",
+      "bytes": 3720
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/ping-an-e-sheng-fu-2024/raw/source-text.md",
+      "sha256": "39358c20a3ff25c5338c7140f45c27a58a83bcb6d7d69d5f78971f4f44b4ad2a",
+      "source_git_blob_sha": "5cbc9517cc78d93fe30d8bbd5a8aecba2811baf4",
+      "source_git_mode": "100644",
+      "bytes": 963
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/ping-an-e-sheng-fu-2024/scripts.md",
+      "sha256": "23ece6b56435773f47801d08e0ca50960d60fd52869aeaae83cf8c7f3054709b",
+      "source_git_blob_sha": "6a9664b65575ba8345e9bf6e94222c5ffde5081c",
+      "source_git_mode": "100644",
+      "bytes": 3114
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/ping-an-e-sheng-fu-2024/wiki.md",
+      "sha256": "922c00afef8a42da10533388e938a858eea62de8a01b53f4f048ce0f26762e42",
+      "source_git_blob_sha": "fd8e6006685670ecd13ff4c0e3bdac3e59822cfa",
+      "source_git_mode": "100644",
+      "bytes": 2613
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/ren-bao-che-xian/raw/source-text.md",
+      "sha256": "5dc2efec9b4e6aa0d5aa283506741212dcc43b24f0e41a5ca2040b77ce77ee69",
+      "source_git_blob_sha": "1ca99707edee0407c6f7ad35903c2f6e6c33afc5",
+      "source_git_mode": "100644",
+      "bytes": 927
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/ren-bao-che-xian/scripts.md",
+      "sha256": "c68dd23a6cd1763c18c2776962ed4827f485f42724d2476de7984165eb1969b9",
+      "source_git_blob_sha": "f139dc274704a9e089b4cdaee79bedb447d2a1a7",
+      "source_git_mode": "100644",
+      "bytes": 2501
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/ren-bao-che-xian/wiki.md",
+      "sha256": "37250bd3d3e2455c8a0d31e891989cfc52d8fd1abb09b40aec0e76ca784e4107",
+      "source_git_blob_sha": "c3f704a8be0c71fbda3eaed8221b2508a8db11c0",
+      "source_git_mode": "100644",
+      "bytes": 2852
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/tai-kang-quan-neng-bao-2025/raw/source-text.md",
+      "sha256": "66cba7c23a658211b7c6aa63262cc91ea7472dd5091a3799b52ef0eb389da9eb",
+      "source_git_blob_sha": "9f966222cef1f96e59d8b2e73d14ae7d3eee6236",
+      "source_git_mode": "100644",
+      "bytes": 1471
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/tai-kang-quan-neng-bao-2025/scripts.md",
+      "sha256": "fc5ec264719363f73ff591c1c0b83cbc398c161794e84173eccc8932c523675c",
+      "source_git_blob_sha": "d4ac7afc52a773ffda8f12be25aee70a01603b11",
+      "source_git_mode": "100644",
+      "bytes": 2795
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/tai-kang-quan-neng-bao-2025/wiki.md",
+      "sha256": "54fea7e18c950108418aaea8a3abc9621bb3abf424de5e27defc949e4787c737",
+      "source_git_blob_sha": "00423e5f4fb529013304e5938bc481595e30d816",
+      "source_git_mode": "100644",
+      "bytes": 3433
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/tai-ping-hong-fen-xian/raw/source-text.md",
+      "sha256": "ec0776306c9c9bf30e3a8bbdf1534c0071119298ebffddb8caf258b9f032edb1",
+      "source_git_blob_sha": "8d5a262e9663d61feb818a575c1a0231c20dbd45",
+      "source_git_mode": "100644",
+      "bytes": 1037
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/tai-ping-hong-fen-xian/scripts.md",
+      "sha256": "91cd6a885e22f13725cb214925b5bba36b34521995d265718c505e8fed1b2086",
+      "source_git_blob_sha": "ea5963404068368171aff47c8e55690a18c5effc",
+      "source_git_mode": "100644",
+      "bytes": 2692
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/tai-ping-hong-fen-xian/wiki.md",
+      "sha256": "30021aab068d34e88505c026ce06e6912e4eaf3eb77a36b9afd2cc5247b7b19f",
+      "source_git_blob_sha": "57edd09b66123ec880ce0cce97179333bb6dec85",
+      "source_git_mode": "100644",
+      "bytes": 2789
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/zun-xiang-e-sheng-2025/raw/source-text.md",
+      "sha256": "4e7350812623312f701ad437958601ff80f6350b28fc0aa802c7f384cfaaf3bb",
+      "source_git_blob_sha": "e4d6cd18aaf703a73c4e1cf2421c2945e7b2a4c3",
+      "source_git_mode": "100644",
+      "bytes": 1944
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/zun-xiang-e-sheng-2025/scripts.md",
+      "sha256": "395cc6dc558b67dc2da706fcca36a48a232954a08dc715783c0f1fa180c53127",
+      "source_git_blob_sha": "11e3d47272c1f24d883d449472953c6402d717f3",
+      "source_git_mode": "100644",
+      "bytes": 2839
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/products/zun-xiang-e-sheng-2025/wiki.md",
+      "sha256": "31c97a76ae715d6c29747e2af057074e6781711a5e7cd2c41d7afbb9845719d9",
+      "source_git_blob_sha": "49f81445692d77cd5c961e1db40b2313a0e868f1",
+      "source_git_mode": "100644",
+      "bytes": 3799
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/requirements.txt",
+      "sha256": "9c6b7203bb45b09f2451044e1ebbc90819fc2f9ef2a851aa9d360488062f1baa",
+      "source_git_blob_sha": "784e812251bb37afe58396bc0500fc7d5c9b1442",
+      "source_git_mode": "100644",
+      "bytes": 132
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/schema.md",
+      "sha256": "41a5c19cf955d1fec5c0d21c249388b41b99685157c78c426f18ed4d57a00e53",
+      "source_git_blob_sha": "469466d9c990f1a77494e5fa71d58c4e3b19b132",
+      "source_git_mode": "100644",
+      "bytes": 3718
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/scripts/extract_doc.py",
+      "sha256": "e8eff52ccd5f576aeec12d49e82784fd82a0b64a6bc0562372c55bc00289fea5",
+      "source_git_blob_sha": "401656a81f64a15166a8feebf326c5a5defd9746",
+      "source_git_mode": "100644",
+      "bytes": 5570
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/scripts/test_skill_v2.py",
+      "sha256": "e31d4285af474afc7a1c979f42d4be490705f270a6df7360834f9742a3c6d2f2",
+      "source_git_blob_sha": "9340762aabd6df6f9434f3d3d4b159ee841544bc",
+      "source_git_mode": "100644",
+      "bytes": 11530
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/scripts/validate_input.py",
+      "sha256": "006e636c77f07929f8fc9ca53edb2d2e43a25bf5a09a915f6c241dbca69eb73e",
+      "source_git_blob_sha": "f55bc509767c159992cd66daf404ff3e8137395a",
+      "source_git_mode": "100644",
+      "bytes": 1661
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/templates/product_wiki.md",
+      "sha256": "f453509514b50a3e36949d115d3cad4fbf23da15ab7f921c825f7c9d53155f48",
+      "source_git_blob_sha": "5251ca05861ec372d6cec058676d5c2ec409cc44",
+      "source_git_mode": "100644",
+      "bytes": 2010
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/templates/script_template.md",
+      "sha256": "87e1d08077aba0ec721334ba83d7ba25aaccb7e3af883c73aa5acecb26c0617e",
+      "source_git_blob_sha": "f624064a6f11078c8973a0cc5922c52fa2062f8c",
+      "source_git_mode": "100644",
+      "bytes": 3698
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/test-report-v2.json",
+      "sha256": "350dbc73fe0f7666c0096dc9dd5c73ccc6c53c05cc7d8b61d431896a9cb822de",
+      "source_git_blob_sha": "16a91cfbb8f668151c68a83c560b0f250e771793",
+      "source_git_mode": "100644",
+      "bytes": 7019
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/test-report.md",
+      "sha256": "49df2b619cf94117d55e212ebc1b860924b1168ec1ae1cb88a6ebb302600b1b4",
+      "source_git_blob_sha": "f1666a3317a7c6f8f6fbd147822d2cbcc7ef718a",
+      "source_git_mode": "100644",
+      "bytes": 44282
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/product-wiki/uninstall.sh",
+      "sha256": "3a300f30a29c26862b6fa0616ceecafb8535167387f8d0b52419db9c2fe2606c",
+      "source_git_blob_sha": "0f895be73ef97f3b679d0979fc78acce40e3d08e",
+      "source_git_mode": "100644",
+      "bytes": 1259
+    }
+  ]
+}

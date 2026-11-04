@@ -1,0 +1,65 @@
+{
+  "id": "NomaDamas/k-skill@1dc4e68a552a01a24e4cc18eb9367a13de8e0422:religious-facility-search/SKILL.md",
+  "repository": "NomaDamas/k-skill",
+  "source_url": "https://github.com/NomaDamas/k-skill/blob/1dc4e68a552a01a24e4cc18eb9367a13de8e0422/religious-facility-search/SKILL.md",
+  "source_path": "religious-facility-search/SKILL.md",
+  "source_commit": "1dc4e68a552a01a24e4cc18eb9367a13de8e0422",
+  "retrieved_at": "2026-11-04T20:04:39.487267+00:00",
+  "source_git_blob_sha": "ae9b29e3fa3504d3c3f8c151f4f61c1a65a209fd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8266,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:academic cv:page2",
+    "skillsmp:pagination-followup:english speaking:page2",
+    "skillsmp:pagination-followup:study plan:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "religious-facility-search",
+  "description": "Use when the user asks 근처 교회 찾기, 성당 위치, 절·사찰 찾기, 종교시설 조회, or church/cathedral/temple lookup by Korean neighborhood, station, or landmark. 공식 Kakao Local API를 k-skill-proxy 경유로 호출해 종교시설을 거리순으로 조회하고 주소·전화·카카오맵 링크를 정리한다. 사용자 API 키가 필요 없는 조회 전용 스킬이다.",
+  "sha256": "55f22f8e0a0e3f604b205681e27c8c8291e34f97d26a8e54868e64754cf05172",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/NomaDamas/k-skill/1dc4e68a552a/religious-facility-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "religious-facility-search/instruction.md",
+      "sha256": "c748014d2f44ceac0759910c64969288714dc1deab29819beaf17fd34503b812",
+      "source_git_blob_sha": "9decd05938754e581e2c0bfd4a8240e98e04daa5",
+      "source_git_mode": "100644",
+      "bytes": 8900
+    },
+    {
+      "source_path": "religious-facility-search/scripts/religious_facility_search.py",
+      "sha256": "d9b3d9dd63486013655d48080f4bd2e2bcfa60e43f984a5f3fd8a31ac404c84c",
+      "source_git_blob_sha": "96d7b7027730426a1bcbfea3e82867e289d7aada",
+      "source_git_mode": "100644",
+      "bytes": 11608
+    },
+    {
+      "source_path": "religious-facility-search/skill.json",
+      "sha256": "82fa8e33f9e4779bc13c8eff8a363d0fbb045c3807bbf8e050e3e531e7d97f91",
+      "source_git_blob_sha": "79cd693e8587466060b874b097fd0de4a91cb28a",
+      "source_git_mode": "100644",
+      "bytes": 1056
+    },
+    {
+      "source_path": "religious-facility-search/tests/test_religious_facility_search.py",
+      "sha256": "2995ad47b54b3f75823b336cf140ecaafe7256ecca73c33e2a02a060493f9d97",
+      "source_git_blob_sha": "6f99a135ab6fcf4af6af9de44da0ed692f6c1105",
+      "source_git_mode": "100644",
+      "bytes": 14422
+    }
+  ]
+}

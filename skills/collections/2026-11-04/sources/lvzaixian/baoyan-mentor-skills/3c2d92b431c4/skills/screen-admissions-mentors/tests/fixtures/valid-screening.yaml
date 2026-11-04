@@ -1,0 +1,113 @@
+schema_version: "1.0"
+run:
+  run_id: synthetic-screening
+target:
+  target_id: synthetic-computing-2027
+  institution: 虚构甲大学（合成）
+  department: 虚构计算学院（合成）
+  application_year: 2027
+  application_level: 推免硕士
+  blind_identity_tokens: [虚构甲大学, 合成项目甲]
+  user_constraints:
+    unacceptable: [长期固定坐班]
+    strong_preferences: [时间可预期]
+    compromises: [沟通频率可协商]
+weights:
+  freedom: 25
+  graduation: 20
+  internship: 20
+  communication: 15
+  guidance: 10
+  resources: 5
+  reputation: 5
+core_dimensions: [freedom, graduation, internship, communication, guidance]
+candidates:
+  - mentor_key: synthetic-m-001
+    display_name: 合成导师甲
+    identity_status: confirmed
+    eligibility_status: confirmed
+    direction_status: confirmed
+    recommendation_layer: UNRATED
+    workflow_state: EVIDENCE_QUEUE
+    contact_readiness: VERIFY_FIRST
+    material_authorization_basis: null
+    unknown_dimensions: [graduation, internship, communication, guidance, resources]
+  - mentor_key: synthetic-m-002
+    display_name: 合成导师乙
+    identity_status: unverified
+    eligibility_status: unverified
+    direction_status: unverified
+    recommendation_layer: UNRATED
+    workflow_state: EVIDENCE_QUEUE
+    contact_readiness: VERIFY_FIRST
+    material_authorization_basis: null
+    unknown_dimensions: [freedom, graduation, internship, communication, guidance, resources, reputation]
+sources:
+  - source_key: SYN-S-001
+    mentor_key: synthetic-m-001
+    channel_id: official-faculty
+    locator: https://faculty.example.invalid/people/synthetic-a
+    retrieved_at: "2026-08-14"
+    identity_status: confirmed
+    application_level: 推免硕士
+    independence_group: official-profile-a
+    official_email:
+      value: mentor.a@faculty.example.invalid
+      status: verified
+  - source_key: SYN-S-002
+    mentor_key: synthetic-m-001
+    channel_id: academic-index
+    locator: https://scholar.example.invalid/synthetic-a
+    retrieved_at: "2026-08-14"
+    identity_status: confirmed
+    application_level: 推免硕士
+    independence_group: synthetic-index-a
+claims:
+  - claim_key: SYN-C-001
+    mentor_key: synthetic-m-001
+    dimension: freedom
+    claim_type: fact
+    value: 合成记录显示安排可以协商。
+    source_keys: [SYN-S-001]
+    confidence: high
+    freshness: current
+    identity_confirmed: true
+    application_level: 推免硕士
+    scope: exact
+    evidence_type: direct
+    score_eligible: true
+    blind_tags: [constraint, freedom]
+  - claim_key: SYN-C-002
+    mentor_key: synthetic-m-001
+    dimension: reputation
+    claim_type: fact
+    value: 合成公开目录列出稳定学术产出。
+    source_keys: [SYN-S-002]
+    confidence: high
+    freshness: current
+    identity_confirmed: true
+    application_level: 推免硕士
+    scope: exact
+    evidence_type: direct
+    score_eligible: true
+    blind_tags: [constraint]
+scores:
+  - mentor_key: synthetic-m-001
+    dimension: freedom
+    score: 5
+    claim_keys: [SYN-C-001]
+  - mentor_key: synthetic-m-001
+    dimension: reputation
+    score: 4
+    claim_keys: [SYN-C-002]
+reported_metrics:
+  synthetic-m-001:
+    known_weighted_score: 29.0
+    known_coverage: 30
+    normalized_score: null
+    unknown_dimensions: [graduation, internship, communication, guidance]
+  synthetic-m-002:
+    known_weighted_score: 0.0
+    known_coverage: 0
+    normalized_score: null
+    unknown_dimensions: [freedom, graduation, internship, communication, guidance]

@@ -1,0 +1,260 @@
+{
+  "id": "Light0305/Light-skills@6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9:skills/light-experiment-coding/SKILL.md",
+  "repository": "Light0305/Light-skills",
+  "source_url": "https://github.com/Light0305/Light-skills/blob/6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9/skills/light-experiment-coding/SKILL.md",
+  "source_path": "skills/light-experiment-coding/SKILL.md",
+  "source_commit": "6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9",
+  "retrieved_at": "2026-11-04T20:02:41.312710+00:00",
+  "source_git_blob_sha": "c3eb7ce04ec9b647e104c620c02eec9bcfe1b391",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 855,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:推免:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "light-experiment-coding",
+  "description": "Light 科研主线 stage 6：把冻结的 question/estimand、experiment matrix、pre-registration 与 data lineage 落成最小可运行、测试先行、无泄漏、可复现且能交给 result-analysis 的实验代码。用于实现或复现训练/预处理/评测， 设计 gold/property/metamorphic 测试，控制 Python/NumPy/框架/CUDA/DataLoader 随机性，审查 train/test 或 CV fit 穿越，记录 config/code/environment/input hashes、stdout/stderr、raw metrics、patient/entity predictions 与 failure artifacts，以及运行 stage-6 checkpoint。数据泄漏或不可复现是 critical；静态扫描和同 seed 两次一致都不证明跨硬件 绝对复现。",
+  "sha256": "2cdad9b18f3cab1e3fa9621cc90640df74e2023a285e8355f350ce1496f7dc40",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Light0305/Light-skills/6b44f57d1274/skills/light-experiment-coding/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/.github/workflows/ci.yml",
+      "sha256": "17f791971d14c7eea089a7a228b7eabe1a960f4cc8e3e48cfe776ac9721d1db1",
+      "source_git_blob_sha": "b72a17edd8096f84165ed54dae100d714c4e752b",
+      "source_git_mode": "100644",
+      "bytes": 1025
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/.pre-commit-config.yaml",
+      "sha256": "34b199ebbdbce00aa1d6dd6ed5166e69aae4338e3ebac833db0a1548031e180b",
+      "source_git_blob_sha": "423ad104d19b756c319170b2202a255bf9694bc5",
+      "source_git_mode": "100644",
+      "bytes": 1452
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/CODE_REVIEW_CHECKLIST.md",
+      "sha256": "7e06d80d2ba7e9193308f05b6707ba4135942d4c466685fe32078a0b940f25ee",
+      "source_git_blob_sha": "33c1a4a203ed3d34bef354f43e73d1bd38d9aa69",
+      "source_git_mode": "100644",
+      "bytes": 3377
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/README.md",
+      "sha256": "49466898f7b52aa2df76f0743a8fc8d21dcb35ff673d485de7ed7a151e1e1265",
+      "source_git_blob_sha": "056bac09cd1e1693bc438c04a93d948aa891229c",
+      "source_git_mode": "100644",
+      "bytes": 3883
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/configs/experiment.example.json",
+      "sha256": "cf61f0bdd4af35a65908141b62d6be966600329d64a01d68c698a6af8f49cabf",
+      "source_git_blob_sha": "35c402242d8a6b350e122397f7e7e845cbdd2e55",
+      "source_git_mode": "100644",
+      "bytes": 765
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/configs/experiment.schema.json",
+      "sha256": "38fb935481a9203651d8a4a5cfebcfec12e63dfe0eea42c63d94822f059ffec9",
+      "source_git_blob_sha": "f2872a8105f1e43fd5d32132f33719db794e75b1",
+      "source_git_mode": "100644",
+      "bytes": 2242
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/pyproject.toml",
+      "sha256": "7a98030580891b0ffe9856f06d92fdade9823f7fbd1fa47c3800d47881abf589",
+      "source_git_blob_sha": "9d45f34ece95e0df78006c044413987e5e8926c3",
+      "source_git_mode": "100644",
+      "bytes": 2313
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/scripts/boundary_trace.py",
+      "sha256": "af8f4e0a3cc885076a0d98afbc4def0429ab6cb97c0fe605806acd95a08b660f",
+      "source_git_blob_sha": "b6fd809ecfd5306bc27c323b2544ce556fa5cc3c",
+      "source_git_mode": "100644",
+      "bytes": 3001
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/scripts/debug_instrument.sh",
+      "sha256": "1c2545eed588b815ab76fd8ed449d5ca7e16b00cb3e368848efe4cb66ec3d0a8",
+      "source_git_blob_sha": "067c128107815626264ee75041ab0ed4048a7a73",
+      "source_git_mode": "100644",
+      "bytes": 1591
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/src/example/__init__.py",
+      "sha256": "f65a3a33bec4d45d379c0b94cfd54c54792201a350a7d8f2ec96ddd0e1912c87",
+      "source_git_blob_sha": "89e39791e744f34aea21dd664c45e4a5bf733cfe",
+      "source_git_mode": "100644",
+      "bytes": 87
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/src/example/experiment_contracts.py",
+      "sha256": "8b6056f5bb8cb47929d37e7ff1e3cf1e927ad0d445d20fa082400211d1c468a9",
+      "source_git_blob_sha": "b85bad31dd55c9cada9245c7759ff1cebe6c38d8",
+      "source_git_mode": "100644",
+      "bytes": 2721
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/src/example/reproducibility.py",
+      "sha256": "bf00803940128c53d9d0b0a43a4b5feacbaa804fba789e8636249d02126ed3a7",
+      "source_git_blob_sha": "a7609ba6016851038d5264364fdba19bf48aac36",
+      "source_git_mode": "100644",
+      "bytes": 6099
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/src/example/stats.py",
+      "sha256": "38e02fc6caf5182c7d27d2469647f1aeb257a69079b7d74a373fb8fa911fd7e1",
+      "source_git_blob_sha": "0fae992c29bc46f819996c80d4e03e366ab7b7ef",
+      "source_git_mode": "100644",
+      "bytes": 648
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/tests/conftest.py",
+      "sha256": "ad659c0b461aaae9cb7a6b963e94287eb31bc08ad4a2b4b908eda63cf818eab9",
+      "source_git_blob_sha": "7983f523e32350987fd5e0d888b1591478954104",
+      "source_git_mode": "100644",
+      "bytes": 632
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/tests/test_experiment_contracts.py",
+      "sha256": "8d60b89318db1e86eed4866ea5cc1a88f8a8585a23567902997e39904a9ecc0e",
+      "source_git_blob_sha": "9b788f761b557a7135f8e0752a1859348b4d820b",
+      "source_git_mode": "100644",
+      "bytes": 2456
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/tests/test_reproducibility.py",
+      "sha256": "94a363370fa108b22fc3ce21471339efff410da74c378bb92fe27c9ea71d4591",
+      "source_git_blob_sha": "207ee31f00e18f0b8e847eefae026e89b316f663",
+      "source_git_mode": "100644",
+      "bytes": 2571
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/tests/test_stats.py",
+      "sha256": "a17194b76bc1d8f995d4b7dd4b1211fa54793f66029afa25001d2ab890a24061",
+      "source_git_blob_sha": "a626af761d921dba3e4f1e5817fb52ed615ff684",
+      "source_git_mode": "100644",
+      "bytes": 532
+    },
+    {
+      "source_path": "skills/light-experiment-coding/assets/project-scaffold/uv.lock",
+      "sha256": "4818bb3b6195cfffdf52d92e8a79df32ae0a4d4e034a2162669dfc70f6b82c4e",
+      "source_git_blob_sha": "325c1b7b05fb0e733b9a6f9fb725e68ad1434a9f",
+      "source_git_mode": "100644",
+      "bytes": 160620
+    },
+    {
+      "source_path": "skills/light-experiment-coding/examples/repro_spec.example.json",
+      "sha256": "f60b72107ade073ca75a45b8918acd6c5c9b1261ad3988beae51faafbb0038c7",
+      "source_git_blob_sha": "67ebec893413883f3a43898a5b0d53e660a32c1b",
+      "source_git_mode": "100644",
+      "bytes": 1852
+    },
+    {
+      "source_path": "skills/light-experiment-coding/references/code_examples.md",
+      "sha256": "af5b0aa7017daa85fce01e9568b1316d940cae8abbfb1b1dc96a600001365e08",
+      "source_git_blob_sha": "b4d8e6b273898f4baa0f10138822181c5c5d062e",
+      "source_git_mode": "100644",
+      "bytes": 3166
+    },
+    {
+      "source_path": "skills/light-experiment-coding/references/debug_protocol.md",
+      "sha256": "76e8014603a4d9d130119e24a631f0d8e29f0070a9899c0bbb770a334b4690b4",
+      "source_git_blob_sha": "3ea0ea49d5b303b076dd06eb7880864e01d4945f",
+      "source_git_mode": "100644",
+      "bytes": 5852
+    },
+    {
+      "source_path": "skills/light-experiment-coding/references/experiment-coding-resource-map.md",
+      "sha256": "cb1ae67ac9fc8f8e886d2b71f940b74d3f5eae8d61da1a1074cc0220ce1808bd",
+      "source_git_blob_sha": "bb0a5d4e09b447a464364da60e0379d522364275",
+      "source_git_mode": "100644",
+      "bytes": 7704
+    },
+    {
+      "source_path": "skills/light-experiment-coding/references/tdd_redflags.md",
+      "sha256": "6b205c7b5613c2409ca0ecf642c39c50033f10711bdad3e03598e0fb2240c149",
+      "source_git_blob_sha": "29311140d65ad7d5ee8f60c9341086a300e0fb8a",
+      "source_git_mode": "100644",
+      "bytes": 4642
+    },
+    {
+      "source_path": "skills/light-experiment-coding/references/tools.md",
+      "sha256": "e229d8ad9e59295f6e2c97df6e6df6214b44f1d49e40daf55034393d9b0edc37",
+      "source_git_blob_sha": "e61050fdd75bfd768f117acd379dc98cae3996f8",
+      "source_git_mode": "100644",
+      "bytes": 3489
+    },
+    {
+      "source_path": "skills/light-experiment-coding/scripts/experiment_execution_contract.py",
+      "sha256": "5f1e0748bc0bb840261bc130e009da5dbe4172b1cc04c0bb08ddd3248a583ae4",
+      "source_git_blob_sha": "05b0cd41122652047bacafbd5be2b295f0d33aa9",
+      "source_git_mode": "100644",
+      "bytes": 57024
+    },
+    {
+      "source_path": "skills/light-experiment-coding/scripts/repro_gate.py",
+      "sha256": "603baf6799705d2064387840bd03776d82a4e9693fee88ef3c52b22be3122b9f",
+      "source_git_blob_sha": "0634ea65a8a1204f1613e1ae95081fae720d7f06",
+      "source_git_mode": "100644",
+      "bytes": 27478
+    },
+    {
+      "source_path": "skills/light-experiment-coding/scripts/review_gate.py",
+      "sha256": "b10dc47012d1f73229d0105dd88e3c2d4ae3aebd1292a29c7615266fa9a77b48",
+      "source_git_blob_sha": "aeb077a6986f58a4a2a9a6990e6ed503a48ef5a4",
+      "source_git_mode": "100644",
+      "bytes": 19963
+    },
+    {
+      "source_path": "skills/light-experiment-coding/scripts/run_artifact_check.py",
+      "sha256": "cbc68a35eb704bfec048dcf512abafc6fd41bc94b8aaaa293379e5eac8c54825",
+      "source_git_blob_sha": "12917b64980d0e1003c518ca92f6938b5022bcc3",
+      "source_git_mode": "100644",
+      "bytes": 25182
+    },
+    {
+      "source_path": "skills/light-experiment-coding/scripts/seed_audit.py",
+      "sha256": "d90c30131df37d47155a8b8f718a3b23c0dc18d0347dd6378c980b77e423b250",
+      "source_git_blob_sha": "807b27c8fd571d4175519981a13b5e96b3bb7a61",
+      "source_git_mode": "100644",
+      "bytes": 20468
+    },
+    {
+      "source_path": "skills/light-experiment-coding/templates/experiment-execution-contract.example.json",
+      "sha256": "bde760a20b1358b584a2258b52e711f77deb3fe03a353ad9a3a648ac921d638e",
+      "source_git_blob_sha": "32b0f91982f43b3aaac67c1b2fdab2b1f3f337b6",
+      "source_git_mode": "100644",
+      "bytes": 2284
+    },
+    {
+      "source_path": "skills/light-experiment-coding/templates/run_manifest.md",
+      "sha256": "27f424598752c364bab8303f23cfbdf644db16c78dfdd8452b845fb43cbe3178",
+      "source_git_blob_sha": "d7c01accb861c724c289281d05e886d029ef2d74",
+      "source_git_mode": "100644",
+      "bytes": 2718
+    },
+    {
+      "source_path": "skills/light-experiment-coding/templates/run_manifest.template.json",
+      "sha256": "452ba177af6cfc5441f0c20cde9e5826656ea2814c45fdb61af97429b62b18be",
+      "source_git_blob_sha": "a8de255f173b577b96e45c2ab2cc48eb3f163878",
+      "source_git_mode": "100644",
+      "bytes": 2063
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "zhizhuodemao/ai-reverse-toolkit@02799de7420ea78c57bf7af8cc0f2d38fef017bd:skills/env-patch/SKILL.md",
+  "repository": "zhizhuodemao/ai-reverse-toolkit",
+  "source_url": "https://github.com/zhizhuodemao/ai-reverse-toolkit/blob/02799de7420ea78c57bf7af8cc0f2d38fef017bd/skills/env-patch/SKILL.md",
+  "source_path": "skills/env-patch/SKILL.md",
+  "source_commit": "02799de7420ea78c57bf7af8cc0f2d38fef017bd",
+  "retrieved_at": "2026-11-04T20:39:18.556386+00:00",
+  "source_git_blob_sha": "cfc707ca56007961e55a65c17310b54757ef074d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 472,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:模拟面试:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "env-patch",
+  "description": "在 Node.js 中运行浏览器加密 JS（补环境）。env_core.js 提供函数伪装/原型链/Proxy 引擎，Claude 按诊断报告在 run.js 中按需编写存根。 TRIGGER when: 用户说\"补环境\"、\"提取模块\"、\"Node里跑\"、\"webpack模块提取\"、\"环境模拟\"、\"把JS搞到Node跑\"，或找到加密入口后需要脱离浏览器独立运行。 DO NOT TRIGGER when: 只是在浏览器调试、做 AST 解混淆、或写普通 Node.js 代码。",
+  "sha256": "d98bf5f1f0f5c7f2cc443fb243d9f5a9a85a9be651909480f18734997107168d",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zhizhuodemao/ai-reverse-toolkit/02799de7420e/skills/env-patch/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/env-patch/references/anti-debug.md",
+      "sha256": "45a25b8cd45e6159f2b01073de21786ca632c0ef64654a01c3b0925d102abd0b",
+      "source_git_blob_sha": "59efb479c0fc1ddaa12ec91bfb9ca1752c7ed83d",
+      "source_git_mode": "100644",
+      "bytes": 6410
+    },
+    {
+      "source_path": "skills/env-patch/references/browser-stubs.md",
+      "sha256": "cf7f61a36ca08e2a9dadad7d9d0a632c5b65cd83fd1e87493f3d8f7f171473ea",
+      "source_git_blob_sha": "85f52494958edd3c82efc20ed9398e4b0e80b0c6",
+      "source_git_mode": "100644",
+      "bytes": 21920
+    },
+    {
+      "source_path": "skills/env-patch/references/dynamic-loading.md",
+      "sha256": "62b9d619068e665350e375bd3ee6a9e4b29a32c67f4919bdcba2d784f35ab2d3",
+      "source_git_blob_sha": "aa43e551dcc1592d08fa3e476323308ec3f2638b",
+      "source_git_mode": "100644",
+      "bytes": 2715
+    },
+    {
+      "source_path": "skills/env-patch/references/limitations.md",
+      "sha256": "e977faff8cb546d623da2c4de7d9114d7bb9c2a00aae02d71ff23673b9bed4f7",
+      "source_git_blob_sha": "088505a0517c9ac75aba0e5bd91cbbb10a008084",
+      "source_git_mode": "100644",
+      "bytes": 3085
+    },
+    {
+      "source_path": "skills/env-patch/references/multi-file.md",
+      "sha256": "c91825eeb83598dc1e173cc64ff74419ddfb7d48b0a3b7eee870b47c44d4eea7",
+      "source_git_blob_sha": "c8e095c570c872ee8f944490f3385972e669d6d9",
+      "source_git_mode": "100644",
+      "bytes": 2653
+    },
+    {
+      "source_path": "skills/env-patch/references/node-detection.md",
+      "sha256": "7516df0864ff4a55f23ba4767cb11831da3b342c9036f9903565232e165b33f8",
+      "source_git_blob_sha": "e15c952ab4da3cb41ba6546d965b674a4f482e92",
+      "source_git_mode": "100644",
+      "bytes": 3380
+    },
+    {
+      "source_path": "skills/env-patch/references/storage-tracing.md",
+      "sha256": "647aabb982057c2e68bc61b46c84a78f8345c97a88fa09f17f072efe85f41db4",
+      "source_git_blob_sha": "234de1c2cf6aa673f0970611fdd2eaf77e64010b",
+      "source_git_mode": "100644",
+      "bytes": 3075
+    },
+    {
+      "source_path": "skills/env-patch/references/webpack.md",
+      "sha256": "651bff5b43dc78825ced21c0752f471e8a47b38a55688c7333171eab1f951ee3",
+      "source_git_blob_sha": "e664776f987ffe1e1a1cb5a24560440a02bb2a6a",
+      "source_git_mode": "100644",
+      "bytes": 2156
+    },
+    {
+      "source_path": "skills/env-patch/scripts/env_core.js",
+      "sha256": "bc182c1b55d15fa2a59b7a4ebc860f906e10fbb7367d08380997224e9e39c05b",
+      "source_git_blob_sha": "5ca989f60d0ab46bb9e8f5ae5306428d329e4f57",
+      "source_git_mode": "100644",
+      "bytes": 19664
+    },
+    {
+      "source_path": "skills/env-patch/scripts/webpack_runtime.js",
+      "sha256": "dd9ae26fe1e66caa235e5b6419d5ac4f0b284d24e4e61fdb3faf8fd1d29aa7c1",
+      "source_git_blob_sha": "a071d0c037c15f1b10c877e7b2dd90728fb6a97c",
+      "source_git_mode": "100644",
+      "bytes": 4382
+    }
+  ]
+}

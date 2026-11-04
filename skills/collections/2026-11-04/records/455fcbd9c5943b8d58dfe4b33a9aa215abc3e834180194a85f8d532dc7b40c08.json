@@ -1,0 +1,61 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/remove-metadata-from-pdf/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/remove-metadata-from-pdf/SKILL.md",
+  "source_path": "data/remove-metadata-from-pdf/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T21:40:18.209383+00:00",
+  "source_git_blob_sha": "7b639d08f15f413895141d00918b7cf4b68a234b",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/remove-metadata-from-pdf/examples/request.json",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "remove-metadata-from-pdf",
+  "description": "Remove metadata from one or multiple PDFs by uploading them to the Solutions API, polling until completion, then returning download URL(s) for the cleaned PDF(s) (or a ZIP if multiple).",
+  "sha256": "c396b1dafc958569cc0a48f8381242f729bc43aaab20dc42e2cd66dbe22f0b5c",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/remove-metadata-from-pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/remove-metadata-from-pdf/README.md",
+      "sha256": "17bcbf2ef020f89e8e54baf3271b53e969fd1ec107e41d78af7e39b6c50afaf8",
+      "source_git_blob_sha": "5c649d0a29e6ac1ae354f1393ec29dddf94fe13c",
+      "source_git_mode": "100755",
+      "bytes": 833
+    },
+    {
+      "source_path": "data/remove-metadata-from-pdf/requirements.txt",
+      "sha256": "4c5456882e017966e3809763ca5610cb59dfc925f55ad65fd4ff84e1a9fa9f63",
+      "source_git_blob_sha": "6f89372d227fe89810339cb0e477b456a6c61c7d",
+      "source_git_mode": "100755",
+      "bytes": 16
+    },
+    {
+      "source_path": "data/remove-metadata-from-pdf/scripts/remove-metadata-from-pdf.py",
+      "sha256": "665ecbc9f3a8ce97b45430b4dcc62ba37329e906333df2f9152deeee8036b5e9",
+      "source_git_blob_sha": "4a590718075502e36c9b297cea5a50f7d56f9d0b",
+      "source_git_mode": "100755",
+      "bytes": 9572
+    }
+  ]
+}

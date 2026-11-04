@@ -1,0 +1,138 @@
+{
+  "charts": [
+    {
+      "id": "chart_1",
+      "reason": "单指标 × 类别，柱状最直观",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 420\" font-family=\"Segoe UI,Microsoft YaHei,sans-serif\"><text x=\"64\" y=\"24\" font-size=\"15\" font-weight=\"600\" fill=\"#222222\">分类柱状图</text><line x1=\"64\" y1=\"364\" x2=\"656\" y2=\"364\" stroke=\"#444444\" stroke-width=\"1.2\"/><line x1=\"64\" y1=\"48\" x2=\"64\" y2=\"364\" stroke=\"#444444\" stroke-width=\"1.2\"/><line x1=\"64\" y1=\"364\" x2=\"656\" y2=\"364\" stroke=\"#d9d9d9\"/><text x=\"58\" y=\"367\" font-size=\"10\" fill=\"#222222\" text-anchor=\"end\">0</text><line x1=\"64\" y1=\"285\" x2=\"656\" y2=\"285\" stroke=\"#d9d9d9\"/><text x=\"58\" y=\"288\" font-size=\"10\" fill=\"#222222\" text-anchor=\"end\">50</text><line x1=\"64\" y1=\"206\" x2=\"656\" y2=\"206\" stroke=\"#d9d9d9\"/><text x=\"58\" y=\"209\" font-size=\"10\" fill=\"#222222\" text-anchor=\"end\">100</text><line x1=\"64\" y1=\"127\" x2=\"656\" y2=\"127\" stroke=\"#d9d9d9\"/><text x=\"58\" y=\"130\" font-size=\"10\" fill=\"#222222\" text-anchor=\"end\">150</text><line x1=\"64\" y1=\"48\" x2=\"656\" y2=\"48\" stroke=\"#d9d9d9\"/><text x=\"58\" y=\"51\" font-size=\"10\" fill=\"#222222\" text-anchor=\"end\">200</text><rect x=\"78.8\" y=\"348.2\" width=\"63.5\" height=\"15.8\" fill=\"#E69F00\"><title>1月: 活跃用户万=10</title></rect><rect x=\"177.5\" y=\"345.0\" width=\"63.5\" height=\"19.0\" fill=\"#E69F00\"><title>2月: 活跃用户万=12</title></rect><rect x=\"276.1\" y=\"346.6\" width=\"63.5\" height=\"17.4\" fill=\"#E69F00\"><title>3月: 活跃用户万=11</title></rect><rect x=\"374.8\" y=\"349.8\" width=\"63.5\" height=\"14.2\" fill=\"#E69F00\"><title>4月: 活跃用户万=9</title></rect><rect x=\"473.5\" y=\"343.5\" width=\"63.5\" height=\"20.5\" fill=\"#E69F00\"><title>5月: 活跃用户万=13</title></rect><rect x=\"572.1\" y=\"48.0\" width=\"63.5\" height=\"316.0\" fill=\"#E69F00\"><title>6月: 活跃用户万=200</title></rect><text x=\"113.3\" y=\"380\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">1月</text><text x=\"212.0\" y=\"380\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">2月</text><text x=\"310.7\" y=\"380\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">3月</text><text x=\"409.3\" y=\"380\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">4月</text><text x=\"508.0\" y=\"380\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">5月</text><text x=\"606.7\" y=\"380\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">6月</text></svg>",
+      "title": "分类柱状图",
+      "type": "bar"
+    },
+    {
+      "id": "chart_2",
+      "reason": "类别少且非负，适合看占比",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 420\" font-family=\"Segoe UI,Microsoft YaHei,sans-serif\"><text x=\"64\" y=\"24\" font-size=\"15\" font-weight=\"600\" fill=\"#222222\">占比饼图</text><path d=\"M340.0 220.0 A130.0 130.0 0 0 1 371.7 93.9 L340.0 90.0 Z\" fill=\"#E69F00\"><title>1月: 10 (3.9%)</title></path><text x=\"357.9\" y=\"75.1\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">1月 4%</text><path d=\"M340.0 220.0 A130.0 130.0 0 0 1 407.1 108.6 L371.7 93.9 Z\" fill=\"#56B4E9\"><title>2月: 12 (4.7%)</title></path><text x=\"396.1\" y=\"85.2\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">2月 5%</text><path d=\"M340.0 220.0 A130.0 130.0 0 0 1 434.4 130.7 L407.1 108.6 Z\" fill=\"#009E73\"><title>3月: 11 (4.3%)</title></path><text x=\"431.5\" y=\"106.3\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">3月 4%</text><path d=\"M340.0 220.0 A130.0 130.0 0 0 1 451.8 153.6 L434.4 130.7 Z\" fill=\"#F0E442\"><title>4月: 9 (3.5%)</title></path><text x=\"456.5\" y=\"132.0\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">4月 4%</text><path d=\"M340.0 220.0 A130.0 130.0 0 0 1 467.0 192.2 L451.8 153.6 Z\" fill=\"#0072B2\"><title>5月: 13 (5.1%)</title></path><text x=\"475.8\" y=\"166.4\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">5月 5%</text><path d=\"M340.0 220.0 A130.0 130.0 0 1 1 340.0 90.0 L467.0 192.2 Z\" fill=\"#D55E00\"><title>6月: 200 (78.4%)</title></path><text x=\"248.5\" y=\"333.7\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">6月 78%</text></svg>",
+      "title": "占比饼图",
+      "type": "pie"
+    },
+    {
+      "id": "chart_3",
+      "reason": "饼图变体，中心可放总量",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 420\" font-family=\"Segoe UI,Microsoft YaHei,sans-serif\"><text x=\"64\" y=\"24\" font-size=\"15\" font-weight=\"600\" fill=\"#222222\">占比环图</text><path d=\"M340.0 90.0 A130.0 130.0 0 0 1 371.7 93.9 L357.4 150.7 A71.5 71.5 0 0 0 340.0 148.5 Z\" fill=\"#E69F00\"><title>1月: 10 (3.9%)</title></path><text x=\"357.9\" y=\"75.1\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">1月 4%</text><path d=\"M371.7 93.9 A130.0 130.0 0 0 1 407.1 108.6 L376.9 158.8 A71.5 71.5 0 0 0 357.4 150.7 Z\" fill=\"#56B4E9\"><title>2月: 12 (4.7%)</title></path><text x=\"396.1\" y=\"85.2\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">2月 5%</text><path d=\"M407.1 108.6 A130.0 130.0 0 0 1 434.4 130.7 L391.9 170.9 A71.5 71.5 0 0 0 376.9 158.8 Z\" fill=\"#009E73\"><title>3月: 11 (4.3%)</title></path><text x=\"431.5\" y=\"106.3\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">3月 4%</text><path d=\"M434.4 130.7 A130.0 130.0 0 0 1 451.8 153.6 L401.5 183.5 A71.5 71.5 0 0 0 391.9 170.9 Z\" fill=\"#F0E442\"><title>4月: 9 (3.5%)</title></path><text x=\"456.5\" y=\"132.0\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">4月 4%</text><path d=\"M451.8 153.6 A130.0 130.0 0 0 1 467.0 192.2 L409.8 204.7 A71.5 71.5 0 0 0 401.5 183.5 Z\" fill=\"#0072B2\"><title>5月: 13 (5.1%)</title></path><text x=\"475.8\" y=\"166.4\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">5月 5%</text><path d=\"M467.0 192.2 A130.0 130.0 0 1 1 340.0 90.0 L340.0 148.5 A71.5 71.5 0 1 0 409.8 204.7 Z\" fill=\"#D55E00\"><title>6月: 200 (78.4%)</title></path><text x=\"248.5\" y=\"333.7\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\">6月 78%</text></svg>",
+      "title": "占比环图",
+      "type": "donut"
+    }
+  ],
+  "data_matrix": {
+    "columns": [
+      "月份",
+      "活跃用户万"
+    ],
+    "rows": [
+      [
+        "1月",
+        "10"
+      ],
+      [
+        "2月",
+        "12"
+      ],
+      [
+        "3月",
+        "11"
+      ],
+      [
+        "4月",
+        "9"
+      ],
+      [
+        "5月",
+        "13"
+      ],
+      [
+        "6月",
+        "200"
+      ]
+    ]
+  },
+  "ir_summary": {
+    "col_count": 2,
+    "encoding": "utf-8-sig",
+    "path": "C:\\Users\\adam\\skillhub\\aladin-chart-forge\\demo\\demo_kpi.csv",
+    "row_count": 6,
+    "type": "csv"
+  },
+  "meta": {
+    "deterministic": true
+  },
+  "profile": [
+    {
+      "distinct": 6,
+      "dtype": "str",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "name": "月份",
+      "outliers": [],
+      "top": [
+        [
+          "1月",
+          1
+        ],
+        [
+          "2月",
+          1
+        ],
+        [
+          "3月",
+          1
+        ]
+      ]
+    },
+    {
+      "count": 6,
+      "dtype": "num",
+      "max": 200.0,
+      "mean": 42.5,
+      "min": 9.0,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "name": "活跃用户万",
+      "outliers": [
+        200.0
+      ],
+      "std": 77.17188607258475
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": 1,
+      "reason": "单指标 × 类别，柱状最直观",
+      "title": "分类柱状图",
+      "type": "bar"
+    },
+    {
+      "priority": 2,
+      "reason": "类别少且非负，适合看占比",
+      "title": "占比饼图",
+      "type": "pie"
+    },
+    {
+      "priority": 3,
+      "reason": "饼图变体，中心可放总量",
+      "title": "占比环图",
+      "type": "donut"
+    }
+  ],
+  "schema": "aladin.chart/v1",
+  "score": {
+    "grade": "A",
+    "issues": [
+      {
+        "level": "P1",
+        "msg": "检测到 1 个疑似异常值（IQR 1.5 倍）"
+      }
+    ],
+    "missing_rate": 0.0,
+    "value": 98
+  },
+  "shape": "category+measures"
+}

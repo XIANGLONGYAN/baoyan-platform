@@ -4,19 +4,60 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/SKILL.md",
   "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:53:31.114881+00:00",
+  "retrieved_at": "2026-11-04T21:04:56.814956+00:00",
   "source_git_blob_sha": "be9816acb54340486148dd98b02cd3cf0ec70f93",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/skills-md/references/runtime-invocation.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/measurement-protocol.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/auditor-runbook.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/scoring-semantics.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/nurture/email-sequence-designer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:53:31.114881+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "email-quality-auditor",
-  "description": "Use when the user asks to \"audit an email program\" or \"is this campaign safe to",
+  "description": "Use when the user asks to \"audit an email program\" or \"is this campaign safe to send\"; runs a typed 20-item SEND profile with authentication, consent, opt-out, and claim veto checks on own evidence. Not for building deliverability setup — use deliverability-qa; not for designing lifecycle flows — use email-sequence-designer. 邮件质量审计/EQS评分/发送前放行",
   "sha256": "27922319459feaa1411351b0771fce9eb8e9731f4c5fadf973c20a0924796b8d",
   "candidate_categories": [
     "profile",
@@ -30,9 +71,94 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/description_ar.txt",
+      "sha256": "10fb2c99605ad03eeeee532dc263bf3b82e6dedced6a8dedd52e67a86deade8f",
+      "source_git_blob_sha": "9f24e78ae2815be501ea98ffedd83b897b33f760",
+      "source_git_mode": "100644",
+      "bytes": 649
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/description_cn.txt",
+      "sha256": "9cc8fb0583d8664427b1a8e8afe39bbf3fdf5917f6fb611fcc5ab9725dc7fdd1",
+      "source_git_blob_sha": "263622716cd4849f7145acecfce396ddca109de9",
+      "source_git_mode": "100644",
+      "bytes": 406
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/description_de.txt",
+      "sha256": "ab7801ba08dec0ac5c88f72cde517486920bc05a0a9776fea6f27b5c976babf5",
+      "source_git_blob_sha": "829f69caf318989a12825210e1c9600fe0f55a4e",
+      "source_git_mode": "100644",
+      "bytes": 508
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/description_en.txt",
+      "sha256": "35d86edb38c9a6fd2a2395a1ad3c1b6520ef7c2ccb98043f20e112494b53ce95",
+      "source_git_blob_sha": "c9c40995015e7a91aa3a9fcd1f92951d288cbc84",
+      "source_git_mode": "100644",
+      "bytes": 376
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/description_es.txt",
+      "sha256": "7d3fc4af2c7899c1e723b947fe97e1f495e8e51a0621bad2228388c42a07f403",
+      "source_git_blob_sha": "dc22692d862a00f61e57ee1b9583689851c56a50",
+      "source_git_mode": "100644",
+      "bytes": 489
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/description_fr.txt",
+      "sha256": "d8baf46f869642977fabc9545ee0ee96de0c923492c10b791d93ea1b1f88eb95",
+      "source_git_blob_sha": "acb0d8d70d1cdef327df7eadbaa3ac7548474746",
+      "source_git_mode": "100644",
+      "bytes": 514
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/description_it.txt",
+      "sha256": "c53f8a6325eaf0732cf6306fa66c17647ce206e20b2d0a7d03d6d5058505d0f0",
+      "source_git_blob_sha": "b38b4aa4724067d2705079a692d396d04df1dfef",
+      "source_git_mode": "100644",
+      "bytes": 470
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/description_ja.txt",
+      "sha256": "57d108071073e5fa0bc959e2ca6c58d213d795c0afc742f8ea7455df2ffb1e06",
+      "source_git_blob_sha": "d39bed6c37c6051ff508dac45e4f0cea74f32872",
+      "source_git_mode": "100644",
+      "bytes": 694
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/description_ko.txt",
+      "sha256": "8715a5aa11b7f78eeadc6344889dc3c1c98a945e4be3abb641618b41b5607756",
+      "source_git_blob_sha": "f4fbcd33236b0f86ef404379d4920d8780c1491d",
+      "source_git_mode": "100644",
+      "bytes": 536
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/description_ru.txt",
+      "sha256": "452b086c1cb22fea22028ee41acb5f97a9d99289475498449621005b63c35a1b",
+      "source_git_blob_sha": "156d3e590152309d492b3d28207f30b6595029a6",
+      "source_git_mode": "100644",
+      "bytes": 787
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/description_tw.txt",
+      "sha256": "5e7cfdd8ce2024c81a63340d382cd918fc7c969645493c40fa54b90c35610cef",
+      "source_git_blob_sha": "068cae05b0616d43201db0b02ccaa8abea4f2d24",
+      "source_git_mode": "100644",
+      "bytes": 409
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-quality-auditor/stats.json",
+      "sha256": "c97308ab5091409d9432b63b0cd21def23e981a5eb410d8fa44eb9074fb4a560",
+      "source_git_blob_sha": "f73bf481d3759c558521f75be3f61f1d553e7ce7",
+      "source_git_mode": "100644",
+      "bytes": 70
+    }
+  ]
 }

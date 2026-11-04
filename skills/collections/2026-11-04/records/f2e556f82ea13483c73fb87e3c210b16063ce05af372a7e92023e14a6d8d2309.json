@@ -4,27 +4,47 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/experts/proposal-strategist/skills/minimax-docx/SKILL.md",
   "source_path": "experts/proposal-strategist/skills/minimax-docx/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T16:39:45.873298+00:00",
+  "retrieved_at": "2026-11-04T18:59:58.122322+00:00",
   "source_git_blob_sha": "48e62e344987d2dd4b43864ab5bffbec4060ed96",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page9",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
+    "github-code:initial:mentor:保研:page1",
+    "github-code:initial:保研:public-only",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:幻灯片:page2",
+    "skillsmp:pagination-followup:模拟面试:page2",
+    "skillsmp:pagination-followup:申请管理:page2",
+    "skillsmp:pagination-followup:自我介绍:page2"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "experts/proposal-strategist/skills/minimax-docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/AestheticRecipeSamples_Batch4.cs",
-      "reason": "source_curl_exit_28"
-    },
-    {
-      "path": "experts/proposal-strategist/skills/minimax-docx/scripts/setup.sh",
-      "reason": "source_curl_exit_28"
+      "retrieved_at": "2026-11-04T16:39:45.873298+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "minimax-docx",
   "description": "Professional DOCX document creation, editing, and formatting using OpenXML SDK (.NET). Three pipelines: (A) create new documents from scratch, (B) fill/edit content in existing documents, (C) apply template formatting with XSD validation gate-check. MUST use this skill whenever the user wants to produce, modify, or format a Word document — including when they say \"write a report\", \"draft a proposal\", \"make a contract\", \"fill in this form\", \"reformat to match this template\", or any task whose final output is a .docx file. Even if the user doesn't mention \"docx\" explicitly, if the task implies a printable/formal document, use this skill.",
   "sha256": "ca1bfe874dd38ddb4f06485c8b0f495dd61ef5b6fb84803671ed4c927a8e36fc",
@@ -398,6 +418,13 @@
       "bytes": 45319
     },
     {
+      "source_path": "experts/proposal-strategist/skills/minimax-docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/AestheticRecipeSamples_Batch4.cs",
+      "sha256": "6c0c370a2dc5b06e6ceb4f09333d15f043bb4314673740bd150d2d34fb13454f",
+      "source_git_blob_sha": "636814819da6ce2276ed4b6967fb45e58bb258dc",
+      "source_git_mode": "100644",
+      "bytes": 48195
+    },
+    {
       "source_path": "experts/proposal-strategist/skills/minimax-docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/CharacterFormattingSamples.cs",
       "sha256": "95458b9de60a381e14461a6224aa2d660266de4344800870bbc1530511818075",
       "source_git_blob_sha": "1d4fdc95dd29188d82122b822695fac3ebfceaef",
@@ -543,9 +570,13 @@
       "source_git_blob_sha": "86ac12a5f9d8b752033e4f6010972655be557f90",
       "source_git_mode": "100644",
       "bytes": 10156
+    },
+    {
+      "source_path": "experts/proposal-strategist/skills/minimax-docx/scripts/setup.sh",
+      "sha256": "9b371d075d4ca29346cd4d2d6889e0200d35c8ea07ce2aa3edbe651749c6bc9b",
+      "source_git_blob_sha": "2e4bccab5d53ff1d361129146479c9d41aa263f9",
+      "source_git_mode": "100755",
+      "bytes": 16481
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

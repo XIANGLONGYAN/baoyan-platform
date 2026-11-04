@@ -1,0 +1,236 @@
+{
+  "id": "VisActor/skills@c8bf4b378561f022e171ec6524674644aef11d86:skills/editorial-magazine/SKILL.md",
+  "repository": "VisActor/skills",
+  "source_url": "https://github.com/VisActor/skills/blob/c8bf4b378561f022e171ec6524674644aef11d86/skills/editorial-magazine/SKILL.md",
+  "source_path": "skills/editorial-magazine/SKILL.md",
+  "source_commit": "c8bf4b378561f022e171ec6524674644aef11d86",
+  "retrieved_at": "2026-11-04T21:58:20.089991+00:00",
+  "source_git_blob_sha": "15e7e3aa98974c8c726b729ca2fc491913f78079",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 472,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "editorial-magazine",
+  "description": "用 HTML/CSS 制作小红书、抖音的杂志图文，支持新闻资讯、人物生平、穿搭解析、旅行攻略、时序故事、观点解读与概念科普。按场景模板生成可编辑 HTML 与 PNG；穿搭优先使用用户照片，制作统一中性背景的多套组合与单套拆解组图。",
+  "sha256": "4a38d01f422e5b963ad18d5511edad061252246985c48acb8de2624f61606514",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/VisActor/skills/c8bf4b378561/skills/editorial-magazine/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/editorial-magazine/agents/openai.yaml",
+      "sha256": "1c61bd1fa573ffece9535afab099bcc1777d2985e29e16955ac62778029b71da",
+      "source_git_blob_sha": "0c9c87d1d48e8c5c3637d37575136535539567df",
+      "source_git_mode": "100644",
+      "bytes": 389
+    },
+    {
+      "source_path": "skills/editorial-magazine/assets/NotoSansSC-OFL.txt",
+      "sha256": "babcfe66c8a098b2fa279bc724a3a342f8124f77ce18941fbcc1bbb39823cded",
+      "source_git_blob_sha": "79a917be1f4b42e688a75c35f372b83a0f4ba11c",
+      "source_git_mode": "100644",
+      "bytes": 4387
+    },
+    {
+      "source_path": "skills/editorial-magazine/assets/NotoSerifSC-OFL.txt",
+      "sha256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6",
+      "source_git_blob_sha": "94d1bf7b52481343e2983fb7751e8b7abe1ea07b",
+      "source_git_mode": "100644",
+      "bytes": 4350
+    },
+    {
+      "source_path": "skills/editorial-magazine/assets/biography-details.html",
+      "sha256": "3a53cec6c8db7b195e3772b471faf1433cd9b37ba212fdeb467e7e8761ac42b8",
+      "source_git_blob_sha": "b69b074e5538df1540abbabf973b3c2cec1dc860",
+      "source_git_mode": "100644",
+      "bytes": 28514
+    },
+    {
+      "source_path": "skills/editorial-magazine/assets/biography.html",
+      "sha256": "4e0f382424267241d10685678f0e44dc95042d96a749650c8ffee1dc3c96a31f",
+      "source_git_blob_sha": "3ec271cb0e32d379f85eaab1ad1308f8d3debd85",
+      "source_git_mode": "100644",
+      "bytes": 19813
+    },
+    {
+      "source_path": "skills/editorial-magazine/assets/explainer.html",
+      "sha256": "04fe4eee06617266da364934803cf5bbb18741373e993ab83651d60cf6d38ce0",
+      "source_git_blob_sha": "d69de09a67f9c709a0847bde240e548f82e592e7",
+      "source_git_mode": "100644",
+      "bytes": 18854
+    },
+    {
+      "source_path": "skills/editorial-magazine/assets/news.html",
+      "sha256": "86219e31366800f1bb499f4d9cfb400f514f3a96424a29256b6176a6a0c4f287",
+      "source_git_blob_sha": "f2255813ae465fbf0afc5f088ec956dddeecec0f",
+      "source_git_mode": "100644",
+      "bytes": 11575
+    },
+    {
+      "source_path": "skills/editorial-magazine/assets/outfit-detail.html",
+      "sha256": "d21b2eba444965fe254539b025f7af664608e0f447e839dbeab308b5b083ddcb",
+      "source_git_blob_sha": "46552364c072607840850f3484ed2bb4d27d24c2",
+      "source_git_mode": "100644",
+      "bytes": 9051
+    },
+    {
+      "source_path": "skills/editorial-magazine/assets/outfits.html",
+      "sha256": "20e1b5c447cbb86f9c7d7e463ffcdc5a06cf9166eac2e19316edb257fd28b507",
+      "source_git_blob_sha": "c7fd38584fa4c82ad2dc6e1ba77605af0a6b8de5",
+      "source_git_mode": "100644",
+      "bytes": 8847
+    },
+    {
+      "source_path": "skills/editorial-magazine/assets/story-sequence.html",
+      "sha256": "a27003f46c4c3e61af7428da02885386faccf4c3d9763879d4eba67b132758c5",
+      "source_git_blob_sha": "14348fc3716ff353d29cee26382022990ac33b66",
+      "source_git_mode": "100644",
+      "bytes": 15155
+    },
+    {
+      "source_path": "skills/editorial-magazine/assets/travel.html",
+      "sha256": "7c87377a6dc298e369e0ec9da86464239225c17596af5c2d0dc3bcb822e8696a",
+      "source_git_blob_sha": "70a508b12e8746504ed69ff4634cdea49dab9bb4",
+      "source_git_mode": "100644",
+      "bytes": 23391
+    },
+    {
+      "source_path": "skills/editorial-magazine/references/biography.md",
+      "sha256": "a1e80dfecfaf4f223b07d064e5b0787eb9b0735f65d5723563ed6e28b981d337",
+      "source_git_blob_sha": "9473f05923b644195e78a0dc3901b17a02da18bb",
+      "source_git_mode": "100644",
+      "bytes": 12811
+    },
+    {
+      "source_path": "skills/editorial-magazine/references/cutouts.md",
+      "sha256": "cc837bcb6318a1b67cf03b49cbd98f38d542ddf40ffc98f1e81280e97d68dc1f",
+      "source_git_blob_sha": "a72958c03c0e5f83762b316f9b0ef2ae5df07e05",
+      "source_git_mode": "100644",
+      "bytes": 2922
+    },
+    {
+      "source_path": "skills/editorial-magazine/references/editorial.md",
+      "sha256": "23ef9094dca9220e1a4d642f4bba985c83aeea35f1d3822750912b2868a4d8a7",
+      "source_git_blob_sha": "388ab80cc13c80235d11e5bae84b6e5dce840f01",
+      "source_git_mode": "100644",
+      "bytes": 3621
+    },
+    {
+      "source_path": "skills/editorial-magazine/references/explainer.md",
+      "sha256": "561c3efbae873dff93f854a49d3598786fd47bc0f2be25c9963d3b02ce8647a8",
+      "source_git_blob_sha": "1a707eb30dd4b6761dd933be20fccebc7fc1f7d8",
+      "source_git_mode": "100644",
+      "bytes": 6477
+    },
+    {
+      "source_path": "skills/editorial-magazine/references/export.md",
+      "sha256": "6d9690d2d5800d904157823383df9a22c23d5a01827a15cf21e467c128a17518",
+      "source_git_blob_sha": "680378c8f9b6bedee5b059dad8cd56d2dad001b1",
+      "source_git_mode": "100644",
+      "bytes": 3411
+    },
+    {
+      "source_path": "skills/editorial-magazine/references/fonts.md",
+      "sha256": "c79c007c3352decd66a24bbb12fe7745e41eaed8e602b894804aa23cf4611868",
+      "source_git_blob_sha": "ad47ce39b9ffba5f249e17ea333c0ac4d012ca3a",
+      "source_git_mode": "100644",
+      "bytes": 3557
+    },
+    {
+      "source_path": "skills/editorial-magazine/references/imagery.md",
+      "sha256": "a4a44c2d364476acef9fc27eb1d865d3d33d3d2169c3630942fa4316096d5568",
+      "source_git_blob_sha": "0064d916132b6f8553019c33d3eba489749c2c2f",
+      "source_git_mode": "100644",
+      "bytes": 7744
+    },
+    {
+      "source_path": "skills/editorial-magazine/references/news.md",
+      "sha256": "bbb748699243b1af44b3ea083639555bab52aeff21c4ab5f6193cc9e3634ca25",
+      "source_git_blob_sha": "c1d09a1cacf3183ef6f9a16f0548643a878ab3fa",
+      "source_git_mode": "100644",
+      "bytes": 4264
+    },
+    {
+      "source_path": "skills/editorial-magazine/references/outfits.md",
+      "sha256": "0e97da8aa57bc7e9bf90f0ed80784c12d8d680553873cb4650f37343de23721f",
+      "source_git_blob_sha": "dccb236c7af8dd4a7ffad5902e5cd132624e0f2a",
+      "source_git_mode": "100644",
+      "bytes": 8848
+    },
+    {
+      "source_path": "skills/editorial-magazine/references/story-sequence.md",
+      "sha256": "bebfb0db3c71ecc66179c6d97c201748f541a8a67982186a3ad097c869f65885",
+      "source_git_blob_sha": "246cb203450d469e8542bf4feaa7b8329a4d9039",
+      "source_git_mode": "100644",
+      "bytes": 6234
+    },
+    {
+      "source_path": "skills/editorial-magazine/references/themes.md",
+      "sha256": "5483110167f3cbbf81afaa1b9812be8bdcd6e7f8257fe1afc10ef2b8189af089",
+      "source_git_blob_sha": "52614aa3f80616707b7d0d06b50fdd0074d89358",
+      "source_git_mode": "100644",
+      "bytes": 3814
+    },
+    {
+      "source_path": "skills/editorial-magazine/references/travel.md",
+      "sha256": "c85975759777d5787f80292e6084c06f5f751a4566baf12be14daa2fc48a09b9",
+      "source_git_blob_sha": "0492ac284f3ea123d25696021eff21f3c48b74b5",
+      "source_git_mode": "100644",
+      "bytes": 9965
+    },
+    {
+      "source_path": "skills/editorial-magazine/requirements.txt",
+      "sha256": "6bee2b4b44dc57addfd9f91cbdd02062a59a9936dc4e00b99055d87c3dce5ca6",
+      "source_git_blob_sha": "f59e1a65d46fd2b77f7807744034a294c96a9e84",
+      "source_git_mode": "100644",
+      "bytes": 35
+    },
+    {
+      "source_path": "skills/editorial-magazine/scripts/choose_theme.py",
+      "sha256": "5b724a4c305018c28c24c4f62e8c9b126c7a650673a4a2a9c75062aaf55ed919",
+      "source_git_blob_sha": "602313452a099c32c32191518a7cadb51f1ef970",
+      "source_git_mode": "100644",
+      "bytes": 4251
+    },
+    {
+      "source_path": "skills/editorial-magazine/scripts/export.py",
+      "sha256": "bb4e879071cf1f3b335212228d90621abf846682d91f3e60b1a0c09404c061b4",
+      "source_git_blob_sha": "128d43fa148c3ed1f57fd2dec5a19ba459e6d56b",
+      "source_git_mode": "100644",
+      "bytes": 9720
+    },
+    {
+      "source_path": "skills/editorial-magazine/scripts/font_loading.py",
+      "sha256": "92463fbf987b0bce4ec199bc35820ccdd2afa8b24e52617fa88716f22d623492",
+      "source_git_blob_sha": "3d17244c1c0018cebc0ccc017856c6ac46cca76b",
+      "source_git_mode": "100644",
+      "bytes": 12164
+    },
+    {
+      "source_path": "skills/editorial-magazine/scripts/inspect_cutout.py",
+      "sha256": "1fcf350f6e62a40a0b6cd65029ccfe43ff94d71ed84acf53f76693b1c33a2a67",
+      "source_git_blob_sha": "6b41fe3f4db1fdeae6f3b53108e48d6852ee63c9",
+      "source_git_mode": "100644",
+      "bytes": 2867
+    },
+    {
+      "source_path": "skills/editorial-magazine/scripts/portrait_wrap.py",
+      "sha256": "5bb8261333084bf62f6d438ac2cca9bfb573cb2589f63ee5f8318cc470458ac5",
+      "source_git_blob_sha": "7ecab433ae277a794e512e6214f2bc97370cce8c",
+      "source_git_mode": "100644",
+      "bytes": 3549
+    }
+  ]
+}

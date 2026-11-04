@@ -4,19 +4,27 @@
   "source_url": "https://github.com/jackjin1997/ClawForge/blob/896286f3d171429c9e8553fae87ddae90c8265c8/skills/ooda-loop/SKILL.md",
   "source_path": "skills/ooda-loop/SKILL.md",
   "source_commit": "896286f3d171429c9e8553fae87ddae90c8265c8",
-  "retrieved_at": "2026-11-04T15:51:12.749288+00:00",
+  "retrieved_at": "2026-11-04T20:46:02.768965+00:00",
   "source_git_blob_sha": "6723d0064cdac12e1ba2a16aa6e2135df0d4d1c7",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 13,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:decision:weighted decision matrix"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:51:12.749288+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "ooda-loop",
-  "description": "Use when decisions must happen under time pressure or in adversarial/changing conditions — production incidents (P",
+  "description": "Use when decisions must happen under time pressure or in adversarial/changing conditions — production incidents (P0, on-call, live debugging, rollback choices), competitive moves, real-time negotiations, anything where the situation reacts to your action. Triggers on Chinese phrases 事故 / P0 / 故障 / 排障 / oncall / 救火 / 谈判 / 实时 / 紧急 / 来不及, and English signals \"incident\", \"outage\", \"live\", \"real-time\", \"the other side just\". Especially when information is arriving while you must respond, when 5-minute decision cycles beat 1-hour ones, or when you catch yourself wanting to \"analyze more\" while the situation degrades. Do NOT use for slow life decisions (use wrap), for problems where information is already complete (use eisenhower-matrix or weighted decision matrix), or for Cynefin Clear-domain SOPs.",
   "sha256": "d0148e665c019cac3bb585a123a05901284542f177c9eadf30e3e098d047dc8e",
   "candidate_categories": [
     "information",
@@ -28,9 +36,9 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/jackjin1997/ClawForge/896286f3d171/skills/ooda-loop/SKILL.md",
+  "resource_files": []
 }

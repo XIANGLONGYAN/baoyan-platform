@@ -1,0 +1,130 @@
+{
+  "id": "skillhub.cn/user_b8af0005/add-slide-to-deck@3.3.1@sha256:6ac7ea87c2f2edb1e7138b2def9ee123220893198c56a2fa7b1bdba45f884449:SKILL.md",
+  "repository": "skillhub.cn/user_b8af0005/add-slide-to-deck",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "3.3.1@sha256:6ac7ea87c2f2edb1e7138b2def9ee123220893198c56a2fa7b1bdba45f884449",
+  "source_version": "3.3.1",
+  "source_url": "https://skillhub.cn/skills/add-slide-to-deck?namespace=user_b8af0005",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=add-slide-to-deck&namespace=user_b8af0005&version=3.3.1",
+  "publisher": "user_b8af0005",
+  "retrieved_at": "2026-11-04T20:24:31.383782+00:00",
+  "name": "add-slide-to-deck",
+  "description": "往已有原生 PPTX 追加风格一致的新页，并在同一轮把全篇编号重排到自洽；也覆盖纯结构改造（改页码、重排编号、调页序、删页、克隆插页）与全篇字体声明规范性检查、模块对齐体检。 当用户要求「在这个 PPT 里加一页」「加几页」「追加一个场景」「模仿这个 PPT 的风格加页」 「改PPT页码」「序号不对」「编号重复」「章节号乱」「重排编号」「调页序」「这页挪到那页后面」「克隆这页做一页」「PPT删页」时使用。 当用户说「字体不统一」「怎么看起来不一样」「同是微软雅黑却不一样」「检查全局字体」时也使用（字体槽位检查）。 当用户说「这页没对齐」「有些模块不齐」「卡片位置对不上」「帮我检查对齐」时也使用（模块对齐体检）。 当用户说「这行折行了」「字压在一起了」「文字挤出框了」「这句放不下」时也使用（文字装不下体检）。 适用于原生可编辑 PPTX（PptxGenJS / PowerPoint 生成），不适用于 ppt-master 的 SVG 整副生成场景。 核心三条：① 加页与编号调整是**一个原子动作**，加完页必须重排全篇编号；② 全部机械动作走 `scripts/` 里的脚本，禁止临场写代码；③ 页序真相在 sldIdLst，打包必须原地替换。",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/add-slide-to-deck/file?path=SKILL.md&version=3.3.1&namespace=user_b8af0005",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/user_b8af0005/add-slide-to-deck/3.3.1-6ac7ea87c2f2/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/user_b8af0005/add-slide-to-deck/3.3.1-6ac7ea87c2f2/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/user_b8af0005/add-slide-to-deck/3.3.1-6ac7ea87c2f2/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "6ac7ea87c2f2edb1e7138b2def9ee123220893198c56a2fa7b1bdba45f884449",
+  "sha256": "bd90aba319ff5845a09ca5dd257fefc0f5adb6706c19305b48190e98090a0ffa",
+  "provider_sha256": "bd90aba319ff5845a09ca5dd257fefc0f5adb6706c19305b48190e98090a0ffa",
+  "resource_files": [
+    {
+      "source_path": "references/pitfalls.md",
+      "sha256": "56f69ddd1cdfd47b7ee82fa1cbf60b08f702d867d89ccbd4cfe55d975f28001a",
+      "bytes": 11582,
+      "provider_sha256": "56f69ddd1cdfd47b7ee82fa1cbf60b08f702d867d89ccbd4cfe55d975f28001a"
+    },
+    {
+      "source_path": "scripts/check_alignment.py",
+      "sha256": "c572d69491232303a1c2718d46a454cdc0305b59100af794f79259ff74289acf",
+      "bytes": 18019,
+      "provider_sha256": "c572d69491232303a1c2718d46a454cdc0305b59100af794f79259ff74289acf"
+    },
+    {
+      "source_path": "scripts/normalize_fonts.py",
+      "sha256": "b7ae2769abe5573bcb62aeaf4f60a2f1815f16dcf262dc240d5545b8f6f02e9f",
+      "bytes": 9962,
+      "provider_sha256": "b7ae2769abe5573bcb62aeaf4f60a2f1815f16dcf262dc240d5545b8f6f02e9f"
+    },
+    {
+      "source_path": "scripts/clone_slide.py",
+      "sha256": "2668896b0242135f554a675ac452c6df2bbfd0757e7b54c164f89e55012f4f66",
+      "bytes": 11900,
+      "provider_sha256": "2668896b0242135f554a675ac452c6df2bbfd0757e7b54c164f89e55012f4f66"
+    },
+    {
+      "source_path": "scripts/xmltext.py",
+      "sha256": "13105c058ce9d869973e151fdc4324a7b3dfab1bfae02ae6673b39c48ee53b92",
+      "bytes": 5333,
+      "provider_sha256": "13105c058ce9d869973e151fdc4324a7b3dfab1bfae02ae6673b39c48ee53b92"
+    },
+    {
+      "source_path": "scripts/audit_fonts.py",
+      "sha256": "d40dcf5e7232260777fbe271a4b9611667eb86bc0ce5a575bf6e63b67441c068",
+      "bytes": 7315,
+      "provider_sha256": "d40dcf5e7232260777fbe271a4b9611667eb86bc0ce5a575bf6e63b67441c068"
+    },
+    {
+      "source_path": "scripts/check_textfit.py",
+      "sha256": "7e87ae04fecc042c90a26705c88b3a12ab4061a703fcd861291a5a1eb57f8f96",
+      "bytes": 9032,
+      "provider_sha256": "7e87ae04fecc042c90a26705c88b3a12ab4061a703fcd861291a5a1eb57f8f96"
+    },
+    {
+      "source_path": "scripts/safe_repack.py",
+      "sha256": "ef3fae710bb4478cc538003a7cd473b68c03cf8a0526db6df3071dd255eec046",
+      "bytes": 5704,
+      "provider_sha256": "ef3fae710bb4478cc538003a7cd473b68c03cf8a0526db6df3071dd255eec046"
+    },
+    {
+      "source_path": "scripts/probe_style.py",
+      "sha256": "494a26633f6396453c0c58b76509a1c283f86afbe520faec8e79098db64feaf4",
+      "bytes": 8557,
+      "provider_sha256": "494a26633f6396453c0c58b76509a1c283f86afbe520faec8e79098db64feaf4"
+    },
+    {
+      "source_path": "scripts/reorder.py",
+      "sha256": "3d9592624e570fb1f3423e069a95d2d6041b468f16ef01597e51a48d8ec5778a",
+      "bytes": 8088,
+      "provider_sha256": "3d9592624e570fb1f3423e069a95d2d6041b468f16ef01597e51a48d8ec5778a"
+    },
+    {
+      "source_path": "scripts/render_preview.sh",
+      "sha256": "7d683926b6b9e3cf477b2dd4b7fb3194701dddcd40821af6124fadf7f370bedb",
+      "bytes": 2593,
+      "provider_sha256": "7d683926b6b9e3cf477b2dd4b7fb3194701dddcd40821af6124fadf7f370bedb"
+    },
+    {
+      "source_path": "scripts/verify.py",
+      "sha256": "e91c9777e3a30d3fbe96fc4514d4afd25b0a7ba06c898791685073aac2d2b254",
+      "bytes": 12782,
+      "provider_sha256": "e91c9777e3a30d3fbe96fc4514d4afd25b0a7ba06c898791685073aac2d2b254"
+    },
+    {
+      "source_path": "scripts/renumber.py",
+      "sha256": "f6fd336a3151c1f80d267c3c251907c5498354ad35f93c409761c3058afd43a3",
+      "bytes": 10270,
+      "provider_sha256": "f6fd336a3151c1f80d267c3c251907c5498354ad35f93c409761c3058afd43a3"
+    },
+    {
+      "source_path": "scripts/scan_numbering.py",
+      "sha256": "1f74ae406df1766467f1de57458fce90a8441727a0ed6578905dd093a3a82753",
+      "bytes": 12351,
+      "provider_sha256": "1f74ae406df1766467f1de57458fce90a8441727a0ed6578905dd093a3a82753"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "28edd3b7cae7033f9a1f2f1d7331917493c5df25bdbb4f7af43b6f6ec749291c",
+      "bytes": 110,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:PPT"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

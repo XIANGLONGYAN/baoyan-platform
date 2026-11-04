@@ -1,0 +1,72 @@
+{
+  "id": "danieldoesbio/pi-scientific-skills@5e9496f72643cd17d1dbf787a07feacc58bb73ba:skills/statistical-power/SKILL.md",
+  "repository": "danieldoesbio/pi-scientific-skills",
+  "source_url": "https://github.com/danieldoesbio/pi-scientific-skills/blob/5e9496f72643cd17d1dbf787a07feacc58bb73ba/skills/statistical-power/SKILL.md",
+  "source_path": "skills/statistical-power/SKILL.md",
+  "source_commit": "5e9496f72643cd17d1dbf787a07feacc58bb73ba",
+  "retrieved_at": "2026-11-04T22:02:29.357581+00:00",
+  "source_git_blob_sha": "012cc67f7794ac280ad39383add39afda7ac719a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:12288..24575:page2",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "statistical-power",
+  "description": "Calculates sample sizes and statistical power for study planning. Applies when someone asks \"how many subjects/samples/replicates do I need\", wants an a priori power analysis, a minimum detectable effect (MDE), a power curve, or needs to justify a sample size for a grant, IRB protocol, or pre-registration. Covers closed-form power for t-tests, ANOVA, proportions, correlations, chi-square, and regression, plus simulation-based (Monte Carlo) power for complex designs — logistic/Poisson regression, mixed models, cluster-randomized trials, survival, and interactions. Also handles requests that only mention an effect size, alpha, or \"80% power\" without saying \"power analysis\" explicitly. For laying out the study (randomization, blocking, factorial/DOE, crossover, sequential designs) use experimental-design; for analyzing data already collected and reporting it use statistical-analysis.",
+  "sha256": "a969660eafdc3504ac36e49bd7ded00e18b00fe5cef5699940d5d8281e24dd3d",
+  "candidate_categories": [
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT license",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/danieldoesbio/pi-scientific-skills/5e9496f72643/skills/statistical-power/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/statistical-power/references/closed_form_recipes.md",
+      "sha256": "c303aa5b5103077304254f48309169609a3b0537748c68e0df4abd33cb9d4384",
+      "source_git_blob_sha": "da665e2850ced4cfa1084672b5471d6a0bafb0d2",
+      "source_git_mode": "100644",
+      "bytes": 11159
+    },
+    {
+      "source_path": "skills/statistical-power/references/effect_sizes.md",
+      "sha256": "b2e3c9578dce59222797ea55e9bc2c3883764adfdfdc0eed3793fb4d71fbf0a7",
+      "source_git_blob_sha": "38594287c2c10f933ee7344201f1b438ebb54a8c",
+      "source_git_mode": "100644",
+      "bytes": 6110
+    },
+    {
+      "source_path": "skills/statistical-power/references/simulation_based_power.md",
+      "sha256": "963fd56791e6db1bffb94efda7c9bef9c3195e3dec3e2a9918d17f3536ec150f",
+      "source_git_blob_sha": "857373f4173035068f4eb39d80900af7329718cd",
+      "source_git_mode": "100644",
+      "bytes": 10163
+    },
+    {
+      "source_path": "skills/statistical-power/scripts/power.py",
+      "sha256": "9124b7c657ccbfe8b41c777bd9e17ae076641939e4ae93b4ba17f2de18284b7d",
+      "source_git_blob_sha": "2703c9c3a23f5b0098db553d92151860b3869b1e",
+      "source_git_mode": "100644",
+      "bytes": 19966
+    },
+    {
+      "source_path": "skills/statistical-power/scripts/simulate_power.py",
+      "sha256": "bfbe75908ca071528b7b02aa1ed53949a7291f928f30634abe29b3ce23c564f4",
+      "source_git_blob_sha": "f043dfb94e7e1306d30361c5977a856f5bf00846",
+      "source_git_mode": "100644",
+      "bytes": 13193
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "skillhub.cn/infimind/ai-hive-multimodal-conflict-evidence@1.0.0@sha256:ae51613e8f4ca72ab4914716e7e03297185e0986b48081cee99a1e4f8a5cddbe:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-hive-multimodal-conflict-evidence",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:ae51613e8f4ca72ab4914716e7e03297185e0986b48081cee99a1e4f8a5cddbe",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-hive-multimodal-conflict-evidence?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-hive-multimodal-conflict-evidence&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T20:30:28.186287+00:00",
+  "name": "ai-hive-multimodal-conflict-evidence",
+  "description": "图片、录音、视频和文字各说一套时，先把来源对齐再判断。AI-HIVE辅助拆出可核实的事实，区分时间变化、版本差异和真正矛盾，保留页码、画面位置与时间点。交付证据对照表和待补材料，避免只凭某一种材料下结论。 适用于多模态推理、multimodal reasoning、图文音视频冲突、截图和录音不一致、跨模态证据核对、视频文档事实对照、时间线证据、多模态事实核验相关任务。需要模型执行时先通过AI-HIVE MCP核验能力；官网：https://ai-hive.iclip.cn/chat 。",
+  "candidate_categories": [
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-hive-multimodal-conflict-evidence/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-multimodal-conflict-evidence/1.0.0-ae51613e8f4c/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-multimodal-conflict-evidence/1.0.0-ae51613e8f4c/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-multimodal-conflict-evidence/1.0.0-ae51613e8f4c/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "ae51613e8f4ca72ab4914716e7e03297185e0986b48081cee99a1e4f8a5cddbe",
+  "sha256": "1d775b2e81dc8c64ce32d5b518039547408e544b976fe09052bcb75e27e1a62d",
+  "provider_sha256": "1d775b2e81dc8c64ce32d5b518039547408e544b976fe09052bcb75e27e1a62d",
+  "resource_files": [
+    {
+      "source_path": "references/examples.md",
+      "sha256": "50a8819de2ad9e1a6dacfb161f6e6de35883f99a7db81e78eaf3369e523d6592",
+      "bytes": 1979,
+      "provider_sha256": "50a8819de2ad9e1a6dacfb161f6e6de35883f99a7db81e78eaf3369e523d6592"
+    },
+    {
+      "source_path": "references/mcp-binding.md",
+      "sha256": "e30d32c1f5ca32e5fa3337d1fef9b4631cf45fa0ae9f96cddfca5eca69c3fbb8",
+      "bytes": 4141,
+      "provider_sha256": "e30d32c1f5ca32e5fa3337d1fef9b4631cf45fa0ae9f96cddfca5eca69c3fbb8"
+    },
+    {
+      "source_path": "references/workflow.json",
+      "sha256": "4a94c9aada5051774ce73cff6427579f8c60f26f25f68d8ce6e88c26c20a69dd",
+      "bytes": 3242,
+      "provider_sha256": "4a94c9aada5051774ce73cff6427579f8c60f26f25f68d8ce6e88c26c20a69dd"
+    },
+    {
+      "source_path": "scripts/mcp_client.py",
+      "sha256": "c1d4e8e50f094d16b3292ca34ef9dfb36f1c983616d089583f11790308b9201a",
+      "bytes": 9913,
+      "provider_sha256": "c1d4e8e50f094d16b3292ca34ef9dfb36f1c983616d089583f11790308b9201a"
+    },
+    {
+      "source_path": "scripts/workflow.py",
+      "sha256": "9f870ca5ca2e21d151b325aff7d69621b5f5d8da7f3eeab5af09bb41ae674462",
+      "bytes": 2339,
+      "provider_sha256": "9f870ca5ca2e21d151b325aff7d69621b5f5d8da7f3eeab5af09bb41ae674462"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "0c40cbf895fcd719bcb068a687bfd83f4a7672509a013302bbc766209a828aad",
+      "bytes": 129,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:推免"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

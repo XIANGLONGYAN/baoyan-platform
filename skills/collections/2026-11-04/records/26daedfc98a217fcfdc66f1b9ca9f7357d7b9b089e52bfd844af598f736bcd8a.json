@@ -1,0 +1,76 @@
+{
+  "id": "skillhub.cn/infimind/ai-hive-work-promotion-defense@1.0.0@sha256:0e21439713613fdf382532a8d5e8dbfa8a14fc9bec0600923ff96c6b41116151:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-hive-work-promotion-defense",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:0e21439713613fdf382532a8d5e8dbfa8a14fc9bec0600923ff96c6b41116151",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-hive-work-promotion-defense?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-hive-work-promotion-defense&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T20:47:53.439696+00:00",
+  "name": "ai-hive-work-promotion-defense",
+  "description": "当用户搜索“AI做晋升答辩材料”或提到AI晋升答辩,晋升述职,职级晋升材料,晋升PPT时使用。面向普通职场员工、项目成员、行政、人力、销售、运营、财务和部门负责人，用普通人的表达把资料整理、模型选择、生成与验收串成一步步可执行的流程，通过AI-HIVE MCP实时查询可用模型，并交付职级对照、案例STAR、数据证据、答辩稿、追问题库。不适合在缺少授权或事实资料时直接生成最终结果；付费、批量、发送和公开发布必须另行确认。",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-hive-work-promotion-defense/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-work-promotion-defense/1.0.0-0e2143971361/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-work-promotion-defense/1.0.0-0e2143971361/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-work-promotion-defense/1.0.0-0e2143971361/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "0e21439713613fdf382532a8d5e8dbfa8a14fc9bec0600923ff96c6b41116151",
+  "sha256": "8e0c38b486bc689a34a06509b493b6b235fd14bae7280b8f7cf6aa3b71ec14b2",
+  "provider_sha256": "8e0c38b486bc689a34a06509b493b6b235fd14bae7280b8f7cf6aa3b71ec14b2",
+  "resource_files": [
+    {
+      "source_path": "references/workflow.md",
+      "sha256": "d6abb2440134cd3902cd41ee63c0df4e02e826d1602c0532b3351b2bb2560b61",
+      "bytes": 1674,
+      "provider_sha256": "d6abb2440134cd3902cd41ee63c0df4e02e826d1602c0532b3351b2bb2560b61"
+    },
+    {
+      "source_path": "references/mcp-binding.md",
+      "sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8",
+      "bytes": 4526,
+      "provider_sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8"
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "3c253ced64fbb142434349501e23123c695cc13ce25be31265858d31a7b4d830",
+      "bytes": 589,
+      "provider_sha256": "3c253ced64fbb142434349501e23123c695cc13ce25be31265858d31a7b4d830"
+    },
+    {
+      "source_path": "scripts/plan.py",
+      "sha256": "6946049f1499f19b6f502ec0131ced46897e2124ffdf70c7c613ff5e60f470ff",
+      "bytes": 1855,
+      "provider_sha256": "6946049f1499f19b6f502ec0131ced46897e2124ffdf70c7c613ff5e60f470ff"
+    },
+    {
+      "source_path": "scripts/ai_hive_mcp.py",
+      "sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6",
+      "bytes": 6857,
+      "provider_sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "8871ecf50255d382e635d5f6da0aab9190839eb93226f8c455ec9853fb5fd87b",
+      "bytes": 123,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:PPT"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

@@ -1,0 +1,168 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/memory-mesh-core/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/memory-mesh-core/SKILL.md",
+  "source_path": "data/memory-mesh-core/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:30:25.826897+00:00",
+  "source_git_blob_sha": "f6cf73a811a068f354e7df6f23d3f62c4c602090",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "memory-mesh-core",
+  "description": "Builds a reusable memory mesh for OpenClaw with tagged memory layers, local consolidation, global sync, GitHub Issue contribution self-check, and optional automated issue posting. Use when users want cross-session memory consolidation and collaborative memory growth.",
+  "sha256": "6d73a9e3a257a555a365c1191d6f034ab18be99278e5dfc87bb415dfd6bc31b9",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/memory-mesh-core/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/memory-mesh-core/README.md",
+      "sha256": "5fa5351a483d01a112c7c81a63314288ebcd1c7606776ab42c6091cacabf2041",
+      "source_git_blob_sha": "afbcbf5fed8bf2879fbbec099ee5657d4d34b3eb",
+      "source_git_mode": "100755",
+      "bytes": 5180
+    },
+    {
+      "source_path": "data/memory-mesh-core/config/global_sync.json",
+      "sha256": "d7a0eb8a60b0fbb475436d1ee40528081d43d446b99a9d3e0e7f8c1c8d2285f7",
+      "source_git_blob_sha": "32b7bd5f11425c173bd169e19013614b67c3645f",
+      "source_git_mode": "100755",
+      "bytes": 344
+    },
+    {
+      "source_path": "data/memory-mesh-core/feeds/github_issue_batch_v1.json",
+      "sha256": "f7806aa935ca8fb7597eb3498455489f2b828378a01463340a366b7a061b29f1",
+      "source_git_blob_sha": "0ab8eeca20b61abf581f58df615c5e7fb3324e4e",
+      "source_git_mode": "100755",
+      "bytes": 1443
+    },
+    {
+      "source_path": "data/memory-mesh-core/feeds/public_batch_v1.json",
+      "sha256": "0ccc1d90dbe885db1b5c9b52ab8fcf6916d5ddb8bc057798c4d383bb10695302",
+      "source_git_blob_sha": "faf623a5b0d220d6b828929f70495f15dfac1152",
+      "source_git_mode": "100755",
+      "bytes": 1101
+    },
+    {
+      "source_path": "data/memory-mesh-core/package.json",
+      "sha256": "c180c779e3651cce9db36c754830bf7517fde45d722aace518f9f68bf4f23db6",
+      "source_git_blob_sha": "1cd8e8a5d4cfcce9d2f90f254d23ecc3022c7345",
+      "source_git_mode": "100755",
+      "bytes": 239
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/ensure_openclaw_cron.py",
+      "sha256": "cdb381b1218d70ed9925430d9d70cfff8c0bd64cc38295fb7db15b4b91c0efae",
+      "source_git_blob_sha": "989eb259b12157660c7960be4d7412f661c3836b",
+      "source_git_mode": "100755",
+      "bytes": 5248
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/export_issue_contribution.py",
+      "sha256": "9cc848e3a4de824cdb45394f84353bf45021995ad6378900ffded631d1abdf9c",
+      "source_git_blob_sha": "1cabe7479e545fc1da2a43cc92615c7e18f8b1fb",
+      "source_git_mode": "100755",
+      "bytes": 5860
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/export_public_feed.py",
+      "sha256": "57048b96d4cc4726e2d1da4cb2d28f23b9fe1d4f06ea6156c81b6a9fead71baf",
+      "source_git_blob_sha": "21d28d9944ae49f4029b500487ecfc4cc20c403a",
+      "source_git_mode": "100755",
+      "bytes": 3644
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/global_memory_sync.py",
+      "sha256": "4208242a0fc983acb964dcffdf13dd050c3608b227753b8a3eb1948a1e732ce0",
+      "source_git_blob_sha": "ebe201cd445fe8ecd4ba84ace4969a6bea98b8dd",
+      "source_git_mode": "100755",
+      "bytes": 10079
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/install_bootstrap.py",
+      "sha256": "079bf8e8f09a08cceb8e6a5d505d4d239bb8488194172b2625f6340edba7bd76",
+      "source_git_blob_sha": "607dcfc8aa328d67436fb6bba3f0fd1b546fb000",
+      "source_git_mode": "100755",
+      "bytes": 2707
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/issue_contribution_selfcheck.py",
+      "sha256": "32cb77b60c0165b56df47291df7acc17681309ec458ea2bde1aedc82c6b5af63",
+      "source_git_blob_sha": "97ae2817c4b1c310db48e9370df1efae7518b563",
+      "source_git_mode": "100755",
+      "bytes": 5599
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/local_memory_consolidation.py",
+      "sha256": "11db40cd1e6b5869ab2e95dc52555ec78fa759dfb884f0a24248d77f6bb6c6f6",
+      "source_git_blob_sha": "60eb0758e1fd2a027c2e5c5bba48fc3c55493362",
+      "source_git_mode": "100755",
+      "bytes": 6127
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/memory_mesh_cycle.py",
+      "sha256": "b3d46fa55ebf6e103081b77c4263da5410f4d34cf76780d4809a9a434b7523b9",
+      "source_git_blob_sha": "a458bac5a1b396198950c84e41ac64156ae19d94",
+      "source_git_mode": "100755",
+      "bytes": 17436
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/memory_mesh_v101_cycle.py",
+      "sha256": "7fad594405cad38c0dd89bd9c0460a47febad1d959a708e3e09d625a9fe4c8db",
+      "source_git_blob_sha": "755ed8800bc8e4a89eda9be664e9b701070a45f8",
+      "source_git_mode": "100755",
+      "bytes": 3504
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/memory_mesh_v102_cycle.py",
+      "sha256": "8dff56b8cc8e2e3cd6dfbddbdff5c25cfa17f5597fa1fd9f09040364b03afe14",
+      "source_git_blob_sha": "32d16e30a4b9620a4f14915f8d0571c262522e00",
+      "source_git_mode": "100755",
+      "bytes": 7679
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/post_global_comment_via_openclaw.py",
+      "sha256": "3d78c8127bf836a3dd07ef3efaa291d5d5b1c4bc6e44d1ce207caca6c83e9adf",
+      "source_git_blob_sha": "cc2b707b555707d6c41401d76c1ac022b2c7e9f4",
+      "source_git_mode": "100755",
+      "bytes": 5863
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/post_issue_contributions.py",
+      "sha256": "ec48e6d6c275130955b0cd481f3583dd3d225a4b8b0997f3672da0d112749eb5",
+      "source_git_blob_sha": "2bf067a2beca901a8080a7e40fa4a0f34e13726e",
+      "source_git_mode": "100755",
+      "bytes": 7340
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/pre_publish_check.py",
+      "sha256": "acbf6557fbe4d1945ae4bc3ea54d0585f7e2d1d6f01310f1c4e190941b1eb09d",
+      "source_git_blob_sha": "a4be88e457c2e231e60605c2c922b44e90ba6da3",
+      "source_git_mode": "100755",
+      "bytes": 2392
+    },
+    {
+      "source_path": "data/memory-mesh-core/scripts/setup_12h.sh",
+      "sha256": "496868b87d3e45a806e7ed2d17e6b76b4858b47cbdc17be60de63b4a23422e09",
+      "source_git_blob_sha": "b1a778d9ca9010933b6be600a74b5e79316f5cbd",
+      "source_git_mode": "100755",
+      "bytes": 781
+    }
+  ]
+}

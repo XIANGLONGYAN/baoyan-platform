@@ -4,21 +4,28 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/technical-writing/SKILL.md",
   "source_path": ".agent-skills/technical-writing/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:30:55.554554+00:00",
+  "retrieved_at": "2026-11-04T21:39:56.254013+00:00",
   "source_git_blob_sha": "dcaf0e1c72933415916b836df5b0d384fcbb82fd",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:55.554554+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "technical-writing",
-  "description": "Write internal technical documentation for engineers and operators: technical specs, architecture docs, ADRs, runbooks, migration plans",
+  "description": "Write internal technical documentation for engineers and operators: technical specs, architecture docs, ADRs, runbooks, migration plans, and developer-facing implementation guides. Use when the main job is capturing a technical decision, system boundary, operating procedure, or rollout path for builders and maintainers. Triggers on: tech spec, design doc, architecture doc, ADR, runbook, migration guide, implementation guide, rollout doc, operational guide, and internal technical writing. End-user onboarding guides, tutorials, FAQs, and help-center flows belong here too. Route API portals to `api-documentation`, release notes to `changelog-maintenance`, decks to `presentation-builder`, and GTM messaging to `marketing-automation`.",
   "sha256": "3ac5779301b782d1bf4ff8ef27aa100175196e4dc45374efcf01b4a1a887173b",
   "candidate_categories": [
     "profile",
@@ -33,9 +40,52 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/technical-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/technical-writing/SKILL.toon",
+      "sha256": "9feb68eeab553084ffa60a48fe9e931c5e5a07a278b0c2bb40b3295d72e947c1",
+      "source_git_blob_sha": "0038446c050c2ec48e1489c4ab9dbd8dcbce8d35",
+      "source_git_mode": "100644",
+      "bytes": 1262
+    },
+    {
+      "source_path": ".agent-skills/technical-writing/evals/evals.json",
+      "sha256": "3e38e2914123a9b49a60fdff0999942cdfc878032db1fa7d6a3d400c457b179f",
+      "source_git_blob_sha": "d0e6a5eebbf3ceab0c1812513b00e19cfac2c5a0",
+      "source_git_mode": "100644",
+      "bytes": 3836
+    },
+    {
+      "source_path": ".agent-skills/technical-writing/references/docs-as-code-and-maintenance.md",
+      "sha256": "c6c518959da8c7c941ca4af015d81e9289085ec8eacf08221c11a59d8460ee56",
+      "source_git_blob_sha": "67e35f4c3a185f1db4b77d37dff9ab6994f765ad",
+      "source_git_mode": "100644",
+      "bytes": 1790
+    },
+    {
+      "source_path": ".agent-skills/technical-writing/references/document-modes-and-boundaries.md",
+      "sha256": "0e512329a35bb75817b3d858c2091ebd52ca0ff44cbe9575e509d12f08464fe3",
+      "source_git_blob_sha": "3663368a0f9eb111a20e5cc81ddd5e7f55265793",
+      "source_git_mode": "100644",
+      "bytes": 2403
+    },
+    {
+      "source_path": ".agent-skills/technical-writing/references/mode-structures.md",
+      "sha256": "9ab75141331469aeca1b40668c28d623158638458f23d1593b8b67c9a0670570",
+      "source_git_blob_sha": "991d7cb3468d901fb91d5458f032d344d6519fdd",
+      "source_git_mode": "100644",
+      "bytes": 1459
+    },
+    {
+      "source_path": ".agent-skills/technical-writing/references/quality-checklists.md",
+      "sha256": "ef93b67003b209c49dc97bac0613132b7c9f007768be76024edd3f7bc426cbe2",
+      "source_git_blob_sha": "e0f6e132c6d5eb7484d9aec0fe8f87f37ceacdb7",
+      "source_git_mode": "100644",
+      "bytes": 1854
+    }
+  ]
 }

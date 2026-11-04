@@ -1,0 +1,68 @@
+{
+  "id": "lza6/Armor-piercing-system-prompts@d69096e239f2a89aabc2cd078c47664a9d3b1e11:04-安全渗透/hunting-for-suspicious-scheduled-tasks/SKILL.md",
+  "repository": "lza6/Armor-piercing-system-prompts",
+  "source_url": "https://github.com/lza6/Armor-piercing-system-prompts/blob/d69096e239f2a89aabc2cd078c47664a9d3b1e11/04-安全渗透/hunting-for-suspicious-scheduled-tasks/SKILL.md",
+  "source_path": "04-安全渗透/hunting-for-suspicious-scheduled-tasks/SKILL.md",
+  "source_commit": "d69096e239f2a89aabc2cd078c47664a9d3b1e11",
+  "retrieved_at": "2026-11-04T19:21:39.470785+00:00",
+  "source_git_blob_sha": "fcf8f6ce5238d727bfffdbf132f138bea0f80c9e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 11,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"personal statement\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "hunting-for-suspicious-scheduled-tasks",
+  "description": "Hunts for adversary persistence and execution via Windows scheduled tasks (T1053.005) by analyzing Security Event ID 4698 task-creation events, suspicious task properties, and unusual execution patterns from schtasks.exe/at.exe. Use after detecting schtasks or at.exe in process creation logs, during incident response to enumerate persistence on compromised hosts, or when Event ID 4698 fires for an unusual task.",
+  "sha256": "b46e05f21d3876e085fe7b96cf3d22ceacc140aec86091ddfa5b76c3b5099493",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lza6/Armor-piercing-system-prompts/d69096e239f2/04-安全渗透/hunting-for-suspicious-scheduled-tasks/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "04-安全渗透/hunting-for-suspicious-scheduled-tasks/references/api-reference.md",
+      "sha256": "c8e8d90f6376e96eac53484dd346911a0bdeaff1b11854cb3b8433f6891fcecd",
+      "source_git_blob_sha": "004ca7b16212e6de04e4c2cea4fc589ee6e9db6b",
+      "source_git_mode": "100644",
+      "bytes": 1931
+    },
+    {
+      "source_path": "04-安全渗透/hunting-for-suspicious-scheduled-tasks/references/standards.md",
+      "sha256": "ef7837efab69295db9ea4d00b1cb3fcd91f4d7b98ba27f9f92d5b6229240a376",
+      "source_git_blob_sha": "1ac9e590e4281d058803955e9c39281317cda5b6",
+      "source_git_mode": "100644",
+      "bytes": 1418
+    },
+    {
+      "source_path": "04-安全渗透/hunting-for-suspicious-scheduled-tasks/references/workflows.md",
+      "sha256": "d2488793cf94ac10c1aafaa83e2657398410f48f83c27a461c62e582e0dbd327",
+      "source_git_blob_sha": "da73a538a74d6f9ca91f7896708c7cbc6ad8bfb9",
+      "source_git_mode": "100644",
+      "bytes": 1279
+    }
+  ]
+}

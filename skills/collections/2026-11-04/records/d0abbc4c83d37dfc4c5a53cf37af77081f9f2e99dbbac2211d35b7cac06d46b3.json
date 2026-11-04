@@ -4,19 +4,27 @@
   "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/931184f93d78d90841bc66971fde8cc00539e027/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/board-meeting/SKILL.md",
   "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/board-meeting/SKILL.md",
   "source_commit": "931184f93d78d90841bc66971fde8cc00539e027",
-  "retrieved_at": "2026-11-04T16:32:10.854967+00:00",
+  "retrieved_at": "2026-11-04T21:59:17.291772+00:00",
   "source_git_blob_sha": "1b1702c321563fe1d3179038c8019e9cde545931",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 33,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:resume:简历优化"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:32:10.854967+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "board-meeting",
-  "description": "Multi-agent board meeting protocol for strategic decisions. Runs a structured 6-phase deliberation: context loading, independent",
+  "description": "Multi-agent board meeting protocol for strategic decisions. Runs a structured 6-phase deliberation: context loading, independent C-suite contributions (isolated, no cross-pollination), critic analysis, synthesis, founder review, and decision extraction. Use when the user invokes /cs:board, calls a board meeting, or wants structured multi-perspective executive deliberation on a strategic question.",
   "sha256": "23d2c7b2e54472d7a13d71b679c09a337f4adb17d41e5b85cee757c8aecc0a8d",
   "candidate_categories": [
     "profile",
@@ -28,9 +36,31 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/dvcrn/openclaw-skills-marketplace/931184f93d78/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/board-meeting/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/board-meeting/references/meeting-facilitation.md",
+      "sha256": "bc1ad354d645121c297b430ad659fcd7a1a72299d98c10a1260710da4236bbdb",
+      "source_git_blob_sha": "60437d8ab0fe869d0b2bc3e7de4b141340498772",
+      "source_git_mode": "100644",
+      "bytes": 8212
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/board-meeting/templates/meeting-agenda.md",
+      "sha256": "9eeb3befc4abf6328445bb4dbdfea97f07523ec090097a08753dac7f815a2b91",
+      "source_git_blob_sha": "b491937f63974f5c858f02edc7a0509e242e5a7a",
+      "source_git_mode": "100644",
+      "bytes": 1976
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/board-meeting/templates/meeting-minutes.md",
+      "sha256": "94d2e0160f2252d3419a585207b8ba0eb681aea269d237a8e8f73305b25f4b43",
+      "source_git_blob_sha": "bd165e6bd26cc5e641a86e10f5cf6ade052b6667",
+      "source_git_mode": "100644",
+      "bytes": 2465
+    }
+  ]
 }

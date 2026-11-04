@@ -1,0 +1,112 @@
+{
+  "id": "eternityspring/shuohao-skills@5612d2a0bd5f19d978c3ee19d1e42840335e3b4b:skills/novel-outline/SKILL.md",
+  "repository": "eternityspring/shuohao-skills",
+  "source_url": "https://github.com/eternityspring/shuohao-skills/blob/5612d2a0bd5f19d978c3ee19d1e42840335e3b4b/skills/novel-outline/SKILL.md",
+  "source_path": "skills/novel-outline/SKILL.md",
+  "source_commit": "5612d2a0bd5f19d978c3ee19d1e42840335e3b4b",
+  "retrieved_at": "2026-11-04T21:23:03.815670+00:00",
+  "source_git_blob_sha": "263313c8befe829f61f0a1616b5e01b8a708b606",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 5997,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:决策分析:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/novel-outline/references/schema.md",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "novel-outline",
+  "description": "把一本小说改编成短剧大纲五件套：改编说明、人物表、爽点表、分集梗概、资产清单， 产出 outline.json + Markdown + 单页评审报告（KPI 带、关键决策、爽点时间轴、调度矩阵、场景概览、质量门）。 14 道质量门全部由脚本确定性检查（角色分档上限、主场景上限随集数动态、爽点间隔≤3集、每集钩子悬念必填……），不靠模型自觉； 支持体检模式：贴一份现成大纲进来，只跑质量门给诊断。 零依赖、零 API key，用当前会话额度。 Use when asked to 改编大纲、短剧大纲、拆大纲、小说转短剧、adaptation outline。",
+  "sha256": "055e2fb2ad76462635cc82fe78a68ab65f613e68cd8b88a9570c9880ff522427",
+  "candidate_categories": [
+    "documents",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/eternityspring/shuohao-skills/5612d2a0bd5f/skills/novel-outline/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/novel-outline/README.en.md",
+      "sha256": "12f46f6dc5e8da43ed218e88b683ab07b5b37301f31f7ff4ae36c047cd780809",
+      "source_git_blob_sha": "26e4aa758b4b0165dd274fcdb92ef06af7bc0237",
+      "source_git_mode": "100644",
+      "bytes": 7489
+    },
+    {
+      "source_path": "skills/novel-outline/README.md",
+      "sha256": "0a353c120287be4b3c64c644abdbbcfe02d6fd756ebcc73bb47dc42b7366ac1c",
+      "source_git_blob_sha": "8867b59278d04b68c850d30cd595e46e4f4176c4",
+      "source_git_mode": "100644",
+      "bytes": 8969
+    },
+    {
+      "source_path": "skills/novel-outline/assets/report.webp",
+      "sha256": "232f96ad45838dfd71717c14f06dc1410b3ff94e13a5d2e16d0027097f53ef37",
+      "source_git_blob_sha": "f56ba31d3af44a255cecc1ea8989f1a2e0390074",
+      "source_git_mode": "100644",
+      "bytes": 46594
+    },
+    {
+      "source_path": "skills/novel-outline/examples/渡口-outline.json",
+      "sha256": "cd257e64909c7ceaef7701b826c3801870abd3c0ded37591ef5825e71627e5c0",
+      "source_git_blob_sha": "3d8b67e46fc98fe84eb0ab935fffc713b1066059",
+      "source_git_mode": "100644",
+      "bytes": 9659
+    },
+    {
+      "source_path": "skills/novel-outline/references/episode-pass.md",
+      "sha256": "33b2a3f75e1a0cf1c5ce48d41b7097988c4c65fb5745bd90189a517bcf26936a",
+      "source_git_blob_sha": "a658671337db3f51109f41ca9fc6d9d17e205723",
+      "source_git_mode": "100644",
+      "bytes": 1627
+    },
+    {
+      "source_path": "skills/novel-outline/references/outline-pass.md",
+      "sha256": "9ca4c4a5b98eb2eb6e366549fbd0709387fbb7e679b49da8cef08dba9b8f3a71",
+      "source_git_blob_sha": "0b4344c38bf719a8483edf6ca8f13b281f95d1a7",
+      "source_git_mode": "100644",
+      "bytes": 3515
+    },
+    {
+      "source_path": "skills/novel-outline/references/report-style.md",
+      "sha256": "f491d22ee8ec32441fa5c8af360fee44e331ef5f8c2febcebf4c6fbf8d7e2549",
+      "source_git_blob_sha": "dc0c8587510623aeb4218369185f0437dbdecb3f",
+      "source_git_mode": "100644",
+      "bytes": 5311
+    },
+    {
+      "source_path": "skills/novel-outline/references/volume-pass.md",
+      "sha256": "35eb510c39fc9e5c9c83a47114854a4f306cc6dd2ea21e8747570d5e557ddef8",
+      "source_git_blob_sha": "8bf61cd0f7d1d20020487816a019a0fb0cb644d0",
+      "source_git_mode": "100644",
+      "bytes": 1392
+    },
+    {
+      "source_path": "skills/novel-outline/scripts/novel-outline.mjs",
+      "sha256": "33f1469123333b98b5e56f4b81cd64df80b58e1878e0cf7212b585f6e8ac8597",
+      "source_git_blob_sha": "0fa48e7fe432497f0a3d040d8718d13585ede484",
+      "source_git_mode": "100644",
+      "bytes": 82516
+    },
+    {
+      "source_path": "skills/novel-outline/scripts/selftest.mjs",
+      "sha256": "b900b1d0aff7d3af922f5b59805b3de6f9f01e8c8b6db506e5201b8580fee633",
+      "source_git_blob_sha": "474ad12d46a0b99516e5e1d36c1afcdfb5e0b048",
+      "source_git_mode": "100644",
+      "bytes": 31150
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "lza6/Armor-piercing-system-prompts@d69096e239f2a89aabc2cd078c47664a9d3b1e11:03-逆向工程/firmware-extraction/SKILL.md",
+  "repository": "lza6/Armor-piercing-system-prompts",
+  "source_url": "https://github.com/lza6/Armor-piercing-system-prompts/blob/d69096e239f2a89aabc2cd078c47664a9d3b1e11/03-逆向工程/firmware-extraction/SKILL.md",
+  "source_path": "03-逆向工程/firmware-extraction/SKILL.md",
+  "source_commit": "d69096e239f2a89aabc2cd078c47664a9d3b1e11",
+  "retrieved_at": "2026-11-04T19:19:12.899571+00:00",
+  "source_git_blob_sha": "cc2bf0c43a85f5bb3bb547cffe0438f7312d28d2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 11,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"personal statement\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "firmware-extraction",
+  "description": "Extract firmware images and embedded filesystems using unblob first, summarize its JSON report, and investigate unresolved regions with Binwalk or filesystem-specific tools. Use for device dumps and manufacturer update images, including nested, unsupported, encrypted, or damaged formats. For individual ELF analysis use firmware-static-analysis; for execution use firmware-emulation.",
+  "sha256": "64b913bd68dfa9ad85ef08e65575a381b1f2f892cd7d6094db9a9f1729247418",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "03-逆向工程/firmware-extraction/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lza6/Armor-piercing-system-prompts/d69096e239f2/03-逆向工程/firmware-extraction/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "03-逆向工程/firmware-extraction/references/binwalk.md",
+      "sha256": "3aff20f7d36e3e08eab2106f8bc4c0951b7e9c64dba173d705b74321b1712a35",
+      "source_git_blob_sha": "6097e359bc5c810cdd22b8710946fc58df11c3cf",
+      "source_git_mode": "100644",
+      "bytes": 5010
+    },
+    {
+      "source_path": "03-逆向工程/firmware-extraction/references/encryption.md",
+      "sha256": "cf67597fa832e1f1f731cef56de34325f58524d4b7b2956cc599c40bba33511d",
+      "source_git_blob_sha": "416307efcea85d20917ca07f5576ccd215739e59",
+      "source_git_mode": "100644",
+      "bytes": 12151
+    },
+    {
+      "source_path": "03-逆向工程/firmware-extraction/references/filesystems.md",
+      "sha256": "3e9dd9397ae164be51b61390c3b99c935b0f2852849812e12f6a06dde687e8f2",
+      "source_git_blob_sha": "36a977e789910799069a318e181d3a483e124a21",
+      "source_git_mode": "100644",
+      "bytes": 8681
+    },
+    {
+      "source_path": "03-逆向工程/firmware-extraction/references/manual-extraction.md",
+      "sha256": "b0e97c5c4b27586dc3ad960ba5c97b6e0b16b34600684b69f3e9f2748e75773c",
+      "source_git_blob_sha": "a85147d5e7918b428d103ca4186231484c0eccc8",
+      "source_git_mode": "100644",
+      "bytes": 21436
+    },
+    {
+      "source_path": "03-逆向工程/firmware-extraction/references/troubleshooting.md",
+      "sha256": "ab2c51c1ef59190d16f881df2617ba88aa0752ef2da2193b2660e0f1c0c37d9f",
+      "source_git_blob_sha": "6ddc6b2fc9325c617518d98d72dee20ee109e5d9",
+      "source_git_mode": "100644",
+      "bytes": 2809
+    },
+    {
+      "source_path": "03-逆向工程/firmware-extraction/references/unblob.md",
+      "sha256": "fe3ea2a8e30d40307ea9b1ccd115bb4c5b98a2ac05ce2e4296b9123bfdf83153",
+      "source_git_blob_sha": "ffd8f2510e4600392d1e77e63ad601be16beca83",
+      "source_git_mode": "100644",
+      "bytes": 4817
+    }
+  ]
+}

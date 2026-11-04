@@ -1,0 +1,256 @@
+{
+  "repository": "aiming-lab/AutoResearchClaw",
+  "commit": "be4ba4755bf1b52220f25e13b2293b5956590070",
+  "items": [
+    {
+      "source_path": ".claude/skills/a-evolve/SKILL.md",
+      "name": "a-evolve",
+      "candidate_categories": [
+        "information",
+        "profile",
+        "research"
+      ],
+      "description_excerpt": "Apply A-Evolve's agentic evolution methodology to improve AI agent performance across runs. Use when the user",
+      "sha256": "7b8144bdd37d0b357b1074594be0aef557329747ebb3614c304d5caceaa61a5b",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aiming-lab/AutoResearchClaw@be4ba4755bf1b52220f25e13b2293b5956590070:.claude/skills/a-evolve/SKILL.md"
+    },
+    {
+      "source_path": ".claude/skills/biology-biopython/SKILL.md",
+      "name": "biology-biopython",
+      "candidate_categories": [],
+      "description_excerpt": "Bioinformatics with Biopython for sequence manipulation, file parsing, BLAST, and phylogenetics. Use when working with DNA",
+      "sha256": "82978a1df8d164a970d7bb015ed864e4fb23cf2620edfa406720665d78edaa35",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": ".claude/skills/chemistry-rdkit/SKILL.md",
+      "status": "scan-failed",
+      "error": "source_curl_exit_28"
+    },
+    {
+      "source_path": ".claude/skills/hypothesis-formulation/SKILL.md",
+      "name": "hypothesis-formulation",
+      "candidate_categories": [
+        "research"
+      ],
+      "description_excerpt": "Structured scientific hypothesis generation from observations. Use when formulating testable hypotheses, competing explanations, or experimental predictions.",
+      "sha256": "9f8f83a882b5b0ea8680188faf1f4c1fa9b6275a8020549b7d1a705d0b665246",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aiming-lab/AutoResearchClaw@be4ba4755bf1b52220f25e13b2293b5956590070:.claude/skills/hypothesis-formulation/SKILL.md"
+    },
+    {
+      "source_path": "external/agents/Biology-Agent/skills/fba-simulator/SKILL.md",
+      "name": "fba-simulator",
+      "candidate_categories": [],
+      "description_excerpt": "Run Flux Balance Analysis (FBA) and related constraint-based simulations using COBRApy. Covers standard FBA, parsimonious FBA",
+      "sha256": "c172928c11adaeea75eaaa49c163c70edc97de1c1dfffe7f637121ad8c3331af",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "external/agents/Biology-Agent/skills/flux-analyzer/SKILL.md",
+      "name": "flux-analyzer",
+      "candidate_categories": [
+        "profile"
+      ],
+      "description_excerpt": "Analyse FBA flux distributions to extract biological insights. Covers gene essentiality, phenotypic phase planes, flux sampling",
+      "sha256": "f291c24ea2a0735ca3554670e4046ed2fde093969428063d538b715b9c0efe8d",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aiming-lab/AutoResearchClaw@be4ba4755bf1b52220f25e13b2293b5956590070:external/agents/Biology-Agent/skills/flux-analyzer/SKILL.md"
+    },
+    {
+      "source_path": "external/agents/Biology-Agent/skills/gsmm-builder/SKILL.md",
+      "name": "gsmm-builder",
+      "candidate_categories": [],
+      "description_excerpt": "Build or load a genome-scale metabolic model (GSMM) using COBRApy. Covers loading from BIGG, constructing minimal",
+      "sha256": "348062aee3a951978f79ac707cc116e1bc9fd9a9ecaa479015fe3907bc294c2d",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "external/agents/Biology-Agent/skills/gsmm-validator/SKILL.md",
+      "name": "gsmm-validator",
+      "candidate_categories": [],
+      "description_excerpt": "Validate a COBRApy genome-scale metabolic model for mass/charge balance, stoichiometric consistency, biomass producibility, dead-end metabolites",
+      "sha256": "d1d730506f32d59a3ee286a115a4f5841daf073419debfcbe663c3b977372e03",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "external/agents/Biology-Agent/skills/mfa-pipeline-orchestrator/SKILL.md",
+      "name": "mfa-pipeline-orchestrator",
+      "candidate_categories": [],
+      "description_excerpt": "Orchestrate the full metabolic flux analysis pipeline from model loading to phenotype prediction and publication figures",
+      "sha256": "b244b759f6db3100c0af3578c76bc9ed724a803feee628cc620f41b5f353908f",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "external/agents/stat_research_agent/skills/stat-result-validator/SKILL.md",
+      "name": "stat-result-validator",
+      "candidate_categories": [
+        "information",
+        "research",
+        "decision"
+      ],
+      "description_excerpt": "Validate statistical research outputs for formulation quality, method-to- problem alignment, theory presence, experimental evidence, fair comparison",
+      "sha256": "15742a69a3b2da115a0c32360c8bbf541ff9d4c1df2126f309ca24062aa94279",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aiming-lab/AutoResearchClaw@be4ba4755bf1b52220f25e13b2293b5956590070:external/agents/stat_research_agent/skills/stat-result-validator/SKILL.md"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/domain/biology-biopython/SKILL.md",
+      "name": "biology-biopython",
+      "candidate_categories": [],
+      "description_excerpt": "Bioinformatics with Biopython for sequence manipulation, file parsing, BLAST, and phylogenetics. Use when working with DNA",
+      "sha256": "82978a1df8d164a970d7bb015ed864e4fb23cf2620edfa406720665d78edaa35",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/domain/chemistry-rdkit/SKILL.md",
+      "name": "chemistry-rdkit",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Computational chemistry with RDKit for molecular analysis, descriptors, fingerprints, and substructure search. Use when working with",
+      "sha256": "7cae29200713ce057f25aad893aed11ed3f2398704d3970ef8d64c89185f66c3",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "partial",
+      "record_id": "aiming-lab/AutoResearchClaw@be4ba4755bf1b52220f25e13b2293b5956590070:researchclaw/skills/builtin/domain/chemistry-rdkit/SKILL.md"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/domain/cv-classification/SKILL.md",
+      "name": "cv-classification",
+      "candidate_categories": [],
+      "description_excerpt": "Best practices for image classification tasks. Use when working on CIFAR, ImageNet, or other classification benchmarks.",
+      "sha256": "c145ba7e17e1432f16d2ec6a4303ce2bbccc098b7b9ad929ea56d96e7b008412",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/domain/cv-detection/SKILL.md",
+      "name": "cv-detection",
+      "candidate_categories": [],
+      "description_excerpt": "Best practices for object detection tasks. Use when working on COCO, VOC, or detection architectures like",
+      "sha256": "587e33f4b82b802a66788ac477014ae189ebf66ab31ca956bbc7b6ab286c6644",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/domain/nlp-alignment/SKILL.md",
+      "name": "nlp-alignment",
+      "candidate_categories": [],
+      "description_excerpt": "Best practices for LLM alignment techniques including RLHF, DPO, and instruction tuning. Use when working on",
+      "sha256": "0d1ba835ee18f83cfbbb953c0745adf1bcfa374dc8cdc35e28a302a5f59cbb5c",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/domain/nlp-pretraining/SKILL.md",
+      "name": "nlp-pretraining",
+      "candidate_categories": [],
+      "description_excerpt": "Best practices for language model pretraining and fine-tuning. Use when generating or reviewing NLP training code.",
+      "sha256": "ce910d10f9678a4955e59ec232cf3d9cc4f33dcea41afbd96f5fb554a3fa06db",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/domain/quantum-qiskit/SKILL.md",
+      "name": "quantum-qiskit",
+      "candidate_categories": [
+        "application_writing",
+        "planning"
+      ],
+      "description_excerpt": "Reference qiskit 2.x patterns for variational quantum machine learning. Covers data-encoding feature maps, variational quantum",
+      "sha256": "d4c5ae63e1b4d2090e0e8ae7f22beb3d24bf00f95e4a470371dff1ccc6afa90b",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aiming-lab/AutoResearchClaw@be4ba4755bf1b52220f25e13b2293b5956590070:researchclaw/skills/builtin/domain/quantum-qiskit/SKILL.md"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/domain/rl-policy-optimization/SKILL.md",
+      "name": "rl-policy-optimization",
+      "candidate_categories": [
+        "planning"
+      ],
+      "description_excerpt": "Best practices for reinforcement learning policy optimization. Use when working on RL agents, PPO, SAC, or",
+      "sha256": "2292f3b42fa250952e7b9b0f5bccd5fa5188d633d59c3986254499ad155a0a79",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aiming-lab/AutoResearchClaw@be4ba4755bf1b52220f25e13b2293b5956590070:researchclaw/skills/builtin/domain/rl-policy-optimization/SKILL.md"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/experiment/hypothesis-formulation/SKILL.md",
+      "name": "hypothesis-formulation",
+      "candidate_categories": [
+        "research"
+      ],
+      "description_excerpt": "Structured scientific hypothesis generation from observations. Use when formulating testable hypotheses, competing explanations, or experimental predictions.",
+      "sha256": "9f8f83a882b5b0ea8680188faf1f4c1fa9b6275a8020549b7d1a705d0b665246",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aiming-lab/AutoResearchClaw@be4ba4755bf1b52220f25e13b2293b5956590070:researchclaw/skills/builtin/experiment/hypothesis-formulation/SKILL.md"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/experiment/meta-analysis/SKILL.md",
+      "name": "meta-analysis",
+      "candidate_categories": [
+        "research",
+        "planning"
+      ],
+      "description_excerpt": "Statistical methods for combining results across multiple studies. Use when aggregating cross-study or cross-experiment results.",
+      "sha256": "4b60b49aedec7693ba09d8525bf87f3ec30bbaa9b551c2a10b58f7ddc6f1c990",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aiming-lab/AutoResearchClaw@be4ba4755bf1b52220f25e13b2293b5956590070:researchclaw/skills/builtin/experiment/meta-analysis/SKILL.md"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/tooling/data-loading/SKILL.md",
+      "name": "data-loading",
+      "candidate_categories": [],
+      "description_excerpt": "Optimize data loading pipeline to prevent GPU starvation. Use when setting up DataLoader or data preprocessing.",
+      "sha256": "75ae857593ba0f548f1942c540d07c22693398b6386a406c8700ccecf73508f9",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/tooling/distributed-training/SKILL.md",
+      "name": "distributed-training",
+      "candidate_categories": [],
+      "description_excerpt": "Multi-GPU and distributed training patterns with PyTorch DDP. Use when scaling training across GPUs.",
+      "sha256": "2a6628325fd1cf206aa60fe54f91139b69b85542955a4adfa9f0dcfebf5b1541",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/tooling/mixed-precision/SKILL.md",
+      "name": "mixed-precision",
+      "candidate_categories": [
+        "profile"
+      ],
+      "description_excerpt": "Use FP16/BF16 mixed precision to accelerate training and reduce memory. Use when optimizing",
+      "sha256": "9ffaa35a1be36eb25d639e8bb9614d4335aa215489ceb9af8c22c8a051108fd5",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aiming-lab/AutoResearchClaw@be4ba4755bf1b52220f25e13b2293b5956590070:researchclaw/skills/builtin/tooling/mixed-precision/SKILL.md"
+    },
+    {
+      "source_path": "researchclaw/skills/builtin/tooling/pytorch-training/SKILL.md",
+      "name": "pytorch-training",
+      "candidate_categories": [],
+      "description_excerpt": "Best practices for building robust PyTorch training loops. Use when generating or reviewing ML training code.",
+      "sha256": "baa9218ea6875944ebf603e035bf057c5262788e5e5a77076c78a66853750fc1",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    }
+  ],
+  "scope_mapping_version": "v2",
+  "updated_at": "2026-11-04T21:57:27.424084+00:00"
+}

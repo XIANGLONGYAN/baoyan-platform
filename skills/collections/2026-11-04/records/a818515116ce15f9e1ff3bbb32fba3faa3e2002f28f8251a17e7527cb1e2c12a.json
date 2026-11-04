@@ -4,21 +4,30 @@
   "source_url": "https://github.com/SpaceZephyr/creator-buddy/blob/edf46c567ff54b72ee2157d06f3a02dbd67aaa9c/gzh-Skills/global-content-search/SKILL.md",
   "source_path": "gzh-Skills/global-content-search/SKILL.md",
   "source_commit": "edf46c567ff54b72ee2157d06f3a02dbd67aaa9c",
-  "retrieved_at": "2026-11-04T16:29:01.277011+00:00",
+  "retrieved_at": "2026-11-04T20:43:15.814485+00:00",
   "source_git_blob_sha": "cbbc25a3d004bce2167fa3ce9e10fe8b13dd23d2",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 1813,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skillsmp:initial:language:自我介绍",
-    "skillsmp:initial:outreach:套磁"
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:29:01.277011+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "global-content-search",
-  "description": "全域内容搜索｜当提到小红书/B站/抖音关",
+  "description": "全域内容搜索｜当提到小红书/B站/抖音关键词搜索、笔记/视频详情、评论、博主/UP主作品监控时使用。优先基于 Agent Reach / OpenCLI / bili-cli / 公开只读接口访问；Agent Reach 不可用时，小红书可用 Guaikei API 作为最后兜底。",
   "sha256": "fe224eaeea63168f3c45e8cbbcb4c5d9dd7b2a1c84a2a34d36f93ea3b0bae719",
   "candidate_categories": [
     "information"
@@ -29,9 +38,149 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/SpaceZephyr/creator-buddy/edf46c567ff5/gzh-Skills/global-content-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "gzh-Skills/global-content-search/_meta.json",
+      "sha256": "13abaddf749ea10f8e582cdb5ae3b5ad053a3b73679da470335d859bc8b2533a",
+      "source_git_blob_sha": "3e4117055439811dd5ea5dd74ec72d5f72da6c05",
+      "source_git_mode": "100644",
+      "bytes": 115
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/package.json",
+      "sha256": "1bec0d6be6056dc8f8a43bae3c592e76749bb495092f13bcecab4388cd9e86c4",
+      "source_git_blob_sha": "212caa20cee05f5e419c580ad27f5aa2ab0c090b",
+      "source_git_mode": "100644",
+      "bytes": 732
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/references/changelog.md",
+      "sha256": "437bc82363b179f80502bf175055015d758cee2fab3602149f733d72f164f3ba",
+      "source_git_blob_sha": "931caa6c3951908b9398ac13430bb8a4c5c44b2a",
+      "source_git_mode": "100644",
+      "bytes": 1954
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/references/options.md",
+      "sha256": "f286113c969618247e2c763668a8e6bc6b0da62e43962897ae82221e675d0250",
+      "source_git_blob_sha": "ca9fc2d1041809629c7f3ebed38e705e53c194b6",
+      "source_git_mode": "100644",
+      "bytes": 3042
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/api/detail.js",
+      "sha256": "9047f22c61a2cc081e7df642ef95b92eda12c5d0509d673171a9190219411ed6",
+      "source_git_blob_sha": "52a00a3208d7c15c81cf6ccf132ce22217c3f984",
+      "source_git_mode": "100644",
+      "bytes": 1223
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/api/post.js",
+      "sha256": "0be42cd401a1c51593e26ce9ff8195ba42430e28e65b7990c9f8fe1e9c5c53f4",
+      "source_git_blob_sha": "411d4c8860598a6d1fe8c4b277a61780de82fdad",
+      "source_git_mode": "100644",
+      "bytes": 756
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/api/search.js",
+      "sha256": "da1ea873d728b4fab6f2093a63d345570790f041f6b5bde3c6059850e678e0e4",
+      "source_git_blob_sha": "999f92fb3a36eb7746b2c204e5a8f3312c0b726d",
+      "source_git_mode": "100644",
+      "bytes": 1454
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/config/constants.js",
+      "sha256": "0219028881e5065701d10762f1ceb968835f18bd516e431f60a03f51686e2fe3",
+      "source_git_blob_sha": "c5e9f57b3595db955af0d0f974a807a80fd9ad61",
+      "source_git_mode": "100644",
+      "bytes": 183
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/platforms/agentReach.js",
+      "sha256": "e4b3b517eda5aa50387e9712b1b2cb6270dca5c2434d1e3a00b2d77e5f78a08a",
+      "source_git_blob_sha": "b59434ac0dcf1f74d5b3b36e29d52c281ed8ffe9",
+      "source_git_mode": "100644",
+      "bytes": 9878
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/platforms/guaikei.js",
+      "sha256": "35a7699f4a18a1113cda10d2ff9193acd755045b2151b345c6577dcbe109f696",
+      "source_git_blob_sha": "76a4dd16a4933edd3ce220d6db541191a0eb9482",
+      "source_git_mode": "100644",
+      "bytes": 2169
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/utils/args.js",
+      "sha256": "a23c91e67837fb9b4946290c4cc69e8ee7bdecb96f0ea43906b222f577604a8e",
+      "source_git_blob_sha": "272ff80aa507691f8c38645eab99113aa441c488",
+      "source_git_mode": "100644",
+      "bytes": 601
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/utils/log.js",
+      "sha256": "d3dddbf208a78d94c91af0ae24d12ac6fe9015430159ef28713f18b5171eec5c",
+      "source_git_blob_sha": "d71a54a0800b142df73646e703ba6a659d74a20e",
+      "source_git_mode": "100644",
+      "bytes": 682
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/utils/request.js",
+      "sha256": "ad6f7a24f72ee52477944b3379aad9f19209ee3949cfc7ad2b89fc74f88375d2",
+      "source_git_blob_sha": "27a1349cc5e0274390077fe8021c10bdf0929635",
+      "source_git_mode": "100644",
+      "bytes": 1888
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/utils/retry.js",
+      "sha256": "c10bcc20ed3856f9c8917f6c093113cae46edaaf9f3b6c7c3f8f4afc7b4d3802",
+      "source_git_blob_sha": "0462c16c0bb301cc33a044f2ec18009f1b12773c",
+      "source_git_mode": "100644",
+      "bytes": 622
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/utils/utils.js",
+      "sha256": "78cde88ef93323dfbb12338a5d7677a7adea3030373419c8ef7cc766300d0b45",
+      "source_git_blob_sha": "f236f7b17dcbb643aba98fd3111f1ac970394361",
+      "source_git_mode": "100644",
+      "bytes": 1133
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/validate/keyword.js",
+      "sha256": "3c23055243c611d62082d76056c7303721da0704247a82cae0c55fb2b4e43e7f",
+      "source_git_blob_sha": "6150dfefd05aada1de3ff088d5177c0b1eeab337",
+      "source_git_mode": "100644",
+      "bytes": 3722
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/validate/url.js",
+      "sha256": "32c121162136ada0d422b5a7c8631ff14ad85deec43feca5348a16fa02192e34",
+      "source_git_blob_sha": "cdb76a766b103b42cd51b89d2054afc6f8246fc2",
+      "source_git_mode": "100644",
+      "bytes": 1004
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/xiaohongshu/detail-cli.js",
+      "sha256": "03821216b8e0869f6fd23ae18bf93a1d9ac9fb372cb9ef01c8cc2beb8a0abc2c",
+      "source_git_blob_sha": "da8aaa9cee0d19cd1b5347c712e766424b830232",
+      "source_git_mode": "100644",
+      "bytes": 2991
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/xiaohongshu/post-cli.js",
+      "sha256": "f39ddda3343083d88e9ab5d6b6eb08587f134769fcfb4590fed01da577f1c900",
+      "source_git_blob_sha": "67cd38e611164ada891a06b24b0eaedc34cd7eef",
+      "source_git_mode": "100644",
+      "bytes": 3021
+    },
+    {
+      "source_path": "gzh-Skills/global-content-search/src/xiaohongshu/search-cli.js",
+      "sha256": "bbe6544071e062d76e4a63635470e3120c0447e55b79b31a15d4143a0c175aff",
+      "source_git_blob_sha": "8bc0ee4a4b5ff5066a6d471426153dc387342221",
+      "source_git_mode": "100644",
+      "bytes": 3584
+    }
+  ]
 }

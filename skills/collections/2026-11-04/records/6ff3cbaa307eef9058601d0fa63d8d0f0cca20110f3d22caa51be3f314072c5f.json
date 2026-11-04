@@ -1,0 +1,86 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/kimi-usage-monitor/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/kimi-usage-monitor/SKILL.md",
+  "source_path": "data/kimi-usage-monitor/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:21:58.964363+00:00",
+  "source_git_blob_sha": "a112c687c31ccabb80087b00a60aa5a6d094017d",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "kimi-usage-monitor",
+  "description": "Monitor Kimi K2.5 API usage and quota from the Kimi console. Use when the agent needs to (1) Check remaining usage percentage and reset timers, (2) Make autonomous decisions about task prioritization based on available quota, (3) Monitor rate limit status before starting intensive operations, (4) Log usage patterns over time for resource planning. Essential for self-managing agents operating under quota constraints.",
+  "sha256": "715e36279ad872802461ff74c91044882a5288a174c2e52023150096fc4b3643",
+  "candidate_categories": [
+    "information",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/kimi-usage-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/kimi-usage-monitor/PLATFORM_SUPPORT.md",
+      "sha256": "9b831b8c456012dde020f3671e12b3479cd30415303ba54f4cda972092c74a61",
+      "source_git_blob_sha": "cb8759e9eb765eee41be57419a2821395fed6bb2",
+      "source_git_mode": "100755",
+      "bytes": 2828
+    },
+    {
+      "source_path": "data/kimi-usage-monitor/README.md",
+      "sha256": "ea7d985d01104eeb8b340526541411dd1f4783a7e5558a1439891cf8715d5991",
+      "source_git_blob_sha": "74ae53e51c43662b44678e7cf675af20de435031",
+      "source_git_mode": "100755",
+      "bytes": 2666
+    },
+    {
+      "source_path": "data/kimi-usage-monitor/check_usage.sh",
+      "sha256": "e74ca56d7245a931cebfe3646e8efb71eba0903c804670f1e2fe051e7d5071ed",
+      "source_git_blob_sha": "7fa6790f649ab44603f95cd1dd21fa69af62beaf",
+      "source_git_mode": "100755",
+      "bytes": 210
+    },
+    {
+      "source_path": "data/kimi-usage-monitor/scripts/fetch_usage.py",
+      "sha256": "ca7a26fe0bcc02e11e3249876d34768bd9594b10bcb68a7ab12d2d2fcc1b6986",
+      "source_git_blob_sha": "7ce622f86301f7d70b9896aec928db47b36a7dfd",
+      "source_git_mode": "100755",
+      "bytes": 4254
+    },
+    {
+      "source_path": "data/kimi-usage-monitor/scripts/preflight_check.py",
+      "sha256": "d0a1fcee7f8f198aaf062e41655a017b88c6e73c54ef6a6966f395bcf2acd471",
+      "source_git_blob_sha": "309bb1789b549fe51565f90773cc73211f901240",
+      "source_git_mode": "100755",
+      "bytes": 2253
+    },
+    {
+      "source_path": "data/kimi-usage-monitor/scripts/subagent_guard.py",
+      "sha256": "0887e32fd55f3c83f3dde7878e4cec11fbef6b1713fa401740500c646badc3b7",
+      "source_git_blob_sha": "2e43341ac3b617fc1a4b8540cf6cd43fbdc264ea",
+      "source_git_mode": "100755",
+      "bytes": 1308
+    },
+    {
+      "source_path": "data/kimi-usage-monitor/scripts/usage_logger.py",
+      "sha256": "37d6dcac8aef5caae8fb60c31a93b0edb0d141cb96080dfedac178fe14d28420",
+      "source_git_blob_sha": "abb2ad420e63b865d6655706cb018ff1fceb5706",
+      "source_git_mode": "100755",
+      "bytes": 1627
+    }
+  ]
+}

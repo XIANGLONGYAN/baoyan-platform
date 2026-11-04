@@ -1,0 +1,63 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/lead-extractor/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/lead-extractor/SKILL.md",
+  "source_path": "data/lead-extractor/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:23:39.760525+00:00",
+  "source_git_blob_sha": "2c51e099a544ad683e3379a121aac278c649eb0a",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lead-extractor",
+  "description": "Extract structured real-estate lead records from parsed message objects. Use when users ask to find leads in WhatsApp exports, extract name-phone-budget, or classify listing vs requirement posts. Recommended chain: run after message-parser and before india-location-normalizer. Do not use for storage, summaries, outbound messaging, or action execution.",
+  "sha256": "b15b07a5fcb3052497251e2d46d0f068042976479cbbe3238871883b655b1a6d",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/lead-extractor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/lead-extractor/agents/openai.yaml",
+      "sha256": "dad520c1e28ed9fc3fb43087ac059b5b2615fa977edd47fca90c56641fbc2eb1",
+      "source_git_blob_sha": "1cb56c85901dd333b5b90febd61b8ed8059e2c3e",
+      "source_git_mode": "100755",
+      "bytes": 287
+    },
+    {
+      "source_path": "data/lead-extractor/references/extraction-rules-re-india-v1.md",
+      "sha256": "845f9bb1ec707ae4d3d855b493e245180652e6a7c352f9412f016fa71ccb3c41",
+      "source_git_blob_sha": "db895fe37189afe71f0a9994b17aa40a086e5835",
+      "source_git_mode": "100755",
+      "bytes": 2599
+    },
+    {
+      "source_path": "data/lead-extractor/references/output-leads.schema.json",
+      "sha256": "395ef3429b81b2d9b54eaf7fb96206b0d96fe96c1fd420497334999de0d8b1b3",
+      "source_git_blob_sha": "605994338bd54e0b7c2b84a5bd7f929aa830ac19",
+      "source_git_mode": "100755",
+      "bytes": 2116
+    },
+    {
+      "source_path": "data/lead-extractor/references/parsed-message-input.schema.json",
+      "sha256": "58327f8d16fdf2d9a4f7338e486c3ded98b8abc0a0046d13e0982353748ae39f",
+      "source_git_blob_sha": "58d995b451aa17e3feb8ccff94c9973441911cb1",
+      "source_git_mode": "100755",
+      "bytes": 534
+    }
+  ]
+}

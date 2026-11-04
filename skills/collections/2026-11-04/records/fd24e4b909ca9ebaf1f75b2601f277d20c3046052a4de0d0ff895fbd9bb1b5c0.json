@@ -1,0 +1,56 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/ecommerce-scraper/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/ecommerce-scraper/SKILL.md",
+  "source_path": "data/ecommerce-scraper/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:05:55.185998+00:00",
+  "source_git_blob_sha": "5a2c9984888dcfcb3b45bae374d79a7b5e9482b2",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ecommerce-scraper",
+  "description": "爬取动态电商网站数据。使用Playwright处理JavaScript渲染的页面，支持Cloudflare反爬、隐躲API发现、分页抓取。适用于： (1) 爬取京东/淘宝/拼多多等中国电商， (2) 爬取Amazon/eBay等国际电商， (3) 价格监控和竞品分析， (4) 批量商品数据采集。",
+  "sha256": "8adacb0c1a4235e014dbe625334710d45449ef3b3a1d9405003ca495e47d751c",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/ecommerce-scraper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/ecommerce-scraper/scripts/api_discovery.py",
+      "sha256": "b75c8375321d9cda6e473847362cfeaaf94745b8cf086ed785855c6ab3ac9da1",
+      "source_git_blob_sha": "8e966258cbc23bb731a45f16bc37fcdf38f6d87e",
+      "source_git_mode": "100755",
+      "bytes": 4823
+    },
+    {
+      "source_path": "data/ecommerce-scraper/scripts/scrape.py",
+      "sha256": "8fadfdf7d561a049abcb7df355329cbaae228dc4a0be9063d3e1ba27e6d08e38",
+      "source_git_blob_sha": "1957898b1677e4331c625e7f81efd7400adfc3cb",
+      "source_git_mode": "100755",
+      "bytes": 10563
+    },
+    {
+      "source_path": "data/ecommerce-scraper/scripts/scrape_v2.py",
+      "sha256": "5de5abf2cbdfee259773f85709bc55d58f8314acf52fc2c2fc8a994e754aea85",
+      "source_git_blob_sha": "476d240fe583034df9476eba6351562a7e4b6611",
+      "source_git_mode": "100755",
+      "bytes": 12952
+    }
+  ]
+}

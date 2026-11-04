@@ -4,19 +4,27 @@
   "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/931184f93d78d90841bc66971fde8cc00539e027/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cs-onboard/SKILL.md",
   "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cs-onboard/SKILL.md",
   "source_commit": "931184f93d78d90841bc66971fde8cc00539e027",
-  "retrieved_at": "2026-11-04T16:32:28.222183+00:00",
+  "retrieved_at": "2026-11-04T21:58:12.469309+00:00",
   "source_git_blob_sha": "3ad0c7faab1990f38adfefd4426a574e9ee94de4",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 33,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:resume:简历优化"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:32:28.222183+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "cs-onboard",
-  "description": "Founder onboarding interview that captures company context across 7 dimensions. Invoke with /cs:setup for initial",
+  "description": "Founder onboarding interview that captures company context across 7 dimensions. Invoke with /cs:setup for initial interview or /cs:update for quarterly refresh. Generates ~/.claude/company-context.md used by all C-suite advisor skills.",
   "sha256": "56d2878d152286d5b502da87f06f82464165c20413d4b3c82cc552e55ddccf68",
   "candidate_categories": [
     "mentor",
@@ -28,9 +36,24 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/dvcrn/openclaw-skills-marketplace/931184f93d78/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cs-onboard/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cs-onboard/references/interview-guide.md",
+      "sha256": "9f585d97e010a08cf67e414a3a8769e66909e5fccc24bf092fa7befd9692caca",
+      "source_git_blob_sha": "b81bf5425cf37c67232760dc9e262c43adc1ae56",
+      "source_git_mode": "100644",
+      "bytes": 7739
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cs-onboard/templates/company-context-template.md",
+      "sha256": "6b75c487a3082f43531ef6b9911d88808d3bd60c6ea2b16193da817dd3950bf0",
+      "source_git_blob_sha": "d16db58805cf8fe8ff9f14da933ed1e3f883d4f4",
+      "source_git_mode": "100644",
+      "bytes": 3100
+    }
+  ]
 }

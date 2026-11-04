@@ -1,0 +1,92 @@
+{
+  "id": "ayushsaklani-min/skills@b5e00a6744c34e6ad2b010624cb1a19cb3db59da:skills/aaa2531349/ai-news-daily/SKILL.md",
+  "repository": "ayushsaklani-min/skills",
+  "source_url": "https://github.com/ayushsaklani-min/skills/blob/b5e00a6744c34e6ad2b010624cb1a19cb3db59da/skills/aaa2531349/ai-news-daily/SKILL.md",
+  "source_path": "skills/aaa2531349/ai-news-daily/SKILL.md",
+  "source_commit": "b5e00a6744c34e6ad2b010624cb1a19cb3db59da",
+  "retrieved_at": "2026-11-04T20:22:36.479705+00:00",
+  "source_git_blob_sha": "d77686048b8bfe8897eb94e713afef9d7c5acc8f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/aaa2531349/ai-news-daily/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "ai-news-daily-v1-0-3",
+  "description": "AI 新闻日报 v1.0.3 - 自动抓取全球 AI 行业最新动态，每日推送 10 条精选新闻。支持英文标题/内容自动翻译、400-500 字中文摘要、外部配置 (config.yaml)、失败重试、智能去重。安装后自动创建 OpenClaw 定时任务，每天早上 9:00 自动推送到对话框。用于定时抓取 AI 新闻、RSS 聚合、多语言支持。",
+  "sha256": "2b14e97fd994138bdf71e70f474df49583b8c33d60d6ceb82f829736de0336bc",
+  "candidate_categories": [
+    "information",
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ayushsaklani-min/skills/b5e00a6744c3/skills/aaa2531349/ai-news-daily/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/aaa2531349/ai-news-daily/_meta.json",
+      "sha256": "07eca84d1aa748c66d65cf29695379dd295b216ce3c3a1bb7cd549f1f11da3fb",
+      "source_git_blob_sha": "a72a023488576c35b9985900e2a794bd526e3fdd",
+      "source_git_mode": "100644",
+      "bytes": 467
+    },
+    {
+      "source_path": "skills/aaa2531349/ai-news-daily/config/config.yaml",
+      "sha256": "2ec4526e98008eed51875a49a6ad78f94df54f41659146c33f31d668d4e3a926",
+      "source_git_blob_sha": "18b9c0ea6f9e45be07cdf42f26af81e4bd60779a",
+      "source_git_mode": "100644",
+      "bytes": 1550
+    },
+    {
+      "source_path": "skills/aaa2531349/ai-news-daily/requirements.txt",
+      "sha256": "5dd2f107e3e13fe8362c35472a83efe5e6f5264f5c7bf2827d572b2a86823a02",
+      "source_git_blob_sha": "44949242a41bea88ad748bfe96b213c3692bf1fc",
+      "source_git_mode": "100644",
+      "bytes": 101
+    },
+    {
+      "source_path": "skills/aaa2531349/ai-news-daily/run.sh",
+      "sha256": "0dbb48b4f789f3d87e39b3ce626d7ebc70153d591ab47f0814bdb87ec9b2f8ab",
+      "source_git_blob_sha": "9916a18493be756e2e7898b300ff06d9888fe68f",
+      "source_git_mode": "100644",
+      "bytes": 623
+    },
+    {
+      "source_path": "skills/aaa2531349/ai-news-daily/src/daily_fetch.py",
+      "sha256": "7af8c9c4cf8330f73738f61214fc907074efa3f66dd401ee563be9fe7da38498",
+      "source_git_blob_sha": "891cbbb1ac0932e131682a6905c3638e35b49b82",
+      "source_git_mode": "100644",
+      "bytes": 20205
+    },
+    {
+      "source_path": "skills/aaa2531349/ai-news-daily/src/generate_summary.py",
+      "sha256": "93f4016e481bbf665c14e132e52112ba9762a586c870f120486feffc5263d09d",
+      "source_git_blob_sha": "4eb50d5251ddfd3fcd53f98b1dff7ff8ed0f63e0",
+      "source_git_mode": "100644",
+      "bytes": 6568
+    },
+    {
+      "source_path": "skills/aaa2531349/ai-news-daily/src/translator.py",
+      "sha256": "7cbad02fb568539525f7d5a9104d2bb17e835f58187676358c97a42b5b4d5ff6",
+      "source_git_blob_sha": "eed468bb8592db50dce2f727d4d7ba23d51755e0",
+      "source_git_mode": "100644",
+      "bytes": 5579
+    }
+  ]
+}

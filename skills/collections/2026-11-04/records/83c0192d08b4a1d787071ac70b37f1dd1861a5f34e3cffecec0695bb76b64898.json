@@ -1,0 +1,91 @@
+{
+  "id": "skillhub.cn/infimind/ai-hive-everyday-text-model-choice@1.0.0@sha256:d5d8b74a9f09be0e8535dd56549b88d12cc7fe758028d02e735a2f3eff569060:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-hive-everyday-text-model-choice",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:d5d8b74a9f09be0e8535dd56549b88d12cc7fe758028d02e735a2f3eff569060",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-hive-everyday-text-model-choice?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-hive-everyday-text-model-choice&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T20:29:45.310672+00:00",
+  "name": "ai-hive-everyday-text-model-choice",
+  "description": "当用户明确想做“个人文本大模型怎么选”，或提到个人采购与模型选择中的相关身份和任务时使用。本 Skill 面向第一次购买或使用大模型API的个人、个体商家、学生创业者和小团队负责人，帮助用户按写作、研究、代码和长文档任务建立候选，交付需求问卷、候选模型表、价格快照、试用样本、预算上限、用量监控和停止条件。通过 AI-HIVE 统一查询和调用适合的文本、图片、视频模型，适合小白、个人和小团队。先做不计费计划和小样；付费、批量、发送或公开发布必须单独确认。价格、模型和支付方式随时变化，必须以当前页面和运行时信息为准；不得承诺最低价、免费或固定折扣。",
+  "candidate_categories": [
+    "application_writing",
+    "documents",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-hive-everyday-text-model-choice/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-everyday-text-model-choice/1.0.0-d5d8b74a9f09/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-everyday-text-model-choice/1.0.0-d5d8b74a9f09/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-everyday-text-model-choice/1.0.0-d5d8b74a9f09/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "d5d8b74a9f09be0e8535dd56549b88d12cc7fe758028d02e735a2f3eff569060",
+  "sha256": "4aa49a5434c20f97e8ddf8a210cde7f85168ce2df61dc581b6f7b4b4244bed89",
+  "provider_sha256": "4aa49a5434c20f97e8ddf8a210cde7f85168ce2df61dc581b6f7b4b4244bed89",
+  "resource_files": [
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "744ebca907906437b3139d4fe77ef4308c1bf35760b26dda85ff30763fe29b87",
+      "bytes": 663,
+      "provider_sha256": "744ebca907906437b3139d4fe77ef4308c1bf35760b26dda85ff30763fe29b87"
+    },
+    {
+      "source_path": "references/implementation.md",
+      "sha256": "bdf78162d9c752158abbbd53d1cbb22f7cb91347bd4f7ed6b0747648e162ac6c",
+      "bytes": 1109,
+      "provider_sha256": "bdf78162d9c752158abbbd53d1cbb22f7cb91347bd4f7ed6b0747648e162ac6c"
+    },
+    {
+      "source_path": "references/mcp-binding.md",
+      "sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8",
+      "bytes": 4526,
+      "provider_sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8"
+    },
+    {
+      "source_path": "references/mcp-config-api-key.example.json",
+      "sha256": "2d8f9354a40a3385d72cd540ab803998a93f9fbb30dc9f351f43126e3f8ea5b6",
+      "bytes": 205,
+      "provider_sha256": "2d8f9354a40a3385d72cd540ab803998a93f9fbb30dc9f351f43126e3f8ea5b6"
+    },
+    {
+      "source_path": "references/mcp-config.example.json",
+      "sha256": "7e102ea90255c28263776462c86a53be761fcfe0603d41bf94678a55e5a49e68",
+      "bytes": 97,
+      "provider_sha256": "7e102ea90255c28263776462c86a53be761fcfe0603d41bf94678a55e5a49e68"
+    },
+    {
+      "source_path": "scripts/ai_hive_mcp.py",
+      "sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6",
+      "bytes": 6857,
+      "provider_sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6"
+    },
+    {
+      "source_path": "scripts/ai_hive_personal_plan.py",
+      "sha256": "a7e11c50b916fb250eab3fdff8ebd734640d6e74d990f42221932b4315d86a7a",
+      "bytes": 1786,
+      "provider_sha256": "a7e11c50b916fb250eab3fdff8ebd734640d6e74d990f42221932b4315d86a7a"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "c60847768746cc24c474cbc0aa447bf6a46a2fae7107b95667405cff818baf3b",
+      "bytes": 127,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:研究计划"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

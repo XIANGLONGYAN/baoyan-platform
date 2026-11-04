@@ -1,0 +1,58 @@
+{
+  "id": "little3tar/paper-anti-aigc@22c268fc3e94717dcfcf4ff8ea73f7047c3ffc2d:skills/docx-translator/SKILL.md",
+  "repository": "little3tar/paper-anti-aigc",
+  "source_url": "https://github.com/little3tar/paper-anti-aigc/blob/22c268fc3e94717dcfcf4ff8ea73f7047c3ffc2d/skills/docx-translator/SKILL.md",
+  "source_path": "skills/docx-translator/SKILL.md",
+  "source_commit": "22c268fc3e94717dcfcf4ff8ea73f7047c3ffc2d",
+  "retrieved_at": "2026-11-04T19:55:39.279589+00:00",
+  "source_git_blob_sha": "5aa54c4326a525930832fc82b30a27f7e3b811a0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 20,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "docx-translator",
+  "description": "用于将 Word 文档(.docx)内容翻译为中文。用户要求翻译 Word 文档、翻译 docx 文件、 将英文论文翻译为中文、docx 中译、Word 文件翻译成中文、translate docx to Chinese、 Word document translation 时使用。也适用于需要保留原文档格式的学术论文、技术报告、工程文档翻译场景。",
+  "sha256": "baba91d5ab39f8ba6a7fa98f8ff75cb23ab40f4b5a940df0281f19e9811c82f3",
+  "candidate_categories": [
+    "language",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/little3tar/paper-anti-aigc/22c268fc3e94/skills/docx-translator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/docx-translator/agents/openai.yaml",
+      "sha256": "c98ab537e3024cba09a6707d277f83f110ddfce0b3a63757414171ecec325b1c",
+      "source_git_blob_sha": "7db33d637e51767c70dd43b60df1e54bd6c4ba30",
+      "source_git_mode": "100644",
+      "bytes": 236
+    },
+    {
+      "source_path": "skills/docx-translator/scripts/apply_translations.py",
+      "sha256": "d6bcaf0c5d14f9254087257043b8fd4672d790a6074e6ab5fbde438fb308e7ea",
+      "source_git_blob_sha": "ee9160b63fa6818db0093dd119ed226536397316",
+      "source_git_mode": "100644",
+      "bytes": 1928
+    },
+    {
+      "source_path": "skills/docx-translator/scripts/export_paragraphs.py",
+      "sha256": "140d69373b43e5de3067accf78074573370ed55c3b2f00aa118ebbc32ce5b45a",
+      "source_git_blob_sha": "8bdf7cf617ea0730ae090abd5803ca0922ad7e10",
+      "source_git_mode": "100644",
+      "bytes": 2008
+    }
+  ]
+}

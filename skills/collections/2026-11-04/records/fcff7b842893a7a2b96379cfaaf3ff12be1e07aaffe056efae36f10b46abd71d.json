@@ -4,19 +4,108 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/SKILL.md",
   "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:56:34.746973+00:00",
+  "retrieved_at": "2026-11-04T21:05:35.572776+00:00",
   "source_git_blob_sha": "730008571ce0b11a4d4af30f53c2c337a2a3ce86",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/list-segment-builder/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/list-segment-builder/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:56:34.746973+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "preference-frequency-manager",
-  "description": "Use when the user asks to \"build a preference center\", \"set up a frequency opt-down ladder",
+  "description": "Use when the user asks to \"build a preference center\", \"set up a frequency opt-down ladder\", \"give people a step-down instead of unsubscribe\", or \"design a topic/cadence preference page\"; produces a preference-center field spec, a frequency/topic opt-down ladder (down-tier paths that substitute for a hard unsubscribe), a preference-to-suppression mapping, and a SEND N-dimension sub-item note on preference-center / frequency options offered. Not for the lifecycle flow map or cadence governance — use email-sequence-designer; not for the consent/suppression record itself — use consent-registry; not for computing EQS or ruling the N1 unsubscribe veto — use email-quality-auditor. 邮件偏好中心/降频阶梯设计/退订替代降档",
   "sha256": "574712c374219d925be43d7b103896cb301a869a2bd8764c91a1c14b4961c9bf",
   "candidate_categories": [
     "outreach",
@@ -30,9 +119,94 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/description_ar.txt",
+      "sha256": "4cfe57c8c223618ece0b9c8327e5d9ff4b0e3d01026f4e44dab5e8047e5f2fc0",
+      "source_git_blob_sha": "f91a127629a2d836522d0b1d29851c86287f07f0",
+      "source_git_mode": "100644",
+      "bytes": 1169
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/description_cn.txt",
+      "sha256": "c8e572fc83c5bba970af842ed46b7233464bd1e2ea312edfce260a40ae7058bd",
+      "source_git_blob_sha": "549869a434a0a85f0cb4f0412b9b774798fcef23",
+      "source_git_mode": "100644",
+      "bytes": 683
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/description_de.txt",
+      "sha256": "e56c89c77da026d868bb5604aa6ab3cb3b42d9b44fdb72b9ef2dada8c37cd59f",
+      "source_git_blob_sha": "2c99a7ce862de86f35b2d793f4d62095d15cf79c",
+      "source_git_mode": "100644",
+      "bytes": 968
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/description_en.txt",
+      "sha256": "623c20bf2fc07cdc2429aab3e9027798510663767ed4c3a987f8151bc6b3bc6e",
+      "source_git_blob_sha": "20b1b1f5aa94b1661031f47dd75a9675251a41a0",
+      "source_git_mode": "100644",
+      "bytes": 747
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/description_es.txt",
+      "sha256": "312e0b81834b77ac4079610577045e9ae4d78475cae0adace9db94571d6993a7",
+      "source_git_blob_sha": "3618722f11d8dc36900bb44ed8d4d3a93ca57ed4",
+      "source_git_mode": "100644",
+      "bytes": 1033
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/description_fr.txt",
+      "sha256": "14bc235ae1bc328b7d9475d2f130b094ff43f45bfaafea04489ae645b0b13d0a",
+      "source_git_blob_sha": "95c1d66777e6dfc1ee05ec9d92228598fff73dad",
+      "source_git_mode": "100644",
+      "bytes": 1019
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/description_it.txt",
+      "sha256": "ce068fb88bd4ba6c27da898f8334655c4634ef76f1680945f76b83c81a9a00d6",
+      "source_git_blob_sha": "974f86416c44b28eb6da49597e58f6af277f9ee1",
+      "source_git_mode": "100644",
+      "bytes": 1007
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/description_ja.txt",
+      "sha256": "d76c1df9081ab9ab87f8defbf8623407e2a590045adf13fcfd7f8ba38e008f0d",
+      "source_git_blob_sha": "846e36811b7cd80d74cea64608bfd5780ce12dbf",
+      "source_git_mode": "100644",
+      "bytes": 1183
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/description_ko.txt",
+      "sha256": "af0cae8e5e7596775e15a18633aa26810769e8785214e76864e2dbb3d1d1394b",
+      "source_git_blob_sha": "230b5212c3cadeb1c090da65ea9edcf2aac59b99",
+      "source_git_mode": "100644",
+      "bytes": 907
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/description_ru.txt",
+      "sha256": "da9386e6252fef089ca6fed12209edd29d8f5de6a53d5ab6feb1fbedaef3b199",
+      "source_git_blob_sha": "60562dceb7c742e7b8c5a67c8025af69cd1bf229",
+      "source_git_mode": "100644",
+      "bytes": 1482
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/description_tw.txt",
+      "sha256": "179510f1252c3ee210c1dc63baa8c2e2d011cb123c94f3190b09501a76e73092",
+      "source_git_blob_sha": "01776ed53a755fe2ddb0c0b4b63d129ee98f749a",
+      "source_git_mode": "100644",
+      "bytes": 686
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/preference-frequency-manager/stats.json",
+      "sha256": "85f883e84f7f4e893e2cfb61a435322d07f910e4b18ecb048a8b7d4e11483058",
+      "source_git_blob_sha": "cb1900653847cd9bdd884122c183792244a51190",
+      "source_git_mode": "100644",
+      "bytes": 70
+    }
+  ]
 }

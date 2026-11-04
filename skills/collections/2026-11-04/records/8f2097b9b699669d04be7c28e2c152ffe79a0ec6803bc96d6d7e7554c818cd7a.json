@@ -1,0 +1,34 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/coupling-analysis/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/coupling-analysis/SKILL.md",
+  "source_path": "skills/coupling-analysis/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T20:30:49.973990+00:00",
+  "source_git_blob_sha": "417411bb03a87d4e749df135e14024f4959387b1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "coupling-analysis",
+  "description": "改动前的耦合分析（Coupling Analysis / 防蝴蝶效应）——任何改动「共享参数、共享状态、 公共接口、全局常量、被多处引用的逻辑」之前，先画约束图，找出互斥约束与影响面， 再决定动手。触发场景：改参数/阈值/常量；改被多个模块调用的函数；改数据库 schema； 改 API 契约；改配置默认值；用户说\"改一下 X\"但 X 与 Y 耦合时； 以及任何一次\"改完这个发现另一个坏了\"的感觉出现时（说明上一轮没做本流程）。 **遇到影响关键决策的互斥约束，必须停下来让用户拍板，不得自作主张替用户选。** 不要用于纯新增（新文件、新独立函数）或不改动既有依赖的局部实现。",
+  "sha256": "9532fb9df473a5d51039d0e210592d15d5f7807b143952255896bda22aa41a63",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/coupling-analysis/SKILL.md",
+  "resource_files": []
+}

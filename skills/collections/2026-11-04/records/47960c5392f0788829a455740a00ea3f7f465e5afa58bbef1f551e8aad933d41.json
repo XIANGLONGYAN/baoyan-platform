@@ -4,19 +4,27 @@
   "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/931184f93d78d90841bc66971fde8cc00539e027/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/board-deck-builder/SKILL.md",
   "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/board-deck-builder/SKILL.md",
   "source_commit": "931184f93d78d90841bc66971fde8cc00539e027",
-  "retrieved_at": "2026-11-04T16:32:09.985204+00:00",
+  "retrieved_at": "2026-11-04T21:59:04.018546+00:00",
   "source_git_blob_sha": "734a68abd8b3a2d12fc0ffe1bfeabeac9d3ba08b",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 33,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:resume:简历优化"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:32:09.985204+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "board-deck-builder",
-  "description": "Assembles comprehensive board and investor update decks by pulling perspectives from all C-suite roles. Use when",
+  "description": "Assembles comprehensive board and investor update decks by pulling perspectives from all C-suite roles. Use when preparing board meetings, investor updates, quarterly business reviews, or fundraising narratives. Covers structure, narrative framework, bad news delivery, and common mistakes.",
   "sha256": "3e14805bd4fe6f631ad14b402501a15869fa0abd707ed0ce6021b016990b5576",
   "candidate_categories": [
     "information"
@@ -27,9 +35,24 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/dvcrn/openclaw-skills-marketplace/931184f93d78/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/board-deck-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/board-deck-builder/references/deck-frameworks.md",
+      "sha256": "b823760b183e37ff7fbff3886aea5a5f4df0594c522cd8509ea608b612efcab1",
+      "source_git_blob_sha": "1b11c720773de0dec530d43fca78259b6229f32a",
+      "source_git_mode": "100644",
+      "bytes": 6952
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/board-deck-builder/templates/board-deck-template.md",
+      "sha256": "1df40f597f402f016b75d1eaf8ac3c7b05a7c5e7ba76412d294f1804347d1d49",
+      "source_git_blob_sha": "c25324b2cb03f99a3d572ca4ed5c4b1b3e3e77ab",
+      "source_git_mode": "100644",
+      "bytes": 5885
+    }
+  ]
 }

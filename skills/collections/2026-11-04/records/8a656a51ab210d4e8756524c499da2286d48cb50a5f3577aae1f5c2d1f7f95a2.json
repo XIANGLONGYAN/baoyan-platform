@@ -1,0 +1,85 @@
+{
+  "id": "ahang1598/doubao-workbuddy-qwenwork-skills@1427bcba23a8d16b6ee04e8b176f8eede45a131b:qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-mail/SKILL.md",
+  "repository": "ahang1598/doubao-workbuddy-qwenwork-skills",
+  "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-mail/SKILL.md",
+  "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-mail/SKILL.md",
+  "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
+  "retrieved_at": "2026-11-04T22:01:41.812374+00:00",
+  "source_git_blob_sha": "8b2580a12044579ec62b8e1718cd0aeccda59b52",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 92,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dingtalk-mail",
+  "description": "钉钉邮箱读写、搜索、回复与转发。Use when 用户说发邮件/查邮件/回邮件/转发邮件/未读邮件/邮件搜索/邮箱附件。一句话发邮件时先用 dingtalk-contact 解析并确认收件人，再由本 skill 发送；不做钉钉消息（走 dingtalk-chat）、紧急通知（走 dingtalk-misc）。命令前缀：dws mail。",
+  "sha256": "f94cf3fe9527cd330ed5ad313f3985d55e081b977f289715763c619336a5b418",
+  "candidate_categories": [
+    "information",
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-mail/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-mail/references/09-mail.md",
+      "sha256": "49877703443791be0658a1fc491affa30e9852a203921aae474441795d82aefb",
+      "source_git_blob_sha": "12636d5e5ec6a77b6683663336130dfd7c38011e",
+      "source_git_mode": "100755",
+      "bytes": 5055
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-mail/references/intent-guide.md",
+      "sha256": "37b7833f49ac36ab9dd08046ff7d0221bf00d21e5bb1ab039739bb1f1bc83cd0",
+      "source_git_blob_sha": "9a01270162ace055e802e77ad786a20be7f476c3",
+      "source_git_mode": "100755",
+      "bytes": 825
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-mail/references/lite-recipes.md",
+      "sha256": "f1c92a427d24f70aa68abd63bc11f04a128831706cc9f5647f766e8d5d5ee06d",
+      "source_git_blob_sha": "a3065e88fd38e5f87ae09d7e2417a6556450e3dc",
+      "source_git_mode": "100755",
+      "bytes": 2511
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-mail/references/mail.md",
+      "sha256": "666c9b68f571733428b53003f4bc3100c2c15688219738c82fca7ac2b41309cb",
+      "source_git_blob_sha": "7ba5d94a7cf07a10925bc4a81c55a9d01e576567",
+      "source_git_mode": "100755",
+      "bytes": 87254
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-mail/references/recipes/conventions.md",
+      "sha256": "ba3b7d98cf729b486831558e0bd6e281b6a72f062b3799828ad2180d1d13dc33",
+      "source_git_blob_sha": "803212b81c73e418d99773df2c14aaef47b94a80",
+      "source_git_mode": "100755",
+      "bytes": 3438
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-mail/scripts/mail_send_with_cc.py",
+      "sha256": "26f3934e6a4bdb736c75e5e159c208d75b150a0973deea441343b059c29565b6",
+      "source_git_blob_sha": "207f64f68bd6a23cab80a368ecd61817486b53a8",
+      "source_git_mode": "100755",
+      "bytes": 3500
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-mail/scripts/mail_unread_summary.py",
+      "sha256": "04614351c0de07a8bbdccc88d27dbf4abf23d2e495aa9df0a786dfbb166a8409",
+      "source_git_blob_sha": "7005d787d8510be1770a4381e983badf08f81b51",
+      "source_git_mode": "100755",
+      "bytes": 3212
+    }
+  ]
+}

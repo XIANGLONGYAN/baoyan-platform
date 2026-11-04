@@ -4,21 +4,28 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/research-paper-writing/SKILL.md",
   "source_path": ".agent-skills/research-paper-writing/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:30:47.027702+00:00",
+  "retrieved_at": "2026-11-04T21:58:29.723268+00:00",
   "source_git_blob_sha": "9d66f00cd56d337396d1b1acc205f5bfb2fdc06a",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:47.027702+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "research-paper-writing",
-  "description": "Draft and revise ML, CV, NLP, and systems research papers with strong claim-evidence flow, reviewer-aware structure",
+  "description": "Draft and revise ML, CV, NLP, and systems research papers with strong claim-evidence flow, reviewer-aware structure, and submission-ready section planning. Use when the user needs help with an abstract, introduction, related work, method, experiments, ablations, discussion, figures/tables, checklist coverage, or rebuttal / response-letter writing for a paper. Triggers on: research paper, academic paper, ML paper, NeurIPS paper, ICLR paper, CVPR paper, experiments section, ablation plan, related work, contribution framing, reviewer response, rebuttal, camera-ready revision.",
   "sha256": "cafe4dd5bdc737d32dee42c2b21f0434132f9714f2accea53bde5b23aec48f20",
   "candidate_categories": [
     "information",
@@ -32,9 +39,45 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/research-paper-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/research-paper-writing/SKILL.toon",
+      "sha256": "3aee931b358b1772ffcf4ca6fafa254ea5aeccdf25dbce67a535e07c3a4f2901",
+      "source_git_blob_sha": "52c34e3b1095d87eeb61f9e798aa0a66d8b0fc28",
+      "source_git_mode": "100644",
+      "bytes": 1935
+    },
+    {
+      "source_path": ".agent-skills/research-paper-writing/evals/evals.json",
+      "sha256": "c00315794df29cfd0fa247e2abdf6806f50fb54e28b305098aad08649cc0d42d",
+      "source_git_blob_sha": "03b40f3632fd733d36af63de138d91d6ec39b352",
+      "source_git_mode": "100644",
+      "bytes": 1860
+    },
+    {
+      "source_path": ".agent-skills/research-paper-writing/references/claim-evidence-packet.md",
+      "sha256": "94750e60eb5556084adf55379124219968d1a0c12ae62fd2f2bc72901ee6641f",
+      "source_git_blob_sha": "3cc81d8b9c6e01c6ef927f58972dd4fb7f9ec39f",
+      "source_git_mode": "100644",
+      "bytes": 1192
+    },
+    {
+      "source_path": ".agent-skills/research-paper-writing/references/experiment-and-figure-coverage.md",
+      "sha256": "30dee70dd779d78f40e25e9ffabfa0fbbcf2e4c22240bcad9b641e3cf96bd170",
+      "source_git_blob_sha": "2a7b5bf4fccf1385a1a7630f1accdf0bf0c59cb9",
+      "source_git_mode": "100644",
+      "bytes": 1195
+    },
+    {
+      "source_path": ".agent-skills/research-paper-writing/references/rebuttal-and-camera-ready.md",
+      "sha256": "6390c52de00ef3648bbca04a4079429826c0af4260224873bb9a2bcb076e1b98",
+      "source_git_blob_sha": "b371e78d0963b19f5cc7e43ead1e8ba47e2d94ba",
+      "source_git_mode": "100644",
+      "bytes": 1124
+    }
+  ]
 }

@@ -1,0 +1,59 @@
+{
+  "id": "volcengine/OpenViking@3e0c9dcc47cffec3de07e82e238d11a6c21e8915:agent-plugins/skills/ov-kanban/SKILL.md",
+  "repository": "volcengine/OpenViking",
+  "source_url": "https://github.com/volcengine/OpenViking/blob/3e0c9dcc47cffec3de07e82e238d11a6c21e8915/agent-plugins/skills/ov-kanban/SKILL.md",
+  "source_path": "agent-plugins/skills/ov-kanban/SKILL.md",
+  "source_commit": "3e0c9dcc47cffec3de07e82e238d11a6c21e8915",
+  "retrieved_at": "2026-11-04T20:42:29.399264+00:00",
+  "source_git_blob_sha": "53d6735735397aa40bd0e0073e4d3828cca91914",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 41525,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:pdf:page2",
+    "skillsmp:pagination-followup:resume extraction:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ov-kanban",
+  "description": "Work through tasks on a kanban board stored in OpenViking (viking://agent/kanban/<board>/, one markdown file per task). Use when the user says \"ov kanban\", \"kanban\", \"看板\", asks to put a task on the board, hand off the current work, continue a task another agent started, or run an unattended task loop. A board holds many tasks; each task file is the handoff itself - a frontmatter header (id, status, owner, board) plus Goal, Context, Decisions, Progress, Next, Questions, Log - and its process detail is folded into an archive file instead of being summarized away, so any agent with the `ov` CLI can resume it and drill down when needed.",
+  "sha256": "422af43294ecfa5ad92bf90424228f46e98d48534636da9654da6b1e23504259",
+  "candidate_categories": [
+    "resume",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/volcengine/OpenViking/3e0c9dcc47cf/agent-plugins/skills/ov-kanban/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent-plugins/skills/ov-kanban/README.md",
+      "sha256": "10df468d16a345024b69c2b3108deb5251ad1dc83e43a1de9d1e5fd345b6c72a",
+      "source_git_blob_sha": "885184b5d6ff892849dfc46a52e90c3363d0ae24",
+      "source_git_mode": "100644",
+      "bytes": 5111
+    },
+    {
+      "source_path": "agent-plugins/skills/ov-kanban/references/loop.sh",
+      "sha256": "3775b9f397b09c585d643563ae749a81deb9ee8e92802de027894873b457c3bc",
+      "source_git_blob_sha": "7b99a2fa4440c8558f7cb91dafeaf39b80f8f9ec",
+      "source_git_mode": "100644",
+      "bytes": 3125
+    },
+    {
+      "source_path": "agent-plugins/skills/ov-kanban/references/task-template.md",
+      "sha256": "d426937caf934cefa09bb993d9448827f69b460e03dedd327d35f5b269306dac",
+      "source_git_blob_sha": "449689c6b3a45cb85c5b76b8d002a04ae8a7e9d4",
+      "source_git_mode": "100644",
+      "bytes": 912
+    }
+  ]
+}

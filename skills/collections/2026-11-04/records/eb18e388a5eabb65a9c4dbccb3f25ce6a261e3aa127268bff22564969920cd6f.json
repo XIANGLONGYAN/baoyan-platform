@@ -4,12 +4,13 @@
   "source_url": "https://github.com/bighardperson/computer-science-skills-collection/blob/e9f99fd7fed597ab4bb6864a5968d29e1db4fb42/skills/crawl4ai-skill/SKILL.md",
   "source_path": "skills/crawl4ai-skill/SKILL.md",
   "source_commit": "e9f99fd7fed597ab4bb6864a5968d29e1db4fb42",
-  "retrieved_at": "2026-11-04T15:27:35.357821+00:00",
+  "retrieved_at": "2026-11-04T21:39:54.457828+00:00",
   "source_git_blob_sha": "f9d235f49c9f8fb0ad619c91baf8e4b5a28e415c",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 66,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:幻灯片",
     "skills.sh:initial:documents:文字识别",
     "skills.sh:initial:documents:文档处理",
@@ -17,17 +18,22 @@
     "skills.sh:initial:profile:personal knowledge"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
   "prior_attempts": [
     {
       "retrieved_at": "2026-11-04T14:39:17.910526+00:00",
       "status": "metadata-only",
       "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T15:27:35.357821+00:00",
+      "status": "metadata-only",
+      "error": null
     }
   ],
   "name": "crawl4ai-skill",
-  "description": "Web crawling and scraping tool with LLM-optimized output. 网页爬虫爬取工具",
+  "description": "Web crawling and scraping tool with LLM-optimized output. 网页爬虫爬取工具 | Web crawler, web scraper, spider. DuckDuckGo search, site crawling, dynamic page scraping. 智能搜索爬取 | Free, no API key required.",
   "sha256": "a926ed2c033de82e29d2269e5bb795c717842d5420340f3f71e318fec309ad0c",
   "candidate_categories": [
     "information"
@@ -35,12 +41,27 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": "NOASSERTION",
+  "license": "MIT-0",
   "source_license_path": null,
   "declared_skill_license": "MIT-0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT-0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT-0.html",
+  "path": "skills/collections/2026-11-04/sources/bighardperson/computer-science-skills-collection/e9f99fd7fed5/skills/crawl4ai-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/crawl4ai-skill/.clawhub/origin.json",
+      "sha256": "a7cfd45bd77c51ced232546fed2b575ab9a308a21dca330c3538e408fd618855",
+      "source_git_blob_sha": "48ddb97733d74387283238d85f99ee29bf9cc15d",
+      "source_git_mode": "100644",
+      "bytes": 147
+    },
+    {
+      "source_path": "skills/crawl4ai-skill/_meta.json",
+      "sha256": "85d8c39f759a870419bcc30fd7263689ce564000d247d8345068c0cb559325a4",
+      "source_git_blob_sha": "6f46b9839ca3438b6f62afe990956e5025f6de6c",
+      "source_git_mode": "100644",
+      "bytes": 134
+    }
+  ]
 }

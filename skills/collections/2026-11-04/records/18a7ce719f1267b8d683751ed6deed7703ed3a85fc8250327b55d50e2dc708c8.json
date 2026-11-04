@@ -1,0 +1,70 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/model-fallback/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/model-fallback/SKILL.md",
+  "source_path": "skills/model-fallback/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T20:37:06.645685+00:00",
+  "source_git_blob_sha": "c0ab6236a6fa55eee5469dc20fead41d435cf105",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "model-fallback",
+  "description": "模型自动降级与故障切换。当主模型请求失败、超时、达到速率限制或配额耗尽时，自动切换到备用模型，确保服务连续性。支持多供应商、多优先级的智能模型选择，提供健康监控、自动重试和错误恢复机制。",
+  "sha256": "7a1a04d2a894fcf6bf272b387312ccb8a9fb36b571f41a685266d0bc6937bb20",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/model-fallback/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/model-fallback/INSTALL.md",
+      "sha256": "e0c06cbf3eae3672a89bd696cb3c9f0e4f7eb97f6af370392e90e687c241ef12",
+      "source_git_blob_sha": "b83ea420a194dc891eb8adef5cbabf17f34d6fdf",
+      "source_git_mode": "100644",
+      "bytes": 2427
+    },
+    {
+      "source_path": "skills/model-fallback/README.md",
+      "sha256": "11b29e331197ee5366059ef9d8395cdd59f80d22501efa84cdb686d71795cb61",
+      "source_git_blob_sha": "5e3b73ca3b6729ff3f4d3974bd9cb297d1886aec",
+      "source_git_mode": "100644",
+      "bytes": 6696
+    },
+    {
+      "source_path": "skills/model-fallback/scripts/auto-switch-handler.sh",
+      "sha256": "0dca841ec550823202722de4c9ee8b0b47e4608ddba2a9573d50984d94434410",
+      "source_git_blob_sha": "008c1c254e9af2cbf8bd3ba7d3ab8187dfde3738",
+      "source_git_mode": "100755",
+      "bytes": 5170
+    },
+    {
+      "source_path": "skills/model-fallback/scripts/model-error-wrapper.sh",
+      "sha256": "0ffa36df1dd8210e46ee498b1b242474b23d3c3ca81da217b1dc3f183a2d7755",
+      "source_git_blob_sha": "e81f0b0f5320c7d79fab9d8d873e9e1703c18fcc",
+      "source_git_mode": "100755",
+      "bytes": 4461
+    },
+    {
+      "source_path": "skills/model-fallback/tests/test-error-handling.sh",
+      "sha256": "2194e0712d4de6986526c2be444cb972b8cf3d4b56e7ea61290809ef3cd290ed",
+      "source_git_blob_sha": "a5ddbc4167a840f2aeb080882a16833090399c08",
+      "source_git_mode": "100755",
+      "bytes": 1653
+    }
+  ]
+}

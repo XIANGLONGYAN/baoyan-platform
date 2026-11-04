@@ -4,23 +4,48 @@
   "source_url": "https://github.com/zebbern/claude-code-guide/blob/61a8c8cae278950bf69fef2bdc10fe8cce4d2d20/skills/academic-paper-reviewer/SKILL.md",
   "source_path": "skills/academic-paper-reviewer/SKILL.md",
   "source_commit": "61a8c8cae278950bf69fef2bdc10fe8cce4d2d20",
-  "retrieved_at": "2026-11-04T15:27:18.770573+00:00",
+  "retrieved_at": "2026-11-04T20:31:03.523517+00:00",
   "source_git_blob_sha": "f478221fb8ba2e7bf4245ccb0d32bf4e565a5f82",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 4696,
   "discovery_origins": [
-    "skills.sh:expansion-1:application_writing:academic writing"
+    "skills.sh:expansion-1:application_writing:academic writing",
+    "skillsmp:pagination-followup:mock interview:page2",
+    "skillsmp:pagination-followup:offer comparison:page2"
   ],
   "automatic_execution": false,
-  "status": "acquisition-failed",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
-  "error": "source_curl_exit_35",
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:27:18.770573+00:00",
+      "status": "acquisition-failed",
+      "error": "source_curl_exit_35"
+    }
+  ],
+  "name": "academic-paper-reviewer",
+  "description": "Simulates academic peer review, evaluating papers across Originality, Methodology, Results, and Writing to provide Major/Minor Revision recommendations with actionable feedback. Triggers when a user asks to \\\"review my paper,\\\" \\\"simulate peer review,\\\" or \\\"give my paper a peer review.",
+  "sha256": "6371cd3da51030f4c1478f5d68bcef96b48c63c674f9d983c754e643d52ddfc5",
   "candidate_categories": [
     "application_writing",
     "research"
   ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/academic-paper-reviewer/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zebbern/claude-code-guide/61a8c8cae278/skills/academic-paper-reviewer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/academic-paper-reviewer/LICENSE",
+      "sha256": "a14ba4a5f1abf0860eab648df7b972ff4009f3d67ef9beb380daa087116e9037",
+      "source_git_blob_sha": "cbfdbce4e3915444b5a70d46af3a1066607d4622",
+      "source_git_mode": "100644",
+      "bytes": 1091
+    }
+  ]
 }

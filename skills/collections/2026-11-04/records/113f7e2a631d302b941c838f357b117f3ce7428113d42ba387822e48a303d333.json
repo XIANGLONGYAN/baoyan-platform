@@ -1,0 +1,78 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/memory/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/memory/SKILL.md",
+  "source_path": "data/memory/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:32:02.923028+00:00",
+  "source_git_blob_sha": "c0e397f70c57b3aa8a259ae5e752065c85a6ff4a",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "memory",
+  "description": "Complete memory system for OpenClaw agents. Combines behavioral protocol (when to save) + auto-capture (heartbeat-enforced) + keyword search (recall) + maintenance (consolidation). Use for persistent memory, context recovery, answering \"what did we discuss about X\", and surviving context compaction. Includes SESSION-STATE.md pattern for hot context and RECENT_CONTEXT.md for auto-updated highlights.",
+  "sha256": "677126a5be03400327a846c410203f1fcce045fd1932a4d587e5e6ebfcca4c92",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/memory/README.md",
+      "sha256": "60dbb5d6c5c4e0acb12485c6db2a1efbe34f5f048a107ed02d47cf43c6c030b1",
+      "source_git_blob_sha": "bf4e3fa3a91599a484f4b609ab9d275a09a57946",
+      "source_git_mode": "100755",
+      "bytes": 1501
+    },
+    {
+      "source_path": "data/memory/references/RECENT_CONTEXT.md",
+      "sha256": "39065902095521aff34553bcd119d5ac716c69a8ef4ce51c9fba4be3de9357c7",
+      "source_git_blob_sha": "a1233efe9d804a0882559b2216419d9fb18bb420",
+      "source_git_mode": "100755",
+      "bytes": 477
+    },
+    {
+      "source_path": "data/memory/references/SESSION-STATE.md",
+      "sha256": "6c9f4764aaf06893571fbbb02495f18e6a89614c8216c369d0bc3690861efb24",
+      "source_git_blob_sha": "5d0e0e2cc09d2ff14b93d551ea42e08eb2bf1914",
+      "source_git_mode": "100755",
+      "bytes": 667
+    },
+    {
+      "source_path": "data/memory/scripts/capture.py",
+      "sha256": "9956415ab481e3f1cfae3d7bdf7b1207a7c8a8b24caee43f602874c7e0903000",
+      "source_git_blob_sha": "b0e329dfc2dd649266131208deef6d9c3b484706",
+      "source_git_mode": "100755",
+      "bytes": 5068
+    },
+    {
+      "source_path": "data/memory/scripts/consolidate.py",
+      "sha256": "98387893a8cb0fadf8f89aa4c3b3355165e0f9b1ddb2278d2b4664cb242fffb9",
+      "source_git_blob_sha": "dbf6ad8d3f6cf8221ba52a995850f26557cd1938",
+      "source_git_mode": "100755",
+      "bytes": 8481
+    },
+    {
+      "source_path": "data/memory/scripts/recall.py",
+      "sha256": "5864fb3b31ee4dccf2d7b0da27c8de1daffc4635f8e59ec83be07597c4ce3e89",
+      "source_git_blob_sha": "5db2a45c5f461493adf2435661e96a0afd451723",
+      "source_git_mode": "100755",
+      "bytes": 8030
+    }
+  ]
+}

@@ -4,32 +4,60 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/molfeat/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/molfeat/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:32:58.278895+00:00",
+  "retrieved_at": "2026-11-04T22:02:01.883572+00:00",
   "source_git_blob_sha": "558d1cb14e353bcd9413bee34382960105fe3241",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:58.278895+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "molfeat",
-  "description": "Molecular featurization for ML (100+ featurizers). ECFP, MACCS, descriptors, pretrained models (ChemBERTa), convert SMILES to features",
+  "description": "Molecular featurization for ML (100+ featurizers). ECFP, MACCS, descriptors, pretrained models (ChemBERTa), convert SMILES to features, for QSAR and molecular ML.",
   "sha256": "a0095290c407c9ab039f85ca374731677b0932c0b55fa9afeb6f745a938e1930",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/molfeat/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/molfeat/references/api_reference.md",
+      "sha256": "2fe2516c224f96d1205d91106530eb951d45f80adb3740e373c12df307f407fd",
+      "source_git_blob_sha": "752b14a6c54ef741c26f7db7cd68d446d639afb6",
+      "source_git_mode": "100644",
+      "bytes": 11502
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/molfeat/references/available_featurizers.md",
+      "sha256": "7ef3b446edb19278d6a855a353139a304c8dba52b224b04debd3e8d49b0a706a",
+      "source_git_blob_sha": "08e00194acb7f3cf049ec6f5f2d0385e73a577ae",
+      "source_git_mode": "100644",
+      "bytes": 10709
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/molfeat/references/examples.md",
+      "sha256": "77f19a24efb0ebc603c01416cf147896c38ba556044e316ba52e321b7fdcd72c",
+      "source_git_blob_sha": "16c937b3892376713a25386bb77b54fb407a5ea4",
+      "source_git_mode": "100644",
+      "bytes": 17709
+    }
+  ]
 }

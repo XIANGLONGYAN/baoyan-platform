@@ -1,0 +1,133 @@
+{
+  "id": "vitalikpestov/Skills-Catalog@fbfb242f793fdf040f3a1a6b100896c188c228c8:_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/SKILL.md",
+  "repository": "vitalikpestov/Skills-Catalog",
+  "source_url": "https://github.com/vitalikpestov/Skills-Catalog/blob/fbfb242f793fdf040f3a1a6b100896c188c228c8/_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/SKILL.md",
+  "source_path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/SKILL.md",
+  "source_commit": "fbfb242f793fdf040f3a1a6b100896c188c228c8",
+  "retrieved_at": "2026-11-04T20:35:07.258365+00:00",
+  "source_git_blob_sha": "c07bcb822ce111791acdf289f4b9f0edb22259fd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:24576..49151:page4",
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:24576..49151:page5",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:0..6143:page6"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/reference.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/examples.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "planning-with-files",
+  "description": "Implements Manus-style file-based planning to organize and track progress on complex tasks. Creates task_plan.md, findings.md, and progress.md. Use when asked to plan out, break down, or organize a multi-step project, research task, or any work requiring 5+ tool calls. Hermes adaptation with minimal notes.",
+  "sha256": "eca8f4f6eb3801c30fae75877e0cea3a530b9fe52f486df297ee1b4ce34cad60",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "_AI-Automation/planning-with-files/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/vitalikpestov/Skills-Catalog/fbfb242f793f/_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/scripts/check-complete.ps1",
+      "sha256": "f9e5d7bc1e92a466a44fcd7de1bfa3f69174a55396af0a54e739407f75911e13",
+      "source_git_blob_sha": "78a5f446d36a30211c8633623a108386e8afd97c",
+      "source_git_mode": "100644",
+      "bytes": 1797
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/scripts/check-complete.sh",
+      "sha256": "06bad6ec6331e571efcab249072fac289ab6216defe167fbae994c2e0bd8951a",
+      "source_git_blob_sha": "9ca44e59727e98763bd2a41e768fd8c38d66cd49",
+      "source_git_mode": "100755",
+      "bytes": 1737
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/scripts/check-continue.sh",
+      "sha256": "5974b483d06ca2d2854daa5796cc8a0b833f36f3596468362499639671a325f3",
+      "source_git_blob_sha": "f6675196bf92e4eb314c1810e619713771623e9f",
+      "source_git_mode": "100644",
+      "bytes": 1013
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/scripts/init-session.ps1",
+      "sha256": "4c720adf32e7f3548b13c9c754be58531daddbcabd38a9c3b837cf75b2dbb7a2",
+      "source_git_blob_sha": "71741ebb018ff5f6912331f71ff35046ece3b048",
+      "source_git_mode": "100644",
+      "bytes": 3806
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/scripts/init-session.sh",
+      "sha256": "5962997a1c94ce7175b090bc102e863dc25484de90f67f52e297dc97a5bc5235",
+      "source_git_blob_sha": "1a3868132f36b6f144aae9448bd7fbdf9bef530c",
+      "source_git_mode": "100755",
+      "bytes": 3706
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/scripts/session-catchup.py",
+      "sha256": "3cca15539fb69bd4ce6a70c7297b320f512b48fddcd81f9a353b5f26411bd3d7",
+      "source_git_blob_sha": "ba42d6354e28ec2eb3dcf6720450f59f0bc68e59",
+      "source_git_mode": "100755",
+      "bytes": 12829
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/scripts/sync-ide-folders.py",
+      "sha256": "77cdb9fba06c6c4e8478fa37bd04f6f76f0ead346969caee4870b2e2b10a050c",
+      "source_git_blob_sha": "e64523ec3961ad2860392d0eafae4ba2a908ea0b",
+      "source_git_mode": "100644",
+      "bytes": 9718
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/templates/analytics_findings.md",
+      "sha256": "32273b4731fadf31a7e361f353eb6863d168c4c82374fe913bad2e393362fa43",
+      "source_git_blob_sha": "01ca57cddcf4c7320ac17d305c0a72a7aea201d0",
+      "source_git_mode": "100644",
+      "bytes": 3336
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/templates/analytics_task_plan.md",
+      "sha256": "9a3489af0abcded777ce81913ef1049040f1cac27e956a5987dcb57d6a539feb",
+      "source_git_blob_sha": "040ca715c1ad72003f7acf488f598088e1d57143",
+      "source_git_mode": "100644",
+      "bytes": 3980
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/templates/findings.md",
+      "sha256": "b5e64d73704daefa8492356d2c2c67ffeb78d79d448b316c0a0debc9226ad785",
+      "source_git_blob_sha": "056536d9f1bb3d538cd9b034bce767a888569b4f",
+      "source_git_mode": "100644",
+      "bytes": 3561
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/templates/progress.md",
+      "sha256": "a2366167ed178bc4a3c1d72ec6c5f6ea9e38aed67c6f3dd2c1a8cbdb4cde76b6",
+      "source_git_blob_sha": "dba9af9172be334c5dee175961f6b4a18eeaa46f",
+      "source_git_mode": "100644",
+      "bytes": 4001
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.hermes/skills/planning-with-files/templates/task_plan.md",
+      "sha256": "03ab63b35434c8cf2375000762bb1f360db2e9b3a825810d0aee311bad5f49aa",
+      "source_git_blob_sha": "cc858964fef25f0320e3944c016ddcd6b2fdca4b",
+      "source_git_mode": "100644",
+      "bytes": 4613
+    }
+  ]
+}

@@ -4,20 +4,27 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/scvi-tools/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scvi-tools/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:39:10.792851+00:00",
+  "retrieved_at": "2026-11-04T21:05:21.753458+00:00",
   "source_git_blob_sha": "5e01d940246ac1b2f483108d0809b28e0469f227",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:39:10.792851+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "scvi-tools",
-  "description": "Deep generative models for single-cell omics. Use when you need probabilistic batch correction (scVI), transfer learning",
+  "description": "Deep generative models for single-cell omics. Use when you need probabilistic batch correction (scVI), transfer learning, differential expression with uncertainty, or multi-modal integration (TOTALVI, MultiVI). Best for advanced modeling, batch effects, multimodal data. For standard analysis pipelines use scanpy.",
   "sha256": "7435fe7a26691be6c7b3d6f56c766657680d7913615d287385db55d4e7d4c7af",
   "candidate_categories": [
     "planning"
@@ -25,13 +32,69 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "BSD-3-Clause",
   "source_license_path": null,
   "declared_skill_license": "BSD-3-Clause license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "BSD-3-Clause",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/BSD-3-Clause.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/scvi-tools/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scvi-tools/references/differential-expression.md",
+      "sha256": "9f30d06432bc342e75f43baa23031479cefe5c4e5ffa829a2c4e8f7448597376",
+      "source_git_blob_sha": "e7eaa2b9b6ae65e71844b66047a25c790444a65f",
+      "source_git_mode": "100755",
+      "bytes": 14342
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scvi-tools/references/models-atac-seq.md",
+      "sha256": "3ef092b9f0878b5c74d4eb237772877acbdbf062c351ee4e496d1ab2c1646dfb",
+      "source_git_blob_sha": "37b2f59b80d782a37d20487517552184f05581be",
+      "source_git_mode": "100755",
+      "bytes": 9481
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scvi-tools/references/models-multimodal.md",
+      "sha256": "898688380344ba42458aa4880fc2644bf6d4c493993350973dc0429c7c3b3ad8",
+      "source_git_blob_sha": "4cd3b71ab83378371078270e7d46bff2ca129c6e",
+      "source_git_mode": "100755",
+      "bytes": 10570
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scvi-tools/references/models-scrna-seq.md",
+      "sha256": "850c30377da8d28afc32ed8885c8bb9e7d5cadb713774142c32127a9232404e5",
+      "source_git_blob_sha": "67cce6868f7e03026136a9b33cbc9b04e0ee6454",
+      "source_git_mode": "100755",
+      "bytes": 9837
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scvi-tools/references/models-spatial.md",
+      "sha256": "fa369a848c32a7174c11b1694716c00456a79fb5d4468bd65855f8e10c953681",
+      "source_git_blob_sha": "0d3e4d3e4785d9dc38c5b74a6282881d3c44ac74",
+      "source_git_mode": "100755",
+      "bytes": 11260
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scvi-tools/references/models-specialized.md",
+      "sha256": "b0c441a69a2caef58fc7b8f9d1ea9ccce8add1080810f6e8c3584d79a9b77ace",
+      "source_git_blob_sha": "b7917896789bc7e073e58e98540dc01a06c76f67",
+      "source_git_mode": "100755",
+      "bytes": 10404
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scvi-tools/references/theoretical-foundations.md",
+      "sha256": "d0de6e6ed2d2a80c4ca8c06f3aa2a657094b1e6fc623ad82a67254d126c0ab81",
+      "source_git_blob_sha": "ededc05c574a7488f2cfff7dea87fb3a8dbecafe",
+      "source_git_mode": "100755",
+      "bytes": 11723
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scvi-tools/references/workflows.md",
+      "sha256": "1963cb80e2dab13d353496624bca158b8e6b72ffd54516a5967d8c0fc4c4b892",
+      "source_git_blob_sha": "d1fa86d175a23d9cf1063b0503fe5e41d16c7db8",
+      "source_git_mode": "100755",
+      "bytes": 12508
+    }
+  ]
 }

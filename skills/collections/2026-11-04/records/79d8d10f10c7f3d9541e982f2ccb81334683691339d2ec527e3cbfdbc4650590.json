@@ -1,0 +1,184 @@
+{
+  "id": "Light0305/Light-skills@6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9:skills/light-memory-pm/SKILL.md",
+  "repository": "Light0305/Light-skills",
+  "source_url": "https://github.com/Light0305/Light-skills/blob/6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9/skills/light-memory-pm/SKILL.md",
+  "source_path": "skills/light-memory-pm/SKILL.md",
+  "source_commit": "6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9",
+  "retrieved_at": "2026-11-04T20:03:34.132835+00:00",
+  "source_git_blob_sha": "684a4efd507535ac064b54dbdb3960bb706c147d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 855,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:推免:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "light-memory-pm",
+  "description": "Light 项目运行时记忆与项目管理常驻技能:把\"项目做到哪/定了啥/出到哪版/术语怎么统一/上次断哪\" 落到每个项目自己的 .light/ 目录(项目卡 + 决策日志 + 版本史 + 受控术语表 + 跨会话交接卡), 复用 passport.py 引擎管 DAG 台账(不重造)。它是 consistency 事实源的归属方,定义一改即变更广播 回扫所有材料;是总控\"会话开头自动汇报上次断哪\"的记忆底座。何时用:长期/跨会话项目、需记住背景/进展/ 版本/决策、会话开头续跑或接手、重要进展后立即落账、上下文将尽要交接、改术语/指标/创新点定义后。 触发词:记忆 / 项目管理 / 项目卡 / 决策日志 / 版本史 / 版本记录 / 续跑 / 接手 / 上次断哪 / 下一步 / 交接 / handoff / 启动提示词 / 术语表 / 变更广播 / 归档 / 台账 / .light / passport / 跨会话。 核心纪律:记忆落 .light/ 显式文件(非向量检索);相对日期转绝对;外部可变事实带 [snapshot]; 自洽用 pm.py audit 出 exit code(不口头说\"记过了\");不可逆决策(归档/教训回写)停下问用户。",
+  "sha256": "4ac3ed856b4f9704c1aaf95f7324981c3a0c4acf14c05a8395abbf413d0d7032",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Light0305/Light-skills/6b44f57d1274/skills/light-memory-pm/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "docs/competitors/memory-pm.md",
+      "sha256": "98fffbd0517e930a198966c095f9625ded81ebc6d53619044562b55d901e0e75",
+      "source_git_blob_sha": "c88f0b4fd6b6191c9199a6085f4e2aa203096af2",
+      "source_git_mode": "100644",
+      "bytes": 23612
+    },
+    {
+      "source_path": "skills/light-memory-pm/assets/decision_log.template.md",
+      "sha256": "27d87d0197c531e8550a7e88fb2c8aaccf8094776fab9914f351304b35c0395e",
+      "source_git_blob_sha": "fb7ed3351c8af8b96efd824f794c6ea7592d352d",
+      "source_git_mode": "100644",
+      "bytes": 958
+    },
+    {
+      "source_path": "skills/light-memory-pm/assets/handoff_card.template.md",
+      "sha256": "58fbc6f5e2584406c313bf03ae73019dbf0d14e503ac621925916e8b25f0c14c",
+      "source_git_blob_sha": "f7478f99a5db80ad63334538e9def57594fd01a0",
+      "source_git_mode": "100644",
+      "bytes": 1713
+    },
+    {
+      "source_path": "skills/light-memory-pm/assets/handoff_prompt.template.md",
+      "sha256": "326a1e46b825d75083b5f31940196f8eef494904bae04dea7e78fdf969be2715",
+      "source_git_blob_sha": "02e7161005f2b03a4afe63fa46ebb20605ae8343",
+      "source_git_mode": "100644",
+      "bytes": 614
+    },
+    {
+      "source_path": "skills/light-memory-pm/assets/memory-governance.example.json",
+      "sha256": "5f639fec7862e584e05b37b3230edbfa24fda2df9b252c2948f256aed0165f1e",
+      "source_git_blob_sha": "37d2b9e4e46a34f0182f18e9cc61266b36b9dd7a",
+      "source_git_mode": "100644",
+      "bytes": 3285
+    },
+    {
+      "source_path": "skills/light-memory-pm/assets/project_card.template.md",
+      "sha256": "8da22ff6bfbc121bc7d8de5b4ff539a81217169448fdb9bb5088e37870429c23",
+      "source_git_blob_sha": "b83cfa0d0f47ae795e9edd63c7af35c007778c4d",
+      "source_git_mode": "100644",
+      "bytes": 2111
+    },
+    {
+      "source_path": "skills/light-memory-pm/assets/terminology.template.md",
+      "sha256": "089c5ec8becf29c989da68e77b77d7e5bcbe10ecf522bc4c4fee4675f19298f5",
+      "source_git_blob_sha": "36456fb79a4016fbaa2322ca4fbf84bc644e59fd",
+      "source_git_mode": "100644",
+      "bytes": 906
+    },
+    {
+      "source_path": "skills/light-memory-pm/assets/version_history.template.md",
+      "sha256": "c1989919f33a70a77e962b8ec22cff6a23cc2eeb11edd2b0f8ac03b140e278fc",
+      "source_git_blob_sha": "e7b9a76b296b2b56719f080d210eb6bf30c65c62",
+      "source_git_mode": "100644",
+      "bytes": 806
+    },
+    {
+      "source_path": "skills/light-memory-pm/references/cross_harness_resume.md",
+      "sha256": "cdd3a45a338ead8d38c98ee8b0defda94fe36fc1ead8064bd78e6d4daa285f4e",
+      "source_git_blob_sha": "156035fc23b1b69f35f5784ffaa3974a192de9be",
+      "source_git_mode": "100644",
+      "bytes": 4748
+    },
+    {
+      "source_path": "skills/light-memory-pm/references/session_handoff.md",
+      "sha256": "d4f4ce71c1d84476ce2c05327682a9c4c4bca1d65f0481c526ef003df11f50e5",
+      "source_git_blob_sha": "c1e47908c5d00bd5b20725218567bd4616416721",
+      "source_git_mode": "100644",
+      "bytes": 5151
+    },
+    {
+      "source_path": "skills/light-memory-pm/scripts/check_bfact_freshness.py",
+      "sha256": "fd39f365c930ac20d3ec6d37f7faea83d9315449a5c5d562a7dacac37149af34",
+      "source_git_blob_sha": "32db8373fd33eed4e5ea42ca37fff33a27a8ae98",
+      "source_git_mode": "100644",
+      "bytes": 11717
+    },
+    {
+      "source_path": "skills/light-memory-pm/scripts/check_project_card.py",
+      "sha256": "b8677ff71e3e2b139f89608a961e06d50d97a4c5ade4325dd088347b651bc6c5",
+      "source_git_blob_sha": "947e2f52b65ca1f3cbaab30bd4ca6ce650a411ca",
+      "source_git_mode": "100644",
+      "bytes": 19738
+    },
+    {
+      "source_path": "skills/light-memory-pm/scripts/handoff_contract.py",
+      "sha256": "81deab63436dc7cb0633c7d9d1ec2605251c7db65b5e20e3b6561238304691f1",
+      "source_git_blob_sha": "fb7986d308f2f9334efdf26728b8eb380f0cea87",
+      "source_git_mode": "100644",
+      "bytes": 24767
+    },
+    {
+      "source_path": "skills/light-memory-pm/scripts/memory_governance_gate.py",
+      "sha256": "286b9a05a3a90ddee272734b197f045b6c97fb86e46930689d27d787942eb291",
+      "source_git_blob_sha": "167c26687f1e0becd85ae7c74817b2f5eeae80cf",
+      "source_git_mode": "100644",
+      "bytes": 31820
+    },
+    {
+      "source_path": "skills/light-memory-pm/scripts/memory_items.py",
+      "sha256": "e1291416b745f044f6bb5390d8195a1d409345e2e98863087e9eb1908af080ef",
+      "source_git_blob_sha": "b5c199dba273495ccce487074bee83e677f18118",
+      "source_git_mode": "100644",
+      "bytes": 18887
+    },
+    {
+      "source_path": "skills/light-memory-pm/scripts/pm.py",
+      "sha256": "2234cddd62a8ee074df0510505fdeb0ecdbda50d9453db3da1679ca8379a7442",
+      "source_git_blob_sha": "6a0c62e8d58ce114f46c4e49e42bc4f8640f36b2",
+      "source_git_mode": "100644",
+      "bytes": 35012
+    },
+    {
+      "source_path": "skills/light-memory-pm/scripts/resume_report.py",
+      "sha256": "0e1ffb6e3c96f563cbe04eb808a6ece48bef3aa7bf860744db495b834e9cff79",
+      "source_git_blob_sha": "e8bcde73dacaf20fa8e23a7bf1db435b17671e87",
+      "source_git_mode": "100644",
+      "bytes": 18281
+    },
+    {
+      "source_path": "skills/light-memory-pm/scripts/version_tag_reconcile.py",
+      "sha256": "d8bf11d2eed0ee56270af7b476011341113a6404e1bc0a717d74de739cf82c6a",
+      "source_git_blob_sha": "711d55ec84c0495e14b139b1c6117feb37d03630",
+      "source_git_mode": "100644",
+      "bytes": 12394
+    },
+    {
+      "source_path": "skills/light-orchestrator/resident/session_start_resident.py",
+      "sha256": "b016bc2492bbf43d4833fdb94b480d4c3efb63011e5759434e2179c200027096",
+      "source_git_blob_sha": "9ba2a2d3fbbd28987fa7008642c893d331812d9e",
+      "source_git_mode": "100644",
+      "bytes": 14474
+    },
+    {
+      "source_path": "skills/light-orchestrator/scripts/passport.py",
+      "sha256": "2dfd70a677d28bcc18568507f166c89a42504a1167bfb5e4ba8825670beb47cf",
+      "source_git_blob_sha": "fd5bf775be7b56da991a71a2cc9e0f0597042753",
+      "source_git_mode": "100644",
+      "bytes": 79827
+    },
+    {
+      "source_path": "skills/light-orchestrator/scripts/run_checkpoint.py",
+      "sha256": "2fa96875b88fa8d3fbb9193fae4a3597eda7f2af22dec1fbb5bc52140ead9a74",
+      "source_git_blob_sha": "30c036129a6f5b340eba7d9e752882fd1a829747",
+      "source_git_mode": "100644",
+      "bytes": 26067
+    }
+  ]
+}

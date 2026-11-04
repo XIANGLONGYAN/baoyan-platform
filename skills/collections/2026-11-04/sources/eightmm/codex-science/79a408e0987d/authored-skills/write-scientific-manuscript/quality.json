@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "skill": "write-scientific-manuscript",
+  "roles": ["conductor", "analyzer"],
+  "declared_maturity": "L4",
+  "output_schemas": [
+    "manuscript-contract-v1",
+    "claim-citation-map-v1",
+    "reporting-checklist-v1",
+    "submission-package-v1"
+  ],
+  "acceptance_fixtures": [
+    "examples/manuscript-writing/input.json"
+  ],
+  "seeded_failures": [
+    "unsupported-material-claim",
+    "citation-claim-mismatch",
+    "citation-verification-source-missing",
+    "claim-text-mismatch",
+    "source-review-not-passed",
+    "source-claim-missing",
+    "reported-value-evidence-mismatch",
+    "reported-value-content-mismatch",
+    "reporting-guideline-mismatch",
+    "submission-file-unlisted",
+    "stale-review-receipt",
+    "incomplete-review-artifact-coverage",
+    "incomplete-review-mode-coverage",
+    "review-receipt-limitations-missing",
+    "source-review-packet-stale",
+    "unresolved-declaration-for-review-ready",
+    "incomplete-rebuttal-identity"
+  ],
+  "test_files": [
+    "tests/test_manuscript_package.py",
+    "tests/test_native_skill_quality.py"
+  ],
+  "limitations": [
+    "The deterministic validator checks package identity and declared traceability; it cannot judge prose quality or discover every unregistered semantic claim.",
+    "Only JSON scalar locators receive deterministic content comparison; non-JSON locators still require independent semantic review.",
+    "Revision and rebuttal validation checks prior-document identity, reviewer-comment identity, and response presence; complete point-by-point response coverage still requires independent review.",
+    "Venue requirements and reporting-guideline interpretation still require current authoritative instructions and expert judgment.",
+    "The acceptance package is a deterministic software fixture, not a scientific manuscript or publication claim."
+  ]
+}

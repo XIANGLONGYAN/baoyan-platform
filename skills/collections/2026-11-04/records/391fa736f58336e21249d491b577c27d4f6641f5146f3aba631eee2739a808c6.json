@@ -1,0 +1,76 @@
+{
+  "id": "skillhub.cn/infimind/ai-hive-life-outfit-preview@1.0.0@sha256:64dde003c85b6f157305ec40ca851f7541e9ec21ab61c457e20016353518d782:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-hive-life-outfit-preview",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:64dde003c85b6f157305ec40ca851f7541e9ec21ab61c457e20016353518d782",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-hive-life-outfit-preview?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-hive-life-outfit-preview&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T20:30:16.512787+00:00",
+  "name": "ai-hive-life-outfit-preview",
+  "description": "当用户搜索“AI穿搭效果预览”或提到AI试穿,穿搭预览,虚拟试衣,衣服搭配效果时使用。面向普通个人、学生、家庭用户和第一次使用生成式AI的人，用普通人的表达把资料整理、模型选择、生成与验收串成一步步可执行的流程，通过AI-HIVE MCP实时查询可用模型，并交付衣橱清单、搭配组合、场景建议、试穿预览、购买缺口。不适合在缺少授权或事实资料时直接生成最终结果；付费、批量、发送和公开发布必须另行确认。",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-hive-life-outfit-preview/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-life-outfit-preview/1.0.0-64dde003c85b/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-life-outfit-preview/1.0.0-64dde003c85b/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-life-outfit-preview/1.0.0-64dde003c85b/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "64dde003c85b6f157305ec40ca851f7541e9ec21ab61c457e20016353518d782",
+  "sha256": "979560ea9dd6b733eeda93d5ca1395ae31753ec2207d1de37e7d5dab173933ae",
+  "provider_sha256": "979560ea9dd6b733eeda93d5ca1395ae31753ec2207d1de37e7d5dab173933ae",
+  "resource_files": [
+    {
+      "source_path": "references/workflow.md",
+      "sha256": "f55921f52cee056b64eb39100109278f0dfdc58ee25dea5aebf97387c44a5be4",
+      "bytes": 1703,
+      "provider_sha256": "f55921f52cee056b64eb39100109278f0dfdc58ee25dea5aebf97387c44a5be4"
+    },
+    {
+      "source_path": "references/mcp-binding.md",
+      "sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8",
+      "bytes": 4526,
+      "provider_sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8"
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "6c2f119cbe7aec37a13e3e3e36e008dbf2e753944092a9e8479221a8b967d7e3",
+      "bytes": 595,
+      "provider_sha256": "6c2f119cbe7aec37a13e3e3e36e008dbf2e753944092a9e8479221a8b967d7e3"
+    },
+    {
+      "source_path": "scripts/plan.py",
+      "sha256": "19226223f380e7e65c9f6c026822383422a8874cea715c119490658c308fcb7d",
+      "bytes": 1880,
+      "provider_sha256": "19226223f380e7e65c9f6c026822383422a8874cea715c119490658c308fcb7d"
+    },
+    {
+      "source_path": "scripts/ai_hive_mcp.py",
+      "sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6",
+      "bytes": 6857,
+      "provider_sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "3c41fe8e85ea469aa2f4e3374cd6a691a497d8a40d857245290e44576ce5fc27",
+      "bytes": 120,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:模拟面试"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

@@ -4,20 +4,27 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/dask/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/dask/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:37:12.764365+00:00",
+  "retrieved_at": "2026-11-04T20:44:32.692088+00:00",
   "source_git_blob_sha": "16a652960237da5df0ed85ce1ba76c9d75c2a42c",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:37:12.764365+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "dask",
-  "description": "Distributed computing for larger-than-RAM pandas/NumPy workflows. Use when you need to scale existing pandas/NumPy",
+  "description": "Distributed computing for larger-than-RAM pandas/NumPy workflows. Use when you need to scale existing pandas/NumPy code beyond memory or across clusters. Best for parallel file processing, distributed ML, integration with existing pandas code. For out-of-core analytics on single machine use vaex; for in-memory speed use polars.",
   "sha256": "34f01ad470256b811890c47732af6aeeb03a6d91b1aabf53d7e826bbb69f930d",
   "candidate_categories": [
     "profile",
@@ -26,13 +33,55 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "BSD-3-Clause",
   "source_license_path": null,
   "declared_skill_license": "BSD-3-Clause license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "BSD-3-Clause",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/BSD-3-Clause.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/dask/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/dask/references/arrays.md",
+      "sha256": "341f9a2dfdb20f6081c67f0e6a753561af71e94cb8749cfe7a594edc32ee41f7",
+      "source_git_blob_sha": "1737e1090c59d09f69e53038dfe48db3cd651f4c",
+      "source_git_mode": "100755",
+      "bytes": 11649
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/dask/references/bags.md",
+      "sha256": "5ff94d547b99baa80fef1f9b645aeeb73ee3efbecc6bc85a3d36a97d5d6702c9",
+      "source_git_blob_sha": "0bed6105ad2ad99497290e26e592402b3dcfe177",
+      "source_git_mode": "100755",
+      "bytes": 10869
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/dask/references/best-practices.md",
+      "sha256": "8a7ed9cdc0b38a2754fae5af72c88fc15cdc8fe15afc517a5b2c50ede50680ae",
+      "source_git_blob_sha": "b9b9ad3992f595f3dbde9b766629df0e85aad50f",
+      "source_git_mode": "100755",
+      "bytes": 7317
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/dask/references/dataframes.md",
+      "sha256": "e80128e558b61d509b42fd0d2d6accf9f4a3bf27416870aaec32fb988e8f48d9",
+      "source_git_blob_sha": "64e916037e6c4f6fd9709b19066ddf3f0be4e125",
+      "source_git_mode": "100755",
+      "bytes": 8778
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/dask/references/futures.md",
+      "sha256": "6f4382ecb29466973c95b3ea7e58441566f0d566b41ef89ea89c6959e3a30e61",
+      "source_git_blob_sha": "d218398167e243cfc1911dadb60d2fd39c32eb92",
+      "source_git_mode": "100755",
+      "bytes": 12051
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/dask/references/schedulers.md",
+      "sha256": "b75d59e92f3e0df648e5c76c2081f8453d56f0d84f91833ec77fdbaac1613478",
+      "source_git_blob_sha": "01763b8752a6360d80371c75a00bd2873f12a419",
+      "source_git_mode": "100755",
+      "bytes": 11313
+    }
+  ]
 }

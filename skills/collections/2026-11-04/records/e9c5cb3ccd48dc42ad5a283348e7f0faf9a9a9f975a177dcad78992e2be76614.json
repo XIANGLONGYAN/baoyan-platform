@@ -1,0 +1,43 @@
+{
+  "id": "tdupu/agent-skills-public@1e1b9ba1e6bcf20c31f0bacc799ecdc68b502257:skills/check-latex-hygiene/SKILL.md",
+  "repository": "tdupu/agent-skills-public",
+  "source_url": "https://github.com/tdupu/agent-skills-public/blob/1e1b9ba1e6bcf20c31f0bacc799ecdc68b502257/skills/check-latex-hygiene/SKILL.md",
+  "source_path": "skills/check-latex-hygiene/SKILL.md",
+  "source_commit": "1e1b9ba1e6bcf20c31f0bacc799ecdc68b502257",
+  "retrieved_at": "2026-11-04T19:59:16.539681+00:00",
+  "source_git_blob_sha": "66a63503573d91f4f0e8c1d1197d2ab6b1b8e346",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "POLICY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "POLICY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "check-latex-hygiene",
+  "description": "Audit LaTeX beads, branches, or .tex diffs against the LaTeX Subdomain Policy (mathcity/subdomains/latex/POLICY.md, LX-rules). Extends check-latex — which produces the mechanical compile/semantic-diff evidence — with policy conformance - bead linkage, stage labels, atomization, LMFDB coupling, merge discipline, MRE presence, computation-dependency edges, and the named anti-patterns. Read-only (PP1.3) — reports approve / revise / defer per finding, never mutates beads, files, or config, and never adjudicates. Use when the user says \"check latex hygiene\", \"audit the latex beads\", \"is this latex bead policy-conformant\", \"run check-latex-hygiene on <bead|branch|file>\", before slinging a LaTeX convoy, or as the LX-side companion to a check-latex screening. Policy-side counterpart of check-latex (mechanics) and check-math-bead-hygiene (BP5-BP9 bead lifecycle).",
+  "sha256": "a834ccb39be3ed709e9ff651af919aeaf73d80add89972b6522f42ff6b13fe27",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/tdupu/agent-skills-public/1e1b9ba1e6bc/skills/check-latex-hygiene/SKILL.md",
+  "resource_files": []
+}

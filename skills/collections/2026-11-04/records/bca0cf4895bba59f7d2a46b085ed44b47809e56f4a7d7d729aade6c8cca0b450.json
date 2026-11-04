@@ -4,20 +4,27 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/pathml/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/pathml/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:33:05.112767+00:00",
+  "retrieved_at": "2026-11-04T22:01:14.828535+00:00",
   "source_git_blob_sha": "5a673cb34b7779537a5d295d64a2fdd01f556309",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:33:05.112767+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "pathml",
-  "description": "Full-featured computational pathology toolkit. Use for advanced WSI analysis including multiplexed immunofluorescence (CODEX, Vectra), nucleus segmentation",
+  "description": "Full-featured computational pathology toolkit. Use for advanced WSI analysis including multiplexed immunofluorescence (CODEX, Vectra), nucleus segmentation, tissue graph construction, and ML model training on pathology data. Supports 160+ slide formats. For simple tile extraction from H&E slides, histolab may be simpler.",
   "sha256": "c565fcb73a28b3618f30c5d130ab8c110f9bf5834131c537d8e53a709ed37674",
   "candidate_categories": [
     "profile",
@@ -26,13 +33,55 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "GPL-2.0",
   "source_license_path": null,
   "declared_skill_license": "GPL-2.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "GPL-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/GPL-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/pathml/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/pathml/references/data_management.md",
+      "sha256": "5d2448b02237a5bf5e43da421fb3c9307615e36c4897f2a0405011a30fc11a9f",
+      "source_git_blob_sha": "0e6a78edbf7831ef6911861280bb47b5a703be29",
+      "source_git_mode": "100644",
+      "bytes": 19018
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/pathml/references/graphs.md",
+      "sha256": "dfeaecea07d0463b519cfdc736b9f2e0f920605c00c000f65b63a068bb07ca4b",
+      "source_git_blob_sha": "d50617f57605b92e40fdcdd97b7e44fd16787174",
+      "source_git_mode": "100644",
+      "bytes": 16726
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/pathml/references/image_loading.md",
+      "sha256": "20f6fc744eb3d38689ba32d3d77b0043141bbe4781ad6f1b7c1ec1fc639d544c",
+      "source_git_blob_sha": "fc3f33689a69134b1b5c01c702d8e77ad6ebc068",
+      "source_git_mode": "100644",
+      "bytes": 12146
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/pathml/references/machine_learning.md",
+      "sha256": "e55735f03c653f48b8b20900ec43cf4df990fcad01b9cee1659ac4bc33690368",
+      "source_git_blob_sha": "003cb328e032a9d12bf26a9d60bb75084e05d60e",
+      "source_git_mode": "100644",
+      "bytes": 19946
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/pathml/references/multiparametric.md",
+      "sha256": "c2f7d4ee0795f4f4ef3bde331cc1dcd20dc3644535adedd02e19ec01d13cbb51",
+      "source_git_blob_sha": "842b9055897a779a50ffc79f664dc0752600bc29",
+      "source_git_mode": "100644",
+      "bytes": 18199
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/pathml/references/preprocessing.md",
+      "sha256": "d8827bffc6bb2c465c71909903ab8b1b6edc9fb04d02350817ab5d4d8782078e",
+      "source_git_blob_sha": "5e8c21fd78baff78cd3b2d327ce7f45660850c75",
+      "source_git_mode": "100644",
+      "bytes": 18209
+    }
+  ]
 }

@@ -1,0 +1,133 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/xhs-skill/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/xhs-skill/SKILL.md",
+  "source_path": "skills/xhs-skill/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T20:46:08.210296+00:00",
+  "source_git_blob_sha": "2bcff397a99b1dddb99beb2a0ca836b3aa657b51",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "xhs-skill",
+  "description": "小红书（创作者中心）登录拿 cookies、发布笔记、导出数据的单一入口技能（浏览器交互委托 agent-browser-stealth）",
+  "sha256": "daea5c04a1e6dc93b07772c0ba733f29cde137391d4a7b48d790031112624678",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/xhs-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/xhs-skill/agents/openai.yaml",
+      "sha256": "54d9cae189faa410af8617b3da178716488b64132054f6e3e82e7139c10a0a5c",
+      "source_git_blob_sha": "0aa894250d4196dae909701e046e4ad176448cfe",
+      "source_git_mode": "100644",
+      "bytes": 266
+    },
+    {
+      "source_path": "skills/xhs-skill/bin/xhs-skill.mjs",
+      "sha256": "d52b0df67aeff04ede0c4b80f7eaa3dd857ad6b94c1062f60addb8deced35542",
+      "source_git_blob_sha": "9154fa9dd1c34666f3c65aac2e04cd15e7e03235",
+      "source_git_mode": "100755",
+      "bytes": 241
+    },
+    {
+      "source_path": "skills/xhs-skill/cli.mjs",
+      "sha256": "ab8dd2ab2392dbafd63482680c46b9d1656a5a46667a15a73cb5c350690c432d",
+      "source_git_blob_sha": "d8bf7323f81d6baf2e1a22a43a59b9cad26abc4c",
+      "source_git_mode": "100644",
+      "bytes": 5629
+    },
+    {
+      "source_path": "skills/xhs-skill/config/review_policy.json",
+      "sha256": "8a756b8773d8a9c00a3bf7a60ba43f59b3244db82b580ae06fce320bf06c7776",
+      "source_git_blob_sha": "21de0eb0f7e290fa344f76392182d44db9ccb426",
+      "source_git_mode": "100644",
+      "bytes": 1625
+    },
+    {
+      "source_path": "skills/xhs-skill/config/review_taxonomy.json",
+      "sha256": "5b8f5411056c7e05f43c1148d1a8a33dcf4aa05a40b00ca051932721222465bf",
+      "source_git_blob_sha": "03473364c85540fad2b7cfcdb8f807005f0fcc3c",
+      "source_git_mode": "100644",
+      "bytes": 1695
+    },
+    {
+      "source_path": "skills/xhs-skill/config/verify_publish_policy.json",
+      "sha256": "0f0cff1006186be5e9e2e8389b95cb74fcfa94c42c705558aa0c3a5530b3646d",
+      "source_git_blob_sha": "3650714489e0a249c0a9ddef73c018f697826a92",
+      "source_git_mode": "100644",
+      "bytes": 2026
+    },
+    {
+      "source_path": "skills/xhs-skill/lib/cookies.mjs",
+      "sha256": "e60ff8fefc489850cf0f4b195f2aa3f95cfaabe84d92950d5bb467d36ef2fb91",
+      "source_git_blob_sha": "132f9960b721753e72ada33c742ed3b7161bc1a2",
+      "source_git_mode": "100644",
+      "bytes": 4294
+    },
+    {
+      "source_path": "skills/xhs-skill/lib/image.mjs",
+      "sha256": "10db134e2fc9bd9aae5bf94da374444a2f1a4f22abde0e193a359ee405af8359",
+      "source_git_blob_sha": "1c5f1885e90580b32ff10124772e0a10bed82508",
+      "source_git_mode": "100644",
+      "bytes": 2179
+    },
+    {
+      "source_path": "skills/xhs-skill/lib/qr.mjs",
+      "sha256": "4c8532e1dfcb9bd95501f8d8d44abb0ddcb8c80e7c4f3dc13985f71e1c2876fa",
+      "source_git_blob_sha": "f208594644445446f952a4a1a5024dc795f1c8c9",
+      "source_git_mode": "100644",
+      "bytes": 572
+    },
+    {
+      "source_path": "skills/xhs-skill/package-lock.json",
+      "sha256": "a170743c63971c69d635e735e47556bbffff525ce3efd116ed4484ccdcc6337b",
+      "source_git_blob_sha": "c491c3c0e18df48d319475d72f111a9af028bb18",
+      "source_git_mode": "100644",
+      "bytes": 1386
+    },
+    {
+      "source_path": "skills/xhs-skill/package.json",
+      "sha256": "1c8aa3471ecb77ab837d62ac9d9ce594a293150257272db9f38af18d24a5bd98",
+      "source_git_blob_sha": "e06d0578e93105db802bf158837bd2fd4b06ed5a",
+      "source_git_mode": "100644",
+      "bytes": 364
+    },
+    {
+      "source_path": "skills/xhs-skill/scripts/review_publish_payload.mjs",
+      "sha256": "32739354c7a5d06cb148ff1faa11d9f05b0ee1850d1666fe3d074f1687e0d28e",
+      "source_git_blob_sha": "7fe91299acb38f8e8ba5f115b6b8d6d6e1742051",
+      "source_git_mode": "100644",
+      "bytes": 34121
+    },
+    {
+      "source_path": "skills/xhs-skill/scripts/verify_login.mjs",
+      "sha256": "f12dccaaeb0c6f140031ee052a4f2e8612191bced6aa9054dd564b042365387d",
+      "source_git_blob_sha": "e5823532f3b34aa73848941610f4874e53cce5b1",
+      "source_git_mode": "100644",
+      "bytes": 4013
+    },
+    {
+      "source_path": "skills/xhs-skill/scripts/verify_publish_payload.mjs",
+      "sha256": "3cbb121790f6ecc39248036c74bfde5d97946986cb55a87191536b8f27d3db8a",
+      "source_git_blob_sha": "67238507f0b33ea80be1eb524259a04c7ddf2a18",
+      "source_git_mode": "100644",
+      "bytes": 27703
+    }
+  ]
+}

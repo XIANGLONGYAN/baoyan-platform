@@ -1,0 +1,306 @@
+{
+  "id": "chaosblade-io/chaosblade@c40c0a7d071dff1642bdc76e6cf6a082add25fb1:blade-ai/skills/k8s-chaos-skills/SKILL.md",
+  "repository": "chaosblade-io/chaosblade",
+  "source_url": "https://github.com/chaosblade-io/chaosblade/blob/c40c0a7d071dff1642bdc76e6cf6a082add25fb1/blade-ai/skills/k8s-chaos-skills/SKILL.md",
+  "source_path": "blade-ai/skills/k8s-chaos-skills/SKILL.md",
+  "source_commit": "c40c0a7d071dff1642bdc76e6cf6a082add25fb1",
+  "retrieved_at": "2026-11-04T20:47:44.178067+00:00",
+  "source_git_blob_sha": "77dfd2486b4c397e425d8a78c056823a506f42e4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 6461,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:决策分析:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "k8s-chaos-skills",
+  "description": "Kubernetes 故障演练与混沌工程专家。当用户需要进行 K8s 故障注入测试、混沌工程演练、系统韧性验证、故障场景模拟时，立即使用此 skill。",
+  "sha256": "6847fb4cd959a225132353fcd3955525f5189c78cb721287e460f11265262229",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/chaosblade-io/chaosblade/c40c0a7d071d/blade-ai/skills/k8s-chaos-skills/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/DNS_解析失败/DNS_解析失败_CoreDNS异常.md",
+      "sha256": "62536e0d27306d4211bbce2936b09cee8cd79cb54079c68197a89d68983e9f1b",
+      "source_git_blob_sha": "01313472be47297bfaf7300a4566486cc3d02143",
+      "source_git_mode": "100644",
+      "bytes": 2221
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/DaemonSet_未完全调度/DaemonSet_未完全调度_节点不可调度.md",
+      "sha256": "29bf19256aef5a2d08de88ffbae85426ac90271d9fd19f84cb23887385a2c1ca",
+      "source_git_blob_sha": "66c1fb6fadb52a2fc861de9e24fd9ee62b2d7782",
+      "source_git_mode": "100644",
+      "bytes": 2418
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/HPA_副本达到上限/HPA_副本达到上限_资源饱和.md",
+      "sha256": "9c03e925fc4416e24b59c05a75df606edcfa14742d5b6447d0fb934cc9f3dfb3",
+      "source_git_blob_sha": "5e63297bec135e49eace9cf8e8612f591092231e",
+      "source_git_mode": "100644",
+      "bytes": 1616
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Node_CPU使用率过高/Node_CPU使用率过高_异常进程占用.md",
+      "sha256": "8fc36fd45b469bfba6e04c37a3956afaf524d9839e3ea06bef1187f95019a48d",
+      "source_git_blob_sha": "fd623acb09fc3ccb61d5f845ebb92ffab46e249d",
+      "source_git_mode": "100644",
+      "bytes": 1149
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Node_不可用/Node_不可用_节点宕机.md",
+      "sha256": "022419389a4585ed209cdb15c1ff62d0f86f4dbe5f717ed4304be05096eb9daf",
+      "source_git_blob_sha": "02d1882d8fa672c69cfee32fc33b0372e50d25b5",
+      "source_git_mode": "100644",
+      "bytes": 1645
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Node_内存使用率过高/Node_内存使用率过高_异常进程占用.md",
+      "sha256": "b1ec4ecc44e05a15023fbb47fc98a9ae7f96664041c26e9cb46be7b67c97c015",
+      "source_git_blob_sha": "cd061b255384acabf895c44c20bca26e6ea92018",
+      "source_git_mode": "100644",
+      "bytes": 1357
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Node_磁盘IO过高/Node_磁盘IO过高_异常IO占用.md",
+      "sha256": "3861b3c60588a900371bef868bb79fa5931b02d0bfcf9f38de9d22804f917676",
+      "source_git_blob_sha": "eb6183bdccbcba6ee72b8eaf66702e823621e451",
+      "source_git_mode": "100644",
+      "bytes": 4896
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_CPU_Throttling/Pod_CPU_Throttling_limits.cpu过低.md",
+      "sha256": "5222a76529c7711a0fb8a407fe46fc79c7c9c131967583394a8f0e3886ef83fd",
+      "source_git_blob_sha": "030c0ec90c1548cb3cd5a10b892f09effbe03105",
+      "source_git_mode": "100644",
+      "bytes": 1625
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_ContainerCreating/Pod_ContainerCreating_CNI分配失败.md",
+      "sha256": "ae58d4f37b241df4b923dc538222c4a7130b1d5221cd3bbee51ca1996556ee1b",
+      "source_git_blob_sha": "8455277a1cf3d835e48336b8e6f91c18c21eaf2e",
+      "source_git_mode": "100644",
+      "bytes": 2917
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_ContainerCreating/Pod_ContainerCreating_Volume挂载超时CSI异常.md",
+      "sha256": "cc7b8416bf99535f628b7f0007c48d51270b73e419e8bcd1461a106295bd5e63",
+      "source_git_blob_sha": "ff6edb92e768a568bf5d206c1f9f05ff5d7a59a3",
+      "source_git_mode": "100644",
+      "bytes": 3813
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_ContainerCreating/Pod_ContainerCreating_云盘挂载超时或冲突.md",
+      "sha256": "03b2a2e8108c8c63bb0646e8e2db4ad7d7b0265554f0d93fb36725c4df9a3517",
+      "source_git_blob_sha": "2db327a580ffb0c8227178b4e9762a4818093f02",
+      "source_git_mode": "100644",
+      "bytes": 2146
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_ContainerCreating/Pod_ContainerCreating_容器运行时异常.md",
+      "sha256": "a04b3f281985274431e4c2e99b0e731808402bd2cfe69fe4c1c70f9021a77bb8",
+      "source_git_blob_sha": "38c37d137162cbe789768690d37a75d822d4ba4c",
+      "source_git_mode": "100644",
+      "bytes": 1933
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_CrashLoopBackOff/Pod_CrashLoopBackOff_LivenessProbe配置不合理.md",
+      "sha256": "fca4d35165762572b4a916482a28b4f5a20b5ce02d8c1c10288afc6f1f17c9e8",
+      "source_git_blob_sha": "b973a7ffd82c10a6559ea3fb7e6df41718f7e7d9",
+      "source_git_mode": "100644",
+      "bytes": 3247
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_CrashLoopBackOff/Pod_CrashLoopBackOff_StartupProbe配置不足.md",
+      "sha256": "00f290652da46cf73c19a32f9d441ce28372e5bb7d595814c52772b83ac52dad",
+      "source_git_blob_sha": "f731ae754ce546e8aa5f02fe2f9c87db8eccfe2d",
+      "source_git_mode": "100644",
+      "bytes": 3045
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_OOM内存异常/Pod_OOM内存异常_limit单位写错.md",
+      "sha256": "752bbae0b0b2a8067eb5b0bf97e509fe847a6a65d57f50de5606568b08b79c78",
+      "source_git_blob_sha": "15b90475cd97715fcd7a86e726e346ee19a8f0e3",
+      "source_git_mode": "100644",
+      "bytes": 3263
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_OOM内存异常/Pod_OOM内存异常_内存压力过大.md",
+      "sha256": "126e3c29410d51a5c3d38903634be3eba3c7721d302add7c411d5f4d51ffd90c",
+      "source_git_blob_sha": "e424a86bf8f1c5b329a9ed607a13bd4720c01a0e",
+      "source_git_mode": "100644",
+      "bytes": 1121
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_Pending/Pod_Pending_PVC未绑定.md",
+      "sha256": "d6ea807ca04aea420749a967e29fd2242ce4791ae4187372ef308b61373bf2ca",
+      "source_git_blob_sha": "e024bc9cfd64b9978cdaa4de56d0e05a966c7359",
+      "source_git_mode": "100644",
+      "bytes": 3149
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_Pending/Pod_Pending_拓扑约束过严.md",
+      "sha256": "5be94dae90e4ecf8ea9dd4fa428f048a6a07717f6736800f07d6ca8b7ded2b13",
+      "source_git_blob_sha": "f07c30193a4c36ca2fce89c7213d684fd6147195",
+      "source_git_mode": "100644",
+      "bytes": 2917
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_Pending/Pod_Pending_节点Taint无对应Toleration.md",
+      "sha256": "34a1f73e657549733afaf59cb8e40b9bb109c6d90fc495dacab33e93fbda85cf",
+      "source_git_blob_sha": "c907194583f7ef6d4becd705a370ac3c0e34dbfe",
+      "source_git_mode": "100644",
+      "bytes": 3510
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_Terminating/Pod_Terminating_Finalizers未清理.md",
+      "sha256": "310b0aafa548247bfcf9617b461e6df19f39e772ebf6a0c1f7c01c8a9023eccf",
+      "source_git_blob_sha": "2a5ec0dcbda0a4623b6ae01df01ed0bb0fde6f8b",
+      "source_git_mode": "100644",
+      "bytes": 2929
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_Terminating/Pod_Terminating_Volume卸载失败.md",
+      "sha256": "dddf48032e1ac58e48a26f0d5c81795aa2617d15a9e58ab9efaf62a62f5b17e4",
+      "source_git_blob_sha": "1de41c4dc5afb43c6fb5c6dea6fe28b7d5bb2378",
+      "source_git_mode": "100644",
+      "bytes": 2177
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_Terminating/Pod_Terminating_网卡卸载失败.md",
+      "sha256": "6ff5064b1282f63ccfb99453826e0c705200303ab5383cd00c92396ab595e150",
+      "source_git_blob_sha": "98c97b342d63f014905971e90073b489655e5b09",
+      "source_git_mode": "100644",
+      "bytes": 1970
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_Terminating/Pod_Terminating_节点宕机kubelet失联.md",
+      "sha256": "a4d72402895f75568ca990b6221b5122eabfccb3b0205c8ba666d866178aae06",
+      "source_git_blob_sha": "c8e67eda2a243029c3e454d8de88d27d4876625b",
+      "source_git_mode": "100644",
+      "bytes": 1823
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_cpu使用率过高/Pod_cpu使用率过高_应用性能问题.md",
+      "sha256": "21bde04234cca479fb016ed5d1c32b08b9f0e0e97cf2271ebcecda6c6dc26b4c",
+      "source_git_blob_sha": "ba804e8aade6667cc3af82587ffbbd702116444d",
+      "source_git_mode": "100644",
+      "bytes": 1278
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_云盘空间打满/Pod_云盘空间打满_日志未清理.md",
+      "sha256": "ebbd5fffa5bbc0f9643a4c1f36a06925d7b4f089d082094481a224fd1addbe58",
+      "source_git_blob_sha": "9a9096cc9bd373ac49eff07c2cf2cb9b07bbcc53",
+      "source_git_mode": "100644",
+      "bytes": 1870
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_磁盘空间使用率过高/Pod_磁盘空间使用率过高_应用日志数据积累.md",
+      "sha256": "dc55b59cf567775c767103bda411470a476cd707a683533a1afdbd3a4654422e",
+      "source_git_blob_sha": "da7279aed011aae803288e633678562d623250cc",
+      "source_git_mode": "100644",
+      "bytes": 1483
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_网络丢包/Pod_网络丢包_服务依赖中断.md",
+      "sha256": "53d5dd701d5f3b686a47a3b0ce4f3afd364f26084d2ceeaa045696c567686a31",
+      "source_git_blob_sha": "40bbb6a37f337d4c917a77a7de9e3a547821d0d4",
+      "source_git_mode": "100644",
+      "bytes": 2344
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_被驱逐重建/Pod_被驱逐重建_DiskPressure.md",
+      "sha256": "464b957f068413249700739097bb7abdc71dcd4aeae920610af677e754b60185",
+      "source_git_blob_sha": "2fb5ed10bf0820280c989586418ce93f32d8a5bd",
+      "source_git_mode": "100644",
+      "bytes": 2159
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_镜像拉取失败/Pod_镜像拉取失败_凭证缺失或过期.md",
+      "sha256": "9c404f3436ee0cdaee0dd941129de0ca8ff0b72db6188aa3ab4919bb46542da4",
+      "source_git_blob_sha": "b28b2ece9eedd04ef3a43ed184b0573605d3393b",
+      "source_git_mode": "100644",
+      "bytes": 3178
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Pod_镜像拉取失败/Pod_镜像拉取失败_镜像不存在或标签错误.md",
+      "sha256": "bdee055234237b5c53a44e9e0f5c7942bcd16e89ad2a0d6bb3840c176dfaa352",
+      "source_git_blob_sha": "44bc30e1b8cb1fff3c268aa1b48c4e1e2467f61c",
+      "source_git_mode": "100644",
+      "bytes": 2276
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Service_调用失败/Service_调用失败_ReadinessProbe配置不一致.md",
+      "sha256": "45d3b637d0854df368f9e2e871a324094dff85dbd406c2efca935120f0ab00ed",
+      "source_git_blob_sha": "2e507e0ce53a3681669fa494278434d92bf2f60e",
+      "source_git_mode": "100644",
+      "bytes": 3116
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Service_调用失败/Service_调用失败_kube-proxy异常.md",
+      "sha256": "500ed5052790d053420ae7b18709f9ea53b05434ee1252a263957010b4b39b8a",
+      "source_git_blob_sha": "867e0104f197cd60e6ec8677a15b23b9d7ba856a",
+      "source_git_mode": "100644",
+      "bytes": 2561
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Service_调用失败/Service_调用失败_selector不匹配.md",
+      "sha256": "aa9aae2dc8f6a4c0b976df7cc6787e44e2672dd3833a9272ce855424d167e675",
+      "source_git_blob_sha": "f8cf098a47d4b9984a1b794653338bae0b63a99b",
+      "source_git_mode": "100644",
+      "bytes": 1790
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/Service_负载均衡异常/Service_负载均衡异常_后端不可达.md",
+      "sha256": "9fb55e4ecb7f80d7992ae6a0ab734bca8062fc0014f3d353bcd16108f77fa603",
+      "source_git_blob_sha": "e39861c9fdb5860fb0950fc64415a0a8c287896e",
+      "source_git_mode": "100644",
+      "bytes": 3097
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/workload_副本被缩容/workload_副本被缩容_人为误操作.md",
+      "sha256": "a16352820a14178d6bdd32c7b41905132ce1074a267043b122d41e508670f411",
+      "source_git_blob_sha": "c349ef5d6c45ec18e91088e264c27a7efb8788ea",
+      "source_git_mode": "100644",
+      "bytes": 2266
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/catalogue/节点容器运行时磁盘使用率过高/节点容器运行时磁盘使用率过高_日志或临时文件堆积.md",
+      "sha256": "f52b58d258b8407d36e0d27acdb8a27407732a89665ac76da77d6940e0f528d6",
+      "source_git_blob_sha": "a30e082d883a17a134490949a2ef22b15965c132",
+      "source_git_mode": "100644",
+      "bytes": 6449
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/references/chaosblade-commands.md",
+      "sha256": "35cd59932f468881a800c870428e3c44d272ed6a8458a3b45d8fef059d7ebb54",
+      "source_git_blob_sha": "db5ff741199c5f20167c8f60e8ee75bc0c1727d6",
+      "source_git_mode": "100644",
+      "bytes": 18550
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/scripts/inject_cni_exhaust.py",
+      "sha256": "f035d4e1150808399a32dfff88728b86f740f8b9d0ea35e9c7098ab4d9c8fd3e",
+      "source_git_blob_sha": "0e04e64c27902b7e38d59c40ac069a58219c9ef4",
+      "source_git_mode": "100644",
+      "bytes": 5512
+    },
+    {
+      "source_path": "blade-ai/skills/k8s-chaos-skills/scripts/list_scenarios.py",
+      "sha256": "130ef5e1d01d70368ef6f17ccee378393ccc093ef1ed158d6285d575a8371985",
+      "source_git_blob_sha": "a64ac9024d64d2f124ab06d8bbb749b5f555503e",
+      "source_git_mode": "100644",
+      "bytes": 1476
+    }
+  ]
+}

@@ -4,19 +4,27 @@
   "source_url": "https://github.com/TabTabGo/dev-agents/blob/9783d8f05f4003388aa3ea65dde6b025d6a8f4fa/skills/native-data-fetching/SKILL.md",
   "source_path": "skills/native-data-fetching/SKILL.md",
   "source_commit": "9783d8f05f4003388aa3ea65dde6b025d6a8f4fa",
-  "retrieved_at": "2026-11-04T15:44:34.471305+00:00",
+  "retrieved_at": "2026-11-04T22:00:55.849266+00:00",
   "source_git_blob_sha": "d59cb38e6add6b3bb2fbd1562fbd27d1d2d2304f",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 0,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:44:34.471305+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "native-data-fetching",
-  "description": "Use when implementing or debugging ANY network request, API call, or data fetching. Covers fetch API",
+  "description": "Use when implementing or debugging ANY network request, API call, or data fetching. Covers fetch API, React Query, SWR, error handling, caching, offline support, and Expo Router data loaders (`useLoaderData`).",
   "sha256": "ab855acdad6f593eb597b2891671808bf57fc4618fb0eaa26a84ea30576a5d5e",
   "candidate_categories": [
     "information"
@@ -27,9 +35,17 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/TabTabGo/dev-agents/9783d8f05f40/skills/native-data-fetching/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/native-data-fetching/references/expo-router-loaders.md",
+      "sha256": "f842c86483a15380c44a4b49db27bf3d41e17b48b1f44b9a2bbacc563a9dcbe6",
+      "source_git_blob_sha": "ca3942c4e1291f1cf9c65dc1a1762fef71280056",
+      "source_git_mode": "100644",
+      "bytes": 9838
+    }
+  ]
 }

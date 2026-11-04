@@ -4,17 +4,25 @@
   "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/931184f93d78d90841bc66971fde8cc00539e027/plugins/coorops25--gmailcleanerv2/skills/email-reader/mnt/user-data/outputs/email-manager-v3/email-scheduler/SKILL.md",
   "source_path": "plugins/coorops25--gmailcleanerv2/skills/email-reader/mnt/user-data/outputs/email-manager-v3/email-scheduler/SKILL.md",
   "source_commit": "931184f93d78d90841bc66971fde8cc00539e027",
-  "retrieved_at": "2026-11-04T17:21:38.485636+00:00",
+  "retrieved_at": "2026-11-04T19:56:23.962345+00:00",
   "source_git_blob_sha": "464d9b76e9c7ba59227975e8030333165a576b3a",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 33,
   "discovery_origins": [
-    "skills.sh:expansion-1:resume:简历优化"
+    "skills.sh:expansion-1:resume:简历优化",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T17:21:38.485636+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "email-scheduler",
   "description": "Schedule email automation via OpenClaw heartbeat/cron (preferred) or system cron + Python scripts (fallback). Timed sends",
   "sha256": "91c357a75292194eab20845639dacc3fcb6e85e82e28e2e3bb73cd4e0f6b7444",
@@ -28,9 +36,7 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
+  "license_evidence": "unconfirmed",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

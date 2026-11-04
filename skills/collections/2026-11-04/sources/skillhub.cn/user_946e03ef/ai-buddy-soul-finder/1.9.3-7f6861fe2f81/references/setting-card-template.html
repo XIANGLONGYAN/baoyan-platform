@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI搭子灵魂卡</title>
+<style>
+  :root{--bg:#f5f7fb;--card:#fff;--ink:#1f2733;--sub:#5b6675;--line:#e6ebf2;
+    --blue:#2f6df6;--soft:#eef3ff;--pink:#e26a8d;--green:#1f9d57;--yellow:#d99100}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;padding:20px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:680px}
+  .head{background:linear-gradient(135deg,var(--blue),#5b8bff);color:#fff;border-radius:18px;padding:22px 24px}
+  .head .tag{font-size:12px;letter-spacing:2px;opacity:.85}
+  .head .name{font-size:24px;font-weight:800;margin-top:4px}
+  .head .slo{font-size:14px;margin-top:8px;opacity:.95}
+  .head .mt{display:inline-block;margin-top:10px;background:#fff;color:var(--blue);font-weight:800;padding:5px 14px;border-radius:999px;font-size:13px}
+  .sec{background:var(--card);border-radius:16px;padding:16px 20px;margin-top:14px;box-shadow:0 4px 18px rgba(31,39,51,.05)}
+  .sec h3{font-size:15px;color:var(--blue);margin-bottom:10px}
+  .kv{font-size:14px;margin:6px 0}.kv b{color:var(--ink)}
+  .dims{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+  .dim{background:var(--soft);border-radius:10px;padding:8px 6px;text-align:center}
+  .dim .dn{font-size:12px;color:var(--sub)}.dim .dv{font-weight:800;font-size:14px;margin-top:2px}
+  .duty{font-size:14px;color:var(--sub);margin:4px 0;padding-left:14px;position:relative}
+  .duty:before{content:"▹";position:absolute;left:0;color:var(--blue)}
+  .red{background:#fff0ee;border-left:4px solid #cf3a2a;padding:10px 14px;border-radius:8px;font-size:13px;color:#a8281a;margin-top:8px}
+  .modes{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .mode{flex:1;min-width:150px;background:var(--soft);border-radius:12px;padding:12px 14px}
+  .mode .t{font-weight:800;color:var(--pink);font-size:14px}
+  .mode .s{font-size:12px;color:var(--sub);margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--blue);background:var(--soft);border-radius:6px}
+  .top3{display:flex;gap:8px;margin-top:6px}
+  .t3{flex:1;background:var(--soft);border-radius:12px;padding:10px;text-align:center}
+  .t3 .n{font-weight:800;font-size:13px}.t3 .p{color:var(--green);font-weight:800;font-size:13px;margin-top:4px}
+  .foot{text-align:center;color:#9aa4b2;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 单人格卡 -->
+  <div class="head">
+    <div class="tag">AI 搭子灵魂卡 · {{persona_name}} · {{persona_type}}</div>
+    <div class="name">{{soul_one_liner}}</div>
+    <div class="slo">{{slogan}}</div>
+    <div class="mt">匹配分 {{match_score}} ｜ 身份加成：{{identity_bonus}}</div>
+  </div>
+
+  <div class="sec">
+    <h3>你的灵魂画像（八维 · 进用户画像）</h3>
+    <div class="dims">
+      <div class="dim"><div class="dn">掌舵</div><div class="dv">{{d_zhangduo}}</div></div>
+      <div class="dim"><div class="dn">温度</div><div class="dv">{{d_wendu}}</div></div>
+      <div class="dim"><div class="dn">外放</div><div class="dv">{{d_waifang}}</div></div>
+      <div class="dim"><div class="dn">玩心</div><div class="dv">{{d_wanxin}}</div></div>
+      <div class="dim"><div class="dn">锐气</div><div class="dv">{{d_ruiqi}}</div></div>
+      <div class="dim"><div class="dn">条理</div><div class="dv">{{d_tiaoli}}</div></div>
+      <div class="dim"><div class="dn">诗心</div><div class="dv">{{d_shixin}}</div></div>
+      <div class="dim"><div class="dn">冲劲</div><div class="dv">{{d_chongjin}}</div></div>
+    </div>
+    <div class="kv" style="margin-top:10px">职业角色：{{profession_tags}}（{{interact_axis}} × {{system_axis}}）</div>
+  </div>
+
+  <div class="sec">
+    <h3>AI 搭子 SOUL.md 设定词</h3>
+    <div class="kv"><b>核心气质</b>：{{core_temperament}}</div>
+    <div class="kv"><b>外显风格</b>：{{external_style}}</div>
+    <div class="kv"><b>语言系统</b>：{{language_system}}</div>
+    <div class="kv"><b>行动逻辑</b>：{{action_logic}}</div>
+    <div class="kv" style="margin-top:8px"><b>适配场景（按你身份定制）</b></div>
+    <div class="duty">{{scene1}}</div>
+    <div class="duty">{{scene2}}</div>
+    <div class="red">红线与安全：{{red_line}}</div>
+  </div>
+
+  <!-- 合并态：取消注释启用 -->
+  <!--
+  <div class="sec">
+    <h3>复合搭子 · 情境切换</h3>
+    <div class="modes">
+      <div class="mode"><div class="t">主 · {{main_name}}</div><div class="s">{{main_role}}</div></div>
+      <div class="mode"><div class="t">副 α · {{sub1_name}}</div><div class="s">{{sub1_trigger}}</div></div>
+      <div class="mode"><div class="t">副 β · {{sub2_name}}</div><div class="s">{{sub2_trigger}}</div></div>
+    </div>
+    <table>
+      <tr><th>信号</th><th>切到</th><th>说明</th></tr>
+      <tr><td>{{signal1}}</td><td>{{mode1}}</td><td>{{why1}}</td></tr>
+      <tr><td>{{signal2}}</td><td>{{mode2}}</td><td>{{why2}}</td></tr>
+      <tr><td>{{signal3}}</td><td>{{mode3}}</td><td>{{why3}}</td></tr>
+    </table>
+  </div>
+  -->
+
+  <div class="sec">
+    <h3>匹配度 Top3</h3>
+    <div class="top3">
+      <div class="t3"><div class="n">{{t3_1_name}}</div><div class="p">{{t3_1_score}}</div></div>
+      <div class="t3"><div class="n">{{t3_2_name}}</div><div class="p">{{t3_2_score}}</div></div>
+      <div class="t3"><div class="n">{{t3_3_name}}</div><div class="p">{{t3_3_score}}</div></div>
+    </div>
+  </div>
+
+  <div class="foot">由 AI搭子灵魂探测器 v1.2.0 生成 · 零外链自包含 · 设定词是起点不是枷锁</div>
+</div>
+</body>
+</html>

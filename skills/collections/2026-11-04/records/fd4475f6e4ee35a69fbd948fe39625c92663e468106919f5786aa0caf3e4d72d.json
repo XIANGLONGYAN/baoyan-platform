@@ -1,0 +1,157 @@
+{
+  "id": "openai/plugins@b767f8fa3be1a22b093127dd59956c91ecffca9d:plugins/notion/skills/notion-knowledge-capture/SKILL.md",
+  "repository": "openai/plugins",
+  "source_url": "https://github.com/openai/plugins/blob/b767f8fa3be1a22b093127dd59956c91ecffca9d/plugins/notion/skills/notion-knowledge-capture/SKILL.md",
+  "source_path": "plugins/notion/skills/notion-knowledge-capture/SKILL.md",
+  "source_commit": "b767f8fa3be1a22b093127dd59956c91ecffca9d",
+  "retrieved_at": "2026-11-04T20:11:46.571824+00:00",
+  "source_git_blob_sha": "9393646083f064bc0ceff0b135a0e12ac780ed3b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7749,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:offer comparison:page2",
+    "skillsmp:pagination-followup:study plan:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "notion-knowledge-capture",
+  "description": "Capture conversations and decisions into structured Notion pages; use when turning chats/notes into wiki entries, how-tos, decisions, or FAQs with proper linking.",
+  "sha256": "ade7d8902823500f6af26bdf290f2a88e35b34ce9668739eb8807b773648e333",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/notion/skills/notion-knowledge-capture/LICENSE.txt",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/openai/plugins/b767f8fa3be1/plugins/notion/skills/notion-knowledge-capture/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/LICENSE.txt",
+      "sha256": "0f377d9b2a1db642e4b0531ffa126e96d9bc6c085f8d9441f220fb25f723c6f8",
+      "source_git_blob_sha": "08717083b66cc66a7d45267fd9a6998e79bddf04",
+      "source_git_mode": "100644",
+      "bytes": 1057
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/agents/openai.yaml",
+      "sha256": "f6f71ba1cc9ac62fc787b165673343d172ab764f9ae6a22fe5b879f86ed61f8b",
+      "source_git_blob_sha": "470de10a193b5d4760405ed4999edfb9f4a7c07f",
+      "source_git_mode": "100644",
+      "bytes": 327
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/assets/notion-small.svg",
+      "sha256": "949b811b28ed4a5cdd4896b58a2b9f697225e1d436d509ef55cab7541c3522c1",
+      "source_git_blob_sha": "6606aaf29423e25a9f1d38238e1722fffb5aac6f",
+      "source_git_mode": "100644",
+      "bytes": 1561
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/assets/notion.png",
+      "sha256": "5eef1e62d96a3d09bc9d18e4140486c22799145b017033bd0924c2c49d741cd4",
+      "source_git_blob_sha": "085023cdf185ccc58f7c52de47982e3565d6ed45",
+      "source_git_mode": "100644",
+      "bytes": 8526
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/evaluations/README.md",
+      "sha256": "694be82592ceadf804f79937effad0cff0ed87e35b7d4ba9b9b348bc6ae998ce",
+      "source_git_blob_sha": "9081e25e15ac6ed76689aebd9d124cb0064b402e",
+      "source_git_mode": "100644",
+      "bytes": 3490
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/evaluations/conversation-to-wiki.json",
+      "sha256": "8c84d9b799f78101b78a89d2954de6a8f7d9c4727e0d0137f5ebd737173a9585",
+      "source_git_blob_sha": "d55cd831036cae3ae67091a5705a1449508a4978",
+      "source_git_mode": "100644",
+      "bytes": 2027
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/evaluations/decision-record.json",
+      "sha256": "67884298598fa36551f85015d5751ea19cd719bc0849b28c45233a7937405290",
+      "source_git_blob_sha": "a681423717bd593b6b1b3a3dbc6d893bf488a82c",
+      "source_git_mode": "100644",
+      "bytes": 2191
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/examples/conversation-to-faq.md",
+      "sha256": "a886c0ec003bb21df4f4dea63658fbca262cb57eaa7e87aaf7581856dd720d08",
+      "source_git_blob_sha": "13197e99ae265ad129b174a6988787b555669193",
+      "source_git_mode": "100644",
+      "bytes": 16283
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/examples/decision-capture.md",
+      "sha256": "3f5bd35360410e564afa0fbf7bc293da4c95becdf03a13f4ffd84d8f63c4bd43",
+      "source_git_blob_sha": "2e957f32d73d31402ec87c7551cb58c42148ab93",
+      "source_git_mode": "100644",
+      "bytes": 3628
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/examples/how-to-guide.md",
+      "sha256": "a499e24295896ab9c7e419301c7bc660d1358cf9af66ad3f079dc30b65a95cd1",
+      "source_git_blob_sha": "de8ea3c9c4ad96b5c0698f137b4f5a428b225a07",
+      "source_git_mode": "100644",
+      "bytes": 3201
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/reference/database-best-practices.md",
+      "sha256": "a73919ace3be1edec3e5d88f2276edd7be369944c9882561a1687a5cf2f189e1",
+      "source_git_blob_sha": "8395fa97a6201d1db99f5eda6f713e0cb328768b",
+      "source_git_mode": "100644",
+      "bytes": 2419
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/reference/decision-log-database.md",
+      "sha256": "9ce22a75462c2bd00d221c4829fdc5065a7ee0732be7beebcc4c62c6b81a111c",
+      "source_git_blob_sha": "3304eba38da2906cf9f5a79954e619ab175fdc02",
+      "source_git_mode": "100644",
+      "bytes": 2032
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/reference/documentation-database.md",
+      "sha256": "4b1f69f15637381a44716fd4628eda92b1015cd151a108c80648394a55a7ce32",
+      "source_git_blob_sha": "c1ef5dd0bcaa2d3cb86729214ab5aa4b77cd4996",
+      "source_git_mode": "100644",
+      "bytes": 2343
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/reference/faq-database.md",
+      "sha256": "e8e95a0a83975ce314aaae871fd5b95002bb247e76dd1181150ed10a74e89815",
+      "source_git_blob_sha": "4c9eaf4f2c45702882c7e098a0b7f2332d06d041",
+      "source_git_mode": "100644",
+      "bytes": 2036
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/reference/how-to-guide-database.md",
+      "sha256": "a53c3347b3be31d920c79da9f9c64b3b8fb6841aacf1c55a28f14c73fbd99ba2",
+      "source_git_blob_sha": "444e166df023633f87581afe48e441e5f42ccd79",
+      "source_git_mode": "100644",
+      "bytes": 1236
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/reference/learning-database.md",
+      "sha256": "30c8f86545d627cc620d5a9b6de940c36f8732fff985bb3f0468865b54a5c55d",
+      "source_git_blob_sha": "6571b39511b81f92d598227f29c102008669c211",
+      "source_git_mode": "100644",
+      "bytes": 1321
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-knowledge-capture/reference/team-wiki-database.md",
+      "sha256": "e6742b3b5d0a52f76c0ffda081c1dc8acfb919085e28f9331ee05ebf81d990e4",
+      "source_git_blob_sha": "c8ff191d66740f781cf11bfa8bd3f45783cf0a65",
+      "source_git_mode": "100644",
+      "bytes": 926
+    }
+  ]
+}

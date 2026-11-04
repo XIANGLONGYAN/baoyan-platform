@@ -4,26 +4,32 @@
   "source_url": "https://github.com/wjm7614/ai-skills-library/blob/0817c0ef1ba3315cdf2a9ec7f2586f745ae56996/dsh-skills/scientific-toolkit-skill/references/scientific-skills/astropy/SKILL.md",
   "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/astropy/SKILL.md",
   "source_commit": "0817c0ef1ba3315cdf2a9ec7f2586f745ae56996",
-  "retrieved_at": "2026-11-04T16:32:12.344783+00:00",
+  "retrieved_at": "2026-11-04T21:57:56.294289+00:00",
   "source_git_blob_sha": "ef606665791bb90d5dab605e3c23be420f14fca3",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 0,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
   "prior_attempts": [
     {
       "retrieved_at": "2026-11-04T15:14:23.682032+00:00",
       "status": "metadata-only",
       "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T16:32:12.344783+00:00",
+      "status": "metadata-only",
+      "error": null
     }
   ],
   "name": "scientific-toolkit-skill",
-  "description": "Comprehensive Python library for astronomy and astrophysics. This skill should be used when working with astronomical",
+  "description": "Comprehensive Python library for astronomy and astrophysics. This skill should be used when working with astronomical data including celestial coordinates, physical units, FITS files, cosmological calculations, time systems, tables, world coordinate systems (WCS), and astronomical data analysis. Use when tasks involve coordinate transformations, unit conversions, FITS file manipulation, cosmological distance calculations, time scale conversions, or astronomical data processing.",
   "sha256": "472522fee8f4fe754353304add7fcafa66c0676de91be85a4288dac220cc8b4a",
   "candidate_categories": [
     "research"
@@ -31,13 +37,62 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "BSD-3-Clause",
   "source_license_path": null,
   "declared_skill_license": "BSD-3-Clause license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "BSD-3-Clause",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/BSD-3-Clause.html",
+  "path": "skills/collections/2026-11-04/sources/wjm7614/ai-skills-library/0817c0ef1ba3/dsh-skills/scientific-toolkit-skill/references/scientific-skills/astropy/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/astropy/references/coordinates.md",
+      "sha256": "1fa1b5a1591742e1bc95226c7483424fc3d161c5cb31b300adc52d1f80bb2041",
+      "source_git_blob_sha": "308a0c261596b63d35e46458788a7c85cbae7a7d",
+      "source_git_mode": "100644",
+      "bytes": 7111
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/astropy/references/cosmology.md",
+      "sha256": "100c0ad197f95258384dc10cbf884ff03ef7f1fdae6603b2747d7b9b57b50a09",
+      "source_git_blob_sha": "c742b89fb029ae237d85c68e202e5a3d7aacf432",
+      "source_git_mode": "100644",
+      "bytes": 6482
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/astropy/references/fits.md",
+      "sha256": "f1a50bc99417179a583b0786f2852080c49c31ea2c9c587b19bfe822f10500e3",
+      "source_git_blob_sha": "58a691422edcacc445131730a94e87e1c1103a44",
+      "source_git_mode": "100644",
+      "bytes": 8670
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/astropy/references/tables.md",
+      "sha256": "5ac8009a606d356eb6d46f8fe18f333e8ddec54b2d864f2e514d65b49e7f6c3e",
+      "source_git_blob_sha": "32a150108c58c753cd9d9c6a4dca64d5358468f6",
+      "source_git_mode": "100644",
+      "bytes": 9385
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/astropy/references/time.md",
+      "sha256": "d49c60d47f6bb5f64c8f422140bad70db1859a8852cc70d5edce0f1c3eb743a6",
+      "source_git_blob_sha": "d613bba4dd4025d2012ee2cfd809b486fa742e6e",
+      "source_git_mode": "100644",
+      "bytes": 9083
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/astropy/references/units.md",
+      "sha256": "ec3d108772f9c0f2242ede6b8499f846d21d53bfc1c255fb3306bdf685139a8e",
+      "source_git_blob_sha": "587da9a951fe95096c2bc36baee26aae32048adf",
+      "source_git_mode": "100644",
+      "bytes": 3766
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/astropy/references/wcs_and_other_modules.md",
+      "sha256": "6b75b190f165511b0f6905bba4499c5ac94486c5b55bf0905cb3f95ffa1b97dc",
+      "source_git_blob_sha": "87f7842ff35e87567a94442325d4971ed7b88715",
+      "source_git_mode": "100644",
+      "bytes": 8515
+    }
+  ]
 }

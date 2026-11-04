@@ -1,0 +1,53 @@
+{
+  "columns": [
+    {
+      "dtype": "str",
+      "missing": 0,
+      "name": "月份",
+      "role": "category"
+    },
+    {
+      "dtype": "num",
+      "missing": 0,
+      "name": "活跃用户万",
+      "role": "measure"
+    }
+  ],
+  "meta": {
+    "deterministic": true
+  },
+  "rows": [
+    {
+      "月份": "1月",
+      "活跃用户万": "10"
+    },
+    {
+      "月份": "2月",
+      "活跃用户万": "12"
+    },
+    {
+      "月份": "3月",
+      "活跃用户万": "11"
+    },
+    {
+      "月份": "4月",
+      "活跃用户万": "9"
+    },
+    {
+      "月份": "5月",
+      "活跃用户万": "13"
+    },
+    {
+      "月份": "6月",
+      "活跃用户万": "200"
+    }
+  ],
+  "schema": "aladin.chart/v1",
+  "source": {
+    "col_count": 2,
+    "encoding": "utf-8-sig",
+    "path": "C:\\Users\\adam\\skillhub\\aladin-chart-forge\\demo\\demo_kpi.csv",
+    "row_count": 6,
+    "type": "csv"
+  }
+}

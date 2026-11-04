@@ -4,21 +4,30 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/0xdarkmatter/project-planner/SKILL.md",
   "source_path": "skills/0xdarkmatter/project-planner/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:12:39.599657+00:00",
+  "retrieved_at": "2026-11-04T21:58:47.093727+00:00",
   "source_git_blob_sha": "107389c2ae925c3785423fdf44fc4ac829051902",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:12:39.599657+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "project-planner",
-  "description": "Detects stale project plans and suggests session commands. Triggers on: sync plan, update plan, check status",
+  "description": "Detects stale project plans and suggests session commands. Triggers on: sync plan, update plan, check status, plan is stale, track progress, project planning.",
   "sha256": "7582215c9ef2a2e1e4f098b1420e280ce602dc7d188b6281f61b9bf9c216b421",
   "candidate_categories": [
     "planning"
@@ -29,9 +38,38 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/0xdarkmatter/project-planner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/0xdarkmatter/project-planner/assets/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/0xdarkmatter/project-planner/references/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/0xdarkmatter/project-planner/scripts/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/0xdarkmatter/project-planner/skill-report.json",
+      "sha256": "ef25cb6697c7ce99d329b5cdde15074462acabe1f6d69ef5136b5133c52cd6af",
+      "source_git_blob_sha": "e4a4d972727bc948c5476fd700e86301e85849b7",
+      "source_git_mode": "100644",
+      "bytes": 22323
+    }
+  ]
 }

@@ -1,0 +1,64 @@
+{
+  "id": "carla-simulator/carla@3039ddcd97698aa7324339aad54a7043a0510388:Skills/setup/check-feature-support/SKILL.md",
+  "repository": "carla-simulator/carla",
+  "source_url": "https://github.com/carla-simulator/carla/blob/3039ddcd97698aa7324339aad54a7043a0510388/Skills/setup/check-feature-support/SKILL.md",
+  "source_path": "Skills/setup/check-feature-support/SKILL.md",
+  "source_commit": "3039ddcd97698aa7324339aad54a7043a0510388",
+  "retrieved_at": "2026-11-04T20:28:15.938455+00:00",
+  "source_git_blob_sha": "419352e00356a4e029317e37f3297c688ab1ea72",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 14566,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "check-feature-support",
+  "description": "Answers \"can CARLA do X here, and is there a vetted procedure for it\" before you promise anything, and detects client/server/tree version skew — a support matrix over the whole collection (covered by a skill / works but undocumented / present but untested / broken or removed), an index of the features that are verified BROKEN on 0.10.0 (gbuffers crash the server, map layers do nothing, Landmark.waypoint is None, standalone asset packages are gone), and a probe that reports what this machine's build flags and running server actually offer. Use when the user asks whether CARLA supports something, when a feature has no skill, when a UE4 tutorial's steps do not exist, or before improvising a procedure.",
+  "sha256": "c33494a19b5f52c96e9e8bd6f2e07aaff62b2cdf3ab411548201a004e9fbe588",
+  "candidate_categories": [
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/carla-simulator/carla/3039ddcd9769/Skills/setup/check-feature-support/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "Skills/setup/check-feature-support/references/matrix.md",
+      "sha256": "cba4bbac6fb1509e6dcebaed2db8d520450aa6259d03ca47db09160b8f27ec2d",
+      "source_git_blob_sha": "ead518438e631640fa2e96975418d789ebfe21cc",
+      "source_git_mode": "100644",
+      "bytes": 7787
+    },
+    {
+      "source_path": "Skills/setup/check-feature-support/scripts/check_env.sh",
+      "sha256": "7ff2b9802bbe6b01ef6266b00bfe697e40567a7d4427a6c70c04c40386b67849",
+      "source_git_blob_sha": "8596760f6ee6d899cd7d089bf33472cc75fb95e3",
+      "source_git_mode": "100644",
+      "bytes": 2442
+    },
+    {
+      "source_path": "Skills/setup/check-feature-support/scripts/env.sh",
+      "sha256": "ef36b49a50c9d63c81f28cbc5e11e649a98a680aa6aefa7f9e740197d6efc6cc",
+      "source_git_blob_sha": "b7956908bf638cdd15b7bfc54f79662e9fec97ce",
+      "source_git_mode": "100644",
+      "bytes": 2207
+    },
+    {
+      "source_path": "Skills/setup/check-feature-support/scripts/support.sh",
+      "sha256": "9cb9499e68b4eb9aacd0f3144a66e956f7c167f56c705e46a26ed5336596ef74",
+      "source_git_blob_sha": "cb5a112f4d6a9e6986d5ce85455115a3112e44fc",
+      "source_git_mode": "100644",
+      "bytes": 17832
+    }
+  ]
+}

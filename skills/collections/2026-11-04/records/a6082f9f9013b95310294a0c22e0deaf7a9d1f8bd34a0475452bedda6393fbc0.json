@@ -1,0 +1,210 @@
+{
+  "id": "premex-ab/claude-marketplace@2f9ac485664a517305cb931e72e952f5faea537f:plugins/android-android-profiler/skills/android-profiler/SKILL.md",
+  "repository": "premex-ab/claude-marketplace",
+  "source_url": "https://github.com/premex-ab/claude-marketplace/blob/2f9ac485664a517305cb931e72e952f5faea537f/plugins/android-android-profiler/skills/android-profiler/SKILL.md",
+  "source_path": "plugins/android-android-profiler/skills/android-profiler/SKILL.md",
+  "source_commit": "2f9ac485664a517305cb931e72e952f5faea537f",
+  "retrieved_at": "2026-11-04T21:57:42.120851+00:00",
+  "source_git_blob_sha": "b2621b7ac2c40e0ad8b0ceca2a392db56c509cf2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code-size-partition:\"presentation slides\" filename:SKILL.md size:18432..24575:page7"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "android-profiler",
+  "description": "Records and analyzes Android performance data and diagnoses performance",
+  "sha256": "d3083b151de83707950ac4edd68e84a11d153bd83d334e5315a44d45ce13b6be",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "plugins/android-android-profiler/LICENSE.txt",
+  "declared_skill_license": "Complete terms in LICENSE.txt",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/premex-ab/claude-marketplace/2f9ac485664a/plugins/android-android-profiler/skills/android-profiler/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/analysis/analysis_orchestrator.md",
+      "sha256": "363ef7842f71b69ab46e86de6a1b262f6852b763d3958b7dd5fff58f9484898b",
+      "source_git_blob_sha": "940aff4171d1f728b746bd6c3baac9e9da9aa8af",
+      "source_git_mode": "100644",
+      "bytes": 1491
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/analysis/workflows/perfetto-sql/perfetto_sql.md",
+      "sha256": "ab547b6219e58c51eca8712b1baa7f8d0a3392d6fe40ac09b16a711b7a956dc6",
+      "source_git_blob_sha": "56977b2b2d4c4cddf035c4d9f354dc3dacdceb2d",
+      "source_git_mode": "100644",
+      "bytes": 969
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/analysis/workflows/perfetto-trace-analysis/perfetto_trace_analysis.md",
+      "sha256": "e2a1f1041e437ead24dfea2dcd745bf0a308639f763b2c76076ca39094263ed3",
+      "source_git_blob_sha": "6bfb21218a970c96a41827b64f0049df62641ad4",
+      "source_git_mode": "100644",
+      "bytes": 4305
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/analysis/workflows/perfetto-trace-analysis/references/hints/hints_cpu.md",
+      "sha256": "fd536d521436049f3ff04f6178128be2734f40f97e838f069bae6d8766257c4b",
+      "source_git_blob_sha": "45103487240bce8a772cf37c8c353ea7e536dff7",
+      "source_git_mode": "100644",
+      "bytes": 2673
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/analysis/workflows/perfetto-trace-analysis/references/hints/hints_graphics.md",
+      "sha256": "d2bd17c046cb8a6ecd8c81c736087c013fb908dce5d2b276d6d6ee354676d657",
+      "source_git_blob_sha": "ce7b26de4939ce6a085128fe4e20c5bc9b403ded",
+      "source_git_mode": "100644",
+      "bytes": 2177
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/analysis/workflows/perfetto-trace-analysis/references/hints/hints_io.md",
+      "sha256": "559da3bf6824a96122e6e755827b51669e4e42618f90ed2d81b12ee75f943c8e",
+      "source_git_blob_sha": "39f8b871fca1ca09790711fbc16be1652182e703",
+      "source_git_mode": "100644",
+      "bytes": 1833
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/analysis/workflows/perfetto-trace-analysis/references/hints/hints_ipc.md",
+      "sha256": "ea5f15cb53251b86ef04eafe464a61455a1bd67583a90bf6df9f9b7bc04636e3",
+      "source_git_blob_sha": "34481bf4977ee5f64b4bd8df50db12a3a26c9f4b",
+      "source_git_mode": "100644",
+      "bytes": 1776
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/analysis/workflows/perfetto-trace-analysis/references/hints/hints_memory.md",
+      "sha256": "c02cf981a091c7c69c0c42e91e7783efe37c6b133734831868de5947e623ee29",
+      "source_git_blob_sha": "b6f0be6d3940c1756424e9bd679788f0603f5ce1",
+      "source_git_mode": "100644",
+      "bytes": 2282
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/analysis/workflows/perfetto-trace-analysis/references/hints/hints_power.md",
+      "sha256": "d1cf6f2681506b43ca3c3f57389bc86d9c232faa5fe3abb5e7adf3cd831070c7",
+      "source_git_blob_sha": "1ede7ebd3971256ee0cd55f697333351f07ea60c",
+      "source_git_mode": "100644",
+      "bytes": 1202
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/analysis/workflows/perfetto-trace-analysis/references/per_candidate_analysis.md",
+      "sha256": "b6a00fb47db4233f94b3cb75fc22d696e96cb90aa7b7ae625557fa5235e00d6f",
+      "source_git_blob_sha": "a93dae8cc3554f27a36b07a92b8c93894b931805",
+      "source_git_mode": "100644",
+      "bytes": 8977
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/analysis/workflows/perfetto-trace-analysis/references/triage.md",
+      "sha256": "ce763b46ebaaf8c5f1a6d40979fb2291b6e64112f42d2d589ade4b4ea473389f",
+      "source_git_blob_sha": "621e9a2dadea440ea538e75184d07d9b595e1ec7",
+      "source_git_mode": "100644",
+      "bytes": 3988
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/recording/recording_orchestrator.md",
+      "sha256": "ff9cbcf9b2876d6aaa4d749ce4ceaa5fa128d2a0807fd026f27b9b2270033d2c",
+      "source_git_blob_sha": "1c595737f45acc62f1dcdd7b2502fbb58b19b605",
+      "source_git_mode": "100644",
+      "bytes": 1576
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/recording/workflows/perfetto-trace-recording/perfetto_trace_recording.md",
+      "sha256": "20c49c7759ec7124ea065b8ddc388cc1b5344c5d16b36e7c3970d7f1a7207282",
+      "source_git_blob_sha": "584928d89aec0a5ae085c0e3eebe70e71a60fa9a",
+      "source_git_mode": "100644",
+      "bytes": 4769
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/recording/workflows/perfetto-trace-recording/references/example-configs/app_jank.pftxt",
+      "sha256": "41bcc23a2300eb8913fc51b4e57578701bbb286cd60b549e3acec6b48da125ca",
+      "source_git_blob_sha": "531a9920b904e23a3b605c9e1642e8d5f21abf9f",
+      "source_git_mode": "100644",
+      "bytes": 1040
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/recording/workflows/perfetto-trace-recording/references/example-configs/cpu_profile.pftxt",
+      "sha256": "62b0a152896bd4a99e4296770baff539c05bf79692818b33fa6d2043bc2a4092",
+      "source_git_blob_sha": "9d0a424bf79027dcc2864bd8b3b8fddc890ea8ae",
+      "source_git_mode": "100644",
+      "bytes": 773
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/recording/workflows/perfetto-trace-recording/references/example-configs/java_heap_dump.pftxt",
+      "sha256": "5b47447092cfdf81f780fd695fce7ca7aa70d5330325ae4f2cc67c504877159d",
+      "source_git_blob_sha": "ffb38ff570e8bcd6a124490e455eb705638c94e1",
+      "source_git_mode": "100644",
+      "bytes": 566
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/recording/workflows/perfetto-trace-recording/references/example-configs/long_background.pftxt",
+      "sha256": "87b1aa82a782941b15278678b9bd0a44db2d91165b7062b27dd16a6cf3110b71",
+      "source_git_blob_sha": "e662dd9adf378f94ed491797d0d09d580c4d28fc",
+      "source_git_mode": "100644",
+      "bytes": 1006
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/recording/workflows/perfetto-trace-recording/references/example-configs/memory_counters.pftxt",
+      "sha256": "e4298731b59c3a01cdfa5151446d3f3af845491ff8b98694357e09de58fc49df",
+      "source_git_blob_sha": "2daa7970a53a46db6d90261455fdfaa89dbaa344",
+      "source_git_mode": "100644",
+      "bytes": 1069
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/recording/workflows/perfetto-trace-recording/references/example-configs/native_heap.pftxt",
+      "sha256": "e67c5ad23119c08ede35468e2b66ee63317ae55b54e4a06c9b0af2c043459be8",
+      "source_git_blob_sha": "af084c0d9d3ddbb392d87a3563d7213cbcde5562",
+      "source_git_mode": "100644",
+      "bytes": 589
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/recording/workflows/perfetto-trace-recording/references/example-configs/sched_cpu.pftxt",
+      "sha256": "a37c989c0b3aa5d1d609f138d52c0625b728a2ec140ba8603991f562e614d9e0",
+      "source_git_blob_sha": "a327d6bffb268074cf15a3a46ba22382f81ec139",
+      "source_git_mode": "100644",
+      "bytes": 836
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/recording/workflows/perfetto-trace-recording/references/trace_config_reference.md",
+      "sha256": "9e0c9db5859dd619a96c3885f9c210af26fe321d46d02936825f593ee7b13d75",
+      "source_git_blob_sha": "9052f0f2f1870a2a473314849d8ee268a841f728",
+      "source_git_mode": "100644",
+      "bytes": 4983
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/references/env_setup.md",
+      "sha256": "30ed3d16abbcbe381399339f13798b84f52e273cb2555fafa7b5be8da4a3b7a2",
+      "source_git_blob_sha": "bba8e3d3ac4aac8f864ac2fef32f536be24507b4",
+      "source_git_mode": "100644",
+      "bytes": 513
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/references/perfetto/bin/trace_processor",
+      "sha256": "8615f60867c20e0370ce24cafa72ed358e6f8cd0b74787ec753e85f7fabffe7e",
+      "source_git_blob_sha": "31a2c30942d2cd54dc7a1389eacbfb61716495b7",
+      "source_git_mode": "100644",
+      "bytes": 11073
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/references/perfetto/setup.md",
+      "sha256": "8e5e1d7ec95bf848ac3d2f70acde12a3324865e212527c9b7dc0e7bbcc4ffc4b",
+      "source_git_blob_sha": "a04ae926bea054dc52cd1a6c02c1eee8323c2dca",
+      "source_git_mode": "100644",
+      "bytes": 1332
+    },
+    {
+      "source_path": "plugins/android-android-profiler/skills/android-profiler/references/perfetto/sql.md",
+      "sha256": "1a85db538f8c3e300cc8c9b6cf45ba52c8df8e9e32de41481e4021f8ce19db0e",
+      "source_git_blob_sha": "59da1cce1271eff0bcb410996c4b32c53a485151",
+      "source_git_mode": "100644",
+      "bytes": 16206
+    }
+  ]
+}

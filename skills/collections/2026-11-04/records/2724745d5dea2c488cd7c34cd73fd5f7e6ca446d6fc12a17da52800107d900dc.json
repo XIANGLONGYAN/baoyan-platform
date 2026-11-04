@@ -4,20 +4,27 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/pyhealth/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pyhealth/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:38:40.687232+00:00",
+  "retrieved_at": "2026-11-04T21:58:41.299453+00:00",
   "source_git_blob_sha": "4797516f7e836fb28b6a3cddd72edae234058ad7",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:38:40.687232+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "pyhealth",
-  "description": "Comprehensive healthcare AI toolkit for developing, testing, and deploying machine learning models with clinical data. This",
+  "description": "Comprehensive healthcare AI toolkit for developing, testing, and deploying machine learning models with clinical data. This skill should be used when working with electronic health records (EHR), clinical prediction tasks (mortality, readmission, drug recommendation), medical coding systems (ICD, NDC, ATC), physiological signals (EEG, ECG), healthcare datasets (MIMIC-III/IV, eICU, OMOP), or implementing deep learning models for healthcare applications (RETAIN, SafeDrug, Transformer, GNN).",
   "sha256": "9dc4cc26abb38e3c45242d48da857a9e1f20fea7edfb99f8459f31b300223310",
   "candidate_categories": [
     "mentor",
@@ -27,13 +34,55 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/pyhealth/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pyhealth/references/datasets.md",
+      "sha256": "bc62c85cf819d49a1dce932d59b315ad78a0f6533c170773c1fc40f0a467a76e",
+      "source_git_blob_sha": "b1a8947e1500101c99f92cfb058c47ffc4146aff",
+      "source_git_mode": "100755",
+      "bytes": 5468
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pyhealth/references/medical_coding.md",
+      "sha256": "64510b53d1970dbba830d9d496c729eae5c09977f482855b8ca6f573e32dc9ff",
+      "source_git_blob_sha": "5bc02771b68d7b1c87af68e08c31dc27bf164abb",
+      "source_git_mode": "100755",
+      "bytes": 8476
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pyhealth/references/models.md",
+      "sha256": "d646b2e537e2441c58f6d74bf997718855f6c14ed862f76188873f54afee5668",
+      "source_git_blob_sha": "7c67eb31f0e8d741fc38debdaa75d920ff932fca",
+      "source_git_mode": "100755",
+      "bytes": 13776
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pyhealth/references/preprocessing.md",
+      "sha256": "2ebb8e06352b8bfbf9a6ee944d143833cf90fbd52552316427c910acf821525e",
+      "source_git_blob_sha": "ea4f7cf6e1d19f734977760677ab8bbb4ff782fd",
+      "source_git_mode": "100755",
+      "bytes": 14388
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pyhealth/references/tasks.md",
+      "sha256": "b776d483b861ee014e237eedb97cb8870ea856760bcba57af18bed98050e3c46",
+      "source_git_blob_sha": "e94e69294e00838a50925b68f9e46e212fc8c3f1",
+      "source_git_mode": "100755",
+      "bytes": 11404
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pyhealth/references/training_evaluation.md",
+      "sha256": "c049d5af7848e9b3da457edcab4a10a427f2919f2bac62fd97259b9a376e64a2",
+      "source_git_blob_sha": "d4fd5350cdfcefc01892f55bbcf77f9f00d23a36",
+      "source_git_mode": "100755",
+      "bytes": 16982
+    }
+  ]
 }

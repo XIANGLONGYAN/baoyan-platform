@@ -1,0 +1,239 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/lily-memory/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/lily-memory/SKILL.md",
+  "source_path": "data/lily-memory/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:24:39.707070+00:00",
+  "source_git_blob_sha": "e16466eea2db4e9d0a768c7f13cc97d7fa3996c3",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lily-memory",
+  "description": "Persistent memory plugin for OpenClaw agents. Hybrid SQLite FTS5 keyword + Ollama vector semantic search with auto-capture, auto-recall, stuck-detection, and memory consolidation.",
+  "sha256": "fba32cea058f0e3e39f89b55347370bd5d40c9875b27553b5ffc6a03f331581f",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/lily-memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/lily-memory/CHANGELOG.md",
+      "sha256": "2787f890f8ac5e6d150783bc6c2e3342d2dc3aa38296bbf91a5a59513ce3b02c",
+      "source_git_blob_sha": "e138a57932d96578f8395ee50c929e6adc91f43a",
+      "source_git_mode": "100755",
+      "bytes": 7851
+    },
+    {
+      "source_path": "data/lily-memory/README.md",
+      "sha256": "e70b6110f638ed4dd7e0ff43e65c900b43f0fcea0d69db6f54518b6e22ea1879",
+      "source_git_blob_sha": "f69ee438ad76b2dbe0bc95ef9a2616f7de50ebbc",
+      "source_git_mode": "100755",
+      "bytes": 7836
+    },
+    {
+      "source_path": "data/lily-memory/index.js",
+      "sha256": "e7e8fc9f28700f3f7e03c221f7fceb1c86c3073aafb80893b05cf03677a2a1c4",
+      "source_git_blob_sha": "310cb19821a2059c38a4323164f5eb0b5e1b60d6",
+      "source_git_mode": "100755",
+      "bytes": 22789
+    },
+    {
+      "source_path": "data/lily-memory/lib/budget.js",
+      "sha256": "d57e4f573d22cf5a4058c36c0723101a0513fd8bf048a9a0ed396da499c586c0",
+      "source_git_blob_sha": "1482d63ae916929dd9add35de2a10427e6267da1",
+      "source_git_mode": "100755",
+      "bytes": 3379
+    },
+    {
+      "source_path": "data/lily-memory/lib/capture.js",
+      "sha256": "d108a71f9f6791cc88beb04d8af413337dd693dc7bbe7df2430e32e7af524f03",
+      "source_git_blob_sha": "9e4a71ca0f1cdda4adfafed0ca7545fe23468d1e",
+      "source_git_mode": "100755",
+      "bytes": 9079
+    },
+    {
+      "source_path": "data/lily-memory/lib/consolidation.js",
+      "sha256": "8dd93dd9624b9ef6e62671c8dcbdf1d1507ddfcb366d4e5c7688eaf68d081552",
+      "source_git_blob_sha": "cde68aee210eb2eb1305e8b058ee640d3329b781",
+      "source_git_mode": "100755",
+      "bytes": 2589
+    },
+    {
+      "source_path": "data/lily-memory/lib/embeddings.js",
+      "sha256": "980a2ebb1f1dc28d62cd7f58bd94060034c2731e25b7e5c5116e9090fd4d9178",
+      "source_git_blob_sha": "48397ad6364f2c707f85240fef87d41c12e31056",
+      "source_git_mode": "100755",
+      "bytes": 6838
+    },
+    {
+      "source_path": "data/lily-memory/lib/entities.js",
+      "sha256": "14f650b212fe7d1c6f55a241867a4295987f27b99db4dc60ead50bf8e732e323",
+      "source_git_blob_sha": "4ab7ea9ee914695cd70022f2f62638dd632a4c66",
+      "source_git_mode": "100755",
+      "bytes": 4642
+    },
+    {
+      "source_path": "data/lily-memory/lib/extraction.js",
+      "sha256": "c2d2257ea757590f98aa18613641c7520a6fd39eaad30617e141b1ad00c58f0a",
+      "source_git_blob_sha": "0b540b9a22e34439c7b3d8c2988a5fc7c0d74d2d",
+      "source_git_mode": "100755",
+      "bytes": 4436
+    },
+    {
+      "source_path": "data/lily-memory/lib/recall.js",
+      "sha256": "ea5dfb29d4903072522916a9d8d0b62e8c0a0f204f64f8fa872907f711e5e81a",
+      "source_git_blob_sha": "4990e8d70264f2265097ca4c821f72dd07a35493",
+      "source_git_mode": "100755",
+      "bytes": 6343
+    },
+    {
+      "source_path": "data/lily-memory/lib/security.js",
+      "sha256": "f506b5d5dac27881019fd20507d37a86a7cb0d0c74a70f5329b27045999ff8b6",
+      "source_git_blob_sha": "3d44d278deeb75e04b65e1cd59137e383b13e727",
+      "source_git_mode": "100755",
+      "bytes": 6706
+    },
+    {
+      "source_path": "data/lily-memory/lib/session-guard.js",
+      "sha256": "fdc60e769862f75834b3c0fc0e0fdbe26eff9a142340de45ab268bc76072414f",
+      "source_git_blob_sha": "0ad4fb08c30d2b2791c17c688b50995e94254cdd",
+      "source_git_mode": "100755",
+      "bytes": 6764
+    },
+    {
+      "source_path": "data/lily-memory/lib/sqlite.js",
+      "sha256": "b5294df7f4ce67095c81db0d2b1d47d5238d5be136a37e6e85b8a59c2432f7d8",
+      "source_git_blob_sha": "decf5ba11794355743016b163f6699b93186bb2f",
+      "source_git_mode": "100755",
+      "bytes": 7367
+    },
+    {
+      "source_path": "data/lily-memory/lib/stuck-detection.js",
+      "sha256": "77ba94b6b0520c2c303c589332de9d0835db9237a96379ca2e489428320047f3",
+      "source_git_blob_sha": "2dc3974edb93fda45893c5bc9163ed42bc6d47bd",
+      "source_git_mode": "100755",
+      "bytes": 5824
+    },
+    {
+      "source_path": "data/lily-memory/openclaw.plugin.json",
+      "sha256": "3dfb40e31e709b80427e60ea21849163e4e893793f1c5b96f47aa158dd89e20b",
+      "source_git_blob_sha": "c2da2b0672ad077e154684959e890571bc2e36db",
+      "source_git_mode": "100755",
+      "bytes": 6616
+    },
+    {
+      "source_path": "data/lily-memory/package-lock.json",
+      "sha256": "f58508eac729e8ddd02bae06371936df47cf61d504df93fdd70891f2ab39232f",
+      "source_git_blob_sha": "863348e959228a21cb1173de08087c9e5173aaac",
+      "source_git_mode": "100755",
+      "bytes": 20066
+    },
+    {
+      "source_path": "data/lily-memory/package.json",
+      "sha256": "6d8f2d7d6c064b86049f6602b359a09479c071c6dab9bc1f03a17f9845e26463",
+      "source_git_blob_sha": "c38f3e3a01fba2f43f9b56a2b98d88720656aef0",
+      "source_git_mode": "100755",
+      "bytes": 580
+    },
+    {
+      "source_path": "data/lily-memory/test-v4.mjs",
+      "sha256": "1a49f3fb45462d63ea6fe2b7a4065c01058825f07d177b9a121613e3e909bd2b",
+      "source_git_blob_sha": "29ee22b746dc4cf8f420305899cfd211ff0d4e49",
+      "source_git_mode": "100755",
+      "bytes": 20196
+    },
+    {
+      "source_path": "data/lily-memory/test/capture.test.js",
+      "sha256": "a2a71eb6deb08ff6665045cc761986ed5313edc2b8812fa4dbd3e1df76ff0ffa",
+      "source_git_blob_sha": "98ddc3a3f1f4944554fdbe1668044603b98923cb",
+      "source_git_mode": "100755",
+      "bytes": 8550
+    },
+    {
+      "source_path": "data/lily-memory/test/consolidation.test.js",
+      "sha256": "7d51be88680b20ffd00d466d2c16184f6222f00d8c6332f80b8b75383244c621",
+      "source_git_blob_sha": "28435eea9b0eb9a710abd0b8d48252c705b94e49",
+      "source_git_mode": "100755",
+      "bytes": 7392
+    },
+    {
+      "source_path": "data/lily-memory/test/docker-smoke.mjs",
+      "sha256": "3f0b53c812f18d577d9dd87c1f823551fdc2fd0ba2a5455842715924b1b46526",
+      "source_git_blob_sha": "05c333dd8493ddd4b7f2a6d24590e87809b96a2e",
+      "source_git_mode": "100755",
+      "bytes": 11513
+    },
+    {
+      "source_path": "data/lily-memory/test/embeddings.test.js",
+      "sha256": "f11690d8c3f40db1c66e40b91273507f5cc115cad6b318b401743096eda35373",
+      "source_git_blob_sha": "c36b7ec7a7dbbe6c44399a9cf3b23a98ec38e7c0",
+      "source_git_mode": "100755",
+      "bytes": 6284
+    },
+    {
+      "source_path": "data/lily-memory/test/entities.test.js",
+      "sha256": "e9109734e1739aec156075529ae6b08f1999581029c9a79d61c9856b61d95623",
+      "source_git_blob_sha": "fcabaea790308b0a35c9baa83a960b7668170a9b",
+      "source_git_mode": "100755",
+      "bytes": 8557
+    },
+    {
+      "source_path": "data/lily-memory/test/extraction.test.js",
+      "sha256": "2f01494502159804a04b588ba05a3e5752e84a41c286909d455a8c5e807f84ad",
+      "source_git_blob_sha": "a89c430d1f04f3a6890cd42564e723a3fa397222",
+      "source_git_mode": "100755",
+      "bytes": 7384
+    },
+    {
+      "source_path": "data/lily-memory/test/fixtures/seed.sql",
+      "sha256": "13b1b3036a7195485438ce169b6d66dbef44ff7e22f294c2e85ca93110a5332e",
+      "source_git_blob_sha": "ef25c3940ded2086a32de6e6c39815b4067cc0c1",
+      "source_git_mode": "100755",
+      "bytes": 2985
+    },
+    {
+      "source_path": "data/lily-memory/test/recall.test.js",
+      "sha256": "2333604a71f45880d9825509fd733a467c3f2e2f83f91483b4a8580a914a17dc",
+      "source_git_blob_sha": "61eb0f8f301359088e8e52c631b76258e05b0b89",
+      "source_git_mode": "100755",
+      "bytes": 11485
+    },
+    {
+      "source_path": "data/lily-memory/test/smoke.mjs",
+      "sha256": "7c825270dd84c75a8b139f823984fae7e55d0fdf6d776061c270c3e99b419c4f",
+      "source_git_blob_sha": "5c189b93a0b8fc6514fd434c5213a4a26e85a12d",
+      "source_git_mode": "100755",
+      "bytes": 11544
+    },
+    {
+      "source_path": "data/lily-memory/test/sqlite.test.js",
+      "sha256": "39fa5d1f7b901ee1b54ac71ff3375e997234823277c5c4a1422823e0aaaeee1a",
+      "source_git_blob_sha": "a2750551598e34c759e14d0dcb324c4cd57c175c",
+      "source_git_mode": "100755",
+      "bytes": 8451
+    },
+    {
+      "source_path": "data/lily-memory/test/stuck-detection.test.js",
+      "sha256": "4b3b6a9ae515996c3c3edbe1446462e24660a628f44b83b476e3909c6dce4a3a",
+      "source_git_blob_sha": "e25b0e26e90307573223a2af78fa545da0dd21cb",
+      "source_git_mode": "100755",
+      "bytes": 8164
+    }
+  ]
+}

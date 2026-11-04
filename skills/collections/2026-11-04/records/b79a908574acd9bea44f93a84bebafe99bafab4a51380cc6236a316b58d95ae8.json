@@ -4,17 +4,25 @@
   "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/931184f93d78d90841bc66971fde8cc00539e027/plugins/coorops25--gmailcleaner/skills/email-reader/mnt/user-data/outputs/openclaw-email-skills-v2/email-scheduler/SKILL.md",
   "source_path": "plugins/coorops25--gmailcleaner/skills/email-reader/mnt/user-data/outputs/openclaw-email-skills-v2/email-scheduler/SKILL.md",
   "source_commit": "931184f93d78d90841bc66971fde8cc00539e027",
-  "retrieved_at": "2026-11-04T17:21:32.980860+00:00",
+  "retrieved_at": "2026-11-04T19:56:23.956000+00:00",
   "source_git_blob_sha": "1a26e434c6ab0299b6e88880a92ead7735a574a5",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 33,
   "discovery_origins": [
-    "skills.sh:expansion-1:resume:简历优化"
+    "skills.sh:expansion-1:resume:简历优化",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T17:21:32.980860+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "email-scheduler",
   "description": "Automates periodic Gmail management using OpenClaw cron jobs and heartbeat with gog CLI. Sets up scheduled",
   "sha256": "ce9a3002fbf6c2b9402b371f3d967a1b031a88b4c16bbca31bb9a143aa10c5f0",
@@ -28,9 +36,7 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
+  "license_evidence": "unconfirmed",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

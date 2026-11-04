@@ -1,0 +1,44 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/google-flights-search/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/google-flights-search/SKILL.md",
+  "source_path": "data/google-flights-search/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:16:42.429239+00:00",
+  "source_git_blob_sha": "5cb5d1d62f962fbecaa8a9239974e5bcd946552b",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "google-flights-search",
+  "description": "Search real flight prices and schedules from Google Flights via SearchAPI.io. Use when a user asks to find flights, check prices, compare options, or search around a date range. Always pipe results through the flight-scoring skill to rank before presenting, then ALWAYS save the search via the flight-price-monitor skill for automatic price tracking. Requires SEARCHAPI_KEY in .env.",
+  "sha256": "cc44ffeb24391e10ca86d64f70e967c6da7e08427d5b3d036c30d8abf6b8a7f8",
+  "candidate_categories": [
+    "information",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/google-flights-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/google-flights-search/scripts/search_searchapi.py",
+      "sha256": "c59af738a7e4a7c85a5de9707bf589c91c4e82d3379e4de0fcf788b90d0fcfe2",
+      "source_git_blob_sha": "a6cd8832d5e2c5e985532ae89941b6c18fa221a3",
+      "source_git_mode": "100755",
+      "bytes": 22088
+    }
+  ]
+}

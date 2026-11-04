@@ -1,0 +1,1191 @@
+{
+  "id": "WUBING2023/PaperSpine@42312b8d9c76ab25990cddfd76e3622276854118:dist/claude/skills/paper-spine/SKILL.md",
+  "repository": "WUBING2023/PaperSpine",
+  "source_url": "https://github.com/WUBING2023/PaperSpine/blob/42312b8d9c76ab25990cddfd76e3622276854118/dist/claude/skills/paper-spine/SKILL.md",
+  "source_path": "dist/claude/skills/paper-spine/SKILL.md",
+  "source_commit": "42312b8d9c76ab25990cddfd76e3622276854118",
+  "retrieved_at": "2026-11-04T20:16:16.738472+00:00",
+  "source_git_blob_sha": "3c46bf599ce7aef5e6d85806b57b713e9aeae679",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 6191,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:论文阅读:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-spine",
+  "description": "Research, write, review and deliver evidence-bound papers in one task, with user choices, real files, editable outputs and same-task revision.",
+  "sha256": "61d8bd7fc8724f46140e436cf071c29bc05db1676a2013e3baf8cbe27b530288",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/WUBING2023/PaperSpine/42312b8d9c76/dist/claude/skills/paper-spine/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dist/claude/skills/paper-spine/agents/openai.yaml",
+      "sha256": "1ec573016e3618f57518fc1c35d3f1c654b3c5c6c917ca027282df50416f2eff",
+      "source_git_blob_sha": "245bbb809e1bd4d94b559a94c6979883f7501f69",
+      "source_git_mode": "100644",
+      "bytes": 290
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/agents/research-exemplar.md",
+      "sha256": "c230f0c3ec5e357cec8012039298c40cb450fd46dd070d8dc627904f2ab79941",
+      "source_git_blob_sha": "a10d6f181c3a34477727309459096c445d8ca243",
+      "source_git_mode": "100644",
+      "bytes": 1320
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/agents/research-scene.md",
+      "sha256": "d7ecf1cbdc1b4e67a7cc64e4d91291c4e6f74b83508b2edc87c287759541e83a",
+      "source_git_blob_sha": "2a83d12fa6c92bbc90748e1619d501801bd99710",
+      "source_git_mode": "100644",
+      "bytes": 1054
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/agents/research-sota.md",
+      "sha256": "2aea3f08a583a7d23718cd73d527a17a46ba700c745a002e0661812b0e896d52",
+      "source_git_blob_sha": "f8b77187d539f94f3bca40b491b1bac0c9390e83",
+      "source_git_mode": "100644",
+      "bytes": 1131
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/agents/reviewer-evidence.md",
+      "sha256": "d54ddb51b2e020bfe75086ddd68c726bf7dabdab417660037cb58e4b42f8ba63",
+      "source_git_blob_sha": "25f0fba93ec29866e91af2ada13bd96a6b2d1164",
+      "source_git_mode": "100644",
+      "bytes": 2049
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/agents/reviewer-method.md",
+      "sha256": "5063f4852deb56e0f9264608bcbccc12212745a32c07788253e429df0e92a663",
+      "source_git_blob_sha": "f0c9de73c5bff1cba74a0d03b367a9d0a6385962",
+      "source_git_mode": "100644",
+      "bytes": 1639
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/agents/reviewer-writing.md",
+      "sha256": "f32d5bb44723f6dcfb6574cd93714dd60d71eed7088569d1e13e2cb18cba2bda",
+      "source_git_blob_sha": "f35b451bc4beff5e697c99c913500528f9decf6c",
+      "source_git_mode": "100644",
+      "bytes": 2489
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/adaptive-shadow.md",
+      "sha256": "f53dba4049ee5ea55c78c755a6b4fd7817558ac64db50c7f6ce4d178e7e317ef",
+      "source_git_blob_sha": "7e2a5f40b7dc7d45f7e8b4065787c54534a83e76",
+      "source_git_mode": "100644",
+      "bytes": 5343
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/assertive-scientific-writing.md",
+      "sha256": "f71ad7f3de35365fb78e899b7f39c99f797f10038e26591ac4840c9d14232c41",
+      "source_git_blob_sha": "2f9dbb0718b22dea20b98919ab2158e82984e2ae",
+      "source_git_mode": "100644",
+      "bytes": 5409
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/asset-selection.md",
+      "sha256": "09676e64d17cb87834e964bc3a25a2252c1b4cec39add8f9517622e6e90bd973",
+      "source_git_blob_sha": "b379b9dd5970dcd227a6c6e63951351e1b602d8a",
+      "source_git_mode": "100644",
+      "bytes": 2225
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/audit.md",
+      "sha256": "cef75e1e2b38207f49a9233c38c27abd62db3fbec6191a91e9ff4a1e7b608424",
+      "source_git_blob_sha": "ef99791a7210de67c244ebd0c19bc3c1f64ccc9b",
+      "source_git_mode": "100644",
+      "bytes": 13801
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/build.md",
+      "sha256": "1a50d3d8b60b510c99f28546fb6bd4676cf1e5c333f440f8580f9fd3433cd78a",
+      "source_git_blob_sha": "9f942cd218c1b7a4bfe77a5433c8d39ee1c3f142",
+      "source_git_mode": "100644",
+      "bytes": 7375
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/citation-support-bank.md",
+      "sha256": "08f43376d9d0b65518da2b97d51ed48afe8f29568952c3e75e6ae1e7f1baabd6",
+      "source_git_blob_sha": "4bd9332cc2736cc1fb5e1b3c5d6fb02d89db7081",
+      "source_git_mode": "100644",
+      "bytes": 5278
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/citation.md",
+      "sha256": "8fc5a5f664e5e0b0617dd32416d5929bf84ccc14691a9ab25366b177f824147d",
+      "source_git_blob_sha": "cd7a80275c2a07bd4d6129b78c2a7c85b88e42d5",
+      "source_git_mode": "100644",
+      "bytes": 6337
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/adaptive-shadow-request.schema.json",
+      "sha256": "005a786f8d462a308e99b654a4fb4da50a02585a710aee23b8680971dcfd333c",
+      "source_git_blob_sha": "3d682d4a79370a7b3ea94b9fc189b249350b88cc",
+      "source_git_mode": "100644",
+      "bytes": 13121
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/adaptive-shadow-result.schema.json",
+      "sha256": "75d5fe47d8f6f32ad56703434f0ffb617a3b9897539dff39dab527d5ca788cac",
+      "source_git_blob_sha": "931c3b0272c0f9f6d71990b7ddd388b3382fb32f",
+      "source_git_mode": "100644",
+      "bytes": 2676
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/asset-selection-request.schema.json",
+      "sha256": "f016b57628af485be74856e6b016eba34e0253f080b60c9050626dcea4b983c3",
+      "source_git_blob_sha": "ee96f8c054faa3fe1535e5c8e880e994781cfd18",
+      "source_git_mode": "100644",
+      "bytes": 1759
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/author-voice-profile.schema.json",
+      "sha256": "b2579674eb65f10ebc38a311c31117bdd88c82662a80642d3f5fbad4675ba131",
+      "source_git_blob_sha": "c366ad05d09f19f3e312fa87532ccdfdef682a8e",
+      "source_git_mode": "100644",
+      "bytes": 2347
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/author-voice-receipt.schema.json",
+      "sha256": "9bebb200c836ecc959a175f70ede1675986dd62308552ae5d5a59a1c0c429254",
+      "source_git_blob_sha": "d80cc06620af7b395eeb52e812718f27d358585f",
+      "source_git_mode": "100644",
+      "bytes": 1246
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/author-voice-restoration.schema.json",
+      "sha256": "b1cba66681447dead7fe221b6b142f9e96d7abd373ceef4aa009a9165723c057",
+      "source_git_blob_sha": "c3b04bc7926a778687e7342ae0f66cc377c608a0",
+      "source_git_mode": "100644",
+      "bytes": 4610
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/evidence-review.schema.json",
+      "sha256": "51770babe368a875e98b2ce0bca4bb19d58c3735bc25c194fba1500dbe2cfabb",
+      "source_git_blob_sha": "f4d3cd33cb0322578eeac659a1b300e56c615324",
+      "source_git_mode": "100644",
+      "bytes": 4414
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/open-release-agent-ticket.schema.json",
+      "sha256": "66d5ee52c0c64eccbce39acb8785be046ab570101d7587bed4a4de1c4f5e56d4",
+      "source_git_blob_sha": "0e731f1a2c47d4a379af26839b52a689e8f24784",
+      "source_git_mode": "100644",
+      "bytes": 2041
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/open-release-confirmation.schema.json",
+      "sha256": "c66e4641e9fa64709001834ab0eb4f6e9e8a140b8715ceed41cda81bb8c50b8b",
+      "source_git_blob_sha": "5abfbbb79092e88d4dbc85467c75556c4fe57fb5",
+      "source_git_mode": "100644",
+      "bytes": 1043
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/open-release-invocation.schema.json",
+      "sha256": "4b8ac0b7284e354013ec3d34e50d8f2022e52211589f4cb8e5f1b8835bbd578c",
+      "source_git_blob_sha": "482a866283bab57902373c37324ebb97bfe1236b",
+      "source_git_mode": "100644",
+      "bytes": 3351
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/open-release-manifest.schema.json",
+      "sha256": "7b0c0887a0132d70bdfc90b1e4a69c8a3a380b9542e9cff794e8d367da1cf9fe",
+      "source_git_blob_sha": "976d1e326884982eb867396160f09c19329ab195",
+      "source_git_mode": "100644",
+      "bytes": 1411
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/open-release-plan.schema.json",
+      "sha256": "90ec2ac6e16f067544bf0426d44bfc91cdbd9291338df1f7a9bf3db80aac7dc3",
+      "source_git_blob_sha": "c79985a7f3c667546c83a0aa240577cecd987b5c",
+      "source_git_mode": "100644",
+      "bytes": 3536
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/open-release-platform-receipts.schema.json",
+      "sha256": "b508b3d9fcbbc4c9236700891bd9adddc19e542f0d679286326e45f09fe75509",
+      "source_git_blob_sha": "8aece5f096d96d1f03df73960c5b7f0a29327ade",
+      "source_git_mode": "100644",
+      "bytes": 1950
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/open-release-result.schema.json",
+      "sha256": "2da530d2c612d9785807442052de9be98f7422dfb1e77007217ba73c59392dcf",
+      "source_git_blob_sha": "9ae2696a441110ba09af7a100a453d5f937dbe9c",
+      "source_git_mode": "100644",
+      "bytes": 1787
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/publication-cycle-invocation.schema.json",
+      "sha256": "0831888460f3b511d9b9774eabf91ceb71c4840d4d537e468267630801ae2da7",
+      "source_git_blob_sha": "888d6c6f73056935a41ae5940a48b5a5d6e6b255",
+      "source_git_mode": "100644",
+      "bytes": 2713
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/publication-cycle-result.schema.json",
+      "sha256": "4a4d0afe0bc4b23a4a3cf55c96dcd3976a5f3389176935bae070a4bb372651fd",
+      "source_git_blob_sha": "9dac18457c2954fe38d5341628f415d17adaf041",
+      "source_git_mode": "100644",
+      "bytes": 3624
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/publication-target-profile.schema.json",
+      "sha256": "38fb479e96e76709db9e7d7d388bdc60983726c259571f89adcd716f3104259b",
+      "source_git_blob_sha": "d86c344d1bb5351210edd71da79058529c7270d4",
+      "source_git_mode": "100644",
+      "bytes": 5376
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/review-calibration.schema.json",
+      "sha256": "1f2ff9cd8666ee206e3d839958a4ae1763335aff72736aa2886c0d47b06d53ed",
+      "source_git_blob_sha": "eb4a965d000763fdf5b8fad6636eedd5443e9116",
+      "source_git_mode": "100644",
+      "bytes": 1695
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/skill-discovery-migration-preview.schema.json",
+      "sha256": "f01fb4c65f47dba0dc8e301b24dc2927cf2e6ee018c3fe88f35373d5b97ecd6a",
+      "source_git_blob_sha": "80b922b9850cbb7063a1439f451508dd3528c3a4",
+      "source_git_mode": "100644",
+      "bytes": 2822
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/skill-discovery-migration.schema.json",
+      "sha256": "44ab21052b532c3151b21694949c8db7a8fa26c5dfbfa86d106fd0da811c9a23",
+      "source_git_blob_sha": "229144b0e5760f4c129c547f19cae91d50eec336",
+      "source_git_mode": "100644",
+      "bytes": 2922
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/submission-package-plan.schema.json",
+      "sha256": "ff6f998df447ec1b25d19127b3bdd0a838be1b680fce4510e1774255dd1ba705",
+      "source_git_blob_sha": "e07005f3cad12dfd4fb7329c6b0f04bc78625ec0",
+      "source_git_mode": "100644",
+      "bytes": 1713
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contracts/supplement-evidence-index.schema.json",
+      "sha256": "61f82b64fde53cdbdbe5115b137f4d366ad0c6d1cc2f7c4b6c91dc81c3ffe095",
+      "source_git_blob_sha": "6eb3c630536cdbed9e793880c016a6bb9f572907",
+      "source_git_mode": "100644",
+      "bytes": 3286
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/contribution.md",
+      "sha256": "1364989ecdc9dea58ea61505ff30502971f1ec5a063c4b83bae0231a9cc10f45",
+      "source_git_blob_sha": "544c832cb4d1680442eed4009233182cc2c8f652",
+      "source_git_mode": "100644",
+      "bytes": 10882
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/current-method-routing.json",
+      "sha256": "4a69e8fe3feacd5040c9a9cf651562a06f3de3deec0c8152f4ebddf5dfcaa14b",
+      "source_git_blob_sha": "38f986cdc34500b7e8e54cc4b63fd89c34189411",
+      "source_git_mode": "100644",
+      "bytes": 81528
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/current-method-routing.md",
+      "sha256": "144cd2e60bb307232998343cdb25cdd0629fb9893e5b28df7292b04967016d6f",
+      "source_git_blob_sha": "d2bf072441424835bb96ba90d7f8af70c5e3c511",
+      "source_git_mode": "100644",
+      "bytes": 10617
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/deep-imitation-protocol.md",
+      "sha256": "547db0c436939f9784e060e3a547ecd950b4d8d937d56531f26c22c7af55f0b8",
+      "source_git_blob_sha": "c96104369af8440411ba420f316d0e3041549f9c",
+      "source_git_mode": "100644",
+      "bytes": 7448
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/deep-reading.md",
+      "sha256": "d58f5fb6bec3da326f7f7dfb0b6b1a92b7f925c0073844b9470edc5ed10dea47",
+      "source_git_blob_sha": "e503e4eb4accb06cb6193c3bd48e3d2dbde36d62",
+      "source_git_mode": "100644",
+      "bytes": 11305
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/editorial-completeness.md",
+      "sha256": "a1df2459b00e09f4938804c2e3728701e985c67760719006ea3d2ee90b830a82",
+      "source_git_blob_sha": "c5d296f6a1834b3dc40d5dfb0ad4369db99d3b2a",
+      "source_git_mode": "100644",
+      "bytes": 4211
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/evidence-grounded-review.md",
+      "sha256": "1ec4622269dc38ec813f3ab0942c0712b31a0881cc84c02c0cdbc764a2ee57d2",
+      "source_git_blob_sha": "67596260eca7c9800be8a1f13c6e1217b6528f1a",
+      "source_git_mode": "100644",
+      "bytes": 5494
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/execution-efficiency.md",
+      "sha256": "dd6f9f24a1e3e716ccb078b3d8e5b7f4802dc25820dcd19f1f407412724964a8",
+      "source_git_blob_sha": "a8ec8b3564ad6388cc4af864c33bd506019866a6",
+      "source_git_mode": "100644",
+      "bytes": 6450
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/exemplar-learning-dossier.md",
+      "sha256": "08346dd288475f22bc7c767676618ae0fc6bbfe5061aa191ed9b9dadbd2ac68f",
+      "source_git_blob_sha": "0e917be12687b6ab5aa78e0408d7bd7a67a8d29f",
+      "source_git_mode": "100644",
+      "bytes": 5733
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/figure-reference-mapping.md",
+      "sha256": "fbbca5ae112431bf6da17213a441f1b6612a1bdd48b5948825bbf978591a0bc4",
+      "source_git_blob_sha": "f490e47579ca524202fec4ee7ed2dddc3461515d",
+      "source_git_mode": "100644",
+      "bytes": 6615
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/figure-story.md",
+      "sha256": "032cb8900007b70b2fb534c1a84544c0b1f5ba096a4e38bb278af49b75475ba9",
+      "source_git_blob_sha": "8b76216ad38fc984a1b25d5e8ffebae09ec3491f",
+      "source_git_mode": "100644",
+      "bytes": 10246
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/humanize-calibration.md",
+      "sha256": "c38bb1f628c73ed2b36e92082f4ef2f7fd8532b5bb42bde8ef1bec4eaeed5435",
+      "source_git_blob_sha": "e8b95601423b6b157ee121b6e0bcc0f261e00e22",
+      "source_git_mode": "100644",
+      "bytes": 2201
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/humanize.md",
+      "sha256": "28817e0dcd85675ca5a5e816c47c902ea2a21e3b64047d1b98dafcc7481285e9",
+      "source_git_blob_sha": "554a0b66bcf54dbf1014a7db50deae995778fd0b",
+      "source_git_mode": "100644",
+      "bytes": 8736
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/intake.md",
+      "sha256": "b05dea4b1ccaacacd28d39795ba36896245a499b9264122befdb520c21197af9",
+      "source_git_blob_sha": "530ee210bd9b6c966c629720dce1f04579d7e263",
+      "source_git_mode": "100644",
+      "bytes": 5018
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/intent-configuration.md",
+      "sha256": "0de3fe595594976690244795203009f10c175ae8920876fce47715a2ef099cae",
+      "source_git_blob_sha": "085b5e5b0423e979e1ae080248c8b35e47986783",
+      "source_git_mode": "100644",
+      "bytes": 4352
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/interaction-policy.md",
+      "sha256": "1f26d45f2456db418ca2131ffd18e11f5a41117534644a11ee8472ebe92dc4a7",
+      "source_git_blob_sha": "b299a9ead66bcb9bbf6074d9454f9a2469324395",
+      "source_git_mode": "100644",
+      "bytes": 4986
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/interactive-intake.md",
+      "sha256": "feecd13d4f6547e1721469ad73b382321f0a16f51c1d8114aa1da427cdf18f88",
+      "source_git_blob_sha": "18153f0ffe482deb9cd96548af59bddf7d7f418f",
+      "source_git_mode": "100644",
+      "bytes": 6850
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/journal-learning.md",
+      "sha256": "8bf23523a05f2ca9f9bb1fb05ba98f301e24495a1566e57692487543edd35d0a",
+      "source_git_blob_sha": "7fe80d5037559bb28dcba305b00baf9f2362e19a",
+      "source_git_mode": "100644",
+      "bytes": 16054
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/journal-style-analysis.md",
+      "sha256": "c27b624bc845595ebda1a86983d7d378573d0ce3290a0dd4d91602942fd55a50",
+      "source_git_blob_sha": "f7628cb23ccc7071c28434f1bd0ea6db69adaf53",
+      "source_git_mode": "100644",
+      "bytes": 3973
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/journal-transfer.md",
+      "sha256": "6b247ad9bcb542654cd52ca4092b15951949c802c4ea5b041659e60a119a3ec2",
+      "source_git_blob_sha": "bc9384f162c724ac61547658f7d5dd0b6b2eae25",
+      "source_git_mode": "100644",
+      "bytes": 3613
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/latex-source-control.md",
+      "sha256": "c2b9a2cc1f8d60e805e7ce4ded22013a748a78488a8449c9837f38d904b0b50a",
+      "source_git_blob_sha": "f9029d40d5426529d676d4c73bb3d14c7e3f55e7",
+      "source_git_mode": "100644",
+      "bytes": 3862
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/latex.md",
+      "sha256": "70b2a7d3c97bf3f83ea88f1f9cab08e461b360330dd59209c4b43d5c22cdb9b5",
+      "source_git_blob_sha": "e94feb94c7be064daf73c9a02e912827163568f5",
+      "source_git_mode": "100644",
+      "bytes": 13789
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/local-reference-ingestion.md",
+      "sha256": "234ab3b7c3bca954044922d06803a7cf2f85bad39cf99d2ffaa0907a08bf32d5",
+      "source_git_blob_sha": "a0b5c7a11b1b8ce0bab3fc5829039a21e82c04a2",
+      "source_git_mode": "100644",
+      "bytes": 1754
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/logic-transfer-audit.md",
+      "sha256": "94b618fcc2a805d2e06c2417fe1fd74bc4093332535600e94c48b65e2861b64b",
+      "source_git_blob_sha": "1a2dd71a414cc06b6d08681b9630b441c1467b11",
+      "source_git_mode": "100644",
+      "bytes": 7149
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/manuscript-format.md",
+      "sha256": "57164b3af745e50e63b641caf6b51ce09ef0f37054f60293997a7fa5fb25dfa2",
+      "source_git_blob_sha": "57c1f2fa68e543d8532efd3ef1f8b54b3c0f82fb",
+      "source_git_mode": "100644",
+      "bytes": 33057
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/motivation-thread-writing.md",
+      "sha256": "b375c3c229721cbac80fc91a3adf3758b3dc64220ef456f7606914d6a7d3f043",
+      "source_git_blob_sha": "a5c5bf7e37e54d97d2280cdb312f15bc357755f4",
+      "source_git_mode": "100644",
+      "bytes": 9979
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/open-release-interface.md",
+      "sha256": "6ecd4833ecbea7416e6cafd4b7a025e021cf5b44d8083e79ce900b7ba4d2c233",
+      "source_git_blob_sha": "20e5c16909cddb47c1bd7e87a9cca97d87eba7c8",
+      "source_git_mode": "100644",
+      "bytes": 5016
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/open-release-platforms.json",
+      "sha256": "3389b6138ebfe522fa32ed29f078416ab6aa262c41711f56ab1397ae8c357b29",
+      "source_git_blob_sha": "f5a3007d993f30a3685eb700fc02da16d11428d4",
+      "source_git_mode": "100644",
+      "bytes": 33591
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/open-release.md",
+      "sha256": "3aa44faaf6e118610edc4e4a852beb9d57c17cc894dbeaddaef052a1908a6417",
+      "source_git_blob_sha": "10a3a90decd6f430749dff2e1a85b4f693c38645",
+      "source_git_mode": "100644",
+      "bytes": 7132
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/orchestrator-branch-map.md",
+      "sha256": "a8a694e1d5f3ed0306e947dd98eec9941019786cb4e58742723d98a45bc89541",
+      "source_git_blob_sha": "9cdcc21593c596340333570c52ada371f1d8fbb8",
+      "source_git_mode": "100644",
+      "bytes": 10191
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/paper-spine-production-protocol.md",
+      "sha256": "8991d3739736c12e440ac9f729c3eff55096463da01cbd590c18a3b01c873f25",
+      "source_git_blob_sha": "68be84d9e7de78cdd1162c016d6242d864a925dc",
+      "source_git_mode": "100644",
+      "bytes": 22993
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/phase-contracts.md",
+      "sha256": "3721929182f9229b4cd09d267d9602956499a25e2febbd4fc19136ce603f74e6",
+      "source_git_blob_sha": "b1bda67f81e1e38faf841488e2d3a1841ea98e44",
+      "source_git_mode": "100644",
+      "bytes": 2409
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/platform-cnki.md",
+      "sha256": "6ca48fb3334310dc2eb643b738fdf7488fdd4430aa95b22f0e7a7c07b441f093",
+      "source_git_blob_sha": "b3104a3dbf7c172c6fb61f33df439e76f99e54fc",
+      "source_git_mode": "100644",
+      "bytes": 831
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/platform-general.md",
+      "sha256": "5aef9b7035664f05523cf137eda1e185e343155b225e710452fffb77f55d2fe3",
+      "source_git_blob_sha": "6162cc8d15b1e217a497e9db8f22e628b3cf1bb8",
+      "source_git_mode": "100644",
+      "bytes": 933
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/platform-weipu.md",
+      "sha256": "fa5cde4a848372f8592d4c29264e7975f2a6b89389ba68c9d1457de8c886a449",
+      "source_git_blob_sha": "6f37ee3234eed6e2fc26cede5a52146fc6487cd6",
+      "source_git_mode": "100644",
+      "bytes": 832
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/product-runner-host-route.md",
+      "sha256": "b90e6d5dd4e238fe6df0397479ff7270bf2ff2517c984b44ad9e8bef9457ddc1",
+      "source_git_blob_sha": "490b191f64d99ed68ed963aab398561c79f230c5",
+      "source_git_mode": "100644",
+      "bytes": 29467
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/product-v1-workflow.md",
+      "sha256": "2fdf3647cb7f05d56bf3416481d1ac9afc549fd69a4c60d957985cd2dca4ca4d",
+      "source_git_blob_sha": "5293829a4cee378083d2f5ca60ccda94479ce8dc",
+      "source_git_mode": "100644",
+      "bytes": 46089
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/publication-cycle-contracts.md",
+      "sha256": "a7e45621903da072d67a0bb3f7e4983a26383fb59716ff99beadf18703a5c45d",
+      "source_git_blob_sha": "9dc9545f52f9eec03dd70cc7e1d74484ac18b786",
+      "source_git_mode": "100644",
+      "bytes": 11723
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/publication-cycle-interface.md",
+      "sha256": "b50cd7904a1be4bf55ebc6cb7fad4054e0203640657d6b26f68e9608d8f75932",
+      "source_git_blob_sha": "036d8bb558bbe98a6600bd9770ed7234e5ded62d",
+      "source_git_mode": "100644",
+      "bytes": 6895
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/publication-cycle.md",
+      "sha256": "56601c976c5cafd6f300877fa9935e39dd4ce96cb07d2df39bdd0ee08e0e3edb",
+      "source_git_blob_sha": "fa846c713a2538a0e3eecb1495d970ace99e74a9",
+      "source_git_mode": "100644",
+      "bytes": 4717
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/publication-surface.md",
+      "sha256": "83e7e660001aa19a70bfd4870b5a33a01ec003955af8f829042c1d8dd755a272",
+      "source_git_blob_sha": "4801657027e4aba93ca97ed1e9cdab4d859cd6ed",
+      "source_git_mode": "100644",
+      "bytes": 3725
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/publication-target-profile.md",
+      "sha256": "1c0ae369231339cff48cf1c4e0339f79e98d376f07dc17391ca241b1eb987470",
+      "source_git_blob_sha": "201cb7eee487b3dc225d43492e36d32a367bb54b",
+      "source_git_mode": "100644",
+      "bytes": 6602
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/research.md",
+      "sha256": "65e657e356d9ae642df6ca68d06a829b54d9196f08f6329462a466cb479e59cf",
+      "source_git_blob_sha": "5cdefa999702c8e00d062276edc9a26135310c77",
+      "source_git_mode": "100644",
+      "bytes": 5962
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/respond.md",
+      "sha256": "b54a761e1b48580858299ce813aaca7677b3d09b8f79953ec277ec8f4aa08bd7",
+      "source_git_blob_sha": "524e6f9bc6edc337bac9e1ee3c6b382b2bde01ae",
+      "source_git_mode": "100644",
+      "bytes": 3818
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/results-validation.md",
+      "sha256": "5c6f1339a46f4f1aa3e07d0ccb3c2c6d3ebfc71f62e01f3bec6c06f1977be710",
+      "source_git_blob_sha": "02b24c97905392a7da13a9a1345fffa86c30ef26",
+      "source_git_mode": "100644",
+      "bytes": 8238
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/resume.md",
+      "sha256": "99c4fca4eff89b056326559523ca00c264c278442ec8bcbe33e8139be2808673",
+      "source_git_blob_sha": "51db0edb6c2a9f4fda6b2392e738dbc29fac9fb0",
+      "source_git_mode": "100644",
+      "bytes": 10881
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/review-policy.md",
+      "sha256": "dc3801adb54e299bcb91067d57733f4b814c78508c229c23ddffb3b05ea1715a",
+      "source_git_blob_sha": "e38c77d300027f33c4315d6336e15cf1f9fee88b",
+      "source_git_mode": "100644",
+      "bytes": 6257
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/reviewer-audit.md",
+      "sha256": "b6b52adc18572b0751f5c5cf9888d92eba9aa10edf5ecda25cf94675b1568cd6",
+      "source_git_blob_sha": "1ed90a0ecba8d24b7271cf708ce610a51d3f6eac",
+      "source_git_mode": "100644",
+      "bytes": 9025
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/reviewer-persona-registry.json",
+      "sha256": "91a2034e3fbad394bc10b3482732ad78b674bc2108be48787120c063203cf0c4",
+      "source_git_blob_sha": "7c4fe56d4cf5353ccb8ae0669f4719adf4c76d91",
+      "source_git_mode": "100644",
+      "bytes": 2620
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/rewrite-matrix.md",
+      "sha256": "4c4d43cdcb2995f7cadf730f2d36f0ece00370f301a0562c55f32cbdedd8a94e",
+      "source_git_blob_sha": "6cc8211b73e6ad6efcbdc4732fd9842c5e30bc83",
+      "source_git_mode": "100644",
+      "bytes": 8613
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/rewrite.md",
+      "sha256": "75b02649b3c8001f590a7e45bcba758254d52701a661b91698f2c2053f89020d",
+      "source_git_blob_sha": "a4f3a0b049fc802b9d660e400dbf00e046293563",
+      "source_git_mode": "100644",
+      "bytes": 5238
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/round1-literature-revision.md",
+      "sha256": "a8960ce01bcb3efc153a7b8a07c8ddb89465f242b245be3c6e4b038e53a67c30",
+      "source_git_blob_sha": "fc3577b4ba0fbba2b815f0ce5f427a7467b017d2",
+      "source_git_mode": "100644",
+      "bytes": 6541
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/round2-journal-revision.md",
+      "sha256": "293e4d22916f11cfcd80209ba8025230f02dfd343774b64a505e775952527b97",
+      "source_git_blob_sha": "2290232022ae894c027121a0590ef16afff57530",
+      "source_git_mode": "100644",
+      "bytes": 4379
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/round3-latex-polish.md",
+      "sha256": "86f46b935705d437516cf6952c4d85287f9c649f1b1fd3e3f8d5de6435de1e4b",
+      "source_git_blob_sha": "562f47a8b4e7d148f045baa909b7e5eff0e28e31",
+      "source_git_mode": "100644",
+      "bytes": 7028
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/round4-template-integration.md",
+      "sha256": "a0f76a178d70326d02dcacf01e30400e4e931000e24b376c37738510d786f453",
+      "source_git_blob_sha": "b959e02487d6336278f1b3c4fb707950ee0fb81a",
+      "source_git_mode": "100644",
+      "bytes": 7019
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/scenario-competition.md",
+      "sha256": "4ab7683206683c7d82219fea719a44e7785433d85ca6fb5a36e43ded70c7f430",
+      "source_git_blob_sha": "53622ea9d0e86dccc6edf59d98c1d494018d4379",
+      "source_git_mode": "100644",
+      "bytes": 816
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/scenario-conference.md",
+      "sha256": "867ddf2a294f38e238c2c4b073c36f10a15d52b64e828f101c3a7b394768dd42",
+      "source_git_blob_sha": "d912783882effa9354551856c25482d298bfe05e",
+      "source_git_mode": "100644",
+      "bytes": 591
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/scenario-journal.md",
+      "sha256": "9da6f812b761320d61a42a9652380963b6d29ca640e18eea3cafa9f04aa59596",
+      "source_git_blob_sha": "5bec4fff473c58b00190b4152c82c140377a37dc",
+      "source_git_mode": "100644",
+      "bytes": 1078
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/scenario-report-review.md",
+      "sha256": "ca2056e7f978c760468b15d13c0d6f95341e1f967365f0200c639b4a506fa103",
+      "source_git_blob_sha": "511d2c3e135d9dee1c587d381974de83eab4cc8b",
+      "source_git_mode": "100644",
+      "bytes": 825
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/scientific-evidence-ledger.md",
+      "sha256": "3184d20c4e822e9fce7bd62bfcdf3bd2778a9770d3460d44993d91822e6e168f",
+      "source_git_blob_sha": "429955bb33219d9414dbde1e0df718bb88c963d7",
+      "source_git_mode": "100644",
+      "bytes": 3633
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/scientific-figure-workflow.md",
+      "sha256": "ddc58a58e0ffaf3bc520b907ebe53a8843aaaafad00ca61e8ef900369b8a520b",
+      "source_git_blob_sha": "3c994e091cc69cce7d03e6482bc7ae1b601c3cc3",
+      "source_git_mode": "100644",
+      "bytes": 38076
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/semantic-confirmation.md",
+      "sha256": "2af1faad84175d3dd103186d770f751afdd24463138ffbbf9b1110f0fe6a2ed4",
+      "source_git_blob_sha": "b2c1c0b4254d3feb73d3cfb89f03a3a66300bc16",
+      "source_git_mode": "100644",
+      "bytes": 3708
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/style-learning-workflow.md",
+      "sha256": "29c4c99665060bc9817ffa45022d72bc033c9895d9823ee280cc9e57169ebfa3",
+      "source_git_blob_sha": "7722c0e06b82429b6e8eb3ae0f7a591dd69ab6ca",
+      "source_git_mode": "100644",
+      "bytes": 7519
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/submission-metadata.md",
+      "sha256": "a14ba89ed620c35f1c65dad507ade20c5fbaed64d5f5c4b42c1681f5fc195071",
+      "source_git_blob_sha": "e23e6763dbd5f4abf4518894b58af175273fd9a8",
+      "source_git_mode": "100644",
+      "bytes": 1106
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/submission.md",
+      "sha256": "c3de9d1e578290ae36bb9146fb485b218b9af231596c086fe358b8d72c052201",
+      "source_git_blob_sha": "604d60c7786c61db8e91001cde07782b1bdb92f1",
+      "source_git_mode": "100644",
+      "bytes": 8896
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/suite-map.md",
+      "sha256": "495a37454d05d8a6deaf95cfd8bf9a20c4897bd19bd8131dc0c6a20adc34e834",
+      "source_git_blob_sha": "276a7bbfc7640dbd3ee30378d0588b998d07b24f",
+      "source_git_mode": "100644",
+      "bytes": 5304
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/supplement-evidence-index.md",
+      "sha256": "a6098ab434d0db496a5685ca54862fca6a9111857a0c61bd14e06c5bab474ea7",
+      "source_git_blob_sha": "2ecd8e314849d9a52db69cbec82726744a309893",
+      "source_git_mode": "100644",
+      "bytes": 1471
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/target-journal-research.md",
+      "sha256": "c9ce1d6233a216770fad2131b325fa1dd22222116360325b7e581425ee62752b",
+      "source_git_blob_sha": "9fdcd4190d7bfbdef639bae2c36778a2efa3d7a7",
+      "source_git_mode": "100644",
+      "bytes": 5929
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/task-genre-research.md",
+      "sha256": "c2e908a2534e6cb0f221f4a3f583c2ae9f1c4a6d361ed217b40d987f97208de2",
+      "source_git_blob_sha": "db5f2f21aed39dd194180498dfd64470094b8196",
+      "source_git_mode": "100644",
+      "bytes": 3820
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/translate.md",
+      "sha256": "585f2f66b4374295de74f572c2ec24f234083c5f1c278075cddfe272f84ddbea",
+      "source_git_blob_sha": "e02da90d9d85b0b9be09350da0b80e1840b510d0",
+      "source_git_mode": "100644",
+      "bytes": 4305
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/translation-package.md",
+      "sha256": "4de1e43a1421c94d07d2e75a99bde01c6f70a0136db6530cfc6ba71bec09333a",
+      "source_git_blob_sha": "50316f883069797fde8d573313e26b6742949bf0",
+      "source_git_mode": "100644",
+      "bytes": 3117
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/update.md",
+      "sha256": "41826ce1bfd08a835edcab2b0eff4552c696be8f553e68d5b0fa2020cf3b2770",
+      "source_git_blob_sha": "39ddc009608711475de61d5be22050f5b7ef98bb",
+      "source_git_mode": "100644",
+      "bytes": 3305
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/upstream-review-protocols.md",
+      "sha256": "2d68a6a24b727735c17dff9ee17ef48c95f6ec75788cb974963c51b2c80c6c10",
+      "source_git_blob_sha": "b9595044fc019eb3896e75b21488d365b2372583",
+      "source_git_mode": "100644",
+      "bytes": 1868
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/usage-telemetry.md",
+      "sha256": "285e4a22a551fe0bf1021b315fa6398ed55d57e908d206207d5cf2922fed28ab",
+      "source_git_blob_sha": "bf69a48e527027d00ffb1d79522bf0b1ec5ce210",
+      "source_git_mode": "100644",
+      "bytes": 1651
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/version-requirements.md",
+      "sha256": "8d3814caf8539436bccf2f1c0e43a81a80e121a78ab325b5c69469c262cce6f8",
+      "source_git_blob_sha": "68c64ba0bf05ef71a2b88812232fea43ed24d030",
+      "source_git_mode": "100644",
+      "bytes": 2029
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/visual-readiness-gate.md",
+      "sha256": "82b1cf8deda5d26f84b7fc1924b484a43685375fd39e8a4fccdf854c8f4ec4c9",
+      "source_git_blob_sha": "ed3d378c4a24264b7bfb09ee670669e61bcbaaa9",
+      "source_git_mode": "100644",
+      "bytes": 5937
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/references/writing-rationale-matrix.md",
+      "sha256": "51a991ade7910944e536c02389dfe73954523e94b84a65de37a213814c56d27b",
+      "source_git_blob_sha": "d9b6f7993ca0e8ed1ec2598b3cfddf23b431c525",
+      "source_git_mode": "100644",
+      "bytes": 9402
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/_paper_spine_utils.py",
+      "sha256": "0833b58634fc324b28c7f4dfda02cfaf7bcae03e4c66379bb1424bf1e12259ec",
+      "source_git_blob_sha": "2eecf1ab87b81b6fb09177e48c1f6b91a4cbc057",
+      "source_git_mode": "100644",
+      "bytes": 8131
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/adaptive_shadow.py",
+      "sha256": "ed53dc39433af87e0f5245319eb320e05a34c9d61cab77552a015c930fb72507",
+      "source_git_blob_sha": "6155cab17fe6fec4068e73ff2e69007c03e100f4",
+      "source_git_mode": "100644",
+      "bytes": 47030
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/artifact_check.py",
+      "sha256": "474fa6bb8428126ad0a39cec75a15c9b02ab4c189716ed37c42cab612df19a10",
+      "source_git_blob_sha": "9d02083232e8acf7df6e810c0e715f19e655971e",
+      "source_git_mode": "100644",
+      "bytes": 50086
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/asset_selection.py",
+      "sha256": "59c8a2775bd0ad45b07f778be0bd2dc3283c0af97ce04ec3b61aa91142ac16ee",
+      "source_git_blob_sha": "8f6d6860015dd33174e7dbfc37643d0663b2c2bf",
+      "source_git_mode": "100644",
+      "bytes": 16143
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/author_voice_check.py",
+      "sha256": "e301ea50c98dac2193460377212ae530a446dda300e515a5c264520114f71718",
+      "source_git_blob_sha": "2e4f5aa6a2a1773fe5802d79d62abaf39b928ed0",
+      "source_git_mode": "100644",
+      "bytes": 28967
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/citation_bank_check.py",
+      "sha256": "45a7677b77f8e46759733f5f570d464508e8683064141701dd2ed8508eff2a51",
+      "source_git_blob_sha": "5f1191a81e61b4cd26b4bb3389cb83ba1d33bffa",
+      "source_git_mode": "100644",
+      "bytes": 11900
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/citation_quality_audit.py",
+      "sha256": "9c14174929cb689995da88206f886b51ebdb64f8412aa38d5dc8c4ebeb33e1db",
+      "source_git_blob_sha": "8444be7ec509902f1db1ff868dae5e15d70312b2",
+      "source_git_mode": "100644",
+      "bytes": 31129
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/citation_verification_en.py",
+      "sha256": "36db96a120b5b2d35b74328cb691534b4fc27ea73a0b1420227b8e59057eab1b",
+      "source_git_blob_sha": "0d73be0f41c885b42532f7f3e184666b281eae97",
+      "source_git_mode": "100644",
+      "bytes": 26558
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/citation_verification_zh.py",
+      "sha256": "1b6f996ff63ba5b8b3dc1aa332a694d40eefd9e81b6991092a300c925cdcffa4",
+      "source_git_blob_sha": "729eb3cf37a8a10648560820c618b46964f07917",
+      "source_git_mode": "100644",
+      "bytes": 8545
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/contribution_check.py",
+      "sha256": "38190989d1f79f6eadf12cdc7dd28561c2eaf0f178b1630cb6f0fd2bf1492d92",
+      "source_git_blob_sha": "b4ab9f4ac19c57a319babd3fd6e7d2ec04fea4b0",
+      "source_git_mode": "100644",
+      "bytes": 10347
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/evidence_grounded_review.py",
+      "sha256": "067be3df0d95d3bfeb7d9bba1c132983d4a46dc7cfd105ebece4d20073d47303",
+      "source_git_blob_sha": "b3d40d5429d4efaf5d59573c744f6074db793982",
+      "source_git_mode": "100644",
+      "bytes": 36051
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/execution_receipt.py",
+      "sha256": "4b80398415055bd2110bd0897826fa9da740bd89b0312881d5a05472b336f17b",
+      "source_git_blob_sha": "0063fc17355bf4a5f8c7daf172290febf17fa9b1",
+      "source_git_mode": "100644",
+      "bytes": 7538
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/figure_comparison.py",
+      "sha256": "e74f411002d6894aa6c527100ead995b03dfb62344b7828a332c080cf11fe57a",
+      "source_git_blob_sha": "e4bade5322ee90c8b904980063631cd90418f06e",
+      "source_git_mode": "100644",
+      "bytes": 13321
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/figure_reference_check.py",
+      "sha256": "38d51b86fd073386a45d73716220930700e5ca7ff52043f725b214b4cd08d843",
+      "source_git_blob_sha": "07e00d4f53e001e10081c14ab08a64b38f580082",
+      "source_git_mode": "100644",
+      "bytes": 25834
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/figure_story_check.py",
+      "sha256": "098ebb0dba12d235fb2a1c8aa5dec913cf1b66aaec0ff7e06440403e920e6262",
+      "source_git_blob_sha": "1ea13a0384fd30bfc95698a063bc8c99045f40d0",
+      "source_git_mode": "100644",
+      "bytes": 12698
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/humanize_check.py",
+      "sha256": "7016b9d70fdcf15cb68fd5ebc6248b3e0b4fa40fff09b109bd5fa336529fb872",
+      "source_git_blob_sha": "1e20c9ff89d970e64a473346a591e89acb867492",
+      "source_git_mode": "100644",
+      "bytes": 9399
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/intake_wizard.py",
+      "sha256": "c49c91eed620068c32be8050da07be22bfca1deabd3deea8704f81cf86d71d54",
+      "source_git_blob_sha": "d0b0df2daff0ddc63628a65de54ef2457a15dcdc",
+      "source_git_mode": "100644",
+      "bytes": 47597
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/integrity_audit.py",
+      "sha256": "ef616e546b7dfed85aed35b1c31ca6a8e0a0302962ca745f62f452a818eb12fd",
+      "source_git_blob_sha": "cf2eeca25538a8009df4de909f5eb700e00db532",
+      "source_git_mode": "100644",
+      "bytes": 34819
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/latex_guard.py",
+      "sha256": "61e666a45e2c3a062969762307187f9024bf1e67db671b93c8d89fb9d58ebe2f",
+      "source_git_blob_sha": "c01698caa7edc7de74f16dcf1b563272ac4f9c22",
+      "source_git_mode": "100644",
+      "bytes": 20719
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/launch_paperspine_ui.ps1",
+      "sha256": "d70061067ec660c58d50df2e807d1d910ba5da0c2e1db59df9bc8982fd30cdca",
+      "source_git_blob_sha": "2decbed93a2bce133c480413fcf41182b0f63a7d",
+      "source_git_mode": "100644",
+      "bytes": 4242
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/launch_paperspine_ui.sh",
+      "sha256": "cbf9129132c4cde13bc617696fab12fe85b2b08026961e795f6b7ba9da92bd68",
+      "source_git_blob_sha": "82ecb89d3376a90f7502f8db6dc2d296b8cc15ea",
+      "source_git_mode": "100644",
+      "bytes": 1078
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/manuscript_export.py",
+      "sha256": "aa06228147d41bfb72062b65bec036adc796b4deda96bf35a9d3262d3a1b0667",
+      "source_git_blob_sha": "b6cf4886e5a864c793ba2fbe91191efd4db4ae13",
+      "source_git_mode": "100644",
+      "bytes": 29361
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/manuscript_refs.lua",
+      "sha256": "516578b80822c7daa84fae0396a821c5a6d3f8806bb9d6ec2805c208e9da5204",
+      "source_git_blob_sha": "ecd904793f3e003c53cf23dbda00ed215d1ae77b",
+      "source_git_mode": "100644",
+      "bytes": 7370
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/material_inventory.py",
+      "sha256": "96243bab0f97d09be1863d58b4ddab6c52f49d7290abc3ae3de33cdcd2480d1b",
+      "source_git_blob_sha": "2544200e8b31ffe73cdf8bba2ce8d38460e569a7",
+      "source_git_mode": "100644",
+      "bytes": 4624
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/metadata_readiness_check.py",
+      "sha256": "3139c1c34b341224c908c8a582634047787c56daf645431ea1fcff01cb488d12",
+      "source_git_blob_sha": "a742ff3be7b56adaaed8ac50cf708723beb67c6e",
+      "source_git_mode": "100644",
+      "bytes": 3977
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/open_release.py",
+      "sha256": "3d27c86c68714d75efb7ef6b57540b7b35536d8469e2ce8aad0ca42d90460fa0",
+      "source_git_blob_sha": "52e207089a6e32b9245b737c9c33916c3bb77faa",
+      "source_git_mode": "100644",
+      "bytes": 79733
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/paperspine5_web.py",
+      "sha256": "bea02e620f815cefb92efa7cff0ca93938248901772984046439f20ec1be3193",
+      "source_git_blob_sha": "e06295b04d4aeeda3f683cf497a3e6789bbdb955",
+      "source_git_mode": "100644",
+      "bytes": 30775
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/paperspine_methods.py",
+      "sha256": "9f920007c0fc49f70cf46e19e7acd00209646a452e39134bebf29512b917ae77",
+      "source_git_blob_sha": "6fadc32a2eb7f70dbadc178ac6a144cf30021f84",
+      "source_git_mode": "100644",
+      "bytes": 19271
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/paperspine_public_client.py",
+      "sha256": "8abdefc89a185c7165c362f94af50d20bed8265337b8b24e6622ae9589ed8a5c",
+      "source_git_blob_sha": "f68d618d2dfc3766b33a33d284b6341ca6dcc490",
+      "source_git_mode": "100644",
+      "bytes": 46579
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/paperspine_stable_update.py",
+      "sha256": "8a322d9923b9660b3d29d3f17ed38dcd64f12be811762ad23d0096d0d025ed29",
+      "source_git_blob_sha": "40197fbe010fd8c2ced4f50698461067e1fbd777",
+      "source_git_mode": "100644",
+      "bytes": 31884
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/paperspine_update.py",
+      "sha256": "aff8c29afe722a5e702621ce470d12684c08084158e9066e0e173cd66e9eeb49",
+      "source_git_blob_sha": "1ce9fe04ea9489f55c42a18bf93e64c98e3b6728",
+      "source_git_mode": "100644",
+      "bytes": 39848
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/preserve_figure_revision.py",
+      "sha256": "31a7fd766ff053d70e076d3070375eae4f75d1ee11fa8d907babf14389a76cc7",
+      "source_git_blob_sha": "1d4b7db4d29dcc0bea4c3e4e9860a4f88fdabbdb",
+      "source_git_mode": "100644",
+      "bytes": 4109
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/progress_check.py",
+      "sha256": "2361fd69a4ee527cd4bec9efff028b328edc5021b3224ac932ae3a9bc9d072a1",
+      "source_git_blob_sha": "9cb5d38939fe2c4318c368b9bc26eeeceae8b173",
+      "source_git_mode": "100644",
+      "bytes": 67177
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/publication_cycle.py",
+      "sha256": "1d3266156438572c70e81aef5864e7d313f920ede5d0c74fa472c36f4959e514",
+      "source_git_blob_sha": "b4377cea39cb21c669ad670957606b1bc746708b",
+      "source_git_mode": "100644",
+      "bytes": 107182
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/publication_surface_check.py",
+      "sha256": "23bc29926e2a420b9bab44b0cae5ee79512071588e4a5b2c6c3abfb70c2d0e52",
+      "source_git_blob_sha": "92f45e0db9d41454c633865332c511ff0d2d74e6",
+      "source_git_mode": "100644",
+      "bytes": 25748
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/reference_inventory.py",
+      "sha256": "99e7578869a1a3fab72dc249d5c9806465fd7d020946d86596496a01f8ae4ee6",
+      "source_git_blob_sha": "0d93b881ff25e11c584e9d58982a692e6d77f2b0",
+      "source_git_mode": "100644",
+      "bytes": 4603
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/respond_check.py",
+      "sha256": "4f1ae97df1ab21e269a7676b83c09763911b45231453cbbcccf115ec074a4c5a",
+      "source_git_blob_sha": "e2b3628290354eb9e21034f1f3ed8ddab0fe8d58",
+      "source_git_mode": "100644",
+      "bytes": 14775
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/results_validation_check.py",
+      "sha256": "f977562f3edfc990a6a9bd95cb11c7278cf4bb194668a2b139db7d70ffe23195",
+      "source_git_blob_sha": "23da399824666316c7439ea3996e4dad9ba9fe95",
+      "source_git_mode": "100644",
+      "bytes": 6580
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/reviewer_audit_check.py",
+      "sha256": "250a17af4787f6a5cc711e770d21e2911ecc7f25100d4662b884fc31d4f60ba7",
+      "source_git_blob_sha": "1ab18b113629f0ce7f9fb3ef828d90509bf9506f",
+      "source_git_mode": "100644",
+      "bytes": 12235
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/revision_audit.py",
+      "sha256": "2984e0cc25f851a41bee6c98d3fd05646d1181bc78d2dfeea27efe7831730e3e",
+      "source_git_blob_sha": "9f995354235cf527e9d7565ceea5602f60d6b924",
+      "source_git_mode": "100644",
+      "bytes": 8007
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/scientific_evidence_check.py",
+      "sha256": "5dfc1c2a40021a9da056e35188423c869e724205fcd2949e63105aa15ae693e6",
+      "source_git_blob_sha": "14540485cb7f4a08512c6635397d9dff42faaf9d",
+      "source_git_mode": "100644",
+      "bytes": 8292
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/section_economy_check.py",
+      "sha256": "4c48b7aa1d72e2678c1cd5928b49e336275dd6816bfa668bebd74010f71323ed",
+      "source_git_blob_sha": "560efa5bda491f28fff0182c72bea23564d6693b",
+      "source_git_mode": "100644",
+      "bytes": 6256
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/skill_discovery_migration.py",
+      "sha256": "70acf56f5af2f2416c471d11257c2db8cd88f70f81d4c38f69f78be91b5c7f45",
+      "source_git_blob_sha": "1c0da103ef00caf9c35951455a740e0641d86cbc",
+      "source_git_mode": "100644",
+      "bytes": 21991
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/structured_review.py",
+      "sha256": "40b7c576b78d3a554e8dcbc58085473142925076e81e9d04ff53f822c4f0937a",
+      "source_git_blob_sha": "1cca16a6e00fe8ddc84396fb10d81f63d58ee4c7",
+      "source_git_mode": "100644",
+      "bytes": 45767
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/style_metrics.py",
+      "sha256": "5025b9587508082abe806c38dbebaf2d7413fb305b35df8541de4179789c05e8",
+      "source_git_blob_sha": "545f8ee7adbb8ef0a293e0703659aff9fe8f3a97",
+      "source_git_mode": "100644",
+      "bytes": 12488
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/submission_check.py",
+      "sha256": "312d2e3e149f53dc97548af16f11f0d5058f9f109665e8bb9290306328899355",
+      "source_git_blob_sha": "ec908ffc23227deb8a8826947f360bf76eb440aa",
+      "source_git_mode": "100644",
+      "bytes": 22044
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/supplement_evidence_index.py",
+      "sha256": "ef3f48ae4ed1e66cfefa333e4156f2da1433ce7b3de65eb90268e0910ff5b04b",
+      "source_git_blob_sha": "df4830379182a31cc71bc74111d42cc0ce105135",
+      "source_git_mode": "100644",
+      "bytes": 11847
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/translate_guard.py",
+      "sha256": "67ac8b5b6b675ebe38578bf03465f854ad18450246596d566858e33ca3335da5",
+      "source_git_blob_sha": "db5b8ad3946359896b239530e052d50e0de812d5",
+      "source_git_mode": "100644",
+      "bytes": 31019
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/usage_ledger.py",
+      "sha256": "29936eaa13f2d5df1801a507937977b90d4b358cca6a62f3f6cc2c4472d00743",
+      "source_git_blob_sha": "9af16a5e85be26f254c405e5ac5a153df1cddcc7",
+      "source_git_mode": "100644",
+      "bytes": 6416
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/visual_readiness_check.py",
+      "sha256": "d915a47ed3977b4f6fd86e2746db8af25336934172f37de0712e554097291a91",
+      "source_git_blob_sha": "77b8bb4f40dae9abe7353bed989d7b5771df96a3",
+      "source_git_mode": "100644",
+      "bytes": 40305
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/word_guard.py",
+      "sha256": "7eb540bfb4f264c8fd9cd28167cc42e5f4aedae636cbd5c4449246f0aee9f3b6",
+      "source_git_blob_sha": "6d8b78e5a0a8551926a92dcb20773b8b12880456",
+      "source_git_mode": "100644",
+      "bytes": 67541
+    },
+    {
+      "source_path": "dist/claude/skills/paper-spine/scripts/word_surface_repair.py",
+      "sha256": "32e7d9bb09dc2ab6db463430c29fead32b045580c411b36a5737d17ae388d709",
+      "source_git_blob_sha": "86eaaa9af2ce8d40036535266229cd798084c8dd",
+      "source_git_mode": "100644",
+      "bytes": 12884
+    }
+  ]
+}

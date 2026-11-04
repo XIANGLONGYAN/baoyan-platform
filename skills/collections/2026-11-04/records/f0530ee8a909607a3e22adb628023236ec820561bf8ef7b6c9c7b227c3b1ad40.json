@@ -4,21 +4,29 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/alapha888/deep-research-framework/SKILL.md",
   "source_path": "skills/alapha888/deep-research-framework/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:31:20.288058+00:00",
+  "retrieved_at": "2026-11-04T21:59:10.666527+00:00",
   "source_git_blob_sha": "db697587664e5cb40893083bc70de02ae29216ef",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:31:20.288058+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "deep-research-framework",
-  "description": "Framework for deep research reports: define the question and tier sources first, cross-verify, then write conclusion-first",
+  "description": "Framework for deep research reports: define the question and tier sources first, cross-verify, then write conclusion-first reports with explicit uncertainty statements. Use when the user asks for a research report, topic investigation, or competitive analysis.",
   "sha256": "3777b5a5db3f7a2f1dbbace84d4e01d28cdf4ff07ced088c010c0a1930d405ad",
   "candidate_categories": [
     "information",
@@ -30,9 +38,16 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/alapha888/deep-research-framework/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/alapha888/deep-research-framework/skill-report.json",
+      "sha256": "8f094a4d2c09d4b58e4f5da42113e813ced8f269c749911dd141e1d53e72cbcf",
+      "source_git_blob_sha": "3184fb544d515f9197fb92b44d6bfacd65a5e5cf",
+      "source_git_mode": "100644",
+      "bytes": 10565
+    }
+  ]
 }

@@ -4,21 +4,33 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/x-twitter-scraper/SKILL.md",
   "source_path": ".agent-skills/x-twitter-scraper/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:30:56.799821+00:00",
+  "retrieved_at": "2026-11-04T21:05:53.881035+00:00",
   "source_git_blob_sha": "477f4a4811689d21af2cc0e5e17b6fde3c9142f2",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".agent-skills/x-twitter-scraper/references/pricing.md",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:56.799821+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "x-twitter-scraper",
-  "description": "Use when the user needs X (Twitter) data or confirmation-gated X actions through Xquik: tweet search",
+  "description": "Use when the user needs X (Twitter) data or confirmation-gated X actions through Xquik: tweet search, user lookup, follower extraction, media download, monitoring, webhooks, MCP, SDKs, posting, likes, DMs, and profile updates. Requires a Xquik API key. Never ask for X login material.",
   "sha256": "c3bf3f0402ac498a5b2a9e97c56ac45ea7bda7f8caee235c9e1a2d69d2e3ff4a",
   "candidate_categories": [
     "information",
@@ -30,9 +42,94 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/x-twitter-scraper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/x-twitter-scraper/SKILL.toon",
+      "sha256": "20a9b8345012ae4cd0b6cc562a2f59e76b6b7a4fe29443922a39f4a1483174e5",
+      "source_git_blob_sha": "266bd024627dca928b05df0cc945d3e409bacd9a",
+      "source_git_mode": "100644",
+      "bytes": 1113
+    },
+    {
+      "source_path": ".agent-skills/x-twitter-scraper/metadata.json",
+      "sha256": "8bfe31f32c99e34966c678560e47b548c68fce257e7c0260b53ae561d5bf2630",
+      "source_git_blob_sha": "147af7eddb805d4b3e0a516bfb259baff674fbcc",
+      "source_git_mode": "100644",
+      "bytes": 1026
+    },
+    {
+      "source_path": ".agent-skills/x-twitter-scraper/references/api-endpoints.md",
+      "sha256": "d3bea4d8a57b05733697f705e314b5aeae8aed92b0107e5693509b675f77dcb1",
+      "source_git_blob_sha": "8c87bc48de98981b426619a98777998a11f61dbd",
+      "source_git_mode": "100644",
+      "bytes": 31353
+    },
+    {
+      "source_path": ".agent-skills/x-twitter-scraper/references/draws.md",
+      "sha256": "a4fc2b95c316e6c7b5ee65496869ebce66f70b06809ba22fb613541d7dfe0207",
+      "source_git_blob_sha": "f5e71dd1694c649482e0f6bf5927db47e44fbff3",
+      "source_git_mode": "100644",
+      "bytes": 1938
+    },
+    {
+      "source_path": ".agent-skills/x-twitter-scraper/references/extractions.md",
+      "sha256": "859d656c67798fdb8016b20c04e533cc595b5e8c7b0b64d83afec14a827e7f43",
+      "source_git_blob_sha": "eb724fe450677847e3119a8b5412bdbd4a7831d1",
+      "source_git_mode": "100644",
+      "bytes": 5984
+    },
+    {
+      "source_path": ".agent-skills/x-twitter-scraper/references/mcp-setup.md",
+      "sha256": "426baebfb80a3ab1d0be8944b14620d2d17cc660eabc1f3293a4e2c830e0ecb4",
+      "source_git_blob_sha": "a463ce190eea5aa6a0b1a55e043024e78e4a9e0c",
+      "source_git_mode": "100644",
+      "bytes": 5784
+    },
+    {
+      "source_path": ".agent-skills/x-twitter-scraper/references/mcp-tools.md",
+      "sha256": "02e4193433eb3d4b35c76c56dccb88cdfa10a60537a80dfb74e3f9880ffe9f3f",
+      "source_git_blob_sha": "12f2a991483aba9d53722dbffbdaab6e8e84d199",
+      "source_git_mode": "100644",
+      "bytes": 8920
+    },
+    {
+      "source_path": ".agent-skills/x-twitter-scraper/references/python-examples.md",
+      "sha256": "0a2d632cfc68d3b6c3ba5d4c5bbfcd216ccd623956fe2e877391fb5d796c7938",
+      "source_git_blob_sha": "206403955fd23a435c0a0f4bbb640073422b1958",
+      "source_git_mode": "100644",
+      "bytes": 5036
+    },
+    {
+      "source_path": ".agent-skills/x-twitter-scraper/references/security.md",
+      "sha256": "bdf3bb3c59d9c7f8caa752ae6914a73c6d1b1aaa6a6fb970b03a5b2e9b0d1bb3",
+      "source_git_blob_sha": "b763511d5bff51b6ed8743bdb7ddb656d2fa4edf",
+      "source_git_mode": "100644",
+      "bytes": 3956
+    },
+    {
+      "source_path": ".agent-skills/x-twitter-scraper/references/types.md",
+      "sha256": "63a3a52339263115cf83f233eb5893a1a8c3084f5e0f567f8f4ef8fcc142c802",
+      "source_git_blob_sha": "d067d7cc57a5f5309a218f039c4ead3a9e438001",
+      "source_git_mode": "100644",
+      "bytes": 29920
+    },
+    {
+      "source_path": ".agent-skills/x-twitter-scraper/references/webhooks.md",
+      "sha256": "60bc017587e783aa1996b39ed2cb63acf23c22ca5354c8c6c754f1b948b1a45a",
+      "source_git_blob_sha": "8d54aa71815df5fbff51a3285757d3375dc19730",
+      "source_git_mode": "100644",
+      "bytes": 6746
+    },
+    {
+      "source_path": ".agent-skills/x-twitter-scraper/references/workflows.md",
+      "sha256": "ddc07b7624268c84c386f98538dcd695688565602872dbc41a317b81da90becb",
+      "source_git_blob_sha": "bfca3aeaf00530d2545efeaa471bbbda1808d269",
+      "source_git_mode": "100644",
+      "bytes": 6910
+    }
+  ]
 }

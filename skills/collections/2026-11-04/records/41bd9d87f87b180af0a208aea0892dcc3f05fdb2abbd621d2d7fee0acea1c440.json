@@ -1,0 +1,133 @@
+{
+  "id": "yejy53/Editable-Design@fadd9d99e4bc93be5a73d36db9f1cd0a312b1815:skills/html-to-pptx/SKILL.md",
+  "repository": "yejy53/Editable-Design",
+  "source_url": "https://github.com/yejy53/Editable-Design/blob/fadd9d99e4bc93be5a73d36db9f1cd0a312b1815/skills/html-to-pptx/SKILL.md",
+  "source_path": "skills/html-to-pptx/SKILL.md",
+  "source_commit": "fadd9d99e4bc93be5a73d36db9f1cd0a312b1815",
+  "retrieved_at": "2026-11-04T20:17:56.305601+00:00",
+  "source_git_blob_sha": "54efdd5ce704acb20014036444ea230aac848999",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1224,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:幻灯片:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "html-to-pptx",
+  "description": "把 slide／poster 的 HTML 确定性地转成可编辑 PPTX——每个视觉元素（插画、图标、箭头、装饰线、文字）都是能单独选中拖动的对象，而不是压成一张背景图；也能自动识别并转换 Editable Design 的 editor.html 和 case 的图层展开图 layers.html；并可把产物渲回图片做保真度比对。当用户要导出 pptx／ppt、问「HTML 怎么转 PowerPoint」、想让生成的海报或幻灯片能在 PowerPoint 里继续改、要把图层展开图／拆解图变成 ppt、或需要检查转换后元素是否独立可编辑时使用。",
+  "sha256": "38d67403ad2eaae49f30b832dd41cca3e19711ea18a7b59658b9daf2b534a9cb",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/html-to-pptx/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/yejy53/Editable-Design/fadd9d99e4bc/skills/html-to-pptx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/html-to-pptx/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source_git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "source_git_mode": "100644",
+      "bytes": 11358
+    },
+    {
+      "source_path": "skills/html-to-pptx/README.md",
+      "sha256": "74c7391ffe4fc6f31c356a1834066237d33f54563f90408373ddf2aa1f3a71f0",
+      "source_git_blob_sha": "5bcdb8434c169fa368aab92dbd00814afae1d0f2",
+      "source_git_mode": "100644",
+      "bytes": 2158
+    },
+    {
+      "source_path": "skills/html-to-pptx/THIRD_PARTY_NOTICES.md",
+      "sha256": "f49d0592d249185642e1c104a5b4b51813ae7304eb301d0c71849e0c0aaf0ea8",
+      "source_git_blob_sha": "ce623ebec0a45cce3f21648a40044fe61d626e2b",
+      "source_git_mode": "100644",
+      "bytes": 688
+    },
+    {
+      "source_path": "skills/html-to-pptx/agents/openai.yaml",
+      "sha256": "c2451e106e0006fd3ab9f6a4e7c502b1272472dc7f442a5660c3a470d9391fbf",
+      "source_git_blob_sha": "53b65fd9a473c2c97a2efde90fdd0ca397a40042",
+      "source_git_mode": "100644",
+      "bytes": 223
+    },
+    {
+      "source_path": "skills/html-to-pptx/pack.sh",
+      "sha256": "2b111845e3be54366ec05291f126c25357c1f8ab1cee11c2a14ec839e9050834",
+      "source_git_blob_sha": "740a2872876c39f5d231025b61958fd91091a441",
+      "source_git_mode": "100755",
+      "bytes": 1836
+    },
+    {
+      "source_path": "skills/html-to-pptx/requirements-check.txt",
+      "sha256": "20c4b08ca875356f119e470a7d0afdf7e967e3eac81efdee19fcefe5017edbc0",
+      "source_git_blob_sha": "4f365fdf2a1c86dd03e8e8733f9793facc055b59",
+      "source_git_mode": "100644",
+      "bytes": 28
+    },
+    {
+      "source_path": "skills/html-to-pptx/requirements.txt",
+      "sha256": "28394031da7f29023731a74c44abffee292ebd5d4708588e393549095143e149",
+      "source_git_blob_sha": "44c40b9ab97b83a909846ccca662d2ef3770b501",
+      "source_git_mode": "100644",
+      "bytes": 36
+    },
+    {
+      "source_path": "skills/html-to-pptx/scripts/_html_to_pptx.py",
+      "sha256": "3eb9d7d547b6d523e419be71cc74bf47ee3ef0efe680140c609e8a8438f6cfca",
+      "source_git_blob_sha": "766002751aa27ddbc8affd4d56e36a50d575f2f3",
+      "source_git_mode": "100644",
+      "bytes": 68853
+    },
+    {
+      "source_path": "skills/html-to-pptx/scripts/doctor.sh",
+      "sha256": "069a981211e295c5d7ae699a52d3aebcc45120c5ab4d662fbd0f5f1ec897bac3",
+      "source_git_blob_sha": "3aff3391019295acc421917359d15360448aa4a9",
+      "source_git_mode": "100755",
+      "bytes": 2643
+    },
+    {
+      "source_path": "skills/html-to-pptx/scripts/exploded_to_pptx.py",
+      "sha256": "6c98ec9740d5018dca395f1c2d8fede22e674ed7446f34d0382534a049231955",
+      "source_git_blob_sha": "4d160d168a8e085d7f7a0aafe84e79b0588f04e5",
+      "source_git_mode": "100755",
+      "bytes": 7799
+    },
+    {
+      "source_path": "skills/html-to-pptx/scripts/render_check.py",
+      "sha256": "2c65b38e2ce5d2d03615a992910f8fcbcf47e1c6c10ecddeb56c7527bcb60301",
+      "source_git_blob_sha": "3b1c47e5736576a347cfa26ea2c9a64d2401cff2",
+      "source_git_mode": "100755",
+      "bytes": 12547
+    },
+    {
+      "source_path": "skills/html-to-pptx/scripts/run.sh",
+      "sha256": "20812ee3ab83ba1f492ec0c28843c20eded3168641e473f0c37274895079712e",
+      "source_git_blob_sha": "177eb3db1a23f3ae564b85f6672d40d894f8f868",
+      "source_git_mode": "100755",
+      "bytes": 836
+    },
+    {
+      "source_path": "skills/html-to-pptx/scripts/setup.sh",
+      "sha256": "971fed7f70077d020d333c383f2d781938a167db2e0b49a51b7f2414c0dcc6b0",
+      "source_git_blob_sha": "d1d74306f6de1b82696c0d607240cb5f23301d74",
+      "source_git_mode": "100755",
+      "bytes": 2345
+    },
+    {
+      "source_path": "skills/html-to-pptx/scripts/to_pptx.py",
+      "sha256": "f8f5b180c02d9435e23d2b0a08e492108dda1ee6706e6a183c3cc2ae817d735e",
+      "source_git_blob_sha": "fa9d43006a017adf248f7a90b277001619a85d0c",
+      "source_git_mode": "100755",
+      "bytes": 9509
+    }
+  ]
+}

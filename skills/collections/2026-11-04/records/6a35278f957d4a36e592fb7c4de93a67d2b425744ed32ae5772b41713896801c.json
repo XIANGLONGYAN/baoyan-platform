@@ -1,0 +1,114 @@
+{
+  "id": "daymade/claude-code-skills@2fee8ded56cf322fc5182d77208cfd7aaf58370a:daymade-docs/read-docx-review/SKILL.md",
+  "repository": "daymade/claude-code-skills",
+  "source_url": "https://github.com/daymade/claude-code-skills/blob/2fee8ded56cf322fc5182d77208cfd7aaf58370a/daymade-docs/read-docx-review/SKILL.md",
+  "source_path": "daymade-docs/read-docx-review/SKILL.md",
+  "source_commit": "2fee8ded56cf322fc5182d77208cfd7aaf58370a",
+  "retrieved_at": "2026-11-04T20:44:39.237858+00:00",
+  "source_git_blob_sha": "997c263d6f202cd1992fe456d472e7f8dd89473d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1514,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:professor outreach:page2",
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "read-docx-review",
+  "description": "读取 Word/WPS 审阅后的 docx，把批注（comments）与修订（track changes）提取成可逐条裁决的 markdown 对账表或 JSON。触发场景：对方批注完的合同/协议/书稿/报告回来了要读意见；「提取 docx 批注」「审阅意见对账」「读一下修订」「谁批了什么、批在哪」；WPS 云文档/Word 在线协作 导出的审阅稿；收到带修订模式改动的回稿要看对方改了什么；已有明确基线，要核对无批注、 无修订稿的全文改动。修订感知——python-docx 裸读会漏掉修订插入（w:ins）的内容、认不出整段删除（w:del），本 skill 走 OpenXML SDK 引擎 读取已支持的批注、段落增删与文本视图；范围见正文。只读，不改对方文件。 边界：生成/排版 docx → docx-creator 或 minimax-docx；PDF 批注不在范围。",
+  "sha256": "b755f42ab4c15a271124dd66a8fc76770435dcc8014aa1c682bfb0b90015aaab",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/daymade/claude-code-skills/2fee8ded56cf/daymade-docs/read-docx-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "daymade-docs/read-docx-review/references/csharp-tasks-spec.md",
+      "sha256": "e2834e100c161652195ef43ba0bf1e7f09b03c19f1a63debccac710521e1c8b7",
+      "source_git_blob_sha": "7d9f40795c0ab23604f70de9414db714f1581b89",
+      "source_git_mode": "100644",
+      "bytes": 7512
+    },
+    {
+      "source_path": "daymade-docs/read-docx-review/references/full-comparison.md",
+      "sha256": "8ee63e6ab9d25465808ac90a751b61f5d6d8fdb2d1224b1b27a62fff98146a89",
+      "source_git_blob_sha": "828c136bb65be59099af58824db051ffb4373aa5",
+      "source_git_mode": "100644",
+      "bytes": 5277
+    },
+    {
+      "source_path": "daymade-docs/read-docx-review/scripts/bridge_lib/__init__.py",
+      "sha256": "68a3783dd41f0d140b3b5ea1f996e94846debf34e39ddd77257a3bbd4a491220",
+      "source_git_blob_sha": "06d5d96f3b0a611f9ccca4335fe93096a2a6e04b",
+      "source_git_mode": "100644",
+      "bytes": 337
+    },
+    {
+      "source_path": "daymade-docs/read-docx-review/scripts/bridge_lib/docx_bridge_client.py",
+      "sha256": "0a8ce834e7fb94feb4959f0c2ee761790dcc68d98b91f10a54a1497a93aa0a88",
+      "source_git_blob_sha": "62edb1b607650baa6738b312abd57d4c9b944a23",
+      "source_git_mode": "100644",
+      "bytes": 10162
+    },
+    {
+      "source_path": "daymade-docs/read-docx-review/scripts/compare_docx.py",
+      "sha256": "6ed992c64c8b095dfa3d075e65098fa46a269121ecde7281ca875a308981203c",
+      "source_git_blob_sha": "5e5245a5f50ab2291239df9bcbe9c3ec1a172b0b",
+      "source_git_mode": "100755",
+      "bytes": 10274
+    },
+    {
+      "source_path": "daymade-docs/read-docx-review/scripts/csharp/tasks/compare_snapshot.csx",
+      "sha256": "13020500d9dd0916dab3ea98031b68a0d940c3568e90897d45d1eff621836428",
+      "source_git_blob_sha": "eb91588092696b226f5908ac6cdda1c56788b4d4",
+      "source_git_mode": "100644",
+      "bytes": 6305
+    },
+    {
+      "source_path": "daymade-docs/read-docx-review/scripts/csharp/tasks/extract_views.csx",
+      "sha256": "5e34843c4acb5d7c206961d2a0b07639477b753709ed388f8123e2f4781c83b5",
+      "source_git_blob_sha": "6a0ad0dc6540996d0ef34c1a37fa9d81e0ac798c",
+      "source_git_mode": "100644",
+      "bytes": 6388
+    },
+    {
+      "source_path": "daymade-docs/read-docx-review/scripts/csharp/tasks/list_comments.csx",
+      "sha256": "fca5c89e048e366ea67fe084e11b972dc46739772479e0dce9be114d4dd2c4b7",
+      "source_git_blob_sha": "8fe84af78b3e26aa8d4dc5b74a6293c492fecd21",
+      "source_git_mode": "100644",
+      "bytes": 7685
+    },
+    {
+      "source_path": "daymade-docs/read-docx-review/scripts/csharp/tasks/list_revisions.csx",
+      "sha256": "7c53178ca9150fb3ae6c832aaa2ffbe309e9854b91af77b094c8a66b19ec406b",
+      "source_git_blob_sha": "d6ab357f1c908fbcd9109399b6735c4493f3c5f4",
+      "source_git_mode": "100644",
+      "bytes": 3782
+    },
+    {
+      "source_path": "daymade-docs/read-docx-review/scripts/extract_review.py",
+      "sha256": "fcaea2200c69dbdc1d06e9d5a294201558e1d1210eabda18022fcf8b8cd63474",
+      "source_git_blob_sha": "1ca1aac9aa8bf88a4215eb7548d27c8db5cb6f48",
+      "source_git_mode": "100644",
+      "bytes": 7323
+    },
+    {
+      "source_path": "daymade-docs/read-docx-review/tests/test_compare_docx.py",
+      "sha256": "6384835f6779125e688552f9afaf0ee25483dc0f59bc3ac54338fe6865b05529",
+      "source_git_blob_sha": "b4b2c34d01f41a12a9b52947faaf25d1d91b8f35",
+      "source_git_mode": "100755",
+      "bytes": 12687
+    }
+  ]
+}

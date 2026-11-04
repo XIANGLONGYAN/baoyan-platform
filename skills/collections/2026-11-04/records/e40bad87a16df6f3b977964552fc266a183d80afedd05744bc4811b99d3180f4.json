@@ -1,0 +1,157 @@
+{
+  "id": "NomaDamas/k-skill@1dc4e68a552a01a24e4cc18eb9367a13de8e0422:korean-law-search/SKILL.md",
+  "repository": "NomaDamas/k-skill",
+  "source_url": "https://github.com/NomaDamas/k-skill/blob/1dc4e68a552a01a24e4cc18eb9367a13de8e0422/korean-law-search/SKILL.md",
+  "source_path": "korean-law-search/SKILL.md",
+  "source_commit": "1dc4e68a552a01a24e4cc18eb9367a13de8e0422",
+  "retrieved_at": "2026-11-04T20:03:10.110575+00:00",
+  "source_git_blob_sha": "cdcc16f118c53b2650fe2ca184622ecb338ca084",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8266,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:academic cv:page2",
+    "skillsmp:pagination-followup:english speaking:page2",
+    "skillsmp:pagination-followup:study plan:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "korean-law-search",
+  "description": "Search Korean statutes, articles, precedents, interpretations, and local ordinances via k-skill-proxy, and draft 신･구조문대비표 (old/new article comparison tables, optional HWPX). Use when the user asks for Korean law/article/precedent lookups or an amendment comparison table.",
+  "sha256": "3b5fec5947272d93f5eed83423ae5c008fe6287ff7645f74b2e3d8282aee73af",
+  "candidate_categories": [
+    "information",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/NomaDamas/k-skill/1dc4e68a552a/korean-law-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "korean-law-search/instruction.md",
+      "sha256": "56178310ede17e72c0d3f306cf3fe603557e161ea386acb743002ee9ba3c0d5b",
+      "source_git_blob_sha": "d9bc9985a156082575d96dff10c0b76934ea5d4e",
+      "source_git_mode": "100644",
+      "bytes": 9905
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/LICENSE-korean-law-mcp",
+      "sha256": "762ebd1a320d004e2b0d3a6651a66237cb490645d48ad5dfb6db9842870f5bc8",
+      "source_git_blob_sha": "02d9470dc2b6e6278e2d8320f8b8d176cb994fba",
+      "source_git_mode": "100644",
+      "bytes": 1062
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/align.js",
+      "sha256": "ec6ab7b45b9c7e7e57e827efab8077ae20862ad6854f19ca4fc4a185add898ea",
+      "source_git_blob_sha": "e828adf775b7ffedc82bfdec45546e9560053aa5",
+      "source_git_mode": "100644",
+      "bytes": 4862
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/current.js",
+      "sha256": "8176d06a61f37783ab3f279b33273deccf90bb0b09f2d0831d2f4e8e227bfe84",
+      "source_git_blob_sha": "67fe216d64a319edc022168f4461902f964e4c17",
+      "source_git_mode": "100644",
+      "bytes": 5543
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/diff.js",
+      "sha256": "d9412bcba4f8048d1534594dc059b010daa44fc0cfc6d4630ca965c0803f654d",
+      "source_git_blob_sha": "433a449f1799d32ff7d936e5a8fb715b9a3931a9",
+      "source_git_mode": "100644",
+      "bytes": 7149
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/errors.js",
+      "sha256": "f9386ef17b4dd072802afd9dc6ab085b949c0681457821c0f876fab21f134568",
+      "source_git_blob_sha": "ad2ce2e8ede1b1c4dabeb6c2239832ddcbfb8763",
+      "source_git_mode": "100644",
+      "bytes": 509
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/format.js",
+      "sha256": "b04912d14522ba55a34cc7840ce65c6b866800dc53b4968a4b6b9d573e39f4d3",
+      "source_git_blob_sha": "9018e9c1dc7523adb7f50d5f6d7f5386d46e35ab",
+      "source_git_mode": "100644",
+      "bytes": 2477
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/hwpx-header.js",
+      "sha256": "ee01a53fedc946267af2e30e9a04d82289a48763a9eee3f77858f2788623739e",
+      "source_git_blob_sha": "4d7b5d6f499169457046670dac22e540b8a98fef",
+      "source_git_mode": "100644",
+      "bytes": 7264
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/hwpx.js",
+      "sha256": "f2e68f3f55ade47066d8763206c9c3f5656c169ea746dccab1a3daeb806cbccf",
+      "source_git_blob_sha": "7d86aee9ba2a11c8aaf25df4ec9fa2b13a83a850",
+      "source_git_mode": "100644",
+      "bytes": 7753
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/law-json.js",
+      "sha256": "f4ea856dde312b1df5c8102903abac2cd5cb28cd649cfc3e0ebe9bbddf1382e4",
+      "source_git_blob_sha": "15f91f7d091968f4c54a5a23685ecca78363f875",
+      "source_git_mode": "100644",
+      "bytes": 6520
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/marks.js",
+      "sha256": "8565db1571668edbfe4901a1f6c45164e687c544626be5c8933fe295bb192f7d",
+      "source_git_blob_sha": "bfc489766d317c2cba46450e98092ccacd677740",
+      "source_git_mode": "100644",
+      "bytes": 1604
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/render.js",
+      "sha256": "c0a64434c3a4bf2131eed35ff9f2e98ba24aa5de1251a40ca5668b2e6a226206",
+      "source_git_blob_sha": "09c9ed0e1073c2bc63e11345d027ae10d075af84",
+      "source_git_mode": "100644",
+      "bytes": 7926
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/table.js",
+      "sha256": "f671556c51f01c3a3b95abb07620d098cecb1d5b45270f4cc127cf238eca439d",
+      "source_git_blob_sha": "86b7d192d6c55d2f32e5e23ba8af337af6b6553b",
+      "source_git_mode": "100644",
+      "bytes": 7563
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/units.js",
+      "sha256": "4eb2eb1d087a53ca4749b03008b77e9d9c9257579d0adcc1f7c322dcf5d03386",
+      "source_git_blob_sha": "75434ae2319f1cc329b9998850c57dab6db7b5fb",
+      "source_git_mode": "100644",
+      "bytes": 6842
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment/zip.js",
+      "sha256": "92b5c5e5e16c824ff0f97d652531766879550f2023f14aacfd3706404d3a464e",
+      "source_git_blob_sha": "29e3fb15e96cc9e660489689d372011fba956f43",
+      "source_git_mode": "100644",
+      "bytes": 2943
+    },
+    {
+      "source_path": "korean-law-search/scripts/amendment_table.js",
+      "sha256": "60a6010a143bb1be7dc203756ba243a98d34fc6cd752736d83b633221f177239",
+      "source_git_blob_sha": "ec84fdfd57d9d3254ef24b9014bff32e91c14539",
+      "source_git_mode": "100644",
+      "bytes": 2254
+    },
+    {
+      "source_path": "korean-law-search/skill.json",
+      "sha256": "bcf57f92ea24baca013bc92730760e07c7dfc6b27b22a0c301338d39c56848b5",
+      "source_git_blob_sha": "7eac1005a233cd2bda3ae379b791e9f3a3f1805e",
+      "source_git_mode": "100644",
+      "bytes": 824
+    }
+  ]
+}

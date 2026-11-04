@@ -4,10 +4,10 @@
   "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/skills_for_claude_web/product-review-report/SKILL.md",
   "source_path": "skills/skills_for_claude_web/product-review-report/SKILL.md",
   "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
-  "retrieved_at": "2026-11-04T15:27:37.575373+00:00",
+  "retrieved_at": "2026-11-04T20:00:53.382825+00:00",
   "source_git_blob_sha": "b8c0491d49b2c19b2028985c9c928acd50dcf52f",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 8604,
   "discovery_origins": [
     "skillsmp:initial:application_writing:个人陈述",
@@ -18,7 +18,11 @@
     "skillsmp:initial:mentor:导师",
     "skillsmp:initial:profile:个人知识库",
     "skillsmp:initial:research:论文阅读",
-    "skillsmp:initial:resume:学术简历"
+    "skillsmp:initial:resume:学术简历",
+    "skillsmp:pagination-followup:academic cv:page2",
+    "skillsmp:pagination-followup:advisor selection:page2",
+    "skillsmp:pagination-followup:english speaking:page2",
+    "skillsmp:pagination-followup:决策分析:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -31,6 +35,11 @@
   "prior_attempts": [
     {
       "retrieved_at": "2026-11-04T15:18:16.340829+00:00",
+      "status": "partial",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T15:27:37.575373+00:00",
       "status": "partial",
       "error": null
     }
@@ -48,6 +57,7 @@
   "license": "GPL-2.0",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/skills_for_claude_web/product-review-report/SKILL.md",
   "resource_files": [
     {
@@ -64,8 +74,5 @@
       "source_git_mode": "100644",
       "bytes": 5549
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

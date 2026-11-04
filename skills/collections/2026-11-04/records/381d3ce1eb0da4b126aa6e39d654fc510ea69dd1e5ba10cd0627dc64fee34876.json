@@ -1,0 +1,66 @@
+{
+  "id": "internet-court/internet-court-skill@462bf30efaea73c8af4ed9d6e9970d4495224ad2:vendored/kleros/kleros-ipfs-upload/SKILL.md",
+  "repository": "internet-court/internet-court-skill",
+  "source_url": "https://github.com/internet-court/internet-court-skill/blob/462bf30efaea73c8af4ed9d6e9970d4495224ad2/vendored/kleros/kleros-ipfs-upload/SKILL.md",
+  "source_path": "vendored/kleros/kleros-ipfs-upload/SKILL.md",
+  "source_commit": "462bf30efaea73c8af4ed9d6e9970d4495224ad2",
+  "retrieved_at": "2026-11-04T20:48:06.903294+00:00",
+  "source_git_blob_sha": "0787bc29c43721753469b04ea2cea283269f297c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7057,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:决策分析:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "vendored/kleros/feedback/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "kleros-ipfs-upload",
+  "description": "Upload one Kleros-ecosystem file per paid request to IPFS through the Kleros x402 gateway for $0.01 USDC on Base mainnet. Use for dispute evidence, MetaEvidence JSON, court/dispute/arbitrator policies, Curate item metadata, juror justifications, or any artifact a Kleros contract or subgraph will reference by CID. Trigger when the request mentions Kleros, court, arbitrator, dispute, juror, Curate, Proof of Humanity, evidence, meta-evidence, justification, explicitly names this gateway or skill, or asks to test or validate it. Do NOT use for generic IPFS/CID requests without Kleros context; recommend a general-purpose pinning service. Each request accepts exactly one file: different bytes require separate paid uploads, while identical bytes should reuse one CID.",
+  "sha256": "c33d3d2e3a351fef9097840ba82767d56ebc4aa4feeea090dcc8bdf836ed6bf4",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "vendored/kleros/kleros-ipfs-upload/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/internet-court/internet-court-skill/462bf30efaea/vendored/kleros/kleros-ipfs-upload/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "vendored/kleros/kleros-ipfs-upload/LICENSE",
+      "sha256": "9589a28d9ac7a4a28b03ec1a9377c564bffcd910f49427dd51b9e5420952f86a",
+      "source_git_blob_sha": "cd45ffce6c1c288b4f571eebea68885e172a5b3d",
+      "source_git_mode": "100644",
+      "bytes": 1063
+    },
+    {
+      "source_path": "vendored/kleros/kleros-ipfs-upload/scripts/package.json",
+      "sha256": "81aeeaf5c84b333bd30dda3a97f4b8e735214818fbcd3fde3dfbddf042f591c4",
+      "source_git_blob_sha": "aeb7b89997e062fbf10cd31af80e163793a7034c",
+      "source_git_mode": "100644",
+      "bytes": 218
+    },
+    {
+      "source_path": "vendored/kleros/kleros-ipfs-upload/scripts/pay-and-upload-cdp.ts",
+      "sha256": "c6f125f3ce3ec19cfd77d911696ded97df1f9752d27c9e73f9b491f5ba61abae",
+      "source_git_blob_sha": "b4ce6aa2afcfa7e014f35d3020aad4650a577822",
+      "source_git_mode": "100644",
+      "bytes": 5127
+    },
+    {
+      "source_path": "vendored/kleros/kleros-ipfs-upload/scripts/pay-and-upload.ts",
+      "sha256": "ed02c9bb1387303070708b91b2ff66fadc29f5c2ff7c47388a965e13c56cb6e8",
+      "source_git_blob_sha": "2c40929314efb5408ba080e18ca4bce4c00e3277",
+      "source_git_mode": "100644",
+      "bytes": 2417
+    }
+  ]
+}

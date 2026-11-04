@@ -4,12 +4,23 @@
   "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/scientific-writing/SKILL.md",
   "source_path": "skills/scientific-writing/SKILL.md",
   "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
-  "retrieved_at": "2026-11-04T16:41:04.582332+00:00",
+  "retrieved_at": "2026-11-04T19:16:40.529698+00:00",
   "source_git_blob_sha": "446993fcd4716ae54ab74bc2a91e3bc5af5235c7",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 2177,
   "discovery_origins": [
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:language:\"self introduction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
     "skillsmp:initial:application_writing:个人陈述",
     "skillsmp:initial:documents:幻灯片",
     "skillsmp:initial:information:推免",
@@ -19,17 +30,19 @@
     "skillsmp:initial:outreach:套磁",
     "skillsmp:initial:planning:申请管理",
     "skillsmp:initial:profile:个人知识库",
-    "skillsmp:initial:resume:学术简历"
+    "skillsmp:initial:resume:学术简历",
+    "skillsmp:pagination-followup:决策分析:page2"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "skills/scientific-writing/scripts/select_reporting_guidelines.py",
-      "reason": "source_curl_exit_28"
+      "retrieved_at": "2026-11-04T16:41:04.582332+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "scientific-writing",
   "description": "Drafts, revises, and audits scientific manuscripts or reports with explicit evidence provenance, reporting-guideline coverage, authorship accountability, confidentiality controls, and local consistency checks. Use for manuscript sections, references, declarations, tables, figures, or submission preparation when scientific accuracy and traceability matter.",
   "sha256": "511a2096bebecd8cf0f8212b9d262d37154ae1ba566eb385d93ac968682edbd1",
@@ -43,6 +56,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/scientific-writing/SKILL.md",
   "resource_files": [
     {
@@ -235,6 +249,13 @@
       "bytes": 4328
     },
     {
+      "source_path": "skills/scientific-writing/scripts/select_reporting_guidelines.py",
+      "sha256": "d130036ab1df6486cb54431a168207af03a52c626459ba7471041b0ee5aab567",
+      "source_git_blob_sha": "7d23b877cef342ba21074fcfaec7dd47c00a7607",
+      "source_git_mode": "100644",
+      "bytes": 7580
+    },
+    {
       "source_path": "skills/scientific-writing/scripts/validate_authorship.py",
       "sha256": "31572a61ff61fe58f0b3f4c5b0e0e44bd9de5b865772f563dd5413876c186788",
       "source_git_blob_sha": "5b62a08b2433a54544b3a578a12735cc6cc91885",
@@ -248,8 +269,5 @@
       "source_git_mode": "100644",
       "bytes": 14393
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

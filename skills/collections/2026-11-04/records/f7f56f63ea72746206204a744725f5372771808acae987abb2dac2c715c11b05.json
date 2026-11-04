@@ -1,0 +1,108 @@
+{
+  "id": "dongshuyan/compass-skills@ff8efef21df2b6ca9e630407038fe907ca22859b:skills/user-profile-keeper/SKILL.md",
+  "repository": "dongshuyan/compass-skills",
+  "source_url": "https://github.com/dongshuyan/compass-skills/blob/ff8efef21df2b6ca9e630407038fe907ca22859b/skills/user-profile-keeper/SKILL.md",
+  "source_path": "skills/user-profile-keeper/SKILL.md",
+  "source_commit": "ff8efef21df2b6ca9e630407038fe907ca22859b",
+  "retrieved_at": "2026-11-04T20:05:08.133933+00:00",
+  "source_git_blob_sha": "94ad5104b6070d1d0e4753a99c1add42505d8de5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 762,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:模拟面试:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "user-profile-keeper",
+  "description": "Local user-profile maintenance skill for Codex, Claude Code, OpenClaw, OpenCode, and other agent harnesses. Use only when the user explicitly invokes $user-profile-keeper to create, initialize, update, query, correct, delete, export, or audit a local persistent user profile. It can extract durable collaboration preferences, requirement-expression habits, capability boundaries, recurring omissions, risk preferences, privacy boundaries, and typical events from the current session into auditable, confirmable, retractable local profile data. Do not auto-invoke, upload profile data, or replace task-clarifier's normal clarification flow.",
+  "sha256": "321326fe0a5b628da3199d430f05034cc916ab79a715d7c7f1bb53f4220e2181",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/user-profile-keeper/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/dongshuyan/compass-skills/ff8efef21df2/skills/user-profile-keeper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/user-profile-keeper/agents/openai.yaml",
+      "sha256": "c7743671d707e09f31654aa2aa338ee92b2f3e61f154ec5473213951800592d2",
+      "source_git_blob_sha": "e17c4fc821297e0e6832d732b87b0627935d444d",
+      "source_git_mode": "100644",
+      "bytes": 285
+    },
+    {
+      "source_path": "skills/user-profile-keeper/references/examples.md",
+      "sha256": "da2cf8d2b3cf946ce1000b55c4b49d56594b8512a6f2fdfedb31d51902cc6862",
+      "source_git_blob_sha": "72bb9fbbef9e800fe9318854475e0b9b1504aa8f",
+      "source_git_mode": "100644",
+      "bytes": 4762
+    },
+    {
+      "source_path": "skills/user-profile-keeper/references/privacy-boundary.md",
+      "sha256": "d1d183d44b1ba9a3b268eeecfc1b0a620f9d39dabb0f26e5fff76531f97c1772",
+      "source_git_blob_sha": "a6a3d31b22dd421e7b71d7eb47725c8e40720ac0",
+      "source_git_mode": "100644",
+      "bytes": 3456
+    },
+    {
+      "source_path": "skills/user-profile-keeper/references/profile-schema.md",
+      "sha256": "84be897ea6d24fa28b8541af93c21c29e704fc86c0f5cf5e267ba625fef41993",
+      "source_git_blob_sha": "b581eb41b84189692ed66dcea6c88c5d81cf0243",
+      "source_git_mode": "100644",
+      "bytes": 4742
+    },
+    {
+      "source_path": "skills/user-profile-keeper/references/questionnaire.md",
+      "sha256": "d7d0e4c2ee539f1ced97407a8391d46928efadd42baf5a9e69ebeb8db599203b",
+      "source_git_blob_sha": "a5ab465793b7f666b0c76bd01766ded09c6225e8",
+      "source_git_mode": "100644",
+      "bytes": 3884
+    },
+    {
+      "source_path": "skills/user-profile-keeper/references/task-clarifier-integration.md",
+      "sha256": "e98b9afa5f4905b5440c9ee612f19218262964d4938e985743195cd0f86f5051",
+      "source_git_blob_sha": "0d0fb606a307ef24c90b27a25bef2587eb7349e8",
+      "source_git_mode": "100644",
+      "bytes": 2508
+    },
+    {
+      "source_path": "skills/user-profile-keeper/references/update-policy.md",
+      "sha256": "263872d17f65195d51889db8cc493df9085c89e18c25fb5482a210b85fe0531e",
+      "source_git_blob_sha": "9e0a0c1c8049fcb8859892a52f352e9f37302429",
+      "source_git_mode": "100644",
+      "bytes": 4990
+    },
+    {
+      "source_path": "skills/user-profile-keeper/scripts/onboarding_webui.py",
+      "sha256": "f0e48595260f180ccb8b4bf6ae88604274ef11e3f9654b0d36c6fedb5a733333",
+      "source_git_blob_sha": "4dd144d429b1390c3151a27622c1173e58e4e7c7",
+      "source_git_mode": "100755",
+      "bytes": 24994
+    },
+    {
+      "source_path": "skills/user-profile-keeper/scripts/profile_store.py",
+      "sha256": "85248a4e121af679c21c08dd481b2db3dd46630b8d9ccf7f8cbb2efb02a7e7c9",
+      "source_git_blob_sha": "d44ab0f63a73b35f6afb72b948230ae1beacf9c7",
+      "source_git_mode": "100755",
+      "bytes": 43007
+    },
+    {
+      "source_path": "skills/user-profile-keeper/scripts/smoke_test_onboarding.py",
+      "sha256": "3f7112fffd75a0c9d7392510cdce2701711002d9f4aec6f7379f3317bc2ca6b1",
+      "source_git_blob_sha": "7f9bec588f8f0566df3358bd302e7c340960c453",
+      "source_git_mode": "100644",
+      "bytes": 8429
+    }
+  ]
+}

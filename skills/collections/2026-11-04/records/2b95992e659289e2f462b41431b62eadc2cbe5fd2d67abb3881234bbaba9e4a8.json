@@ -1,0 +1,270 @@
+{
+  "id": "daymade/claude-code-skills@2fee8ded56cf322fc5182d77208cfd7aaf58370a:daymade-docs/doc-to-markdown/SKILL.md",
+  "repository": "daymade/claude-code-skills",
+  "source_url": "https://github.com/daymade/claude-code-skills/blob/2fee8ded56cf322fc5182d77208cfd7aaf58370a/daymade-docs/doc-to-markdown/SKILL.md",
+  "source_path": "daymade-docs/doc-to-markdown/SKILL.md",
+  "source_commit": "2fee8ded56cf322fc5182d77208cfd7aaf58370a",
+  "retrieved_at": "2026-11-04T20:43:46.925944+00:00",
+  "source_git_blob_sha": "01274fa7731e9734d501dd107dbd2348c23fb201",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1514,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:professor outreach:page2",
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "daymade-docs/doc-to-markdown/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "daymade-docs/doc-to-markdown/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "doc-to-markdown",
+  "description": "Converts DOCX/PDF/PPTX and saved HTML/HTM to high-quality Markdown with automatic post-processing. Fixes pandoc grid tables, simple tables, image paths, CJK bold spacing, attribute noise, and code blocks; for PDFs also strips OCR garbage blocks, repeated headers/footers/watermarks, and absolute image paths from pymupdf4llm output. Trigger on \"convert document\", \"docx to markdown\", \"parse word\", \"doc to markdown\", \"解析word\", \"转换文档\", \"HTML to Markdown\".",
+  "sha256": "0452855cf49ca13252579460f72d4cd844d2dd631190a63fc5f6f77819aadfee",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/daymade/claude-code-skills/2fee8ded56cf/daymade-docs/doc-to-markdown/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "daymade-docs/doc-to-markdown/assets/obsidian-links/fixed.md",
+      "sha256": "f8aad66f0354c12884d18a5a04cb50464aefd3d6d55e2de945c43440438543d1",
+      "source_git_blob_sha": "f40a8bfc4d09ce84a1b652fb365a765fa22b8d65",
+      "source_git_mode": "100644",
+      "bytes": 1146
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/assets/obsidian-links/legacy.md",
+      "sha256": "f1bee65e7a0d516ca516b1dcbda2c4cef945a8ff829e9325dbbf896d08c09a74",
+      "source_git_blob_sha": "297c2d45ea1705fac90cd0831381ff63c4bc33f3",
+      "source_git_mode": "100644",
+      "bytes": 1168
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/assets/obsidian-links/nested-vault/index.md",
+      "sha256": "276b475f37e1b594268f41a8bd0ce1313592db6eb14e5faf38f2f458c1286c67",
+      "source_git_blob_sha": "f440849891191d644da41a90d2adc427b6c7485e",
+      "source_git_mode": "100644",
+      "bytes": 68
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/assets/obsidian-links/nested-vault/products/equipment-book/01-questions.md",
+      "sha256": "23573134a605dd6d399206d6728611454c1a41163674de74cdb818eee21bbab0",
+      "source_git_blob_sha": "bd1d41956f625250f49bc1f80adfa00720c32807",
+      "source_git_mode": "100644",
+      "bytes": 370
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/assets/obsidian-links/nested-vault/products/equipment-book/index.md",
+      "sha256": "27b687727dab6961205a814c7bd62e0782cfcce5deb8e4ea7deb5ffc5ed612b2",
+      "source_git_blob_sha": "affcd2a95cc1486b4143f38e7e9f9e0fd3fb0b82",
+      "source_git_mode": "100644",
+      "bytes": 249
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/assets/obsidian-links/nested-vault/products/index.md",
+      "sha256": "86859fabdd478bbe54117e576e4480f3d529a1fc305464a13e8f2e20d5c57e5e",
+      "source_git_blob_sha": "abbc69fdbb5a3bb6ab97502e78cf6dfe31ed7fbf",
+      "source_git_mode": "100644",
+      "bytes": 109
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/assets/obsidian-links/nested-vault/storage/README.md",
+      "sha256": "f33cf964d1bbf69f46128a136672e21d7c24f3f561e21777a337412150178117",
+      "source_git_blob_sha": "01305b0c9d7df90d6f4fe97b80898057d98b06f8",
+      "source_git_mode": "100644",
+      "bytes": 273
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/assets/obsidian-links/source.html",
+      "sha256": "d34d4066ad41735a958a8b87ac030b5431efbecdd8911a2c694cfd203a54a6fa",
+      "source_git_blob_sha": "b2e807acf3941c58b6fef9631d7b85fea126e2e1",
+      "source_git_mode": "100644",
+      "bytes": 1504
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/assets/pdf-fidelity/broken.md",
+      "sha256": "227e9c8b764e9b90690b2bd11494dfdd7459f67b80b798cf2fbc656a947d843b",
+      "source_git_blob_sha": "f3452f033c7b1e4cd89ff2743b6e3e3823c8061f",
+      "source_git_mode": "100644",
+      "bytes": 424
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/assets/pdf-fidelity/expected.md",
+      "sha256": "492ecc9c48163d8517dc41a6883c48f193ba100374ba0dc471de6a7776e68144",
+      "source_git_blob_sha": "699440c923d377df9400f555897c098ab0ca2d5b",
+      "source_git_mode": "100644",
+      "bytes": 434
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/assets/pdf-fidelity/source.html",
+      "sha256": "9df6a5ed7f77a7d4598bd45be10be0865df960deceeb0ae441c369297d054a11",
+      "source_git_blob_sha": "8f4b6e5879197987698084395d1efcb87ba36056",
+      "source_git_mode": "100644",
+      "bytes": 799
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/assets/pdf-fidelity/source.pdf",
+      "sha256": "e444dcbb10629212e632850e9ed8911f3c9cf15aaa8b71a1ee47b1457df57416",
+      "source_git_blob_sha": "64856fba26632584ec98c02446a75463db61ba23",
+      "source_git_mode": "100644",
+      "bytes": 3653
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/assets/reader-pilot-evidence-template.json",
+      "sha256": "708fd588a3484d014a7d4674711c19d8c7927c33ab8983bb04f7edd9ac5c6fa9",
+      "source_git_blob_sha": "b09e5e0f85e98ce82e8983f5847cb2198d2cce1a",
+      "source_git_mode": "100644",
+      "bytes": 1758
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/references/benchmark-2026-03-22.md",
+      "sha256": "cc9dc56b26de9f15b2f6ace4d7e374479ce1d14e37f2132ca8b7ed45441f2639",
+      "source_git_blob_sha": "27b2069023d299e49fffde34ae0913415f4edc26",
+      "source_git_mode": "100644",
+      "bytes": 6321
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/references/conversion-examples.md",
+      "sha256": "8ac58d7758ffadae83868e8a3d650bafa6c53203c23a5f760cebc57ada28a808",
+      "source_git_blob_sha": "b1c616cf5f1f69b9bebab7b3c6854965dba4e4a5",
+      "source_git_mode": "100644",
+      "bytes": 6749
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/references/heavy-mode-guide.md",
+      "sha256": "af83b3fec27d7911b2d24a7c2f4ddcad9887f33e0813db3c94c194ae9cecbc42",
+      "source_git_blob_sha": "e90f9c1f8e91edc3fba964dcc1b5b4d66c9f8840",
+      "source_git_mode": "100644",
+      "bytes": 4447
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/references/html-conversion.md",
+      "sha256": "62dcc16f9e983f1228e03be6c95ab86486c14bdd81e2056bba0f7a536fd78ce1",
+      "source_git_blob_sha": "cb3f25ab293bb157f681418fa11fbc1456fce9af",
+      "source_git_mode": "100644",
+      "bytes": 9684
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/references/obsidian-link-examples.md",
+      "sha256": "6aaea4af2deaa39ac0dd573e09f6cb1151ca76a813aa438fe2efe56307d94c28",
+      "source_git_blob_sha": "a59540cb216611a18a5b733ce47f2bd071c1d1a3",
+      "source_git_mode": "100644",
+      "bytes": 6848
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/references/pdf-acceptance.md",
+      "sha256": "a3430859755584f09ca8e41c7b8dbe485038f6c22628967108dfa2e56dcb07de",
+      "source_git_blob_sha": "dfcabcc559af28a5e31629686f2625135f3c3663",
+      "source_git_mode": "100644",
+      "bytes": 6978
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/references/tool-comparison.md",
+      "sha256": "ae2b3624d02023fd9932e2f3ee7a233f3b1f3671a1a65fcd3ef729979fbe2963",
+      "source_git_blob_sha": "aa2beffb23523a38a54c7406c57e06a9a6a5f6c2",
+      "source_git_mode": "100644",
+      "bytes": 2610
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/scripts/batch_html.py",
+      "sha256": "a4b3b9898239a1ff2032fb2edf184707a2eaa5bd8feea093e23556e72943108d",
+      "source_git_blob_sha": "f831ab34254b387ec7412e86b83920c58b4f8957",
+      "source_git_mode": "100755",
+      "bytes": 10790
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/scripts/convert.py",
+      "sha256": "c619fa932abb62bb65d5cff0f168575a0af1bacf4c41bf3cd29760d7d79454b5",
+      "source_git_blob_sha": "bc0582320bde46a7cd202c0b9c1e7c3f673c1dd2",
+      "source_git_mode": "100755",
+      "bytes": 47757
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/scripts/convert_path.py",
+      "sha256": "f599b1bc248b15e1af31f14e523680101a7452f0bb414755cf4eb1fe35d4a17c",
+      "source_git_blob_sha": "011328d9687eb6f80a010bebfedcb53000cae5be",
+      "source_git_mode": "100755",
+      "bytes": 1477
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/scripts/extract_pdf_images.py",
+      "sha256": "b5d02d782dfb8c799597fa1e67442927b0ad6bace71474fc8ebd7077af8c6d48",
+      "source_git_blob_sha": "3e84ff65a3a145f9f02423faeee457e2868470c4",
+      "source_git_mode": "100755",
+      "bytes": 7800
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/scripts/html_to_markdown.py",
+      "sha256": "d677a99ac6dbf7abb7b6cad323547108cf2c722dc7783bba3e348c462ddacd95",
+      "source_git_blob_sha": "0162a64a29ae421f1da54a507b599dd3fe7202d4",
+      "source_git_mode": "100755",
+      "bytes": 8990
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/scripts/merge_outputs.py",
+      "sha256": "b174d1d5871e9a393dc4e50da1f14d14f16762ad8d4e64e4a4618d361da4b6b4",
+      "source_git_blob_sha": "905e2d6555d9b076fde9f53d3b228e5887348d47",
+      "source_git_mode": "100755",
+      "bytes": 13559
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/scripts/reader_pilot_gate.py",
+      "sha256": "07bf859036df7a6d4a6eb605f104ed01964192b80ced4860c28be75e6d5948dc",
+      "source_git_blob_sha": "a7af37074c22f1c9d0f5b214d122835db6f3f720",
+      "source_git_mode": "100755",
+      "bytes": 23268
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/scripts/test_convert.py",
+      "sha256": "c5f07621899ed5086c2809f5eb513907c6a5325debfc775c307ec48b981ae362",
+      "source_git_blob_sha": "8a6517a6dc7ff93cdd15f3028e0438558a1b88f5",
+      "source_git_mode": "100644",
+      "bytes": 13848
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/scripts/test_html_to_markdown.py",
+      "sha256": "ffb2286d1ab4b8b6cb9a4426b5f1111c5e28a446e0eae0f236e32a97bccab70e",
+      "source_git_blob_sha": "37c849f37e07adb38653531e1c6f79c9b3d766e2",
+      "source_git_mode": "100644",
+      "bytes": 9685
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/scripts/test_reader_pilot_gate.py",
+      "sha256": "510a99e54b7963aa5b0d476336af20f56d1fa52ff5f3caffd440bb1875717080",
+      "source_git_blob_sha": "f624f378bca39b3bd7030ba1625ff33d2ba44144",
+      "source_git_mode": "100755",
+      "bytes": 22098
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/scripts/validate_output.py",
+      "sha256": "daf645431fdd5da78dd2d9f8d805deadc8e797a94eb4dcc01920460a1b45eeec",
+      "source_git_blob_sha": "4cce9248c75310d4e98f4b6060aee449929f0b14",
+      "source_git_mode": "100755",
+      "bytes": 20441
+    },
+    {
+      "source_path": "daymade-docs/doc-to-markdown/tests/test_validate_output.py",
+      "sha256": "0746c32ba6de70a1e11f0db4c3467fe3839e3846900122c0b571596af6019dfc",
+      "source_git_blob_sha": "2175b579ad9e73101d3a1f6f07c30ab3d8938cc9",
+      "source_git_mode": "100644",
+      "bytes": 9320
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/pdf-ocr-tool/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/pdf-ocr-tool/SKILL.md",
+  "source_path": "data/pdf-ocr-tool/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:44:38.949374+00:00",
+  "source_git_blob_sha": "74cb07fb4f63ab7a1e866cb4a9f1e6987db97f38",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/pdf-ocr-tool/images/page_1_region_3.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "pdf-ocr-tool",
+  "description": "Intelligent PDF and image to Markdown converter using Ollama GLM-OCR with smart content detection (text/table/figure)",
+  "sha256": "bb53cae7f7b875a74e8483c68b0dfeb6be03a0627508efac1d8b34f91c547a92",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/pdf-ocr-tool/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/pdf-ocr-tool/README.md",
+      "sha256": "5871156a405d2bcf5f30bd88bbf8cb2917287afe25cdcc77134e67d8affbd451",
+      "source_git_blob_sha": "698050c5fb26f2d6daa1f67f53aa95fb89b0ab0e",
+      "source_git_mode": "100755",
+      "bytes": 7561
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/analyzer.py",
+      "sha256": "93ed52676da90839f5d1766028bfb6099a830a2609272a7c5d7f76ac4ca01e01",
+      "source_git_blob_sha": "e436d7df48f5d015012366c8819a7e47b16567dd",
+      "source_git_mode": "100755",
+      "bytes": 11475
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/hooks/install-deps.sh",
+      "sha256": "4e7fd549e68827dd6ec43e413f1922583f1818b61ef13dd2c5f84cde74c2ee3d",
+      "source_git_blob_sha": "4dd710607d1245a57f423dc4af5ffa3d637b0e05",
+      "source_git_mode": "100755",
+      "bytes": 2859
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/hooks/post-install.sh",
+      "sha256": "7f85774ef15259d34bfb06536c73f9191725d5851dacfdd7b7363e72f10810c0",
+      "source_git_blob_sha": "e090c6987158962257eca047d592db508c94281a",
+      "source_git_mode": "100755",
+      "bytes": 1589
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/integrator.py",
+      "sha256": "62a5c0f7561c3ff2f772f2c5cee76dcaf4b80c8a219b16eb99db71a341864385",
+      "source_git_blob_sha": "6300eba86fede5eaffd3123ef86dd672a602f5b7",
+      "source_git_mode": "100755",
+      "bytes": 6530
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/ocr_tool.py",
+      "sha256": "fdf87c8fc40495edcfe3c3ba3876a0ddf5cf01e2b7dd0421011af517984f9300",
+      "source_git_blob_sha": "c3073fc48bf3750d40bdfb649cecbd66e372c4c6",
+      "source_git_mode": "100755",
+      "bytes": 8326
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/processor.py",
+      "sha256": "ff6acb981d7577a56b56d4bd3b620b249963bd76e04c243a3ae03d32d2a9c86a",
+      "source_git_blob_sha": "ac663d05ff171d5290a588e9facb5462036064e2",
+      "source_git_mode": "100755",
+      "bytes": 5477
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/prompts.py",
+      "sha256": "416734f77f229bd0e9e8c4f33d66118901dd90e9e8e2cc1a8eb2a37169570eb0",
+      "source_git_blob_sha": "1018f03826c42e53da5fa670605af867c3a911c8",
+      "source_git_mode": "100755",
+      "bytes": 5590
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/prompts/figure.md",
+      "sha256": "1aa124286b4cddd5c170ee8859adb13cb6f869ea59f78ac7a99fe1b92f764ebe",
+      "source_git_blob_sha": "9b3ea8c51f8e49088c091defff5e11b914c9ff71",
+      "source_git_mode": "100755",
+      "bytes": 1010
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/prompts/mixed.md",
+      "sha256": "e00d172be2647c0e0925decc32d79b4b4dc19ed098c7f776ec4593a804089379",
+      "source_git_blob_sha": "a62495eecd50e156eb108f92d035376e5f1d6979",
+      "source_git_mode": "100755",
+      "bytes": 497
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/prompts/table.md",
+      "sha256": "e401bc356b33d2043f6bf1ee061300eae8ac1c87cb738b7f166ea73a691379f5",
+      "source_git_blob_sha": "ba881dc925b0f4db0cda9c45edcda51d1631c76f",
+      "source_git_mode": "100755",
+      "bytes": 660
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/prompts/text.md",
+      "sha256": "3d7416101d9f978488059fc43673cf3153e2a5d65a363d2013741695386fdb7e",
+      "source_git_blob_sha": "dfb8e880ae23a4b998b5b12652f628f4f0f3cc5c",
+      "source_git_mode": "100755",
+      "bytes": 539
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/pyproject.toml",
+      "sha256": "069e5e011d02cae311ca59af1bce0e327946feeb394e8f21c8186a7a68a2355e",
+      "source_git_blob_sha": "92d1d0f1789b079b311234fbc5730b91c9377fa0",
+      "source_git_mode": "100755",
+      "bytes": 1432
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/tests/__init__.py",
+      "sha256": "e514f10ff3b9b08aaf6fd294a644095bba71a9597e92bd6775d8df77fad51ec4",
+      "source_git_blob_sha": "5a3a9eb264cd7845798e0c27e102e2b8ad881b42",
+      "source_git_mode": "100755",
+      "bytes": 72
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/tests/test_analyzer.py",
+      "sha256": "1db6730de11b77938a2e3d05d8c3465b0620cfbef545a83c0b199caaca9dd8fb",
+      "source_git_blob_sha": "1e996e2454330c8317fe8874a4c2be6939f8ed85",
+      "source_git_mode": "100755",
+      "bytes": 4327
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/tests/test_integration.py",
+      "sha256": "e0fe076dbbcced6106df46628f5dedc3e06f8682c4654dea89941cc652297c2d",
+      "source_git_blob_sha": "d62124e9be09b47c494b1750b3e7ad456b1d45c4",
+      "source_git_mode": "100755",
+      "bytes": 3254
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/tests/test_ollama_client.py",
+      "sha256": "4ed4825ca3a4d1a4b54c0d0afc8b83a8188733cebaf73e07e8ddeb2fa92481e6",
+      "source_git_blob_sha": "e42cc38501348bb28e0e64c513f03898159b282d",
+      "source_git_mode": "100755",
+      "bytes": 2376
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/tests/test_stress.py",
+      "sha256": "1aa84fa846915dfee435c2cf75d30182e3832c6f76455d6e06d10f4c7eb42f75",
+      "source_git_blob_sha": "6a36b12834ed557bf2abaad2d5861f703ef3f615",
+      "source_git_mode": "100755",
+      "bytes": 6159
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/utils/__init__.py",
+      "sha256": "3f4a9de550fb29c73bd7ef9195ab7d5cb5129b279ba1e2bd6dd7f8d8e92c184c",
+      "source_git_blob_sha": "2f61be6e9fc8f4162f80b8ad0396aada7dd5df42",
+      "source_git_mode": "100755",
+      "bytes": 439
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/utils/image_utils.py",
+      "sha256": "08f58c5d576fd80050af74b3fb71d4bda3cc8a9448944c1bff1bcb5262dd554b",
+      "source_git_blob_sha": "36b2c6df021c08ab09550c21691722ea15d9c57f",
+      "source_git_mode": "100755",
+      "bytes": 5144
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/utils/ollama_client.py",
+      "sha256": "86caac9bf5f3a51c95da28833404996d1a0fc1aa06df265be485ce35bcef82db",
+      "source_git_blob_sha": "e3c00ca2f808ef5a81ccbeebf8b0e4f5572109d2",
+      "source_git_mode": "100755",
+      "bytes": 5445
+    },
+    {
+      "source_path": "data/pdf-ocr-tool/utils/pdf_utils.py",
+      "sha256": "3718d110c631b5cb86c6dc2f6e816c4ab16f541c39b8e153a7b291fd2363fa28",
+      "source_git_blob_sha": "52b3877df1eabdab7f4ed53eb3999221bb751b91",
+      "source_git_mode": "100755",
+      "bytes": 4532
+    }
+  ]
+}

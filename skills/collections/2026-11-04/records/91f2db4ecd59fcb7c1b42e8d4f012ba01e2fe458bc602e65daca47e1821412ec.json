@@ -1,0 +1,94 @@
+{
+  "id": "akillness/jeo-skills@3f9fea12e63928cc960a068cea741b14d0538c62:.agent-skills/openmontage/SKILL.md",
+  "repository": "akillness/jeo-skills",
+  "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/openmontage/SKILL.md",
+  "source_path": ".agent-skills/openmontage/SKILL.md",
+  "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
+  "retrieved_at": "2026-11-04T22:01:48.767868+00:00",
+  "source_git_blob_sha": "72acf6f35022bca6f834a5684308a77b1395d65a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 52,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "openmontage",
+  "description": "Operate calesthio/OpenMontage, the AGPL-3.0 agent-orchestrated video production repository where a coding agent reads YAML pipelines and Markdown directors, invokes Python tools, checkpoints JSON artifacts, and exposes runs in the Backlot board. Route one request to one mode: assess and bootstrap a checkout; select a live pipeline from `pipeline_defs` and run `provider_menu_summary()` preflight; analyze a reference video; start or resume a checkpointed production with cost and human gates; inspect Backlot/project state; or extend and verify a provider, pipeline, renderer, or contract. Use when the user names OpenMontage or is operating its repository. Triggers on: OpenMontage, calesthio/OpenMontage, AGENT_GUIDE.md, pipeline_defs, provider_menu_summary, decision_log, Backlot, video_compose, Remotion vs HyperFrames, checkpoint_<stage>.json, agentic video production.",
+  "sha256": "565358e8985fe405ce65ad67afcfbdd6962ffabeeab9eb0cc939cec1cdf89874",
+  "candidate_categories": [
+    "decision",
+    "documents",
+    "resume"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": null,
+  "declared_skill_license": "AGPL-3.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/AGPL-3.0.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/openmontage/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/openmontage/SKILL.toon",
+      "sha256": "f17ad0737dc8543bf8e8e1000b2eca0b0f608ac8a23b750e2ccf87c380a9c9b3",
+      "source_git_blob_sha": "8913ac31bd1f5d975b38b195891a21aa6c418a78",
+      "source_git_mode": "100644",
+      "bytes": 4908
+    },
+    {
+      "source_path": ".agent-skills/openmontage/evals/evals.json",
+      "sha256": "1040e33273cdd26258051697dde4aa5e538f8951397d84d5cc4d3bdde67c33a7",
+      "source_git_blob_sha": "cb14fe746210c6bcd2f51a748a4c80e41c793cba",
+      "source_git_mode": "100644",
+      "bytes": 6676
+    },
+    {
+      "source_path": ".agent-skills/openmontage/references/extension-and-verification.md",
+      "sha256": "fd4c44dfe4da29abb82c43233653c2e4a5d7ebbd4cb4044216224a2e9f7ba0f4",
+      "source_git_blob_sha": "a47e9ea23cd8e5cc1ccad88e700295280fb30772",
+      "source_git_mode": "100644",
+      "bytes": 10748
+    },
+    {
+      "source_path": ".agent-skills/openmontage/references/pipeline-routing.md",
+      "sha256": "05077dfda03b46739bfbf0a60104ba97fb0af28507147df372c03c0c6c28db77",
+      "source_git_blob_sha": "9fcedd3c17bcdd89c6ec66fd71b2de281af13068",
+      "source_git_mode": "100644",
+      "bytes": 10025
+    },
+    {
+      "source_path": ".agent-skills/openmontage/references/production-contract.md",
+      "sha256": "b572538530f2a556078820954911a0946b11570276675426882a0bd2253a0b86",
+      "source_git_blob_sha": "e431e8e89226ffb2ca4951d3b25a8e7b7873cd33",
+      "source_git_mode": "100644",
+      "bytes": 10968
+    },
+    {
+      "source_path": ".agent-skills/openmontage/references/upstream-and-setup.md",
+      "sha256": "5647ae81c53bf9dc513e2c9d0ac0e9c04ea6df3c7713c50712d081789d5fa582",
+      "source_git_blob_sha": "aef4d58df574171bb4f6ff400906b31f599a5107",
+      "source_git_mode": "100644",
+      "bytes": 8068
+    },
+    {
+      "source_path": ".agent-skills/openmontage/scripts/openmontage.sh",
+      "sha256": "6dadfd98cf43d6ef071552f631f1d100282f8308bc8fb1c0bbbcfdde40ff8309",
+      "source_git_blob_sha": "95674ee1e2c0812e9068c6a1fb155d15b2acb5af",
+      "source_git_mode": "100644",
+      "bytes": 13537
+    },
+    {
+      "source_path": ".agent-skills/openmontage/scripts/pipeline_inventory.py",
+      "sha256": "3045ac7ab0158e510bc81ab761966f556aef829ece09c7c63d779807a56da9b7",
+      "source_git_blob_sha": "1829caf5f1a945552f41bfa107384cc7222f0cf2",
+      "source_git_mode": "100644",
+      "bytes": 11439
+    }
+  ]
+}

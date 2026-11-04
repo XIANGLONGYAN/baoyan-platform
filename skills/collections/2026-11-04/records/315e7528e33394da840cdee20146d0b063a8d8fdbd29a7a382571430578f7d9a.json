@@ -1,0 +1,89 @@
+{
+  "id": "ZJU-REAL/HugAgentOS@00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c:src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-minutes/SKILL.md",
+  "repository": "ZJU-REAL/HugAgentOS",
+  "source_url": "https://github.com/ZJU-REAL/HugAgentOS/blob/00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c/src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-minutes/SKILL.md",
+  "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-minutes/SKILL.md",
+  "source_commit": "00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c",
+  "retrieved_at": "2026-11-04T20:09:43.267506+00:00",
+  "source_git_blob_sha": "2b2d8ea7873673fbcc080d302518e629917c7628",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 628,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:幻灯片:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lark-minutes",
+  "description": "飞书妙记：妙记相关基本功能。1.查询妙记列表（按关键词/所有者/参与者/时间范围）；2.获取妙记基础信息（标题、封面、时长 等）；3.下载妙记音视频文件；4.获取妙记相关 AI 产物（总结、待办、章节）；5.上传音视频生成妙记，也支持将本地音视频文件转成纪要、逐字稿、文字稿、撰写文字等产物。遇到这类请求时，应优先使用本 skill，而不是尝试 `ffmpeg`、`whisper` 等本地转写命令。飞书妙记 URL 格式: http(s)://<host>/minutes/<minute-token>",
+  "sha256": "564f8fee4b8a36a14c323c16d24f12c469cd7b36a2bd119a264e8ed37f2ced4b",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-shared/SKILL.md",
+    "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-vc/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/HugAgentOS/00cac9a9e87b/src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-minutes/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-upload.md",
+      "sha256": "20cbd4ce992d67b1fe83526165461abeed73c41f490dcb9a94fa4fe5941140ee",
+      "source_git_blob_sha": "f504596d6a7190f8a32a6ed255a65057809d3575",
+      "source_git_mode": "100644",
+      "bytes": 5067
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-minutes/references/lark-minutes-download.md",
+      "sha256": "c3dae9d73080f32f330d5978d7757c02abba38b24680452731aa6923b42ee2fe",
+      "source_git_blob_sha": "fd70bc467fc7a8dae121aecb4eb4e2d6184d5446",
+      "source_git_mode": "100644",
+      "bytes": 5706
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-minutes/references/lark-minutes-search.md",
+      "sha256": "afe1df6f47cad9d254ce2b6a111fe7e7758900b89dacbd410e414311aba510ef",
+      "source_git_blob_sha": "cec6099ee0a2491a31ed016ca7c396e68a21fa28",
+      "source_git_mode": "100644",
+      "bytes": 11345
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-minutes/references/lark-minutes-upload.md",
+      "sha256": "3f7914a791f12e2cf4ae2ae512888d8cf92a08f5b87c4b2806b42f34dc642812",
+      "source_git_blob_sha": "af3c6923c17d59859408a7b89de86931c0f7dd21",
+      "source_git_mode": "100644",
+      "bytes": 4405
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-vc/references/lark-vc-notes.md",
+      "sha256": "5668fac9867c52cee0ebc4b3c24c7d711ad770b3b3ed2fac1c1727a526ae166f",
+      "source_git_blob_sha": "1ada83534c9c3e54fb1ddcc7fc123c071cdbfd36",
+      "source_git_mode": "100644",
+      "bytes": 5950
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-vc/references/lark-vc-recording.md",
+      "sha256": "676951fe9dcd63fb6c81750eac7a599f3fcdf27a227c288812f4f9b77172faa6",
+      "source_git_blob_sha": "b87c0632bbc687c101526da36468f2435dbaf34c",
+      "source_git_mode": "100644",
+      "bytes": 5788
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-vc/references/lark-vc-search.md",
+      "sha256": "21d6d1be03742102cbd3fbe2b47635b9f75cc49b90eb0efa6d2960172245b146",
+      "source_git_blob_sha": "91361134c1df9d8290f843710c50d984d6a09e41",
+      "source_git_mode": "100644",
+      "bytes": 9083
+    }
+  ]
+}

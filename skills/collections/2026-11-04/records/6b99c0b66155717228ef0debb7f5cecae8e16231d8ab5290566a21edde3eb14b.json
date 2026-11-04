@@ -4,21 +4,30 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/antibrow/anti-detect-browser/SKILL.md",
   "source_path": "skills/antibrow/anti-detect-browser/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:32:16.218491+00:00",
+  "retrieved_at": "2026-11-04T20:45:24.974462+00:00",
   "source_git_blob_sha": "d13fc9f3512deead8fb65cd795abb5319db89488",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:16.218491+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "anti-detect-browser",
-  "description": "Drive Chromium from standard Playwright APIs with a real-device fingerprint applied inside the browser kernel, one",
+  "description": "Drive Chromium from standard Playwright APIs with a real-device fingerprint applied inside the browser kernel, one persistent isolated profile per identity, and a per-profile proxy whose exit IP sets timezone and WebRTC - JavaScript/TypeScript (npm 'anti-detect-browser') or Python (PyPI 'antibrow'). Use when sessions must stay logged in across runs and stay separate from each other, when a scraper or agent keeps getting blocked because a headless build's fingerprint is incoherent, when checking ads or pricing from another region, when operating several of your own accounts from one machine, or when testing how your own bot detection scores a real device. Also for 'antibrow', 'anti-detect browser', 'fingerprint browser', 'multi-account browser', 'account association', '防关联', '多账号', 'CreepJS', 'whoer', 'pixelscan', 'residential proxy', 'browser-use', 'crawl4ai', 'Scrapling', 'Playwright stealth'. MCP control is browser-mcp-agent; isolation checklist is multi-account-isolation.",
   "sha256": "9a0dc45d67b5b0ddf3c8599823a8f6ae31de07d7024b59e9f373c9bd4a246aac",
   "candidate_categories": [
     "information",
@@ -30,9 +39,24 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/antibrow/anti-detect-browser/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/antibrow/anti-detect-browser/references/rest-api-and-docker.md",
+      "sha256": "2208ff77aee703dcd63b77d4b0aadfd10098a2ddf29cf7bbdd79b2aa0810d509",
+      "source_git_blob_sha": "b3bb000f5e87b3115f76f5f2df1563ea02f8cac4",
+      "source_git_mode": "100644",
+      "bytes": 2920
+    },
+    {
+      "source_path": "skills/antibrow/anti-detect-browser/skill-report.json",
+      "sha256": "93baab81eb3701f5a0230db9b6a48a52cedd7e9267d147ccc6371b3930ced36b",
+      "source_git_blob_sha": "0105ea2417c65d054d708254202dd8acc789c44b",
+      "source_git_mode": "100644",
+      "bytes": 164140
+    }
+  ]
 }

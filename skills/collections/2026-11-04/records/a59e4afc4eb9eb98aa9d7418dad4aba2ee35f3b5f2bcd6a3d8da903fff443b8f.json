@@ -4,12 +4,23 @@
   "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/deep-research-pro/SKILL.md",
   "source_path": "skills/deep-research-pro/SKILL.md",
   "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
-  "retrieved_at": "2026-11-04T15:46:35.319076+00:00",
+  "retrieved_at": "2026-11-04T21:40:00.703197+00:00",
   "source_git_blob_sha": "5a5085b1abb3384bf350fc8aa3ab2532849e7234",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 2177,
   "discovery_origins": [
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:language:\"self introduction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
     "skillsmp:initial:application_writing:个人陈述",
     "skillsmp:initial:documents:幻灯片",
     "skillsmp:initial:information:推免",
@@ -19,7 +30,8 @@
     "skillsmp:initial:outreach:套磁",
     "skillsmp:initial:planning:申请管理",
     "skillsmp:initial:profile:个人知识库",
-    "skillsmp:initial:resume:学术简历"
+    "skillsmp:initial:resume:学术简历",
+    "skillsmp:pagination-followup:决策分析:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -37,7 +49,18 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:46:35.319076+00:00",
+      "status": "partial",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T19:15:48.341988+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "deep-research-pro",
   "description": "Multi-source deep research agent. Searches the web, synthesizes findings, and delivers cited reports. No API keys required.",
   "sha256": "a780f8bbec4421982c8276c460f95d1ad82a065182409a730ba952b2dca20015",
@@ -51,6 +74,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/deep-research-pro/SKILL.md",
   "resource_files": [
     {
@@ -67,8 +91,5 @@
       "source_git_mode": "100644",
       "bytes": 395
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

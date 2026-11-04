@@ -1,0 +1,37 @@
+{
+  "id": "zjunlp/Skills@0a76d47c37fcb9badc654a872341a2185c45902e:skills/skill-collections/toolathlon/canvas-exam-schedule-compiler/SKILL.md",
+  "repository": "zjunlp/Skills",
+  "source_url": "https://github.com/zjunlp/Skills/blob/0a76d47c37fcb9badc654a872341a2185c45902e/skills/skill-collections/toolathlon/canvas-exam-schedule-compiler/SKILL.md",
+  "source_path": "skills/skill-collections/toolathlon/canvas-exam-schedule-compiler/SKILL.md",
+  "source_commit": "0a76d47c37fcb9badc654a872341a2185c45902e",
+  "retrieved_at": "2026-11-04T21:39:41.206220+00:00",
+  "source_git_blob_sha": "2bf6e2c936de862853dd90dc70f65b5d5d188baf",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8,
+  "discovery_origins": [
+    "github-code-size-partition:\"presentation slides\" filename:SKILL.md size:18432..24575:page7",
+    "github-code-size-partition:\"presentation slides\" filename:SKILL.md size:24576..49151:page4"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "canvas-exam-schedule-compiler",
+  "description": "When the user needs to compile a schedule of upcoming final exams from Canvas LMS, this skill retrieves enrolled courses, scans course announcements for exam information, filters based on date and exam requirements, and populates an Excel spreadsheet with the remaining exams. It handles 1) Fetching user's enrolled courses from Canvas, 2) Retrieving announcements for each course to find exam details, 3) Filtering out courses with no exams, already-ended courses, or exams that have already passed, 4) Processing exam information (dates, times, locations, proctors, exam types), 5) Formatting data into a structured Excel table with proper headers. Key triggers include requests for 'exam schedule', 'final exams', 'Canvas announcements', 'remaining exams', or tasks involving 'exam_schedule.xlsx' files.",
+  "sha256": "9b48c14a400b57765ec86f7ab81c71d168810043dda887786a1f774282022873",
+  "candidate_categories": [
+    "information",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Skills/0a76d47c37fc/skills/skill-collections/toolathlon/canvas-exam-schedule-compiler/SKILL.md",
+  "resource_files": []
+}

@@ -4,21 +4,28 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/playwriter/SKILL.md",
   "source_path": ".agent-skills/playwriter/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:30:57.976106+00:00",
+  "retrieved_at": "2026-11-04T20:44:29.482520+00:00",
   "source_git_blob_sha": "a9aa8153bfc13d211e58bcd2e6bf195f7dc8f472",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:57.976106+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "playwriter",
-  "description": "Reuse a running Chrome session for browser automation via Playwriter CLI + MCP. Use when the task",
+  "description": "Reuse a running Chrome session for browser automation via Playwriter CLI + MCP. Use when the task depends on the browser the user already has open — existing logins, cookies, extensions, passkey-friendly flows, or live-tab continuity. Route repeatable fresh-browser or CI-style checks to `browser-harness` instead.",
   "sha256": "f1a20b871209e0622b204d767259e2a591f37f9952334f6017250e1c9e6f3bdb",
   "candidate_categories": [
     "information"
@@ -29,9 +36,45 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/playwriter/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/playwriter/SKILL.toon",
+      "sha256": "da86f72557d5b8143a5f4d7a3fa7f5c9608bba1e467ef887c789acf24794f760",
+      "source_git_blob_sha": "56c3e09af74446ff3d8854f974b9530e3884651f",
+      "source_git_mode": "100644",
+      "bytes": 2588
+    },
+    {
+      "source_path": ".agent-skills/playwriter/evals/evals.json",
+      "sha256": "c08528c8a92016c3c8c9f21442fbdfedbff329e6b18ccb65e5bdd045eeb269e3",
+      "source_git_blob_sha": "ad609c813b20e58221f814415f05c7582eb1db7b",
+      "source_git_mode": "100644",
+      "bytes": 1792
+    },
+    {
+      "source_path": ".agent-skills/playwriter/references/mcp-integration.md",
+      "sha256": "ed51a2bc5b54831a544b280b3ddf91c969d14f2f2d06b2ec9ecd191740084a49",
+      "source_git_blob_sha": "47a434c35d93e80ebef6bbcd042ed7d834b96c87",
+      "source_git_mode": "100644",
+      "bytes": 953
+    },
+    {
+      "source_path": ".agent-skills/playwriter/references/modes-and-routing.md",
+      "sha256": "f5dfa67ad9d6c99868bfa275a830d69be97f466dc46e92e9307fbe8b1173f6a3",
+      "source_git_blob_sha": "dee43c11a59c6d8664a4af90083d8f0a028b86b5",
+      "source_git_mode": "100644",
+      "bytes": 1115
+    },
+    {
+      "source_path": ".agent-skills/playwriter/references/session-workflow.md",
+      "sha256": "f4d923577a08385264068fe9c57a494c27109101ab5117c1731a874b1f45a45b",
+      "source_git_blob_sha": "d92538c6e7721eeed8f4310d991d37d2cb177e8b",
+      "source_git_mode": "100644",
+      "bytes": 963
+    }
+  ]
 }

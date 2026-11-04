@@ -4,20 +4,27 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/etetoolkit/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/etetoolkit/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:32:35.003744+00:00",
+  "retrieved_at": "2026-11-04T20:45:19.224736+00:00",
   "source_git_blob_sha": "110524de5c793ad313a425565e2207eba8b339b6",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:35.003744+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "etetoolkit",
-  "description": "Phylogenetic tree toolkit (ETE). Tree manipulation (Newick/NHX), evolutionary event detection, orthology/paralogy, NCBI taxonomy, visualization",
+  "description": "Phylogenetic tree toolkit (ETE). Tree manipulation (Newick/NHX), evolutionary event detection, orthology/paralogy, NCBI taxonomy, visualization (PDF/SVG), for phylogenomics.",
   "sha256": "7127a05d815396ed5a841135cf1e74935617042e23cb1d6a5ca6d85d7aef2f5a",
   "candidate_categories": [
     "documents"
@@ -25,13 +32,48 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "GPL-3.0",
   "source_license_path": null,
   "declared_skill_license": "GPL-3.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "GPL-3.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/GPL-3.0.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/etetoolkit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/etetoolkit/references/api_reference.md",
+      "sha256": "b6da773e389cc5bae20e6a457bec9b4120525f113d2f26a99363a48bde5c022e",
+      "source_git_blob_sha": "73c8fdfa48e584b66c99503236961341b95887e1",
+      "source_git_mode": "100644",
+      "bytes": 12736
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/etetoolkit/references/visualization.md",
+      "sha256": "4bfa90027d4242e674f685043f25f8c31fd7f5b58a842ba1a4885769846e2f2d",
+      "source_git_blob_sha": "84825e9effecf80bb27ebb708af5a487c9a7e586",
+      "source_git_mode": "100644",
+      "bytes": 19529
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/etetoolkit/references/workflows.md",
+      "sha256": "8b1a9bf40e4e10e4e846875593f096ace37bfd4d05cf0e56f4be13b05519fbf1",
+      "source_git_blob_sha": "43b4938d19ce60529b6b7f8b894897e6b8b36d3f",
+      "source_git_mode": "100644",
+      "bytes": 18933
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/etetoolkit/scripts/quick_visualize.py",
+      "sha256": "21b0854c158ede179ee7c249e6a64bc9fab1b6b2c5adbce86c61629a57b893fb",
+      "source_git_blob_sha": "757baa7ab2cd90bdddfa319424ac8b1c3a586699",
+      "source_git_mode": "100644",
+      "bytes": 7156
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/etetoolkit/scripts/tree_operations.py",
+      "sha256": "65e07a1770b497a3ad6a9b5afe43232dae8be47079e2c84ccaa91f31ec1967a1",
+      "source_git_blob_sha": "6c53da3ef7ff534d72554f15862dcecf3498d13e",
+      "source_git_mode": "100644",
+      "bytes": 8235
+    }
+  ]
 }

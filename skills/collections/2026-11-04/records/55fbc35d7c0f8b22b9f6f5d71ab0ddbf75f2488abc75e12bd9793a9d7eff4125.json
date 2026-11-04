@@ -4,21 +4,28 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/scientific-agent-skills/SKILL.md",
   "source_path": ".agent-skills/scientific-agent-skills/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:30:48.869731+00:00",
+  "retrieved_at": "2026-11-04T21:58:30.311091+00:00",
   "source_git_blob_sha": "36663902826401afef547713a72ceeecc5def324",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:48.869731+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "scientific-agent-skills",
-  "description": "Audit, inventory, route, selectively install, and safely refresh the K-Dense-AI/scientific-agent-skills collection for scientific packages, databases",
+  "description": "Audit, inventory, route, selectively install, and safely refresh the K-Dense-AI/scientific-agent-skills collection for scientific packages, databases, lab integrations, research methods, and publication workflows. Use when the user names Scientific Agent Skills, K-Dense scientific skills, or that repository; needs the correct upstream sub-skill; wants a pinned subset installed or refreshed; or needs provenance, license, collision, and security review before adoption. Inspect the real skill tree and each selected license. Never wholesale-vendor the pack, and do not copy or adapt its proprietary Anthropic-derived docx, pdf, pptx, or xlsx folders. Require separate approval before dependency installation, credential use, paid APIs, cloud jobs, lab hardware, clinical outputs, or publication. Route ordinary paper pipelines to `academic-research`, general web research to `deep-research`, figures to `paperbanana`, and scientific LLM evaluation to `scientific-llm-benchmarks`.",
   "sha256": "cbb31ae712b8bddc70d64569e7120681af1499c3b64a32cd7f0b8a4b41df4b72",
   "candidate_categories": [
     "information",
@@ -33,9 +40,52 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/scientific-agent-skills/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/scientific-agent-skills/SKILL.toon",
+      "sha256": "18f44ecaba8c385b0e2e56cb47ba8685199d4fc047afe4d872471cef6c6b5eca",
+      "source_git_blob_sha": "f3b4d115daa58539e099c90ac688d0ba7c36a2a5",
+      "source_git_mode": "100644",
+      "bytes": 4648
+    },
+    {
+      "source_path": ".agent-skills/scientific-agent-skills/evals/evals.json",
+      "sha256": "71bdc08d91c1a209b78c57abf3746c351b3241abf3caa6c91b8203046df02e2f",
+      "source_git_blob_sha": "342c78058c661cd4f9d4a51e18e5b6d7f91fceb5",
+      "source_git_mode": "100644",
+      "bytes": 6884
+    },
+    {
+      "source_path": ".agent-skills/scientific-agent-skills/references/catalog-and-routing.md",
+      "sha256": "eac4e80d8d0f1c9d5bbc8e2ed30c975774bd60c74202d18e7b19dd4d106f84b3",
+      "source_git_blob_sha": "e8422b553ee32035c91d804e6d908c2ac4b75ce2",
+      "source_git_mode": "100644",
+      "bytes": 9589
+    },
+    {
+      "source_path": ".agent-skills/scientific-agent-skills/references/install-and-lifecycle.md",
+      "sha256": "af3592b44c8c1bc33ea809edd98a1a442c5dbe6ebf5c108e41a29dd8022870de",
+      "source_git_blob_sha": "88d89b17831aec6cb48b1a5115f391f525d337ed",
+      "source_git_mode": "100644",
+      "bytes": 6309
+    },
+    {
+      "source_path": ".agent-skills/scientific-agent-skills/references/source-audit-and-risk.md",
+      "sha256": "9d22ce6b8af91e2a442b3fddfb3f7dde98748ece1d1a08bf48ce30210e0a1712",
+      "source_git_blob_sha": "a3b33559a4c7ebdb8c6c9354e025c82f25e81472",
+      "source_git_mode": "100644",
+      "bytes": 6814
+    },
+    {
+      "source_path": ".agent-skills/scientific-agent-skills/scripts/audit-pack.py",
+      "sha256": "a5e4c949675716670bb084c202a36531534badd278d7ac894544fc242eff9fa8",
+      "source_git_blob_sha": "6edd6b7096a2d775f3dbf36a17543bb404ed7ccf",
+      "source_git_mode": "100755",
+      "bytes": 17157
+    }
+  ]
 }

@@ -1,0 +1,106 @@
+{
+  "id": "activepieces/activepieces@7272b4953a87f973065069599d9b9f2ea1c12785:.agents/skills/agent-browser/SKILL.md",
+  "repository": "activepieces/activepieces",
+  "source_url": "https://github.com/activepieces/activepieces/blob/7272b4953a87f973065069599d9b9f2ea1c12785/.agents/skills/agent-browser/SKILL.md",
+  "source_path": ".agents/skills/agent-browser/SKILL.md",
+  "source_commit": "7272b4953a87f973065069599d9b9f2ea1c12785",
+  "retrieved_at": "2026-11-04T20:31:46.403007+00:00",
+  "source_git_blob_sha": "8cd7b7a79b87c91cb273ded42c554595a57c4a2a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 25371,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:advisor selection:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agent-browser",
+  "description": "Browser automation CLI for AI agents. Use when the user needs to interact with websites, including navigating pages, filling forms, clicking buttons, taking screenshots, extracting data, testing web apps, or automating any browser task. Triggers include requests to \"open a website\", \"fill out a form\", \"click a button\", \"take a screenshot\", \"scrape data from a page\", \"test this web app\", \"login to a site\", \"automate browser actions\", or any task requiring programmatic web interaction.",
+  "sha256": "121af550498a7a3020d997a735ff2d8583fc4f5417cc92d11254d01c79148602",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/activepieces/activepieces/7272b4953a87/.agents/skills/agent-browser/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/agent-browser/references/authentication.md",
+      "sha256": "cd56ddc957da3705a2dd2b6956c36a41d0366543f645d2ef1b309dcdee5cdd0e",
+      "source_git_blob_sha": "12ef5e41be6fbe8c1cb44c14aa4bbdb2350a586a",
+      "source_git_mode": "100644",
+      "bytes": 5023
+    },
+    {
+      "source_path": ".agents/skills/agent-browser/references/commands.md",
+      "sha256": "cc6cc1780bb8632b3f7694ba454d895059235459469f0401fa251c20d4bbfd87",
+      "source_git_blob_sha": "e77196cdd39549a1134c2cfca69c543ea8aaca93",
+      "source_git_mode": "100644",
+      "bytes": 9825
+    },
+    {
+      "source_path": ".agents/skills/agent-browser/references/profiling.md",
+      "sha256": "15f1e6c7994d7471a274dc1476992d0ec178acd91f8b626e0d6f24a4dbef738f",
+      "source_git_blob_sha": "bd47eaa0ce3061e8a8991224b71a30fe6d06bebf",
+      "source_git_mode": "100644",
+      "bytes": 3405
+    },
+    {
+      "source_path": ".agents/skills/agent-browser/references/proxy-support.md",
+      "sha256": "4c44ba60d9397523109fdbdf1d972739691856c5bf6bf1587fc58793c71b4671",
+      "source_git_blob_sha": "e86a8fe33ebd10d454488c25b7fc9c4bb534fae0",
+      "source_git_mode": "100644",
+      "bytes": 4971
+    },
+    {
+      "source_path": ".agents/skills/agent-browser/references/session-management.md",
+      "sha256": "2ce531bf105aaf827a907a4e255e00321eef5994ca0e21e41c28489c0a8efebb",
+      "source_git_blob_sha": "bb5312dbdb4cd7b4094f4c0bcb974e14fa889062",
+      "source_git_mode": "100644",
+      "bytes": 4337
+    },
+    {
+      "source_path": ".agents/skills/agent-browser/references/snapshot-refs.md",
+      "sha256": "edfb3fd87f9cd631778b8323096485e4447e2ae85beed92299e5ba25b683f8c3",
+      "source_git_blob_sha": "c5868d51cf9b90467b933834574f7112d40d75bc",
+      "source_git_mode": "100644",
+      "bytes": 4305
+    },
+    {
+      "source_path": ".agents/skills/agent-browser/references/video-recording.md",
+      "sha256": "c2c12bd8c44e5d36fbb94cfc376180d47507d3c26a7ee8876b892fc700dcf332",
+      "source_git_blob_sha": "e6a9fb4e2fa9bb090a12ef493261559b4b67641a",
+      "source_git_mode": "100644",
+      "bytes": 3569
+    },
+    {
+      "source_path": ".agents/skills/agent-browser/templates/authenticated-session.sh",
+      "sha256": "1fa9926c36dbe71191120ce067e5e3babe732cd1cc605020f3bd04dc430aa58c",
+      "source_git_blob_sha": "b66c9289c90adeaac1ba8df419d691a226f536ad",
+      "source_git_mode": "100755",
+      "bytes": 3678
+    },
+    {
+      "source_path": ".agents/skills/agent-browser/templates/capture-workflow.sh",
+      "sha256": "bf3f3a2f8413773891d9fa400d2a2fddf6d73ffc7a9b2fa00f797f944171c3d5",
+      "source_git_blob_sha": "3bc93ad0c1d19797a2d759df1db49ddeb581680f",
+      "source_git_mode": "100755",
+      "bytes": 1832
+    },
+    {
+      "source_path": ".agents/skills/agent-browser/templates/form-automation.sh",
+      "sha256": "b86836986d339f736b15ca78cf3d566e845a6293ae25a5b00aa520b837572650",
+      "source_git_blob_sha": "6784fcd3a596ef5ed4f3dfdd7b5d061195a2e797",
+      "source_git_mode": "100755",
+      "bytes": 1838
+    }
+  ]
+}

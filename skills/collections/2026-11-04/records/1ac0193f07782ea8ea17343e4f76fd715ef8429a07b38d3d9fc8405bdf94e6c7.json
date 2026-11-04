@@ -4,22 +4,29 @@
   "source_url": "https://github.com/Agents365-ai/365-skills/blob/0a1679d1c9188656b104eddea9ae8d677920f13c/plugins/semanticscholar/skills/semanticscholar-skill/SKILL.md",
   "source_path": "plugins/semanticscholar/skills/semanticscholar-skill/SKILL.md",
   "source_commit": "0a1679d1c9188656b104eddea9ae8d677920f13c",
-  "retrieved_at": "2026-11-04T15:34:43.049722+00:00",
+  "retrieved_at": "2026-11-04T22:01:54.550104+00:00",
   "source_git_blob_sha": "adfbadb65e78b43199231af6ed3217983f88a310",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 100,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:application_writing:research proposal",
     "skills.sh:initial:language:translation",
     "skills.sh:initial:research:文献综述"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:34:43.049722+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "semanticscholar-skill",
-  "description": "Use when searching academic papers, looking up citations, finding authors, or getting paper recommendations using the",
+  "description": "Use when searching academic papers, looking up citations, finding authors, or getting paper recommendations using the Semantic Scholar API. Triggers on queries about research papers, academic search, citation analysis, or literature discovery.",
   "sha256": "aad368d6e65152d82f8ede0206415d54e679c29552aaadd7ac272410acdfc6ac",
   "candidate_categories": [
     "information",
@@ -32,9 +39,17 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/Agents365-ai/365-skills/0a1679d1c918/plugins/semanticscholar/skills/semanticscholar-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/semanticscholar/skills/semanticscholar-skill/s2.py",
+      "sha256": "f58bfcf194894cc53dd215545de27b1e3a7f0b3893c413dbf2d43d259fd40812",
+      "source_git_blob_sha": "78a5fdee4255c0be10e250b59803feea812fbc4a",
+      "source_git_mode": "100755",
+      "bytes": 22005
+    }
+  ]
 }

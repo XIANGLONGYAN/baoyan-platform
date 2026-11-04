@@ -4,19 +4,27 @@
   "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/931184f93d78d90841bc66971fde8cc00539e027/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/internal-narrative/SKILL.md",
   "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/internal-narrative/SKILL.md",
   "source_commit": "931184f93d78d90841bc66971fde8cc00539e027",
-  "retrieved_at": "2026-11-04T16:32:48.214623+00:00",
+  "retrieved_at": "2026-11-04T21:59:39.557400+00:00",
   "source_git_blob_sha": "4ef4b25aff80b930ad2ce49da162afa647b4e154",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 33,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:resume:简历优化"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:32:48.214623+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "internal-narrative",
-  "description": "Build and maintain one coherent company story across all audiences — employees, investors, customers, candidates, and partners",
+  "description": "Build and maintain one coherent company story across all audiences — employees, investors, customers, candidates, and partners. Detects narrative contradictions and ensures the same truth is framed for each audience's needs. Use when preparing investor updates, all-hands presentations, board communications, recruiting narratives, crisis communications, or when user mentions company narrative, messaging consistency, storytelling, all-hands, investor update, or crisis communication.",
   "sha256": "1c3558eddccc7547fea27a6f25875c9861e32d5899db5f027b71d3c2036d922e",
   "candidate_categories": [
     "documents"
@@ -27,9 +35,24 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/dvcrn/openclaw-skills-marketplace/931184f93d78/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/internal-narrative/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/internal-narrative/references/narrative-frameworks.md",
+      "sha256": "5758069d14bcbf44f80b73df3fe3d0af95f733a5a6ea2af81467d841729ed637",
+      "source_git_blob_sha": "36babb3d9b3c6c5c466da0008f7dd9f5433e49f5",
+      "source_git_mode": "100644",
+      "bytes": 10442
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/internal-narrative/templates/all-hands-template.md",
+      "sha256": "36a2b1a208f36a38403b2e18a86b792dfa169fdbd4d8b455c171d9f0060989cb",
+      "source_git_blob_sha": "c7579d59d9166cc57c662b21b7e7757fdbd44040",
+      "source_git_mode": "100644",
+      "bytes": 3778
+    }
+  ]
 }

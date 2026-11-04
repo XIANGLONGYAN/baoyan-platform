@@ -4,22 +4,29 @@
   "source_url": "https://github.com/jwynia/agent-skills/blob/e02ec7e226a6e4f8419fd3b88a1d8e472d421b32/skills/creative/fiction/application/sensitivity-check/SKILL.md",
   "source_path": "skills/creative/fiction/application/sensitivity-check/SKILL.md",
   "source_commit": "e02ec7e226a6e4f8419fd3b88a1d8e472d421b32",
-  "retrieved_at": "2026-11-04T16:18:52.773680+00:00",
+  "retrieved_at": "2026-11-04T20:44:22.004233+00:00",
   "source_git_blob_sha": "d430dc1d383538c38b5899a828b06798f73cce07",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 180,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
     "skills.sh:initial:information:web research",
     "skills.sh:initial:language:translation"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:18:52.773680+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "sensitivity-check",
-  "description": "Evaluate representation and flag potential harm concerns. Use when writing characters from marginalized groups, depicting sensitive",
+  "description": "Evaluate representation and flag potential harm concerns. Use when writing characters from marginalized groups, depicting sensitive subject matter, or wanting to check for stereotypes and harmful tropes.",
   "sha256": "4edcda4b8b1b9529ebe6930f8497f1c980026306aef1052ef899cb4d9eeb0ef9",
   "candidate_categories": [
     "application_writing",
@@ -31,9 +38,24 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/jwynia/agent-skills/e02ec7e226a6/skills/creative/fiction/application/sensitivity-check/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/creative/fiction/application/sensitivity-check/scripts/representation-map.ts",
+      "sha256": "c56c907f243e41f1a8f06d57dac07183e0c0c25da6e7d68e6e1259eefc3ef27f",
+      "source_git_blob_sha": "7c0e5ed717c02e0a125ad356bc8094a1d687c5dc",
+      "source_git_mode": "100644",
+      "bytes": 13514
+    },
+    {
+      "source_path": "skills/creative/fiction/application/sensitivity-check/scripts/sensitivity-audit.ts",
+      "sha256": "b5f98728e7b55d4e263530bcd58cea74eb680f04b2418afc73933fca1a06fba3",
+      "source_git_blob_sha": "6fe90da961df73c0b45694fc8c7d449cfe05d0d0",
+      "source_git_mode": "100644",
+      "bytes": 9819
+    }
+  ]
 }

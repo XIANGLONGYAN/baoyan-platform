@@ -4,19 +4,108 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/SKILL.md",
   "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:56:35.797708+00:00",
+  "retrieved_at": "2026-11-04T20:46:55.313592+00:00",
   "source_git_blob_sha": "ddbc3120c2ef740e0d25c7bb9a07ba8734e85f5f",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/list-segment-builder/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:56:35.797708+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "reactivation-specialist",
-  "description": "Use when the user asks to \"build a win-back campaign\", \"re-engage lapsed subscribers\", \"run a re-permission",
+  "description": "Use when the user asks to \"build a win-back campaign\", \"re-engage lapsed subscribers\", \"run a re-permission / re-consent sweep\", or \"sunset my dead list\"; produces a closed-loop reactivation program — a lapsed-cohort definition, a staged offer ladder, a re-consent (re-permission) capture step, and a sunset-confirm / suppression rule. Owns none of the SEND-N sub-item notes: engagement-decay / sunset is email-sequence-designer''s and preference-center / frequency options is preference-frequency-manager''s — this skill references those notes, it does not re-emit them. Not for the general lifecycle flows (welcome/cart/post-purchase) — use email-sequence-designer; not for the preference-center / opt-down ladder — use preference-frequency-manager; not for the consent record itself — use consent-registry; not for computing EQS or the N1 veto — use email-quality-auditor. 流失召回/重新授权/沉默用户清理",
   "sha256": "e1a6675cfbb616809ba544f10aa479d6acdec21a270c91d46b3e7a90fc0df084",
   "candidate_categories": [
     "profile",
@@ -32,9 +121,94 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/description_ar.txt",
+      "sha256": "e6abe7976a9af9de4c50af2b8ab1ac6e30dbd1b06eb4e5815f21eca102e8ae27",
+      "source_git_blob_sha": "a877cfd0db1c330f21162295923342d759b65df2",
+      "source_git_mode": "100644",
+      "bytes": 1538
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/description_cn.txt",
+      "sha256": "46be01d47e8a94d49743514d012a2d0e8159a2214121a0b905eeaa22f92ac270",
+      "source_git_blob_sha": "e992058676c5d9f5c3247dacc117be2c8465fbb0",
+      "source_git_mode": "100644",
+      "bytes": 886
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/description_de.txt",
+      "sha256": "099b2023d8ea77001f861837d63b5bbedb9b7be3ceedcef6d13c4db821ea243f",
+      "source_git_blob_sha": "10138eb8c4de8d6ce1a4f56f416eb1257044becb",
+      "source_git_mode": "100644",
+      "bytes": 1219
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/description_en.txt",
+      "sha256": "dfa3f6265a0ec425ea6a921d0a30da732bbdf1f3e6bc7751524e29379bdade19",
+      "source_git_blob_sha": "59df3bc297eada21e25ddc97c3406353f70086d7",
+      "source_git_mode": "100644",
+      "bytes": 931
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/description_es.txt",
+      "sha256": "9ffc884ba9b01b987d97a4cee22d7cce09c1097cea10b516fb24066f05504726",
+      "source_git_blob_sha": "1101cd7704c3a03bdf7272bb6fbd0f1be79862c0",
+      "source_git_mode": "100644",
+      "bytes": 1224
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/description_fr.txt",
+      "sha256": "58b453ed313dc2d93b62c580d8b3b866b429c7e05e350aa67d1a2be9df0504c7",
+      "source_git_blob_sha": "9e6ee680fefe7684e35c51b10925451dd2b715e7",
+      "source_git_mode": "100644",
+      "bytes": 1309
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/description_it.txt",
+      "sha256": "c9a226617bd495ce614599ad5b676f08dfb5a1a6ee3d630d768f6a8575c70a81",
+      "source_git_blob_sha": "318063e04613f28959f7857b7c06a1905b61adf4",
+      "source_git_mode": "100644",
+      "bytes": 1164
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/description_ja.txt",
+      "sha256": "86c3a286642d47e49d2c0cdda19a97286ef649e810b494550d89242a31a82bd4",
+      "source_git_blob_sha": "ac8ea82160e18c16ba8918e14e883a5488d0e585",
+      "source_git_mode": "100644",
+      "bytes": 1330
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/description_ko.txt",
+      "sha256": "48b4234dd93a488492e3f5e7db11dea4f68e5bca2d7eed34f5f5ca7595a6ed2b",
+      "source_git_blob_sha": "eef1cde35b3b64b56908a769ad808af38508d1ee",
+      "source_git_mode": "100644",
+      "bytes": 1121
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/description_ru.txt",
+      "sha256": "e7e40b31698f55c5b03e37c7c00f63e11e27083ee4bf77d75d259d28040ec60a",
+      "source_git_blob_sha": "23c250f16881e1b7eec8e1ea4d84d56a11b07849",
+      "source_git_mode": "100644",
+      "bytes": 1938
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/description_tw.txt",
+      "sha256": "02ddcf709935d00c75038dcf48d507913c7526964df7a26f31fac72dd9724c89",
+      "source_git_blob_sha": "5f2fd41cdbd8e999ec9842836cd68e58cf73fbef",
+      "source_git_mode": "100644",
+      "bytes": 886
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/reactivation-specialist/stats.json",
+      "sha256": "d4e0325406ebf23c71a8147697404b801632e9c0d1828021d3725924fdcbebe7",
+      "source_git_blob_sha": "51ca15f0e0cccd0ffd494239566a457b834d80e7",
+      "source_git_mode": "100644",
+      "bytes": 70
+    }
+  ]
 }

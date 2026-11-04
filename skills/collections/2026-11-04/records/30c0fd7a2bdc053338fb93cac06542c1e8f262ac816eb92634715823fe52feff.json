@@ -1,0 +1,54 @@
+{
+  "id": "coco-research/coco@c1fa681d15f81300770e975e1512f521de6a26d8:systems/reverse-skill/skills/firmware-pentest/SKILL.md",
+  "repository": "coco-research/coco",
+  "source_url": "https://github.com/coco-research/coco/blob/c1fa681d15f81300770e975e1512f521de6a26d8/systems/reverse-skill/skills/firmware-pentest/SKILL.md",
+  "source_path": "systems/reverse-skill/skills/firmware-pentest/SKILL.md",
+  "source_commit": "c1fa681d15f81300770e975e1512f521de6a26d8",
+  "retrieved_at": "2026-11-04T20:37:24.602291+00:00",
+  "source_git_blob_sha": "50485312233990d33807647f51ad05bb4a2dc5c1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 797,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:模拟面试:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "firmware-pentest",
+  "description": "固件 / IoT 渗透链。从拿到一坨 .bin / .img 开始，闭环走完逆向 → 提取 → 模拟 → 利用。 方法论遵循 OWASP FSTM 九阶段；工具链以 binwalk v3、unblob、EMBA、Firmadyne、AFL++ 为主。 适用场景：路由器/摄像头/智能家居固件审计、固件升级包逆向、IoT CVE 复现、嵌入式 0day 挖掘。 触发关键词：固件、firmware、IoT、binwalk、unblob、UART、JTAG、squashfs、UBI、JFFS2、Firmadyne、QEMU 全系统仿真、EMBA、固件渗透、路由器固件、嵌入式漏洞利用、bootloader、NVRAM、FAT、firmware analysis toolkit。",
+  "sha256": "3ab58cd9a77ef8cf83c05fd70963e3589cc2133db8fbaacacad1d8cafb1de16d",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "systems/reverse-skill/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/coco-research/coco/c1fa681d15f8/systems/reverse-skill/skills/firmware-pentest/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "systems/reverse-skill/skills/firmware-pentest/references/emba-automated-analysis.md",
+      "sha256": "fa4a933cb9920b259d4399cd9aa3dac569ca8b818291c179e5854803f0cc08f9",
+      "source_git_blob_sha": "c12f6cb877749b457eff58b9e4aa388a1764e5a7",
+      "source_git_mode": "100644",
+      "bytes": 6483
+    },
+    {
+      "source_path": "systems/reverse-skill/skills/firmware-pentest/references/emulation-and-fuzz.md",
+      "sha256": "e5760bb6c7b48fb561226163f6642c528afed3ba79ee62f412e3482bff4447c3",
+      "source_git_blob_sha": "0e0503bb70768fbb477dd35d165fd3c10d375c23",
+      "source_git_mode": "100644",
+      "bytes": 8770
+    },
+    {
+      "source_path": "systems/reverse-skill/skills/firmware-pentest/references/extraction-methodology.md",
+      "sha256": "218610a581207c91d49b4cfb8280ae0b4fb8c1e33fa945b87f9c679e0daac61b",
+      "source_git_blob_sha": "e5d0d058529fdd776b86342bef28b4721596a247",
+      "source_git_mode": "100644",
+      "bytes": 6933
+    }
+  ]
+}

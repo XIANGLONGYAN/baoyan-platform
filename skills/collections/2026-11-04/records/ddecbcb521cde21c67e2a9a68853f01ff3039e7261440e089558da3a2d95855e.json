@@ -4,10 +4,10 @@
   "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/OpenAI/dots/skills/shopping/SKILL.md",
   "source_path": "OpenAI/dots/skills/shopping/SKILL.md",
   "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
-  "retrieved_at": "2026-11-04T15:35:12.623242+00:00",
+  "retrieved_at": "2026-11-04T20:10:28.373371+00:00",
   "source_git_blob_sha": "845474afe8e44a983ed1324367d9e6e3f0f8d6df",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 70752,
   "discovery_origins": [
     "skillsmp:initial:decision:offer comparison",
@@ -16,7 +16,9 @@
     "skillsmp:initial:interview:mock interview",
     "skillsmp:initial:profile:resume extraction",
     "skillsmp:initial:research:literature review",
-    "skillsmp:initial:resume:academic cv"
+    "skillsmp:initial:resume:academic cv",
+    "skillsmp:pagination-followup:research proposal:page2",
+    "skillsmp:pagination-followup:website monitor:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -46,7 +48,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:35:12.623242+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "shopping",
   "description": "Research products, compare offers, or place an authorized order using the user's needs, fit, budget, and deadline. Use for purchases and gifts.",
   "sha256": "d6af5413f07a5896ee2ddf736bff2caa11625b39b5a2709f0af301fe69f64da3",
@@ -61,9 +69,7 @@
   "license": "CC0-1.0",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/asgeirtj/system_prompts_leaks/79447393f497/OpenAI/dots/skills/shopping/SKILL.md",
-  "resource_files": [],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "resource_files": []
 }

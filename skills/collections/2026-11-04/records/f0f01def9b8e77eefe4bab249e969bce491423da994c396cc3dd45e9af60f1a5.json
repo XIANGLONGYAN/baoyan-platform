@@ -1,0 +1,58 @@
+{
+  "id": "browser-act/skills@593316aa0f8ccd88bdf745c92b24a50641701973:solutions/ecommerce/goofish-search-list/SKILL.md",
+  "repository": "browser-act/skills",
+  "source_url": "https://github.com/browser-act/skills/blob/593316aa0f8ccd88bdf745c92b24a50641701973/solutions/ecommerce/goofish-search-list/SKILL.md",
+  "source_path": "solutions/ecommerce/goofish-search-list/SKILL.md",
+  "source_commit": "593316aa0f8ccd88bdf745c92b24a50641701973",
+  "retrieved_at": "2026-11-04T20:29:58.904267+00:00",
+  "source_git_blob_sha": "26d000ed729ff924361551025d697a39cd174b3f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 6318,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "goofish-search-list",
+  "description": "Scrapes second-hand item search results from Goofish (闲鱼/xianyu, goofish.com) — China's largest second-hand marketplace. Input: keyword, optional sort/filter params. Output: list of items with id, title, price, image, location, want-count per page (30 items/page). Use when user mentions goofish, 闲鱼, xianyu, 二手交易, second-hand marketplace China, 二手商品搜索, search used goods, scrape goofish listings, xianyu search results, collect second-hand prices, monitor used item prices, 闲鱼关键词搜索, 闲鱼数据采集, 批量抓取闲鱼, goofish scraper, goofish data, xianyu data extraction, 二手商品价格监控, used iPhone prices, 二手手机价格. Also applies to: price research on Chinese second-hand market, competitor product monitoring via used goods listings, inventory analysis.",
+  "sha256": "c0b1cd44d7f82bade14aa44cf003890150a869aec010702142c93c2bfac51c7c",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/browser-act/skills/593316aa0f8c/solutions/ecommerce/goofish-search-list/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "solutions/ecommerce/goofish-search-list/scripts/apply-search-filters.py",
+      "sha256": "25e2bdd7ce15fd6c1f3545c08667673c6614fa15add693e8438b6b9275fed50c",
+      "source_git_blob_sha": "7b8d293dfec402d1b5b89b737f05e235ef4fd5d5",
+      "source_git_mode": "100644",
+      "bytes": 4798
+    },
+    {
+      "source_path": "solutions/ecommerce/goofish-search-list/scripts/extract-search-items.py",
+      "sha256": "115688e05366fe03d295b94828e5cecc432040a45b91c5263323cf4feae34210",
+      "source_git_blob_sha": "5f052fb10de959957b0abd6edcde1f7fb7903d5d",
+      "source_git_mode": "100644",
+      "bytes": 2339
+    },
+    {
+      "source_path": "solutions/ecommerce/goofish-search-list/scripts/goto-page.py",
+      "sha256": "952b2e4c8e55a78f94695dac63a21646eafc82769037c5b6bf4bfa883814022e",
+      "source_git_blob_sha": "59ba7b92707e324fa0152f79e20e08c017478926",
+      "source_git_mode": "100644",
+      "bytes": 1233
+    }
+  ]
+}

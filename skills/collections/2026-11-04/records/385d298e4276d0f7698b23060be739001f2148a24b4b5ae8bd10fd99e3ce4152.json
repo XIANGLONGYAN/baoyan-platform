@@ -1,0 +1,247 @@
+{
+  "id": "zenstory-ai/drama-skills@c8f90a79032da8dd3deeec2da3abd2b063939fe5:skills/short-drama/SKILL.md",
+  "repository": "zenstory-ai/drama-skills",
+  "source_url": "https://github.com/zenstory-ai/drama-skills/blob/c8f90a79032da8dd3deeec2da3abd2b063939fe5/skills/short-drama/SKILL.md",
+  "source_path": "skills/short-drama/SKILL.md",
+  "source_commit": "c8f90a79032da8dd3deeec2da3abd2b063939fe5",
+  "retrieved_at": "2026-11-04T21:39:13.564674+00:00",
+  "source_git_blob_sha": "571e5190e63dcf8b2a8d63e1377d5baf129c6bb9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3770,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:决策分析:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "short-drama",
+  "description": "基于文件系统初始化和继续短剧或漫剧项目，提供 creator-first 五文档路由、本地 Dashboard、制作形态与 Look Development 决策。用户提出“创建/继续短剧项目”“看进度/下一步”“做 Look Development”“打开 dashboard/短剧创作台”“导出制作资料”，或任务跨多个创作阶段时使用；明确的写作、资产、提示词、分镜、剪辑或审查请求由对应子 skill 直接处理。",
+  "sha256": "6dd614752c45a5703a1c26084778fdfacf65236ed89b3a19c6d89e83669e47fa",
+  "candidate_categories": [
+    "application_writing",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zenstory-ai/drama-skills/c8f90a79032d/skills/short-drama/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/short-drama/agents/openai.yaml",
+      "sha256": "03d7f48f0a161861e16ea6676b878e8408756412bcb26bb04d629d8da00b71fe",
+      "source_git_blob_sha": "ddc910eff0555176568c02cfead191f832c230d9",
+      "source_git_mode": "100644",
+      "bytes": 292
+    },
+    {
+      "source_path": "skills/short-drama/assets/creator-decision.example.jsonl",
+      "sha256": "9beb9f8bac33c22cd231b388d99d1d87d6428f83f9518e22660b1988d2daa4f0",
+      "source_git_blob_sha": "aa432487c14b2593bbe341b13a265e0bdc65c7e7",
+      "source_git_mode": "100644",
+      "bytes": 1227
+    },
+    {
+      "source_path": "skills/short-drama/assets/dashboard/app.js",
+      "sha256": "c492e4d67da9220bf44f749c924ae3cad1a8c91d9e445575bc36e1c2f9c2a177",
+      "source_git_blob_sha": "50c806f79eab6b41cc6658c316eb0c7619631cf3",
+      "source_git_mode": "100644",
+      "bytes": 135399
+    },
+    {
+      "source_path": "skills/short-drama/assets/dashboard/index.html",
+      "sha256": "14dcbb18c809ac42a48930755fc7abcad1ea55cb9c5d6079c21b20fc7278db09",
+      "source_git_blob_sha": "ce7c4359110e1ca5283ec5e0ec9f16c6ba2887f8",
+      "source_git_mode": "100644",
+      "bytes": 1080
+    },
+    {
+      "source_path": "skills/short-drama/assets/dashboard/styles.css",
+      "sha256": "7229df4bcb51f599e4d254712aeda0a0a5ef7bf3faea20857c06901138782fad",
+      "source_git_blob_sha": "51aa74bb8e32a4c3bca497ae926bc5eb041a44e7",
+      "source_git_mode": "100644",
+      "bytes": 65728
+    },
+    {
+      "source_path": "skills/short-drama/assets/dashboard/tokens.css",
+      "sha256": "f9cc2730785142753e443502608042d11ff97e55ea5a03779757b0c64794b17c",
+      "source_git_blob_sha": "b062c7ff99949b897509a1e6c098cbdf1a8517d6",
+      "source_git_mode": "100644",
+      "bytes": 9064
+    },
+    {
+      "source_path": "skills/short-drama/assets/production-observation.example.jsonl",
+      "sha256": "aaa2b64f4833673634cebafbfe97413e31ec994e690267699e454d006c336167",
+      "source_git_blob_sha": "6dc5a61def035d95a8747e8c60af038cb4928206",
+      "source_git_mode": "100644",
+      "bytes": 1621
+    },
+    {
+      "source_path": "skills/short-drama/assets/project-template/short-drama.json",
+      "sha256": "11468dd73dfdebacb433f8c8f34a803bf5c1b84af180747512f015dedd56a137",
+      "source_git_blob_sha": "5dc4188c7935f8a349a3080f8ebfc43f55dba665",
+      "source_git_mode": "100644",
+      "bytes": 864
+    },
+    {
+      "source_path": "skills/short-drama/assets/reference-observation.example.jsonl",
+      "sha256": "9089dbef5cca32986d5c518155df1d666b5eb31cc1c89d133b55a20b1382f153",
+      "source_git_blob_sha": "d7fc941ec3cf183535720f10f9361079e59d18f1",
+      "source_git_mode": "100644",
+      "bytes": 1140
+    },
+    {
+      "source_path": "skills/short-drama/references/audience-reveal.md",
+      "sha256": "4b6346d35e70fd64981e157d28465c071d38baa660b1d9935980fd008449970b",
+      "source_git_blob_sha": "c5ddc82330c3b26dde971f4cd5a2c472085234b2",
+      "source_git_mode": "100644",
+      "bytes": 1272
+    },
+    {
+      "source_path": "skills/short-drama/references/contract-and-ownership.md",
+      "sha256": "e5de96d4c194075dff1f9bdd62f6d151cb7e07762e33dc57050f8fe01a5e2e18",
+      "source_git_blob_sha": "6f818d3e58ccc51dedcc47ad26356e1bf9fd5b08",
+      "source_git_mode": "100644",
+      "bytes": 2881
+    },
+    {
+      "source_path": "skills/short-drama/references/creator-documents.md",
+      "sha256": "63c074942cb19652c44763eb078589b3ef29bdb04fc800f4a0282fcaf3209385",
+      "source_git_blob_sha": "82bc3c37cc179365256261840bc931937b999f7f",
+      "source_git_mode": "100644",
+      "bytes": 18949
+    },
+    {
+      "source_path": "skills/short-drama/references/creator-workflow.md",
+      "sha256": "99e8036ce9000c26b85c8c3ef55e963ff4fe265646d80bbd63f86a75e6daf0d2",
+      "source_git_blob_sha": "70c0e2076979f31ee5302281002a0cbe13c2f367",
+      "source_git_mode": "100644",
+      "bytes": 6519
+    },
+    {
+      "source_path": "skills/short-drama/references/form-cards/Q版表达.md",
+      "sha256": "3ea37e1262b790aab98c6abc95391eb3b2ce3cccd756d32dabfabc0ab9e61527",
+      "source_git_blob_sha": "34a62b45c09d7506aa5b123ddfcfbfdb4d76d01c",
+      "source_git_mode": "100644",
+      "bytes": 4317
+    },
+    {
+      "source_path": "skills/short-drama/references/form-cards/二维动态漫.md",
+      "sha256": "66f27763d59e757757790290ce448238e871a2427e50492492ec456f14081077",
+      "source_git_blob_sha": "10a78dbe00ed506000232a30a1cf4312fda8b629",
+      "source_git_mode": "100644",
+      "bytes": 4451
+    },
+    {
+      "source_path": "skills/short-drama/references/form-cards/国漫二次元.md",
+      "sha256": "3efa368df5fd0d9a219aedd73c20a0a0ea022ad2950b6459fba8effc09082857",
+      "source_git_blob_sha": "219bc7f59d4a109bc8bf1cb20971e5c1012d10b4",
+      "source_git_mode": "100644",
+      "bytes": 5026
+    },
+    {
+      "source_path": "skills/short-drama/references/form-cards/实拍.md",
+      "sha256": "ad5bc8bed2e814ad5f156eee78f6f5d441ffabc842f94615d245180a51b478c7",
+      "source_git_blob_sha": "157657c6d7bd1b3411385f9c56267ae7219128fa",
+      "source_git_mode": "100644",
+      "bytes": 4472
+    },
+    {
+      "source_path": "skills/short-drama/references/form-cards/水墨笔触.md",
+      "sha256": "00d181ee891f7e6c9b1d8d64db34f443035c2a51e7042fb65a78963a964c0e33",
+      "source_git_blob_sha": "4769ba3f2638431df155acaaccf7cc2c32417d72",
+      "source_git_mode": "100644",
+      "bytes": 4276
+    },
+    {
+      "source_path": "skills/short-drama/references/form-cards/风格化三维.md",
+      "sha256": "73ba40665bdf26c5a2c6038b1c30476dcb64b939996969555f9992ddaf281925",
+      "source_git_blob_sha": "bd961ec3a208227ad181de3be2c0a730f7e6f184",
+      "source_git_mode": "100644",
+      "bytes": 4506
+    },
+    {
+      "source_path": "skills/short-drama/references/knowhow-index.md",
+      "sha256": "dc68d0d9e5f5b284375571c182cccb0d6308e4ee988028c067bc2d51a394c8a7",
+      "source_git_blob_sha": "b4801558b2903e952feed7e60ed30150151f22e8",
+      "source_git_mode": "100644",
+      "bytes": 13172
+    },
+    {
+      "source_path": "skills/short-drama/references/look-development.md",
+      "sha256": "fbea99181ee105ea94bc8479721183a289243cf52b3526269b1e3960ad38eff9",
+      "source_git_blob_sha": "9796bd66acaccb54cbfb4535d1197d041d425a9e",
+      "source_git_mode": "100644",
+      "bytes": 3357
+    },
+    {
+      "source_path": "skills/short-drama/references/pickup-and-alternate.md",
+      "sha256": "ad780c4fcdf5e0e66e45f341d9241d28c96ad01f037d4ab3f87b3c71507b2620",
+      "source_git_blob_sha": "bccca561ec20a849d9b231415b89e9e1f36d9551",
+      "source_git_mode": "100644",
+      "bytes": 1577
+    },
+    {
+      "source_path": "skills/short-drama/references/production-form-profiles.md",
+      "sha256": "0aba908c3515d8acd19c581bc16f4b90ac26b6388fb8aadd4874562f1023bd96",
+      "source_git_blob_sha": "e0ec54056f3aae03258cf71768a8c55e97b46a4f",
+      "source_git_mode": "100644",
+      "bytes": 10098
+    },
+    {
+      "source_path": "skills/short-drama/references/reference-roles.md",
+      "sha256": "1e4fefeacc9f488941c251b9b670cf070952b364d1ba2ec41833aebec203b6f9",
+      "source_git_blob_sha": "bee19001adab3109625bb78ba5b793642381d2f1",
+      "source_git_mode": "100644",
+      "bytes": 4813
+    },
+    {
+      "source_path": "skills/short-drama/references/runtime-preflight.md",
+      "sha256": "10901880ac9039540566b1d07a6d48e30342c513bed811dcc26eedda3383a2a1",
+      "source_git_blob_sha": "c4ac5b7cd749c7dca508ccb2aad90c1f981c38a4",
+      "source_git_mode": "100644",
+      "bytes": 1289
+    },
+    {
+      "source_path": "skills/short-drama/scripts/creator_markdown_check.py",
+      "sha256": "2a7722ab9fd15a96fef17a33db76283e339a30a47d4398b64718c6a151927f15",
+      "source_git_blob_sha": "01683bfb4512c650bfb39a66c138e798d1234884",
+      "source_git_mode": "100644",
+      "bytes": 91406
+    },
+    {
+      "source_path": "skills/short-drama/scripts/creator_views.py",
+      "sha256": "5e327082b0a095c7293b5a519cecead6533bf7435e302070039a9edb5db689da",
+      "source_git_blob_sha": "99426f7c0dab0c94fb68e64c0efd4891f5e3bea3",
+      "source_git_mode": "100644",
+      "bytes": 43052
+    },
+    {
+      "source_path": "skills/short-drama/scripts/dashboard_server.py",
+      "sha256": "c931cd2b6cdb154c427956479b8b632a6f69f36dc0b02ef38f7f52dd177a414b",
+      "source_git_blob_sha": "4b0b19eb8f0ec7633e200e2d2c7d000f41b5ecee",
+      "source_git_mode": "100644",
+      "bytes": 83782
+    },
+    {
+      "source_path": "skills/short-drama/scripts/project_tool.py",
+      "sha256": "121e51788d7b2e7a7c4efa3b0dde73162b503e1cd9e13bfbc3b71f1c9dc9f699",
+      "source_git_blob_sha": "9098a72392f468d8b9783326157fae40be8502c3",
+      "source_git_mode": "100644",
+      "bytes": 105956
+    },
+    {
+      "source_path": "skills/short-drama/scripts/selftest.py",
+      "sha256": "93ea401dbfc042a0c4f1accdd26c1e8ddc3fea29b10733b8236cd6b14b10b480",
+      "source_git_blob_sha": "968239f780a89c5c90ce441bb78116ea8e4a8501",
+      "source_git_mode": "100644",
+      "bytes": 9907
+    }
+  ]
+}

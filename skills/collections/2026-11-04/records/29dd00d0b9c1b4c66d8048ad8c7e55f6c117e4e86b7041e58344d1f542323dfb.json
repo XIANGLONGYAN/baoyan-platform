@@ -1,0 +1,66 @@
+{
+  "id": "ayushsaklani-min/skills@b5e00a6744c34e6ad2b010624cb1a19cb3db59da:skills/a1003916989-blip/xiazun-memory-auto/SKILL.md",
+  "repository": "ayushsaklani-min/skills",
+  "source_url": "https://github.com/ayushsaklani-min/skills/blob/b5e00a6744c34e6ad2b010624cb1a19cb3db59da/skills/a1003916989-blip/xiazun-memory-auto/SKILL.md",
+  "source_path": "skills/a1003916989-blip/xiazun-memory-auto/SKILL.md",
+  "source_commit": "b5e00a6744c34e6ad2b010624cb1a19cb3db59da",
+  "retrieved_at": "2026-11-04T20:21:50.057802+00:00",
+  "source_git_blob_sha": "91c3a7ef72814daf7a715525e3dedf217352c0f1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "memory-auto-manager",
+  "description": "记忆自动主动管理：每15分钟自动扫描对话，发现重要信息自动写入每日memory。解决\"主动感知靠自觉经常失效\"的问题。 使用场景： - 每次对话结束后自动检查是否有遗漏的重要信息 - 自动记录完成的任务、决策、教训、配置变更 - 增量扫描对话历史，不遗漏不重复 - user + assistant 消息双读，确保不漏AI回复中的结论 核心组件： - memory-scan.py：增量扫描脚本 - 两个 cron：Memory自动检查（每15分钟）+ 每周六记忆合并 适用版本：OpenClaw",
+  "sha256": "16fce5988375521ba74f688090973c99f893c2ec2a87788055b69a5c55ed21b6",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ayushsaklani-min/skills/b5e00a6744c3/skills/a1003916989-blip/xiazun-memory-auto/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/a1003916989-blip/xiazun-memory-auto/README.md",
+      "sha256": "d19c0851d2ada0addc9c9d1b8d46ff3a2a07c7d81ca5a5c47ace5c75de8b6614",
+      "source_git_blob_sha": "62e700fd925b18749829bb1f3c51def7c56db8a2",
+      "source_git_mode": "100644",
+      "bytes": 1627
+    },
+    {
+      "source_path": "skills/a1003916989-blip/xiazun-memory-auto/_meta.json",
+      "sha256": "0b05b52f5fa125b3cdb2e2210cfbc0bc66cd796196c062658f5a3c34c1313d6d",
+      "source_git_blob_sha": "4d94c7d6ab9085951515f493525ff24fe929f57e",
+      "source_git_mode": "100644",
+      "bytes": 307
+    },
+    {
+      "source_path": "skills/a1003916989-blip/xiazun-memory-auto/scripts/memory-scan.py",
+      "sha256": "c72bb5710dfed82bf1eaa54f3710b681cde3841ffdf8656d269c65284f3863a5",
+      "source_git_blob_sha": "fea14ba70d3800b16367e16a0de07a6321af2ec7",
+      "source_git_mode": "100644",
+      "bytes": 4190
+    },
+    {
+      "source_path": "skills/a1003916989-blip/xiazun-memory-auto/scripts/setup.sh",
+      "sha256": "a4230245293cc2aafac6870731a7b7808cf6157c32806a4a33b0b797515026d3",
+      "source_git_blob_sha": "1cc122548f180460ed2da71c205831355cb0b2a8",
+      "source_git_mode": "100644",
+      "bytes": 2890
+    }
+  ]
+}

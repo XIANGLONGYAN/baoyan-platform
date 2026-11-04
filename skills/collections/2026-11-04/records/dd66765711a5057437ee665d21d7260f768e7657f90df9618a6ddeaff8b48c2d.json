@@ -1,0 +1,217 @@
+{
+  "id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/share-transcript/skills/share/SKILL.md",
+  "repository": "aaronbassett/agent-foundry",
+  "source_url": "https://github.com/aaronbassett/agent-foundry/blob/1a7df0c93e548847e0942113013abe6b363ffd54/plugins/share-transcript/skills/share/SKILL.md",
+  "source_path": "plugins/share-transcript/skills/share/SKILL.md",
+  "source_commit": "1a7df0c93e548847e0942113013abe6b363ffd54",
+  "retrieved_at": "2026-11-04T20:27:46.239020+00:00",
+  "source_git_blob_sha": "18e26171b3497a5eab03ebc0529b0d86eb13f16c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "share-transcript:share",
+  "description": "This skill should be used when the user asks to \"share a transcript\", \"export a session\", \"convert a transcript\", \"share this conversation\", \"create a shareable transcript\", \"export to HTML\", \"export to markdown\", or mentions sharing Claude Code sessions with others.",
+  "sha256": "a50eb83146ae7ff6bb0c2fc36c8d4e93e3eb71fd1e3fd05cbfb93470ed1bc031",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aaronbassett/agent-foundry/1a7df0c93e54/plugins/share-transcript/skills/share/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/share-transcript/skills/share/references/ir-schema.md",
+      "sha256": "9416b50d03e49a26d02a820d5892ebbba9e9c33491aeb0081e9f751b59760e3f",
+      "source_git_blob_sha": "538ae72b088c8cb070448c2be6ab30e3e23b8973",
+      "source_git_mode": "100644",
+      "bytes": 5044
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/references/redaction-tiers.md",
+      "sha256": "71ed4f960e598f6dca0443f983902c31c6f93e7b8e9e6a60d0879c0c326daea9",
+      "source_git_blob_sha": "1fb4590707f9667154888062b554e2aaf2618365",
+      "source_git_mode": "100644",
+      "bytes": 3611
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/references/session-finder.md",
+      "sha256": "eb544496a36117feb2a03beb0a0b74c56bf3129a19b90dc14e82e43a53c59e5e",
+      "source_git_blob_sha": "f21a35ab38b1af0aa258fb88af52a73c3eb52b68",
+      "source_git_mode": "100644",
+      "bytes": 3832
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/__tests__/fixtures/sample-session.jsonl",
+      "sha256": "52e3c8bde9ce2b5a3f153861628c2d980eb28922e1a21a50599e6376333f7800",
+      "source_git_blob_sha": "9cebf0ae7b49c9d7aa9c9dda26640b3a67acd536",
+      "source_git_mode": "100644",
+      "bytes": 7018
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/__tests__/fixtures/sample-subagent.jsonl",
+      "sha256": "16ecfc0c934a64c6dbc561daa44c5cdb47d12e77b1dcbe585d492a4023ac01ba",
+      "source_git_blob_sha": "e62e9b245c106575ad4284efd3058e067a8845fa",
+      "source_git_mode": "100644",
+      "bytes": 1033
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/__tests__/parser.test.js",
+      "sha256": "62ffac092f956da25a53417d1fb756a682cd299fa7db23b637de50b7aae15fe0",
+      "source_git_blob_sha": "79deb8718d5e57f67ecdeafed520a7ac47f72891",
+      "source_git_mode": "100644",
+      "bytes": 5957
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/__tests__/prefs-manager.test.js",
+      "sha256": "f0ef17660fca73a61f8c5d9b79759c98cd0a5f8f1145d5a26c6f57c8bdeb06e0",
+      "source_git_blob_sha": "c7f6c14e8b141ebecf823105f88ca069c3558f0f",
+      "source_git_mode": "100644",
+      "bytes": 3462
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/__tests__/redactor.test.js",
+      "sha256": "f7309cee7fe851c2737dd0ae1c6028c41076fa43b3ed9e461d4f457d1163a99d",
+      "source_git_blob_sha": "2683adca2a57ca0febc16756a5876751ca12783c",
+      "source_git_mode": "100644",
+      "bytes": 6956
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/__tests__/renderer.test.js",
+      "sha256": "9480aa29cc6a451ff703cb0c33c569fb63b2dccd3bd946ec5c300ee2f14d0425",
+      "source_git_blob_sha": "bdf221584d5ce550aec1664cf7311896ab773f95",
+      "source_git_mode": "100644",
+      "bytes": 4047
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/__tests__/section-analyzer.test.js",
+      "sha256": "e014fbd15b24215320e860798f8385cdde354b53f2050c7cceb1803d39e6b674",
+      "source_git_blob_sha": "12b644dba6b657c2ad49fc64b23cd46f1266de22",
+      "source_git_mode": "100644",
+      "bytes": 2345
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/__tests__/session-finder.test.js",
+      "sha256": "eab13aedbb06b65b1770e94d6cdb664ce648f80bda8ca77cf55f4f97b8d7630b",
+      "source_git_blob_sha": "e40fc2cf49771fc6f2d6e8a1f8f1339d1434243e",
+      "source_git_mode": "100644",
+      "bytes": 8006
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/__tests__/theme-manager.test.js",
+      "sha256": "2b119e7ea4dea0499ae1a02c609660e54d3809d280f83dd15ae07c5765ad4a2c",
+      "source_git_blob_sha": "a161b9bb30d45594a09ed50e0525ff2b7c7b451c",
+      "source_git_mode": "100644",
+      "bytes": 2355
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/parser.js",
+      "sha256": "d63e7e3eda4f5851d252b1b553b2be69b8cc21f3cc4594342940b30759776833",
+      "source_git_blob_sha": "846ed66a0c2ccce32767f80d4fd8f1c70dabca24",
+      "source_git_mode": "100644",
+      "bytes": 8347
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/prefs-manager.js",
+      "sha256": "ebac0371e0f416b2182f3dae7d2febbc46176faac5b1b88ad518d37294a0f7ac",
+      "source_git_blob_sha": "27238c4ce2a0e2a9fc5acc5a1d2377f27b4886a9",
+      "source_git_mode": "100644",
+      "bytes": 5339
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/redactor.js",
+      "sha256": "f3a88df1752bfa7501570fc355e863558de6ce223c0314c5dad3057e57e4b7e8",
+      "source_git_blob_sha": "4c2fc06595219780144667f4f72c09b09fe7f29f",
+      "source_git_mode": "100644",
+      "bytes": 14445
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/renderer.js",
+      "sha256": "4fcecacec85e3e9dfc89a2741ffaa18f9008f815f14be086a7b2d33aaca5e4ec",
+      "source_git_blob_sha": "e7bded2e5d003d7bc22f8b5b8082f518243d1cad",
+      "source_git_mode": "100644",
+      "bytes": 11145
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/section-analyzer.js",
+      "sha256": "1d358a4ef32615160508f958c710c08ceacd98e39ecf9c8285d65827eced891e",
+      "source_git_blob_sha": "ed805070f6c00463f3416c56da23021eb9c1baf7",
+      "source_git_mode": "100644",
+      "bytes": 6887
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/session-finder.js",
+      "sha256": "49bac4b7cc78237e45049557b4652983be0fe21ef8f407c04079d020cbf77159",
+      "source_git_blob_sha": "8fd82ea2ca3594da7bce573c26982c1f76b775f1",
+      "source_git_mode": "100644",
+      "bytes": 10807
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/scripts/theme-manager.js",
+      "sha256": "b0c243bcef4b06ea84130feffe34251b13e09934b992be8f46f324e4d3703670",
+      "source_git_blob_sha": "c6744cc947a6c563090c5c5af06685a9e08339ac",
+      "source_git_mode": "100644",
+      "bytes": 5880
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/templates/base.html",
+      "sha256": "d91cdcecae1bb8bf87bf3f9dbc8318ede4055c9211f9a79fcc4d7fc59bd4615b",
+      "source_git_blob_sha": "e1ede664d8db336664613f9e694ff0cdad74c273",
+      "source_git_mode": "100644",
+      "bytes": 34253
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/templates/markdown.md",
+      "sha256": "8c26cd84035b6c87055c09d5243de5fe12600e2df718017404be9c8fa15549c6",
+      "source_git_blob_sha": "60e6600632989cd92f28ef1b5fec164ab499019c",
+      "source_git_mode": "100644",
+      "bytes": 333
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/templates/themes/blueprint.css",
+      "sha256": "6bacac8de64884bb0f731aad3cac810f6602cd02b265c9f39c9839d94f8360c2",
+      "source_git_blob_sha": "8bffe72159cb56154fa292b8ab33d83ff54690a5",
+      "source_git_mode": "100644",
+      "bytes": 7949
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/templates/themes/chat-bubbles.css",
+      "sha256": "8b80595966a515f3e1fda31d68064f7a3d82859e8ec163b5021d808009673d54",
+      "source_git_blob_sha": "d8feefce82e57a4865e8613333b5f01426a79e1b",
+      "source_git_mode": "100644",
+      "bytes": 6750
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/templates/themes/chat-clean.css",
+      "sha256": "2f81fa63a60f5f297fc386bc79d9056e04c07da699d76531fc3563813dd08835",
+      "source_git_blob_sha": "099855914fd40680abfd93844cdac0a0adc09a96",
+      "source_git_mode": "100644",
+      "bytes": 5367
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/templates/themes/minimal.css",
+      "sha256": "15f204ccd74ec98e72440fc4c4f33d084527d35852be8b7e63a1fc163ea438b6",
+      "source_git_blob_sha": "230aa209bf2aed807e8a0bc8dfe4fc38d34be52c",
+      "source_git_mode": "100644",
+      "bytes": 4767
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/templates/themes/tech-docs.css",
+      "sha256": "2373a621309f6ee8c91949c795c6bb32f7aedbc8f63e3fe5ecda82c4655b6968",
+      "source_git_blob_sha": "3de2bb5a5f12f585fea9af8670836466219139b0",
+      "source_git_mode": "100644",
+      "bytes": 6694
+    }
+  ]
+}

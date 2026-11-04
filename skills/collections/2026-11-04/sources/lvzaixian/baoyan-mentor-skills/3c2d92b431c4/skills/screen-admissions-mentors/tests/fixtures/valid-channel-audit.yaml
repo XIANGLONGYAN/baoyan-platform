@@ -1,0 +1,54 @@
+schema_version: "1.0"
+screening:
+  sha256: d7ff413905fedb8e5447dfb4312c20e3aab729fc02ff1a0c8681951b58f73968
+candidate_universe:
+  sha256: d32e63a25d925afe3847f53598429868765b41a7d347b9134a1a7479d41a5828
+channels:
+  - channel_id: official-faculty
+    applicability: required
+    status: completed
+    coverage:
+      - mentor_key: synthetic-m-001
+        status: completed
+        observations:
+          - url: https://faculty.example.invalid/people/synthetic-a
+            disposition: evidence_candidate
+            scope: faculty
+            independence_group: official-profile-a
+            score_eligible: false
+      - mentor_key: synthetic-m-002
+        status: completed
+        observations:
+          - url: https://faculty.example.invalid/people/synthetic-b
+            disposition: discovery_only
+            scope: faculty
+            independence_group: official-profile-b
+            score_eligible: false
+  - channel_id: academic-index
+    applicability: conditional
+    status: partial
+    coverage:
+      - mentor_key: synthetic-m-001
+        status: completed
+        observations:
+          - url: https://scholar.example.invalid/synthetic-a
+            disposition: evidence_candidate
+            scope: research
+            independence_group: synthetic-index-a
+            score_eligible: false
+      - mentor_key: synthetic-m-002
+        status: unscanned
+        observations: []
+  - channel_id: community-risk
+    applicability: conditional
+    status: not_applicable
+    not_applicable_reason: 合成测试不提供社区风险材料。
+    coverage:
+      - mentor_key: synthetic-m-001
+        status: not_applicable
+        not_applicable_reason: 合成测试不提供社区风险材料。
+        observations: []
+      - mentor_key: synthetic-m-002
+        status: not_applicable
+        not_applicable_reason: 合成测试不提供社区风险材料。
+        observations: []

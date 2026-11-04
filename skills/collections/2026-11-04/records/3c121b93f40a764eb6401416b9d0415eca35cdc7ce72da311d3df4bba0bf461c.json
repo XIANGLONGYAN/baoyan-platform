@@ -1,0 +1,72 @@
+{
+  "id": "ziyabicilecommerce-hub/ai-cash-machine@424cab6774c6be441529f6fe5544fd0f3744d69b:.claude/skills/autoresearch-agent/SKILL.md",
+  "repository": "ziyabicilecommerce-hub/ai-cash-machine",
+  "source_url": "https://github.com/ziyabicilecommerce-hub/ai-cash-machine/blob/424cab6774c6be441529f6fe5544fd0f3744d69b/.claude/skills/autoresearch-agent/SKILL.md",
+  "source_path": ".claude/skills/autoresearch-agent/SKILL.md",
+  "source_commit": "424cab6774c6be441529f6fe5544fd0f3744d69b",
+  "retrieved_at": "2026-11-04T20:15:27.854271+00:00",
+  "source_git_blob_sha": "e9efaa1a6da986f41d29bd037cda666ec69ba69d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "autoresearch-agent",
+  "description": "Autonomous experiment loop that optimizes any file by a measurable metric. Inspired by Karpathy's autoresearch. The agent edits a target file, runs a fixed evaluation, keeps improvements (git commit), discards failures (git reset), and loops indefinitely. Use when: user wants to optimize code speed, reduce bundle/image size, improve test pass rate, optimize prompts, improve content quality (headlines, copy, CTR), or run any measurable improvement loop. Requires: a target file, an evaluation command that outputs a metric, and a git repo.",
+  "sha256": "97ee2a381b7cca1e9d5a8465813792e01d36da88853b63425690338b72ded7a8",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/ziyabicilecommerce-hub/ai-cash-machine/424cab6774c6/.claude/skills/autoresearch-agent/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/autoresearch-agent/references/experiment-domains.md",
+      "sha256": "9657e432e40c4672bb4d5b68212908e29a9ec54646683629d286bfa26ab2de9b",
+      "source_git_blob_sha": "1ac50aa5a263dc7b803ca42b9d3a2883892382b0",
+      "source_git_mode": "100644",
+      "bytes": 6672
+    },
+    {
+      "source_path": ".claude/skills/autoresearch-agent/references/program-template.md",
+      "sha256": "51e16ed872e171e2d265e13b6d5e41b6e93b62766d2ba2c5ba754e8ed6966793",
+      "source_git_blob_sha": "90cfe7169f43a4b58651b2aab6cbd6914165539a",
+      "source_git_mode": "100644",
+      "bytes": 4819
+    },
+    {
+      "source_path": ".claude/skills/autoresearch-agent/scripts/log_results.py",
+      "sha256": "7a0ec09ab42a239941c097ee1e58175daa2071385d0acf41df9870199916ab9f",
+      "source_git_blob_sha": "18202723cacc18d348be1d249b31ee72ef66a5a4",
+      "source_git_mode": "100644",
+      "bytes": 15327
+    },
+    {
+      "source_path": ".claude/skills/autoresearch-agent/scripts/run_experiment.py",
+      "sha256": "edfa79750c820ed742f3cb696952b9be415cd1fec305b11283b8da46414ee215",
+      "source_git_blob_sha": "dad29be45aeb25070f08cb5c1b6038a612231b83",
+      "source_git_mode": "100644",
+      "bytes": 9821
+    },
+    {
+      "source_path": ".claude/skills/autoresearch-agent/scripts/setup_experiment.py",
+      "sha256": "c60ff39f4597368db4d7dfd1c14af11c3c1fa58e2e284ac15685e9800ea4adaf",
+      "source_git_blob_sha": "ab15a5d3b503469c08d675ec9a0ee8fd5acb757d",
+      "source_git_mode": "100644",
+      "bytes": 14341
+    }
+  ]
+}

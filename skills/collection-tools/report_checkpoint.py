@@ -28,7 +28,8 @@ with (collect.OUT / "INDEX.csv").open("w", encoding="utf-8-sig", newline="") as 
 market = [json.loads(p.read_text()) for p in (collect.OUT / "searches/skills-sh").glob("*.json")]
 mp = [r for p in (collect.OUT / "searches/skillsmp").glob("*.json")
       if (r := json.loads(p.read_text())).get("channel") == "skillsmp-public-api"]
-code = [json.loads(p.read_text()) for p in (collect.OUT / "searches/github-code").glob("*.json")]
+code_artifacts = [json.loads(p.read_text()) for p in (collect.OUT / "searches/github-code").glob("*.json")]
+code = [r for r in code_artifacts if r.get("channel") == "github-legacy-code-search" and r.get("page")]
 gitee = [json.loads(p.read_text()) for p in (collect.OUT / "searches/gitee").glob("*.json")]
 partition = [r for p in (collect.OUT / "searches/github-size-partitions").glob("*.json")
              if (r := json.loads(p.read_text())).get("channel") == "github-public-code-size-partition"]

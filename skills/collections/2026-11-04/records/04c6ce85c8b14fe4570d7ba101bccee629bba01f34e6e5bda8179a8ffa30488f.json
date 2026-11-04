@@ -1,0 +1,71 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/earnings-calendar/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/earnings-calendar/SKILL.md",
+  "source_path": "data/earnings-calendar/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:05:44.141106+00:00",
+  "source_git_blob_sha": "462f07bb2b04ce17cb80b09db837a32709550812",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "earnings-calendar",
+  "description": "This skill retrieves upcoming earnings announcements for US stocks using the Financial Modeling Prep (FMP) API. Use this when the user requests earnings calendar data, wants to know which companies are reporting earnings in the upcoming week, or needs a weekly earnings review. The skill focuses on mid-cap and above companies (over $2B market cap) that have significant market impact, organizing the data by date and timing in a clean markdown table format. Supports multiple environments (CLI, Desktop, Web) with flexible API key management.",
+  "sha256": "dfbc4c539ddf02f2ef8ba538aef79b7ae3522bfe09f4fc63164f1340391d7e95",
+  "candidate_categories": [
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/earnings-calendar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/earnings-calendar/assets/earnings_report_template.md",
+      "sha256": "3810fe6ed038f3ade237436f825460c53940f26567ce43818106ff495559fe89",
+      "source_git_blob_sha": "eac24cd838c62fa9509db7448d1c00c9df62b0c3",
+      "source_git_mode": "100755",
+      "bytes": 3719
+    },
+    {
+      "source_path": "data/earnings-calendar/earnings_calendar_2025-11-02.md",
+      "sha256": "be9c3e3a5cd12207b29649f0a8f4c86492e3bfa7a34cffa261cc8ccfb45defb3",
+      "source_git_blob_sha": "43647a5b724eb3b5fa5ff73f0258f01987819b4b",
+      "source_git_mode": "100755",
+      "bytes": 25017
+    },
+    {
+      "source_path": "data/earnings-calendar/references/fmp_api_guide.md",
+      "sha256": "6f0b33cebf5e8026b3517d767fbb1d7924f9ca61c24e82663512f54a749816ba",
+      "source_git_blob_sha": "efc7d2565ea6b7c7e51fc58118097e4c27a06fc7",
+      "source_git_mode": "100755",
+      "bytes": 17291
+    },
+    {
+      "source_path": "data/earnings-calendar/scripts/fetch_earnings_fmp.py",
+      "sha256": "d0811e96e82c409e65fddba0d63f08089a79f6ecf358350f1c7769004aa1caf1",
+      "source_git_blob_sha": "8dbf720d2acd1dc44ab7eed641f3105afc583935",
+      "source_git_mode": "100755",
+      "bytes": 15142
+    },
+    {
+      "source_path": "data/earnings-calendar/scripts/generate_report.py",
+      "sha256": "4cae045036c415e485ec15f0d8dd3949829772f80f180bb353baac5fc732c40b",
+      "source_git_blob_sha": "c307bd7a6ee805f3d0c64dcdcd22a3c9a6cc9b67",
+      "source_git_mode": "100755",
+      "bytes": 11855
+    }
+  ]
+}

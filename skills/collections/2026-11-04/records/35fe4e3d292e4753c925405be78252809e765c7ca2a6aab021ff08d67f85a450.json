@@ -1,0 +1,85 @@
+{
+  "id": "skillhub.cn/user_d18c97ea/aladin-pdf-forge@1.0.1@sha256:45a847e0c4ed2c6308063b7d8c642a4db8c1f3c37721191448a360416eecce48:SKILL.md",
+  "repository": "skillhub.cn/user_d18c97ea/aladin-pdf-forge",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.1@sha256:45a847e0c4ed2c6308063b7d8c642a4db8c1f3c37721191448a360416eecce48",
+  "source_version": "1.0.1",
+  "source_url": "https://skillhub.cn/skills/aladin-pdf-forge?namespace=user_d18c97ea",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=aladin-pdf-forge&namespace=user_d18c97ea&version=1.0.1",
+  "publisher": "user_d18c97ea",
+  "retrieved_at": "2026-11-04T21:58:51.806969+00:00",
+  "name": "aladin-pdf-forge",
+  "description": "阿拉丁·智能 PDF 文档工坊把「想从 PDF 里把文字、表格、图片、大纲干净地抠出来——却卡在装 Office、装 OCR、调付费 API、各种依赖冲突」升级成一条纯本地零依赖工具链：文本阅读顺序重建、标题/章节自动切分、坐标聚类表格提取转 Markdown/CSV、书签大纲抽取、内嵌图片导出 PNG、中文 Type0/Identity-H + ToUnicode 解码、结构化知识导出(knowledge.json)+离线 HTML 速览+智能摘要(由 Hy3 填充)。比 skillhub 飙升的 pdf-image-text-extractor(仅做图文提取)多出 表格提取 + 大纲/书签 + 阅读顺序重建 + 结构化知识导出 + 离线可视化 + 批量目录处理，全程不需要 pip 安装 / OCR 引擎 / 第三方服务，离线可用。触发词：PDF 解析、PDF 提取、PDF 转 Markdown、PDF 转 Word、PDF 转文本、PDF 表格提取、PDF 转 Excel、PDF 图片提取、PDF 大纲、PDF 书签、PDF 结构化、合同解析、发票解析、论文解析、简历解析、扫描件转文字、离线 PDF、零依赖 PDF、PDF 知识库、文档解析、PDF OCR 替代、PDF 文本识别、阿拉丁 PDF、aladin pdf、pdf parser、pdf extract、pdf table extract、pdf to markdown、pdf outline、pdf knowledge。",
+  "candidate_categories": [
+    "profile",
+    "resume",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/aladin-pdf-forge/file?path=SKILL.md&version=1.0.1&namespace=user_d18c97ea",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/user_d18c97ea/aladin-pdf-forge/1.0.1-45a847e0c4ed/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/user_d18c97ea/aladin-pdf-forge/1.0.1-45a847e0c4ed/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/user_d18c97ea/aladin-pdf-forge/1.0.1-45a847e0c4ed/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "45a847e0c4ed2c6308063b7d8c642a4db8c1f3c37721191448a360416eecce48",
+  "sha256": "459dc9497e1bc1f617804ec002ad113dcc46b1598ccd5443e88db72f9a1d7f3d",
+  "provider_sha256": "459dc9497e1bc1f617804ec002ad113dcc46b1598ccd5443e88db72f9a1d7f3d",
+  "resource_files": [
+    {
+      "source_path": "assets/make_demo_pdf.py",
+      "sha256": "367862e0803e1b4abd40d515c4f40e10778b8d42a893795ea3ccf3bd17599fc7",
+      "bytes": 6030,
+      "provider_sha256": "367862e0803e1b4abd40d515c4f40e10778b8d42a893795ea3ccf3bd17599fc7"
+    },
+    {
+      "source_path": "references/pdf-formats.md",
+      "sha256": "56116b52431ee617d8006984e30f1d7ed598d27bf63c30868e8d006d94f029e3",
+      "bytes": 2041,
+      "provider_sha256": "56116b52431ee617d8006984e30f1d7ed598d27bf63c30868e8d006d94f029e3"
+    },
+    {
+      "source_path": "references/usage-examples.md",
+      "sha256": "555e69bcd7369440344d2e5d4c88c88e08602c2929989eb5d9e62b9934f36880",
+      "bytes": 3515,
+      "provider_sha256": "555e69bcd7369440344d2e5d4c88c88e08602c2929989eb5d9e62b9934f36880"
+    },
+    {
+      "source_path": "scripts/pdf_extract.py",
+      "sha256": "07d750b968cc1123df9b120c05c4b32bdcff2fa4c38d62a46839b0de7c0faa6b",
+      "bytes": 8885,
+      "provider_sha256": "07d750b968cc1123df9b120c05c4b32bdcff2fa4c38d62a46839b0de7c0faa6b"
+    },
+    {
+      "source_path": "scripts/pdf_ingest.py",
+      "sha256": "c53c017a1b84b3f1cbccf07256605d0c2a9f50e86d2646b8fefc16b1d4c02f6d",
+      "bytes": 35377,
+      "provider_sha256": "c53c017a1b84b3f1cbccf07256605d0c2a9f50e86d2646b8fefc16b1d4c02f6d"
+    },
+    {
+      "source_path": "scripts/pdf_report.py",
+      "sha256": "aa63439d51b2f05ef5da7a849d8cbf6b72f0be394f6295254c9b765599e1f2f7",
+      "bytes": 8749,
+      "provider_sha256": "aa63439d51b2f05ef5da7a849d8cbf6b72f0be394f6295254c9b765599e1f2f7"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "f46366a8df2d425be8ceffc6421eebacad585a4f3c9f813466a31bf86617e830",
+      "bytes": 109,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:PDF OCR"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

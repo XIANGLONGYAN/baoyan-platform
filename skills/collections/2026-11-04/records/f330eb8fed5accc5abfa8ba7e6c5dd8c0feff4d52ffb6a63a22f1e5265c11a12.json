@@ -1,0 +1,83 @@
+{
+  "id": "khoih-prog/skills@8ed31b437d83431543da83b5bb6643f31f347a55:skills/ajaxhe/fetch-archive-to-lexiang/SKILL.md",
+  "repository": "khoih-prog/skills",
+  "source_url": "https://github.com/khoih-prog/skills/blob/8ed31b437d83431543da83b5bb6643f31f347a55/skills/ajaxhe/fetch-archive-to-lexiang/SKILL.md",
+  "source_path": "skills/ajaxhe/fetch-archive-to-lexiang/SKILL.md",
+  "source_commit": "8ed31b437d83431543da83b5bb6643f31f347a55",
+  "retrieved_at": "2026-11-04T20:44:06.353096+00:00",
+  "source_git_blob_sha": "8bce1c5faf6b15a848d03db60aa7f5079e877a79",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/ajaxhe/fetch-archive-to-lexiang/images/xxx.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ajaxhe/fetch-archive-to-lexiang/images/img_01_xxx.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "fetch-archive-to-lexiang",
+  "description": "通用文章抓取与归档工具。抓取任意 URL（免费/付费/登录墙）的文章全文，转换为结构化 Markdown，并可选转存到乐享知识库。支持 Substack、Medium、知识星球等付费平台的登录态管理。支持 YouTube 视频下载（yt-dlp）、播客音频下载（小宇宙FM等）、音频转录（Whisper）、翻译（中英对照格式），并将音视频和文字稿上传乐享知识库（文字稿使用在线文档格式，支持按块编辑）。关键词触发：抓取文章、获取全文、付费文章、转存知识库、乐享、保存原文、fetch article、归档、YouTube、视频转录、字幕提取、视频下载、播客、podcast、小宇宙、xiaoyuzhou。",
+  "sha256": "c28bfee28b01408c0c4230667406e3c7e687888389a875faa74f6787801f773b",
+  "candidate_categories": [
+    "information",
+    "language",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/khoih-prog/skills/8ed31b437d83/skills/ajaxhe/fetch-archive-to-lexiang/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ajaxhe/fetch-archive-to-lexiang/README.md",
+      "sha256": "0ee94d31c42ab31f9075536d601a2d4974cb765c192930c71e171b028c381141",
+      "source_git_blob_sha": "c555e8a83e52b77278edebe2a23b2a8feda0804b",
+      "source_git_mode": "100644",
+      "bytes": 5151
+    },
+    {
+      "source_path": "skills/ajaxhe/fetch-archive-to-lexiang/_meta.json",
+      "sha256": "564ac7b33c65e42d66443dd037f87c664394cfbbc8e0a5c3e6970e4eef17a313",
+      "source_git_blob_sha": "c442dab99b4b006645f55e939fcbf9ff470d85d2",
+      "source_git_mode": "100644",
+      "bytes": 478
+    },
+    {
+      "source_path": "skills/ajaxhe/fetch-archive-to-lexiang/scripts/fetch_article.py",
+      "sha256": "cd1edb3bdd001a71e736eac390017aa6c4647e3c1f0f8a285ffd32db2238f635",
+      "source_git_blob_sha": "b15a919d80200994e3b3b870289c16d676873a8c",
+      "source_git_mode": "100644",
+      "bytes": 67809
+    },
+    {
+      "source_path": "skills/ajaxhe/fetch-archive-to-lexiang/scripts/md_to_pdf.py",
+      "sha256": "13007afcb1e9ab07db5387ea1376c0396dcb544a8ed82411f2d6cf179087c356",
+      "source_git_blob_sha": "136cc6c42f2797298be13cd3b3993feb1e665991",
+      "source_git_mode": "100644",
+      "bytes": 14347
+    },
+    {
+      "source_path": "skills/ajaxhe/fetch-archive-to-lexiang/scripts/yt_download_transcribe.py",
+      "sha256": "3c8a4bda4085d92b0fd3b14c43fc0da1627b65bfb94e5df9c649e20250e919a5",
+      "source_git_blob_sha": "ca20cedb4652c2885b98d0578524e2c383da4997",
+      "source_git_mode": "100644",
+      "bytes": 19468
+    }
+  ]
+}

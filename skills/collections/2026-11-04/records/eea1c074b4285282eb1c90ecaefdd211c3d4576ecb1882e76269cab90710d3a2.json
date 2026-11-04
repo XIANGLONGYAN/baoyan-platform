@@ -1,0 +1,413 @@
+{
+  "id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/dev-specialisms/skills/hashbrown-core/SKILL.md",
+  "repository": "aaronbassett/agent-foundry",
+  "source_url": "https://github.com/aaronbassett/agent-foundry/blob/1a7df0c93e548847e0942113013abe6b363ffd54/plugins/dev-specialisms/skills/hashbrown-core/SKILL.md",
+  "source_path": "plugins/dev-specialisms/skills/hashbrown-core/SKILL.md",
+  "source_commit": "1a7df0c93e548847e0942113013abe6b363ffd54",
+  "retrieved_at": "2026-11-04T20:25:23.028583+00:00",
+  "source_git_blob_sha": "189ee893b37e883d9b3a149e1befa2d2f3bc0ebe",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dev-specialisms:hashbrown-core",
+  "description": "Building LLM-powered React applications with the Hashbrown library. Use when the user asks to (1) Build generative UI where LLMs render React components, (2) Add client-side tool calling for LLM-app interaction, (3) Stream LLM responses in React applications, (4) Execute LLM-generated JavaScript safely in a sandbox, (5) Build browser agents or AI-powered UIs with hashbrown, (6) Control React UI from LLM output, (7) Integrate with LLM providers like OpenAI, Anthropic, Google, Azure, Bedrock, or Ollama in React apps, (8) Create chatbots, form builders, predictive text inputs, or multi-threaded conversations with LLMs, (9) Transform natural language to structured data in TypeScript React applications.",
+  "sha256": "de87a14e384193f13f589914634fcc018b9db2de29693764a65cd0f519adfb8d",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aaronbassett/agent-foundry/1a7df0c93e54/plugins/dev-specialisms/skills/hashbrown-core/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/chat-with-voice-input/ChatWithVoiceInput.tsx",
+      "sha256": "3379016be87990d7c1b84771b65dbac03b2ca95f9f2cb6be5a38ca7766e81bd5",
+      "source_git_blob_sha": "87add5651bd753bdb0fb6a7e7cd0a03a717afef3",
+      "source_git_mode": "100644",
+      "bytes": 926
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/chat-with-voice-input/README.md",
+      "sha256": "4d7627e18a5daea243d1b36d6717c5c5e624c920fe55a7cf0077a9bad0d5af37",
+      "source_git_blob_sha": "87f299b32b1b82d7a2212d4a312a0bff50088a72",
+      "source_git_mode": "100644",
+      "bytes": 530
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/client-side-tool-calling/ClientTool.tsx",
+      "sha256": "fccbee6b98b86e7a8d844990b4e233496e7aa79b36261f43b830bb9e2b285344",
+      "source_git_blob_sha": "a68c378a37ec6bcc211aca4efe85b318b453f8f6",
+      "source_git_mode": "100644",
+      "bytes": 3549
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/client-side-tool-calling/README.md",
+      "sha256": "57c3d5c0e6a26e280e81a7607aed525634bcb06af2e138f7168b0fe6a2dee687",
+      "source_git_blob_sha": "b10d26682a0c8f598d8fa551ebf1e471220c2c8a",
+      "source_git_mode": "100644",
+      "bytes": 2379
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/js-runtime-chart-generator/ChartGenerator.tsx",
+      "sha256": "64f93cce9eb617b383133b75e9e865c1c8edb7428c25ee5699ab95d6c8ad7f1a",
+      "source_git_blob_sha": "efba3e1f65bf0da85d63274ca7f9362222937146",
+      "source_git_mode": "100644",
+      "bytes": 4608
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/js-runtime-chart-generator/README.md",
+      "sha256": "e8605343b44a3477659694b9d95bc98830ea670b5e7e8eefa380547996eb6c17",
+      "source_git_blob_sha": "b322acfbc8de556d1be9c3c446aafa3262bbf5de",
+      "source_git_mode": "100644",
+      "bytes": 2646
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/multi-threaded-chat-ui/MultiThreadedChatUI.tsx",
+      "sha256": "197a3d62db6f66f9e06d9f5b9c3f14961b9e0914e2581e8db1b10ac869bb5f24",
+      "source_git_blob_sha": "fc7641e114cc67b212d1f7f50ae0455de052909d",
+      "source_git_mode": "100644",
+      "bytes": 1404
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/multi-threaded-chat-ui/README.md",
+      "sha256": "bb2f1b16c782c045cc11f170ae1812c4b4e3927695c93a5d4843c4f580e17417",
+      "source_git_blob_sha": "6a91403c2162a3dfef16b021eb8549f35f906d34",
+      "source_git_mode": "100644",
+      "bytes": 565
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/multi-threaded-chat-ui/hooks/useThreads.ts",
+      "sha256": "b1534317cf6266a8c64318942df28bd473e9848443a6de04d28a2f418870bbe8",
+      "source_git_blob_sha": "924948195497f6b827070f7c7565745733eaa7dd",
+      "source_git_mode": "100644",
+      "bytes": 1038
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/predictive-text-input/PredictiveTextInput.tsx",
+      "sha256": "765927ec08c3a1edfb6d9eef74526ba12eb9a9aa52b25756140c372ca85ee903",
+      "source_git_blob_sha": "58a164fa48c8283618e89304c2cdbed41a063e2d",
+      "source_git_mode": "100644",
+      "bytes": 2497
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/predictive-text-input/README.md",
+      "sha256": "823993196091364b23c2c0b6bd6c4eba7cf7f88e91c168348e1f0bcdd1788a39",
+      "source_git_blob_sha": "d26a28c29f06e97ad9b419d5b193f8c8da239f09",
+      "source_git_mode": "100644",
+      "bytes": 2068
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/simple-chat/README.md",
+      "sha256": "1713532b1739fc322159064ac2aa2528c95a98649bae8751b1b20622984a9a35",
+      "source_git_blob_sha": "bcad7544b44bab7c70c9b786f6ee4fd7576f86e7",
+      "source_git_mode": "100644",
+      "bytes": 1628
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/simple-chat/SimpleChat.tsx",
+      "sha256": "98313951ff6563ab7520d2f30d45ec78de3b408ef6befe7540fb56e38f118ae5",
+      "source_git_blob_sha": "5c5dace0b41a693296994bac9b4eef3453831dc3",
+      "source_git_mode": "100644",
+      "bytes": 2521
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/streaming-chat-ui/README.md",
+      "sha256": "ca45817eb35e86425f8fe788eb6d2ddd321120aa10fc109ab77d9cb9741196a5",
+      "source_git_blob_sha": "8100a8970553f8c2b9852665d00ca4fba07ba0ec",
+      "source_git_mode": "100644",
+      "bytes": 550
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/streaming-chat-ui/StreamingChatUI.tsx",
+      "sha256": "0d62f740da49ce1edefc345102aea86ed4d998649e5951551f75f54b3816c7f4",
+      "source_git_blob_sha": "0e0a573d2135802c9eb4827a9eff1b45890468fe",
+      "source_git_mode": "100644",
+      "bytes": 604
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/structured-data-form/README.md",
+      "sha256": "dfdf23fea14432c1a7b81e30b0bfe0d838da84a525e3cf51f0fa37f46670ba5d",
+      "source_git_blob_sha": "71b061655bc709dd004a33288853870ffbff1041",
+      "source_git_mode": "100644",
+      "bytes": 2186
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/structured-data-form/StructuredDataForm.tsx",
+      "sha256": "c515bdc2d3a535684a46c5d6abb466e2703788c023aa0d6c9136d739d159702d",
+      "source_git_blob_sha": "f98f78c37757b04659087bf5563356fc828e20ce",
+      "source_git_mode": "100644",
+      "bytes": 2647
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/structured-data-form/schema.ts",
+      "sha256": "bc1c5ac4e0254d867b95d52a522e4efc9c53b24e2ed4924ca12e0ff190637b5e",
+      "source_git_blob_sha": "c33b282691f0c719655819c6b53e63acd90e0082",
+      "source_git_mode": "100644",
+      "bytes": 265
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/ui-chat-with-components/README.md",
+      "sha256": "b2b89bcd6720e13b4ab978e17f2f17ac33a0883a6916ed809cdcad76b6a47ae4",
+      "source_git_blob_sha": "d892f879589f3b12965168be7b35256d31c1fc06",
+      "source_git_mode": "100644",
+      "bytes": 2125
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/ui-chat-with-components/UIChat.tsx",
+      "sha256": "39e915cfa69af824146b0c9fae1a1a7099ac7c341fcbff675bb182fff6113082",
+      "source_git_blob_sha": "99c9d3a040c5791dd5a419f17887f1c3c6bdbf52",
+      "source_git_mode": "100644",
+      "bytes": 3205
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/components/ui-chat-with-components/components/CustomCard.tsx",
+      "sha256": "eb36c7eb5165ae10181fdf6c91c945b436e94e62a657761bf6cee1fb8e75eedb",
+      "source_git_blob_sha": "4637fbddaa7202231fdd9f75ee41afc166774060",
+      "source_git_mode": "100644",
+      "bytes": 552
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/basic-chat-server/README.md",
+      "sha256": "9d3843a9f7a1c9fb382fa4bde2d11d915d3043bb28c61fb70bb0c384f17f9c7f",
+      "source_git_blob_sha": "b0ce04671f832150c7f8764fe8903a18d05c0e55",
+      "source_git_mode": "100644",
+      "bytes": 1474
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/basic-chat-server/package.json",
+      "sha256": "cb9450674de2672c78e24c7505c1d916c2b57e2839f12386fe0926b8a67bc0d7",
+      "source_git_blob_sha": "f1b92319387d4c9604b84dee77fc30fd05e26c4b",
+      "source_git_mode": "100644",
+      "bytes": 439
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/basic-chat-server/src/index.ts",
+      "sha256": "2ff84af702794e6fe720261367b628ca03ba8e172629e42cf1b8fd3dc2ffa58a",
+      "source_git_blob_sha": "077a0fc971e7604aab25d237712e5a21c1541447",
+      "source_git_mode": "100644",
+      "bytes": 984
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/basic-chat-server/tsconfig.json",
+      "sha256": "df1a01bf54c7009c24ab752b0f918906e1c4ba712562a458528d36f2883c9aef",
+      "source_git_blob_sha": "cdf14e3cf735b0b5020ae24470b01c3319ce9231",
+      "source_git_mode": "100644",
+      "bytes": 225
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/chat-server-with-data/README.md",
+      "sha256": "d969dd7e05a64df36ce631c87609da797d711ed08fc8b2d036de50b693c76589",
+      "source_git_blob_sha": "b84684ec428b98a559ddb9ee4dec963eaa61fac8",
+      "source_git_mode": "100644",
+      "bytes": 1342
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/chat-server-with-data/package.json",
+      "sha256": "319212b647b15221d9e2d142500762202a0c178f9f0835f3614a8203994ba183",
+      "source_git_blob_sha": "2dbbd4728bfca05402a1e190daf2310d6ec766f7",
+      "source_git_mode": "100644",
+      "bytes": 443
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/chat-server-with-data/src/data.json",
+      "sha256": "d1fb5e0565670e462a556e24670a36682ac7797981290ac0ccd365b9674e94df",
+      "source_git_blob_sha": "64ba9e4ba20628d872269987d04e6ec4ec0241e7",
+      "source_git_mode": "100644",
+      "bytes": 296
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/chat-server-with-data/src/index.ts",
+      "sha256": "0e71fe413426768681ca1ace9922cb78f3ce320e883d0b7112976aea0196d2e8",
+      "source_git_blob_sha": "1ded56bbb3b4cab27e9140232ebd539329140312",
+      "source_git_mode": "100644",
+      "bytes": 1107
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/chat-server-with-data/tsconfig.json",
+      "sha256": "07ffe62f82ba78a3a8112aaf681a1fd302b3c39f82861cd66a7a3fde53b615e5",
+      "source_git_blob_sha": "678d098a0e0e38c7e07fed2eb78d166e4fedd086",
+      "source_git_mode": "100644",
+      "bytes": 256
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/chat-server-with-threads/README.md",
+      "sha256": "b75e349756f157cad3edec5565493df2afc893a03fdaf17563514553aa444930",
+      "source_git_blob_sha": "5f49c8b42702060961548d4a727b44a1f541918c",
+      "source_git_mode": "100644",
+      "bytes": 2177
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/chat-server-with-threads/package.json",
+      "sha256": "118875253c78c52dfd5e5fe98a135eb781e0e653efba2292455573d4598b4dbe",
+      "source_git_blob_sha": "e49b584cce4766ab07cb26f29a442841d1837fa9",
+      "source_git_mode": "100644",
+      "bytes": 446
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/chat-server-with-threads/src/database.ts",
+      "sha256": "ddf2e674bd6857010d13977805055df3cb083966e2f9dd7da180f92d994e5e25",
+      "source_git_blob_sha": "95be6036260bc9a128586f9df44494b3fe6e0c61",
+      "source_git_mode": "100644",
+      "bytes": 464
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/chat-server-with-threads/src/index.ts",
+      "sha256": "88011168ce04332963e98985bac8bc232a192115642a6e341ce2e7d21017afd1",
+      "source_git_blob_sha": "aba86ebeb9c3e9c99484b41d5f52a9ab1ab86439",
+      "source_git_mode": "100644",
+      "bytes": 1401
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/chat-server-with-threads/tsconfig.json",
+      "sha256": "df1a01bf54c7009c24ab752b0f918906e1c4ba712562a458528d36f2883c9aef",
+      "source_git_blob_sha": "cdf14e3cf735b0b5020ae24470b01c3319ce9231",
+      "source_git_mode": "100644",
+      "bytes": 225
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/server-with-authentication/README.md",
+      "sha256": "6b72a48551a03fdb96ab040bcb7f5e28bcab4cca9c7c24421bebea3af2ebc7a0",
+      "source_git_blob_sha": "74c90813cf85e0d02f30dbc8041442d1e88daeb4",
+      "source_git_mode": "100644",
+      "bytes": 853
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/server-with-authentication/package.json",
+      "sha256": "19fb0a25a8f2addf022f6ad4b529dd09ab4f48a87323df78544ce3cebaca0794",
+      "source_git_blob_sha": "6552065e8f3d75ce64551132226cfa47b21202fe",
+      "source_git_mode": "100644",
+      "bytes": 580
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/server-with-authentication/src/index.ts",
+      "sha256": "77f52e528198d8087745cf0e9e02085b14581469b2ba980ffd9d4671f2570531",
+      "source_git_blob_sha": "b3f01865f5f415082af1092ba0ab5ba8d0b3f660",
+      "source_git_mode": "100644",
+      "bytes": 544
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/server-with-authentication/src/middleware.ts",
+      "sha256": "5e531bdb1a141adcde6bebb81bb227ed603c13f8d5907f9b93d24778ee55e147",
+      "source_git_blob_sha": "a91fa2645adadc1594f7d410234ec08a7b789890",
+      "source_git_mode": "100644",
+      "bytes": 360
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/server-with-authentication/tsconfig.json",
+      "sha256": "3a1e401fdb317dcb1cc7b96a94de617eec193cc0ca2e52334ce507a0a4c4a34d",
+      "source_git_blob_sha": "be59895cd487520c5e027c56d935412d1af70406",
+      "source_git_mode": "100644",
+      "bytes": 170
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/streaming-chat-server/README.md",
+      "sha256": "97635ddaa1f799502d441f4547e79a531702432feb09c2e47ff7f914511aabc8",
+      "source_git_blob_sha": "608690f5858620cac83f64820aa957283661a426",
+      "source_git_mode": "100644",
+      "bytes": 782
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/streaming-chat-server/package.json",
+      "sha256": "b27be68f4c288661f284dc61264e73281714c6bc6a5afad6d78e8293108a489d",
+      "source_git_blob_sha": "1ac7680d441908dc9ee4efec3fe15a3593219ae5",
+      "source_git_mode": "100644",
+      "bytes": 579
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/streaming-chat-server/src/index.ts",
+      "sha256": "a10864dfb3004e32706726b2d8be8482a12509bc4819e847b2a3c63d734bb891",
+      "source_git_blob_sha": "36b25ab76eb892cf09fb49db3ccc70620d53fae9",
+      "source_git_mode": "100644",
+      "bytes": 873
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/assets/servers/streaming-chat-server/tsconfig.json",
+      "sha256": "3a1e401fdb317dcb1cc7b96a94de617eec193cc0ca2e52334ce507a0a4c4a34d",
+      "source_git_blob_sha": "be59895cd487520c5e027c56d935412d1af70406",
+      "source_git_mode": "100644",
+      "bytes": 170
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/references/INDEX.md",
+      "sha256": "447520640f188bf6e39015440e65a437a189070bbb64aca388ab41388ad8e9f3",
+      "source_git_blob_sha": "5431c9047f1abbd924c701e8a92da7b237d823ae",
+      "source_git_mode": "100644",
+      "bytes": 2959
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/references/advanced-guides.md",
+      "sha256": "fe278389c8d4c9c0b69bbd42aee84e5672d23126af5bd75c1442edd5e4a73b21",
+      "source_git_blob_sha": "83384acf5d11ad12d7c5731d967ede4af3f4229f",
+      "source_git_mode": "100644",
+      "bytes": 5594
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/references/best-practices.md",
+      "sha256": "9cd5dfce68665a29188629d476a2340adf64b63b6a345a65a99353aa52bae6dd",
+      "source_git_blob_sha": "e9a67da0ee475ee5b4bdb3bc8248ae626a85ffea",
+      "source_git_mode": "100644",
+      "bytes": 4383
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/references/core-concepts.md",
+      "sha256": "b9ac18aced134bc0630d63d0d30644713f4ded37b245768d89e7493ee7ab146e",
+      "source_git_blob_sha": "2a10a1466754ba80b0edacfaacb370a0d7139f50",
+      "source_git_mode": "100644",
+      "bytes": 5818
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/references/getting-started.md",
+      "sha256": "7e4b0b6a19dee43fbcc1590e0bef7a1c40f8cb4da30e527ee701e3079f90db1b",
+      "source_git_blob_sha": "d6bec9f33b16b2864e6a92db92511d424c831012",
+      "source_git_mode": "100644",
+      "bytes": 4225
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/references/platform-integration.md",
+      "sha256": "b0b169e2d6faf217ee54909e9abaf4392b523d1ec3cab4bd01ac918563e062a7",
+      "source_git_blob_sha": "191ee6c436bdce630add2784208b031ba5f94889",
+      "source_git_mode": "100644",
+      "bytes": 6030
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/references/structured-data.md",
+      "sha256": "e3831feaf89dd22945494d3d06f41f2c78d72aa47db3e8ba974cdc9d419dd954",
+      "source_git_blob_sha": "4c20dc38313d763a346fb117599a44001decf5ea",
+      "source_git_mode": "100644",
+      "bytes": 4368
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/scripts/generate-component.py",
+      "sha256": "4dfd37a39ae4b25f837910a182f8f86497c04d174606abf9b730c8bae92f2007",
+      "source_git_blob_sha": "9be78f49e1d8c021b53ef972b483c6ff436b61f1",
+      "source_git_mode": "100755",
+      "bytes": 2113
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/scripts/generate-server.py",
+      "sha256": "d0156ecea0eeda72817dd9d39c2cb40ea88e26133739a07cc1ccb21b6c64f801",
+      "source_git_blob_sha": "3ca32550894d84c792323c228d5218b1d6f45b69",
+      "source_git_mode": "100755",
+      "bytes": 2319
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/scripts/list-templates.py",
+      "sha256": "2e486345efd295f27851de97aab3ab3115c2a6a07ef7f72b5d60e709289969ec",
+      "source_git_blob_sha": "db23db63e1d008d5939ceb5a3fa634775704a24d",
+      "source_git_mode": "100755",
+      "bytes": 2611
+    }
+  ]
+}

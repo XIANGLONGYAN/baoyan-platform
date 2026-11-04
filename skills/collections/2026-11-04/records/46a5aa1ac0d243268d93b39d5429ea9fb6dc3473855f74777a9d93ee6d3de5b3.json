@@ -4,14 +4,15 @@
   "source_url": "https://github.com/TriliumNext/Trilium/blob/cc50d177917f0f0acebd476ef01ffe6719220768/.claude/skills/writing-documentation/SKILL.md",
   "source_path": ".claude/skills/writing-documentation/SKILL.md",
   "source_commit": "cc50d177917f0f0acebd476ef01ffe6719220768",
-  "retrieved_at": "2026-11-04T16:29:45.371968+00:00",
+  "retrieved_at": "2026-11-04T20:43:13.221048+00:00",
   "source_git_blob_sha": "1282b016908e1e154057d387f0041eb981d5bfbd",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 38699,
   "discovery_origins": [
     "skillsmp:initial:interview:mock interview",
-    "skillsmp:initial:language:english speaking"
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:pagination-followup:pdf:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -25,7 +26,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:29:45.371968+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "writing-documentation",
   "description": "Use whenever a change is user-facing — a new feature, a moved or removed button, a label, a shortcut, an option, a default, a note type, a collection view, an import format — or when asked to write, fix, restructure or audit Trilium's documentation (\"document this\", \"update the User Guide\", \"add a page for X\", \"is X documented?\", \"which page describes X?\", \"the docs still say…\", \"rename/move this page\", \"add a screenshot\", \"which icon do I use?\"). Covers the docs trees (`docs/User Guide`, `docs/Developer Guide`, `docs/Release Notes`) and the generated in-app help, `!!!meta.json` (noteId, shareAlias, iconClass, attachments), the User Guide house style (register, templates, reference pills, `<kbd>`, admonitions, figures, `bx`/`cke`/`tn-brand` icon spans), and `docs.mjs` (find/show/scaffold pages, register images, rename/move/delete, map a diff to affected pages, audit, regenerate the in-app help). A user-facing change is not finished until the User Guide describes it, in the same commit.",
   "sha256": "494318e368de853fdc50a1539086bf84a04acfd4926ab19eda8f0e1787221bc5",
@@ -39,6 +46,7 @@
   "license": "AGPL-3.0",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/TriliumNext/Trilium/cc50d177917f/.claude/skills/writing-documentation/SKILL.md",
   "resource_files": [
     {
@@ -69,8 +77,5 @@
       "source_git_mode": "100644",
       "bytes": 14643
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

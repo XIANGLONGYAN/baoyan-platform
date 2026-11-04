@@ -1,0 +1,105 @@
+{
+  "id": "nearthink/agent-skills@a6db1bdf02bd4f50f6ef16f27296856081e29acc:skills/deskclaw-xlsx/SKILL.md",
+  "repository": "nearthink/agent-skills",
+  "source_url": "https://github.com/nearthink/agent-skills/blob/a6db1bdf02bd4f50f6ef16f27296856081e29acc/skills/deskclaw-xlsx/SKILL.md",
+  "source_path": "skills/deskclaw-xlsx/SKILL.md",
+  "source_commit": "a6db1bdf02bd4f50f6ef16f27296856081e29acc",
+  "retrieved_at": "2026-11-04T19:59:32.021376+00:00",
+  "source_git_blob_sha": "6871b485d105e2b6d47c5622df23971df5221ada",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "xlsx",
+  "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path. The deliverable must be a spreadsheet file.",
+  "sha256": "36cb2a88c3ceac60fd3436965f0bb0f4abf66b07bfa2bdd091cc2337c8c371b7",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/nearthink/agent-skills/a6db1bdf02bd/skills/deskclaw-xlsx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/deskclaw-xlsx/.skillshub-meta.json",
+      "sha256": "3e82940198e7e069f931996beff7ba9adf6525fc2f5a1ff8b4eca0705a5b4741",
+      "source_git_blob_sha": "bfb8aded23bd6fd371a4c2c0536b495be4edcdf9",
+      "source_git_mode": "100644",
+      "bytes": 141
+    },
+    {
+      "source_path": "skills/deskclaw-xlsx/scripts/core/__init__.py",
+      "sha256": "e0247d80602c008a26f33bbda062e460519935df051d01e80eeae799f5941ff4",
+      "source_git_blob_sha": "da21274e5b858afd637fabb37179d0fa8e45eeba",
+      "source_git_mode": "100644",
+      "bytes": 1117
+    },
+    {
+      "source_path": "skills/deskclaw-xlsx/scripts/core/chart.py",
+      "sha256": "b93cb03075700e565c09131e7e7efaaa355ef4b165826458924595c658a0663e",
+      "source_git_blob_sha": "fa032105fdd86f49495d5f641d0843c15df48b87",
+      "source_git_mode": "100644",
+      "bytes": 1892
+    },
+    {
+      "source_path": "skills/deskclaw-xlsx/scripts/core/data.py",
+      "sha256": "5e3d9529513d1c473fb63a8746707747111d215578b43dc63b274d1938744168",
+      "source_git_blob_sha": "3c8f0c51e6d3ba4b4eb753e6452f9c5fd91fdd19",
+      "source_git_mode": "100644",
+      "bytes": 1744
+    },
+    {
+      "source_path": "skills/deskclaw-xlsx/scripts/core/formatting.py",
+      "sha256": "d03f21169575c88c37e4a4babd0d1890905f4470f4cf0686c21038930bea01be",
+      "source_git_blob_sha": "72c61b4ddac320c839252cb82875b97af440a944",
+      "source_git_mode": "100644",
+      "bytes": 3254
+    },
+    {
+      "source_path": "skills/deskclaw-xlsx/scripts/core/formula.py",
+      "sha256": "8da04d7325f436892b025867dd20ca79aa452c496703fa8c61866f8c4a3309cc",
+      "source_git_blob_sha": "a1402da632660e0754c336ed01a7e44e91528e67",
+      "source_git_mode": "100644",
+      "bytes": 1152
+    },
+    {
+      "source_path": "skills/deskclaw-xlsx/scripts/core/sheet.py",
+      "sha256": "653649985828b86b1e177da97564d24600c21ebbf20b8231c169300870967137",
+      "source_git_blob_sha": "e61a85e5e5da883b9e5ba401dd2be182a22ce5a3",
+      "source_git_mode": "100644",
+      "bytes": 6216
+    },
+    {
+      "source_path": "skills/deskclaw-xlsx/scripts/core/table.py",
+      "sha256": "87be8e3dd58b46801790fe3594f1ed8518fd54d1c58e18d763e6f70171d216e9",
+      "source_git_blob_sha": "1f229dbef379a5f3e850e966c5d8a844c1fc4060",
+      "source_git_mode": "100644",
+      "bytes": 3692
+    },
+    {
+      "source_path": "skills/deskclaw-xlsx/scripts/core/workbook.py",
+      "sha256": "3d1babc04e81d616e77936101f6a48213bee867e000ddd30197e2bc9189351c9",
+      "source_git_blob_sha": "d1857a41c8a3850b68af8a0e544fc2f8a16be3da",
+      "source_git_mode": "100644",
+      "bytes": 1528
+    },
+    {
+      "source_path": "skills/deskclaw-xlsx/scripts/excel_tool.py",
+      "sha256": "7a5b2340c658d2186d6fab46da3027d188a9db9498837a06b508338701f07dd9",
+      "source_git_blob_sha": "31d12cddd77a425746e3a9489b369f5d34bc2448",
+      "source_git_mode": "100644",
+      "bytes": 10432
+    }
+  ]
+}

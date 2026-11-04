@@ -4,21 +4,29 @@
   "source_url": "https://github.com/agentscope-ai/QwenPaw/blob/f56c672c0aaa0bc1cc43934e79c1f01a4c18541e/src/qwenpaw/agents/skills/xlsx-zh/SKILL.md",
   "source_path": "src/qwenpaw/agents/skills/xlsx-zh/SKILL.md",
   "source_commit": "f56c672c0aaa0bc1cc43934e79c1f01a4c18541e",
-  "retrieved_at": "2026-11-04T15:48:14.264767+00:00",
+  "retrieved_at": "2026-11-04T20:43:15.803086+00:00",
   "source_git_blob_sha": "f59cf26f1d5dc5e3c31c7707f60403ea62fea145",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 37346,
   "discovery_origins": [
     "skillsmp:initial:application_writing:个人陈述",
     "skillsmp:initial:decision:决策分析",
     "skillsmp:initial:documents:幻灯片",
-    "skillsmp:initial:profile:个人知识库"
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:pagination-followup:pdf:page2",
+    "skillsmp:pagination-followup:resume extraction:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:48:14.264767+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "xlsx",
   "description": "当电子表格文件是主要输入或输出时",
   "sha256": "4b3778ce5b2a4bc9f9147772e41842d7df6b123b80c853d25d40fa142ef745b3",
@@ -31,9 +39,7 @@
   "license": "custom-review-required",
   "source_license_path": "src/qwenpaw/agents/skills/xlsx-zh/LICENSE.txt",
   "declared_skill_license": "Proprietary. LICENSE.txt has complete terms",
+  "license_evidence": "bundled-source-license",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

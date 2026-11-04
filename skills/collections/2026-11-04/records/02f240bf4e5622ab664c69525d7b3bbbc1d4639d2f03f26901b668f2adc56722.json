@@ -1,0 +1,289 @@
+{
+  "id": "Gianni03/gianni-skills@4b05f71247dd7635a578ad437e0e6932f86d8315:skills/job-search/SKILL.md",
+  "repository": "Gianni03/gianni-skills",
+  "source_url": "https://github.com/Gianni03/gianni-skills/blob/4b05f71247dd7635a578ad437e0e6932f86d8315/skills/job-search/SKILL.md",
+  "source_path": "skills/job-search/SKILL.md",
+  "source_commit": "4b05f71247dd7635a578ad437e0e6932f86d8315",
+  "retrieved_at": "2026-11-04T20:39:51.180227+00:00",
+  "source_git_blob_sha": "bece0d887c9766fb864e1fc6c9d3f3f7045ed5df",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "github-code-size-partition:\"mock interview\" filename:SKILL.md size:0..6143:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "job-search",
+  "description": "Trigger: buscar trabajo, buscar ofertas, buscar empleos, job search, scrape jobs, new jobs, ofertas laborales, vagas, buscar vacantes, hay algo nuevo. Search live job postings across LinkedIn, GetOnBoard, Computrabajo, RemoteOK, freehire, and public Telegram channels; filter by location and recency; deduplicate across runs; score against a configurable profile; and render an interactive HTML report with applied / out-of-scope feedback that trains the next run.",
+  "sha256": "2ef0ae213eed29bc62566eda3d41cdc77f95b5c619b1616f4a35154b007e424c",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": null,
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/Gianni03/gianni-skills/4b05f71247dd/skills/job-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/job-search/assets/profile-guide.md",
+      "sha256": "36f34c6d5b08f5a4fec92436a807f14dccc297b1e72e8338ba6246c92a0fc755",
+      "source_git_blob_sha": "345115aa894caad3594067ea10c8766695c2161f",
+      "source_git_mode": "100644",
+      "bytes": 12443
+    },
+    {
+      "source_path": "skills/job-search/assets/search-plan.example.json",
+      "sha256": "157d626c0cd95863083560a274d6d6a533a60bd5a794809d331cadaa9aab23f1",
+      "source_git_blob_sha": "348def3e26cb9edbacb424498e6d035eab3265d7",
+      "source_git_mode": "100644",
+      "bytes": 2496
+    },
+    {
+      "source_path": "skills/job-search/assets/search-recipes.md",
+      "sha256": "928891d54f472de295e656a050c012a873c53a4649e4e31b739cadc0d6aadfbb",
+      "source_git_blob_sha": "af4aa8166043bcdd430f653a28463bf059104f17",
+      "source_git_mode": "100644",
+      "bytes": 6752
+    },
+    {
+      "source_path": "skills/job-search/bin/freehire",
+      "sha256": "7c019a6ba265716484faea7e4608a804a352786f94cae52d9909ccec09ee5b21",
+      "source_git_blob_sha": "d4aaa04eecad4426e804ed3761d3c68732a6c9d1",
+      "source_git_mode": "100755",
+      "bytes": 207
+    },
+    {
+      "source_path": "skills/job-search/bin/linkedin",
+      "sha256": "e4a39f8f277f9283f4c7eba05958d890e57d20312c029a6acadff5c337a6bb1d",
+      "source_git_blob_sha": "385e18edfd68cfc1de8d1fd82ba41d884da9ad55",
+      "source_git_mode": "100755",
+      "bytes": 207
+    },
+    {
+      "source_path": "skills/job-search/bin/portals",
+      "sha256": "942b3f2515057d9da1873b5a0bd6ef751cc9c84bff6799eff6582f2a59c2877b",
+      "source_git_blob_sha": "be068e197aaf38c5441d17b0666a69a3e5393f7f",
+      "source_git_mode": "100755",
+      "bytes": 229
+    },
+    {
+      "source_path": "skills/job-search/portals/cli/cli.ts",
+      "sha256": "fb85254466df33051552cbfe1b344e91f2e1249778492573748f4e72afa070b8",
+      "source_git_blob_sha": "50c4ded0951941c520ee2d4d991e00a224148fe7",
+      "source_git_mode": "100644",
+      "bytes": 6818
+    },
+    {
+      "source_path": "skills/job-search/portals/cli/sources/computrabajo.ts",
+      "sha256": "ed12f426d07f2e931c1ff266f3bd9f18f1a246c61adb2b7ced0512d03ac24ca0",
+      "source_git_blob_sha": "ea1599d6202fb7bc00bdd0e8b2370d3156f50022",
+      "source_git_mode": "100644",
+      "bytes": 3806
+    },
+    {
+      "source_path": "skills/job-search/portals/cli/sources/getonbrd.ts",
+      "sha256": "650a315a129352c58976a80b4828562dde15d772dc09bbe3383a15c0d41296b8",
+      "source_git_blob_sha": "6ca56034028c3808d2f6bbb5a56718326ee269f9",
+      "source_git_mode": "100644",
+      "bytes": 3036
+    },
+    {
+      "source_path": "skills/job-search/portals/cli/sources/remoteok.ts",
+      "sha256": "cb9a0c39db3003279902210c83dc2340be240e1e84f79501a16eb38d3b28ea0e",
+      "source_git_blob_sha": "830ee16565d810380d615c550fd80bac3c673d3b",
+      "source_git_mode": "100644",
+      "bytes": 1891
+    },
+    {
+      "source_path": "skills/job-search/portals/cli/sources/telegram.ts",
+      "sha256": "7f76b040a30602191c1529e57ad366197231b09088434ed80243146b26ef6ef2",
+      "source_git_blob_sha": "12e71e6b135a9b166d76f13bde39f8b82d3dbedf",
+      "source_git_mode": "100644",
+      "bytes": 6206
+    },
+    {
+      "source_path": "skills/job-search/portals/cli/types.ts",
+      "sha256": "bc26af787c00b3afe3acf7c938567980657985110a3628869bb583dff583b780",
+      "source_git_blob_sha": "a61a8936d8613d6726a0e70ae5b7b3d30c732f03",
+      "source_git_mode": "100644",
+      "bytes": 484
+    },
+    {
+      "source_path": "skills/job-search/portals/freehire-search/README.md",
+      "sha256": "98f7c5819eb697484b7282d06a1b3fed2e7457bf6806da9b72170df408ca2bf1",
+      "source_git_blob_sha": "35bc65dec734f713f63b4b0af2ab3e60827def0e",
+      "source_git_mode": "100644",
+      "bytes": 12678
+    },
+    {
+      "source_path": "skills/job-search/portals/freehire-search/cli/README.md",
+      "sha256": "eaaa6c330bf80ff47419e5e45dea702104d15d3fbf9eed177f1ff6231ef5fbac",
+      "source_git_blob_sha": "e1d14e67f7e138c266ffadbb90bb8f5b2ccafc1f",
+      "source_git_mode": "100644",
+      "bytes": 4486
+    },
+    {
+      "source_path": "skills/job-search/portals/freehire-search/cli/package.json",
+      "sha256": "24b647699d9e1ec97dfe61f00361dbc250bb2cc189da2d64b03d29ce4fcf4b33",
+      "source_git_blob_sha": "54654104ce39d567b828583f19a72af09e2ab370",
+      "source_git_mode": "100644",
+      "bytes": 612
+    },
+    {
+      "source_path": "skills/job-search/portals/freehire-search/cli/src/cli.ts",
+      "sha256": "b28275de93072da738696cefd8be7889a9fdf8e7da0f721589c3593958b590c2",
+      "source_git_blob_sha": "54c45790863ab588fc1214c1777c4a5cd5d2c453",
+      "source_git_mode": "100644",
+      "bytes": 13468
+    },
+    {
+      "source_path": "skills/job-search/portals/freehire-search/cli/src/commands/detail.ts",
+      "sha256": "88f1eb709471947c470901ced1b47658f2c0b47568fc2b9f1c766f265777cc0a",
+      "source_git_blob_sha": "405e0f995feb0d694e63e9d6375bb8ae02c66605",
+      "source_git_mode": "100644",
+      "bytes": 2317
+    },
+    {
+      "source_path": "skills/job-search/portals/freehire-search/cli/src/commands/search.ts",
+      "sha256": "52ede5dc1258141a4c0bc724e016e982c8ee940db1114a306b706210f282f6ef",
+      "source_git_blob_sha": "ac8a5e4aaa3be5451980c0f3bb2ef2674de8e4ba",
+      "source_git_mode": "100644",
+      "bytes": 8324
+    },
+    {
+      "source_path": "skills/job-search/portals/freehire-search/cli/src/helpers.ts",
+      "sha256": "4e48bbccf053e43472b717c6265b13bbd38c1121f0e03aa721dc5d4b9432a55d",
+      "source_git_blob_sha": "83ad3718dac00dc4a0d58f5f41d83f9f1d5f8289",
+      "source_git_mode": "100644",
+      "bytes": 12335
+    },
+    {
+      "source_path": "skills/job-search/portals/freehire-search/cli/tsconfig.json",
+      "sha256": "e8cfa7758faa1987018f24f92e5e8207b7c80222c473fb3dc0b37e83d29684c1",
+      "source_git_blob_sha": "9e46917c5c28c9ccd588909917e8fa0cc7c7a8fa",
+      "source_git_mode": "100644",
+      "bytes": 305
+    },
+    {
+      "source_path": "skills/job-search/portals/freehire-search/url-reference.md",
+      "sha256": "7ebc897a791b6e5b0ef8f23bfa4740d726e5388cc52a3ae68e5055fd4a95bfca",
+      "source_git_blob_sha": "d05e71e79a3aa42d0e77131f550cbe6664323da4",
+      "source_git_mode": "100644",
+      "bytes": 7414
+    },
+    {
+      "source_path": "skills/job-search/portals/linkedin-search/README.md",
+      "sha256": "04807d7fde3b2f14ab16db11ddf2649d7798ac97a14d5bd9b037bd2bc1305c72",
+      "source_git_blob_sha": "56e24480d76b86b4624f7ffb19fe8b5b1f874636",
+      "source_git_mode": "100644",
+      "bytes": 3930
+    },
+    {
+      "source_path": "skills/job-search/portals/linkedin-search/cli/README.md",
+      "sha256": "476953d9d4fa08fb58b9837186847d13a5fc3e0be804354deb5ec0dd0c2504f0",
+      "source_git_blob_sha": "319eb336e502a95283ef5fd133e8e42694fe1447",
+      "source_git_mode": "100644",
+      "bytes": 2304
+    },
+    {
+      "source_path": "skills/job-search/portals/linkedin-search/cli/package.json",
+      "sha256": "758e2cc874d7ea4e798f418683c91b2b97c2eefa9676e957687613d5b2d5bf41",
+      "source_git_blob_sha": "fa75d4bf95f933701038486647bccc639348b7dc",
+      "source_git_mode": "100644",
+      "bytes": 577
+    },
+    {
+      "source_path": "skills/job-search/portals/linkedin-search/cli/src/cli.ts",
+      "sha256": "dd029457755bf89518bf042b77ba8fcf9b4fd40649adce391d3396bdf94d8533",
+      "source_git_blob_sha": "ffda2bd536e9572688367f4d142fe346bdb333cc",
+      "source_git_mode": "100644",
+      "bytes": 9238
+    },
+    {
+      "source_path": "skills/job-search/portals/linkedin-search/cli/src/commands/detail.ts",
+      "sha256": "24784b81fe332ff8ff1e430507de7bfea9cc847411c4f1ebca0fcd3ea78c241e",
+      "source_git_blob_sha": "5c8007915cb0f6e3c7b3647347c974f1667b7297",
+      "source_git_mode": "100644",
+      "bytes": 2902
+    },
+    {
+      "source_path": "skills/job-search/portals/linkedin-search/cli/src/commands/search.ts",
+      "sha256": "ae58e00063cf1f8f66a9362f6eea95a6dad5ccada818926edb5eadc8120c90fa",
+      "source_git_blob_sha": "37eaac21a289d96f3ff999184de9d2e2c03b5939",
+      "source_git_mode": "100644",
+      "bytes": 2517
+    },
+    {
+      "source_path": "skills/job-search/portals/linkedin-search/cli/src/helpers.ts",
+      "sha256": "13f98898a2018d734d5aea3e62bf95a489b83cb57e944fbbbde7f00ad9948b5c",
+      "source_git_blob_sha": "4bce89adbbbd68615f68006d99aed5d106291b37",
+      "source_git_mode": "100644",
+      "bytes": 10320
+    },
+    {
+      "source_path": "skills/job-search/portals/linkedin-search/cli/tsconfig.json",
+      "sha256": "e8cfa7758faa1987018f24f92e5e8207b7c80222c473fb3dc0b37e83d29684c1",
+      "source_git_blob_sha": "9e46917c5c28c9ccd588909917e8fa0cc7c7a8fa",
+      "source_git_mode": "100644",
+      "bytes": 305
+    },
+    {
+      "source_path": "skills/job-search/portals/linkedin-search/url-reference.md",
+      "sha256": "5aae58f73416110c4218544bfbe7bef47834e28968f32ed204ba0e3210f76ffc",
+      "source_git_blob_sha": "bf368ded5a07457ddce8a38c1303abd640b124c2",
+      "source_git_mode": "100644",
+      "bytes": 1557
+    },
+    {
+      "source_path": "skills/job-search/profile.example.json",
+      "sha256": "700dc0c8031ad591a2a4c66ca7aaa2bca6bccca93f21f32a61ed27cdf0940df1",
+      "source_git_blob_sha": "0f4325f12c18d92ce37209c544ef74078983571b",
+      "source_git_mode": "100644",
+      "bytes": 4698
+    },
+    {
+      "source_path": "skills/job-search/tools/dedupe.py",
+      "sha256": "fe6f8d2f4375ebc60a759543e6cfc80d899dbc0e817fb3e4e7d99c82942f27ee",
+      "source_git_blob_sha": "1e44a2fc13d67740a57e527f71779ac79cbd791b",
+      "source_git_mode": "100755",
+      "bytes": 13772
+    },
+    {
+      "source_path": "skills/job-search/tools/feedback.py",
+      "sha256": "811a349e8439502c1a43448140b42091a3815a28119b826173ba89e6d454de05",
+      "source_git_blob_sha": "15cecde885d217c0b6d00c9faa9cd1cdfa381443",
+      "source_git_mode": "100755",
+      "bytes": 8394
+    },
+    {
+      "source_path": "skills/job-search/tools/render.py",
+      "sha256": "3d82b94a831cd101cf7c3bf7e17a592a7210e608f96f949674a7b2ffa15c655b",
+      "source_git_blob_sha": "314fafe9b81d342817ee177c1cb4fbc0f0a61591",
+      "source_git_mode": "100755",
+      "bytes": 38365
+    },
+    {
+      "source_path": "skills/job-search/tools/run.py",
+      "sha256": "0ecb40e2a69cbd3a7e3d213f65f69a2253c765c548e16bd373eb79bf6635911d",
+      "source_git_blob_sha": "09ae67482a86b7d07bf5470065e35fac890e3515",
+      "source_git_mode": "100755",
+      "bytes": 8856
+    },
+    {
+      "source_path": "skills/job-search/tools/serve.py",
+      "sha256": "6f5adaf65212826103d8d8e5afcd6c803f31ebd365900ab2d64cb39d64b39fa2",
+      "source_git_blob_sha": "0017ee0ad19d7f37ff5a526589889d4a557258b0",
+      "source_git_mode": "100755",
+      "bytes": 4458
+    }
+  ]
+}

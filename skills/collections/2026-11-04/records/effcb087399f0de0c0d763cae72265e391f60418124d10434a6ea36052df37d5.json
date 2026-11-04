@@ -1,0 +1,78 @@
+{
+  "id": "nearthink/agent-skills@a6db1bdf02bd4f50f6ef16f27296856081e29acc:skills/deskclaw-pptx/SKILL.md",
+  "repository": "nearthink/agent-skills",
+  "source_url": "https://github.com/nearthink/agent-skills/blob/a6db1bdf02bd4f50f6ef16f27296856081e29acc/skills/deskclaw-pptx/SKILL.md",
+  "source_path": "skills/deskclaw-pptx/SKILL.md",
+  "source_commit": "a6db1bdf02bd4f50f6ef16f27296856081e29acc",
+  "retrieved_at": "2026-11-04T19:59:27.617663+00:00",
+  "source_git_blob_sha": "a5453f48432b70a5ee254119c0523596cd2b3342",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pptx",
+  "description": "Use this skill whenever the user wants to create, read, edit, or manipulate PowerPoint presentations (.pptx files). Triggers include: any mention of 'PowerPoint', 'PPT', '.pptx', 'slides', 'presentation', or requests to produce or edit slide decks, pitch decks, or presentation files. Also use when extracting text from slides, adding slides/tables/charts/shapes, or populating placeholders. If the user asks for a 'deck', 'slides', 'pitch', or similar deliverable as a .pptx file, use this skill. Do NOT use for Word documents, spreadsheets, or general coding tasks unrelated to presentations.",
+  "sha256": "8c80404241aa4324bcbab83d821e455b7e5d02c29116068e69eac71eeda3f36d",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/nearthink/agent-skills/a6db1bdf02bd/skills/deskclaw-pptx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/deskclaw-pptx/.skillshub-meta.json",
+      "sha256": "69c3c0454e281eadf33a109cfee23ad5786a38cecf1ea32a58196b80299fff67",
+      "source_git_blob_sha": "a2556c3532e6567c2f9cabb13e02fee716d17648",
+      "source_git_mode": "100644",
+      "bytes": 141
+    },
+    {
+      "source_path": "skills/deskclaw-pptx/scripts/core/__init__.py",
+      "sha256": "7963a9bd71893e247e51ac0ac38400927ffdbaba1b1352d7ef82a8f5e41cb696",
+      "source_git_blob_sha": "e305c1aee4685f6ff139393c2898310bbd74f6e6",
+      "source_git_mode": "100644",
+      "bytes": 887
+    },
+    {
+      "source_path": "skills/deskclaw-pptx/scripts/core/content.py",
+      "sha256": "1d65838ea444332a3886a53a8e207e628c4c99a10d81bad10bf8e5bd06d95e43",
+      "source_git_blob_sha": "b4268d8bc98f2e8f43ce8e0efa35825aa0923c60",
+      "source_git_mode": "100644",
+      "bytes": 5340
+    },
+    {
+      "source_path": "skills/deskclaw-pptx/scripts/core/presentation.py",
+      "sha256": "de4333fae807c3bd74cb3736b8efe3d40ecbb9a3231d591fbd1abd8c0c9d73d1",
+      "source_git_blob_sha": "b595d33e90224f84fbd02713ff0b2217933a0c7c",
+      "source_git_mode": "100644",
+      "bytes": 3427
+    },
+    {
+      "source_path": "skills/deskclaw-pptx/scripts/core/structural.py",
+      "sha256": "090cfe6922417fbbcf2b9d8860addc2e44069b8059e2157a3198eb855e0940a2",
+      "source_git_blob_sha": "be04e90fab5584f965d4488961200e7e794f4a77",
+      "source_git_mode": "100644",
+      "bytes": 5038
+    },
+    {
+      "source_path": "skills/deskclaw-pptx/scripts/ppt_tool.py",
+      "sha256": "f032d21d5d45caa200608c888d7f518b3e412eb7d8063169197567804cb23d92",
+      "source_git_blob_sha": "07f68ec746bac1a15185393dd7abb9ae174076de",
+      "source_git_mode": "100644",
+      "bytes": 8566
+    }
+  ]
+}

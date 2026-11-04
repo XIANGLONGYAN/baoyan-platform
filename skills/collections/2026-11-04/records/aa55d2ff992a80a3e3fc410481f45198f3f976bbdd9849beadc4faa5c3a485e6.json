@@ -1,0 +1,91 @@
+{
+  "id": "google/adk-recipes@1e5ed1a5713b739ff8ba58b39454c02bf8bad118:.agents/skills/make-python-recipe-deployable/SKILL.md",
+  "repository": "google/adk-recipes",
+  "source_url": "https://github.com/google/adk-recipes/blob/1e5ed1a5713b739ff8ba58b39454c02bf8bad118/.agents/skills/make-python-recipe-deployable/SKILL.md",
+  "source_path": ".agents/skills/make-python-recipe-deployable/SKILL.md",
+  "source_commit": "1e5ed1a5713b739ff8ba58b39454c02bf8bad118",
+  "retrieved_at": "2026-11-04T20:28:31.896912+00:00",
+  "source_git_blob_sha": "af8aa92936c85f2ca683dd6d36daf2fd3bc9c674",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 10577,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "make-python-recipe-deployable",
+  "description": "Makes an existing Python recipe deployable: generates the serving files a container needs (Dockerfile, .dockerignore, fast_api_app.py, app_utils/a2a.py, app_utils/services.py, app_utils/reasoning_engine_adapter.py) and configures the recipe to match (required serving dependencies, the App object in agent.py, the hatch wheel package, manifest.deployable). Interactive by design — it asks the recipe owner about runtime data directories and stops for a human decision when a recipe needs an ADK migration or carries a legacy app_utils generation. When docker is available it offers to PROVE the claim: it builds the generated Dockerfile, runs it, probes it, and refuses to flag a recipe deployable if the container does not come up. Does NOT deploy or write terraform. Use when the user wants to \"make this recipe deployable\", \"add a Dockerfile to a recipe\", \"add the serving files\", \"containerize a recipe\", \"verify the container builds\", or prepare a recipe for Cloud Build / Artifact Registry.",
+  "sha256": "33c9d141545c23fcaf8cf70dc875beef0e7830544d18e4a07bed7a4e31acdbeb",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/google/adk-recipes/1e5ed1a5713b/.agents/skills/make-python-recipe-deployable/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/make-python-recipe-deployable/resources/templates/Dockerfile",
+      "sha256": "2340dbe603ef014f83c6f5cc44ef36bf7af2e9d0b5035406d7aee7bb425dec5e",
+      "source_git_blob_sha": "e28f20a3c6e4e838c6c695371fbefe8fd0767ea8",
+      "source_git_mode": "100644",
+      "bytes": 953
+    },
+    {
+      "source_path": ".agents/skills/make-python-recipe-deployable/resources/templates/app_utils/a2a.py",
+      "sha256": "fa3b1c5c1bd36b08376dd2eef3f0b94a23de56ec6bd60eb397927f7c77e18e6b",
+      "source_git_blob_sha": "5244a0d41514cd7c13363f8e7eecba20d68381c1",
+      "source_git_mode": "100644",
+      "bytes": 6201
+    },
+    {
+      "source_path": ".agents/skills/make-python-recipe-deployable/resources/templates/app_utils/reasoning_engine_adapter.py",
+      "sha256": "c03602c090b949899b9fcc4a22c6ad86b8ea7fe24a7ed1e70220cc81ce9c5af2",
+      "source_git_blob_sha": "3835806c1ba60aac7e1d17da01fef218d0ef8ddf",
+      "source_git_mode": "100644",
+      "bytes": 5311
+    },
+    {
+      "source_path": ".agents/skills/make-python-recipe-deployable/resources/templates/app_utils/services.py",
+      "sha256": "6c910da76221281f613b713ad5fc32f608f9e8841a9af942b8f15eed33820fb7",
+      "source_git_blob_sha": "d79b76b0457ce824ce8139c1202f1f70509f20d7",
+      "source_git_mode": "100644",
+      "bytes": 2853
+    },
+    {
+      "source_path": ".agents/skills/make-python-recipe-deployable/resources/templates/fast_api_app.py",
+      "sha256": "4cebf577dcc5a42f73cb8446249ad4f336c1d8ef85a1d2c26d03f5cf89e20c52",
+      "source_git_blob_sha": "d7261455fa28c33fb21a39a9e926c7e113d0b6dd",
+      "source_git_mode": "100644",
+      "bytes": 3046
+    },
+    {
+      "source_path": ".agents/skills/make-python-recipe-deployable/scripts/make_deployable.py",
+      "sha256": "7c8b377ce9ae5662ae9121a27f17429f236bce84a4f3f7b8547e665408aceee6",
+      "source_git_blob_sha": "2065d4c89e0b3fabf2c309e784456b7083a5056d",
+      "source_git_mode": "100644",
+      "bytes": 138442
+    },
+    {
+      "source_path": ".agents/skills/make-python-recipe-deployable/tests/conftest.py",
+      "sha256": "97c097c8f924064bf767160b3f5aadb673e799101197ac98ad64741fd527a333",
+      "source_git_blob_sha": "2d55a0f3c1f09dd69c93ac7c9804f29564e16534",
+      "source_git_mode": "100644",
+      "bytes": 919
+    },
+    {
+      "source_path": ".agents/skills/make-python-recipe-deployable/tests/test_make_deployable.py",
+      "sha256": "65fa080a53e71a52c9775fe671361a296f6f1f9eeed93116b4e80062a82f545f",
+      "source_git_blob_sha": "1b95b3d29813ef7630090960dc7f93a7040a0e49",
+      "source_git_mode": "100644",
+      "bytes": 111304
+    }
+  ]
+}

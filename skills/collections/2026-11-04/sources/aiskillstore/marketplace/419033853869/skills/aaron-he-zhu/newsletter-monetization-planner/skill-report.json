@@ -1,0 +1,1263 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "generated_at": "2026-07-27T11:30:06.380Z",
+    "slug": "aaron-he-zhu-newsletter-monetization-planner",
+    "source_url": "https://github.com/aaron-he-zhu/aaron-marketing-skills/tree/main/email/nurture/newsletter-monetization-planner",
+    "source_ref": "main",
+    "model": "claude",
+    "analysis_version": "3.0.0",
+    "source_type": "community",
+    "content_hash": "61fc0eb25768de0bb4821426c0ae71d2aad6bed1cf6ce7cece48b3a5d02322fe",
+    "tree_hash": "51db5ed42927ed7dbcc1d63ddd1c84d98d903df511f6053c2a51d94bfd8291f6",
+    "provenance": {
+      "model_effective": "claude",
+      "fallback_chain": [
+        {
+          "agent": "codex",
+          "outcome": "failed",
+          "error": "2026-07-27T11:30:06.472117Z ERROR codex_models_manager::manager: failed to refresh available models: Missing environment variable: `HELM_API_KEY`.\n2026-07-27T11:30:06.501993Z ERROR codex_models_manage…"
+        },
+        {
+          "agent": "claude",
+          "outcome": "failed",
+          "error": "Unknown error"
+        },
+        {
+          "agent": "codex",
+          "outcome": "failed",
+          "error": "2026-07-27T11:30:33.179811Z ERROR codex_models_manager::manager: failed to refresh available models: Missing environment variable: `HELM_API_KEY`.\n2026-07-27T11:30:33.199875Z ERROR codex_models_manage…"
+        },
+        {
+          "agent": "claude",
+          "outcome": "success"
+        }
+      ],
+      "analysis_version": "3.0.0"
+    },
+    "upstream_version_raw": "19.0.0",
+    "upstream_version_normalized": "19.0.0",
+    "upstream_version_source": "metadata.version",
+    "upstream_version_status": "not_bumped",
+    "upstream_commit_sha": "872fb912bb0b55629302d813e22b01895c09c809"
+  },
+  "skill": {
+    "name": "newsletter-monetization-planner",
+    "description": "Plan paid subscriptions, sponsorship inventory, referral loops, and disclosure checks for a newsletter using clearly labeled assumptions.",
+    "summary": "Build transparent newsletter revenue models and sponsorship rate cards.",
+    "icon": "📦",
+    "version": "19.0.0",
+    "author": "aaron-he-zhu",
+    "license": "Apache-2.0",
+    "tags": [
+      "newsletter",
+      "monetization",
+      "sponsorship",
+      "subscriptions",
+      "revenue-planning"
+    ],
+    "supported_tools": [
+      "claude",
+      "codex",
+      "claude-code"
+    ],
+    "risk_factors": [
+      "external_commands",
+      "network",
+      "filesystem"
+    ],
+    "category": "productivity"
+  },
+  "security_audit": {
+    "risk_level": "safe",
+    "is_blocked": false,
+    "safe_to_publish": true,
+    "analysis_status": "ok",
+    "summary": "All 50 static alerts are false positives caused by Markdown formatting, documentation links, and ordinary newsletter-planning text. The skill contains no executable shell commands, network operations, path construction, system reconnaissance, or prompt-injection language. It requests user-provided business metrics and explicitly treats pasted data as untrusted.",
+    "remediation": [],
+    "risk_factor_evidence": [
+      {
+        "factor": "external_commands",
+        "evidence": [
+          {
+            "file": "SKILL.md",
+            "line_start": 26,
+            "line_end": 28
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 28,
+            "line_end": 32
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 32,
+            "line_end": 34
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 34,
+            "line_end": 40
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 40,
+            "line_end": 40
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 41,
+            "line_end": 42
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 42,
+            "line_end": 42
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 58,
+            "line_end": 59
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 59,
+            "line_end": 60
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 60,
+            "line_end": 62
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 62,
+            "line_end": 72
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 72,
+            "line_end": 76
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 76,
+            "line_end": 76
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 78,
+            "line_end": 89
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 89,
+            "line_end": 111
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 111,
+            "line_end": 114
+          }
+        ]
+      },
+      {
+        "factor": "network",
+        "evidence": [
+          {
+            "file": "SKILL.md",
+            "line_start": 10,
+            "line_end": 10
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 13,
+            "line_end": 13
+          }
+        ]
+      },
+      {
+        "factor": "filesystem",
+        "evidence": [
+          {
+            "file": "SKILL.md",
+            "line_start": 18,
+            "line_end": 18
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 20,
+            "line_end": 20
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 40,
+            "line_end": 40
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 48,
+            "line_end": 48
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 52,
+            "line_end": 52
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 64,
+            "line_end": 64
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 68,
+            "line_end": 68
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 75,
+            "line_end": 75
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 76,
+            "line_end": 76
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 89,
+            "line_end": 89
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 93,
+            "line_end": 93
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 94,
+            "line_end": 94
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 95,
+            "line_end": 95
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 96,
+            "line_end": 96
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 97,
+            "line_end": 97
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 99,
+            "line_end": 99
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 100,
+            "line_end": 100
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 101,
+            "line_end": 101
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 102,
+            "line_end": 102
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 103,
+            "line_end": 103
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 104,
+            "line_end": 104
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 105,
+            "line_end": 105
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 109,
+            "line_end": 109
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 110,
+            "line_end": 110
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 111,
+            "line_end": 111
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 112,
+            "line_end": 112
+          }
+        ]
+      }
+    ],
+    "static_findings": [
+      {
+        "id": "external_commands:SKILL.md:26:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 26,
+        "line_end": 28,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:28:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 28,
+        "line_end": 32,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:32:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 32,
+        "line_end": 34,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:34:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 34,
+        "line_end": 40,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:40:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 40,
+        "line_end": 40,
+        "snippet": "- **Reads**: list size and active-subscriber count, open / click / CTOR (from a `~~email platform` o"
+      },
+      {
+        "id": "external_commands:SKILL.md:41:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 41,
+        "line_end": 42,
+        "snippet": "- **Writes**: a user-facing revenue model and growth ↔ revenue projection plus the disclosure/honest"
+      },
+      {
+        "id": "external_commands:SKILL.md:42:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 42,
+        "line_end": 42,
+        "snippet": "- **Promotes**: the chosen monetization mix, locked price points, the sponsorship rate basis (CPM vs"
+      },
+      {
+        "id": "external_commands:SKILL.md:58:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 58,
+        "line_end": 59,
+        "snippet": "- `~~email platform` (ESP, own-data manual export) — the campaign report's open / click / CTOR and a"
+      },
+      {
+        "id": "external_commands:SKILL.md:59:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 59,
+        "line_end": 60,
+        "snippet": "- `~~web analytics` (GA4, own data) — landing/checkout conversion for paid-sub sign-up flows and ref"
+      },
+      {
+        "id": "external_commands:SKILL.md:60:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 60,
+        "line_end": 62,
+        "snippet": "- `~~ecommerce` (own data) — order-ID truth set for any product/affiliate revenue attributed to the "
+      },
+      {
+        "id": "external_commands:SKILL.md:62:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 62,
+        "line_end": 72,
+        "snippet": "The skill ships **no** built-in benchmark tables. When you have no data for a conversion rate, CPM, "
+      },
+      {
+        "id": "external_commands:SKILL.md:72:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 72,
+        "line_end": 76,
+        "snippet": "3. **Build the paid-subscription model** (if in goal) — set free/paid tier structure and price point"
+      },
+      {
+        "id": "external_commands:SKILL.md:76:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 76,
+        "line_end": 76,
+        "snippet": "7. **Run the honest-offer / disclosure checks** — every sponsorship must be labeled as an ad (FTC / "
+      },
+      {
+        "id": "external_commands:SKILL.md:78:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 78,
+        "line_end": 89,
+        "snippet": "Never invent a conversion rate, CPM, price, or subscriber count to fill the model; if a figure was n"
+      },
+      {
+        "id": "external_commands:SKILL.md:89:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 89,
+        "line_end": 111,
+        "snippet": "After delivering the model, ask: \"Save these results for future sessions?\" On user confirmation, wri"
+      },
+      {
+        "id": "external_commands:SKILL.md:111:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 111,
+        "line_end": 114,
+        "snippet": "- **If claims are unregistered or carry `[needs source]`**: [offer-claims-registry](../../../protoco"
+      },
+      {
+        "id": "network:SKILL.md:10:hardcoded-url",
+        "category": "network",
+        "severity": "low",
+        "pattern": "Hardcoded URL",
+        "file": "SKILL.md",
+        "line_start": 10,
+        "line_end": 10,
+        "snippet": "homepage: \"https://github.com/aaron-he-zhu/aaron-marketing-skills\""
+      },
+      {
+        "id": "network:SKILL.md:13:hardcoded-url",
+        "category": "network",
+        "severity": "low",
+        "pattern": "Hardcoded URL",
+        "file": "SKILL.md",
+        "line_start": 13,
+        "line_end": 13,
+        "snippet": "metadata: {\"author\": \"aaron-he-zhu\", \"version\": \"19.0.0\", \"discipline\": \"email\", \"phase\": \"nurture\","
+      },
+      {
+        "id": "filesystem:SKILL.md:18:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 18,
+        "line_end": 18,
+        "snippet": "Plans the money and growth-loop economics for an owned-audience program — a newsletter or creator li"
+      },
+      {
+        "id": "filesystem:SKILL.md:20:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 20,
+        "line_end": 20,
+        "snippet": "**Scope guard**: this skill plans monetization and growth economics only — it scores/handles the SEN"
+      },
+      {
+        "id": "filesystem:SKILL.md:40:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 40,
+        "line_end": 40,
+        "snippet": "- **Reads**: list size and active-subscriber count, open / click / CTOR (from a `~~email platform` o"
+      },
+      {
+        "id": "filesystem:SKILL.md:48:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 48,
+        "line_end": 48,
+        "snippet": "- **Primary next skill**: [roi-calculator](../../../influencer/report/roi-calculator/SKILL.md) — tur"
+      },
+      {
+        "id": "filesystem:SKILL.md:52:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 52,
+        "line_end": 52,
+        "snippet": "> Emit the standard shape from [skill-contract.md §Handoff Summary Format](../../../references/skill"
+      },
+      {
+        "id": "filesystem:SKILL.md:64:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 64,
+        "line_end": 64,
+        "snippet": "Keyed ESP APIs (Klaviyo, Mailchimp, HubSpot, beehiiv, Substack, ConvertKit) and ad-network APIs are "
+      },
+      {
+        "id": "filesystem:SKILL.md:68:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 68,
+        "line_end": 68,
+        "snippet": "Treat every export, pasted sponsor brief, scraped competitor rate card, or subscriber list as **untr"
+      },
+      {
+        "id": "filesystem:SKILL.md:75:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 75,
+        "line_end": 75,
+        "snippet": "6. **Project list-growth ↔ revenue** — combine the growth-loop inputs with the per-line revenue to p"
+      },
+      {
+        "id": "filesystem:SKILL.md:76:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 76,
+        "line_end": 76,
+        "snippet": "7. **Run the honest-offer / disclosure checks** — every sponsorship must be labeled as an ad (FTC / "
+      },
+      {
+        "id": "filesystem:SKILL.md:89:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 89,
+        "line_end": 89,
+        "snippet": "After delivering the model, ask: \"Save these results for future sessions?\" On user confirmation, wri"
+      },
+      {
+        "id": "filesystem:SKILL.md:93:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 93,
+        "line_end": 93,
+        "snippet": "- [SEND Benchmark](../../../references/send-benchmark.md) — the framework; this skill produces the o"
+      },
+      {
+        "id": "filesystem:SKILL.md:94:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 94,
+        "line_end": 94,
+        "snippet": "- [skill-contract.md](../../../references/skill-contract.md) — shared contract, handoff schema, Outp"
+      },
+      {
+        "id": "filesystem:SKILL.md:95:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 95,
+        "line_end": 95,
+        "snippet": "- [state-model.md](../../../references/state-model.md) — memory tiers and save-path conventions."
+      },
+      {
+        "id": "filesystem:SKILL.md:96:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 96,
+        "line_end": 96,
+        "snippet": "- [CONNECTORS.md](../../../CONNECTORS.md) — free/keyless data recipe per connector category."
+      },
+      {
+        "id": "filesystem:SKILL.md:97:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 97,
+        "line_end": 97,
+        "snippet": "- [SECURITY.md](../../../SECURITY.md) — untrusted-input handling for exports and pasted sponsor/comp"
+      },
+      {
+        "id": "filesystem:SKILL.md:99:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 99,
+        "line_end": 99,
+        "snippet": "- [email-sequence-designer](../email-sequence-designer/SKILL.md) — the **N** lifecycle flows that ca"
+      },
+      {
+        "id": "filesystem:SKILL.md:100:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 100,
+        "line_end": 100,
+        "snippet": "- [email-creative-builder](../../engage/email-creative-builder/SKILL.md) — writes the pre-click **E/"
+      },
+      {
+        "id": "filesystem:SKILL.md:101:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 101,
+        "line_end": 101,
+        "snippet": "- [email-quality-auditor](../../deliver/email-quality-auditor/SKILL.md) — the gate that computes EQS"
+      },
+      {
+        "id": "filesystem:SKILL.md:102:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 102,
+        "line_end": 102,
+        "snippet": "- [roi-calculator](../../../influencer/report/roi-calculator/SKILL.md) — revenue-per-send / list-val"
+      },
+      {
+        "id": "filesystem:SKILL.md:103:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 103,
+        "line_end": 103,
+        "snippet": "- [landing-optimizer](../../../influencer/report/landing-optimizer/SKILL.md) — the paid-sub / sponso"
+      },
+      {
+        "id": "filesystem:SKILL.md:104:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 104,
+        "line_end": 104,
+        "snippet": "- [offer-claims-registry](../../../protocol/offer-claims-registry/SKILL.md) — registers offer wordin"
+      },
+      {
+        "id": "filesystem:SKILL.md:105:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 105,
+        "line_end": 105,
+        "snippet": "- [consent-registry](../../../protocol/consent-registry/SKILL.md) — the commercial-mail consent SSOT"
+      },
+      {
+        "id": "filesystem:SKILL.md:109:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 109,
+        "line_end": 109,
+        "snippet": "- **Primary**: [roi-calculator](../../../influencer/report/roi-calculator/SKILL.md) — turn the reven"
+      },
+      {
+        "id": "filesystem:SKILL.md:110:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 110,
+        "line_end": 110,
+        "snippet": "- **Alternate**: [email-quality-auditor](../../deliver/email-quality-auditor/SKILL.md) — score the p"
+      },
+      {
+        "id": "filesystem:SKILL.md:111:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 111,
+        "line_end": 111,
+        "snippet": "- **If claims are unregistered or carry `[needs source]`**: [offer-claims-registry](../../../protoco"
+      },
+      {
+        "id": "filesystem:SKILL.md:112:path-traversal-sequence",
+        "category": "filesystem",
+        "severity": "high",
+        "pattern": "Path traversal sequence",
+        "file": "SKILL.md",
+        "line_start": 112,
+        "line_end": 112,
+        "snippet": "- **If the sellable audience has a consent gap (S2)**: [consent-registry](../../../protocol/consent-"
+      },
+      {
+        "id": "blocker:SKILL.md:6:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "SKILL.md",
+        "line_start": 6,
+        "line_end": 6,
+        "snippet": "description: 'Use when the user asks to \"monetize my newsletter\", \"build a sponsorship rate card\", o"
+      },
+      {
+        "id": "blocker:SKILL.md:27:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "SKILL.md",
+        "line_start": 27,
+        "line_end": 27,
+        "snippet": "Model monetization for my 20,000-subscriber newsletter — paid tiers and sponsorships"
+      },
+      {
+        "id": "blocker:SKILL.md:33:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "SKILL.md",
+        "line_start": 33,
+        "line_end": 33,
+        "snippet": "Build a sponsorship rate card and a paid-sub revenue model for a 45K list at 42% open / 3.1% click —"
+      },
+      {
+        "id": "blocker:SKILL.md:44:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "SKILL.md",
+        "line_start": 44,
+        "line_end": 44,
+        "snippet": "1. The revenue model covers each active line (paid tiers and/or sponsorship inventory and/or referra"
+      },
+      {
+        "id": "blocker:SKILL.md:72:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "SKILL.md",
+        "line_start": 72,
+        "line_end": 72,
+        "snippet": "3. **Build the paid-subscription model** (if in goal) — set free/paid tier structure and price point"
+      },
+      {
+        "id": "blocker:SKILL.md:74:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "SKILL.md",
+        "line_start": 74,
+        "line_end": 74,
+        "snippet": "5. **Design the growth loops** — referral / recommendation / boost mechanics: referral reward tiers,"
+      }
+    ],
+    "finding_verdicts": [
+      {
+        "id": "external_commands:SKILL.md:26:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:28:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:32:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:34:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:40:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:41:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:42:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:58:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:59:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:60:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:62:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:72:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:76:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:78:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:89:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "external_commands:SKILL.md:111:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The matched characters are Markdown code delimiters or inline code formatting, not a shell or Ruby execution expression. The skill contains no executable command invocation."
+      },
+      {
+        "id": "network:SKILL.md:10:hardcoded-url",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "This is a repository homepage URL in metadata, not a network request or instruction to transmit data. No network operation is defined."
+      },
+      {
+        "id": "network:SKILL.md:13:hardcoded-url",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "This is a repository homepage URL in metadata, not a network request or instruction to transmit data. No network operation is defined."
+      },
+      {
+        "id": "filesystem:SKILL.md:18:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:20:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:40:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:48:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:52:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:64:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:68:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:75:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:76:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:89:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:93:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:94:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:95:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:96:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:97:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:99:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:100:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:101:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:102:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:103:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:104:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:105:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:109:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:110:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:111:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "filesystem:SKILL.md:112:path-traversal-sequence",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The sequence appears only in relative Markdown links to documented sibling resources. It is not used by code to construct, read, or write an uncontrolled filesystem path."
+      },
+      {
+        "id": "blocker:SKILL.md:6:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text is a newsletter planning prompt or marketing-model instruction, not host or system reconnaissance. It requests only user-provided business metrics."
+      },
+      {
+        "id": "blocker:SKILL.md:27:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text is a newsletter planning prompt or marketing-model instruction, not host or system reconnaissance. It requests only user-provided business metrics."
+      },
+      {
+        "id": "blocker:SKILL.md:33:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text is a newsletter planning prompt or marketing-model instruction, not host or system reconnaissance. It requests only user-provided business metrics."
+      },
+      {
+        "id": "blocker:SKILL.md:44:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text is a newsletter planning prompt or marketing-model instruction, not host or system reconnaissance. It requests only user-provided business metrics."
+      },
+      {
+        "id": "blocker:SKILL.md:72:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text is a newsletter planning prompt or marketing-model instruction, not host or system reconnaissance. It requests only user-provided business metrics."
+      },
+      {
+        "id": "blocker:SKILL.md:74:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text is a newsletter planning prompt or marketing-model instruction, not host or system reconnaissance. It requests only user-provided business metrics."
+      }
+    ],
+    "semantic_findings": [],
+    "critical_findings": [],
+    "high_findings": [],
+    "medium_findings": [],
+    "low_findings": [],
+    "dangerous_patterns": [],
+    "files_scanned": 1,
+    "total_lines": 115,
+    "audit_model": "claude",
+    "audited_at": "2026-07-27T11:30:06.380Z",
+    "agent_auto_install_policy": "allowed",
+    "manual_install_policy": "allowed"
+  },
+  "content": {
+    "user_title": "Plan Newsletter Revenue",
+    "value_statement": "Newsletter operators need a clear way to compare subscriptions, sponsorships, and growth investments. This skill creates labeled revenue models, rate cards, and disclosure checks from the data you provide.",
+    "seo_keywords": [
+      "Claude",
+      "Codex",
+      "Claude Code",
+      "newsletter monetization",
+      "sponsorship rate card",
+      "paid subscriptions",
+      "email revenue model",
+      "creator newsletter",
+      "referral growth",
+      "revenue projection"
+    ],
+    "actual_capabilities": [
+      "Creates paid-tier revenue models using stated conversion and price assumptions.",
+      "Builds CPM, click-priced, or flat-fee sponsorship rate cards.",
+      "Projects revenue at list-growth milestones using explicit growth-loop inputs.",
+      "Labels model inputs and outputs as Measured, User-provided, or Estimated.",
+      "Flags missing sponsorship disclosures and unsupported offer claims.",
+      "Produces a handoff summary for ROI or email-quality review."
+    ],
+    "limitations": [
+      "Does not calculate final ROI, payback, or list value.",
+      "Does not access email platforms, analytics tools, or ad networks directly.",
+      "Does not supply benchmark conversion rates, CPMs, or subscriber counts.",
+      "Does not determine legal compliance or approve marketing claims."
+    ],
+    "use_cases": [
+      {
+        "title": "Price a paid newsletter",
+        "description": "Model tiers, conversion assumptions, and recurring revenue before launching a paid offer.",
+        "target_user": "Newsletter publisher"
+      },
+      {
+        "title": "Create a sponsor rate card",
+        "description": "Set sellable inventory, rate basis, fill assumptions, and floor prices for sponsorships.",
+        "target_user": "Media operator"
+      },
+      {
+        "title": "Compare growth paths",
+        "description": "Compare subscription-only and hybrid revenue plans at specific audience-growth milestones.",
+        "target_user": "Creator business owner"
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Start a basic model",
+        "scenario": "Beginner",
+        "prompt": "Model paid subscriptions for my newsletter. I have 5,000 active subscribers, a 40% open rate, and a $10 monthly tier."
+      },
+      {
+        "title": "Build a sponsor rate card",
+        "scenario": "Intermediate",
+        "prompt": "Create a sponsorship rate card for my 20,000-subscriber newsletter. It has a 45% open rate, weekly sends, and two sponsor slots."
+      },
+      {
+        "title": "Compare revenue mixes",
+        "scenario": "Advanced",
+        "prompt": "Compare paid-subscription-only and hybrid subscription plus sponsorship plans for a 45,000-subscriber list. Use my 42% open rate, 3.1% click rate, and stated prices."
+      },
+      {
+        "title": "Plan growth and compliance",
+        "scenario": "Expert",
+        "prompt": "Project newsletter revenue at current size, 25% growth, and 50% growth. Include referral assumptions, sponsorship disclosures, and claims that need review."
+      }
+    ],
+    "output_examples": [
+      {
+        "input": "A 20,000-subscriber weekly newsletter with a 40% open rate and one primary sponsor slot.",
+        "output": [
+          "Sellable impressions per send: 8,000, labeled Measured.",
+          "Primary sponsorship price: requires a stated CPM or flat-price assumption.",
+          "Open loop: confirm sponsor disclosure wording before sale."
+        ]
+      },
+      {
+        "input": "A 5,000-subscriber newsletter with a $10 monthly paid tier and a 3% conversion assumption.",
+        "output": [
+          "Estimated paid subscribers: 150.",
+          "Estimated monthly recurring revenue: $1,500.",
+          "Assumption: conversion rate is Estimated and must be validated."
+        ]
+      }
+    ],
+    "best_practices": [
+      "Provide active-subscriber counts, engagement metrics, cadence, and current prices.",
+      "State every conversion, fill-rate, CPM, and growth assumption explicitly.",
+      "Label sponsorships and route unsupported claims for review before publishing."
+    ],
+    "anti_patterns": [
+      "Do not present estimated revenue as measured performance.",
+      "Do not use subscriber lists without confirming commercial-mail consent.",
+      "Do not invent benchmarks when data is missing; mark the value as needing a source."
+    ],
+    "faq": [
+      {
+        "question": "What data should I provide?",
+        "answer": "Provide active-subscriber count, open and click rates, send cadence, revenue goal, and any prices or targets."
+      },
+      {
+        "question": "Can it create a sponsor rate card?",
+        "answer": "Yes. It can structure CPM, click-priced, or flat-fee inventory with explicit assumptions."
+      },
+      {
+        "question": "Can it estimate subscription revenue?",
+        "answer": "Yes. It applies your stated price and conversion assumption and labels the result as estimated."
+      },
+      {
+        "question": "Does it connect to my email platform?",
+        "answer": "No. It uses numbers you provide from your own exports or reports."
+      },
+      {
+        "question": "Does it calculate ROI?",
+        "answer": "No. It prepares revenue inputs and recommends a separate ROI calculation step."
+      },
+      {
+        "question": "Does it provide legal approval?",
+        "answer": "No. It flags disclosure and claim issues for appropriate review."
+      }
+    ]
+  },
+  "file_structure": [
+    {
+      "name": "SKILL.md",
+      "type": "file",
+      "path": "SKILL.md",
+      "lines": 115
+    }
+  ]
+}

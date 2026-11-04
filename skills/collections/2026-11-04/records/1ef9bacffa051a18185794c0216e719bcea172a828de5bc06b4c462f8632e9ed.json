@@ -1,0 +1,256 @@
+{
+  "id": "ayushsaklani-min/skills@b5e00a6744c34e6ad2b010624cb1a19cb3db59da:skills/agents365-ai/scholar-deep-research/SKILL.md",
+  "repository": "ayushsaklani-min/skills",
+  "source_url": "https://github.com/ayushsaklani-min/skills/blob/b5e00a6744c34e6ad2b010624cb1a19cb3db59da/skills/agents365-ai/scholar-deep-research/SKILL.md",
+  "source_path": "skills/agents365-ai/scholar-deep-research/SKILL.md",
+  "source_commit": "b5e00a6744c34e6ad2b010624cb1a19cb3db59da",
+  "retrieved_at": "2026-11-04T20:29:24.035987+00:00",
+  "source_git_blob_sha": "ca43b2c4f160ed44fe97853cda61c9106dc509fe",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scholar-deep-research",
+  "description": "Use when the user asks for a literature review, academic deep dive, research report, state-of-the-art survey, topic scoping, comparative analysis of methods/papers, grant background, or any request that needs multi-source scholarly evidence with citations. Also trigger proactively when a user question clearly requires academic grounding (e.g. \"what's known about X\", \"compare approach A vs B in the literature\", \"summarize the field of Y\"). Runs a 7-phase, script-driven research workflow across OpenAlex, arXiv, Crossref, and PubMed, with deduplication, transparent ranking, citation chasing, self-critique, and structured report output with verifiable citations.",
+  "sha256": "79f250f32a6f43c4088b13da419d9f604071b24ef87e6719fc4c78ac13f51579",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ayushsaklani-min/skills/b5e00a6744c3/skills/agents365-ai/scholar-deep-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/README.md",
+      "sha256": "10a5065b2baa489c4dc80284812b2bf9e9810bf2d29e5998eb35d1b6dc411e7b",
+      "source_git_blob_sha": "c8dd1ffdcc4825860098f5083a15e3acca61ee30",
+      "source_git_mode": "100644",
+      "bytes": 19834
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/README_CN.md",
+      "sha256": "36ca1057a0f6737d464adca5e10e6cb29edbe5b08fb56bdac1dc70d1adf6034b",
+      "source_git_blob_sha": "b60d212e8f072f78cc86ce09cbf53aa427b67153",
+      "source_git_mode": "100644",
+      "bytes": 18744
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/_meta.json",
+      "sha256": "4e8c1506c7d4a0c7f566b77812395e89bcf88c7626b88f64093c3122dba6e3b0",
+      "source_git_blob_sha": "d4543461f960be9e1e11ff7f1ef40dfc09eb7c1e",
+      "source_git_mode": "100644",
+      "bytes": 300
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/agents/openai.yaml",
+      "sha256": "66e665df75fe5dbc98221fe2e15fcbfc2b1564b63226411dc34b140227cbcc87",
+      "source_git_blob_sha": "79355f2813eceea7ae319bf8add8ece41e7c4c88",
+      "source_git_mode": "100644",
+      "bytes": 1918
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/assets/prompts/self_critique.md",
+      "sha256": "62434bb1850915f24e026826a0e96585ac09e16f1010d1da3824353b2d042836",
+      "source_git_blob_sha": "b1e77f63768e4b8f854b68ba54b25c6c001d4995",
+      "source_git_mode": "100644",
+      "bytes": 5125
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/assets/templates/comparative_analysis.md",
+      "sha256": "69e46f8880fda196ee7e58c5d366c8c5d375880a62c12c043228c1dd1c25a1ea",
+      "source_git_blob_sha": "e60e4bf72112444de9283c7c4ebef06be2324414",
+      "source_git_mode": "100644",
+      "bytes": 2141
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/assets/templates/grant_background.md",
+      "sha256": "3a7d31f8f30d71fcc8539ec3d11332ee2d0ab7685ab84969723da017ab3b446d",
+      "source_git_blob_sha": "8b4080bfa7901760091d738395bc4d19c30f7a61",
+      "source_git_mode": "100644",
+      "bytes": 1914
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/assets/templates/literature_review.md",
+      "sha256": "9250a69965ef2ad23ca331c9f37df6abb3145a15234ff7405adcddbdbee2e0fd",
+      "source_git_blob_sha": "2c30bb7017b8c9a96a93e0b47b2a1f549e645141",
+      "source_git_mode": "100644",
+      "bytes": 2190
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/assets/templates/scoping_review.md",
+      "sha256": "ff90a11807b69b9013d872725bc1f2673210db43f336ec0969ab133ca0bf6777",
+      "source_git_blob_sha": "1e6187c8057db310b671f29bfb1a1b3f5c250e16",
+      "source_git_mode": "100644",
+      "bytes": 2156
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/assets/templates/systematic_review.md",
+      "sha256": "01bf28b620c948e63f3ffe91f6eb923c3391f43ff65e8e54289a0347ae595e90",
+      "source_git_blob_sha": "0798d96a543728110fa7a3b5632a5a13ecc3e8cb",
+      "source_git_mode": "100644",
+      "bytes": 2814
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/docs/index.html",
+      "sha256": "c31c0d75e871d67914c078f4c14c5fad694be824481017f95b7a705ebbf3c6a3",
+      "source_git_blob_sha": "f9cda3f4e1da3d021b261f48b0df8592cd11b611",
+      "source_git_mode": "100644",
+      "bytes": 28640
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/docs/superpowers/plans/2026-04-12-doi-integration.md",
+      "sha256": "43d08c717cc49c5bfa3858d6857e081dbc57f098a66468ba28543ac1e646b5b1",
+      "source_git_blob_sha": "ff0fa0e9cdf190b45773b118a0cead44ad549f52",
+      "source_git_mode": "100644",
+      "bytes": 2605
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/docs/zh.html",
+      "sha256": "5a3bec0bdb580147a3303053b4795147fea13755bfb4807ff181c59919969e3d",
+      "source_git_blob_sha": "f7063814da46cc9e2348b28877d3cc83e1df9765",
+      "source_git_mode": "100644",
+      "bytes": 27960
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/references/pitfalls.md",
+      "sha256": "7cdd949b775ec532ffa2ca86c9ba24e1e0b07cf7c067e101ba5627bfab9b92e7",
+      "source_git_blob_sha": "fbe6fef8fa93313a78b77da7717f846308efa312",
+      "source_git_mode": "100644",
+      "bytes": 6110
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/references/quality_assessment.md",
+      "sha256": "06eddfa61ddf630bc466172c9a434b790454cdd10b11b71f0a3e9119f72b51d2",
+      "source_git_blob_sha": "cd55c38842226e3fca968c204e0a9f16bf858fc2",
+      "source_git_mode": "100644",
+      "bytes": 4955
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/references/report_templates.md",
+      "sha256": "e1e3a56dd32de73664d1f497f5c8084177dd3d804b4268782ed8ee6dd58b8848",
+      "source_git_blob_sha": "9aea53cd774f850a0b30a68e2dacd5cee1305603",
+      "source_git_mode": "100644",
+      "bytes": 3966
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/references/search_strategies.md",
+      "sha256": "09683f6d10359de22708e87818905c562bbb2339d698e77878ff8a643ae3cfbb",
+      "source_git_blob_sha": "6d6cf0e5a6e9182b42d9a3d693e3536bc3631dca",
+      "source_git_mode": "100644",
+      "bytes": 4418
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/references/source_selection.md",
+      "sha256": "972a5b9fe5d3e2eee9c5bc674c749c9adbaf92ebf1897ed04f8bde24a1a77ade",
+      "source_git_blob_sha": "910513ef5487fe4572395b8dca277fb310d2db7d",
+      "source_git_mode": "100644",
+      "bytes": 3214
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/requirements.txt",
+      "sha256": "5c00e70c4f43d8e5806635534e3b251536281a0a3fc77252e04c55e7c45c8832",
+      "source_git_blob_sha": "7aee507ff2f818f8691211154414fb40da76cf0a",
+      "source_git_mode": "100644",
+      "bytes": 27
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/scripts/_common.py",
+      "sha256": "2f5b7eedcf4a4dcdfad826418aa8cd3936f249d65be15b6ba0951b5257b4871c",
+      "source_git_blob_sha": "0b27791facbb3f618899cd34a4d3bb50311bc51a",
+      "source_git_mode": "100644",
+      "bytes": 13710
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/scripts/build_citation_graph.py",
+      "sha256": "e11632985d1c8ee724357f4dfd28a7307041e7b161714f084631bdbe369e0e25",
+      "source_git_blob_sha": "0f48f036f520dc5f1aebbf9dc580796d2b204378",
+      "source_git_mode": "100644",
+      "bytes": 11178
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/scripts/check_update.py",
+      "sha256": "89e3feb5cc2a8c5ff91911932baef5ff0f886998c9b32f9ac879d19b85748615",
+      "source_git_blob_sha": "0ef2abb087080a83582c80cc00a7b7f8650addb4",
+      "source_git_mode": "100644",
+      "bytes": 7220
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/scripts/dedupe_papers.py",
+      "sha256": "d5e552bf71483b0fdbed55f16cadb21f15fcf1c78d252283a86e6a4c5d4a9733",
+      "source_git_blob_sha": "70f62694c7b2c6c95d0754714ba6a3595cef743c",
+      "source_git_mode": "100644",
+      "bytes": 5135
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/scripts/export_bibtex.py",
+      "sha256": "68f1484b9b5b57ca8025bd9e20db0aca1c9c99892e90137620bb09bd13fe8eaf",
+      "source_git_blob_sha": "7dfe9303e4cd2b30bf42dc1a8490db4929a12121",
+      "source_git_mode": "100644",
+      "bytes": 6640
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/scripts/extract_pdf.py",
+      "sha256": "21d3e0319183087345a5b37fcad243e278abf9b44261f6f79a33abfadc495d10",
+      "source_git_blob_sha": "868466f1666460f22556c2971a4136ae7ac16e9e",
+      "source_git_mode": "100644",
+      "bytes": 10980
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/scripts/rank_papers.py",
+      "sha256": "3fd77b6aa5c365aca410773abc7a6d20e088d6a0b346f252df391e0aa0cb54e0",
+      "source_git_blob_sha": "4be9f9fcdc61e72a4948b581525b069bfd4f81e0",
+      "source_git_mode": "100644",
+      "bytes": 5980
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/scripts/research_state.py",
+      "sha256": "dd535e9e8c222d2f16249eae534e24fdda228b2ac9c6364732e78eb762cd43fb",
+      "source_git_blob_sha": "8a745bae8790f725661590da4e971eecd7c7e8d5",
+      "source_git_mode": "100644",
+      "bytes": 19674
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/scripts/search_arxiv.py",
+      "sha256": "66453abcdde0d8fdefbee371e712d06064013a3def9ea694070b639eef71d401",
+      "source_git_blob_sha": "e3a96a5da804600c2b8c0347d9368b02050d8a37",
+      "source_git_mode": "100644",
+      "bytes": 4234
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/scripts/search_crossref.py",
+      "sha256": "f59d8286d3d6ce7c6b3a7477dc1845464bbb2aba449ac34644cf2b9bda0dddf0",
+      "source_git_blob_sha": "23d2e2d91d8de15d879b3f4514026ef808002453",
+      "source_git_mode": "100644",
+      "bytes": 4242
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/scripts/search_openalex.py",
+      "sha256": "84479dfbe9113fd386b80db9b297504866a48492a43a89cc5c8e3f066c073148",
+      "source_git_blob_sha": "ef4c278114c13a4a9e694af1c6811cb30f30fd9f",
+      "source_git_mode": "100644",
+      "bytes": 5070
+    },
+    {
+      "source_path": "skills/agents365-ai/scholar-deep-research/scripts/search_pubmed.py",
+      "sha256": "cc6bf5aafbe6cfb20b2f8442515b7261b6179997f2a221fb3c96be24a36ca4fd",
+      "source_git_blob_sha": "0dcb5962c65db2f7f71f5b17eb06d89daeed4338",
+      "source_git_mode": "100644",
+      "bytes": 4944
+    }
+  ]
+}

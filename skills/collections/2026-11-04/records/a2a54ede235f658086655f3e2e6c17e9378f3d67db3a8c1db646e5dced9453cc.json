@@ -4,17 +4,25 @@
   "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/931184f93d78d90841bc66971fde8cc00539e027/plugins/ckchzh--slide-maker/skills/slide-maker/slides/SKILL.md",
   "source_path": "plugins/ckchzh--slide-maker/skills/slide-maker/slides/SKILL.md",
   "source_commit": "931184f93d78d90841bc66971fde8cc00539e027",
-  "retrieved_at": "2026-11-04T17:03:40.879011+00:00",
+  "retrieved_at": "2026-11-04T19:56:22.084062+00:00",
   "source_git_blob_sha": "4a52f9b3fe57ba97c9b03776125858978778eda5",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 33,
   "discovery_origins": [
-    "skills.sh:expansion-1:resume:简历优化"
+    "skills.sh:expansion-1:resume:简历优化",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T17:03:40.879011+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "slides",
   "description": "Slides — Slides — Markdown presentation generator. Automated tool for slides tasks. Use when you need Slides capabilities.",
   "sha256": "eaa43495146e816cd61a3449773a0146d8316e8f1807ef5ec79ca211283e02f8",
@@ -27,9 +35,23 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/dvcrn/openclaw-skills-marketplace/931184f93d78/plugins/ckchzh--slide-maker/skills/slide-maker/slides/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/ckchzh--slide-maker/skills/slide-maker/slides/scripts/slides.sh",
+      "sha256": "aaf79cfe0a17d184945484669e274f61f6135f1831c52b79a74bd35292bd79a5",
+      "source_git_blob_sha": "cd61958b7495fe24dc7c1a7d12389830172b1ce9",
+      "source_git_mode": "100644",
+      "bytes": 3287
+    },
+    {
+      "source_path": "plugins/ckchzh--slide-maker/skills/slide-maker/slides/tips.md",
+      "sha256": "751c87f56a520afa8bfed4f1e3c5366fec7af68377de6a2db582774cfa091d66",
+      "source_git_blob_sha": "e5063e1fc05aa765fe30ab177038de8cf5225937",
+      "source_git_mode": "100644",
+      "bytes": 272
+    }
+  ]
 }

@@ -1,0 +1,277 @@
+{
+  "id": "daymade/claude-code-skills@2fee8ded56cf322fc5182d77208cfd7aaf58370a:feishu-doc-scraper/SKILL.md",
+  "repository": "daymade/claude-code-skills",
+  "source_url": "https://github.com/daymade/claude-code-skills/blob/2fee8ded56cf322fc5182d77208cfd7aaf58370a/feishu-doc-scraper/SKILL.md",
+  "source_path": "feishu-doc-scraper/SKILL.md",
+  "source_commit": "2fee8ded56cf322fc5182d77208cfd7aaf58370a",
+  "retrieved_at": "2026-11-04T20:45:15.132505+00:00",
+  "source_git_blob_sha": "b6a30e8ba87ec1b4dc5a5c0edf085b5f38cfd550",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1514,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:professor outreach:page2",
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "feishu-doc-scraper",
+  "description": "Extracts Feishu/Lark Docs, Wiki, Sheets, and Minutes (妙记) transcripts into faithful local Markdown via the lark-cli API — no LLM paraphrasing, browser-DOM fallback when lark-cli can't reach content. Use whenever the source is a Feishu/Lark URL and fidelity matters — 导出飞书文档/合集/妙记转写, 把飞书 wiki 转 markdown, or archiving a collection — even if the user just says \"save this\". Also covers owner-exported .docx → Markdown.",
+  "sha256": "74bef9e4759a34a3b1f2bf192c04f3a565fd8394782facd0c353e25a82fa163d",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/daymade/claude-code-skills/2fee8ded56cf/feishu-doc-scraper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "feishu-doc-scraper/references/archive-destination-handoff.md",
+      "sha256": "9810730fb4419ab49ff6628b0861c78900602a02abecd53dd117528472be3926",
+      "source_git_blob_sha": "cb651fa7fb478094c46d6c43944dbfedbe5f03d1",
+      "source_git_mode": "100644",
+      "bytes": 3325
+    },
+    {
+      "source_path": "feishu-doc-scraper/references/archive-storage-contract.md",
+      "sha256": "78418ad04b61e0792dba618e2706e0d11aafaff9486b5c8bb68648fd98081548",
+      "source_git_blob_sha": "9d0b68b44ace248d78007411d350047d2b09eb11",
+      "source_git_mode": "100644",
+      "bytes": 8070
+    },
+    {
+      "source_path": "feishu-doc-scraper/references/attachment-archives.md",
+      "sha256": "3ac691723a74ca5255c8f81797cb3afb070b9ad4bb3ce99eea3ce64d6ec27be1",
+      "source_git_blob_sha": "a31c8156a772f15c3a7f415432dc7e23d09255a4",
+      "source_git_mode": "100644",
+      "bytes": 6251
+    },
+    {
+      "source_path": "feishu-doc-scraper/references/browser-dom-fallback.md",
+      "sha256": "bfe2d5dac83a40eb686558df20e98cd4d445ed6755b8ad32e808ac726e2cd552",
+      "source_git_blob_sha": "810a404cacabc29fec27ef2644b2cba2fb060f61",
+      "source_git_mode": "100644",
+      "bytes": 6369
+    },
+    {
+      "source_path": "feishu-doc-scraper/references/browser-failure-rules.md",
+      "sha256": "0b50d7cca3231b332aa0c6ff819ddef74611c7b4a73fa6985804c350e4be8afe",
+      "source_git_blob_sha": "ab5a1d79a140bb92739e22d45ce6996d6bd6cd46",
+      "source_git_mode": "100644",
+      "bytes": 9607
+    },
+    {
+      "source_path": "feishu-doc-scraper/references/capture-manifest.md",
+      "sha256": "5a6dcdb2ba6d44d7e9eda4a31dc46ed86728f383574c121fa91f20e508eb3699",
+      "source_git_blob_sha": "be1e8cb3f6fa775138e66999858b462ca35cbcd5",
+      "source_git_mode": "100644",
+      "bytes": 1604
+    },
+    {
+      "source_path": "feishu-doc-scraper/references/comments-and-feedback.md",
+      "sha256": "ec337769d21c930fa1b404eb08b03145c3085ae386928017543ef21e31b9f0cf",
+      "source_git_blob_sha": "f33301b16b1cf410f0ccbca51cfed8283daa4c71",
+      "source_git_mode": "100644",
+      "bytes": 6388
+    },
+    {
+      "source_path": "feishu-doc-scraper/references/docx-export-to-markdown.md",
+      "sha256": "6a7ddecb6dc84fca93f5e369a2110412bafb5ef38e9b007bdd34207f8ea578a0",
+      "source_git_blob_sha": "080a21d322f7a5fc800ed3e6129bd33f3cbe6d1d",
+      "source_git_mode": "100644",
+      "bytes": 5176
+    },
+    {
+      "source_path": "feishu-doc-scraper/references/external-video-resources.md",
+      "sha256": "b70437a163f0a1b6d3753c0fb89fda620b2db47b30b8c6d4f33c4e2fe41f65b3",
+      "source_git_blob_sha": "f1e176ae83458dabc215a139961c3134099c5a0f",
+      "source_git_mode": "100644",
+      "bytes": 6233
+    },
+    {
+      "source_path": "feishu-doc-scraper/references/feishu-minutes-transcript.md",
+      "sha256": "74c0586701d29c2740ba10d8a13a96424509a384c8491d626012ab2f09857ce6",
+      "source_git_blob_sha": "dab32731f7767bd798e0b3cd2b1275ee1aa58b86",
+      "source_git_mode": "100644",
+      "bytes": 12553
+    },
+    {
+      "source_path": "feishu-doc-scraper/references/lark-cli-api-extraction.md",
+      "sha256": "93f60f34c28b182c24697ea50b8a40fad88b6053753d0f732c0eb15455e4f114",
+      "source_git_blob_sha": "2f7552adacd26d76f6100c393be52af9fbe9d7f7",
+      "source_git_mode": "100644",
+      "bytes": 22217
+    },
+    {
+      "source_path": "feishu-doc-scraper/references/original-media-and-reader.md",
+      "sha256": "ce20b84f5311aec6542e9dffbcac7e1a071898ef2c50fd78859fd8207ca88dad",
+      "source_git_blob_sha": "6e2687a2157f6f98856e1cc3f0fa4149443e88d4",
+      "source_git_mode": "100644",
+      "bytes": 12863
+    },
+    {
+      "source_path": "feishu-doc-scraper/references/permission-and-failure-boundaries.md",
+      "sha256": "9c1e383e6b5eb806def7b5abc17583ba41537e0a8fc8a73e76c40523d9e0ce18",
+      "source_git_blob_sha": "1140169cd51808467cae3a25da8e3e11512263ef",
+      "source_git_mode": "100644",
+      "bytes": 6545
+    },
+    {
+      "source_path": "feishu-doc-scraper/scripts/archive_attachments.py",
+      "sha256": "7da149cc61862cb56646518224811ee7148559bfa2eb0033006818df07c50856",
+      "source_git_blob_sha": "d8b6e498fc90d47b9298fed1cb206a9923d9115e",
+      "source_git_mode": "100755",
+      "bytes": 15139
+    },
+    {
+      "source_path": "feishu-doc-scraper/scripts/build_feishu_markdown.py",
+      "sha256": "1b033ba9a694ed597ace425e6bb070227069cc5bcb14111a5df3f5472da8bc13",
+      "source_git_blob_sha": "5bbd4877274f667e18bcb20fb799ebdf6ae3cc19",
+      "source_git_mode": "100755",
+      "bytes": 3067
+    },
+    {
+      "source_path": "feishu-doc-scraper/scripts/build_manual_catalog.py",
+      "sha256": "5537424dee5eeae789ff8cca2cfeb67752c74865c077f2085a55050b76027e9b",
+      "source_git_blob_sha": "735ce91f52a79146be018bd28ea87aa910871871",
+      "source_git_mode": "100755",
+      "bytes": 5004
+    },
+    {
+      "source_path": "feishu-doc-scraper/scripts/check_archive_storage.py",
+      "sha256": "2193c682e5f540056a4220dbe5670f9e45382db55b82cdf0a78d9cce71edbd5e",
+      "source_git_blob_sha": "0d346286cd36e47923f5cd5504d531867bf76455",
+      "source_git_mode": "100755",
+      "bytes": 12886
+    },
+    {
+      "source_path": "feishu-doc-scraper/scripts/check_heading_coverage.py",
+      "sha256": "cf31f811466b8027f473601ad6b9ca855ce8ae08e08dbff5e154838c44bdc77e",
+      "source_git_blob_sha": "333b530e5f7d92f8550c973d351bdb1e5d1670cf",
+      "source_git_mode": "100755",
+      "bytes": 2998
+    },
+    {
+      "source_path": "feishu-doc-scraper/scripts/check_reader_delivery.py",
+      "sha256": "805d2a35731f3dd0b2a148deace8237804f9b983573d82ff65645f0c1408d45d",
+      "source_git_blob_sha": "30062f038e462b7d7becfcdd916943779b731edf",
+      "source_git_mode": "100755",
+      "bytes": 16012
+    },
+    {
+      "source_path": "feishu-doc-scraper/scripts/download_feishu_images.py",
+      "sha256": "b677deed1553514798dd4eb33cdf50602be9e96db16f85a2054b700bd9a2115c",
+      "source_git_blob_sha": "282b26e0284e222151a679af96f3c4b384f72372",
+      "source_git_mode": "100755",
+      "bytes": 7894
+    },
+    {
+      "source_path": "feishu-doc-scraper/scripts/download_original_preview.py",
+      "sha256": "87ecc46a8a32a9882aba8db1b43603fb42c70b7bc34e1d21c4918813905b3b3e",
+      "source_git_blob_sha": "eb144ab5f5b87d894b0db92ff83c0d2a1e28fded",
+      "source_git_mode": "100755",
+      "bytes": 9203
+    },
+    {
+      "source_path": "feishu-doc-scraper/scripts/feishu_dom_capture.js",
+      "sha256": "e04b8451e7760a0ea038cd042be6ed0d02a815515bbf08472aa0cffe2b82f74f",
+      "source_git_blob_sha": "f89c576dc21e1653f143296f8cd573c0174c1d21",
+      "source_git_mode": "100644",
+      "bytes": 14787
+    },
+    {
+      "source_path": "feishu-doc-scraper/scripts/feishu_extract_refs.py",
+      "sha256": "01938be662e993c41357548031032d5df9379b9eb691ab6ff9d90de2e00e2c3c",
+      "source_git_blob_sha": "78f479a1138b38a610b0f9fabb1afa3addce8d8b",
+      "source_git_mode": "100644",
+      "bytes": 24583
+    },
+    {
+      "source_path": "feishu-doc-scraper/scripts/fetch_comments.py",
+      "sha256": "b4868f374ab6df8d1ecc2597d504d77b10ec6a2b6d6ebc3af6b9ddc4272ecde1",
+      "source_git_blob_sha": "a341c348545604e2d43708b6501b900622c50b9b",
+      "source_git_mode": "100755",
+      "bytes": 14001
+    },
+    {
+      "source_path": "feishu-doc-scraper/scripts/render_api_capture.py",
+      "sha256": "dc565cac656390422a22540f8a6ec14f7c415b48c8675a1ecdfb4781fc85a9a9",
+      "source_git_blob_sha": "4d6d3d35221de164860cf0f0623399dface0515f",
+      "source_git_mode": "100755",
+      "bytes": 9516
+    },
+    {
+      "source_path": "feishu-doc-scraper/scripts/restore_docx_headings.py",
+      "sha256": "7a6a4425741f46b7b734242bf43b3a046601d6c59e24f1e8cf3f992b7bc949a0",
+      "source_git_blob_sha": "d9e31f1682550f8b068a9ab804a91ba0c7bc6939",
+      "source_git_mode": "100644",
+      "bytes": 11982
+    },
+    {
+      "source_path": "feishu-doc-scraper/tests/fixtures/source-cards.html",
+      "sha256": "fb7932e44fa547296b9b7459295f752006f6eec125ff4c4004c3b3b4443b6252",
+      "source_git_blob_sha": "65a34b2271e90f30b86b11a1aa2395816bb74597",
+      "source_git_mode": "100644",
+      "bytes": 9476
+    },
+    {
+      "source_path": "feishu-doc-scraper/tests/test_archive_storage.py",
+      "sha256": "b2f57c868567da1e7e4a6f61a67cb7f5517b09f2afe2dd0500307149617e5448",
+      "source_git_blob_sha": "84250bbb730202eb4b7dcf72f8b893e327c2069d",
+      "source_git_mode": "100644",
+      "bytes": 14314
+    },
+    {
+      "source_path": "feishu-doc-scraper/tests/test_attachment_archives.py",
+      "sha256": "639dc672f861d3e059f1da0840234e984ec216120785b9f69a88c8219b588c8a",
+      "source_git_blob_sha": "89fd9e1c592fc2847423043feafe8279c0cacb68",
+      "source_git_mode": "100644",
+      "bytes": 16098
+    },
+    {
+      "source_path": "feishu-doc-scraper/tests/test_build_manual_catalog.py",
+      "sha256": "3eb89c219f22ecf44306d065ffb190c22f32e2b3af802ed9baf33f505c2ab2a7",
+      "source_git_blob_sha": "067798e556ea3059d48ccb3d1df3fe6d67461ec4",
+      "source_git_mode": "100644",
+      "bytes": 3674
+    },
+    {
+      "source_path": "feishu-doc-scraper/tests/test_comments.py",
+      "sha256": "46d238e9bad949dc670b4684ade163fc5b9e7e8cedd32c71fdad679ee9f6718f",
+      "source_git_blob_sha": "1bb87bc38c393b8975ce08f77da11aa82667d5c5",
+      "source_git_mode": "100644",
+      "bytes": 11582
+    },
+    {
+      "source_path": "feishu-doc-scraper/tests/test_feishu_extract_refs.py",
+      "sha256": "2ad67e41208bf22f2399399617496673913c6b73d670c96e55a88a882ea9528a",
+      "source_git_blob_sha": "b5894a1ab98b92e2230298420666fad3f400cc32",
+      "source_git_mode": "100644",
+      "bytes": 10359
+    },
+    {
+      "source_path": "feishu-doc-scraper/tests/test_original_media.py",
+      "sha256": "7e62427186f2d29b9422f5e08afb24122e3206715f4832f31e17fc2298b62040",
+      "source_git_blob_sha": "30666c68fd8993a911fe4d949626916bcf7823de",
+      "source_git_mode": "100644",
+      "bytes": 12807
+    },
+    {
+      "source_path": "feishu-doc-scraper/tests/test_reader_delivery.py",
+      "sha256": "f9146a6314506eb9868208bcdd773b621c3f6ce5b07d47c1c39b0c7e92aa5d8d",
+      "source_git_blob_sha": "5d899501a91fd747a2f76bb0fdf3f2e8cf05aee4",
+      "source_git_mode": "100644",
+      "bytes": 16204
+    }
+  ]
+}

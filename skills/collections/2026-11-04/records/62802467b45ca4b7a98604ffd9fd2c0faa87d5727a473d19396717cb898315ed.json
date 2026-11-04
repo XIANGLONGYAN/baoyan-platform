@@ -1,0 +1,140 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/lark-calendar/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/lark-calendar/SKILL.md",
+  "source_path": "data/lark-calendar/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:23:21.408105+00:00",
+  "source_git_blob_sha": "7034e3554d315b1af1d073a7d0c610bc0410c149",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lark-calendar",
+  "description": "Create, update, and delete calendar events and tasks in Lark (Feishu). Includes employee directory for automatic name-to-user_id resolution.",
+  "sha256": "fb5c7849ba9e8f0243dfc23842fd4eaaf7e0c75a9cd66c5d91a55bc0366f1fe5",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/lark-calendar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/lark-calendar/lib/calendar.mjs",
+      "sha256": "c9a4ea010f3bbbbb3353c359fc5e78ac463b255b20cfe49e4f961a3940c63fe0",
+      "source_git_blob_sha": "51c408ce468251a8e89da184998e33332fb22e0a",
+      "source_git_mode": "100755",
+      "bytes": 10041
+    },
+    {
+      "source_path": "data/lark-calendar/lib/employees.mjs",
+      "sha256": "7a37ecb77492cc25d5389fb694cc8996990763905357664ac9eae2bab84f4449",
+      "source_git_blob_sha": "8abda0ab6e2481a3d4684dd36476cc35be1ad068",
+      "source_git_mode": "100755",
+      "bytes": 7709
+    },
+    {
+      "source_path": "data/lark-calendar/lib/lark-api.mjs",
+      "sha256": "7fe5b733b9c07dfbb52b50ff5b51b7549f1b0141f74e93485614053f5f8e69bf",
+      "source_git_blob_sha": "8e15dcdf2f6cdc80c443cb328c17f01f493d223e",
+      "source_git_mode": "100755",
+      "bytes": 3807
+    },
+    {
+      "source_path": "data/lark-calendar/lib/task.mjs",
+      "sha256": "7d76a9937461815da83a178450537d16facff09599ae5175bee23d0a9f61ead1",
+      "source_git_blob_sha": "77811a60bfa0f02639800ad2737b47fa415fd4ac",
+      "source_git_mode": "100755",
+      "bytes": 4916
+    },
+    {
+      "source_path": "data/lark-calendar/package-lock.json",
+      "sha256": "b68ae5596f85e1a57018fa8f8627352263673b738a60e31439504293c1158f7e",
+      "source_git_blob_sha": "4f01dedcdb3a08b5cc9e626ebfd6e866208a268b",
+      "source_git_mode": "100755",
+      "bytes": 706
+    },
+    {
+      "source_path": "data/lark-calendar/package.json",
+      "sha256": "7564b161d2264343ab7813cbe6be80ba0a456eb1b78605bf6c148d86055b7582",
+      "source_git_blob_sha": "740b033d143057199690c16adc5e3ce238eda82d",
+      "source_git_mode": "100755",
+      "bytes": 356
+    },
+    {
+      "source_path": "data/lark-calendar/scripts/create-event.mjs",
+      "sha256": "2ce18a8e75ea401502bcd9de7adf59c4bbea5d608b2226ab8392d8907684cded",
+      "source_git_blob_sha": "cabc73454ee8d2e54fadc9a7cc7415509963f4b7",
+      "source_git_mode": "100755",
+      "bytes": 4186
+    },
+    {
+      "source_path": "data/lark-calendar/scripts/create-task.mjs",
+      "sha256": "3fc70221105b59e0420facf1801f21965919f7b5693496586c77884632d590eb",
+      "source_git_blob_sha": "77bd6222d0d8c56af6950eeda5b7310968d5bda0",
+      "source_git_mode": "100755",
+      "bytes": 3328
+    },
+    {
+      "source_path": "data/lark-calendar/scripts/delete-event.mjs",
+      "sha256": "790320ee8b8e1acbd5646f35cd50d7fed73f4731709a754d08fb9baab780f8f1",
+      "source_git_blob_sha": "7ea3a595b1a034c6cda0ba055d0c3902d1ed4638",
+      "source_git_mode": "100755",
+      "bytes": 1489
+    },
+    {
+      "source_path": "data/lark-calendar/scripts/delete-task.mjs",
+      "sha256": "8e6819c7c7b1c1802984a0e4f012015c4d3195f176ce8131a17ac326f387e148",
+      "source_git_blob_sha": "f8286d216c93889ab82e0b7129407cd1ed03ab24",
+      "source_git_mode": "100755",
+      "bytes": 1182
+    },
+    {
+      "source_path": "data/lark-calendar/scripts/list-events.mjs",
+      "sha256": "33e16c3db685c9ce8bf9b938f47c3a6fc2fe8f2cdece3026cc74effa75f3e9c4",
+      "source_git_blob_sha": "dc91988d18c3566174a7c985cd28a6f6fe22ea4a",
+      "source_git_mode": "100755",
+      "bytes": 2698
+    },
+    {
+      "source_path": "data/lark-calendar/scripts/manage-attendees.mjs",
+      "sha256": "454107a0769d84fadf3fc4f097a8e642e7e4d28e3c2343e40c1f1c6c828af609",
+      "source_git_blob_sha": "4df8a0ae22ad23203da597f3fc592aa75156b4e8",
+      "source_git_mode": "100755",
+      "bytes": 3471
+    },
+    {
+      "source_path": "data/lark-calendar/scripts/manage-task-members.mjs",
+      "sha256": "c0f78fd7164512e270be9fbce8ab0cf1b3d70a76e1ce3259023b38ffed55b2e9",
+      "source_git_blob_sha": "0da08d8c99a13721ec2661984aa644b62e1332e6",
+      "source_git_mode": "100755",
+      "bytes": 3130
+    },
+    {
+      "source_path": "data/lark-calendar/scripts/update-event.mjs",
+      "sha256": "88134161d22b3d2a3fa5065794f3d21a3a84da38309fc8f6b65984803d59fc24",
+      "source_git_blob_sha": "85f4c6da1324ed0df2b4ba32749acd153d26f4c4",
+      "source_git_mode": "100755",
+      "bytes": 2377
+    },
+    {
+      "source_path": "data/lark-calendar/scripts/update-task.mjs",
+      "sha256": "fd0e64b58289aed73b1f90d265b4b48781124e80915c527df06495527952d65d",
+      "source_git_blob_sha": "edbf81238dd800a6eb7bcca7e79677af4e2470f1",
+      "source_git_mode": "100755",
+      "bytes": 1953
+    }
+  ]
+}

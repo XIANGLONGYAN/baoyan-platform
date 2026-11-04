@@ -4,19 +4,27 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/0xbigboss/extract-transcripts/SKILL.md",
   "source_path": "skills/0xbigboss/extract-transcripts/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:12:37.788354+00:00",
+  "retrieved_at": "2026-11-04T21:58:48.041820+00:00",
   "source_git_blob_sha": "16cc1d393acfa5883b283c9f1a6c55d8df931652",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:12:37.788354+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "extract-transcripts",
   "description": "Extract readable transcripts from Claude Code and Codex CLI session JSONL files",
   "sha256": "3c7fba6f3a7ead5bba06b09839a63ed6dd889aea76c756446b4bf145b1dde179",
@@ -29,9 +37,7 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
+  "license_evidence": "unconfirmed",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

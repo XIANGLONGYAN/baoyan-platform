@@ -1,0 +1,177 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/fund-advisor/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/fund-advisor/SKILL.md",
+  "source_path": "data/fund-advisor/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:15:01.173267+00:00",
+  "source_git_blob_sha": "9b3de1a58b930ca7048effb6b6a546aa39d93cc1",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/fund-advisor/references/reference.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/fund-advisor/assets/sample.csv",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "fund-advisor",
+  "description": "基金投资顾问技能。提供个人持仓管理功能，并整合盈米且慢MCP服务，提供基金数据查询、投资组合分析、市场分析等服务。当用户询问基金投资、基金信息查询、财经信息查询、持仓分析等基金投资相关问题时激活此技能。",
+  "sha256": "7550cbac39028e84d56e234d3b1901c8d3f4133275b14bd4dc7b5267c1f51de5",
+  "candidate_categories": [
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/fund-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/fund-advisor/references/REFERENCE.md",
+      "sha256": "831891a0a5f0a593fadc0b81cc5499ad9ea45171f5fcf817677a85a63d9bb285",
+      "source_git_blob_sha": "a12bfbf120b54a45580316d50d3cdd02ad0fdc73",
+      "source_git_mode": "100755",
+      "bytes": 3605
+    },
+    {
+      "source_path": "data/fund-advisor/references/csv-format.md",
+      "sha256": "d51edf30ae7190394ebda4b2cff111ead262d42058e5a1c1213c8499bb72598b",
+      "source_git_blob_sha": "bb9ca277d4592db44f11e50e41eb82554c27bca1",
+      "source_git_mode": "100755",
+      "bytes": 1895
+    },
+    {
+      "source_path": "data/fund-advisor/references/mcp-tools-full.md",
+      "sha256": "a874889540c63e828a87015cc64f0727ddd3e27b7e285b9f6c077ae1b1672a17",
+      "source_git_blob_sha": "b7f9ecb3a1bb233e14fe9b76b1f0a40f37c6bf69",
+      "source_git_mode": "100755",
+      "bytes": 13468
+    },
+    {
+      "source_path": "data/fund-advisor/references/mcp-tools.md",
+      "sha256": "a01be544894d87e1512839025d65e1606d7be5d625da2db409457f9d23a23585",
+      "source_git_blob_sha": "7245810f657826df954e083015a06b8ef22dae90",
+      "source_git_mode": "100755",
+      "bytes": 5412
+    },
+    {
+      "source_path": "data/fund-advisor/scripts/fund-cli.sh",
+      "sha256": "b093bdb30e7c0076babf4f21a377edbe45ea2009b99b547547de12a45c488144",
+      "source_git_blob_sha": "fa9229a84c0a4e1e91cdc14133083457d9cfa471",
+      "source_git_mode": "100755",
+      "bytes": 980
+    },
+    {
+      "source_path": "data/fund-advisor/tools/README.md",
+      "sha256": "e8648bffc9d2bb4afd0158350908d3a2dad9e36f038262c7589f828c152daaab",
+      "source_git_blob_sha": "a9ddf400ee70aaef2baa9e99be0f63083e4e53a2",
+      "source_git_mode": "100755",
+      "bytes": 6180
+    },
+    {
+      "source_path": "data/fund-advisor/tools/data/sample.csv",
+      "sha256": "e56434d19a115a23e1b00acc6a53075233ceed4e6c2c7dedc2fe94c2974a6bfa",
+      "source_git_blob_sha": "102774bd33f17612b69fd14acc3c5def3a75edf9",
+      "source_git_mode": "100755",
+      "bytes": 1862
+    },
+    {
+      "source_path": "data/fund-advisor/tools/pyproject.toml",
+      "sha256": "6ee4356cef3a61eeaf4828c8acb26af2db63ca9a82a4745851687b40fbd65b78",
+      "source_git_blob_sha": "e98cdff2b8dfe3b91a2b8e1e333eafadb6e7405f",
+      "source_git_mode": "100755",
+      "bytes": 538
+    },
+    {
+      "source_path": "data/fund-advisor/tools/requirements.txt",
+      "sha256": "587bb7bbaa3c401757a08af69c250b2b8a41356098eed15b90a667fc6ce84340",
+      "source_git_blob_sha": "28d0a9f4a0ac137f1797e544bb7bd209e9b94168",
+      "source_git_mode": "100755",
+      "bytes": 237
+    },
+    {
+      "source_path": "data/fund-advisor/tools/src/__init__.py",
+      "sha256": "3af4dfc3e457003d3e531cf7d2e7f07e8c055a20430b5e007d20acfebb3c896e",
+      "source_git_blob_sha": "12b8e750c52eeca17a609f773a09d4a2744f92de",
+      "source_git_mode": "100755",
+      "bytes": 34
+    },
+    {
+      "source_path": "data/fund-advisor/tools/src/cli.py",
+      "sha256": "8ae29a156e965bc98eea90e02c4954dfaa21403990898ea6956a1acf870a7415",
+      "source_git_blob_sha": "17efbf0924fa07a3356d8cdd5337552d27d88e76",
+      "source_git_mode": "100755",
+      "bytes": 7356
+    },
+    {
+      "source_path": "data/fund-advisor/tools/src/config.py",
+      "sha256": "a3d5f6661b14c96539294c8bc905b41a7ebe3c6fa6e05cfc24e9c8f3bb84c918",
+      "source_git_blob_sha": "181df43fbc2639ee72fd3eb628b4e40cfe729ecc",
+      "source_git_mode": "100755",
+      "bytes": 1923
+    },
+    {
+      "source_path": "data/fund-advisor/tools/src/csv_importer.py",
+      "sha256": "e88979031f9c89794121484a53e6f7f6867f5141eb0348de9b8b52b70ae4abd9",
+      "source_git_blob_sha": "9fcd3e7121fd765ca737b77c87e43e2c846e8b83",
+      "source_git_mode": "100755",
+      "bytes": 11665
+    },
+    {
+      "source_path": "data/fund-advisor/tools/src/database.py",
+      "sha256": "f794fb3a605f3cd082875673b332ab3b7b7b671ddea169f2bd6c1712e1bf688a",
+      "source_git_blob_sha": "1fe74ae31388bfbfe3e36056c81da2c638c4cadd",
+      "source_git_mode": "100755",
+      "bytes": 22349
+    },
+    {
+      "source_path": "data/fund-advisor/tools/src/env_checker.py",
+      "sha256": "4aef451bf15d62cdbe383419bdf5d6df6e0ae626c5d6f4a3087642b53b3ad073",
+      "source_git_blob_sha": "a655784d05225c0942176d295adf355886ecacc9",
+      "source_git_mode": "100755",
+      "bytes": 8287
+    },
+    {
+      "source_path": "data/fund-advisor/tools/src/mcp_service.py",
+      "sha256": "91f749164dcce1f3ebbc098697bdc6f4d5842b0f69651a64af9276e0013dd9bb",
+      "source_git_blob_sha": "538f377cc6d519a15f9a0ef482da2d5d912abc01",
+      "source_git_mode": "100755",
+      "bytes": 12278
+    },
+    {
+      "source_path": "data/fund-advisor/tools/src/models.py",
+      "sha256": "7276cf3252f8cbf70aa43ea536584e5c4d5e592d3f4f544491596b059b06155a",
+      "source_git_blob_sha": "2960544c230c79a8a3f46cb7895e0b6cb7474030",
+      "source_git_mode": "100755",
+      "bytes": 3121
+    },
+    {
+      "source_path": "data/fund-advisor/tools/src/statistics.py",
+      "sha256": "5d8554275446699fb726bbed965a936eb144c19c19c983ae4ef3a4a319edea95",
+      "source_git_blob_sha": "5b2364909082107ad8f3996e47d4ce4f93f229d2",
+      "source_git_mode": "100755",
+      "bytes": 13758
+    },
+    {
+      "source_path": "data/fund-advisor/tools/tests/__init__.py",
+      "sha256": "9ac4cb4b71ccf4ae555fa0e2e69463c5b3f9f6c18892459fbf37ed19defc9632",
+      "source_git_blob_sha": "04dfa6ab24ac5e2eafe1ee6b538bb5ee4f9d3022",
+      "source_git_mode": "100755",
+      "bytes": 22
+    }
+  ]
+}

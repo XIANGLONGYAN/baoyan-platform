@@ -4,19 +4,36 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/acedatacloud/skills/onepage-pdf/SKILL.md",
   "source_path": "data/skills-md/acedatacloud/skills/onepage-pdf/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:55:00.584532+00:00",
+  "retrieved_at": "2026-11-04T20:46:43.492207+00:00",
   "source_git_blob_sha": "3aa75758671a29f5454ac3c01d1a7e862ff61319",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/skills-md/acedatacloud/skills/onepage-pdf/LICENSE",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/acedatacloud/skills/onepage-pdf/references/mechanics.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:55:00.584532+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "onepage-pdf",
-  "description": "Convert an HTML page into a single continuous-page PDF (one tall page, no pagination breaks), preserving",
+  "description": "Convert an HTML page into a single continuous-page PDF (one tall page, no pagination breaks), preserving desktop layout, backgrounds and selectable text. Use when the user asks to turn an HTML file/report/proposal into a \"single-page PDF\", \"long PDF\", \"不分页 PDF\", \"单页 PDF\", \"长图式 PDF\", or complains that an HTML-to-PDF export breaks into pages or cuts content. Supports optional string redaction with leak verification.",
   "sha256": "4b4d1d0902a4d1d3e2e166373584d01ad242abbc67e91853db227e4cd79e397b",
   "candidate_categories": [
     "documents"
@@ -27,9 +44,94 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/acedatacloud/skills/onepage-pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/onepage-pdf/description_ar.txt",
+      "sha256": "a418c213a0c694a7e4645702b54d26457f75a6921b83b17b698d56683151b4c6",
+      "source_git_blob_sha": "55983e96d0f66e4d1af12e87131c1570659beeda",
+      "source_git_mode": "100644",
+      "bytes": 697
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/onepage-pdf/description_cn.txt",
+      "sha256": "f24d404df676697fae52041eb170549e3ff7444edb3dd5bc60235a485d8cef6d",
+      "source_git_blob_sha": "556f0a3cdf10990230524247ec144ce17b44d243",
+      "source_git_mode": "100644",
+      "bytes": 401
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/onepage-pdf/description_de.txt",
+      "sha256": "b4bf115d455fef5b7a8965e12f272b9c99f1513562ea23f86d24128f9c1b3c88",
+      "source_git_blob_sha": "4256cb96b70ef3b428fcb6c738ac94edc512cd9a",
+      "source_git_mode": "100644",
+      "bytes": 602
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/onepage-pdf/description_en.txt",
+      "sha256": "1986186bea4aa79061d1bf7a61645bc9720a80bc1f940bb55dedac1eab29d9a1",
+      "source_git_blob_sha": "3e85c5d79632fdf5f58072382d6c3e6571c17257",
+      "source_git_mode": "100644",
+      "bytes": 434
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/onepage-pdf/description_es.txt",
+      "sha256": "ed59a70f8054464cce6e2c6ba214897d0978f2f8a889855db926870e5721d68a",
+      "source_git_blob_sha": "1265d3e75d40e0b5a0214ce2dd14c5c746a5cd3b",
+      "source_git_mode": "100644",
+      "bytes": 520
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/onepage-pdf/description_fr.txt",
+      "sha256": "cf19cf1bd33c001ff153fb389c7615513aa07e78e266aa4fa3d08e4e508ca0e8",
+      "source_git_blob_sha": "2970f434507fc037b7ce4d685f4be072c5982885",
+      "source_git_mode": "100644",
+      "bytes": 566
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/onepage-pdf/description_it.txt",
+      "sha256": "28deaf387b2de6933a4cc7c582ad996944f34d24d69d53600c020c34f1b18a33",
+      "source_git_blob_sha": "c80c145fea5b1d195830c60219f435307bbc27d5",
+      "source_git_mode": "100644",
+      "bytes": 543
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/onepage-pdf/description_ja.txt",
+      "sha256": "ee12a411416683e44f4a529abb8f792c9f6ea021fbffbff73ca3d1fe29058d28",
+      "source_git_blob_sha": "adfd92881c77518158f1502f5ed9ca34e6cf6b6c",
+      "source_git_mode": "100644",
+      "bytes": 683
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/onepage-pdf/description_ko.txt",
+      "sha256": "59689f7834192c6c61ca226c37acab68e6144e9ce3bb91240c91e546c9f10930",
+      "source_git_blob_sha": "8c1c5beba04000561e294a914ab3010c84b50fa0",
+      "source_git_mode": "100644",
+      "bytes": 544
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/onepage-pdf/description_ru.txt",
+      "sha256": "aff2dc5884a0969a06c10a124e941d4a0772ffcd2e43fe4b2e1b2fcd25212378",
+      "source_git_blob_sha": "985ac301742015bd8e18bf11493c6dcb5df5c352",
+      "source_git_mode": "100644",
+      "bytes": 825
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/onepage-pdf/description_tw.txt",
+      "sha256": "9f0411349916f450b1c87685ff18471bdade32d3e90cd213e259aae582038d48",
+      "source_git_blob_sha": "2913fd751f6ec44a65bd0ce3c4e7b2037c9574c5",
+      "source_git_mode": "100644",
+      "bytes": 401
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/onepage-pdf/stats.json",
+      "sha256": "32eb2c58d5eda402fad1ff0889a7198ffbf1cf8bed13890230cb4887da196afb",
+      "source_git_blob_sha": "430284819f58619c8e8f82a055db3f9c2b165bc9",
+      "source_git_mode": "100644",
+      "bytes": 69
+    }
+  ]
 }

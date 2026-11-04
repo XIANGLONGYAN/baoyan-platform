@@ -1,0 +1,106 @@
+{
+  "id": "HOWILLMAKEIT/skills@b7972f3e058270d18d447d74f67007872d65af53:ai-paper-writing/SKILL.md",
+  "repository": "HOWILLMAKEIT/skills",
+  "source_url": "https://github.com/HOWILLMAKEIT/skills/blob/b7972f3e058270d18d447d74f67007872d65af53/ai-paper-writing/SKILL.md",
+  "source_path": "ai-paper-writing/SKILL.md",
+  "source_commit": "b7972f3e058270d18d447d74f67007872d65af53",
+  "retrieved_at": "2026-11-04T19:58:10.688572+00:00",
+  "source_git_blob_sha": "863a8f923cb03723755b7a47a20c85d895131e12",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ai-paper-writing",
+  "description": "辅助 AI 论文写作，分两类任务。一是论文主图、方法图、机制图和图形摘要：搜集顶会同类型参考图，写网页生图提示词，用户手动生图后重建为原生可编辑 PPT。二是摘要、Introduction、实验等文字段落：先搜集相关领域顶会的对应段落到文件夹（md），暂停；用户需要时再阅读并总结写法与共同逻辑，暂停；再按总结的逻辑顺序，结合用户提供的代码和论文草稿完成写作。文字写作的三步各自暂停，等用户确认后才进入下一步。实测数据图应从真实数据绘制。",
+  "sha256": "14a07a450f334a3ad355b828cb1cf6048f35d2939275d5c3b4eb076d4b91bcb8",
+  "candidate_categories": [
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/HOWILLMAKEIT/skills/b7972f3e0582/ai-paper-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "ai-paper-writing/agents/openai.yaml",
+      "sha256": "be9c7a9d2c8cf3a04c79032a8012de32e676193610b9c57a64d87447293e57d1",
+      "source_git_blob_sha": "edb8de75bee874fbb46857ef3af6f1c780c12cf8",
+      "source_git_mode": "100644",
+      "bytes": 557
+    },
+    {
+      "source_path": "ai-paper-writing/references/delivery-and-privacy.md",
+      "sha256": "4e2149ab56eae0ed7300b548e3d5fd12eafe6b1f4b75292b3e5bf7ba0ddf026c",
+      "source_git_blob_sha": "4d524414c00f928fa1760d04da13d2243adc3a32",
+      "source_git_mode": "100644",
+      "bytes": 5714
+    },
+    {
+      "source_path": "ai-paper-writing/references/editable-ppt.md",
+      "sha256": "874b6b7e12ee0032813c635c6d187a5de5954e286212830a0a2460c1e45ba882",
+      "source_git_blob_sha": "5eca008671d97f827bb53160f577076fb46338b2",
+      "source_git_mode": "100644",
+      "bytes": 4151
+    },
+    {
+      "source_path": "ai-paper-writing/references/research-and-prompt.md",
+      "sha256": "93f3adb574c76b68899b7457fe01b346382dcdb4176564078503c2f21014958a",
+      "source_git_blob_sha": "1f43a3425450ba02a22b2f461a8db94085f0a1d7",
+      "source_git_mode": "100644",
+      "bytes": 8227
+    },
+    {
+      "source_path": "ai-paper-writing/references/text-section-workflow.md",
+      "sha256": "3e99982cc71500d0be661a16ed831650980e07bfafc9f972a11fa85eb796860b",
+      "source_git_blob_sha": "949251efc11ee7d73b13aa6dbe67fc4ca302fd7e",
+      "source_git_mode": "100644",
+      "bytes": 7930
+    },
+    {
+      "source_path": "ai-paper-writing/scripts/audit_pptx.py",
+      "sha256": "ccd6c80947169257dbf5b59ab12a4db2e1b16cee00d4a10685d1be2980a79f54",
+      "source_git_blob_sha": "0e757d63464caa4022c8ee89682f93183109d500",
+      "source_git_mode": "100644",
+      "bytes": 6684
+    },
+    {
+      "source_path": "ai-paper-writing/scripts/bundle.py",
+      "sha256": "99b7a14f8805b48255815b70fe502fc32eac46e9174ddc0e8aa93bf8cae27226",
+      "source_git_blob_sha": "3e9151d03228ea78e8583a16b23299ac38209bed",
+      "source_git_mode": "100644",
+      "bytes": 7030
+    },
+    {
+      "source_path": "ai-paper-writing/scripts/native_shapes.py",
+      "sha256": "ba8c93f324749228b1596e4707303efb888bee7fcb100acae2cd890a6de40bde",
+      "source_git_blob_sha": "7746afe6d420389988408634cdee4648edc8ee25",
+      "source_git_mode": "100644",
+      "bytes": 1942
+    },
+    {
+      "source_path": "ai-paper-writing/scripts/overlap_check.py",
+      "sha256": "360505dfd31459dd864113bf659ca8785c96f4008aa4cef8fc49bcf525f9c9c6",
+      "source_git_blob_sha": "047f6f0df07e63c5f540f4c368de81ac34d3f76e",
+      "source_git_mode": "100644",
+      "bytes": 2636
+    },
+    {
+      "source_path": "ai-paper-writing/scripts/test_workflow.py",
+      "sha256": "24c79d159f6b031a0f0fee17c810f9aabb09088416c5dd7a22f7ab9692f29cd9",
+      "source_git_blob_sha": "3e48c7c8abd3c7870eba60f952e9eaae6d07db32",
+      "source_git_mode": "100644",
+      "bytes": 8162
+    }
+  ]
+}

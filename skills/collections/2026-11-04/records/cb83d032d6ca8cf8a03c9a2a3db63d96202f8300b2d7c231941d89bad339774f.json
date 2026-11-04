@@ -1,0 +1,99 @@
+{
+  "id": "xstongxue/best-skills@9aa4e555950da6e43e7d98c5f0c7b70264204850:skills/pptgen-drawio/SKILL.md",
+  "repository": "xstongxue/best-skills",
+  "source_url": "https://github.com/xstongxue/best-skills/blob/9aa4e555950da6e43e7d98c5f0c7b70264204850/skills/pptgen-drawio/SKILL.md",
+  "source_path": "skills/pptgen-drawio/SKILL.md",
+  "source_commit": "9aa4e555950da6e43e7d98c5f0c7b70264204850",
+  "retrieved_at": "2026-11-04T20:17:21.485762+00:00",
+  "source_git_blob_sha": "267ad64a75c61f860a8d6fa8b4499847d068ab66",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3117,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:论文阅读:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pptgen-drawio",
+  "description": "根据论文或汇报内容生成多页 Draw.io 格式 PPT，支持论文答辩与通用汇报两种模式，自动导出为 .pptx。当用户提到论文答辩 PPT、答辩幻灯片、通用 PPT、汇报 PPT、根据模板生成 PPT、drawio2pptx 时使用。",
+  "sha256": "20293c9f511b02e85a4333250190e4b30f4cd7604d403d28c38aaa4a9bb4e906",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/xstongxue/best-skills/9aa4e555950d/skills/pptgen-drawio/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pptgen-drawio/ppt_template/README.md",
+      "sha256": "8072a6c43537fa57d17fb6feb8d6e103b421883a7f239b99be61eb6c30b2923e",
+      "source_git_blob_sha": "09c241e07da0bfb3fecdfb364a99a674ad0fcfa3",
+      "source_git_mode": "100644",
+      "bytes": 435
+    },
+    {
+      "source_path": "skills/pptgen-drawio/reference/style1-classic-academic.md",
+      "sha256": "a130442ab6ad1ec6e7595446963f2a7ff8072c2c847031ada4af9d7c84ea9442",
+      "source_git_blob_sha": "9236a34a18a77e5f0212796e2d6e709c7b390987",
+      "source_git_mode": "100644",
+      "bytes": 11736
+    },
+    {
+      "source_path": "skills/pptgen-drawio/reference/style2-minimal-bigtype.md",
+      "sha256": "a249a955e1dfabebeca15bb1d2ed9984b0ee7dcf610e8827461a982877b5f6c2",
+      "source_git_blob_sha": "ac148f7c1bf132c93c1c07f26461405cd9b28b85",
+      "source_git_mode": "100644",
+      "bytes": 8537
+    },
+    {
+      "source_path": "skills/pptgen-drawio/reference/style3-warm-academic.md",
+      "sha256": "52329ebcf66382022e5a0a5ef1b1798f000c9ec0994dc897a03bfd2f8c7a1c7e",
+      "source_git_blob_sha": "d2bcd307bad047771a4667c7b5e07b960b40c491",
+      "source_git_mode": "100644",
+      "bytes": 5070
+    },
+    {
+      "source_path": "skills/pptgen-drawio/reference/style4-tech-modern.md",
+      "sha256": "77b335bded189c21b78ca2e6ad05e45006cf936544a00b028360d4b3d2672fae",
+      "source_git_blob_sha": "15729a365b901efa01902e28658f858bbdb5d290",
+      "source_git_mode": "100644",
+      "bytes": 6061
+    },
+    {
+      "source_path": "skills/pptgen-drawio/scripts/analyze_pptx.py",
+      "sha256": "0ad1d25b7eaafc74fdddb618ea14c20be73604f08c98d5079b19d9dc72a53116",
+      "source_git_blob_sha": "4f8851f6070978fe6c3bd63ff8dccb886c55a056",
+      "source_git_mode": "100644",
+      "bytes": 8598
+    },
+    {
+      "source_path": "skills/pptgen-drawio/scripts/postprocess_pptx.py",
+      "sha256": "17136138988b279ff4e22631096747af2b588845d4c499643e40ddfaf3e06c8a",
+      "source_git_blob_sha": "e84235e42221a95d6b49bdc58a74cc631f785525",
+      "source_git_mode": "100644",
+      "bytes": 3536
+    },
+    {
+      "source_path": "skills/pptgen-drawio/scripts/render_check.py",
+      "sha256": "84d18448cf14629e3900f3b2e8f8db8c52eadf5ca10659a57742c74122707926",
+      "source_git_blob_sha": "c3bed6b7d31ee4ad202ab4d549af5a7abca4c0f7",
+      "source_git_mode": "100644",
+      "bytes": 12319
+    },
+    {
+      "source_path": "skills/pptgen-drawio/scripts/textmetrics.py",
+      "sha256": "d014f35a92f349723e81e4051943a8665048f7e253c043a6368b658a32b893ed",
+      "source_git_blob_sha": "1ffcefaf10d06f0469419da4636a907a778a05dd",
+      "source_git_mode": "100644",
+      "bytes": 6979
+    }
+  ]
+}

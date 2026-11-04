@@ -1,0 +1,147 @@
+{
+  "id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/devs/skills/typescript-core/SKILL.md",
+  "repository": "aaronbassett/agent-foundry",
+  "source_url": "https://github.com/aaronbassett/agent-foundry/blob/1a7df0c93e548847e0942113013abe6b363ffd54/plugins/devs/skills/typescript-core/SKILL.md",
+  "source_path": "plugins/devs/skills/typescript-core/SKILL.md",
+  "source_commit": "1a7df0c93e548847e0942113013abe6b363ffd54",
+  "retrieved_at": "2026-11-04T20:26:38.464897+00:00",
+  "source_git_blob_sha": "baefdb07fb110920cd83a1298f5a485701283f4a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "devs:typescript-core",
+  "description": "Use when writing, debugging, reviewing, or configuring TypeScript — type errors, tsconfig and strictness setup, ESLint findings, testing with vitest, Node backend or library development, package selection, or monorepo configuration. Contains type-check-verified references, verified strict tsconfig templates, and a curated package stack. For React component/UI work, use devs:react-core alongside this.",
+  "sha256": "f2fc626c40b4f3651a87a8d5d947ab2835250aa8eec05efe8cfbb5d10ace2be5",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aaronbassett/agent-foundry/1a7df0c93e54/plugins/devs/skills/typescript-core/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/devs/skills/typescript-core/assets/tsconfig-templates/library.json",
+      "sha256": "29ba0a11d61811b9e6c73e5b1011e723ae4cc8664ac6e751148b4ed6966be4ab",
+      "source_git_blob_sha": "f0144256406bd6f6af5f28df7393c6a917ea974b",
+      "source_git_mode": "100644",
+      "bytes": 749
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/assets/tsconfig-templates/monorepo-base.json",
+      "sha256": "e87a0a9361d899cc7a65d14cbca1475a8db46c5495e9e5934319f1883e9f60c0",
+      "source_git_blob_sha": "a46f361858b97f1021c8f67e321c8d85b41e9a4f",
+      "source_git_mode": "100644",
+      "bytes": 528
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/assets/tsconfig-templates/strict-base.json",
+      "sha256": "83435233b980ebd729d1387fb9d67317c4cab8d0b7a2977da74d0bd6b9946756",
+      "source_git_blob_sha": "dbfe919042e530a890fc860e5e2227ba7b37fcb2",
+      "source_git_mode": "100644",
+      "bytes": 843
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/assets/tsconfig-templates/strict-node.json",
+      "sha256": "6308a53cc285605c69c660a2c16822694dd3505bc7a14426399b3cf642d2518e",
+      "source_git_blob_sha": "e6b522713158c484e7955047903ba1e4b898aeb4",
+      "source_git_mode": "100644",
+      "bytes": 816
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/assets/tsconfig-templates/strict-react.json",
+      "sha256": "7d2f26d0d44a256a893f16d4abe827f552eb185ebee83d329f6bf20d33c7f2f7",
+      "source_git_blob_sha": "cd2cd9e3de8f90be68230fb60ed73b6d013f9f02",
+      "source_git_mode": "100644",
+      "bytes": 539
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/references/common-errors.md",
+      "sha256": "a9251cd816f2d9e0a21521dcb30db06a5fbc333e742490ff0d7bb62ea7174b8c",
+      "source_git_blob_sha": "3e7cd138a174876a2bc0edccb2fa9dc75a584374",
+      "source_git_mode": "100644",
+      "bytes": 5676
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/references/dependencies.md",
+      "sha256": "3ffad8c0a58880cdcf1bbca23eb0ae7c8537ad1be1f67f2911cdd13e477da871",
+      "source_git_blob_sha": "7b7a1c85f8fdd4de7d289f912b1c313f6e5be628",
+      "source_git_mode": "100644",
+      "bytes": 3861
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/references/error-handling.md",
+      "sha256": "037d849b34537d4d3db810fcebb633a4e7c6f23a775887585dc1a6f35657067a",
+      "source_git_blob_sha": "a750551f52a370f10aa056fff2a67f6299f72ea8",
+      "source_git_mode": "100644",
+      "bytes": 3935
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/references/packages-always-use.md",
+      "sha256": "3661633a205f1eb59bce9ae47ce9d3e1f45e72ee14493c37cd845859fd84c2d5",
+      "source_git_blob_sha": "447ffe61908097b35fe10e4ed816420b84df9f98",
+      "source_git_mode": "100644",
+      "bytes": 5577
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/references/packages-cli.md",
+      "sha256": "93a37f4c6cfd19e14b8fa5d46f57fc42e5c60f48e54a7fb2c38bf3f8068d8539",
+      "source_git_blob_sha": "b2d345834388d1a57f9f463896aa2c785b5028d1",
+      "source_git_mode": "100644",
+      "bytes": 3780
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/references/packages-utilities.md",
+      "sha256": "12696b1c345e8f0ec1187c7385b6e9ae721f71d6772bb952229f3ce83fa06cae",
+      "source_git_blob_sha": "d9501156ab8106269fc06616b8953c9766c107cf",
+      "source_git_mode": "100644",
+      "bytes": 3654
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/references/patterns.md",
+      "sha256": "52767dfbc070023fefaf0c80778b996c8b7557b2310f1ef19be8a7bab0339e7b",
+      "source_git_blob_sha": "17d18fb0af1468b06d72b1e439593a314c07df58",
+      "source_git_mode": "100644",
+      "bytes": 3466
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/references/principles.md",
+      "sha256": "5521da39da2817c412dddd5960405d824586fb811f672522a8dc5c80e6d431ef",
+      "source_git_blob_sha": "b1b1ebba3da1e6cfdaf4acdee42e20737981bf12",
+      "source_git_mode": "100644",
+      "bytes": 1682
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/references/project-structure.md",
+      "sha256": "e570d573a2351a537d213675e85bb5e3b657de84bca084bcccd374efa5687251",
+      "source_git_blob_sha": "cc368618c35757b1ba29af721183fa4e832379af",
+      "source_git_mode": "100644",
+      "bytes": 3747
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/references/strict-configuration.md",
+      "sha256": "19711bd0c33f1af85536f7b4701ee019a0b7b8ed3739498bb09fcbc5ff084077",
+      "source_git_blob_sha": "66bd6ae8c1bc5f18fd37a8695d5b1669fcdd8a85",
+      "source_git_mode": "100644",
+      "bytes": 4385
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/references/testing.md",
+      "sha256": "f28a5e54fc5a4f4d10340172a0beb67ae551d30738a84b14638ebe184c7d6bd9",
+      "source_git_blob_sha": "ae155f82c7d5ddc48bd6effcc561d58c52734ae6",
+      "source_git_mode": "100644",
+      "bytes": 5243
+    }
+  ]
+}

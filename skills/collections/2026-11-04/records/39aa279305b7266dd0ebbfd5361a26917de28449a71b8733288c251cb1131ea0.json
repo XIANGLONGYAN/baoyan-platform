@@ -1,0 +1,128 @@
+{
+  "id": "ahmet-cetinkaya/dotfiles@b02647b5cbbf2cd9c2cb84345d8d05c1d413f836:agent-ctrl/profiles/godot/skills/godot-characterbody-2d/SKILL.md",
+  "repository": "ahmet-cetinkaya/dotfiles",
+  "source_url": "https://github.com/ahmet-cetinkaya/dotfiles/blob/b02647b5cbbf2cd9c2cb84345d8d05c1d413f836/agent-ctrl/profiles/godot/skills/godot-characterbody-2d/SKILL.md",
+  "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/SKILL.md",
+  "source_commit": "b02647b5cbbf2cd9c2cb84345d8d05c1d413f836",
+  "retrieved_at": "2026-11-04T20:47:40.247528+00:00",
+  "source_git_blob_sha": "052dca210230f911f2bd250a32782bef4303a6f8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "godot-characterbody-2d",
+  "description": "Expert patterns for CharacterBody2D including platformer movement (coyote time, jump buffering, variable jump height), top-down movement (8-way, tank controls), collision handling, one-way platforms, and state machines. Use for player characters, NPCs, or enemies. Trigger keywords: CharacterBody2D, move_and_slide, is_on_floor, coyote_time, jump_buffer, velocity, get_slide_collision, one_way_platforms, state_machine.",
+  "sha256": "45323b28bf657753a584ed76f33c556948f19ca6363ad498cd6ad87e091e16b5",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "agent-ctrl/profiles/godot/skills/godot-master/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ahmet-cetinkaya/dotfiles/b02647b5cbbf/agent-ctrl/profiles/godot/skills/godot-characterbody-2d/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/scripts/aerial_drift_acceleration.gd",
+      "sha256": "b51053111e4738b5e098e108ba6e58b0ded6d936aa594b0cd49ec4ffedec103b",
+      "source_git_blob_sha": "81b2bd6f8e64c3ac139860f693baaec04c9399b5",
+      "source_git_mode": "100644",
+      "bytes": 488
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/scripts/ceiling_bonk_detection.gd",
+      "sha256": "79edf897c98e91e20963b563dbec359a3f8884abdd80b18a5d89fa7b0eaca1f3",
+      "source_git_blob_sha": "e71a717648d60d897db422e80ce0b4923181fb1b",
+      "source_git_mode": "100644",
+      "bytes": 326
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/scripts/dash_controller.gd",
+      "sha256": "79b4e928a2999b4e34e11977ce77a54df230594b9ca70de694ef6ee3fe04d024",
+      "source_git_blob_sha": "3419cc4281f76ec59e9a802f5a1a9ab72f22d40a",
+      "source_git_mode": "100644",
+      "bytes": 1648
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/scripts/dash_state_controller.gd",
+      "sha256": "f77556961eedd01c0a27ecc555786fb6b7d6b6f3a9891108217c86a33165448f",
+      "source_git_blob_sha": "7ed4908a988907b4f871d4a646fe24c046e5b69b",
+      "source_git_mode": "100644",
+      "bytes": 697
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/scripts/expert_physics_2d.gd",
+      "sha256": "9fc93112c1dc05e7f016cfc6b9c4950d6fc70aa4b1a6dddd1acbf373c6980ee4",
+      "source_git_blob_sha": "428a5f9a6c1b8c0f807691beefe757615e0d75cf",
+      "source_git_mode": "100644",
+      "bytes": 2123
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/scripts/frame_perfect_coyote_time.gd",
+      "sha256": "d83ae41c57341d80c872feace428b1a33e606d55cf86e29bdba2b3c6a2542dde",
+      "source_git_blob_sha": "9e5b5d9bc6b928ec8db99d0838bdb48944360861",
+      "source_git_mode": "100644",
+      "bytes": 798
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/scripts/impulse_response_handler.gd",
+      "sha256": "dfef61b728ce69bb4248264bbf086c37cb9cbe76ecb5264e151f46df1b67d16e",
+      "source_git_blob_sha": "d1b45a32a80537b74c30cc4035f837533b3d5e2b",
+      "source_git_mode": "100644",
+      "bytes": 450
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/scripts/performance_character_pooling.gd",
+      "sha256": "fac2650b5a1b8da7bda5e1fbda6243aa825d8552b86040576fe794cb7a9024c9",
+      "source_git_blob_sha": "14c13a4cfb775a414218b9b002fc4cd263a0d820",
+      "source_git_mode": "100644",
+      "bytes": 434
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/scripts/slope_stair_snapping.gd",
+      "sha256": "9586aa0a7431d4b7d0942c5082a00bd77e9babd6c58ac020c5d54819c5bda73e",
+      "source_git_blob_sha": "a7b7a914b0b1816d9fb3a9ac9b63cfa014734dfd",
+      "source_git_mode": "100644",
+      "bytes": 958
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/scripts/subpixel_movement_rounding.gd",
+      "sha256": "d9e43794e6ff4d231b5c8941dc32d060904c680b5d71ebe483b0fe2612606320",
+      "source_git_blob_sha": "2cee3a76dec7b92cfba9844ae0a453ee2a3709ce",
+      "source_git_mode": "100644",
+      "bytes": 464
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/scripts/variable_jump_height.gd",
+      "sha256": "89dc41ec284e88d32c633bb0e6fcdf21c1e8ca081c7ae10c0c01e3941e360ed7",
+      "source_git_blob_sha": "da57c9c787accf3225f332bb7107461295487d09",
+      "source_git_mode": "100644",
+      "bytes": 564
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/scripts/wall_jump_controller.gd",
+      "sha256": "7d372372a12a2119667b05247ad00a03d23bfaf1b301ca165d818a9ec1a14a94",
+      "source_git_blob_sha": "86d9c924d55803de282959a972fdfd6669a44879",
+      "source_git_mode": "100644",
+      "bytes": 1903
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-characterbody-2d/scripts/wall_slide_jump_refined.gd",
+      "sha256": "67c63f1d7e33dc9b6099fda925040f0e5427d8be835f594048f57c0454995654",
+      "source_git_blob_sha": "05c0b26fa573514ee138ec65d3edb3efa8ac69e2",
+      "source_git_mode": "100644",
+      "bytes": 574
+    }
+  ]
+}

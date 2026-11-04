@@ -1,0 +1,141 @@
+{
+  "id": "Simarjit1303/AI-skills@d7ed19e46dca61ce2b7408361b55025244235ad7:community/ai-multimodal/SKILL.md",
+  "repository": "Simarjit1303/AI-skills",
+  "source_url": "https://github.com/Simarjit1303/AI-skills/blob/d7ed19e46dca61ce2b7408361b55025244235ad7/community/ai-multimodal/SKILL.md",
+  "source_path": "community/ai-multimodal/SKILL.md",
+  "source_commit": "d7ed19e46dca61ce2b7408361b55025244235ad7",
+  "retrieved_at": "2026-11-04T20:38:08.182334+00:00",
+  "source_git_blob_sha": "aa33d4591fe71371a9a088ab6cc2b7a8eaffc626",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:9216..12287:page3",
+    "github-code-size-partition:\"mock interview\" filename:SKILL.md size:6144..12287:page2",
+    "github-code-size-partition:\"presentation slides\" filename:SKILL.md size:0..1535:page6",
+    "github-code-size-partition:\"presentation slides\" filename:SKILL.md size:0..1535:page7",
+    "github-code-size-partition:\"presentation slides\" filename:SKILL.md size:0..3071:page8",
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5",
+    "explicit-path-supplement"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ai-multimodal",
+  "description": "Process and generate multimedia content using Google Gemini API. Capabilities include analyze audio files (transcription with timestamps, summarization, speech understanding, music/sound analysis up to 9.5 hours), understand images (captioning, object detection, OCR, visual Q&A, segmentation), process videos (scene detection, Q&A, temporal analysis, YouTube URLs, up to 6 hours), extract from documents (PDF tables, forms, charts, diagrams, multi-page), generate images (text-to-image, editing, composition, refinement). Use when working with audio/video files, analyzing images or screenshots, processing PDF documents, extracting structured data from media, creating images from text prompts, or implementing multimodal AI features. Supports multiple models (Gemini 2.5/2.0) with context windows up to 2M tokens.",
+  "sha256": "492e291734b1039cd7c8782fd9dc6364e7befd00fa8a26255caa8c7446146fe7",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/Simarjit1303/AI-skills/d7ed19e46dca/community/ai-multimodal/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "community/ai-multimodal/.env.example",
+      "sha256": "66ce9432e19e6b8e36156a5cdf8841fb011eef9040ed2922052590bfb3fa5fa9",
+      "source_git_blob_sha": "c40dcdaa22d5d1d09b327eac145ffecfdceb0ae7",
+      "source_git_mode": "100644",
+      "bytes": 4260
+    },
+    {
+      "source_path": "community/ai-multimodal/references/audio-processing.md",
+      "sha256": "e9f9009a8ce32971470d17ecb015e37e6939d30d60acfda833afb783f044b131",
+      "source_git_blob_sha": "b99c889bc4d44afcbb65ed4e84ff817f3a429b66",
+      "source_git_mode": "100644",
+      "bytes": 9382
+    },
+    {
+      "source_path": "community/ai-multimodal/references/image-generation.md",
+      "sha256": "1880b9e98accb7fab9b57560eeff60bc83e8519c9cee5c6192c704432f57dd8d",
+      "source_git_blob_sha": "df18b7e357b920f32b1aae4a28b88661ce90615d",
+      "source_git_mode": "100644",
+      "bytes": 13159
+    },
+    {
+      "source_path": "community/ai-multimodal/references/video-analysis.md",
+      "sha256": "33a0df1a26b82f0f8fd9a906adfec5c969d8f792387d38cd8e89659c4ee5e4be",
+      "source_git_blob_sha": "09870afceba05dbc998f789b2a865bf6062c791a",
+      "source_git_mode": "100644",
+      "bytes": 11400
+    },
+    {
+      "source_path": "community/ai-multimodal/references/vision-understanding.md",
+      "sha256": "08de168674d3405d1c8336918a21000502cfac0ca42ba067547032fff7556afa",
+      "source_git_blob_sha": "5969d9126a499ea21af05eae574f12bef2f9a9bc",
+      "source_git_mode": "100644",
+      "bytes": 10809
+    },
+    {
+      "source_path": "community/ai-multimodal/scripts/document_converter.py",
+      "sha256": "2067076f1476469b86c21972429643080a7a3ee6b479fb6df61285cf6269b5cb",
+      "source_git_blob_sha": "8cc713418ff815db17dda08351d396dc914394b2",
+      "source_git_mode": "100644",
+      "bytes": 12487
+    },
+    {
+      "source_path": "community/ai-multimodal/scripts/gemini_batch_process.py",
+      "sha256": "4c35d7fb69906d737f50c3a5c14c516ae96b46a8888f38548c51057d09bc72fd",
+      "source_git_blob_sha": "0c8086d1c5a1d3731ce2b436b42e4ff979ee5d38",
+      "source_git_mode": "100644",
+      "bytes": 17143
+    },
+    {
+      "source_path": "community/ai-multimodal/scripts/media_optimizer.py",
+      "sha256": "bbc3f9e1791f8cfe1bf743bcd743cf6474d8155398a7c9772fbbf5c2c6d1a6e4",
+      "source_git_blob_sha": "06254b65facd76324494b0d902928884d5fb45bf",
+      "source_git_mode": "100644",
+      "bytes": 16467
+    },
+    {
+      "source_path": "community/ai-multimodal/scripts/requirements.txt",
+      "sha256": "ca4e56c561613a6ed22b7b9b7f2853ea8f1bbe3adfc9b52103de0df7d65fae6b",
+      "source_git_blob_sha": "7a67dac8c49b393ea7b1a83bcb1c3c918e8d632d",
+      "source_git_mode": "100644",
+      "bytes": 442
+    },
+    {
+      "source_path": "community/ai-multimodal/scripts/tests/.coverage",
+      "sha256": "22ebc0a59ff873aea8cbc28fd41651e572fdd9c5c664a0211910115679e9d79f",
+      "source_git_blob_sha": "219d0dc96b22ee36c6c4f297e9c1ea36c3fb6b0e",
+      "source_git_mode": "100644",
+      "bytes": 53248
+    },
+    {
+      "source_path": "community/ai-multimodal/scripts/tests/requirements.txt",
+      "sha256": "15a909ef1471e0d1fe9d523c3b02016f01abc9ab3a81b8d047a1222c3f3af2d2",
+      "source_git_blob_sha": "bc19f96047486fc32cfb71eee12bd85154725a59",
+      "source_git_mode": "100644",
+      "bytes": 352
+    },
+    {
+      "source_path": "community/ai-multimodal/scripts/tests/test_document_converter.py",
+      "sha256": "df6b645e5387eed2e1d1f298534870183352dde953545f254cb9957690294b52",
+      "source_git_blob_sha": "be8c908784f15fb57538d8b6eddd32c0ac60aece",
+      "source_git_mode": "100644",
+      "bytes": 9806
+    },
+    {
+      "source_path": "community/ai-multimodal/scripts/tests/test_gemini_batch_process.py",
+      "sha256": "799bec3975ba750c056b35090148325811b1c9488ae50c05e98ac651cf9e6dfc",
+      "source_git_blob_sha": "7c90812fda853fd0f51fe9ea596232d71ccb16e9",
+      "source_git_mode": "100644",
+      "bytes": 12677
+    },
+    {
+      "source_path": "community/ai-multimodal/scripts/tests/test_media_optimizer.py",
+      "sha256": "8451512f789ad3519dccac1ab8221397c85188abfd528c8f9d66cecccdfd8040",
+      "source_git_blob_sha": "7a8c4249e06e3de1c09a63b04e736462267cf739",
+      "source_git_mode": "100644",
+      "bytes": 11824
+    }
+  ]
+}

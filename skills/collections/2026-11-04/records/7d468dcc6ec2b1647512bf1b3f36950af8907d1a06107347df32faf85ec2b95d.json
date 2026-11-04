@@ -1,0 +1,35 @@
+{
+  "id": "hao-ai-lab/FastVideo@702e62f2b296678626e8288bfb81d81959f80b45:.agents/skills/reseed-performance-baseline/SKILL.md",
+  "repository": "hao-ai-lab/FastVideo",
+  "source_url": "https://github.com/hao-ai-lab/FastVideo/blob/702e62f2b296678626e8288bfb81d81959f80b45/.agents/skills/reseed-performance-baseline/SKILL.md",
+  "source_path": ".agents/skills/reseed-performance-baseline/SKILL.md",
+  "source_commit": "702e62f2b296678626e8288bfb81d81959f80b45",
+  "retrieved_at": "2026-11-04T20:31:02.045540+00:00",
+  "source_git_blob_sha": "b812475814464fd79ea012efb45467a2ae3a237a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4779,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "reseed-performance-baseline",
+  "description": "Re-seed the HF performance-tracking baseline for an intentional runtime, dependency, environment-caused benchmark shift, or reviewed v2 calibration using one or more reviewed normalized performance JSONs. Use when performance CI fails because metrics such as latency, throughput, component time, or peak memory changed for an accepted reason and the rolling median baseline in FastVideo/performance-tracking must be advanced, or when a new v2 exact comparable identity needs its first approved baseline. The workflow backs up existing history under /tmp, validates all source JSONs for the same legacy (model_id, gpu_type) target or the same v2 exact identity, rejects internally inconsistent source batches, uploads one success=true baseline record per accepted source JSON, and offers to clean local temp state after a successful upload.",
+  "sha256": "3a507a63be89a6ad3b0ffb13b7e372e9f5c7250f1fbf251daf87b89c402111b8",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/hao-ai-lab/FastVideo/702e62f2b296/.agents/skills/reseed-performance-baseline/SKILL.md",
+  "resource_files": []
+}

@@ -1,0 +1,51 @@
+{
+  "id": "wshobson/agents@7e2fb559cf4b824b27f1fec49fe88f7511066d26:plugins/dgx-spark-ops/skills/spark-memory-thermal-ops/SKILL.md",
+  "repository": "wshobson/agents",
+  "source_url": "https://github.com/wshobson/agents/blob/7e2fb559cf4b824b27f1fec49fe88f7511066d26/plugins/dgx-spark-ops/skills/spark-memory-thermal-ops/SKILL.md",
+  "source_path": "plugins/dgx-spark-ops/skills/spark-memory-thermal-ops/SKILL.md",
+  "source_commit": "7e2fb559cf4b824b27f1fec49fe88f7511066d26",
+  "retrieved_at": "2026-11-04T20:35:30.321983+00:00",
+  "source_git_blob_sha": "20ed6b6e7556d64ee86c14d0b4bcf00b8b976736",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 42185,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:website monitor:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "spark-memory-thermal-ops",
+  "description": "Manage unified memory and thermals during long-running ML jobs on NVIDIA DGX Spark. Use when planning memory headroom for a training run on GB10, when a job OOMs on unified memory, or when monitoring temperature and power during multi-hour training.",
+  "sha256": "7b3e8184ac1c5610e31d04f76aa6f292349704beaf79b10324453bebc62bd7ac",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/wshobson/agents/7e2fb559cf4b/plugins/dgx-spark-ops/skills/spark-memory-thermal-ops/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/dgx-spark-ops/skills/spark-memory-thermal-ops/assets/thermal-sample.sh",
+      "sha256": "9caa3a5a02d9d5b84a65e8086d2024cab099f22aeddc34662494931450829d9b",
+      "source_git_blob_sha": "01d1e1adcae78edca76508a2a1be157f0c0e322c",
+      "source_git_mode": "100755",
+      "bytes": 1017
+    },
+    {
+      "source_path": "plugins/dgx-spark-ops/skills/spark-memory-thermal-ops/references/uma-accounting.md",
+      "sha256": "2c24e310be126e733cbea6ca4ba5b4c348ebe9bcc32890274bae27e9f4bda434",
+      "source_git_blob_sha": "ba051b8d218e95146689793c35cecaf754ba8503",
+      "source_git_mode": "100644",
+      "bytes": 4407
+    }
+  ]
+}

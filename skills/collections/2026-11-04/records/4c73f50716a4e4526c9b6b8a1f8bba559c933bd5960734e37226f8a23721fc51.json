@@ -4,22 +4,29 @@
   "source_url": "https://github.com/Agents365-ai/365-skills/blob/0a1679d1c9188656b104eddea9ae8d677920f13c/plugins/xfetch/skills/xfetch-skill/SKILL.md",
   "source_path": "plugins/xfetch/skills/xfetch-skill/SKILL.md",
   "source_commit": "0a1679d1c9188656b104eddea9ae8d677920f13c",
-  "retrieved_at": "2026-11-04T15:34:43.963621+00:00",
+  "retrieved_at": "2026-11-04T22:02:14.070170+00:00",
   "source_git_blob_sha": "b43ff2b77bf1a1ee4e27917cf530fd65d90835fd",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 100,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:application_writing:research proposal",
     "skills.sh:initial:language:translation",
     "skills.sh:initial:research:文献综述"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:34:43.963621+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "xfetch",
-  "description": "Fetch and export public X (Twitter) data with a self-contained Python CLI (twikit; no API keys",
+  "description": "Fetch and export public X (Twitter) data with a self-contained Python CLI (twikit; no API keys, uses the user's own login cookies): profiles, a user's tweets/replies/likes, threads, search, followers, timelines, JSON/JSONL/CSV/SQLite output, resumable pagination. Use to scrape, archive, monitor, or analyze tweets or accounts.",
   "sha256": "415535169b21ad8ca1c63d81ff8f2f192a10a02e26003cafcac4ddcd19f44fef",
   "candidate_categories": [
     "information",
@@ -31,9 +38,45 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/Agents365-ai/365-skills/0a1679d1c918/plugins/xfetch/skills/xfetch-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/xfetch/skills/xfetch-skill/.gitignore",
+      "sha256": "4abd8fe98abc1b89c5aa646804ebcbd4339e5b9906abd27d2f2c5399ebc88790",
+      "source_git_blob_sha": "6a1aa72dc387ace57bc15eb49204e7370eac5e41",
+      "source_git_mode": "100644",
+      "bytes": 74
+    },
+    {
+      "source_path": "plugins/xfetch/skills/xfetch-skill/README.md",
+      "sha256": "aef6f523d7383f49cb49936ff81751ef7518dd9db60b3717c120ebefa8643701",
+      "source_git_blob_sha": "ef7724d7f5ea59631bedb7eabb5d8dcd4648aa77",
+      "source_git_mode": "100644",
+      "bytes": 3512
+    },
+    {
+      "source_path": "plugins/xfetch/skills/xfetch-skill/references/commands.md",
+      "sha256": "6cb75d9611097072a23bc2ccc14e7f59a2cef60848d31af6378be9acaeb17c9c",
+      "source_git_blob_sha": "87f529e275f33531c74c109d6d198290c0fef072",
+      "source_git_mode": "100644",
+      "bytes": 6977
+    },
+    {
+      "source_path": "plugins/xfetch/skills/xfetch-skill/scripts/requirements.txt",
+      "sha256": "228da5319ebb2858e3d9098a2f842d26fede0e8ab2e586bb1b948a74e9fd7a69",
+      "source_git_blob_sha": "34bf912479a78a0faf5cb4278c3de3669fa74cff",
+      "source_git_mode": "100644",
+      "bytes": 208
+    },
+    {
+      "source_path": "plugins/xfetch/skills/xfetch-skill/scripts/xfetch.py",
+      "sha256": "82df87d4dda7a930d00ec1056f7cfef4d783c51a468575dc43e00f32b0defc0c",
+      "source_git_blob_sha": "c6dc88fffb1c4920aff0e5b11fea4b2fe2842545",
+      "source_git_mode": "100644",
+      "bytes": 30806
+    }
+  ]
 }

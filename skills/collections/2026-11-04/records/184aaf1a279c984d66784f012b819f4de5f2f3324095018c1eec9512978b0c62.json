@@ -4,10 +4,10 @@
   "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba/skills/42-wanshuiyin-ARIS/skills/skills-codex/interview-cheatsheet/SKILL.md",
   "source_path": "skills/42-wanshuiyin-ARIS/skills/skills-codex/interview-cheatsheet/SKILL.md",
   "source_commit": "bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba",
-  "retrieved_at": "2026-11-04T15:44:40.571601+00:00",
+  "retrieved_at": "2026-11-04T20:15:31.514712+00:00",
   "source_git_blob_sha": "806be105731cdb14f830e8bf453663292c08c516",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 4920,
   "discovery_origins": [
     "skillsmp:initial:documents:幻灯片",
@@ -15,7 +15,10 @@
     "skillsmp:initial:interview:模拟面试",
     "skillsmp:initial:outreach:professor outreach",
     "skillsmp:initial:planning:申请管理",
-    "skillsmp:initial:resume:学术简历"
+    "skillsmp:initial:resume:学术简历",
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:study plan:page2",
+    "skillsmp:pagination-followup:论文阅读:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -25,7 +28,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:44:40.571601+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "interview-cheatsheet",
   "description": "Generate a long-form Chinese interview-prep cheat sheet on a specific ML/LLM topic — formulas with derivations, from-scratch PyTorch code, comparison tables, and 25 高频面试题 (L1 必会 / L2 进阶 / L3 顶级 lab). Use when the user says '写面试 cheat sheet', '写一份 X 教程', '帮我准备 Y 面试题', '出一份 X 速查', or wants a 600-1000 line Chinese tutorial on a specific ML topic.",
   "sha256": "bf7ea8de6a345a0e9e549314bd1be292bdd84e47dcabd31bca399a1b891bfd13",
@@ -40,6 +49,7 @@
   "license": "MIT",
   "source_license_path": "skills/42-wanshuiyin-ARIS/LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/brycewang-stanford/Auto-Empirical-Research-Skills/bfa0a6e5a843/skills/42-wanshuiyin-ARIS/skills/skills-codex/interview-cheatsheet/SKILL.md",
   "resource_files": [
     {
@@ -49,8 +59,5 @@
       "source_git_mode": "100644",
       "bytes": 9712
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

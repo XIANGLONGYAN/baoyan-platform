@@ -4,12 +4,14 @@
   "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/931184f93d78d90841bc66971fde8cc00539e027/plugins/bparticle--natural-language-planner/skills/natural-language-planner/SKILL.md",
   "source_path": "plugins/bparticle--natural-language-planner/skills/natural-language-planner/SKILL.md",
   "source_commit": "931184f93d78d90841bc66971fde8cc00539e027",
-  "retrieved_at": "2026-11-04T16:37:59.555863+00:00",
+  "retrieved_at": "2026-11-04T19:56:15.394143+00:00",
   "source_git_blob_sha": "5cb6241cd0a8c4389e27b6c20530881bc8835e11",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 33,
   "discovery_origins": [
-    "skills.sh:expansion-1:resume:简历优化"
+    "skills.sh:expansion-1:resume:简历优化",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -19,7 +21,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:37:59.555863+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "natural-language-planner",
   "description": "Natural language task and project management. Use when the user talks about things they need to do, projects they're working on, tasks, deadlines, or asks for a project overview / dashboard. Captures tasks from conversation, organises them into projects, tracks progress, and serves a local Kanban dashboard.",
   "sha256": "9c7dc1ea3f9219bf5df682daae7974eb0348d68025b75043901d2617aa613c24",
@@ -34,6 +42,7 @@
   "license": "MIT",
   "source_license_path": "plugins/bparticle--natural-language-planner/skills/natural-language-planner/LICENSE.txt",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/dvcrn/openclaw-skills-marketplace/931184f93d78/plugins/bparticle--natural-language-planner/skills/natural-language-planner/SKILL.md",
   "resource_files": [
     {
@@ -211,8 +220,5 @@
       "source_git_mode": "100644",
       "bytes": 4997
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

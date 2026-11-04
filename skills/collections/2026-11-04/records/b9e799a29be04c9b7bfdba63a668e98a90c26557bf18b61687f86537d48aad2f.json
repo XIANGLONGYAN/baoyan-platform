@@ -1,0 +1,83 @@
+{
+  "id": "a-attia/scicomp-research-skills@17bc2ea305606f74ce73ad01f859d119376848a0:skills/agent-resource-discipline/SKILL.md",
+  "repository": "a-attia/scicomp-research-skills",
+  "source_url": "https://github.com/a-attia/scicomp-research-skills/blob/17bc2ea305606f74ce73ad01f859d119376848a0/skills/agent-resource-discipline/SKILL.md",
+  "source_path": "skills/agent-resource-discipline/SKILL.md",
+  "source_commit": "17bc2ea305606f74ce73ad01f859d119376848a0",
+  "retrieved_at": "2026-11-04T20:24:50.149511+00:00",
+  "source_git_blob_sha": "fd3dabb01d9b74cb7b1930739ac50da09c354038",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agent-resource-discipline",
+  "description": "Use this skill at the start of any non-trivial session in this ecosystem -- the single biggest lever for reducing token / quota / context-window consumption and for keeping the agent productive across sessions. Make sure to load this whenever the work involves more than a few file reads, any PDF handling, multi-file editing, web fetching, or continuation of prior-session work, EVEN IF THE USER DOES NOT MENTION IT. Codifies six disciplines: tool selection (dedicated tools over Bash); PDF lifecycle (one-shot pdftotext + survey-note-first lookup); persistent memory via the project's indices (PLAN.md / collection log / notes index); context-window budgeting; web-fetch caching; privacy scan before any public write (commits, issues, PRs). A research-flavoured operationalisation of the file-as-memory + just-in-time retrieval patterns from Anthropic's context-engineering guidance and the Manus / planning-with-files / claude-mem prior art (see \\\"Adjacent prior art + lineage\\\" inside the skill for citations).",
+  "sha256": "d2ded4b2c01d36f421dfac8372d196f50ea1b3cd6992cc1dab11c18ccbf4ca89",
+  "candidate_categories": [
+    "documents",
+    "information",
+    "planning",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/agent-resource-discipline/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/a-attia/scicomp-research-skills/17bc2ea30560/skills/agent-resource-discipline/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/agent-resource-discipline/references/context-window-budget.md",
+      "sha256": "f61faf44dceb32179499d193111fc3b7a6eddf8fb03e6897bfcff29c40c730a4",
+      "source_git_blob_sha": "8fad1de921d316237c085cc0dc2008253d305a3d",
+      "source_git_mode": "100644",
+      "bytes": 10764
+    },
+    {
+      "source_path": "skills/agent-resource-discipline/references/pdf-lifecycle.md",
+      "sha256": "b9e6e957be6321000758a4f310676d6f348d248df649b92a1a15951c55d9d8ce",
+      "source_git_blob_sha": "8a22f3f2664a80f92532af9b25998dcc8258818f",
+      "source_git_mode": "100644",
+      "bytes": 15972
+    },
+    {
+      "source_path": "skills/agent-resource-discipline/references/persistent-memory.md",
+      "sha256": "07b34e6305610db8915a0a8c05b6c8784d18f44e4658e982953a6205d30eb050",
+      "source_git_blob_sha": "f26dee93ad6202b63fd2f216730e3f6a1445bfda",
+      "source_git_mode": "100644",
+      "bytes": 14567
+    },
+    {
+      "source_path": "skills/agent-resource-discipline/references/public-surface-hygiene.md",
+      "sha256": "4c6f48fe499c5f75195c2cdd3a48d4af2e993fffb39248c5cc95728df89ae897",
+      "source_git_blob_sha": "6cc2bc84d236645a2e1194b5a38cdb64ebc289cd",
+      "source_git_mode": "100644",
+      "bytes": 9605
+    },
+    {
+      "source_path": "skills/agent-resource-discipline/references/tool-selection.md",
+      "sha256": "cc2d0532c5b9fefa88a1fea0b14131daffb13031d326b6f2c420da7905ba6963",
+      "source_git_blob_sha": "6971eb3bb92dbf9cb2a4f00cc8c9e91406020965",
+      "source_git_mode": "100644",
+      "bytes": 8406
+    },
+    {
+      "source_path": "skills/agent-resource-discipline/references/web-fetch-discipline.md",
+      "sha256": "eb3b2aa9468cd4a8042d525f5aadab815afd78e441e9c8e9af52ba1bdfd95d8d",
+      "source_git_blob_sha": "fb6225c800e1e4b78078f92f0c4cc270278d8076",
+      "source_git_mode": "100644",
+      "bytes": 5466
+    }
+  ]
+}

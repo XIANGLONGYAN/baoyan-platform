@@ -4,21 +4,30 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/0xdarkmatter/structural-search/SKILL.md",
   "source_path": "skills/0xdarkmatter/structural-search/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:12:40.184769+00:00",
+  "retrieved_at": "2026-11-04T21:05:27.707094+00:00",
   "source_git_blob_sha": "1dab8a8729129517b8a9c0a7a09116a294a4e49b",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:12:40.184769+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "structural-search",
-  "description": "Search code by AST structure using ast-grep. Find semantic patterns like function calls, imports, class definitions",
+  "description": "Search code by AST structure using ast-grep. Find semantic patterns like function calls, imports, class definitions instead of text patterns. Triggers on: find all calls to X, search for pattern, refactor usages, find where function is used, structural search, ast-grep, sg.",
   "sha256": "d38682316d95f34bedbc7673a259af50a6bc01fb0115e0cc79d8f167c8b7fc34",
   "candidate_categories": [
     "information"
@@ -29,9 +38,66 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/0xdarkmatter/structural-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/0xdarkmatter/structural-search/assets/rule-template.yaml",
+      "sha256": "66334d8ce0ab7ba0367c54bbb5f40b088b9557e56f4bd4a2074803c33c20bc28",
+      "source_git_blob_sha": "0c4a26319766655b6170fd6a9fdcd05dd1c73400",
+      "source_git_mode": "100644",
+      "bytes": 736
+    },
+    {
+      "source_path": "skills/0xdarkmatter/structural-search/references/advanced-usage.md",
+      "sha256": "90155da7e6f21523de967d0624dae1d4f98651606cd49ca5f1980a4c5dcf1bac",
+      "source_git_blob_sha": "99d6f7877c93c2047f8e72889397b99d4195b31d",
+      "source_git_mode": "100644",
+      "bytes": 4359
+    },
+    {
+      "source_path": "skills/0xdarkmatter/structural-search/references/go-rust-patterns.md",
+      "sha256": "867ed0ad227b9a0805f3aad1d1e872fd7c06c6f6da385c92b1afce262ebafb7b",
+      "source_git_blob_sha": "bae52c06f4b625219c2ef28db63115193dc1ba1f",
+      "source_git_mode": "100644",
+      "bytes": 3300
+    },
+    {
+      "source_path": "skills/0xdarkmatter/structural-search/references/js-ts-patterns.md",
+      "sha256": "c01618264490d502f52270befa58a06e9a9b4cdd3b146b9031ace1133c4ece7c",
+      "source_git_blob_sha": "e856ff9f1da462ea116435166b473a03a8b3975a",
+      "source_git_mode": "100644",
+      "bytes": 2407
+    },
+    {
+      "source_path": "skills/0xdarkmatter/structural-search/references/python-patterns.md",
+      "sha256": "4946a286c5d094b90b54eac10ea73f1d3b9558f2df85c8f8131d466b844a4325",
+      "source_git_blob_sha": "aac023253e43ef2606c25a2af606aed4a14da46a",
+      "source_git_mode": "100644",
+      "bytes": 2376
+    },
+    {
+      "source_path": "skills/0xdarkmatter/structural-search/references/security-patterns.md",
+      "sha256": "bb4c6470b02eff994c4747f22775894c291761f1f4650cd431f2fb001690199d",
+      "source_git_blob_sha": "92bc21fa190e5d007ff42edf15a9014593295b10",
+      "source_git_mode": "100644",
+      "bytes": 3178
+    },
+    {
+      "source_path": "skills/0xdarkmatter/structural-search/scripts/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/0xdarkmatter/structural-search/skill-report.json",
+      "sha256": "9321c1264bebb99d7c25a65334e4c66fd707ab2977a4d8410022aa377ac61b3e",
+      "source_git_blob_sha": "5a52598238cac5d0fab40d6d3e511e36b8866447",
+      "source_git_mode": "100644",
+      "bytes": 55099
+    }
+  ]
 }

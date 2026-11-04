@@ -4,21 +4,62 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/aaron-he-zhu/email-quality-auditor/SKILL.md",
   "source_path": "skills/aaron-he-zhu/email-quality-auditor/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:31:00.347480+00:00",
+  "retrieved_at": "2026-11-04T21:58:55.991636+00:00",
   "source_git_blob_sha": "d4fd3994a7231bf864244391fba851e211701a7a",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "references/runtime-invocation.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/measurement-protocol.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/auditor-runbook.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/scoring-semantics.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/nurture/email-sequence-designer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:31:00.347480+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "email-quality-auditor",
-  "description": "Use when the user asks to \"audit an email program\" or \"is this campaign safe to",
+  "description": "Use when the user asks to \"audit an email program\" or \"is this campaign safe to send\"; runs a typed 20-item SEND profile with authentication, consent, opt-out, and claim veto checks on own evidence. Not for building deliverability setup — use deliverability-qa; not for designing lifecycle flows — use email-sequence-designer. 邮件质量审计/EQS评分/发送前放行",
   "sha256": "568baed61875730d5fe235163ed43864e103b94d63030211b9112363ad8a1f2d",
   "candidate_categories": [
     "profile",
@@ -32,9 +73,23 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/aaron-he-zhu/email-quality-auditor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/aaron-he-zhu/email-quality-auditor/references/auditor-runtime.md",
+      "sha256": "3bf01acec1ce9e067efe4306490b8b65d068c342c6ba074dc363d68245317945",
+      "source_git_blob_sha": "dd08542f4b22176e0ccd8923d58960fbc3fc71f8",
+      "source_git_mode": "100644",
+      "bytes": 8341
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/email-quality-auditor/skill-report.json",
+      "sha256": "741195df30eca2dd47c4b89e061f2f3c78535f988317ee503d45a1a6c91ebf9a",
+      "source_git_blob_sha": "131a6de3da985533b884b785ba4781cf8b34983a",
+      "source_git_mode": "100644",
+      "bytes": 39143
+    }
+  ]
 }

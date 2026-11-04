@@ -4,19 +4,26 @@
   "source_url": "https://github.com/lobehub/lobehub/blob/89a15862aee571014a7e01ecfeecf2cfea823047/.agents/skills/full-text-search/SKILL.md",
   "source_path": ".agents/skills/full-text-search/SKILL.md",
   "source_commit": "89a15862aee571014a7e01ecfeecf2cfea823047",
-  "retrieved_at": "2026-11-04T16:38:19.720652+00:00",
+  "retrieved_at": "2026-11-04T20:09:51.706405+00:00",
   "source_git_blob_sha": "c8a6e33e1c3f2c9a36586b12e72ce0a341873e81",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 83841,
   "discovery_origins": [
     "skillsmp:initial:information:website monitor",
-    "skillsmp:initial:profile:resume extraction"
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:pagination-followup:research proposal:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:38:19.720652+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "full-text-search",
   "description": "Use for product search: FtsSearchRepo, pg_search/pg_like/Elasticsearch, mapping migrations, projections, Outbox sync, reindexing",
   "sha256": "87dc90822bb9440009528705cd06383894faff9fe13987429820ae6ab46ece89",
@@ -29,9 +36,7 @@
   "license": "NOASSERTION",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

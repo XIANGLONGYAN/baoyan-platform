@@ -1,0 +1,36 @@
+{
+  "id": "TriliumNext/Trilium@cc50d177917f0f0acebd476ef01ffe6719220768:.claude/skills/developing-standalone/SKILL.md",
+  "repository": "TriliumNext/Trilium",
+  "source_url": "https://github.com/TriliumNext/Trilium/blob/cc50d177917f0f0acebd476ef01ffe6719220768/.claude/skills/developing-standalone/SKILL.md",
+  "source_path": ".claude/skills/developing-standalone/SKILL.md",
+  "source_commit": "cc50d177917f0f0acebd476ef01ffe6719220768",
+  "retrieved_at": "2026-11-04T20:43:12.590141+00:00",
+  "source_git_blob_sha": "cdfe847d6c1a22fdc88286ac8ed417998c28b284",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 38699,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:pdf:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "developing-standalone",
+  "description": "Use when working on Trilium's standalone in-browser build (`apps/standalone`, deployed at app.triliumnotes.org and embedded by the mobile app) — the service worker (`sw.ts`), the leader-tab election and multi-tab request forwarding, the SQLite worker (`local-server-worker.ts`, `@sqlite.org/sqlite-wasm` on OPFS SAHPool), the `lightweight/*` provider implementations that `initializeCore()` needs in the browser, standalone-only routes, `window.standaloneApi`, backup/restore in OPFS, the Vite bundle stubs (officeparser, pdfjs, sqlite wasm copies), startup errors, or running/testing/deploying it. Also load it when a change to `packages/trilium-core` adds a provider, a Node import, or a top-level side effect — standalone is where that breaks.",
+  "sha256": "2aa0fb8a12f5cd38d9b9b8206324907475febae492f145566f5a7a94b9232e4b",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/TriliumNext/Trilium/cc50d177917f/.claude/skills/developing-standalone/SKILL.md",
+  "resource_files": []
+}

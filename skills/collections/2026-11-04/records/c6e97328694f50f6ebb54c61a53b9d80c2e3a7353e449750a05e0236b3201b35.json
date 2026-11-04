@@ -1,0 +1,102 @@
+{
+  "id": "QuZhan51496/paper2anything@72bf82dfe7bc8c170d64ed30086e178ddad50210:paper2xhs/SKILL.md",
+  "repository": "QuZhan51496/paper2anything",
+  "source_url": "https://github.com/QuZhan51496/paper2anything/blob/72bf82dfe7bc8c170d64ed30086e178ddad50210/paper2xhs/SKILL.md",
+  "source_path": "paper2xhs/SKILL.md",
+  "source_commit": "72bf82dfe7bc8c170d64ed30086e178ddad50210",
+  "retrieved_at": "2026-11-04T20:07:28.229301+00:00",
+  "source_git_blob_sha": "ff596073a21195ded3ba9066c877762b6e091d66",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 473,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:推免:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "paper2xhs/cover.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "paper2xhs/cover.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "paper2xhs",
+  "description": "把学术论文 PDF 转成小红书多图帖（标题 + 正文 + 标签 + 封面 + 论文主图/主实验结果配图）。你主导设计的协调式：机械活（MinerU 解析 PDF、生成封面与配图、半自动发布）交给 scripts/ 下的小工具，论文理解、选题角度、文案撰写由你亲自完成并在关键点与用户确认。当用户说“论文转小红书”、“paper2xhs”、“把这篇论文发小红书”、“论文转社交媒体”、“PDF 转小红书帖子”时触发。",
+  "sha256": "03473bac9717c6f137449619c28cacff11b4e6fc08c17b0eb3e8b635e90e3bf9",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/QuZhan51496/paper2anything/72bf82dfe7bc/paper2xhs/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "paper2xhs/references/publish-guide.md",
+      "sha256": "7faecce7927c1b053e857c545f8e5bd3584ee7fc5b713258e81226476d3f567a",
+      "source_git_blob_sha": "a7af59ba7bbf330c1d27709d3723667167f185fd",
+      "source_git_mode": "100644",
+      "bytes": 5259
+    },
+    {
+      "source_path": "paper2xhs/scripts/_env.py",
+      "sha256": "bd2a27d5398caa54f1d7a5c66e287b3497a2a63f727a2584b9ed7f472133c1f8",
+      "source_git_blob_sha": "3e05a7b4e56e2c8ad12320d31c2c317c72ce7a63",
+      "source_git_mode": "100644",
+      "bytes": 475
+    },
+    {
+      "source_path": "paper2xhs/scripts/cover.py",
+      "sha256": "8a264ad9021bc6758276f193b28dd3cd12db876d88c7a2433c52191f9ea2d529",
+      "source_git_blob_sha": "ef1028875ae70749f0f07c782338fd169607db99",
+      "source_git_mode": "100644",
+      "bytes": 15620
+    },
+    {
+      "source_path": "paper2xhs/scripts/parse_pdf.py",
+      "sha256": "d172189ec82f91183419b355604cad1c7fbc21853cff478897326a3545a5f827",
+      "source_git_blob_sha": "539d4de80f07280c8fe4601eb64628b1577e8dd5",
+      "source_git_mode": "100644",
+      "bytes": 22816
+    },
+    {
+      "source_path": "paper2xhs/scripts/post_images.py",
+      "sha256": "1f8a0b2eac90abd65932ab22f335987939dd8e6bf424b8e5d6e3a0a478b71af5",
+      "source_git_blob_sha": "51cc1fa4c34da73089f5ec89e40158b2b3ce7ccf",
+      "source_git_mode": "100644",
+      "bytes": 4982
+    },
+    {
+      "source_path": "paper2xhs/scripts/publish.py",
+      "sha256": "c95360e77fd8a56c05cdc23c46ade3ab65be0891b9ac5d5afb5320ebd64d4d65",
+      "source_git_blob_sha": "3758b5ce079edbcbd2766d64577e51f9c96cccaf",
+      "source_git_mode": "100644",
+      "bytes": 7420
+    },
+    {
+      "source_path": "paper2xhs/scripts/utils.py",
+      "sha256": "0f0040f651e325b21bf951320ce5eeba4fb83c8a124479bf494ac2222482127a",
+      "source_git_blob_sha": "63c0043c00c67f9f9b7f2defbc66d37fc402c304",
+      "source_git_mode": "100644",
+      "bytes": 3304
+    },
+    {
+      "source_path": "paper2xhs/scripts/xhs_login.py",
+      "sha256": "bac13c81b1031a2956b956112a72d274f89ac77ed8092b52500263c548207a2e",
+      "source_git_blob_sha": "c1db559c34efba3b168028d3b516d7366bd97686",
+      "source_git_mode": "100644",
+      "bytes": 4145
+    }
+  ]
+}

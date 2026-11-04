@@ -1,0 +1,105 @@
+{
+  "id": "Agents365-ai/365-skills@0a1679d1c9188656b104eddea9ae8d677920f13c:plugins/mermaid/skills/mermaid-skill/SKILL.md",
+  "repository": "Agents365-ai/365-skills",
+  "source_url": "https://github.com/Agents365-ai/365-skills/blob/0a1679d1c9188656b104eddea9ae8d677920f13c/plugins/mermaid/skills/mermaid-skill/SKILL.md",
+  "source_path": "plugins/mermaid/skills/mermaid-skill/SKILL.md",
+  "source_commit": "0a1679d1c9188656b104eddea9ae8d677920f13c",
+  "retrieved_at": "2026-11-04T20:41:41.224606+00:00",
+  "source_git_blob_sha": "493d8ec285c70be06e73896be67f3ba432c47377",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 100,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mermaid-skill",
+  "description": "Generate Mermaid diagrams (.mmd) and export to PNG/SVG/PDF using mmdc CLI or Kroki API. USE THIS SKILL when user mentions diagram, flowchart, sequence diagram, class diagram, ER diagram, state machine, architecture, visualize, git graph, 画图, 架构图, 流程图, 时序图, 类图, ER图, 甘特图, 状态机. PROACTIVELY USE when explaining ANY system with 3+ components, API flows, authentication sequences, class hierarchies, database schemas, or state machines. Supports 17+ diagram types with fully automatic layout.",
+  "sha256": "2aef539150998344008812eef31d3de3cf0200ac7ea40de6ef1b6f610abf4dd9",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/mermaid/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Agents365-ai/365-skills/0a1679d1c918/plugins/mermaid/skills/mermaid-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/mermaid/skills/mermaid-skill/reference/ARCHITECTURE.md",
+      "sha256": "674710d81a4262a25179446006ce1c3361a179f691fc5fcc77a484f915346aee",
+      "source_git_blob_sha": "dbd675b00f22802b0247a0c0d3a459428333d1be",
+      "source_git_mode": "100644",
+      "bytes": 1869
+    },
+    {
+      "source_path": "plugins/mermaid/skills/mermaid-skill/reference/CLASS-ER.md",
+      "sha256": "87e9db7d9f0f37b24bb4add6671169c9f00d2ca222d1d0c119b5f6818e4e2747",
+      "source_git_blob_sha": "789f161156d4135f3f17a525f2a1e7c14748824a",
+      "source_git_mode": "100644",
+      "bytes": 2069
+    },
+    {
+      "source_path": "plugins/mermaid/skills/mermaid-skill/reference/EXAMPLES.md",
+      "sha256": "7b284adad7555c1c11ea8107a18d6856595a192b8eb167f1151d37731b999af0",
+      "source_git_blob_sha": "0721c0d822bea6cc7baba5d7288ce3237e4027bd",
+      "source_git_mode": "100644",
+      "bytes": 2133
+    },
+    {
+      "source_path": "plugins/mermaid/skills/mermaid-skill/reference/FLOWCHART.md",
+      "sha256": "be921aee46689217e4db5468553175499aa2a6a1123920890589d170ac152b46",
+      "source_git_blob_sha": "80c21452c2701b218ef8c415428a4ac5013c4bb6",
+      "source_git_mode": "100644",
+      "bytes": 1687
+    },
+    {
+      "source_path": "plugins/mermaid/skills/mermaid-skill/reference/OTHER-TYPES.md",
+      "sha256": "88614c0fcda6525c9760eae49313276e4ccb436141f34de6b5f2f17d642d5976",
+      "source_git_blob_sha": "177af91caa097248792a2b045775997e17cb4977",
+      "source_git_mode": "100644",
+      "bytes": 4013
+    },
+    {
+      "source_path": "plugins/mermaid/skills/mermaid-skill/reference/SEQUENCE.md",
+      "sha256": "ea1d63e0ac9e49d1298ae7bdea52b24de0031abf2f544937fda9a16d859bf1ff",
+      "source_git_blob_sha": "755c3056ff8a27a5b5f49955ba556491ab864c99",
+      "source_git_mode": "100644",
+      "bytes": 1665
+    },
+    {
+      "source_path": "plugins/mermaid/skills/mermaid-skill/reference/THEMES.md",
+      "sha256": "7e6ad05e05c6c630048d9ca89b58cf7c0b9159be7c127d947c5347ea506073a6",
+      "source_git_blob_sha": "0d23fb6a8138d151e21d6b98807cec41e850d0d0",
+      "source_git_mode": "100644",
+      "bytes": 1305
+    },
+    {
+      "source_path": "plugins/mermaid/skills/mermaid-skill/reference/USECASE.md",
+      "sha256": "d63f0782833c4c1dc28ddded0eea0198d6124111d2fadb1d1617282864383706",
+      "source_git_blob_sha": "4f88c775f829f25b0f0bda6b4acde5c4632486cd",
+      "source_git_mode": "100644",
+      "bytes": 2515
+    },
+    {
+      "source_path": "plugins/mermaid/skills/mermaid-skill/scripts/mermaid_live_link.py",
+      "sha256": "b6aae5db985ab45a70352d0488bf14d2ac934f0e17788bbd45af184a6cafaf28",
+      "source_git_blob_sha": "5e8e33bd6ef2e8a4c4547d0360c869f367fb2aee",
+      "source_git_mode": "100644",
+      "bytes": 1244
+    },
+    {
+      "source_path": "plugins/mermaid/skills/mermaid-skill/scripts/puppeteer-config.json",
+      "sha256": "3fae03dd697950b886a7455a205c90f772909702ff02dc4e8046e72dedc8bd57",
+      "source_git_blob_sha": "411c0e79ceeaf462fbd99d28e4f1526097ac3c5c",
+      "source_git_mode": "100644",
+      "bytes": 58
+    }
+  ]
+}

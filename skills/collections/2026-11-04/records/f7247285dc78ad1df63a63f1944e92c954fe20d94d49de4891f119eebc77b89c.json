@@ -1,0 +1,51 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/google-search-grounding/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/google-search-grounding/SKILL.md",
+  "source_path": "data/google-search-grounding/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:16:55.448553+00:00",
+  "source_git_blob_sha": "a4666a1ae332e5ae1bc92e8b743c65146eaaca28",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "google-search",
+  "description": "Google web search via Gemini Search Grounding (primary) and Custom Search JSON API (fallback). Use for: (1) Synthesized answers with citations (grounded search), (2) Raw link results with snippets, (3) Image search. Excellent Hebrew support. Preferred over built-in web_search (Perplexity).",
+  "sha256": "16bdb6c2383d8459ba548e20bf9ce69e9922757d7fc4ce4604b093c39f6b9b07",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/google-search-grounding/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/google-search-grounding/install.sh",
+      "sha256": "fee4eada9bc1eee7e377490b0d51e59d8a5d1dab42ee85fa919f72bc94cf4f67",
+      "source_git_blob_sha": "f44c64db6cf5486e2849f790b5ef6c71327086c2",
+      "source_git_mode": "100755",
+      "bytes": 968
+    },
+    {
+      "source_path": "data/google-search-grounding/lib/google_search.py",
+      "sha256": "2f6bd6f7fb270a795faf6106b4fd4c4f583749779dc7b5dd738564d4c1f30f4b",
+      "source_git_blob_sha": "496494630a94b40abb8c9c21e3fa38048364bb5b",
+      "source_git_mode": "100755",
+      "bytes": 13816
+    }
+  ]
+}

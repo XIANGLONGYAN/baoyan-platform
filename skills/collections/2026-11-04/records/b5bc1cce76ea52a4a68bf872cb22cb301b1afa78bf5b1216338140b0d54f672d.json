@@ -1,0 +1,80 @@
+{
+  "id": "akillness/jeo-skills@3f9fea12e63928cc960a068cea741b14d0538c62:.agent-skills/find-skills/SKILL.md",
+  "repository": "akillness/jeo-skills",
+  "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/find-skills/SKILL.md",
+  "source_path": ".agent-skills/find-skills/SKILL.md",
+  "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
+  "retrieved_at": "2026-11-04T21:59:36.167091+00:00",
+  "source_git_blob_sha": "699817e597dff4b770f601e2a86106914a4185ff",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 52,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "find-skills",
+  "description": "Discover and install Agent Skills from the public skills.sh ecosystem using the `npx skills` CLI. Route one request to search, quality triage, install, update, or authoring handoff. Use when the user asks \"is there a skill for X\", \"find me a skill\", \"how do I do X\" where a published skill may already exist, wants to browse the skills.sh leaderboard, or wants to install from `vercel-labs/agent-skills`, `anthropics/skills`, or another GitHub owner. Verify install count, source reputation, and repository stars before recommending, and require confirmation before any install, global `-g` write, or `--yes` run. Route browsing the local jeo-skills catalog to `jeo-skill`, in-repo skill retrieval and ranking to `openspace`, authoring a new skill to `write-a-skill`, and spec compliance to `skill-standardization`.",
+  "sha256": "329fb35eb6b0108ad1a3a6bfd0648b2a8747fc5deaa76f57f06263e61e8b0261",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".agent-skills/find-skills/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/find-skills/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/find-skills/LICENSE.upstream.txt",
+      "sha256": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca",
+      "source_git_blob_sha": "eabe3008f6c0275929faa8b07d406e82717648cc",
+      "source_git_mode": "100644",
+      "bytes": 1069
+    },
+    {
+      "source_path": ".agent-skills/find-skills/SKILL.toon",
+      "sha256": "237925471183150a0f9e9aae1e5b7b229342d038a6e1fc5151c035f6f0b4a530",
+      "source_git_blob_sha": "04cacce09d688cda2667cf2d0aa74ba235157845",
+      "source_git_mode": "100644",
+      "bytes": 2980
+    },
+    {
+      "source_path": ".agent-skills/find-skills/evals/evals.json",
+      "sha256": "1e1204d3c368e259f784aac82c0ac104b7b9022586642e42b74d5012b0127e5f",
+      "source_git_blob_sha": "0f2d9083a10752974b98b29fc1d6d01e0a494c6e",
+      "source_git_mode": "100644",
+      "bytes": 4994
+    },
+    {
+      "source_path": ".agent-skills/find-skills/references/search-and-install.md",
+      "sha256": "6a8a70eecb5efc87db96ca3e93cd43e90070cd780e4a487cd52506fe9e3eb815",
+      "source_git_blob_sha": "db5ba2c2cd97e1ec036e091441c1e92751070a42",
+      "source_git_mode": "100644",
+      "bytes": 3596
+    },
+    {
+      "source_path": ".agent-skills/find-skills/references/trust-and-verification.md",
+      "sha256": "cdb84407eb3d68d0bcd6e9a097e9566764724850571e2b9fc1e7110e915eb63d",
+      "source_git_blob_sha": "47751fec66de30bbd85c8e8b9f7331c315dd9029",
+      "source_git_mode": "100644",
+      "bytes": 3231
+    },
+    {
+      "source_path": ".agent-skills/find-skills/scripts/validate-evals.mjs",
+      "sha256": "cd764c9ad2bd9b32a6589c2c2052914016cd1ce5efad754831b50221c89bb667",
+      "source_git_blob_sha": "e4bb5325894dc1370463bfaff1c1dc1976e0bf93",
+      "source_git_mode": "100755",
+      "bytes": 5503
+    }
+  ]
+}

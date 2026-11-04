@@ -1,0 +1,263 @@
+{
+  "id": "skillhub.cn/user_d18c97ea/aladin-chart-forge@1.0.1@sha256:87bb616437c5d3c3888d0b0fef2487df9463fc62ffc3842e752ea41df8d316cc:SKILL.md",
+  "repository": "skillhub.cn/user_d18c97ea/aladin-chart-forge",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.1@sha256:87bb616437c5d3c3888d0b0fef2487df9463fc62ffc3842e752ea41df8d316cc",
+  "source_version": "1.0.1",
+  "source_url": "https://skillhub.cn/skills/aladin-chart-forge?namespace=user_d18c97ea",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=aladin-chart-forge&namespace=user_d18c97ea&version=1.0.1",
+  "publisher": "user_d18c97ea",
+  "retrieved_at": "2026-11-04T21:58:46.599649+00:00",
+  "name": "aladin-chart-forge",
+  "description": "把 CSV/Excel/JSON 数据一键变成 9 类可交互矢量图表（柱状/水平柱/折线/面积/饼/环/堆叠柱/雷达/散点），自动做缺失与异常值(IQR)数据体检、智能推荐最优图表类型、给出 A-D 数据质量评分，输出自包含 HTML 看板+可独立插入PPT的SVG矢量文件+Excel直开CSV三件套。当用户说\"数据可视化\"\"画图表\"\"CSV转图表\"\"销售报表\"\"趋势图\"\"占比分析\"\"相关性散点\"时触发。英文关键词 data visualization / chart generator / CSV to chart。纯Python标准库实现，零依赖、离线可跑、数据不出本机、结果确定可复现，由阿拉丁出品。",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/aladin-chart-forge/file?path=SKILL.md&version=1.0.1&namespace=user_d18c97ea",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/user_d18c97ea/aladin-chart-forge/1.0.1-87bb616437c5/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/user_d18c97ea/aladin-chart-forge/1.0.1-87bb616437c5/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/user_d18c97ea/aladin-chart-forge/1.0.1-87bb616437c5/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "87bb616437c5d3c3888d0b0fef2487df9463fc62ffc3842e752ea41df8d316cc",
+  "sha256": "e3ea2f620fe05704978156e28fb6c214beec0e97e088224472bdb1ccb5518686",
+  "provider_sha256": "e3ea2f620fe05704978156e28fb6c214beec0e97e088224472bdb1ccb5518686",
+  "resource_files": [
+    {
+      "source_path": "_verify_chart.py",
+      "sha256": "15f45a69e024bfb04850c4b785fe48536377c745974ae16e7d9ccf75563bc1b1",
+      "bytes": 8569,
+      "provider_sha256": "15f45a69e024bfb04850c4b785fe48536377c745974ae16e7d9ccf75563bc1b1"
+    },
+    {
+      "source_path": "demo/demo_kpi.csv",
+      "sha256": "235aed0af42e296f1b85d385b26faf37ea7e269c56334e95789261bd3ee2a13f",
+      "bytes": 78,
+      "provider_sha256": "235aed0af42e296f1b85d385b26faf37ea7e269c56334e95789261bd3ee2a13f"
+    },
+    {
+      "source_path": "demo/demo_sales.csv",
+      "sha256": "b23df81245ce021d6afa73a7533578dd68dd45c2a3b3c12e9953e5d21ea7b7fa",
+      "bytes": 136,
+      "provider_sha256": "b23df81245ce021d6afa73a7533578dd68dd45c2a3b3c12e9953e5d21ea7b7fa"
+    },
+    {
+      "source_path": "demo/demo_sales.json",
+      "sha256": "f17cd53b2a7b315fe21c4acb666c383b282c9f9f58d33e23fb2a4bd21d78f53e",
+      "bytes": 561,
+      "provider_sha256": "f17cd53b2a7b315fe21c4acb666c383b282c9f9f58d33e23fb2a4bd21d78f53e"
+    },
+    {
+      "source_path": "demo/demo_scatter.csv",
+      "sha256": "26130c666d97facd97a148b90706debc88c077b023c6264e06f1095969fa8cf0",
+      "bytes": 96,
+      "provider_sha256": "26130c666d97facd97a148b90706debc88c077b023c6264e06f1095969fa8cf0"
+    },
+    {
+      "source_path": "demo/_build_kpi.json",
+      "sha256": "4be6035f48f30e06c65ee9d0b83fa85ca000dc8afd5eb945b592f73df91679f3",
+      "bytes": 8408,
+      "provider_sha256": "4be6035f48f30e06c65ee9d0b83fa85ca000dc8afd5eb945b592f73df91679f3"
+    },
+    {
+      "source_path": "demo/_build_sales.json",
+      "sha256": "546f31c18b3f6f3e9706a19c287b321325e51cd14c8335439db1a2fccec73950",
+      "bytes": 23194,
+      "provider_sha256": "546f31c18b3f6f3e9706a19c287b321325e51cd14c8335439db1a2fccec73950"
+    },
+    {
+      "source_path": "demo/_build_scatter.json",
+      "sha256": "95bafc7f139549a1aaf20831b6013966360d40497db68e29da930b98cc9ddf13",
+      "bytes": 5448,
+      "provider_sha256": "95bafc7f139549a1aaf20831b6013966360d40497db68e29da930b98cc9ddf13"
+    },
+    {
+      "source_path": "demo/_ir_kpi.json",
+      "sha256": "bb0d29e5dd922db294d230f1422749cfc461473fe872d3d706e14854190c967e",
+      "bytes": 968,
+      "provider_sha256": "bb0d29e5dd922db294d230f1422749cfc461473fe872d3d706e14854190c967e"
+    },
+    {
+      "source_path": "demo/_ir_sales.csv.json",
+      "sha256": "fbaeff05022a24d047dfb2458294ded5e383894b3f1a2428ed7c6e89d89a88b5",
+      "bytes": 1409,
+      "provider_sha256": "fbaeff05022a24d047dfb2458294ded5e383894b3f1a2428ed7c6e89d89a88b5"
+    },
+    {
+      "source_path": "demo/_ir_sales.json.json",
+      "sha256": "9097f1edb39ec0d7a42218bc709aff0e67eaa0ba154ff35fc1b909dee88a4dba",
+      "bytes": 1379,
+      "provider_sha256": "9097f1edb39ec0d7a42218bc709aff0e67eaa0ba154ff35fc1b909dee88a4dba"
+    },
+    {
+      "source_path": "demo/_ir_scatter.json",
+      "sha256": "fa37e29ff5ff797215d0c333c2c95bbc00ab138483a0d8517f83fd9e7d2c6b68",
+      "bytes": 1259,
+      "provider_sha256": "fa37e29ff5ff797215d0c333c2c95bbc00ab138483a0d8517f83fd9e7d2c6b68"
+    },
+    {
+      "source_path": "demo/out_kpi/chart_1.svg",
+      "sha256": "c034a34b09ffcb21d28676b7aeea57a1d5e2b56d3a59ef45fb6ab7170b20e684",
+      "bytes": 2245,
+      "provider_sha256": "c034a34b09ffcb21d28676b7aeea57a1d5e2b56d3a59ef45fb6ab7170b20e684"
+    },
+    {
+      "source_path": "demo/out_kpi/chart_2.svg",
+      "sha256": "2a3c3936d86e743408950f349bdffec5d02269a0095e08b200b78f3e462ef62e",
+      "bytes": 1473,
+      "provider_sha256": "2a3c3936d86e743408950f349bdffec5d02269a0095e08b200b78f3e462ef62e"
+    },
+    {
+      "source_path": "demo/out_kpi/chart_3.svg",
+      "sha256": "39d33a2e0b64ded2b2e899ff6b98e8a2fd333df5aaab47feb0861d734fef9776",
+      "bytes": 1647,
+      "provider_sha256": "39d33a2e0b64ded2b2e899ff6b98e8a2fd333df5aaab47feb0861d734fef9776"
+    },
+    {
+      "source_path": "demo/out_kpi/chart_dashboard.html",
+      "sha256": "b91929b463b0be642c2a9c21ed623a9a442a1c2bbee334c79fe869313dd1b820",
+      "bytes": 10807,
+      "provider_sha256": "b91929b463b0be642c2a9c21ed623a9a442a1c2bbee334c79fe869313dd1b820"
+    },
+    {
+      "source_path": "demo/out_kpi/chart_data.csv",
+      "sha256": "b6979eb7bd14393f9c284e459c2962604106db7f3de2e9eb9f0fa5b354a58c04",
+      "bytes": 81,
+      "provider_sha256": "b6979eb7bd14393f9c284e459c2962604106db7f3de2e9eb9f0fa5b354a58c04"
+    },
+    {
+      "source_path": "demo/out_kpi/chart_profile.csv",
+      "sha256": "7bc279f54c5cd39f71efceec4fe9ea6681a39b581b5e3aa6c6037f2610a12b4f",
+      "bytes": 162,
+      "provider_sha256": "7bc279f54c5cd39f71efceec4fe9ea6681a39b581b5e3aa6c6037f2610a12b4f"
+    },
+    {
+      "source_path": "demo/out_sales/chart_1.svg",
+      "sha256": "324d23254963d401909e033c7f522a711eb63c7ed73172a27bc73d8692e9983e",
+      "bytes": 3878,
+      "provider_sha256": "324d23254963d401909e033c7f522a711eb63c7ed73172a27bc73d8692e9983e"
+    },
+    {
+      "source_path": "demo/out_sales/chart_2.svg",
+      "sha256": "07376346c3b9c0ee7b8b5d81bf04f303cd253c1c9c493e109aed22350e47c4bf",
+      "bytes": 3904,
+      "provider_sha256": "07376346c3b9c0ee7b8b5d81bf04f303cd253c1c9c493e109aed22350e47c4bf"
+    },
+    {
+      "source_path": "demo/out_sales/chart_3.svg",
+      "sha256": "d125ee2f15fc48084d5a393fb19e33450453b5888b5deffaeb875eec2821238c",
+      "bytes": 3313,
+      "provider_sha256": "d125ee2f15fc48084d5a393fb19e33450453b5888b5deffaeb875eec2821238c"
+    },
+    {
+      "source_path": "demo/out_sales/chart_4.svg",
+      "sha256": "978fb0eab51967b0d7e86e35c960ff4a8cdfb9c4f0a080531d7c9e4b4cd52669",
+      "bytes": 2481,
+      "provider_sha256": "978fb0eab51967b0d7e86e35c960ff4a8cdfb9c4f0a080531d7c9e4b4cd52669"
+    },
+    {
+      "source_path": "demo/out_sales/chart_5.svg",
+      "sha256": "cb942606ecd79852a95c2a4c6d18e88fa6cb7d8b148769e94008192f27e75dd1",
+      "bytes": 3791,
+      "provider_sha256": "cb942606ecd79852a95c2a4c6d18e88fa6cb7d8b148769e94008192f27e75dd1"
+    },
+    {
+      "source_path": "demo/out_sales/chart_dashboard.html",
+      "sha256": "dc51bc9fe77778439aaeb1b709a631ae4b7820c69a7a1a0f48b539550f4192f9",
+      "bytes": 23747,
+      "provider_sha256": "dc51bc9fe77778439aaeb1b709a631ae4b7820c69a7a1a0f48b539550f4192f9"
+    },
+    {
+      "source_path": "demo/out_sales/chart_data.csv",
+      "sha256": "9e33ffa4c992bb20e0a7ba09d6163c5cc88f4cb8262abcdc686ef0f62703f07e",
+      "bytes": 168,
+      "provider_sha256": "9e33ffa4c992bb20e0a7ba09d6163c5cc88f4cb8262abcdc686ef0f62703f07e"
+    },
+    {
+      "source_path": "demo/out_sales/chart_profile.csv",
+      "sha256": "15586bfaf604d5592af41ee0c501ea9a5a4b06a50677a8a88ab07fadae222682",
+      "bytes": 225,
+      "provider_sha256": "15586bfaf604d5592af41ee0c501ea9a5a4b06a50677a8a88ab07fadae222682"
+    },
+    {
+      "source_path": "demo/out_scatter/chart_1.svg",
+      "sha256": "4eef0ce049a85366d637d535c27d35253194293cffd270f1da7a8660244e8acf",
+      "bytes": 2791,
+      "provider_sha256": "4eef0ce049a85366d637d535c27d35253194293cffd270f1da7a8660244e8acf"
+    },
+    {
+      "source_path": "demo/out_scatter/chart_dashboard.html",
+      "sha256": "9592bf7817762e0a8b33e1e9bd2faae90bfcc3023dc58293ad706f45c23a1a64",
+      "bytes": 7970,
+      "provider_sha256": "9592bf7817762e0a8b33e1e9bd2faae90bfcc3023dc58293ad706f45c23a1a64"
+    },
+    {
+      "source_path": "demo/out_scatter/chart_data.csv",
+      "sha256": "9561999056045b58a8034866cf2bd66b4fa5ed211895de56e3ad8f0fb7e55cfd",
+      "bytes": 99,
+      "provider_sha256": "9561999056045b58a8034866cf2bd66b4fa5ed211895de56e3ad8f0fb7e55cfd"
+    },
+    {
+      "source_path": "demo/out_scatter/chart_profile.csv",
+      "sha256": "04e0149f943912633591f4e7f0283ee506d86ab7c5cd321406c4c8d2a92d5f60",
+      "bytes": 196,
+      "provider_sha256": "04e0149f943912633591f4e7f0283ee506d86ab7c5cd321406c4c8d2a92d5f60"
+    },
+    {
+      "source_path": "references/chart-rules.md",
+      "sha256": "2f19ecab8dcd5079c7bad6a4a2af72e5ebdf8d4b93a5017d4f5f2650a9fb6c60",
+      "bytes": 2603,
+      "provider_sha256": "2f19ecab8dcd5079c7bad6a4a2af72e5ebdf8d4b93a5017d4f5f2650a9fb6c60"
+    },
+    {
+      "source_path": "references/data-contracts.md",
+      "sha256": "427a6e3fbdd19dc64779841d09cc1c5e1af662d410b9b809d380359f2bfca840",
+      "bytes": 2340,
+      "provider_sha256": "427a6e3fbdd19dc64779841d09cc1c5e1af662d410b9b809d380359f2bfca840"
+    },
+    {
+      "source_path": "references/usage-examples.md",
+      "sha256": "8805911d9df6cd7381d9f13cfee15890d365fef4a807a55553870af77dc6f323",
+      "bytes": 2588,
+      "provider_sha256": "8805911d9df6cd7381d9f13cfee15890d365fef4a807a55553870af77dc6f323"
+    },
+    {
+      "source_path": "scripts/chart_build.py",
+      "sha256": "993cb8114a8cad37a4635e9e249898c6f2bfccbcdbeba5743db07a38c445fe31",
+      "bytes": 30793,
+      "provider_sha256": "993cb8114a8cad37a4635e9e249898c6f2bfccbcdbeba5743db07a38c445fe31"
+    },
+    {
+      "source_path": "scripts/chart_ingest.py",
+      "sha256": "98ecd2d5abaf85cee403ad49512c49f632f4b177f55f1258d1b25ce6cc8c58b9",
+      "bytes": 13259,
+      "provider_sha256": "98ecd2d5abaf85cee403ad49512c49f632f4b177f55f1258d1b25ce6cc8c58b9"
+    },
+    {
+      "source_path": "scripts/chart_report.py",
+      "sha256": "2913bcee0519eeeafd07e3a30250ea8c1dd95bd86dcf4a0badf578e9eff8640a",
+      "bytes": 10304,
+      "provider_sha256": "2913bcee0519eeeafd07e3a30250ea8c1dd95bd86dcf4a0badf578e9eff8640a"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "b3f899952c8a6c0e3bd4569c82a8278539f90976ccf26d554b263927f0a846e2",
+      "bytes": 111,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:PPT"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

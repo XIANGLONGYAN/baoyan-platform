@@ -1,0 +1,53 @@
+{
+  "id": "ziyabicilecommerce-hub/ai-cash-machine@424cab6774c6be441529f6fe5544fd0f3744d69b:.claude/skills/decision-logger/SKILL.md",
+  "repository": "ziyabicilecommerce-hub/ai-cash-machine",
+  "source_url": "https://github.com/ziyabicilecommerce-hub/ai-cash-machine/blob/424cab6774c6be441529f6fe5544fd0f3744d69b/.claude/skills/decision-logger/SKILL.md",
+  "source_path": ".claude/skills/decision-logger/SKILL.md",
+  "source_commit": "424cab6774c6be441529f6fe5544fd0f3744d69b",
+  "retrieved_at": "2026-11-04T20:16:47.016552+00:00",
+  "source_git_blob_sha": "b5245622c08d81037e34ed82fe6c82ac59f51356",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "decision-logger",
+  "description": "Two-layer memory architecture for board meeting decisions. Manages raw transcripts (Layer 1) and approved decisions (Layer 2). Use when logging decisions after a board meeting, reviewing past decisions with /cs:decisions, or checking overdue action items with /cs:review. Invoked automatically by the board-meeting skill after Phase 5 founder approval.",
+  "sha256": "f7f5902cd4970015389e52e0196274146a9d334a32e90137e6f480032414697d",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".claude/skills/agent-protocol/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/ziyabicilecommerce-hub/ai-cash-machine/424cab6774c6/.claude/skills/decision-logger/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/decision-logger/scripts/decision_tracker.py",
+      "sha256": "69d1a06302f8fc03bba32604f6e5c94e5c581ca4f08cf568b0653695cf1c9acd",
+      "source_git_blob_sha": "36a689833294d295b6e98dc43c3123d1b2965ee1",
+      "source_git_mode": "100644",
+      "bytes": 23573
+    },
+    {
+      "source_path": ".claude/skills/decision-logger/templates/decision-entry.md",
+      "sha256": "1370255a68e91bf58e2af4f9442120785a5d26db6f52d2ed64385faa0ecdd713",
+      "source_git_blob_sha": "0412fa8007927d7fc603438d8943cd03a626f879",
+      "source_git_mode": "100644",
+      "bytes": 2316
+    }
+  ]
+}

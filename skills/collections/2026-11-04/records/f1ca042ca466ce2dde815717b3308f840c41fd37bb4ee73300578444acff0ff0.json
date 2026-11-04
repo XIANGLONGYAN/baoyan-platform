@@ -1,0 +1,59 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/faya-session-memory/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/faya-session-memory/SKILL.md",
+  "source_path": "data/faya-session-memory/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:11:27.900312+00:00",
+  "source_git_blob_sha": "c506bc235bdc769308afbf3cc42b744abfa30aef",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "session-memory",
+  "description": "Persistent session memory system that prevents knowledge loss after context compaction. Converts session transcripts to searchable Markdown, builds an auto-updating glossary index (people, projects, decisions, timeline), and sets up cron jobs for continuous indexing. Use when: (1) the agent forgets details after compaction, (2) you want to recall who was discussed or what was decided in past sessions, (3) setting up long-term memory for a new OpenClaw agent, (4) the user asks about memory loss, session recall, or knowledge persistence across sessions.",
+  "sha256": "83ed5d8ddeea756db773fa56e9f122bac39815b7030caea01074e3d56393a71b",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/faya-session-memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/faya-session-memory/scripts/build-glossary.py",
+      "sha256": "614ac8f6ef54219c92e203e6ecd5d853efd8ad8bfdb951cdf945a5b3d74c8192",
+      "source_git_blob_sha": "3013e979d9143767585c6c85abdeaf4adc41ab4a",
+      "source_git_mode": "100755",
+      "bytes": 14079
+    },
+    {
+      "source_path": "data/faya-session-memory/scripts/cron-optimizer.py",
+      "sha256": "bb0e48e9244d0ee92dcae7da2c4c1a549fecaf299a685cff84263fea0e50a2ed",
+      "source_git_blob_sha": "1be15790cfec40a6f46e4ceffc83dc970b69c825",
+      "source_git_mode": "100755",
+      "bytes": 13172
+    },
+    {
+      "source_path": "data/faya-session-memory/scripts/session-to-memory.py",
+      "sha256": "6c5ee88afee11846c14b4321459df053adf9e477be028579b059161b7d071b4d",
+      "source_git_blob_sha": "156cf41e5e7316a2b8f9a9d4a4a775b51d61e086",
+      "source_git_mode": "100755",
+      "bytes": 8818
+    }
+  ]
+}

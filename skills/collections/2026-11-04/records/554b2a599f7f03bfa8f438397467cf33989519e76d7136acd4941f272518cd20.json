@@ -1,0 +1,75 @@
+{
+  "id": "deyi2026/llm-first-loop@0cb12757819540cf1a06e71b2df7311e64cc996f:skills/verify-citations/SKILL.md",
+  "repository": "deyi2026/llm-first-loop",
+  "source_url": "https://github.com/deyi2026/llm-first-loop/blob/0cb12757819540cf1a06e71b2df7311e64cc996f/skills/verify-citations/SKILL.md",
+  "source_path": "skills/verify-citations/SKILL.md",
+  "source_commit": "0cb12757819540cf1a06e71b2df7311e64cc996f",
+  "retrieved_at": "2026-11-04T20:27:41.766134+00:00",
+  "source_git_blob_sha": "d97ebdc163624420bca8988d3f12fdfb256b382b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code-size-partition:文献综述 filename:SKILL.md size:49152..98303:page1"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/paper-profile/references/paper-memory-convention.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "verify-citations",
+  "description": "引用核验门——把 .bib 每条引文对照 Crossref/DBLP/Semantic Scholar/arXiv 真实记录，抓幻觉/伪造引用、作者-年份-venue 不匹配、重复与撤稿文献，并给出每条的权威修正记录。任何写入或编辑引文的草稿、rebuttal、camera-ready 产出前必须过此门。触发：verify citations、check references、validate bibliography、核引用、查参考文献、这条引文是真的吗、撤稿检查、DOI check。",
+  "sha256": "d9267d91aec85ca1fb245ffdc82b5aad8f609b18cd587508b0035c72bc9b3130",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/verify-citations/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/deyi2026/llm-first-loop/0cb127578195/skills/verify-citations/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/verify-citations/LICENSE",
+      "sha256": "b86e218eca4d67c3cc99cce3ef0f69db0a826df8f4b987ff28079b54e7a45584",
+      "source_git_blob_sha": "eb3828b3020dcbadce1a382b44aba04afd818b55",
+      "source_git_mode": "100644",
+      "bytes": 10278
+    },
+    {
+      "source_path": "skills/verify-citations/references/relevance-gate.md",
+      "sha256": "097d86badd6f8fad141d96106ab696078d7baa7b85ba20e70983a1c70cc58bee",
+      "source_git_blob_sha": "5aff6ffdf5c1b279b353db795454c0c67d2de4d3",
+      "source_git_mode": "100644",
+      "bytes": 6289
+    },
+    {
+      "source_path": "skills/verify-citations/references/triage-guide.md",
+      "sha256": "5d52d5de14b59134391af6470e0981cf72ce9a4ab3c0182df4e2453b84cb13f6",
+      "source_git_blob_sha": "c5375edf0b83ac2b2fdf572fb2eb7816af71b75e",
+      "source_git_mode": "100644",
+      "bytes": 15162
+    },
+    {
+      "source_path": "skills/verify-citations/references/verification-sources.md",
+      "sha256": "a57ceef2e2f7ecd5d82882136bca04b4e207f9f6b97ffeddf4f55d41f250fd14",
+      "source_git_blob_sha": "da6020a925b76fd02c02cf5b4d7c4ade48921907",
+      "source_git_mode": "100644",
+      "bytes": 9592
+    },
+    {
+      "source_path": "skills/verify-citations/scripts/check_bibtex.py",
+      "sha256": "9e08d780646198b2f991bf11c822b2ce349e77b2639c77767a102e289ce921cf",
+      "source_git_blob_sha": "00c66724e3057af836983c2ba32c75939b2e1418",
+      "source_git_mode": "100755",
+      "bytes": 79277
+    }
+  ]
+}

@@ -4,20 +4,27 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/pytorch-lightning/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pytorch-lightning/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:38:49.985218+00:00",
+  "retrieved_at": "2026-11-04T21:59:03.298793+00:00",
   "source_git_blob_sha": "7d7be50a70732f25b5b698caebeb5201861b997c",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:38:49.985218+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "pytorch-lightning",
-  "description": "Deep learning framework (PyTorch Lightning). Organize PyTorch code into LightningModules, configure Trainers for multi-GPU/TPU, implement",
+  "description": "Deep learning framework (PyTorch Lightning). Organize PyTorch code into LightningModules, configure Trainers for multi-GPU/TPU, implement data pipelines, callbacks, logging (W&B, TensorBoard), distributed training (DDP, FSDP, DeepSpeed), for scalable neural network training.",
   "sha256": "2b24201fc9a426ac286c6197c5e2cd7b9fbf3f784d73b2b8a2ee267cc52eab81",
   "candidate_categories": [
     "planning"
@@ -25,13 +32,83 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/pytorch-lightning/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pytorch-lightning/references/best_practices.md",
+      "sha256": "dddba5ae2af7c9ea83c872e4d025e14b9cd12299ee9b1900d257a9a63e265e44",
+      "source_git_blob_sha": "af7ac3fac5863f583a0fe44c259b73cd998c937a",
+      "source_git_mode": "100755",
+      "bytes": 16071
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pytorch-lightning/references/callbacks.md",
+      "sha256": "aa2140e7b684dfe8e3f47752dc4d9b14220a8d4c126f3f38cbbc1b6698466395",
+      "source_git_blob_sha": "e35e7a1a65fa5268df1e1fc35501fa3b7a1a4774",
+      "source_git_mode": "100755",
+      "bytes": 15540
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pytorch-lightning/references/data_module.md",
+      "sha256": "a94cb2aeb0ac6e04d07d05cd8a3f96bb64d0623cfb310dfcc6d2c255b03d86f9",
+      "source_git_blob_sha": "fb76c3b0645fbebb58fd5354acb61419ec0f512b",
+      "source_git_mode": "100755",
+      "bytes": 14497
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pytorch-lightning/references/distributed_training.md",
+      "sha256": "ccceed873c2498a31cb1ca46c6f58ac4f7177659e7a30fc77ae45d5a056bc540",
+      "source_git_blob_sha": "62861b007a6b754f6686f1914edc8a111f823a2f",
+      "source_git_mode": "100755",
+      "bytes": 14213
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pytorch-lightning/references/lightning_module.md",
+      "sha256": "c247b19a5b14e5bc6a37b214c8711c6585b8a5367175792ceaa88ea4276252c3",
+      "source_git_blob_sha": "e00efd53dccc1816017a7628fb4aed9d03f45381",
+      "source_git_mode": "100755",
+      "bytes": 13728
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pytorch-lightning/references/logging.md",
+      "sha256": "a0047d00da7f3dc76fba8c5f0d12be78990d8d55e93c945ed8253c2551496935",
+      "source_git_blob_sha": "eea00ae79f22c8e0c2fa21335d847a82ef6b208a",
+      "source_git_mode": "100755",
+      "bytes": 14259
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pytorch-lightning/references/trainer.md",
+      "sha256": "d7761218deb392bfac4f373d4238c0595b5094115bd1645ae00bff0940b54887",
+      "source_git_blob_sha": "12973669223ff2c094412251852a218fdeb44db7",
+      "source_git_mode": "100755",
+      "bytes": 14784
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pytorch-lightning/scripts/quick_trainer_setup.py",
+      "sha256": "a2bf7df7ea87d341b6caa282d16a0970a123ed7b17c7bbcaaf6b6b3df77aec4b",
+      "source_git_blob_sha": "89f8bdbc4c3dd49df945fe7a1d7379c6b8bbb06d",
+      "source_git_mode": "100755",
+      "bytes": 12985
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pytorch-lightning/scripts/template_datamodule.py",
+      "sha256": "82d1601800fa17a80250b640b4df530ebd78bb852316bc75c6441b1d592c80cf",
+      "source_git_blob_sha": "1703b831eb1cfc542adef98efbd85ed65d9cf07f",
+      "source_git_mode": "100755",
+      "bytes": 9354
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pytorch-lightning/scripts/template_lightning_module.py",
+      "sha256": "0337c694bc33f2de5bd93af0221b78d0ffcad3841ca1f540b78eb3a309e9d1c2",
+      "source_git_blob_sha": "01fdc6e209d17d0b551784234a1e6cdadf50d9a9",
+      "source_git_mode": "100755",
+      "bytes": 5886
+    }
+  ]
 }

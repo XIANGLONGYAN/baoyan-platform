@@ -4,21 +4,70 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/aaron-he-zhu/campaign-planner/SKILL.md",
   "source_path": "skills/aaron-he-zhu/campaign-planner/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:30:59.110565+00:00",
+  "retrieved_at": "2026-11-04T21:58:53.843041+00:00",
   "source_git_blob_sha": "7386b5400bb2fd1c99a476a2d5551aa32c2a4c97",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "launch/research/launch-tier-planner/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "protocol/launch-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/state-model.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/discover/audience-mapper/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/discover/influencer-discovery/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/discover/influencer-discovery/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:59.110565+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "campaign-planner",
-  "description": "Use when the user asks to \"plan an influencer campaign\", \"build a campaign blueprint\", or \"launch",
+  "description": "Use when the user asks to \"plan an influencer campaign\", \"build a campaign blueprint\", or \"launch a product with creators\"; produces campaign objectives, platform and influencer-tier strategy, content requirements, a phased timeline, budget allocation, and KPI targets. Not for writing individual creator briefs — use brief-generator; not for the overall product-launch plan (tiering, calendar, press, community day) — use launch-tier-planner, which hands this skill the creator lane. A launch request that does not mention creators routes to the launch discipline, not here.",
   "sha256": "32a7ee36308ff0515f3b8cf4c631569c87b3aeadbc011bf97a0b842e9b315a89",
   "candidate_categories": [
     "application_writing",
@@ -33,9 +82,30 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/aaron-he-zhu/campaign-planner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/aaron-he-zhu/campaign-planner/references/influencer-tiers.md",
+      "sha256": "9b4c7cc3e0940bfcefa36151fab4402cb5dfee440d9a955187cfd2f27ad9524f",
+      "source_git_blob_sha": "cec2eac1b1e8221146ff926780ce180e62344312",
+      "source_git_mode": "100644",
+      "bytes": 1948
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/campaign-planner/references/templates.md",
+      "sha256": "8eca38bfa4b3a5140519d2268f0a70a6be67b6ec80ff9992d34a645957819c22",
+      "source_git_blob_sha": "d7c45094d0acec27625a109717227df55eadecba",
+      "source_git_mode": "100644",
+      "bytes": 12497
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/campaign-planner/skill-report.json",
+      "sha256": "5e4c4d3607e69637baa8875f7aa021c4946a9b2a081065bdd58a88ae22f420d5",
+      "source_git_blob_sha": "28a76109759a581637d383d38f0161cbb0b9f3ad",
+      "source_git_mode": "100644",
+      "bytes": 39822
+    }
+  ]
 }

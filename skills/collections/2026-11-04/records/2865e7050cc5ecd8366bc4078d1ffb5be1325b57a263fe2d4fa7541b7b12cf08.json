@@ -1,0 +1,56 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/data-cleaning-annotation-workflow/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/data-cleaning-annotation-workflow/SKILL.md",
+  "source_path": "data/data-cleaning-annotation-workflow/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:02:53.835875+00:00",
+  "source_git_blob_sha": "f60f46c65d259809e858daa9a562159a99a3fa63",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "data-cleaning-annotation-workflow",
+  "description": "Complete workflow for time series datasets (Energy, Manufacturing, Climate) on Kaggle to Data Annotation platform (data.smlcrm.com). Includes downloading, cleaning with pandas, uploading RAW with metadata, configuring columns (Time/Target/Covariate/Group), setting units (kWh, kVarh, tCO2, ratio, seconds), and assigning groups by selecting all variables and applying all group tags. Use when finding Kaggle datasets, cleaning for ML, uploading with metadata, configuring types/units, assigning groups to all variables, or complete pipeline to CLEAN status.",
+  "sha256": "92dba57b0829711cf686eb22e1dc6207044d81f90e6149673fec0a6c47e3d697",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/data-cleaning-annotation-workflow/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/data-cleaning-annotation-workflow/references/platform_guide.md",
+      "sha256": "5700d8b78295a9cc5c28a078863a646d8a4d8d9a286d47672d80b82a5113c822",
+      "source_git_blob_sha": "a92276ace08e68fccbdbba9fa2d75b9d595401f6",
+      "source_git_mode": "100755",
+      "bytes": 4991
+    },
+    {
+      "source_path": "data/data-cleaning-annotation-workflow/scripts/clean_dataset.py",
+      "sha256": "27fc37847ca49fe247fe14ef7ce3b8cd9786cbfec981477b0daa6f9455979441",
+      "source_git_blob_sha": "4f04c79e2199bb10a322c8918355a278bf660afd",
+      "source_git_mode": "100755",
+      "bytes": 3445
+    },
+    {
+      "source_path": "data/data-cleaning-annotation-workflow/scripts/download_kaggle.sh",
+      "sha256": "0f234a5dbe99fbeebc25ffb26bb25948128c722aadb7f3db568df13d8fac9cb1",
+      "source_git_blob_sha": "26fcc9a67f08646b5651e79b717e7e57c10229d9",
+      "source_git_mode": "100755",
+      "bytes": 1036
+    }
+  ]
+}

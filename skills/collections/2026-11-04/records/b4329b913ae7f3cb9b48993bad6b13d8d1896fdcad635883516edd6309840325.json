@@ -1,0 +1,61 @@
+{
+  "id": "huytran1120/vie-agentic-skills@82ab22bd228a654a7eaa218686ba3da87d277db3:skills/protein-sequence-similarity-search/SKILL.md",
+  "repository": "huytran1120/vie-agentic-skills",
+  "source_url": "https://github.com/huytran1120/vie-agentic-skills/blob/82ab22bd228a654a7eaa218686ba3da87d277db3/skills/protein-sequence-similarity-search/SKILL.md",
+  "source_path": "skills/protein-sequence-similarity-search/SKILL.md",
+  "source_commit": "82ab22bd228a654a7eaa218686ba3da87d277db3",
+  "retrieved_at": "2026-11-04T21:38:59.897166+00:00",
+  "source_git_blob_sha": "dec490a37321242cae988f9cc9a6a022b32ea14d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 50,
+  "discovery_origins": [
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..4607:page1",
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..6143:page1",
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:12288..24575:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page2",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..24575:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "protein-sequence-similarity-search",
+  "description": "Searches for homologous protein sequences using MMseqs2 (fast, default) or BLAST (comprehensive, fallback). Trigger this whenever the user provides a protein sequence or FASTA file and asks to find homologues, sequence matches, or wants to infer protein function based on sequence similarity, but not when the user wants to infer protein function based on structural similarity.",
+  "sha256": "6ba526133e052e5bcf7443fbc3455bea0b6f1232a229eaedfc68acb1ea41fbde",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/huytran1120/vie-agentic-skills/82ab22bd228a/skills/protein-sequence-similarity-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/protein-sequence-similarity-search/references/citation.bib",
+      "sha256": "e3a05090d2bd7fb1cdddbe66fda8bb97a090482da3e823d94fcbf7b76a3dec40",
+      "source_git_blob_sha": "b1733d6168267ce6734251aa753ac1eab5c6bbcf",
+      "source_git_mode": "100644",
+      "bytes": 2128
+    },
+    {
+      "source_path": "skills/protein-sequence-similarity-search/scripts/mmseqs2_search.py",
+      "sha256": "47506f43d32b29924454128b52ac694d1265632235b2a9141c1da7e13b55781d",
+      "source_git_blob_sha": "ef22e81c19a8b3db8ea4b2615797577fc7e6f3f1",
+      "source_git_mode": "100755",
+      "bytes": 11107
+    },
+    {
+      "source_path": "skills/protein-sequence-similarity-search/scripts/uniprot_blast.py",
+      "sha256": "2f78855c217aca459a140fc91a72802befc3d7d1864b8b0523fd8050e5572a7f",
+      "source_git_blob_sha": "9c1a36087faecd5c775a3923010808c0f01974b3",
+      "source_git_mode": "100755",
+      "bytes": 9033
+    }
+  ]
+}

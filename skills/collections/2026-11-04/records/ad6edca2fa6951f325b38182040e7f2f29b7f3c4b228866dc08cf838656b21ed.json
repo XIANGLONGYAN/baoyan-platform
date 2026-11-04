@@ -4,32 +4,95 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/iso-13485-certification/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/iso-13485-certification/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:37:50.048979+00:00",
+  "retrieved_at": "2026-11-04T21:22:45.155659+00:00",
   "source_git_blob_sha": "5018322ea45710e760dbf1139999e6aa22761cd5",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:37:50.048979+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "iso-13485-certification",
-  "description": "Comprehensive toolkit for preparing ISO 13485 certification documentation for medical device Quality Management Systems. Use when",
+  "description": "Comprehensive toolkit for preparing ISO 13485 certification documentation for medical device Quality Management Systems. Use when users need help with ISO 13485 QMS documentation, including (1) conducting gap analysis of existing documentation, (2) creating Quality Manuals, (3) developing required procedures and work instructions, (4) preparing Medical Device Files, (5) understanding ISO 13485 requirements, or (6) identifying missing documentation for medical device certification. Also use when users mention medical device regulations, QMS certification, FDA QMSR, EU MDR, or need help with quality system documentation.",
   "sha256": "a98dd076a6621bc781bded7c99c12a0cb2d855647d461c83f457c8b6256e192d",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/iso-13485-certification/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/iso-13485-certification/assets/templates/procedures/CAPA-procedure-template.md",
+      "sha256": "4b5a9590d981315c3cb35782cf3e7b71d13da057f7eb8dd4ea69063e7c0f7def",
+      "source_git_blob_sha": "af44a7753412342865fe9d1f99979ee3a6440659",
+      "source_git_mode": "100755",
+      "bytes": 15055
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/iso-13485-certification/assets/templates/procedures/document-control-procedure-template.md",
+      "sha256": "fd002f4373201ba7d73adc72f3c656b7a4dcc7048a28604ea955fc050263ea4c",
+      "source_git_blob_sha": "6794024484050affd1a9e0ab99b6400e88e18699",
+      "source_git_mode": "100755",
+      "bytes": 18062
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/iso-13485-certification/assets/templates/quality-manual-template.md",
+      "sha256": "3b94bcbb67475b69f2783294d47f57ab617320b33a6b238e34726d72132653a2",
+      "source_git_blob_sha": "d882ed1e769622f0afe47be2fa49672ef6b625bc",
+      "source_git_mode": "100755",
+      "bytes": 20618
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/iso-13485-certification/references/gap-analysis-checklist.md",
+      "sha256": "9bd1b0f8f2413ae89955b83081d4d9ecf92a80decb01b6b14932fd22e4a52efc",
+      "source_git_blob_sha": "43b83acf38b0bf5aa094c34fe79cffea726e9320",
+      "source_git_mode": "100755",
+      "bytes": 27586
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/iso-13485-certification/references/iso-13485-requirements.md",
+      "sha256": "3befa79b5414247a5fdc48b47e664aeb715ecb31aeb55a1f12b372be1c2992de",
+      "source_git_blob_sha": "8e45a1913321419496664881b0fca23dcf5f0ec0",
+      "source_git_mode": "100755",
+      "bytes": 25697
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/iso-13485-certification/references/mandatory-documents.md",
+      "sha256": "af4520db0f8380ac579bfae208bd10473e0d78e61fbb94500f1fcbfb1db5313e",
+      "source_git_blob_sha": "1efa5ea3fa0cfefc4bd90b17573b6e85360a9e36",
+      "source_git_mode": "100755",
+      "bytes": 21428
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/iso-13485-certification/references/quality-manual-guide.md",
+      "sha256": "94871d8274404b0e6f155ec13649f3f9616cfc89122787a5060976f833121616",
+      "source_git_blob_sha": "16452e0b7e3fb8c15b3f6062c56b6c4cf435b602",
+      "source_git_mode": "100755",
+      "bytes": 26197
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/iso-13485-certification/scripts/gap_analyzer.py",
+      "sha256": "cacc14e05a94c361ca57f06ef1f9c8f3a5dfa3ec6f8c360f4746ad5069c166ce",
+      "source_git_blob_sha": "6913407fb5d19a9253a669e0b50814c48fdf5bb9",
+      "source_git_mode": "100755",
+      "bytes": 15529
+    }
+  ]
 }

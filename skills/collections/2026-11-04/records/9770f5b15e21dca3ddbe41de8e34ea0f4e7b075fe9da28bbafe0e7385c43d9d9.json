@@ -1,0 +1,59 @@
+{
+  "id": "zjunlp/Skills@0a76d47c37fcb9badc654a872341a2185c45902e:skills/skill-collections/toolathlon/wandb-experiment-analyzer/SKILL.md",
+  "repository": "zjunlp/Skills",
+  "source_url": "https://github.com/zjunlp/Skills/blob/0a76d47c37fcb9badc654a872341a2185c45902e/skills/skill-collections/toolathlon/wandb-experiment-analyzer/SKILL.md",
+  "source_path": "skills/skill-collections/toolathlon/wandb-experiment-analyzer/SKILL.md",
+  "source_commit": "0a76d47c37fcb9badc654a872341a2185c45902e",
+  "retrieved_at": "2026-11-04T21:40:15.844126+00:00",
+  "source_git_blob_sha": "3892d22efb01f7dfc16ffd2d52eae27d68b59574",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8,
+  "discovery_origins": [
+    "github-code-size-partition:\"presentation slides\" filename:SKILL.md size:18432..24575:page7",
+    "github-code-size-partition:\"presentation slides\" filename:SKILL.md size:24576..49151:page4"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "wandb-experiment-analyzer",
+  "description": "When the user asks to analyze a Weights & Biases (wandb) project or experiment results, particularly when they need to identify the best-performing run based on validation metrics and find the optimal training step within that run. This skill handles querying wandb projects via GraphQL API, extracting run summaries and history data, comparing validation scores across experiments, analyzing step-level performance within the best run, and exporting results to structured formats like CSV files. It's triggered by requests involving wandb URLs, experiment comparison, validation performance analysis, or finding optimal training checkpoints.",
+  "sha256": "74f945e67bbc8c0bc7f0adae524acb880736b40c933674c85b1ddcd22f45666c",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Skills/0a76d47c37fc/skills/skill-collections/toolathlon/wandb-experiment-analyzer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skill-collections/toolathlon/wandb-experiment-analyzer/references/tool_usage_guide.md",
+      "sha256": "d8cdb97817ea092cc34d851751b4a8ac466377342b608c345af4f4ae7e5b9209",
+      "source_git_blob_sha": "9432520013c695d29d8fef19b2b7ce8d900d5809",
+      "source_git_mode": "100644",
+      "bytes": 257
+    },
+    {
+      "source_path": "skills/skill-collections/toolathlon/wandb-experiment-analyzer/references/validation_analysis_patterns.md",
+      "sha256": "8a05b27db025b70376d78e3bdf7459b47f74dcfee5e7391c717b1e56e1d88ce7",
+      "source_git_blob_sha": "94fc4c5dc1ee3001f66a1cde5a04bf5718d83081",
+      "source_git_mode": "100644",
+      "bytes": 1644
+    },
+    {
+      "source_path": "skills/skill-collections/toolathlon/wandb-experiment-analyzer/references/wandb_graphql_queries.md",
+      "sha256": "d9bd41b5daf711530bc02753c887e72ec212e9e5c76839903eab0ccb65ae2d6b",
+      "source_git_blob_sha": "c15a1abfca7d6ac363cdedf611a75d6dfd91ad53",
+      "source_git_mode": "100644",
+      "bytes": 118
+    }
+  ]
+}

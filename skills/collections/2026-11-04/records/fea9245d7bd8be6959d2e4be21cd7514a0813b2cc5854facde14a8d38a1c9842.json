@@ -1,0 +1,186 @@
+{
+  "id": "Light0305/Light-skills@6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9:skills/light-research-plan/SKILL.md",
+  "repository": "Light0305/Light-skills",
+  "source_url": "https://github.com/Light0305/Light-skills/blob/6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9/skills/light-research-plan/SKILL.md",
+  "source_path": "skills/light-research-plan/SKILL.md",
+  "source_commit": "6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9",
+  "retrieved_at": "2026-11-04T20:04:17.692493+00:00",
+  "source_git_blob_sha": "d1f6b3f49f7b1d74b2b9b205c88b66812a418099",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 855,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:推免:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "light-research-plan",
+  "description": "Light 科研主线第 5 步·研究方案与实验设计：把 idea-critique 放行的 idea 与 data feasibility 拆成**能真执行、能写进论文、 能复现**的 question/estimand、实验矩阵与预注册包。何时用：idea 已通过审查要落地 / 要设计实验·消融·对比·敏感性· 泛化·鲁棒性 / 写研究方案 PROJECT_PLAN / 锁 primary outcome、排除/停止规则或 preregistration / 规划样本量、种子与统计功效 / 算实验算力预算 / 复现已有论文 / 担心 baseline 放水或假设推不翻。触发词：研究方案 / 实验设计 / 实验矩阵 / 假设 / 对照 baseline / 消融 ablation / 公平比较 / 可证伪 / 统计功效 power / 多少种子 / 复现 / reproducibility / research plan / experiment design / 可复现。核心纪律：**对照不公平(baseline 放水)/不可证伪 = critical 一票否决** （spec §4.2，STAGE_GATES[5]=[fair_baseline,falsifiable]）；消融不隔离/欠功效 = warn；功效是计划阶段反推非结果检验； lint 是启发式有边界，公平/可证伪终判仍需人/领域判断，绝不吹\"证明了对照绝对公平\"。",
+  "sha256": "ab2beecb211ac1b359a48a6725c0eab75ee647b8ca468590b076ef022450af29",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Light0305/Light-skills/6b44f57d1274/skills/light-research-plan/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "_shared/README.md",
+      "sha256": "4d43530a0dfecdbce2d33f26b8be04a792e164f0beb0a5bb50877624ab86ac6f",
+      "source_git_blob_sha": "58d26af4c383f7c5b0b8b97a86f5bbae71f6546f",
+      "source_git_mode": "100644",
+      "bytes": 6564
+    },
+    {
+      "source_path": "docs/competitors/research-plan.md",
+      "sha256": "a9bbb39defb9261da240c394484870b7db0b9405b8a658328e4c6ead1b61498b",
+      "source_git_blob_sha": "01a2d4b9a074cd7c02dfe086caaf21d9535fe0fa",
+      "source_git_mode": "100644",
+      "bytes": 16384
+    },
+    {
+      "source_path": "skills/light-orchestrator/scripts/reroute.py",
+      "sha256": "11ef2d72fa601c9a93860fc5538e7f9aad73ed5c4408a2385015b9b646607ffc",
+      "source_git_blob_sha": "ef68bc960f4055fd33964e251265bf83ef3ac35e",
+      "source_git_mode": "100644",
+      "bytes": 25428
+    },
+    {
+      "source_path": "skills/light-orchestrator/scripts/run_checkpoint.py",
+      "sha256": "2fa96875b88fa8d3fbb9193fae4a3597eda7f2af22dec1fbb5bc52140ead9a74",
+      "source_git_blob_sha": "30c036129a6f5b340eba7d9e752882fd1a829747",
+      "source_git_mode": "100644",
+      "bytes": 26067
+    },
+    {
+      "source_path": "skills/light-research-plan/examples/plan_spec.example.json",
+      "sha256": "6fcdbd6eb58483f9ada7c54086c5248b62f9701ecd6709ed0de0bc1e41b95f69",
+      "source_git_blob_sha": "b1f2b4fd980127cdd039e8088813fdaf012c937e",
+      "source_git_mode": "100644",
+      "bytes": 2709
+    },
+    {
+      "source_path": "skills/light-research-plan/references.md",
+      "sha256": "e3fbce25fac5472480ff96d7c5f1b92302f2dd876df405be68963672fd272338",
+      "source_git_blob_sha": "bdb95ad27b5d877b8f42772457ac96c797d3bfb3",
+      "source_git_mode": "100644",
+      "bytes": 30505
+    },
+    {
+      "source_path": "skills/light-research-plan/references/research-plan-resource-map.md",
+      "sha256": "1e485bacd9e1e9e28eae3b66e2f971ae29697c7ccb7aefb61944858eca22a7ef",
+      "source_git_blob_sha": "95631fd1ad88afd0dcdd9845c2e692bc7c116cfa",
+      "source_git_mode": "100644",
+      "bytes": 11465
+    },
+    {
+      "source_path": "skills/light-research-plan/scripts/failure_tree_gate.py",
+      "sha256": "74b7e905502115b9443ae96b611874f6ab391ffc05e453990cc39be60589b5c3",
+      "source_git_blob_sha": "3105b077496c80cb1dca7ee986daecdd018ed5f7",
+      "source_git_mode": "100644",
+      "bytes": 15547
+    },
+    {
+      "source_path": "skills/light-research-plan/scripts/plan_gate.py",
+      "sha256": "c05d0003efe7025c0f506582bc695a458fbca99a3e5f39cb54e71a1a65509f2f",
+      "source_git_blob_sha": "d49d3c10cc76785ddc15f60abbd35484f1d3d847",
+      "source_git_mode": "100644",
+      "bytes": 29886
+    },
+    {
+      "source_path": "skills/light-research-plan/scripts/plan_lint.py",
+      "sha256": "5b1f9112effb1397cebe11fdf635c61bfcb9ea3c01d249d1999f67a8c71f3d84",
+      "source_git_blob_sha": "25925d17d8b9963a8b06dd3e5ddd412cfeb3e930",
+      "source_git_mode": "100644",
+      "bytes": 23309
+    },
+    {
+      "source_path": "skills/light-research-plan/scripts/power_check.py",
+      "sha256": "e2eed4c981d5ddf4f0babe03d4884f3fcaf0e3439a2a2796372fd9f7d030d70e",
+      "source_git_blob_sha": "ce4e6cd628cbfa0c7559be407a8de324464f5e49",
+      "source_git_mode": "100644",
+      "bytes": 14648
+    },
+    {
+      "source_path": "skills/light-research-plan/scripts/research_package_gate.py",
+      "sha256": "5e2545f922ac9640e9e7a5c4f354ae2440208fdc54390244a555515dd7330172",
+      "source_git_blob_sha": "af623199d958441f3d449be5dea5b6d19ea53ce5",
+      "source_git_mode": "100644",
+      "bytes": 29667
+    },
+    {
+      "source_path": "skills/light-research-plan/scripts/target_chain.py",
+      "sha256": "d76dd6fd2363decbd680f93ebb520fa50502bf629d492a33cb103f1de041ae61",
+      "source_git_blob_sha": "fd2f4a680e83e6a6ff739dec6310cb3866406d82",
+      "source_git_mode": "100644",
+      "bytes": 16965
+    },
+    {
+      "source_path": "skills/light-research-plan/templates/experiment_matrix.md",
+      "sha256": "dc373fa9d90bc756537676e1623985897aac16cb2f5e03f85ef7d39835b5d808",
+      "source_git_blob_sha": "86922f344bcfff50d76121db3f4582966c73c16a",
+      "source_git_mode": "100644",
+      "bytes": 8787
+    },
+    {
+      "source_path": "skills/light-research-plan/templates/failure-tree.example.json",
+      "sha256": "e773c13ff848fb410493ddd77c4d3a7f6dd964e1aaba76ac3155e002b21c5f13",
+      "source_git_blob_sha": "dc785c8f4f7cf29f85959bb24c6a6cb3d1895e0e",
+      "source_git_mode": "100644",
+      "bytes": 1954
+    },
+    {
+      "source_path": "skills/light-research-plan/templates/plan_package.manifest.example.json",
+      "sha256": "2667d60bf79e4148fb8fe3e3df81c578f6bc9347562603a203c1ad779b52cc5f",
+      "source_git_blob_sha": "3a2bb0dddffe9ec3c7743cd44d3c4a30f9af0932",
+      "source_git_mode": "100644",
+      "bytes": 1068
+    },
+    {
+      "source_path": "skills/light-research-plan/templates/preregistration.md",
+      "sha256": "48864a82ee4d6a4a8b6b08313011e6c36e5c94aa399042abad015e572f9f48bd",
+      "source_git_blob_sha": "3a37916eb8e7c0e4037bea99d8f3945741058657",
+      "source_git_mode": "100644",
+      "bytes": 4397
+    },
+    {
+      "source_path": "skills/light-research-plan/templates/reproducibility-checklist.md",
+      "sha256": "0428b747cc01b6de7ba4be819d7aa493cbac5cb7e4d5cf2ab5d5b01b9d715583",
+      "source_git_blob_sha": "e5f531fbec140ebed3418bba75d2d2f00b17d7c8",
+      "source_git_mode": "100644",
+      "bytes": 3769
+    },
+    {
+      "source_path": "skills/light-research-plan/templates/reproduction-log.md",
+      "sha256": "44081fa93f7701ef1944e7eeefe605c2c9dbbbee7fd0f93b97cbedcbf2cabb5d",
+      "source_git_blob_sha": "84fb0426fd4d9d41ec4a3fa5873cd3092f8b2b3f",
+      "source_git_mode": "100644",
+      "bytes": 2220
+    },
+    {
+      "source_path": "skills/light-research-plan/templates/research-plan.md",
+      "sha256": "eaf7f5edf006f320b97a619775c77b9b2ae20082efb7017d971478a59544e713",
+      "source_git_blob_sha": "33b33ecdbdac9ae5c311a1922efc13491969d074",
+      "source_git_mode": "100644",
+      "bytes": 7631
+    },
+    {
+      "source_path": "skills/light-research-plan/templates/target-chain.example.json",
+      "sha256": "3e08d8d69a783f8950899880b0918dfb4f8c5b18baf767f29410fdfbd6d7e4d0",
+      "source_git_blob_sha": "1b9c6ce7ce1e692790bb67debf598fcbb1a70285",
+      "source_git_mode": "100644",
+      "bytes": 1001
+    }
+  ]
+}

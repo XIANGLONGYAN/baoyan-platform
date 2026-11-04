@@ -1,0 +1,149 @@
+{
+  "id": "ahmet-cetinkaya/dotfiles@b02647b5cbbf2cd9c2cb84345d8d05c1d413f836:agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/SKILL.md",
+  "repository": "ahmet-cetinkaya/dotfiles",
+  "source_url": "https://github.com/ahmet-cetinkaya/dotfiles/blob/b02647b5cbbf2cd9c2cb84345d8d05c1d413f836/agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/SKILL.md",
+  "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/SKILL.md",
+  "source_commit": "b02647b5cbbf2cd9c2cb84345d8d05c1d413f836",
+  "retrieved_at": "2026-11-04T21:05:06.857871+00:00",
+  "source_git_blob_sha": "74e44a079d041e4d0a766896a0ea400aeea9c01c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "godot-genre-idle-clicker",
+  "description": "Expert blueprint for idle/clicker games including big number handling (mantissa + exponent system), exponential growth curves (cost_growth_factor 1.15x), generator systems (auto-producers), offline progress calculation, prestige systems (reset for permanent multipliers), number formatting (K/M/B suffixes, scientific notation). Use for incremental games, idle games, or cookie clicker derivatives. Trigger keywords: idle_game, big_number, exponential_growth, generator_system, offline_progress, prestige_system, number_formatting.",
+  "sha256": "a058c616836c8bfa069525d9290aa225f523924064c602d841b4691459517764",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "agent-ctrl/profiles/godot/skills/godot-master/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ahmet-cetinkaya/dotfiles/b02647b5cbbf/agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/big_int_save_parser.gd",
+      "sha256": "29b953ae7dba7a4dbc68754e65681a4bb08e55d07eb52e429a76177999fce3db",
+      "source_git_blob_sha": "3b5eec8d3986ee8de685eadd8fdb77fd6703b3e6",
+      "source_git_mode": "100644",
+      "bytes": 630
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/big_number.gd",
+      "sha256": "42029dc23685fe8991cabe17e63a56a13208aa8a59ab0af289917bd041a375be",
+      "source_git_blob_sha": "166a95f9d1f0284ca8d9485c8a132b2c34e0107f",
+      "source_git_mode": "100644",
+      "bytes": 1829
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/decoupled_economy_signal_bus.gd",
+      "sha256": "fd2055e0301a6700dad5291269841b7bfee19e496ef67e4317a5ea404337f406",
+      "source_git_blob_sha": "40de2922e41db74a53d415dafa56b934770512c8",
+      "source_git_mode": "100644",
+      "bytes": 461
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/functional_income_reducer.gd",
+      "sha256": "904d6ea5fc7dd00d7e1e800ffc899973b07731e96687f517be1db58bf96a74e0",
+      "source_git_blob_sha": "ef71146158ba0d326575ee9632b4623b2d0ba23b",
+      "source_git_mode": "100644",
+      "bytes": 551
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/generator.gd",
+      "sha256": "b871848427e4dd2eda73539e9b372050f25917240c7d516e07b8d9606217aad2",
+      "source_git_blob_sha": "e32f5ea0c1e1fe962a3dd0cdcdc018413b7bc2e1",
+      "source_git_mode": "100644",
+      "bytes": 1091
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/idle_clicker_big_number.gd",
+      "sha256": "42029dc23685fe8991cabe17e63a56a13208aa8a59ab0af289917bd041a375be",
+      "source_git_blob_sha": "166a95f9d1f0284ca8d9485c8a132b2c34e0107f",
+      "source_git_mode": "100644",
+      "bytes": 1829
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/idle_clicker_generator.gd",
+      "sha256": "b871848427e4dd2eda73539e9b372050f25917240c7d516e07b8d9606217aad2",
+      "source_git_blob_sha": "e32f5ea0c1e1fe962a3dd0cdcdc018413b7bc2e1",
+      "source_git_mode": "100644",
+      "bytes": 1091
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/idle_clicker_scientific_notation_formatter.gd",
+      "sha256": "3e104160612c934eef52e690f054bdc8b32d69f6fa29de485164d58f540e00ce",
+      "source_git_blob_sha": "f6890d77277be5053865daa3901971877cda7891",
+      "source_git_mode": "100644",
+      "bytes": 1323
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/idle_performance_setup.gd",
+      "sha256": "c2001f2d7e9a2010d15f949a4eb4eb5c6cc5f703ab31cb68e4e7c0e8944438f8",
+      "source_git_blob_sha": "9e56d738df9d2068dcbfc7009b9f0a22d4e14a5e",
+      "source_git_mode": "100644",
+      "bytes": 545
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/lightweight_upgrade_resource.gd",
+      "sha256": "1263740e48af5135193e94881e746afb10cab7ea59d5a233ad90a305c05e2ebd",
+      "source_git_blob_sha": "9d91243309031b1df56fef6c92fee92c4c7592ee",
+      "source_git_mode": "100644",
+      "bytes": 447
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/offline_progress_calculator.gd",
+      "sha256": "bcd8141f3333be48f820088f6cfa72f104d132eb1b45e77cfe6349a45a5bdd51",
+      "source_git_blob_sha": "51458d824d4a0e66b7fe508bfdf098298fb9d5d5",
+      "source_git_mode": "100644",
+      "bytes": 575
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/precision_cost_validator.gd",
+      "sha256": "74528f477b3baff9d2aa528ad47518cf99fdd0da0a2893a95397eb0f26588c5d",
+      "source_git_blob_sha": "a805ef22584102ec9b4986c95ef80550be2b3ed0",
+      "source_git_mode": "100644",
+      "bytes": 456
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/scientific_notation_formatter.gd",
+      "sha256": "3e104160612c934eef52e690f054bdc8b32d69f6fa29de485164d58f540e00ce",
+      "source_git_blob_sha": "f6890d77277be5053865daa3901971877cda7891",
+      "source_git_mode": "100644",
+      "bytes": 1323
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/scientific_notation_math.gd",
+      "sha256": "b035ee5f7a07925c80912b78360b8b4bf1cd45762216f57bf725e41632f9682c",
+      "source_git_blob_sha": "e283ce126faf0d92889f5b8c09d13aac71268551",
+      "source_git_mode": "100644",
+      "bytes": 544
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/thread_safe_ui_updater.gd",
+      "sha256": "ce94abb9bb571ccff0a28d000229fbae4d3b81e6529831f3099f32b7bf674f19",
+      "source_git_blob_sha": "eedd7f206694717c7e6d33316151d947a7eb2e1d",
+      "source_git_mode": "100644",
+      "bytes": 475
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-idle-clicker/scripts/threaded_catchup_simulator.gd",
+      "sha256": "382e524fb954a4cbd7c7819914f15ead2a1cd218cae35191da2c6daf02bafdff",
+      "source_git_blob_sha": "fd92ef4611ed8194fa7f2f07077c29fe61b8af0c",
+      "source_git_mode": "100644",
+      "bytes": 670
+    }
+  ]
+}

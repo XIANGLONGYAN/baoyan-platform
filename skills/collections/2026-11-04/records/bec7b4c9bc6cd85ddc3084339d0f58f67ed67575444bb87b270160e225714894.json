@@ -1,0 +1,127 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/consensus-send-email-guard/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/consensus-send-email-guard/SKILL.md",
+  "source_path": "data/consensus-send-email-guard/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T19:59:36.524956+00:00",
+  "source_git_blob_sha": "15294c202b63dfa20321061a9b90a7d4c73a81f9",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "consensus-send-email-guard",
+  "description": "Persona-weighted pre-send email governance for AI systems. Produces APPROVE/BLOCK/REWRITE decisions, writes decision artifacts to the board ledger, updates persona reputation over time, and returns strict machine-parseable JSON.",
+  "sha256": "33abe0a6710736d46170d067ce8e7b67b6d56d317b46cf852ffb83991c3c8015",
+  "candidate_categories": [
+    "outreach",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/consensus-send-email-guard/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/consensus-send-email-guard/AI-SELF-IMPROVEMENT.md",
+      "sha256": "3f44b55d920ee4af82a5b6c6c83f77d0befdc692c03dab9e91eaedb2b1b6a932",
+      "source_git_blob_sha": "540fa6362e7515f3a2f5d19b1a432e078029ea57",
+      "source_git_mode": "100755",
+      "bytes": 2255
+    },
+    {
+      "source_path": "data/consensus-send-email-guard/README.md",
+      "sha256": "407ecca93baea453b4965d05cf095ff93275368ac4bd13b19bc7dd5e7a5b35e2",
+      "source_git_blob_sha": "5f93611dbba189f14be277da0af1f3728dec0a11",
+      "source_git_mode": "100755",
+      "bytes": 1239
+    },
+    {
+      "source_path": "data/consensus-send-email-guard/examples/email-input.json",
+      "sha256": "a7f178cfd57b433be31c475d2ca67b41b60afc9e066258f96383c96ea81a7cde",
+      "source_git_blob_sha": "711cca5b742179097f1a753369d22224c4b1904b",
+      "source_git_mode": "100755",
+      "bytes": 572
+    },
+    {
+      "source_path": "data/consensus-send-email-guard/package-lock.json",
+      "sha256": "63e42a31bfefae7f623c725f7c6d17db9ad0c06ec0a43637f29234d5a46ea78b",
+      "source_git_blob_sha": "9d3dbef5199ca7820fa132d6703507642c31764f",
+      "source_git_mode": "100755",
+      "bytes": 37437
+    },
+    {
+      "source_path": "data/consensus-send-email-guard/package.json",
+      "sha256": "45ee55ed40673127d6b600e7609c64e85a9f5a418a1c1db6fde85452948dcce7",
+      "source_git_blob_sha": "271909a93a80b4c8f25255b903d1646489c1cb01",
+      "source_git_mode": "100755",
+      "bytes": 380
+    },
+    {
+      "source_path": "data/consensus-send-email-guard/run.js",
+      "sha256": "cd31b6afe74a2a2725a43c16d037b1c5ce0760951440ab01fc499fa9ee3a743b",
+      "source_git_blob_sha": "9b21d8afd430755188bcd2332718c0125f0f0357",
+      "source_git_mode": "100755",
+      "bytes": 752
+    },
+    {
+      "source_path": "data/consensus-send-email-guard/src/board.mjs",
+      "sha256": "a0e1e03aa7f4602dd3e721bec2084be12658820a5b352f7ab4d4622b856045a8",
+      "source_git_blob_sha": "67c70359f3a5a1470386ed652f85655e324aeb66",
+      "source_git_mode": "100755",
+      "bytes": 3867
+    },
+    {
+      "source_path": "data/consensus-send-email-guard/src/index.mjs",
+      "sha256": "43eac2abb13e1af989f216fac2d34c82ba78b0aa8eccbcf7cce28103846d8f07",
+      "source_git_blob_sha": "ebaacfcebc344f7677ac12f2ab1c79f16075719e",
+      "source_git_mode": "100755",
+      "bytes": 5046
+    },
+    {
+      "source_path": "data/consensus-send-email-guard/src/llm.mjs",
+      "sha256": "153602687c9e5ab4db402318985a9ab74ed921d751b5adbbe9f9b5e2dc5e6bca",
+      "source_git_blob_sha": "daf88166c1d9032bfb605b762e6dca2272b34874",
+      "source_git_mode": "100755",
+      "bytes": 1643
+    },
+    {
+      "source_path": "data/consensus-send-email-guard/src/policy.mjs",
+      "sha256": "57321fbd33f00c8784c2548b7c3b5ba3a8e7b1468053edc0b99c9968dc314ae3",
+      "source_git_blob_sha": "7e8c44e34f85e55246ef50fe6aee9c1eac24ec77",
+      "source_git_mode": "100755",
+      "bytes": 2581
+    },
+    {
+      "source_path": "data/consensus-send-email-guard/src/validate.mjs",
+      "sha256": "b12de6c658bb99029c6bd2fe11af98a417300763ac66b9ced95188e8bc0b966e",
+      "source_git_blob_sha": "bce1e74184011ea0269452e8dd4c20830389c735",
+      "source_git_mode": "100755",
+      "bytes": 3010
+    },
+    {
+      "source_path": "data/consensus-send-email-guard/tests/e2e.test.mjs",
+      "sha256": "fae920796264a135a8630b59ccdfb66dc08d349e24433a03f4f31c0f091e4477",
+      "source_git_blob_sha": "1420e8b7694d8c60f2eacb09d6d196b1a647d3dc",
+      "source_git_mode": "100755",
+      "bytes": 2033
+    },
+    {
+      "source_path": "data/consensus-send-email-guard/tests/policy.test.mjs",
+      "sha256": "05603a4518863749ab42cd4d97c6ddf89e4c294342dbb24c2215eef180919df3",
+      "source_git_blob_sha": "36f53df526be66d2aa00bf7d79bcc10bba06d1dc",
+      "source_git_mode": "100755",
+      "bytes": 1365
+    }
+  ]
+}

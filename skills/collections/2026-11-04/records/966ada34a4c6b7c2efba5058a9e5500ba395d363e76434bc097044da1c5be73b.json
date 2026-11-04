@@ -1,0 +1,96 @@
+{
+  "id": "ZJU-REAL/HugAgentOS@00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c:src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-calendar/SKILL.md",
+  "repository": "ZJU-REAL/HugAgentOS",
+  "source_url": "https://github.com/ZJU-REAL/HugAgentOS/blob/00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c/src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-calendar/SKILL.md",
+  "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-calendar/SKILL.md",
+  "source_commit": "00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c",
+  "retrieved_at": "2026-11-04T20:05:34.237802+00:00",
+  "source_git_blob_sha": "5a49cc80a3c0fd105f43ed2f62269eae3234af3f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 628,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:幻灯片:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lark-calendar",
+  "description": "飞书日历（calendar）：提供日历与日程（会议）的全面管理能力。核心场景包括：查看/搜索日程、创建/更新日程、管理参会人、查询忙闲状态及推荐空闲时段、查询/搜索与预定会议室。注意：涉及【预约日程/会议】或【查询/预定会议室】时，必须先读取 references/lark-calendar-schedule-meeting.md 工作流！高频操作请优先使用 Shortcuts：+agenda（快速概览今日/近期行程）、+create（创建日程并按需邀请参会人及预定会议室）、+update（更新既有日程字段，或独立增删参会人/会议室）、+freebusy（查询用户主日历的忙闲信息和rsvp的状态）、+rsvp（回复日程邀请）",
+  "sha256": "1b45eab3d08454321d507e8e45b5c040afab7fb74fbd6ad5ce2fb1ef12736317",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-shared/SKILL.md",
+    "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-vc/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/HugAgentOS/00cac9a9e87b/src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-calendar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-calendar/references/lark-calendar-agenda.md",
+      "sha256": "810713427524da397939ff95e3f5bcfd870fba1fcc8b2c7546f2253969d57d65",
+      "source_git_blob_sha": "86405ba8b6d1c3fae763ab9e96e0881cd9973d0b",
+      "source_git_mode": "100644",
+      "bytes": 2313
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-calendar/references/lark-calendar-create.md",
+      "sha256": "23433c243fc3bb1dcd6fc1cd6d31633f3740b126fb32ecb53587408368421b59",
+      "source_git_blob_sha": "e0aab9c9cc052f8192a8d398b1a9dada95e996d8",
+      "source_git_mode": "100644",
+      "bytes": 5155
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-calendar/references/lark-calendar-freebusy.md",
+      "sha256": "ff3b79ae776e4fb7b37f58f41c1826056b717f0d57087c6fcd30833fc20bcbea",
+      "source_git_blob_sha": "bd59f933ea03127653b410aa7579f72dd3115d26",
+      "source_git_mode": "100644",
+      "bytes": 3855
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-calendar/references/lark-calendar-room-find.md",
+      "sha256": "edfa65a74174dba9f8a4b474e94ae16e5bc5afd6b5d3d8c57f7234d5cee984b8",
+      "source_git_blob_sha": "0a94e1eec06d4846f6561bab48458d9ea0946aae",
+      "source_git_mode": "100644",
+      "bytes": 9279
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-calendar/references/lark-calendar-rsvp.md",
+      "sha256": "1ec25ef0827c5a0f5823b42c86e3e2dc9dde55fadcfad73b8daf2e845a729369",
+      "source_git_blob_sha": "c632805606e2bc55654f624ba697a5b7d8eac1a9",
+      "source_git_mode": "100644",
+      "bytes": 1358
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-calendar/references/lark-calendar-schedule-meeting.md",
+      "sha256": "3a5ab5622d29b71985ec195416ac0ec7817b8e9c5ad694a5df517b3deb448332",
+      "source_git_blob_sha": "06eb4a66e368ba2ad75714fe19a79e2d721198bf",
+      "source_git_mode": "100644",
+      "bytes": 18837
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-calendar/references/lark-calendar-suggestion.md",
+      "sha256": "6398e2172951919e94e299f0d95ae41d9b0e70d91d106978e47646cdb35257c6",
+      "source_git_blob_sha": "1606ebd4c33dbd5271713ecb1b83424adf397348",
+      "source_git_mode": "100644",
+      "bytes": 7196
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-calendar/references/lark-calendar-update.md",
+      "sha256": "5d0f262cedbad499ad58dd86f8dac8e4a6a4a3b4fb5dda3ca704b58840460441",
+      "source_git_blob_sha": "4fdd8db129543aff07197bc47ab311f09c521074",
+      "source_git_mode": "100644",
+      "bytes": 6483
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "lza6/Armor-piercing-system-prompts@d69096e239f2a89aabc2cd078c47664a9d3b1e11:04-安全渗透/hunting-for-scheduled-task-persistence/SKILL.md",
+  "repository": "lza6/Armor-piercing-system-prompts",
+  "source_url": "https://github.com/lza6/Armor-piercing-system-prompts/blob/d69096e239f2a89aabc2cd078c47664a9d3b1e11/04-安全渗透/hunting-for-scheduled-task-persistence/SKILL.md",
+  "source_path": "04-安全渗透/hunting-for-scheduled-task-persistence/SKILL.md",
+  "source_commit": "d69096e239f2a89aabc2cd078c47664a9d3b1e11",
+  "retrieved_at": "2026-11-04T19:21:37.192580+00:00",
+  "source_git_blob_sha": "d7660ce252d014ee4dd7cf3b3ff4aae5408d29ea",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 11,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"personal statement\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "hunting-for-scheduled-task-persistence",
+  "description": "Runs a hypothesis-driven threat hunt for Windows Scheduled Task persistence (T1053), guiding SIEM/EDR queries against task creation events (e.g. Event ID 4698), suspicious task actions, and unusual scheduling patterns. Use when hunting for scheduled-task persistence, after threat intel flags related campaigns, during incident response, or when alerts fire on schtasks/at.exe activity.",
+  "sha256": "3c7b17334431b00e7ecc3f9e70d192962cf47c65f86d6484f8f900b66b3365bb",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lza6/Armor-piercing-system-prompts/d69096e239f2/04-安全渗透/hunting-for-scheduled-task-persistence/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "04-安全渗透/hunting-for-scheduled-task-persistence/references/api-reference.md",
+      "sha256": "2624fc1c89e503e5064036a6d615ca63b3f1a0e27ae88bf896e00bb8d5e14c1b",
+      "source_git_blob_sha": "7feff53d0495f991e7c35b13f785640795868009",
+      "source_git_mode": "100644",
+      "bytes": 1514
+    },
+    {
+      "source_path": "04-安全渗透/hunting-for-scheduled-task-persistence/references/standards.md",
+      "sha256": "afe40a9f31e6c358a533c4b3827fab6c8b9e9cc6312936b6b090634b3efe984b",
+      "source_git_blob_sha": "791bff93232b217806823f32cbde1b92a901b1e0",
+      "source_git_mode": "100644",
+      "bytes": 1556
+    },
+    {
+      "source_path": "04-安全渗透/hunting-for-scheduled-task-persistence/references/workflows.md",
+      "sha256": "ba72526fb57e9fb2829907d1d08296aa55949ff275ed19d06302562be401fdeb",
+      "source_git_blob_sha": "668044bf6be8eb7d7dae5fb1e2faf36565e88d2f",
+      "source_git_mode": "100644",
+      "bytes": 2869
+    }
+  ]
+}

@@ -4,32 +4,123 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/modal/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/modal/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:38:06.374058+00:00",
+  "retrieved_at": "2026-11-04T20:45:00.452692+00:00",
   "source_git_blob_sha": "cb7e8964918621e9a62b6a322b4527d04b349461",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:38:06.374058+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "modal",
-  "description": "Run Python code in the cloud with serverless containers, GPUs, and autoscaling. Use when deploying ML",
+  "description": "Run Python code in the cloud with serverless containers, GPUs, and autoscaling. Use when deploying ML models, running batch processing jobs, scheduling compute-intensive tasks, or serving APIs that require GPU acceleration or dynamic scaling.",
   "sha256": "613bd190d96e10ddc5ef5f7ab356291077ec71defb6573c9f0a9d36e07deef4e",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/modal/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/modal/references/api_reference.md",
+      "sha256": "cfde63131bdf4a46bccd5a623e9e7fd52e3f852c21842b016c85ae6dee76f263",
+      "source_git_blob_sha": "b04e1946250075ccdd69358e96c4573d26996ca8",
+      "source_git_mode": "100755",
+      "bytes": 956
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/modal/references/examples.md",
+      "sha256": "f714346e2ec8f396435cfb38908179a6ca506d69cb80ee134ca8e58b974679c6",
+      "source_git_blob_sha": "1e38654c2e716f6bb56f670b836798b28afda8e5",
+      "source_git_mode": "100755",
+      "bytes": 9782
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/modal/references/functions.md",
+      "sha256": "744ec056eb9bee1278815357cf7ae881631d62512e1e13de6dc001039ef2401d",
+      "source_git_blob_sha": "5e64a9f9e59f51b84e177b5da0757627292e3ed8",
+      "source_git_mode": "100755",
+      "bytes": 4457
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/modal/references/getting-started.md",
+      "sha256": "5def976716dffa732990438cbe6f3fba0333d6c505dd1377fd0b759dc3a122bb",
+      "source_git_blob_sha": "628956d8c777ab1f0840ddfd672d7cb832e3f2d2",
+      "source_git_mode": "100755",
+      "bytes": 1984
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/modal/references/gpu.md",
+      "sha256": "12c866f9fbd8c0ca5ebf2c52b1526c2ef01c269fad9eb20fe826f54e9c216046",
+      "source_git_blob_sha": "5f18baa99c56c4dde666cc489db1b2a49cf954db",
+      "source_git_mode": "100755",
+      "bytes": 3551
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/modal/references/images.md",
+      "sha256": "3b454afd61001d4db641850ff96395ec94426c78a8faa5a3a227fa3da5cb5667",
+      "source_git_blob_sha": "476bbf47f259cbb7817ce2201e7ce1d0e9fe281c",
+      "source_git_mode": "100755",
+      "bytes": 5414
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/modal/references/resources.md",
+      "sha256": "eeb8922013b3b4434f47d93bcdc87a5776bef3bdbce2cac91a85b7ff23e93b6b",
+      "source_git_blob_sha": "94b3ed473c91b3a948dd697002c1959860fdc06d",
+      "source_git_mode": "100755",
+      "bytes": 2681
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/modal/references/scaling.md",
+      "sha256": "e756d757876e6f6eddc970d12eaf203f8ebd9774f2a1f5a4a55115f8ed019683",
+      "source_git_blob_sha": "6e74c0e90e3dd902cccebbb06268650e497e15d0",
+      "source_git_mode": "100755",
+      "bytes": 5354
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/modal/references/scheduled-jobs.md",
+      "sha256": "9be2c4e1a84aa1d66dfa066eebcd5bd60845f3cbefdb9569943166c4fdb739d9",
+      "source_git_blob_sha": "ac9a0e141ac1e3dfb1ffc342d593863f87e26c13",
+      "source_git_mode": "100755",
+      "bytes": 6032
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/modal/references/secrets.md",
+      "sha256": "4d7b0a9f9623294e3408b67f0af6055e577ee02a70ba07d80a63deb1fea1ec52",
+      "source_git_blob_sha": "9aa58ebf9d0f7f4a692485208c5f31a72d53ce5f",
+      "source_git_mode": "100755",
+      "bytes": 3922
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/modal/references/volumes.md",
+      "sha256": "41af79fcfd229d7d77588b342640deb186cab98a1df12bc869b02f633d801179",
+      "source_git_blob_sha": "9cbb1b21e9260687093144c31ce890a564004c6c",
+      "source_git_mode": "100755",
+      "bytes": 6081
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/modal/references/web-endpoints.md",
+      "sha256": "6f28073198120d0e038fb9e3910b4ff81dd622d79bf3aecfb61e530faeefb7d1",
+      "source_git_blob_sha": "063ded19d4403ecd9fc63b2506524e328fab337f",
+      "source_git_mode": "100755",
+      "bytes": 6928
+    }
+  ]
 }

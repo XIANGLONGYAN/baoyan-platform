@@ -1,0 +1,78 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/knowledge-base-collector/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/knowledge-base-collector/SKILL.md",
+  "source_path": "data/knowledge-base-collector/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:22:19.505520+00:00",
+  "source_git_blob_sha": "b923e6d667466e22a1cc7a589d5c197948ec76bf",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "knowledge-base-collector",
+  "description": "Collect and organize a personal knowledge base from URLs (web/X/WeChat) and screenshots. Use when the user says they want to save an URL, ingest a link, archive content to KB, tag/classify notes, store screenshots, or search their saved knowledge in Telegram. Supports WeChat via a connected macOS node when cloud fetch is blocked.",
+  "sha256": "6b1df2c572e2b6ec2ad8fb32412e900f9e4541b15db0cc9ae9ff17e3ea68362c",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/knowledge-base-collector/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/knowledge-base-collector/scripts/ingest_image.py",
+      "sha256": "2526e91b530a4e72ab367245208e6fa383334d5e4de6cf05bd7bd899a15cf9e7",
+      "source_git_blob_sha": "53bdd338274cc06c43b8c7e23afcd785dc738f25",
+      "source_git_mode": "100755",
+      "bytes": 4932
+    },
+    {
+      "source_path": "data/knowledge-base-collector/scripts/ingest_url.py",
+      "sha256": "a608ced73e1c24b23db5799230830710e6eb7b13f9d019d1332f464f7eeb0720",
+      "source_git_blob_sha": "1ee3b3f60894adc83ce9ae1eda2463e6a296ab82",
+      "source_git_mode": "100755",
+      "bytes": 8503
+    },
+    {
+      "source_path": "data/knowledge-base-collector/scripts/search_kb.py",
+      "sha256": "5f549818eb647af3ba4cfcd761d62593bae94fa1f236eceb88b8564bde0a65b6",
+      "source_git_blob_sha": "bd037f1eaa51fbed4aa18b14313428b70e1e3347",
+      "source_git_mode": "100755",
+      "bytes": 4611
+    },
+    {
+      "source_path": "data/knowledge-base-collector/scripts/tagger.py",
+      "sha256": "861be136f7b882cf3e91776affb41af0207a56e297e410dd3d861023f3b174ee",
+      "source_git_blob_sha": "df171a8c2661f71a371211de0a30a9d3b1f6f70d",
+      "source_git_mode": "100755",
+      "bytes": 4051
+    },
+    {
+      "source_path": "data/knowledge-base-collector/scripts/wechat_backlog.py",
+      "sha256": "12b6f0caec8a4d24db1285e30b414487f36208829f526fafd3517d29176d2166",
+      "source_git_blob_sha": "4477a85ac129472035a34f577b87be3691598ebd",
+      "source_git_mode": "100755",
+      "bytes": 2249
+    },
+    {
+      "source_path": "data/knowledge-base-collector/scripts/weekly_digest.py",
+      "sha256": "3d3f96862cc337c79a0c1be2877840451fe64c52304aac7a24567511ca5d9246",
+      "source_git_blob_sha": "b0d41c9c6492ac158cf39c5fc35f8b2d1c322e0f",
+      "source_git_mode": "100755",
+      "bytes": 3295
+    }
+  ]
+}

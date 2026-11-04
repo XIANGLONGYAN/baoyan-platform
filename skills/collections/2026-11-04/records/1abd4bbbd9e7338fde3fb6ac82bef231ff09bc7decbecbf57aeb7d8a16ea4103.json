@@ -4,12 +4,23 @@
   "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/interview/SKILL.md",
   "source_path": "skills/interview/SKILL.md",
   "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
-  "retrieved_at": "2026-11-04T16:12:11.299313+00:00",
+  "retrieved_at": "2026-11-04T21:40:00.852773+00:00",
   "source_git_blob_sha": "a9fc5518308d01fd48d68ecf818ed2fa1b106dd3",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 2177,
   "discovery_origins": [
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:language:\"self introduction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
     "skillsmp:initial:application_writing:个人陈述",
     "skillsmp:initial:documents:幻灯片",
     "skillsmp:initial:information:推免",
@@ -19,7 +30,8 @@
     "skillsmp:initial:outreach:套磁",
     "skillsmp:initial:planning:申请管理",
     "skillsmp:initial:profile:个人知识库",
-    "skillsmp:initial:resume:学术简历"
+    "skillsmp:initial:resume:学术简历",
+    "skillsmp:pagination-followup:决策分析:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -33,7 +45,18 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:12:11.299313+00:00",
+      "status": "partial",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T19:16:27.344404+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "interview",
   "description": "Use when someone has an agent idea to scope before launch ('help me scope an agent'). Interviews them about the one job and writes a build sheet with build_sheet_builder.py, checked by primitives_validator.py; no API key needed.",
   "sha256": "71ea2bf93c9effe1b68fad728b747a1d09f76d83bafde98e6bfe8931833c6ab9",
@@ -46,6 +69,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/interview/SKILL.md",
   "resource_files": [
     {
@@ -76,8 +100,5 @@
       "source_git_mode": "100644",
       "bytes": 6825
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

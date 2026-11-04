@@ -4,10 +4,10 @@
   "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba/skills/33-Galaxy-Dawn-claude-scholar/skills/obsidian-experiment-log/SKILL.md",
   "source_path": "skills/33-Galaxy-Dawn-claude-scholar/skills/obsidian-experiment-log/SKILL.md",
   "source_commit": "bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba",
-  "retrieved_at": "2026-11-04T15:39:56.416577+00:00",
+  "retrieved_at": "2026-11-04T20:15:30.198867+00:00",
   "source_git_blob_sha": "5ae9b2bf3e03834de8990f95ee18a98252431a6b",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 4920,
   "discovery_origins": [
     "skillsmp:initial:documents:幻灯片",
@@ -15,12 +15,21 @@
     "skillsmp:initial:interview:模拟面试",
     "skillsmp:initial:outreach:professor outreach",
     "skillsmp:initial:planning:申请管理",
-    "skillsmp:initial:resume:学术简历"
+    "skillsmp:initial:resume:学术简历",
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:study plan:page2",
+    "skillsmp:pagination-followup:论文阅读:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:39:56.416577+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "obsidian-experiment-log",
   "description": "Use this skill when the user discusses experiment design, ablations, training runs, evaluation, baselines, metrics, failures",
   "sha256": "ac0bea75164baa3b333b2d487b54fa0fc27593bc840ed4ea5bc7febbad480356",
@@ -34,9 +43,7 @@
   "license": "NOASSERTION",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

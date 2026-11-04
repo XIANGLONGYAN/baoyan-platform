@@ -4,19 +4,27 @@
   "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/931184f93d78d90841bc66971fde8cc00539e027/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/coo-advisor/SKILL.md",
   "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/coo-advisor/SKILL.md",
   "source_commit": "931184f93d78d90841bc66971fde8cc00539e027",
-  "retrieved_at": "2026-11-04T16:32:25.771826+00:00",
+  "retrieved_at": "2026-11-04T19:55:53.358741+00:00",
   "source_git_blob_sha": "26d76131da3acf929c2ff8a34510a55a3d1ee6ad",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 33,
   "discovery_origins": [
-    "skills.sh:expansion-1:resume:简历优化"
+    "skills.sh:expansion-1:resume:简历优化",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:32:25.771826+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "coo-advisor",
-  "description": "Operations leadership for scaling companies. Process design, OKR execution, operational cadence, and scaling playbooks. Use when",
+  "description": "Operations leadership for scaling companies. Process design, OKR execution, operational cadence, and scaling playbooks. Use when designing operations, setting up OKRs, building processes, scaling teams, analyzing bottlenecks, planning operational cadence, or when user mentions COO, operations, process improvement, OKRs, scaling, operational efficiency, or execution.",
   "sha256": "f0595e2db3f468ce592e9c4f278e5262ed5d44174561fa7f1ddad366575cf64f",
   "candidate_categories": [
     "mentor",
@@ -28,9 +36,44 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/dvcrn/openclaw-skills-marketplace/931184f93d78/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/coo-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/coo-advisor/references/ops_cadence.md",
+      "sha256": "969b3ea9c941c734648273449d292be8a1c1494b2c1594cff5e2188056c65977",
+      "source_git_blob_sha": "f543bc74f596afd361d2f1d14f7a20f9dd2c0029",
+      "source_git_mode": "100644",
+      "bytes": 18849
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/coo-advisor/references/process_frameworks.md",
+      "sha256": "e8dcb785c783e0f3fe53e608dab5b6ccac0b6f622060b91c257a3c4ed7b76280",
+      "source_git_blob_sha": "5e799bf7d9f5579848d602a0d6baf61a179700d8",
+      "source_git_mode": "100644",
+      "bytes": 20077
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/coo-advisor/references/scaling_playbook.md",
+      "sha256": "123a4f66b5d09f9cb43aaa885ad8d90dc30dbd055374f218fb121b45499ba5fa",
+      "source_git_blob_sha": "c204563b6da5d1b1d354b00599270bef22ad5315",
+      "source_git_mode": "100644",
+      "bytes": 24048
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/coo-advisor/scripts/okr_tracker.py",
+      "sha256": "a9fa517416e16f56ddd0e2b624e622f257e39143e47c0ed992f25559d30ead25",
+      "source_git_blob_sha": "890f5e48dc5dd133bd2717921c17aa85b675d3b5",
+      "source_git_mode": "100644",
+      "bytes": 43573
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/coo-advisor/scripts/ops_efficiency_analyzer.py",
+      "sha256": "e145a92aa8dd3a89a3d16fd3963b1a94f9932254e4da6600be6d552a332b96e7",
+      "source_git_blob_sha": "1dfb00577ba55a407e7f9b6091b82a6666e727bd",
+      "source_git_mode": "100644",
+      "bytes": 40590
+    }
+  ]
 }

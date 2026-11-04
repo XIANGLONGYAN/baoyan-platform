@@ -1,0 +1,57 @@
+{
+  "id": "huytran1120/vie-agentic-skills@82ab22bd228a654a7eaa218686ba3da87d277db3:skills/ncbi-sequence-fetch/SKILL.md",
+  "repository": "huytran1120/vie-agentic-skills",
+  "source_url": "https://github.com/huytran1120/vie-agentic-skills/blob/82ab22bd228a654a7eaa218686ba3da87d277db3/skills/ncbi-sequence-fetch/SKILL.md",
+  "source_path": "skills/ncbi-sequence-fetch/SKILL.md",
+  "source_commit": "82ab22bd228a654a7eaa218686ba3da87d277db3",
+  "retrieved_at": "2026-11-04T21:05:42.490060+00:00",
+  "source_git_blob_sha": "0e0aed191c5d887ed6bf080feac4151e722732b0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 50,
+  "discovery_origins": [
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..4607:page1",
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..6143:page1",
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:12288..24575:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page2",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..24575:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ncbi-sequence-fetch",
+  "description": "Retrieve protein and nucleotide sequences from NCBI databases using E-utilities. Supports direct accession lookup, CDS translation, gene+organism search, locus lookup, PubMed-linked sequences, patent protein extraction, and organism+length fallback search. Use when you need to fetch biological sequences by accession, gene name, locus tag, PubMed ID, or patent number.",
+  "sha256": "f5f0812d7a1dcd97ca4f1878de665686c255ea658e3173964fb1f282f5526628",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "language",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/huytran1120/vie-agentic-skills/82ab22bd228a/skills/ncbi-sequence-fetch/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ncbi-sequence-fetch/references/citation.bib",
+      "sha256": "200dcbc51de929ae287219b04d4ac5cf267c4a5388853cbd4bfeb22a3afeab10",
+      "source_git_blob_sha": "01efd05ed7a8ac6b70a1095cbff1169b20da3f2b",
+      "source_git_mode": "100644",
+      "bytes": 1809
+    },
+    {
+      "source_path": "skills/ncbi-sequence-fetch/scripts/ncbi_fetch.py",
+      "sha256": "356044371a6a3b8919bc4f67872179ae26ec93b5d233c8a40bf506d446407a3f",
+      "source_git_blob_sha": "83b25ad6bcd4134adff90d36e3cfb5ba8561d7a8",
+      "source_git_mode": "100755",
+      "bytes": 35920
+    }
+  ]
+}

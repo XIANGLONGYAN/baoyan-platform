@@ -1,0 +1,714 @@
+{
+  "id": "ayushsaklani-min/skills@b5e00a6744c34e6ad2b010624cb1a19cb3db59da:skills/anyhui/douyin-learning-pipeline/SKILL.md",
+  "repository": "ayushsaklani-min/skills",
+  "source_url": "https://github.com/ayushsaklani-min/skills/blob/b5e00a6744c34e6ad2b010624cb1a19cb3db59da/skills/anyhui/douyin-learning-pipeline/SKILL.md",
+  "source_path": "skills/anyhui/douyin-learning-pipeline/SKILL.md",
+  "source_commit": "b5e00a6744c34e6ad2b010624cb1a19cb3db59da",
+  "retrieved_at": "2026-11-04T21:05:20.153381+00:00",
+  "source_git_blob_sha": "a92f0260b1a1db2e9a98b1cf0b4880783f28dde8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/storage/metadata_handler.py",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "douyin-learning-pipeline",
+  "description": "抖音链接总控工作流（精简版）：自动区分\"下载解析\"和\"文案提取\"两类需求，并在需要时串联完成转写、智能修顺、结构拆解与后置仿写。Use when 用户发送抖音链接，要求\"解析抖音\"\"下载无水印\"\"提取抖音文案\"\"抖音转文字\"\"提取口播稿\"\"拆解这条视频\"\"基于这条抖音做仿写\"时触发。 固定主链：链接 → 转写 → 修顺 → 拆解 → 仿写。默认转写模型：TeleAI/TeleSpeechASR；默认纠错模型：cpa/gpt-5.4。 自包含特性：缺配置会问用户要；缺依赖会自动安装；可独立迁移到其他系统。",
+  "sha256": "fa52f47f62c1d74b988bdc3fdca746fb20c0a7f4b445d0a3b21ba1238694f05c",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ayushsaklani-min/skills/b5e00a6744c3/skills/anyhui/douyin-learning-pipeline/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/_meta.json",
+      "sha256": "c7fc51c40f7223dd753b58273f29ee9729b23731789ee556bc2c55593e3a8eed",
+      "source_git_blob_sha": "057c317884ff424a39b9c6f124a7399587101146",
+      "source_git_mode": "100644",
+      "bytes": 297
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/config.template.json",
+      "sha256": "abcbb71e3c8025d82007b319cec585a7384f2ba15b23f7fa898a45bdaf2ef854",
+      "source_git_blob_sha": "62150fc2bf1501af950dc9d27bd4a83e336f8741",
+      "source_git_mode": "100644",
+      "bytes": 117
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/AGENTS.md",
+      "sha256": "006d6c89d0e4f1282a64ac6b228a2afb0d97312e1c2a2005a631376eb087f1aa",
+      "source_git_blob_sha": "6f3b4648f13f84dd849892f9d84ed471179e963b",
+      "source_git_mode": "100644",
+      "bytes": 3467
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/PROJECT_SUMMARY.md",
+      "sha256": "2cf98a67c2e611a4231658bd4e2bb04b04eececacd264da2dc0943e0018d7460",
+      "source_git_blob_sha": "382c66f4180eabbc27070eb2e0023f898f6db711",
+      "source_git_mode": "100644",
+      "bytes": 4808
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/README.md",
+      "sha256": "2a9c04a8bf1f3bf608b9c1eba21515c8bd00f92865d7e973307e88fb7ac26661",
+      "source_git_blob_sha": "855b54b3466538e7cee6b71d37d2b6db57d08ba9",
+      "source_git_mode": "100644",
+      "bytes": 13818
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/README.zh-CN.md",
+      "sha256": "53638c2a42119eff8eae64d8209c878e658a66ef7056e462ac2954886b84f94f",
+      "source_git_blob_sha": "06bd3548063572c0809208421e565ade29c04081",
+      "source_git_mode": "100644",
+      "bytes": 12131
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/__init__.py",
+      "sha256": "ffb3a541d6d590ae2369dd022dda48d20ad3fb31006feaa01661f9985cc35e20",
+      "source_git_blob_sha": "8c0d5d5bb20beaaae2d684e1726eac58c9fec0ad",
+      "source_git_mode": "100644",
+      "bytes": 22
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/auth/AGENTS.md",
+      "sha256": "439d791dd410926d8016ef66a4c32125874b55eb425fe244a50b10a22cf77897",
+      "source_git_blob_sha": "2a61eb06149aa0851d266ba128b0aabd6002ccea",
+      "source_git_mode": "100644",
+      "bytes": 1269
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/auth/__init__.py",
+      "sha256": "79a2fbf861e36d3ed1eab52ab309cf962e8fe0184f202f766e8d12a8da3959d5",
+      "source_git_blob_sha": "48329722c0e0f992e4d22e9899919025ceaeaffc",
+      "source_git_mode": "100644",
+      "bytes": 134
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/auth/cookie_manager.py",
+      "sha256": "8c6c14f6a80850946006cb87b914a595a3533196a1c4d93bd9d0298f6bee4917",
+      "source_git_blob_sha": "c5ca332019d7ae38587f804dfebbceea7dc1c326",
+      "source_git_mode": "100644",
+      "bytes": 2087
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/auth/ms_token_manager.py",
+      "sha256": "20fe20d11fa65006f2699883eca0db288ce401cbab667b6a30ede4ca549c73ab",
+      "source_git_blob_sha": "2c5a11c05d659247cf6f1500979711cbb07dc7bb",
+      "source_git_mode": "100644",
+      "bytes": 4938
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/cli/AGENTS.md",
+      "sha256": "d883b65f1081f94dc6e18b90b774ed071cc0420cdf3adac623fa63ea421c4d73",
+      "source_git_blob_sha": "f9056750db3dc84938ccbadf306fecc3313380ad",
+      "source_git_mode": "100644",
+      "bytes": 1952
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/cli/__init__.py",
+      "sha256": "85e6db0d230688e778dd836740febbbb3afaed47baad93f09b6733ca7af98996",
+      "source_git_blob_sha": "da3f54ae86d0de0dbeff1f314066044c46df6729",
+      "source_git_mode": "100644",
+      "bytes": 43
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/cli/main.py",
+      "sha256": "b1ded37dc2539ea7289da10ef0db7226e91f5f02c702efb38d9a195804c1a687",
+      "source_git_blob_sha": "06942fb5fc1d85c98b7ee064aa952391e10313e5",
+      "source_git_mode": "100644",
+      "bytes": 8853
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/cli/progress_display.py",
+      "sha256": "8dd071fb670c2d907c6ab5bfc1e912ce20db8640661eb05dc8d5f58e3723fe28",
+      "source_git_blob_sha": "01efb08236a3f262a46708a651e6d340a3ffbb2c",
+      "source_git_mode": "100644",
+      "bytes": 10148
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/cli/whisper_transcribe.py",
+      "sha256": "165daeaf6c11d635db7ed17a77066ab19221e454229d2db7b133db0f1c7eed29",
+      "source_git_blob_sha": "8155f14c6dc57fe34a9b52a749fbc6d16f4d246f",
+      "source_git_mode": "100644",
+      "bytes": 18354
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/config.example.yml",
+      "sha256": "ef82b95783dc4834ea4ad739d3321048c1db657667a351689521ef329d6416f2",
+      "source_git_blob_sha": "bee54e8c52ff97d2a742ee685876fe5cb7de28a4",
+      "source_git_mode": "100644",
+      "bytes": 999
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/config/AGENTS.md",
+      "sha256": "927e4f256647ab82254123fa49ec07ad0597114c1f74da661faf2d7c51137d69",
+      "source_git_blob_sha": "7d083699a1cd269c0b7c317024fffc9dfa11cd06",
+      "source_git_mode": "100644",
+      "bytes": 1643
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/config/__init__.py",
+      "sha256": "f267dd6d329c6e33bab7de74d23f5283b0e647ae739294c4d97d74466ec7236d",
+      "source_git_blob_sha": "51541a5a96bcc283fddadebd858b279b7b83cfc9",
+      "source_git_mode": "100644",
+      "bytes": 129
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/config/config_loader.py",
+      "sha256": "4f3f180bd62c338c875085e83ae293d80056209f002fcb154776ac9b8e44d895",
+      "source_git_blob_sha": "f0442600c78fd5f000ce377af04162a2c6f71b1d",
+      "source_git_mode": "100644",
+      "bytes": 10368
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/config/default_config.py",
+      "sha256": "267eb354177545b8f074d87c3d7593bc300117e25fba09a5aef4c3ee5f253dcb",
+      "source_git_blob_sha": "4b702989c9249092ac60e76c33b2ed1a8411fb00",
+      "source_git_mode": "100644",
+      "bytes": 1265
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/control/AGENTS.md",
+      "sha256": "b88a3c3e6bcea14ef25b40fb428e5fe4c5c6606b77029b37a687db34e81a3633",
+      "source_git_blob_sha": "33270a3799173a42ba7700ad9e4363ac20647281",
+      "source_git_mode": "100644",
+      "bytes": 1369
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/control/__init__.py",
+      "sha256": "87f3d51163392015d78a17279ce04e5ffb6a87961421dd13c8874efb7fa96696",
+      "source_git_blob_sha": "3f1368ccb936c34d80ec0d2676e5cc123d2945f1",
+      "source_git_mode": "100644",
+      "bytes": 177
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/control/queue_manager.py",
+      "sha256": "2b286ad8495e2efb9ec74f526091a97152eb330ef733843ce0bee909a3d60a04",
+      "source_git_blob_sha": "b375c9ae5790c877921048d00f4d3e57ff6746f4",
+      "source_git_mode": "100644",
+      "bytes": 1387
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/control/rate_limiter.py",
+      "sha256": "88ea538ef97b095fc1e42125d5bab4afb02ce26e4eba9cf719c98d3b07b26869",
+      "source_git_blob_sha": "9bd7ad21273f767fa037d2eb92751af828a09c16",
+      "source_git_mode": "100644",
+      "bytes": 873
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/control/retry_handler.py",
+      "sha256": "9cac59bf179d29ee07bef87473993d62ccf68417a91397618e776877ff48a1a6",
+      "source_git_blob_sha": "e33bde25a4268a7ba6d4ad9179e18ba5c29ae6bd",
+      "source_git_mode": "100644",
+      "bytes": 989
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/AGENTS.md",
+      "sha256": "e8c422baa23a6ae08614d8791d07e125be69ac3e823a77f06d416a1181935056",
+      "source_git_blob_sha": "88f67b193fa8b78d7d3cbba010b2aaa98c57aa8f",
+      "source_git_mode": "100644",
+      "bytes": 3313
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/__init__.py",
+      "sha256": "7e91a17a9e93dab344bc098826cde80592de932dc321b35393095dcae5dbc47f",
+      "source_git_blob_sha": "895153ff4b1d05eab7b938d24238d753cc006d31",
+      "source_git_mode": "100644",
+      "bytes": 336
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/api_client.py",
+      "sha256": "1729b595f6147caff82cea895685f51c2011f744a16107b456d2d3b5fa640ac5",
+      "source_git_blob_sha": "1cebe8f9c724b2578926b317caf91851ee9c986e",
+      "source_git_mode": "100644",
+      "bytes": 30804
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/downloader_base.py",
+      "sha256": "a19f8ba1f3a1f5eefc0848a21e7960c38518ac14b2d71d9e192c35423d4d17eb",
+      "source_git_blob_sha": "ec44a23635410d2abc262810fbf5601485cd747f",
+      "source_git_mode": "100644",
+      "bytes": 25769
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/downloader_factory.py",
+      "sha256": "c879c4168070fe0b84863e154c1ba3162c463ccbba35d6cb0cb6e6ddd49818b5",
+      "source_git_blob_sha": "58dab2476dd36721612a52ecad6f74f66aabce0b",
+      "source_git_mode": "100644",
+      "bytes": 2016
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/mix_downloader.py",
+      "sha256": "e663c51877af3e0323e227df8959ce03351112a7589fd892aa2400f41a6d817e",
+      "source_git_blob_sha": "b8d09fa7944de9e76d8c19da2b4d7268dcd40e74",
+      "source_git_mode": "100644",
+      "bytes": 4591
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/music_downloader.py",
+      "sha256": "d14b37cd50a55016639523e680ca6c81761cb0e0270273cafcd3cf5dd66d1b6c",
+      "source_git_blob_sha": "9c422ed8749f2ce95277b8c77f16cfed8decb2dd",
+      "source_git_mode": "100644",
+      "bytes": 8107
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/transcript_manager.py",
+      "sha256": "7d104669b0088223de31eb735839981d60dfec351a91777df38360fc8163048e",
+      "source_git_blob_sha": "edd3a369dcf6e1ea3b3bb7bf2d9b98ab6667503d",
+      "source_git_mode": "100644",
+      "bytes": 8953
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/url_parser.py",
+      "sha256": "709dbc5576f45e4e7eb3cb1c012dfa4ebc28cd15a7c332184892ddf1b0507ae0",
+      "source_git_blob_sha": "77bb42e46eeb408954fd36b2cf925ee0633bf12a",
+      "source_git_mode": "100644",
+      "bytes": 2528
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/user_downloader.py",
+      "sha256": "fa117a0838e97243a384704c6d1cc8b90d6993e0da6b9caf37419284b7869b60",
+      "source_git_blob_sha": "f33ae676875d9d5a896bfe4ec2c77a4c262b64b2",
+      "source_git_mode": "100644",
+      "bytes": 11637
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/user_mode_registry.py",
+      "sha256": "e2a91fa8a73fdc3e8e373908e36df9f2a1c3232abaad6ca7ffc02e69631290c7",
+      "source_git_blob_sha": "9443b6e39eb289a50a1d1e5e0a80db0f15113e9f",
+      "source_git_mode": "100644",
+      "bytes": 1040
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/user_modes/AGENTS.md",
+      "sha256": "dfd4e717452426eba37e8921a8da6e099086eb07214338dbd84b8dcf962ac04f",
+      "source_git_blob_sha": "ddf0e3d0d3b2112417e08c58d71f3d24ba0f8928",
+      "source_git_mode": "100644",
+      "bytes": 2312
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/user_modes/__init__.py",
+      "sha256": "0d1af01fe0bb2f25b4417e0af75d1299925a81eff331c25738a90c6f94edd12a",
+      "source_git_blob_sha": "f0ce2f6d3a443b14ce63be33ec237d0baa722f72",
+      "source_git_mode": "100644",
+      "bytes": 575
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/user_modes/base_strategy.py",
+      "sha256": "bb80613fa004277cd2e17540c1e79639a3a610b18367ca9f58ec94ebc01e79fa",
+      "source_git_blob_sha": "c28da2b444691d53e7713f9117d77a06906353fc",
+      "source_git_mode": "100644",
+      "bytes": 9283
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/user_modes/collect_mix_strategy.py",
+      "sha256": "9d6376b31f88224d25cbd1214afb1d6bc972b4169b6e93900b083b47752e3366",
+      "source_git_blob_sha": "d32393ab6c33c2d339e5217474463332dd775232",
+      "source_git_mode": "100644",
+      "bytes": 2307
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/user_modes/collect_strategy.py",
+      "sha256": "c0e762d39e51db4633720dbd24d35c5a5e8f7abbf851689a5ae4d31decd80f12",
+      "source_git_blob_sha": "3f1bf0d7662780d7e8b18d0eaadb2c8fa5e51042",
+      "source_git_mode": "100644",
+      "bytes": 2955
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/user_modes/like_strategy.py",
+      "sha256": "f56bfc3f664ac88d85357e020c44972b3b8be12e8f06e5e2700228daed43bbec",
+      "source_git_blob_sha": "6c4df2ac4511ccccff83ffcdfd5564c5d64caacc",
+      "source_git_mode": "100644",
+      "bytes": 176
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/user_modes/mix_strategy.py",
+      "sha256": "ea104ad68aaf8912da9f162ff035b7cd6df856b498741065b20a2f5ee4139121",
+      "source_git_blob_sha": "c8431667b9a26936b5f38847484972823ab1ef2e",
+      "source_git_mode": "100644",
+      "bytes": 823
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/user_modes/music_strategy.py",
+      "sha256": "1aa8536be838b3c9ed1e561530480b3d9c14e4af40d5a3fd2dd1d8a9887af298",
+      "source_git_blob_sha": "9afef7d2795a74a1a1cac423dd62cf5f5ae3c3fb",
+      "source_git_mode": "100644",
+      "bytes": 835
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/user_modes/post_strategy.py",
+      "sha256": "7350bf65b4ff4fe1a17c28df600f80033aee98a6c74d1dbda0e4c2cc3115a0cb",
+      "source_git_blob_sha": "c1afde7c34bd71be45e55dfc57d0bf957a2131c7",
+      "source_git_mode": "100644",
+      "bytes": 3363
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/core/video_downloader.py",
+      "sha256": "f93e28eac86a7c9b31c8dd552771afa69ad43b03bbf713aa5f68639c2845e5de",
+      "source_git_blob_sha": "88ae84592f52ec38df0149407a08d9c72168bbfa",
+      "source_git_mode": "100644",
+      "bytes": 1793
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/pyproject.toml",
+      "sha256": "fb8a8af4268716db7a9029260d1b66f9896362786c88a2740345e5e6bdd4717d",
+      "source_git_blob_sha": "d9d996bce949c005f54a2ad67e0f11c1624181d7",
+      "source_git_mode": "100644",
+      "bytes": 1614
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/requirements.txt",
+      "sha256": "a28a0f0d177871613d12349e51cb1809f28fef5072d31e70761270c0ce1c71b4",
+      "source_git_blob_sha": "51f56cbcf97d63e733efaccb0021fd2f6aed8c11",
+      "source_git_mode": "100644",
+      "bytes": 113
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/run.py",
+      "sha256": "6ce1f80a685232ad98bd2e915796f9672c61a4c839129f8c0b5067706d886a95",
+      "source_git_blob_sha": "e3175aeb69720b92ee8132dea47846dd284b7fd4",
+      "source_git_mode": "100644",
+      "bytes": 238
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/storage/AGENTS.md",
+      "sha256": "e35ed9df46dc7c99e697d050d1ef9f3d8127881117662b40398baeea0ebfa32b",
+      "source_git_blob_sha": "26e11db8160e5d09daf814f8d940fd2933b28ae0",
+      "source_git_mode": "100644",
+      "bytes": 1543
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/storage/__init__.py",
+      "sha256": "587b5a8bdf6a42a774b894d1896046bcb9a64dc9c8d29e3ee03f422d525a6e07",
+      "source_git_blob_sha": "c537d5382cb2148be68d89b5d20fdeb967087105",
+      "source_git_mode": "100644",
+      "bytes": 173
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/storage/database.py",
+      "sha256": "2292d21bd5aed2f6ab83657b11267cc3420511aa19cbac278d20edae5aea1a79",
+      "source_git_blob_sha": "cf2604a58750a255dfbe359bf11ca9f6cd264139",
+      "source_git_mode": "100644",
+      "bytes": 7683
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/storage/file_manager.py",
+      "sha256": "a0889fddba520f503b88485b768487edb11cbe39b3085f02ac737ace0f2c978d",
+      "source_git_blob_sha": "164cd0f57ce9dc6cf949d168d559afdf5aff5362",
+      "source_git_mode": "100644",
+      "bytes": 5350
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/AGENTS.md",
+      "sha256": "1372990e4ba7ee274968ef256d20bd4a877e6fb0dee4086be52b225b88af2bfe",
+      "source_git_blob_sha": "0342ba55c1205a8c0511e712d3744017de03d400",
+      "source_git_mode": "100644",
+      "bytes": 2531
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_api_client.py",
+      "sha256": "0793f80626e7bad4c476af0bdd9b04a717d9dbcd14553d8023116c2e508f61bf",
+      "source_git_blob_sha": "f502719166f4f5985877b412413ee579d87cad7e",
+      "source_git_mode": "100644",
+      "bytes": 12489
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_cli_main.py",
+      "sha256": "04cd6f7f08e67d7e73849bda00208f2ce90ba9feb6998b67a7f2e25a3c1a995d",
+      "source_git_blob_sha": "b1b21606e394e495be275478cceb61f46c620b21",
+      "source_git_mode": "100644",
+      "bytes": 2942
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_config_loader.py",
+      "sha256": "1398fe3369f2fbbd007bbe1ad4d97fb85876e86aa928e15d03b98eb13f296b35",
+      "source_git_blob_sha": "ec24a8ecdaca7b6e863447657e1a8a89a9dae9c8",
+      "source_git_mode": "100644",
+      "bytes": 8082
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_config_validation.py",
+      "sha256": "3aaf75f04f306e8ceded7cb2ee44b69f1ab230f1c43dd79766ec3f6c8442b297",
+      "source_git_blob_sha": "bb963f612c1c29ca9ebddfa65ee88e986080e99b",
+      "source_git_mode": "100644",
+      "bytes": 1043
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_cookie_fetcher.py",
+      "sha256": "925ae371387d55daa3836a8a52ad13e302155b8c30462c375b1d2b9a1ad8cbae",
+      "source_git_blob_sha": "46ce8a7d3a5efe3ab9db57420c5321990242605e",
+      "source_git_mode": "100644",
+      "bytes": 4579
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_cookie_manager.py",
+      "sha256": "a295b81e5bf9d1271e30b417f8741bb271890de9b1b5c22b89cae0d6ebe920fe",
+      "source_git_blob_sha": "1d7e32dbba90a9d209d9764f39b5e59dd94b1ce9",
+      "source_git_mode": "100644",
+      "bytes": 1259
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_cookie_utils.py",
+      "sha256": "84aa3b248351148bfa77a74134d7c4b598b754369b4fbdd16fa33b6039f657c1",
+      "source_git_blob_sha": "cc4b470af39f05c09450d0234c8f04440fc1451a",
+      "source_git_mode": "100644",
+      "bytes": 800
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_database.py",
+      "sha256": "94c86f21784c2719985cd3870ce5dc7bb997f2cc758064f8b3c66378e761c04b",
+      "source_git_blob_sha": "4d3d049395a04baa1c62ef9f87b282eb52786322",
+      "source_git_mode": "100644",
+      "bytes": 3338
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_downloader_factory.py",
+      "sha256": "777d510168ee5789880c0c9f8c424ddd7e69fe8c9bdda38be2b44f8c4da61218",
+      "source_git_blob_sha": "815cf75baf790e597aaf81497f1371a0bfc7634f",
+      "source_git_mode": "100644",
+      "bytes": 1877
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_file_manager.py",
+      "sha256": "e3df4bf35a1d24f5de362094c1fbac498ee30951878529d8e2aba2d3d3499fc7",
+      "source_git_blob_sha": "c6f7b94bde931ce79de129afaf329a5eb6e17d9a",
+      "source_git_mode": "100644",
+      "bytes": 3027
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_mix_downloader.py",
+      "sha256": "83d2d3e7051c6df3bb8b997d69c733eaaa27f9b0b05c405a3b8b980ac1dab58f",
+      "source_git_blob_sha": "88180f51e586d8cbdac93737fc70bddbac98222b",
+      "source_git_mode": "100644",
+      "bytes": 3110
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_ms_token_manager.py",
+      "sha256": "898b24eb4801a01e453077652e5b45ba156631b49d6db0cfe7f18b3c9bc743f2",
+      "source_git_blob_sha": "71d6d9543fcbc080b2375e0d3bab2272030607d0",
+      "source_git_mode": "100644",
+      "bytes": 641
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_music_downloader.py",
+      "sha256": "fcfab45844fd9efbe39f240ba65503865b3632b2e52a870acfd1b1c7d00a8982",
+      "source_git_blob_sha": "031c0e9df638fa875c378bb336cdf8353e240f9c",
+      "source_git_mode": "100644",
+      "bytes": 5470
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_progress_display.py",
+      "sha256": "4ea5fac1770e7f1c4ea459d49d15122be2125c5d941a4bfba766043032c59be0",
+      "source_git_blob_sha": "4d5b7c176dbdf2f06185c9e0399e2a5ee48c66e4",
+      "source_git_mode": "100644",
+      "bytes": 3161
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_rate_limiter.py",
+      "sha256": "7ea302cec882a9b84e16f69332655fa9ae2e48a78f3fd1a29ddb2de929afe425",
+      "source_git_blob_sha": "50a41ba2d1186fe2c7801fd85e7a043cd691b999",
+      "source_git_mode": "100644",
+      "bytes": 601
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_retry_handler.py",
+      "sha256": "e8dc7e7bfc9c84843674cdfe678f0dd7c4967d486089b420df130e773d5d4d8e",
+      "source_git_blob_sha": "30a6652c6b688e5b19c60706911bd29ff5e6de95",
+      "source_git_mode": "100644",
+      "bytes": 1187
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_transcript_manager.py",
+      "sha256": "5815fb3689f3befa81eb3de1a7205fc1d914b35bfffe7a672403f6f7644e8c4f",
+      "source_git_blob_sha": "da4d4599b6eeb511c0576f982c7922db345f7cf8",
+      "source_git_mode": "100644",
+      "bytes": 3360
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_url_parser.py",
+      "sha256": "6bd49d5ae3b4030dd2920ce9f04a3ad691f17efb89110eb9a7e0c2e391d58362",
+      "source_git_blob_sha": "751004da1e080a2a5948afc33bc3504d2582dd26",
+      "source_git_mode": "100644",
+      "bytes": 1606
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_user_downloader.py",
+      "sha256": "9372c170cccaa9de6bc3538ee2248b6e0985f20648fff2e2dae1e17e3fb0c561",
+      "source_git_blob_sha": "b218559debec3ab77f24f047d39a81871ec72dd4",
+      "source_git_mode": "100644",
+      "bytes": 8492
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_user_downloader_modes.py",
+      "sha256": "ef4b6910ac4b0b3339ebea584178f4f7fc9f280ee109346dff1bbb0980c1a932",
+      "source_git_blob_sha": "48d2c2bfdd573b0355fb3eceac12e9a47818051f",
+      "source_git_mode": "100644",
+      "bytes": 7068
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_user_mode_registry.py",
+      "sha256": "118ccb64607c16567281d8878ca2dac2514af7517d83033b48cf263b41fd9ed1",
+      "source_git_blob_sha": "a723a66c38fdc308b60f73d9b941ce27bfbf7ed1",
+      "source_git_mode": "100644",
+      "bytes": 938
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_user_mode_strategies.py",
+      "sha256": "ed8cebcc9d025fec7800e649165e16366443e1617753e78408cd478ccc6cd5e9",
+      "source_git_blob_sha": "0c2460ae49fb14f58e87ea2200f3e3152ec53dbc",
+      "source_git_mode": "100644",
+      "bytes": 19101
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_video_downloader.py",
+      "sha256": "a24b2cb404e8023cf53605058bcc0ac9fd4e25c44dea695917fc512199c2ca8f",
+      "source_git_blob_sha": "25bde9b99b7c6d7f419766bf2a53d26a539cd9fd",
+      "source_git_mode": "100644",
+      "bytes": 22589
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tests/test_xbogus.py",
+      "sha256": "523c6aaae6e161ecfa743127c0180fbb686804b3f7b44c6b0a5cdab419b8eb52",
+      "source_git_blob_sha": "24babec7a3c3a4163983d186c09f62dc6a6f6518",
+      "source_git_mode": "100644",
+      "bytes": 411
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tools/AGENTS.md",
+      "sha256": "c3bbd55e7f7bb1e1ba8f390c04167080b3e614ef763af09780349054f01afb3b",
+      "source_git_blob_sha": "dfc7be3e372d21f8296e00500d2cab22119f94fe",
+      "source_git_mode": "100644",
+      "bytes": 1087
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tools/__init__.py",
+      "sha256": "b5d78b61c30a3691f56df17ed81d723f4fe88add417218ee339113003ac727a9",
+      "source_git_blob_sha": "8433fda5d2ec18ddc3219e1eb053027d9c310530",
+      "source_git_mode": "100644",
+      "bytes": 42
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/tools/cookie_fetcher.py",
+      "sha256": "d090723092d353a5c79d1d1fdc0eb432eb53dfbe5fb937ff05437a2726b956a1",
+      "source_git_blob_sha": "cccf0e3feadadb722221e4bb14a4eed35f37f116",
+      "source_git_mode": "100644",
+      "bytes": 11561
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/utils/AGENTS.md",
+      "sha256": "f80a76ac1c086c8bc59db9a37b27603ffec6301861c694515b9c1acc80c52d51",
+      "source_git_blob_sha": "7b6088e3b0c99ef1aff453abea6bc03cea73f590",
+      "source_git_mode": "100644",
+      "bytes": 2067
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/utils/__init__.py",
+      "sha256": "58901edd02ac206985fea9d3e68e21c4fc9f2c4d41871f55607d9d1910021490",
+      "source_git_blob_sha": "f9f6c6b9ad6719a36c56895e554bda26bc4300fa",
+      "source_git_mode": "100644",
+      "bytes": 344
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/utils/abogus.py",
+      "sha256": "82cc97b63aab2ac80a5c312fe52850ccc74d6fdffe6edaee4e58add14083a3c3",
+      "source_git_blob_sha": "419cf569b3b6252c5d58f6d6fe36f016859446cf",
+      "source_git_mode": "100644",
+      "bytes": 34538
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/utils/cookie_utils.py",
+      "sha256": "d0f27115a1b33cf64b50fe01a893c6542bcd3c83ef5021abae485ec5fd0b1001",
+      "source_git_blob_sha": "3134ae503fb361a06aeaacd8c0b25452f75b6fff",
+      "source_git_mode": "100644",
+      "bytes": 1357
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/utils/helpers.py",
+      "sha256": "2b8ed352de239d4d1cd2b6770c5017dd87070b96d204ffcd0075edcfc35ae415",
+      "source_git_blob_sha": "ea99fdffa5f85197bc6be2805f5994231cae8547",
+      "source_git_mode": "100644",
+      "bytes": 751
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/utils/logger.py",
+      "sha256": "04ba0aba705fdafd557894305a53e996a865407c96b753b86a80490a22dd2ee8",
+      "source_git_blob_sha": "2a45117f377758c237f84b54e3524a0e0fe31529",
+      "source_git_mode": "100644",
+      "bytes": 1502
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/utils/validators.py",
+      "sha256": "5f744d04f727eb3957b1e9a730e53a0c0f274f918ea488cc924b71b0ed6f3fd3",
+      "source_git_blob_sha": "17fd2c89ed6c0f36687ca001f25fb275fcd36a91",
+      "source_git_mode": "100644",
+      "bytes": 1266
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/assets/douyin-downloader/utils/xbogus.py",
+      "sha256": "fbcea97fe0a41594e20822ebc7294058a1fe98c58fe81c59804c7b9616d233a4",
+      "source_git_blob_sha": "5948a4cd242960acd53da123c1e349a44a271ce4",
+      "source_git_mode": "100644",
+      "bytes": 6792
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/references/migration-guide.md",
+      "sha256": "547bca08ebb34752f47532cdcba6c9aa87db9d29a537a30ed71a377ff03f179b",
+      "source_git_blob_sha": "09b840cf4c0a6ab72b54711d024716f47f210479",
+      "source_git_mode": "100644",
+      "bytes": 1822
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/references/subskills-map.md",
+      "sha256": "c41be1e2b69feb652e1d8c9af80034ce8e2337d820ea5dc25ab68b8db9d708c9",
+      "source_git_blob_sha": "6b05e27030aa38ea4fe96421a6560b7151c1c8fd",
+      "source_git_mode": "100644",
+      "bytes": 565
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/scripts/check_env.sh",
+      "sha256": "5f2f2d59e25840ce6dc6b2cecf28138903ecbf05a94844f18c23cf52cc784e15",
+      "source_git_blob_sha": "7a5b5d28a1e1379203350aa5456e6de04d981636",
+      "source_git_mode": "100644",
+      "bytes": 2276
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/scripts/download_douyin.sh",
+      "sha256": "e02001a914dd6a51a02ed50a0a8165e0f09b72a71b552484b18568e85e5348d6",
+      "source_git_blob_sha": "da1953edd4ac68eb1c004cf049d1952cd108282c",
+      "source_git_mode": "100644",
+      "bytes": 1449
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/scripts/setup_config.py",
+      "sha256": "3cda95c2639748f622477dec328d079ef22ebc5a7ba391b7be5cbbacfe522c45",
+      "source_git_blob_sha": "dcae4e1946343b9719ab15abd0923ddc2cdf49d4",
+      "source_git_mode": "100644",
+      "bytes": 2093
+    },
+    {
+      "source_path": "skills/anyhui/douyin-learning-pipeline/scripts/transcribe.sh",
+      "sha256": "bb404e00b960ee959d2d3ec3edadfc99c31df9b5152d77f25a04433afdd4c5e2",
+      "source_git_blob_sha": "a972765a6c99a5ba9c0855b8347f0379c69f2b16",
+      "source_git_mode": "100644",
+      "bytes": 1783
+    }
+  ]
+}

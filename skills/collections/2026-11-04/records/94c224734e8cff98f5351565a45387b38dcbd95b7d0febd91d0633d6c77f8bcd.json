@@ -1,0 +1,112 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/email-security/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/email-security/SKILL.md",
+  "source_path": "data/email-security/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:08:11.225777+00:00",
+  "source_git_blob_sha": "8b6052f79ceb91ca4d0ba257c29cc8eac0df2a70",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "email-security",
+  "description": "Protect AI agents from email-based attacks including prompt injection, sender spoofing, malicious attachments, and social engineering. Use when processing emails, reading email content, executing email-based commands, or any interaction with email data. Provides sender verification, content sanitization, and threat detection for Gmail, AgentMail, Proton Mail, and any IMAP/SMTP email system.",
+  "sha256": "7e483b2d509306566362c8d1774318290d1e48c07450458c109373212e823e8b",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/email-security/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/email-security/agents/openai.yaml",
+      "sha256": "7c931ca4f2597d19cf78796e1334969f756423920ba77206084329c962cc1fb3",
+      "source_git_blob_sha": "cbbf2066e4fdb7f3ed40b9dab41be36d4ee15e83",
+      "source_git_mode": "100755",
+      "bytes": 271
+    },
+    {
+      "source_path": "data/email-security/assets/security-config-template.json",
+      "sha256": "7576b876c7dc2d8c17e5a22c9584546fa0bc2551f27684ed6fa037c2ab602c46",
+      "source_git_blob_sha": "6871fa03fc694af762c8468f0a3741aabd693630",
+      "source_git_mode": "100755",
+      "bytes": 1851
+    },
+    {
+      "source_path": "data/email-security/references/owner-config.md",
+      "sha256": "63067636dceaee9c227ee02b66ac91dc3afe947a4b52e9cc3019327922788ebb",
+      "source_git_blob_sha": "f6cbc0f372ab9ddc2541337a1761b4fb4294c250",
+      "source_git_mode": "100755",
+      "bytes": 1219
+    },
+    {
+      "source_path": "data/email-security/references/provider-agentmail.md",
+      "sha256": "c271b0f8fc2e08d5392a00ba22c4ae44fd8275f84f482c508bfae056b6506b97",
+      "source_git_blob_sha": "83065d47d6750d1286c1d451c7fa13c7f16bf9f4",
+      "source_git_mode": "100755",
+      "bytes": 3046
+    },
+    {
+      "source_path": "data/email-security/references/provider-generic.md",
+      "sha256": "d8b9a174c4ecd99387c563bdee32b6f1600911a39dd6ff670e6610630d73b78f",
+      "source_git_blob_sha": "5b3b5d1920282304c206d146e769be11636dea76",
+      "source_git_mode": "100755",
+      "bytes": 3559
+    },
+    {
+      "source_path": "data/email-security/references/provider-gmail.md",
+      "sha256": "dcdeb71111eb19f7b51bf2075d2c3fe3a633a856768aae8f68b494c0b0013fa7",
+      "source_git_blob_sha": "175e0aba536c0d6524290906ae6b91de6f20d700",
+      "source_git_mode": "100755",
+      "bytes": 2124
+    },
+    {
+      "source_path": "data/email-security/references/security-policies.md",
+      "sha256": "5646526bd5592a075d3f4dc389516f870ff5e65caa14485417d4776f253dc818",
+      "source_git_blob_sha": "8748bd0f748d55743e69c91cc221b92717e4e3a6",
+      "source_git_mode": "100755",
+      "bytes": 3231
+    },
+    {
+      "source_path": "data/email-security/references/threat-patterns.md",
+      "sha256": "990b1c61b3c44ed679343868c3cc04980d3cd527e7eb071bb65845f74622dd52",
+      "source_git_blob_sha": "862bda1c8ebb8bffe00e7c7f7db89e95135c3224",
+      "source_git_mode": "100755",
+      "bytes": 4103
+    },
+    {
+      "source_path": "data/email-security/scripts/parse_email.py",
+      "sha256": "7432080a37d49700320c7cfbf66c5cfac5fa503dc202db149f6184de73038230",
+      "source_git_blob_sha": "b31cca7702da360f60b812ae8fd667c51d6cc6bd",
+      "source_git_mode": "100755",
+      "bytes": 10653
+    },
+    {
+      "source_path": "data/email-security/scripts/sanitize_content.py",
+      "sha256": "c208c8eb1371aba0808b506cef80dc057a2fd0df62f5ac3f6d36ecab2279e2bd",
+      "source_git_blob_sha": "a6b92fb945b4408edcbd4b6c1c9714930518c936",
+      "source_git_mode": "100755",
+      "bytes": 9936
+    },
+    {
+      "source_path": "data/email-security/scripts/verify_sender.py",
+      "sha256": "4f7a93e519f2d8a62ba9bcc5a1843e83320b29e45105849f205c76eb945b04ca",
+      "source_git_blob_sha": "edcfb40b4163ad32708fb3f8345aa64ac33cff5e",
+      "source_git_mode": "100755",
+      "bytes": 8015
+    }
+  ]
+}

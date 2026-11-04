@@ -4,32 +4,88 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/pennylane/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pennylane/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:38:26.559907+00:00",
+  "retrieved_at": "2026-11-04T21:23:04.817840+00:00",
   "source_git_blob_sha": "ba96ae11f754c9d74173d0286859b263074e6093",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:38:26.559907+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "pennylane",
-  "description": "Hardware-agnostic quantum ML framework with automatic differentiation. Use when training quantum circuits via gradients, building hybrid",
+  "description": "Hardware-agnostic quantum ML framework with automatic differentiation. Use when training quantum circuits via gradients, building hybrid quantum-classical models, or needing device portability across IBM/Google/Rigetti/IonQ. Best for variational algorithms (VQE, QAOA), quantum neural networks, and integration with PyTorch/JAX/TensorFlow. For hardware-specific optimizations use qiskit (IBM) or cirq (Google); for open quantum systems use qutip.",
   "sha256": "f2c464670e2621a0e87f478cbd9d1e43c7930222fe0501a32a91c91bc680be56",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/pennylane/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pennylane/references/advanced_features.md",
+      "sha256": "88ff34b98199d58dbe2b5811413c6ea7af9615a6e3fb0de022263a5a909c2d32",
+      "source_git_blob_sha": "731ae978e0ed38c746834656bca447488948bff0",
+      "source_git_mode": "100755",
+      "bytes": 14984
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pennylane/references/devices_backends.md",
+      "sha256": "81b1ae1734807f2b92799038ebd972bcf5470b4efc1f5c01a87015e87f33932e",
+      "source_git_blob_sha": "2ff19634c0bb54be72057aa73560e7b5c567a034",
+      "source_git_mode": "100755",
+      "bytes": 13079
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pennylane/references/getting_started.md",
+      "sha256": "0d7c06f81452da864692346fe9ab14c943e7979f482c126b1facb2ef97d6477b",
+      "source_git_blob_sha": "f48771564283973b78f014965b0d66b02c79d882",
+      "source_git_mode": "100755",
+      "bytes": 5097
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pennylane/references/optimization.md",
+      "sha256": "1179badfb269563df6808d51f4de23e5dbb4a0389d09aa9c05346f7b7808d5cf",
+      "source_git_blob_sha": "939f94a54e7f7b476b0f3838afe9d53b055ab29b",
+      "source_git_mode": "100755",
+      "bytes": 16696
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pennylane/references/quantum_chemistry.md",
+      "sha256": "a7a3a227d08ab2556c10781ee5b63475643edc1dbc5a4f6e214823cad335f77a",
+      "source_git_blob_sha": "062e0d4968504157fb9b383b711b69db8cedbb47",
+      "source_git_mode": "100755",
+      "bytes": 14438
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pennylane/references/quantum_circuits.md",
+      "sha256": "53c42e4ef1cf7f70be212a65d235a3ac950b12c401f1f00e1fe83516567603ac",
+      "source_git_blob_sha": "ef84720b33c35d86dc8370af7a35f33c450836f3",
+      "source_git_mode": "100755",
+      "bytes": 9395
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/pennylane/references/quantum_ml.md",
+      "sha256": "6a1991202319a536655d69feacd0260b2c7dc2fd47fedac79dfc7f6c0b68440d",
+      "source_git_blob_sha": "0a5bac443f8ccf0008ea1729e21dbe079a789ec2",
+      "source_git_mode": "100755",
+      "bytes": 14532
+    }
+  ]
 }

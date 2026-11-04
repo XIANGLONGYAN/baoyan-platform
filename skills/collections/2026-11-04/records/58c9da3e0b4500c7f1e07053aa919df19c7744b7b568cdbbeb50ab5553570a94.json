@@ -4,24 +4,26 @@
   "source_url": "https://github.com/volcengine/ai-app-lab/blob/88c983d70a098110fc839f8cd05e29fa7715e6ce/demohouse/chemistry-research-skills/skills/chemistry-research-router/SKILL.md",
   "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/SKILL.md",
   "source_commit": "88c983d70a098110fc839f8cd05e29fa7715e6ce",
-  "retrieved_at": "2026-11-04T16:46:48.740440+00:00",
+  "retrieved_at": "2026-11-04T21:39:54.461213+00:00",
   "source_git_blob_sha": "054007fc292b1593c7a73fc8521c5294b56d7ad5",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 2454,
   "discovery_origins": [
     "skillsmp:initial:application_writing:个人陈述",
-    "skillsmp:initial:profile:个人知识库"
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:pagination-followup:决策分析:page2"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/bundle_spec.py",
-      "reason": "source_curl_exit_28"
+      "retrieved_at": "2026-11-04T16:46:48.740440+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "chemistry-research-router",
   "description": "理解化学科研自然语言需求，生成带来源绑定的 ResearchIntent，并通过本地确定性校验路由到七个化学 Skill、受控 Skill 链或 Workflow A/B。用于复杂、多步、模糊、需要自动编排，或可能联网、产生费用和发送数据的化学身份、结构、特征、分子库、反应和已有路线任务；毒性预测、路线生成、实验安全和放大审批不支持。",
   "sha256": "aba0fa2f9a02f8386d6690fc4a95494614476732cd04a607d3a6507b75274b65",
@@ -35,6 +37,7 @@
   "license": "Apache-2.0",
   "source_license_path": "demohouse/chemistry-research-skills/LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/volcengine/ai-app-lab/88c983d70a09/demohouse/chemistry-research-skills/skills/chemistry-research-router/SKILL.md",
   "resource_files": [
     {
@@ -141,6 +144,13 @@
       "source_git_blob_sha": "40751a3a9f4874efda0e886b019c29e22c8b8626",
       "source_git_mode": "100644",
       "bytes": 13256
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/bundle_spec.py",
+      "sha256": "33dd78966e189ef814ce08c84a6922b004fc562a19ffea7ee181acb57439c4c9",
+      "source_git_blob_sha": "472bad77a1ef33480131673f7eb42f36b14810eb",
+      "source_git_mode": "100644",
+      "bytes": 1406
     },
     {
       "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/certification_contract.py",
@@ -387,8 +397,5 @@
       "source_git_mode": "100644",
       "bytes": 4195
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

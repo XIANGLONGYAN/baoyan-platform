@@ -1,0 +1,43 @@
+{
+  "id": "maziyarpanahi/openmed@29ffa70050cc7729a0051be419a1b090699a5ed1:skills/extracting-sdoh/SKILL.md",
+  "repository": "maziyarpanahi/openmed",
+  "source_url": "https://github.com/maziyarpanahi/openmed/blob/29ffa70050cc7729a0051be419a1b090699a5ed1/skills/extracting-sdoh/SKILL.md",
+  "source_path": "skills/extracting-sdoh/SKILL.md",
+  "source_commit": "29ffa70050cc7729a0051be419a1b090699a5ed1",
+  "retrieved_at": "2026-11-04T20:12:57.231442+00:00",
+  "source_git_blob_sha": "e63ddf2dc08ebc706d444723f8665b8ac21e243d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 5777,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:study plan:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "extracting-sdoh",
+  "description": "Extracts social determinants of health (SDOH) — housing instability, food insecurity, unemployment, transportation barriers, social isolation, financial strain — from clinical narrative and maps the spans to ICD-10-CM Z-codes (Z55–Z65). Use after running OpenMed NER when the user wants SDOH surfacing, Z-code suggestion, health-equity analytics, or to recover SDOH that is documented in free text but not coded. Pairs with OpenMed analyze_text output. Standards: ICD-10-CM Z55–Z65, Gravity Project value sets, n2c2 2022 SDOH track. Trigger keywords: SDOH, social determinants, Z-codes, housing, food insecurity, health equity, Gravity Project.",
+  "sha256": "b081dd4ac82e48520d356480eb796e0e036391608f9d541547c3060c16ecc1d9",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/maziyarpanahi/openmed/29ffa70050cc/skills/extracting-sdoh/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/extracting-sdoh/references/sdoh_zcode_map.md",
+      "sha256": "6606c6025b45b6d56c6968fb06cff977a9742aea81daebc716534f766322da7b",
+      "source_git_blob_sha": "593cdeb4a19b07edf86287aaf940a52697a70b03",
+      "source_git_mode": "100644",
+      "bytes": 4083
+    }
+  ]
+}

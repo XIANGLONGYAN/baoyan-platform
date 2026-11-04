@@ -4,13 +4,17 @@
   "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/skills_for_claude_web/write-mrd/SKILL.md",
   "source_path": "skills/skills_for_claude_web/write-mrd/SKILL.md",
   "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
-  "retrieved_at": "2026-11-04T16:39:10.303645+00:00",
+  "retrieved_at": "2026-11-04T20:00:53.388067+00:00",
   "source_git_blob_sha": "0fbb0364238827aeefe72f190aa349b8cfb6678e",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 8604,
   "discovery_origins": [
-    "scope-expansion:existing-frontmatter"
+    "scope-expansion:existing-frontmatter",
+    "skillsmp:pagination-followup:academic cv:page2",
+    "skillsmp:pagination-followup:advisor selection:page2",
+    "skillsmp:pagination-followup:english speaking:page2",
+    "skillsmp:pagination-followup:决策分析:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -20,7 +24,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:39:10.303645+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "write-mrd",
   "description": "输入一个产品 idea（一句话或详细描述均可），自动生成图文并茂、结构完整的 MRD（市场需求文档），以 Markdown 格式保存到当前项目 markdown/ 目录，同时输出配套 SVG 图表文件。触发条件：用户提到\"写 MRD\"、\"帮我写市场需求文档\"、\"生成 MRD\"、\"写产品市场需求\"、\"我有个产品想法\"、\"帮我把这个 idea 写成 MRD\"、\"市场需求文档模板\"、\"产品立项文档\"、\"帮我写需求文档\"。即使用户只给出一句简短的产品描述如\"我想做一个 XX 产品\"，也应立即使用本 skill 生成 MRD。本 skill 面向产品经理、创业者、产品负责人，输出可直接用于团队评审和立项决策的专业文档。",
   "sha256": "5d846b59948a2d8f04553bf3df7e04e2dda12872347908b7d976b53803b5b35b",
@@ -36,8 +46,5 @@
   "declared_skill_license": "",
   "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/skills_for_claude_web/write-mrd/SKILL.md",
-  "resource_files": [],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "resource_files": []
 }

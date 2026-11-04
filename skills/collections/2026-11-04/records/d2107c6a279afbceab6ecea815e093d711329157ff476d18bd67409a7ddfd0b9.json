@@ -4,21 +4,28 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/customer-email-draft-threads/SKILL.md",
   "source_path": ".agent-skills/customer-email-draft-threads/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:30:35.039600+00:00",
+  "retrieved_at": "2026-11-04T21:22:49.533929+00:00",
   "source_git_blob_sha": "805ba7fc27b2158b4e3f3c42986a2ec2d0013c9c",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:35.039600+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "customer-email-draft-threads",
-  "description": "Gmail customer support triage with mandatory full-thread read-back before every reply or follow-up, a draft-only default",
+  "description": "Gmail customer support triage with mandatory full-thread read-back before every reply or follow-up, a draft-only default, per-draft Codex project threads, approval-gated final closure replies with eligible optional Trustpilot review invitations, and approval-gated operations for verified DreamCut Discord invite requests. Use when the user asks to run the customer email automation, check unread/recent support emails, review a customer follow-up, prepare or send Gmail replies, close a positively confirmed resolved case, continue a support handoff, create agent/project threads for drafted follow-up, or fulfill DreamCut Discord access requests.",
   "sha256": "3c8a2016ad930709c077efddba5a95000ea73511486bf867cf8594fbc8ce21f3",
   "candidate_categories": [
     "outreach"
@@ -29,9 +36,38 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/customer-email-draft-threads/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/customer-email-draft-threads/SKILL.toon",
+      "sha256": "0d1eb334b179115ea95cbd7df97dbf5b2003add22e4bee5c7cce1c3870404a2c",
+      "source_git_blob_sha": "ebe0e67d50d164b2a7e4817eaa2ad7668e9b6564",
+      "source_git_mode": "100644",
+      "bytes": 1448
+    },
+    {
+      "source_path": ".agent-skills/customer-email-draft-threads/agents/openai.yaml",
+      "sha256": "390a06a98db629d979d214e5ef85ccbbb02bf7dd3a0759d128132a5d35b62fcc",
+      "source_git_blob_sha": "096769dbf02657288c5f4d2dbbe064428fc608d3",
+      "source_git_mode": "100644",
+      "bytes": 302
+    },
+    {
+      "source_path": ".agent-skills/customer-email-draft-threads/references/runbook.md",
+      "sha256": "89b549af52adf7b27afd2295f1c400ab0802cfc1fc77c6f0a804076611fcd2f7",
+      "source_git_blob_sha": "004c7a0bb40030c9503975ce33906b0790d502cc",
+      "source_git_mode": "100644",
+      "bytes": 21057
+    },
+    {
+      "source_path": ".agent-skills/customer-email-draft-threads/scripts/test-trustpilot-review-request-policy.mjs",
+      "sha256": "4904bc5ed5ab3eec11803a09b23bbf08eff104c36d1eb5806f3b4de5350134fb",
+      "source_git_blob_sha": "e58bc7270c099154d19d121af34708ab74d68aaa",
+      "source_git_mode": "100644",
+      "bytes": 10416
+    }
+  ]
 }

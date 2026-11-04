@@ -1,0 +1,681 @@
+{
+  "id": "deyi2026/llm-first-loop@0cb12757819540cf1a06e71b2df7311e64cc996f:skills/paper-search-pro/SKILL.md",
+  "repository": "deyi2026/llm-first-loop",
+  "source_url": "https://github.com/deyi2026/llm-first-loop/blob/0cb12757819540cf1a06e71b2df7311e64cc996f/skills/paper-search-pro/SKILL.md",
+  "source_path": "skills/paper-search-pro/SKILL.md",
+  "source_commit": "0cb12757819540cf1a06e71b2df7311e64cc996f",
+  "retrieved_at": "2026-11-04T20:26:38.747745+00:00",
+  "source_git_blob_sha": "b20f92b07e32de74ea06337f4ffb7a31e46d5e4b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code-size-partition:文献综述 filename:SKILL.md size:49152..98303:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-search-pro",
+  "description": "多源学术文献检索编排——找文献/文献综述/系统性综述准备/scope 研究主题/按期刊分区筛选/导出专业检索式时使用。聚合 OpenAlex、Semantic Scholar、CrossRef、PubMed、arXiv、OpenReview 与中文原生源（NSSD 国家哲社文献中心、中华医学期刊 yiigle），四档深度（Quick 5min→Audit 3hr），无需 API key；agent 模式一条命令出结构化 JSON（PYTHONPATH 指向本目录后 python3 -m scripts.agent_search），人类模式出 HTML/BibTeX/RIS/CSV + PRISMA-S 检索日志。触发词：find papers、literature search、scoping/systematic review、找文献、找论文、论文搜索、学术检索、文献检索、文献综述、中文文献、中文核心、CSSCI、C刊、按分区筛、影响因子、中科院分区、写检索式、知网/WOS/Scopus 检索式。不用于：概念解释（\"X 是什么\"）、单篇精读或 PDF 下载、用户已有文献集要写综述。",
+  "sha256": "300d7b5b76023cd4cc7326c8b5e53aff4c9071dafb0ce59986478f335a92b260",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/paper-search-pro/LICENSE.txt",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/deyi2026/llm-first-loop/0cb127578195/skills/paper-search-pro/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paper-search-pro/LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source_git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "source_git_mode": "100644",
+      "bytes": 11358
+    },
+    {
+      "source_path": "skills/paper-search-pro/NOTICE.md",
+      "sha256": "61cc12d75eb53d95ee4347be96a0409adef17751d971c3fe8a5f3bed296f9296",
+      "source_git_blob_sha": "a992f1ea015938ef485818ba19fb8c887b3ba37d",
+      "source_git_mode": "100644",
+      "bytes": 2335
+    },
+    {
+      "source_path": "skills/paper-search-pro/assets/default_config.yaml",
+      "sha256": "2408f1b0a6e82db46f0a0f7c813f92b6d5a0fe3df84292d3a4f4c000e00a4a33",
+      "source_git_blob_sha": "73b678de6fe7084b2d3466c8212e624dfd600152",
+      "source_git_mode": "100644",
+      "bytes": 7289
+    },
+    {
+      "source_path": "skills/paper-search-pro/assets/md_template.md.jinja",
+      "sha256": "66aa72b322a8998309a7e6bf6f424a674fb904b6c5a4d496f2c2bcd16d57b8f2",
+      "source_git_blob_sha": "f5613cb1f36bf7bb138d5a92757d4afd9bdf1f92",
+      "source_git_mode": "100644",
+      "bytes": 5858
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/agent_mode.md",
+      "sha256": "542797dd9ce3492e620c8cf395a7e8d11055e9d4f858c18132f662d6cf644ed8",
+      "source_git_blob_sha": "98c8f8b824804d7efc8f31f4347533f8fa833df8",
+      "source_git_mode": "100644",
+      "bytes": 49115
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/arxiv_helper_cheatsheet.md",
+      "sha256": "466f3e284575669883a4ede176377ba5339aaefe0a7f32cca8be342f84ccf653",
+      "source_git_blob_sha": "a8bed6f4547daa32a234ac6bc7ba246bbbd70f37",
+      "source_git_mode": "100644",
+      "bytes": 7302
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/citation_chasing.md",
+      "sha256": "c9b98d91e0dcb5f1db76a33cdffd427752313cfa39875d7141ee3e7ec3cfc9cd",
+      "source_git_blob_sha": "0ee3498f6107812719864629d97dd2751ad11bd0",
+      "source_git_mode": "100644",
+      "bytes": 5239
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/classifier_subagent_prompt.md",
+      "sha256": "68d03e2190307b6290a78acbc8c13aeaa1448443b9b0842310aa51ddc537fab0",
+      "source_git_blob_sha": "0a4a22ec02c94548ccc9a8f48affb882b3bce774",
+      "source_git_mode": "100644",
+      "bytes": 5159
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/crossref_helper_cheatsheet.md",
+      "sha256": "ce640a40dfd2012f12cb53ea1c2e640a3d25949795698e90d8800e7b57a62899",
+      "source_git_blob_sha": "f1d3195cf20be322bfe2b0c28dc8d54ae84037ca",
+      "source_git_mode": "100644",
+      "bytes": 6680
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/error_handling.md",
+      "sha256": "78771f4fcaa302ec35911c351b9bf0b709acd60d38c2be4047b6d36c6673ca7b",
+      "source_git_blob_sha": "4b528abc61ba4d780276a679006c21f476680a67",
+      "source_git_mode": "100644",
+      "bytes": 9391
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/journal_metrics.md",
+      "sha256": "f71596b0d93c3ba0d4c288e63846387dae7500995f3f361f1aa7c11cca12cd81",
+      "source_git_blob_sha": "65e3f466e7341042988cd815b98399f55f12fc66",
+      "source_git_mode": "100644",
+      "bytes": 14022
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/openalex_helper_cheatsheet.md",
+      "sha256": "538493ee93dce1845cbcc13b7b112d406927fea211606ad0b37e27a38171a0ce",
+      "source_git_blob_sha": "32c31234fd8895d3a8d79825da7fff4a513ea3dd",
+      "source_git_mode": "100644",
+      "bytes": 9128
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/openreview_helper_cheatsheet.md",
+      "sha256": "93ddc882fb9ca04a72f5d573ceac4fa8ff5598af68724bb5615e87b7fc248c28",
+      "source_git_blob_sha": "8ebd289cc63361386b73b9a7e7ca2f3379b43c33",
+      "source_git_mode": "100644",
+      "bytes": 7576
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/output_files.md",
+      "sha256": "b4c21c7980032bf5672dffb65adb76e31b102005e7e2cae26cba5b0d85466a6b",
+      "source_git_blob_sha": "11d2aedc86d9548158474da4ffb9024e0530381d",
+      "source_git_mode": "100644",
+      "bytes": 8371
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/prisma_s_checklist.md",
+      "sha256": "e3886b0ea64f285d873e59c856457a36c8c04778ad4a28459fa8439e326fd21f",
+      "source_git_blob_sha": "97aba6776b8938136331c678761528219936bcd3",
+      "source_git_mode": "100644",
+      "bytes": 8422
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/pubmed_helper_cheatsheet.md",
+      "sha256": "087f478fe1e62f76927234ec2a3f283f59ce96992d1f5ce0dc5dde38ec788bc0",
+      "source_git_blob_sha": "4ca6b01050ef6aee31c8e8476b6474098ee42a00",
+      "source_git_mode": "100644",
+      "bytes": 7098
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/query_planner.md",
+      "sha256": "ec657e4f48ec7591e2f331de0423a2366821f14394b82774ded736d77e6675ca",
+      "source_git_blob_sha": "c5a957065997ff71ca67d56f0adb399885fe4a8a",
+      "source_git_mode": "100644",
+      "bytes": 14264
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/rcs_rubric.md",
+      "sha256": "801b71e1d760fe809aaedb957e7e4e32dd930c22cbce6605c5396246131758f2",
+      "source_git_blob_sha": "eef980e5bb786ebf2d3563c3db8343248d355661",
+      "source_git_mode": "100644",
+      "bytes": 6936
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/report_title.md",
+      "sha256": "2e85257d9bb6bcf903b5fe75c4ed75632d662231ab5ac048a5416f638dc9d9e2",
+      "source_git_blob_sha": "03b5cab9387a43f0faaf60b5d4ecff2316e2ffaa",
+      "source_git_mode": "100644",
+      "bytes": 8613
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/runtime_bootstrap.md",
+      "sha256": "cfce98b7a7593f66644164c15e030a71e42a2a93c4bfaac5c7076bd98d38be86",
+      "source_git_blob_sha": "52c839904326fb4275873a11c5f37e9b4d9a59c4",
+      "source_git_mode": "100644",
+      "bytes": 4918
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/chinese_methodology.md",
+      "sha256": "cf32ad67ca4d83fb618dec8ac81328bae4043ec1c890996e31f9a7cb3c062865",
+      "source_git_blob_sha": "597f55deb3544a96e58d573d941133ee48f4fb93",
+      "source_git_mode": "100644",
+      "bytes": 17322
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/filters_library.md",
+      "sha256": "22e1db69e60d55069afca45d4e0a617ace78edfadfd70150473926fbc96d5bcc",
+      "source_git_blob_sha": "19e1808972f0c7506328e8840df9caa1d18807cd",
+      "source_git_mode": "100644",
+      "bytes": 7341
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/methodology.md",
+      "sha256": "1ddfcb4109bb841fb974add94e401715f289b9333c10e997e28360ecaf2a1a92",
+      "source_git_blob_sha": "3ef8b927be8d945a0759025ac6947c940676dcba",
+      "source_git_mode": "100644",
+      "bytes": 23938
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/press_checklist.md",
+      "sha256": "ea95c7162392a4f66d2222107c66fa614953df0025aeaca8cfbee75c51121d54",
+      "source_git_blob_sha": "24c6017d9b71c839ef10b7995be18c482a1e5526",
+      "source_git_mode": "100644",
+      "bytes": 6879
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/proximity_table.json",
+      "sha256": "797103c182a874671f62d2fa8c6b20848a9fc21ab84475184e4732129ba5d31b",
+      "source_git_blob_sha": "3a4f2328df734d7d12de19cc2b6962843a634978",
+      "source_git_mode": "100644",
+      "bytes": 7146
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/acm_dl.md",
+      "sha256": "9352c372482ca43d57f07ad1214219af6b33215c82dd3376afc1467479eeea56",
+      "source_git_blob_sha": "d3311e7362e8c1ca1b3df9e18ca3f25176b65ccd",
+      "source_git_mode": "100644",
+      "bytes": 5542
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/cab_cabi.md",
+      "sha256": "b053d71a7ada694dfdf550449b9b0d0dcecd5549d90b3a83d66743c4c62377ff",
+      "source_git_blob_sha": "3b444335bb579187697b6c5014da9763a938687c",
+      "source_git_mode": "100644",
+      "bytes": 11419
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/cinahl_ebsco.md",
+      "sha256": "d1bbab24715af0a2f0bb7941edcf20c4a8136100f39bca4856f3d6a93ab9bea4",
+      "source_git_blob_sha": "48392cef1ca941a9904351237a0656a59ed4f20a",
+      "source_git_mode": "100644",
+      "bytes": 9007
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/clinicaltrials_gov.md",
+      "sha256": "e2c1354444113a1984072ad7b9f5833a6f5482f995101977216d6814d5ce32fa",
+      "source_git_blob_sha": "860fe83c6d4996d1cf12ff448b78a7984a4eba46",
+      "source_git_mode": "100644",
+      "bytes": 12296
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/cnki.md",
+      "sha256": "ed39bd7e8b1154fc4431a87ca3d0e40223d0352720de61c7e4478a4a5306f6fb",
+      "source_git_blob_sha": "137c18366a96df90e0da538acb514d96cb4b03d5",
+      "source_git_mode": "100644",
+      "bytes": 11987
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/cochrane_central.md",
+      "sha256": "3ec621f0d64d1fac56d06c8ea19dbc3cf6914de5d7254c085a4d626f6f252132",
+      "source_git_blob_sha": "c4126ba50debf1f69be44cc90a4477efeb38ce9c",
+      "source_git_mode": "100644",
+      "bytes": 7802
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/econlit_ebsco.md",
+      "sha256": "c520fedfb77529acc352fc2c96da6a37f14a4c3c230250e3799fde33d4044a89",
+      "source_git_blob_sha": "5f9fe07d1b8fcf251f36a1fe22ffa340eb550ba3",
+      "source_git_mode": "100644",
+      "bytes": 10037
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/embase_com.md",
+      "sha256": "d67c3450a55f441dd9dec9ab8179f818d319eedc2765420cb03379594e5fd80f",
+      "source_git_blob_sha": "e3593819e4437bbf7420c7504fd36a5dc3f21e10",
+      "source_git_mode": "100644",
+      "bytes": 6475
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/embase_ovid.md",
+      "sha256": "9e5954380402b4fb60801eaaf70870386cfea8a0543be1750ea4f50343088414",
+      "source_git_blob_sha": "78cfd18f6aeb16203280c402291a167fb48c2970",
+      "source_git_mode": "100644",
+      "bytes": 7444
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/eric.md",
+      "sha256": "598bf8f6e496314439f67af78b22f291d0336b08f015a26a2c9b722377666b8e",
+      "source_git_blob_sha": "099155f0434db13087b5782803e1d7d565c5f2ca",
+      "source_git_mode": "100644",
+      "bytes": 6252
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/ieee_xplore.md",
+      "sha256": "82b518831eb48c060a3d2083321c5001be532cbb10821321a41deb28e3761dfd",
+      "source_git_blob_sha": "b2f19b35d0749f6ce2c18b37b0d25ddee422fc63",
+      "source_git_mode": "100644",
+      "bytes": 6120
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/psycinfo_ebsco.md",
+      "sha256": "7dc48db9c25ee36dc907248238689e733cd00e3d742feca2bbcf110f0fa6c32a",
+      "source_git_blob_sha": "89ee22b2e0781e197893826d56b36bae634a053f",
+      "source_git_mode": "100644",
+      "bytes": 6640
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/psycinfo_ovid.md",
+      "sha256": "68b5907aca8fed0af2491f7f154cae5f7572d7cda4621fbdc51375701bef6c5c",
+      "source_git_blob_sha": "084466e27cccba07bc9417d1c2ad9ef32497222e",
+      "source_git_mode": "100644",
+      "bytes": 5816
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/pubmed.md",
+      "sha256": "d9bcc6c98bf0b11ce3d96ed8f2255501034ad65feed4c400c34d887dd6f06fdb",
+      "source_git_blob_sha": "e3d1a143abbd1b42461d6643c24892efca94323e",
+      "source_git_mode": "100644",
+      "bytes": 6073
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/scifinder.md",
+      "sha256": "54383af87bac628c5e8d9d48d6cf348389fd3da4cd0a9764b258a43cc55ecbd2",
+      "source_git_blob_sha": "0d59ccf2017c7feaecb20ff14ee36c8b7b010ddc",
+      "source_git_mode": "100644",
+      "bytes": 7719
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/scopus.md",
+      "sha256": "3bba4fa09c209e4a339565058b8f8eac0aa8a30286e5294e20ac0410be6dc5dd",
+      "source_git_blob_sha": "61a9f51edfbe9e63a48974a78d2e1676aa66d03b",
+      "source_git_mode": "100644",
+      "bytes": 6589
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/sinomed.md",
+      "sha256": "25f9ffe8447285317275cded43c9a1ad1c6804dad7b5b4ae4f1340b50f73d546",
+      "source_git_blob_sha": "53d48b53e22089a7f621db06b7493068c4d42ed8",
+      "source_git_mode": "100644",
+      "bytes": 12128
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/wanfang.md",
+      "sha256": "3938c5954c02e62c439d43b15c12471d07d2ce7067cb529cf5257e4ed1bde52a",
+      "source_git_blob_sha": "a7130b524d1cfe10619539e43b4a05a415c07e57",
+      "source_git_mode": "100644",
+      "bytes": 6312
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/search_export/syntax_cards/wos.md",
+      "sha256": "67a080fdca1f0f55d44d2fdb675ece14dd6874759d0277091c3f69fb29089126",
+      "source_git_blob_sha": "007193fc68394af59d16437a35f5abc51535758b",
+      "source_git_mode": "100644",
+      "bytes": 6630
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/setup.md",
+      "sha256": "da9e5af7b6dea249131174837aabb42540481dcbd49b2083b78d1759c668195c",
+      "source_git_blob_sha": "665e60ff85cdd4a786ea6d5bbfbc8ecc14f5dfd7",
+      "source_git_mode": "100644",
+      "bytes": 11568
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/source_routing.md",
+      "sha256": "0821f813921c08ebc09a110046ae2c0c5412d20bed871e92ced6970e7939cd24",
+      "source_git_blob_sha": "bfd80a34f1e58bc53a501c72dc61ee942070fef1",
+      "source_git_mode": "100644",
+      "bytes": 28961
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/ss_helper_cheatsheet.md",
+      "sha256": "45195a24b408285d93948b369f4f310484684ab2e463f969fa7ad98a3e6bdb58",
+      "source_git_blob_sha": "661d49b364e2b907f0f2fbf2c1e60e97ddc0e11d",
+      "source_git_mode": "100644",
+      "bytes": 8360
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/stop_decision.md",
+      "sha256": "5a801c7fdd2ea9b030488c7e1c3b2936c957fa2122b64e3f19cb12cdb69998c3",
+      "source_git_blob_sha": "087b6fd11b555cdb332fb6c5d98f9abbcf24b20d",
+      "source_git_mode": "100644",
+      "bytes": 6871
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/summary_writer.md",
+      "sha256": "2b85b7673e032e515d255792b8205326b3386935903f46674ea7c7f609b723f1",
+      "source_git_blob_sha": "f2415d75e16ccbb69983e51ae36a2ce7c084837c",
+      "source_git_mode": "100644",
+      "bytes": 5668
+    },
+    {
+      "source_path": "skills/paper-search-pro/references/tier_decision.md",
+      "sha256": "674e6d81a62abdb9618bb387684d98e89fbeb3dc37f3b7375ec9b09a4bc501b1",
+      "source_git_blob_sha": "19e5c77c097dd969877e3faf65bf9a37e98e044f",
+      "source_git_mode": "100644",
+      "bytes": 5286
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/__init__.py",
+      "sha256": "bb414381505b7bfc40099e6b8c3257050c9c0a487ba137a6ca1488eb27d281a9",
+      "source_git_blob_sha": "dc400db92848e95eb116b958598f175125db48af",
+      "source_git_mode": "100644",
+      "bytes": 39
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/agent_search.py",
+      "sha256": "cadf8eaece62ed6949e478a6522fef8aa9c8fbd3c71199e14f1ddb64c66f5813",
+      "source_git_blob_sha": "f135cc22a2b27ceb3164d89280dd7d639c0509d0",
+      "source_git_mode": "100644",
+      "bytes": 121643
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/arxiv_helper.py",
+      "sha256": "f115acc2924343bf24e60e74510e8f8dfc515298990d2dbfe55d61e5f236c7e4",
+      "source_git_blob_sha": "5a56a078169aae324a741ddd4fb8078bfbe40dfb",
+      "source_git_mode": "100644",
+      "bytes": 16590
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/config.py",
+      "sha256": "1bf5ebeace785ab88a278767d9306fd39ba2e7aee26378472a73fc319ee0b4c4",
+      "source_git_blob_sha": "b0692ddd0953d020b2abef04635bbaf204ae5c20",
+      "source_git_mode": "100644",
+      "bytes": 3119
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/crossref_helper.py",
+      "sha256": "5a3a2c6184ed98733dbb93fbf9cb10fa6e907b86ace9cc13bc8488c0f8d581c4",
+      "source_git_blob_sha": "6b79cfe2e131103b4387c00f361c25bde8936e66",
+      "source_git_mode": "100644",
+      "bytes": 22506
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/data_materialization.py",
+      "sha256": "740023ab923210b3cd7db2dc55bd62fadfc3d12ec99365d9e7ce8f0bfd723b5a",
+      "source_git_blob_sha": "b2973d8f8632d5759119f0790be86cb510f81d09",
+      "source_git_mode": "100644",
+      "bytes": 36875
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/detect_language.py",
+      "sha256": "53ee0a259dc7ac69c04009b56a8a939d25881d994284c7974171005e9da5a7cf",
+      "source_git_blob_sha": "f558055604c1838a7c87497c9586c28b7cf10793",
+      "source_git_mode": "100644",
+      "bytes": 2588
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/discovery_curve.py",
+      "sha256": "418d4233903a4d35cc885c3457902be6f97809acacc9856f7525695aae0bbcfb",
+      "source_git_blob_sha": "1bd8d823d3e93b5a749bb738879612153860f42e",
+      "source_git_mode": "100644",
+      "bytes": 21211
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/federated_kg_resolver.py",
+      "sha256": "7e6479bc0228ed3f50e09d1736bb15ede45b2f3ee62d4838f0dea25de5c490c2",
+      "source_git_blob_sha": "67e92a3b03845159287ef7897bb0ebf11c2e371c",
+      "source_git_mode": "100644",
+      "bytes": 30009
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/generate_exports.py",
+      "sha256": "55064acab51eb26f7491afb9969fb3c020d8c344a43e7a5515e97ff640b46004",
+      "source_git_blob_sha": "17c211b5337cdf3a79783b3178410d13bb3c7c25",
+      "source_git_mode": "100644",
+      "bytes": 13876
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/html_renderer_webartifacts.py",
+      "sha256": "fe338cd5ef6032c26e8156011d55e0447b131d2d12559238ed7fb5a921bffdab",
+      "source_git_blob_sha": "95b0b3a0dd47a2b0163f77f6329bb9e59869ccc6",
+      "source_git_mode": "100644",
+      "bytes": 18311
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/journal_rank.py",
+      "sha256": "7a06310cf2286b1b2c6eec840392437fb2906fc3d8ef65bb1573cee22440145d",
+      "source_git_blob_sha": "62b9207fa822f5977c590f900ab3e9a5bf5df04d",
+      "source_git_mode": "100644",
+      "bytes": 37914
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/md_report.py",
+      "sha256": "f6a351e1fc0c63356fb1ce8439830e552b625a1c27c9bda283660872a0f33ac2",
+      "source_git_blob_sha": "ba5800cd5ec4b16253479ea4a99d6240185af692",
+      "source_git_mode": "100644",
+      "bytes": 14310
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/nssd_helper.py",
+      "sha256": "3400851f231d1a1f5d3efba68b5f9f4825f836e7a5be5691feeb0974679c7bfa",
+      "source_git_blob_sha": "e56da53f5e1679d3b70eb912fc3b16f247832c2e",
+      "source_git_mode": "100644",
+      "bytes": 26625
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/openalex_guard.py",
+      "sha256": "8aa3ad86adeb3f4ca49ee6fa4c4278bf1c8abf25eb9e41c1bb12517c368af4d0",
+      "source_git_blob_sha": "f2d18c99ef4c9034a5349c2a7ed93ae764b04356",
+      "source_git_mode": "100644",
+      "bytes": 7304
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/openalex_helper.py",
+      "sha256": "64c54da98472570518cce3f12ce9ba0953efb4ddd3545b5eae7bae8277dc9c09",
+      "source_git_blob_sha": "104e6ba1583d82872114d827f78be2c87c81cd32",
+      "source_git_mode": "100644",
+      "bytes": 60910
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/openreview_helper.py",
+      "sha256": "e2f2a007a1c4220207ed88e020f8b8e2f289404f76867486d08f5f33822fb518",
+      "source_git_blob_sha": "5b9426094049d5c9bd23924888edbe95aa5f24a4",
+      "source_git_mode": "100644",
+      "bytes": 22243
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/prisma_s_logger.py",
+      "sha256": "13a07a7a0b8e13ef40c5f300e600c9d240c775fa0013bd4949ae0bac5e2af57e",
+      "source_git_blob_sha": "4a8702383167baffe9b4ff2563874e94a4873d8d",
+      "source_git_mode": "100644",
+      "bytes": 26249
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/pubmed_helper.py",
+      "sha256": "db7a3264eb5898904a82cd4fb47ed54eaf51197f7bc22e580517ee553d26a9eb",
+      "source_git_blob_sha": "a145c7454f6ea08a51ec5f0e4c8a0a97fc4b1d87",
+      "source_git_mode": "100644",
+      "bytes": 15208
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/quota_guard.py",
+      "sha256": "e04f29643462165bed547ebe6e1f34d01dc928562be472fbfa8c271d0dee26da",
+      "source_git_blob_sha": "df98f45c48a6117f6a0715db9a7c2f0bed5778e4",
+      "source_git_mode": "100644",
+      "bytes": 11411
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/rank_filter.py",
+      "sha256": "8765e6ff6016243df288464b87b61ff966756c585207bec29ee001e50e563ec2",
+      "source_git_blob_sha": "8333a5a9626b0b7669828d3746ba3e5a3595be4b",
+      "source_git_mode": "100644",
+      "bytes": 19641
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/rank_intent.py",
+      "sha256": "d504031424013555abec34ddd6d0d88cb0719c71cf0a8b6d56dd40a8c6087a98",
+      "source_git_blob_sha": "d3b0c28c8a023b81c09ad33222b15c03e23c45b4",
+      "source_git_mode": "100644",
+      "bytes": 26997
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/rcs_parser.py",
+      "sha256": "165920bcc7d1db2ca366a2603be2059f6ea88ff426eaaa13aee931f8cc6a28fe",
+      "source_git_blob_sha": "42e781095d68d7a97da6c777f6e28f2da069d186",
+      "source_git_mode": "100644",
+      "bytes": 13665
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/report_identity.py",
+      "sha256": "083f6ebc4faba88bd5e453ce14d1c7b9d2786caa118897ce480714bfdce14c8a",
+      "source_git_blob_sha": "d8c8a6625a4e3cf2df0d7a52c5b3f47db8a785c6",
+      "source_git_mode": "100644",
+      "bytes": 4788
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/requirements.lock",
+      "sha256": "126c0127f9c8e94fcb317f5e82e5cecdb66f8dbe2be026d1474cafc21809ff73",
+      "source_git_blob_sha": "b212eb9f4b063275abd055e4c89e7a51fcf75d6b",
+      "source_git_mode": "100644",
+      "bytes": 1482
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/requirements.txt",
+      "sha256": "08db4259ddfe2bfc2f3f067f6ebb97569b1fb1fd31d4ee7fe75fc0839a19da21",
+      "source_git_blob_sha": "ced64b279e55346ce462cd9f85929de421d39802",
+      "source_git_mode": "100644",
+      "bytes": 1017
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/search_export/__init__.py",
+      "sha256": "014fb43a140ec5d18c13dadd313631c1aa9e778ccd74312e4499220b1e4c370c",
+      "source_git_blob_sha": "3b12467dc830ad64f1955d8555e3f2cb7ef6159a",
+      "source_git_mode": "100644",
+      "bytes": 937
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/search_export/deeplink.py",
+      "sha256": "61582bbcf2823465871828258b0ceef3f86f0f1ffbfcdaac8e16882799b4bcff",
+      "source_git_blob_sha": "bbb6acc227bb7c9b7af468f32f4a72e25e8819b2",
+      "source_git_mode": "100644",
+      "bytes": 17085
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/search_export/generate.py",
+      "sha256": "4fbb704ac07af914389ee31dda428bb8ad14c6a928731674a2f8f1d6deb95bbf",
+      "source_git_blob_sha": "eb442a91b82e6cb5ba917b4a30f75f37832e478e",
+      "source_git_mode": "100644",
+      "bytes": 75326
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/search_export/linter.py",
+      "sha256": "31432d9ba63c8b3a7fcb87512f3c527c8e5a4ee35574f50b02037fe49daf916e",
+      "source_git_blob_sha": "070086c3f81746460b521b9012d154e36eaf5b9e",
+      "source_git_mode": "100644",
+      "bytes": 39378
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/search_export/proximity.py",
+      "sha256": "f6859b7d950e5face1806cbed18bb392957e4fdfd94d6de76c4875770b900c27",
+      "source_git_blob_sha": "8b42e84bfe0ba52d7a25eb6514082963783726c5",
+      "source_git_mode": "100644",
+      "bytes": 12302
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/search_export/vocab_verify.py",
+      "sha256": "32161a7a109ab73ed82da9e22ba413c392da37fe27f9ff33e6849447f9866009",
+      "source_git_blob_sha": "d6d18c999c4440bc2eacb5c94ee33de64bd53cd7",
+      "source_git_mode": "100644",
+      "bytes": 18834
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/semantic_cache.py",
+      "sha256": "a8bacfa7601386429fd72c5ed7f97591532f66e0cf05456c147c107f6f31c129",
+      "source_git_blob_sha": "a0288cecca805371d493719b6b67b95f3173ed8c",
+      "source_git_mode": "100644",
+      "bytes": 5544
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/sjr_helper.py",
+      "sha256": "815ea4724caba52f4c3fedf9e6481cad586537c33d180c8299ee8f1f9fddd80e",
+      "source_git_blob_sha": "b59b8df3b0b9b9b802665ebccf3c2b17353bd766",
+      "source_git_mode": "100644",
+      "bytes": 23657
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/source_fallback.py",
+      "sha256": "d16d1bd63f2e940158409e1e2462a2d6fc29d0705a02cb450a511ea170786611",
+      "source_git_blob_sha": "61bff962b90ba51e194b94bc8ab7e5cbdb28c17f",
+      "source_git_mode": "100644",
+      "bytes": 10828
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/ss_helper.py",
+      "sha256": "5c173b4f4fd41c1b5003e920d96d9c9d7bef847ca15b95f6a43ec4c3f27fe6ca",
+      "source_git_blob_sha": "1ec408c9f0361b48fbd21079a6b912d738ef124a",
+      "source_git_mode": "100644",
+      "bytes": 46683
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/types.py",
+      "sha256": "b20300a9d69d787a2cd2515d02a1e3cde9f6f4efa34c562d9ca3b1d03ce174f9",
+      "source_git_blob_sha": "84393b8e320c6f9d99c0db26cf84904c58499461",
+      "source_git_mode": "100644",
+      "bytes": 18871
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/vendored/LICENSE-paperqa.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source_git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "source_git_mode": "100644",
+      "bytes": 11358
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/vendored/README-vendored.md",
+      "sha256": "1a63ec185cfa71bf6c492cbc7da136499d3ced927765ebac2c89dc5e7394f31e",
+      "source_git_blob_sha": "4d5a261f8a7cb31fa5e2352b958dca05e39c2dcd",
+      "source_git_mode": "100644",
+      "bytes": 8687
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/vendored/__init__.py",
+      "sha256": "730c2129d3f39ed9a19b3766396005319f5a71541f2f42abec2400aa15ebfc7c",
+      "source_git_blob_sha": "873cd773219649681037bb4550d1f9f6f1cbe495",
+      "source_git_mode": "100644",
+      "bytes": 86
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/vendored/tenacity_retry.py",
+      "sha256": "99bf050c018e0c9ecd2e56510b3c43aea63f4014eca0d172a82ffd3bf604d021",
+      "source_git_blob_sha": "222f058929f670065c676403470fcaccaa3a6dfe",
+      "source_git_mode": "100644",
+      "bytes": 9192
+    },
+    {
+      "source_path": "skills/paper-search-pro/scripts/yiigle_helper.py",
+      "sha256": "5b473a43b9f802fbf0b694ca3f71889e63bad89a7b19cae839179c743945baf6",
+      "source_git_blob_sha": "0f1280a78698b850aba5fce1177ec37950819e02",
+      "source_git_mode": "100644",
+      "bytes": 15648
+    }
+  ]
+}

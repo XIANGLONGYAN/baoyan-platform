@@ -4,21 +4,28 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/web-accessibility/SKILL.md",
   "source_path": ".agent-skills/web-accessibility/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:31:04.600552+00:00",
+  "retrieved_at": "2026-11-04T22:01:54.716898+00:00",
   "source_git_blob_sha": "090c158caa6805402c1aac8f05a08677a6398f62",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:31:04.600552+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "web-accessibility",
-  "description": "Routing-first skill for web accessibility remediation and verification. Use when the main job is classifying which",
+  "description": "Routing-first skill for web accessibility remediation and verification. Use when the main job is classifying which accessibility surface is failing — semantics, keyboard/focus, labels/announcements, visual perception/reflow, media alternatives, or routed-app navigation feedback — and turning vague audit, WCAG, axe/Lighthouse, or \"make this accessible\" requests into one concrete remediation packet. Broad UI critique for hierarchy, polish, and launch readiness belongs here too. Route component API architecture and system governance to `design-system`, and responsive layout strategy to `responsive-design`.",
   "sha256": "28d45b68bd80d17e033630498760ad1a8eabc1ccf8618a1ced190f983cb2d6b2",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
@@ -27,9 +34,45 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/web-accessibility/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/web-accessibility/SKILL.toon",
+      "sha256": "b33ac9833102872c80db138dd884b9a9dd66d463a454b8d64b9f4d2e6ae05a1f",
+      "source_git_blob_sha": "426d4f3fe7ba47c4ace088669da191e9d1615a41",
+      "source_git_mode": "100644",
+      "bytes": 1431
+    },
+    {
+      "source_path": ".agent-skills/web-accessibility/evals/evals.json",
+      "sha256": "8d11e0e24378d70ba52dd8f04b9c1caf19b1708abc9ae1a642e9f55c2d7b0036",
+      "source_git_blob_sha": "cb24f96028d140ce664858908d07ad8040e9f0fb",
+      "source_git_mode": "100644",
+      "bytes": 3592
+    },
+    {
+      "source_path": ".agent-skills/web-accessibility/references/audit-remediation-checklist.md",
+      "sha256": "060f8a46b5bcd75c97e32ced5efe369fef78545356823579a59b2cab1c81cd67",
+      "source_git_blob_sha": "88b8d9877a163d175ff2411f938528d09a60cc78",
+      "source_git_mode": "100644",
+      "bytes": 1861
+    },
+    {
+      "source_path": ".agent-skills/web-accessibility/references/handoff-boundaries.md",
+      "sha256": "0c5086b5678a4f2331979d9f518737755185f78cc8ea8b190fef5bf9ec6c1f6a",
+      "source_git_blob_sha": "9410e9798df9fb481419cb49b0a99cd48c4e5748",
+      "source_git_mode": "100644",
+      "bytes": 1677
+    },
+    {
+      "source_path": ".agent-skills/web-accessibility/references/intake-packets-and-route-outs.md",
+      "sha256": "43e6f8023e99b0c335f00e0072ec5806d27ca5472ee2cd0815cdadcced498694",
+      "source_git_blob_sha": "55b925670cb25cb61c0e22a7cdf8f9e25b3813fb",
+      "source_git_mode": "100644",
+      "bytes": 4863
+    }
+  ]
 }

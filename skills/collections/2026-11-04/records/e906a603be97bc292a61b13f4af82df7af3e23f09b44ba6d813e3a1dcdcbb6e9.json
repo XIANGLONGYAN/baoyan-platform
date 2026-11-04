@@ -4,20 +4,27 @@
   "source_url": "https://github.com/bighardperson/computer-science-skills-collection/blob/e9f99fd7fed597ab4bb6864a5968d29e1db4fb42/skills/trading212-api/SKILL.md",
   "source_path": "skills/trading212-api/SKILL.md",
   "source_commit": "e9f99fd7fed597ab4bb6864a5968d29e1db4fb42",
-  "retrieved_at": "2026-11-04T16:37:38.117736+00:00",
+  "retrieved_at": "2026-11-04T21:58:25.452003+00:00",
   "source_git_blob_sha": "964b8cafb871336b826095737f78e204a5f3f116",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 66,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "scope-expansion:existing-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:37:38.117736+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "trading212-api",
-  "description": "This skill should be used when the user asks to \"connect to Trading 212\", \"authenticate Trading",
+  "description": "This skill should be used when the user asks to \"connect to Trading 212\", \"authenticate Trading 212 API\", \"place a trade\", \"buy stock\", \"sell shares\", \"place market order\",, \"place pending order\", \"place limit order\", \"cancel order\", \"check my balance\", \"view account summary\", \"get positions\", \"view portfolio\", \"check P&L\", \"find ticker symbol\", \"search instruments\", \"check trading hours\", \"view dividends\", \"get order history\", \"export transactions\", \"generate CSV report\", or needs guidance on Trading 212 API authentication, order placement, position monitoring, account information, instrument lookup, or historical data retrieval.",
   "sha256": "c43b618c57abe9e2fde08ebbcbcd02e552e14e092cea47b5fa0c40eaf00cadde",
   "candidate_categories": [
     "information"
@@ -25,13 +32,27 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": "NOASSERTION",
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT License",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/bighardperson/computer-science-skills-collection/e9f99fd7fed5/skills/trading212-api/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/trading212-api/_meta.json",
+      "sha256": "a038e5e2c647a51464b103793148e732e8612f73538925114300242731c50717",
+      "source_git_blob_sha": "54491e774a92f6d1ef563528c787b5298627f270",
+      "source_git_mode": "100644",
+      "bytes": 133
+    },
+    {
+      "source_path": "skills/trading212-api/_skillhub_meta.json",
+      "sha256": "e5d3a61fd3f13cfd8351638ae7dad1d8d631edaa67dd2d568cd42295396796b9",
+      "source_git_blob_sha": "c625066b678f307f5ff1db1139394c5949b886c9",
+      "source_git_mode": "100644",
+      "bytes": 136
+    }
+  ]
 }

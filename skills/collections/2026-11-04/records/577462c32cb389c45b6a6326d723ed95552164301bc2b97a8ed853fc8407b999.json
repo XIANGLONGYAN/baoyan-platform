@@ -4,10 +4,10 @@
   "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/OpenAI/dots/skills/slides-artifact/SKILL.md",
   "source_path": "OpenAI/dots/skills/slides-artifact/SKILL.md",
   "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
-  "retrieved_at": "2026-11-04T15:35:14.335926+00:00",
+  "retrieved_at": "2026-11-04T20:10:29.069506+00:00",
   "source_git_blob_sha": "a98a063d904b017a918c5de1230c458979a09a68",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 70752,
   "discovery_origins": [
     "skillsmp:initial:decision:offer comparison",
@@ -16,7 +16,9 @@
     "skillsmp:initial:interview:mock interview",
     "skillsmp:initial:profile:resume extraction",
     "skillsmp:initial:research:literature review",
-    "skillsmp:initial:resume:academic cv"
+    "skillsmp:initial:resume:academic cv",
+    "skillsmp:pagination-followup:research proposal:page2",
+    "skillsmp:pagination-followup:website monitor:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -46,7 +48,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:35:14.335926+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "slides-artifact",
   "description": "Use when the user asks to create, edit, or review slides or a presentation (PowerPoint or Google Slides), including when the task clearly calls for an audience-ready slide deck. Also use to answer questions that require inspecting an existing deck; not for general presentation advice or a chat-only outline.",
   "sha256": "c610ce357433c9e8b2294379057a794510b40c649293e7e52922d7ee2b9ea7f5",
@@ -59,9 +67,7 @@
   "license": "CC0-1.0",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/asgeirtj/system_prompts_leaks/79447393f497/OpenAI/dots/skills/slides-artifact/SKILL.md",
-  "resource_files": [],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "resource_files": []
 }

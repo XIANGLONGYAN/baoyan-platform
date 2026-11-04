@@ -4,19 +4,27 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/7sageer/email/SKILL.md",
   "source_path": "skills/7sageer/email/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:30:46.554903+00:00",
+  "retrieved_at": "2026-11-04T21:58:51.696651+00:00",
   "source_git_blob_sha": "af03d5b88ee4ec22666c423ad5702210b79c6501",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:46.554903+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "email",
   "description": "Email operations skill for sending, fetching, and reading emails via IMAP/SMTP. Uses curl with OpenSSL",
   "sha256": "7adf13fc7a567465e733ae26de0b51d92ac4e10d9d90a13130129693af0d3728",
@@ -30,9 +38,7 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
+  "license_evidence": "unconfirmed",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

@@ -1,0 +1,109 @@
+{
+  "id": "ziyabicilecommerce-hub/ai-cash-machine@424cab6774c6be441529f6fe5544fd0f3744d69b:.claude/skills/product-research/SKILL.md",
+  "repository": "ziyabicilecommerce-hub/ai-cash-machine",
+  "source_url": "https://github.com/ziyabicilecommerce-hub/ai-cash-machine/blob/424cab6774c6be441529f6fe5544fd0f3744d69b/.claude/skills/product-research/SKILL.md",
+  "source_path": ".claude/skills/product-research/SKILL.md",
+  "source_commit": "424cab6774c6be441529f6fe5544fd0f3744d69b",
+  "retrieved_at": "2026-11-04T20:17:23.415006+00:00",
+  "source_git_blob_sha": "1a1768c54bae71c17323122577c4e3d361e5eccb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "product-research",
+  "description": "Use when planning and synthesizing product/user research as a method-and-repository discipline — selecting the right method for the goal (generative interviews vs usability test vs concept test vs validation), computing method-based saturation/sample size with an explicit confidence level, or synthesizing coded observations into insights while flagging single-source anecdotes. Never fabricates user insight; an insight requires recurrence across independent participants. Distinct from product-team/ux-researcher-designer (persona/journey artifacts), product-discovery (discovery-sprint planning), and experiment-designer (live A/B) — this is the research-ops method + insight-repository layer.",
+  "sha256": "a483e2e81808dc8cb55996a1ec8a120ef60c37c4585435a2fdba9c438fc37f84",
+  "candidate_categories": [
+    "information",
+    "interview",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/ziyabicilecommerce-hub/ai-cash-machine/424cab6774c6/.claude/skills/product-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/product-research/assets/research_plan_template.md",
+      "sha256": "7a96d431c9df07a6a3ec2edc8f1d73a1732e1cefb2963cdb98224541ac6c2c80",
+      "source_git_blob_sha": "f0b5916562d6dfe563cdf4701fdfc215222a79cf",
+      "source_git_mode": "100644",
+      "bytes": 1546
+    },
+    {
+      "source_path": ".claude/skills/product-research/references/repository_and_synthesis.md",
+      "sha256": "14bea023aaa3e857ccea6ca85347579cb5eae296db2f8e178ad9f8770a6aad39",
+      "source_git_blob_sha": "6df09fd8c4bb9b32db89f2bdda7a80226730aee9",
+      "source_git_mode": "100644",
+      "bytes": 2626
+    },
+    {
+      "source_path": ".claude/skills/product-research/references/research_methods_canon.md",
+      "sha256": "e3134a1c93969032dbcc5a78746e9283c79f1cbbaa63d193bdc7dd76c6901e5f",
+      "source_git_blob_sha": "d54e566d5521efa31fc3e9ce6d5bbcf584c9bdfc",
+      "source_git_mode": "100644",
+      "bytes": 2607
+    },
+    {
+      "source_path": ".claude/skills/product-research/references/sampling_and_saturation.md",
+      "sha256": "22db38bdd62f49c28db75e0b94d46fe20680357935ed3a1f257e572717c431ca",
+      "source_git_blob_sha": "ff13bb777e594ade1e226785188a8567549d69a6",
+      "source_git_mode": "100644",
+      "bytes": 2536
+    },
+    {
+      "source_path": ".claude/skills/product-research/scripts/ar_evaluator.py",
+      "sha256": "6782c5219a05e42ce81caba0874750bf072b82122b274cb11ce8825dc63232be",
+      "source_git_blob_sha": "2f9026e4d3ae0a0f4a53ddb0861cf2cba8fe3fec",
+      "source_git_mode": "100644",
+      "bytes": 2618
+    },
+    {
+      "source_path": ".claude/skills/product-research/scripts/config_loader.py",
+      "sha256": "f66b80942f64ddcad09c85f884f4c775ba48e7c5625ff62f835aa57a75d19880",
+      "source_git_blob_sha": "db5d4dfc6bd0b01a04796e42f663e640555d9bdc",
+      "source_git_mode": "100644",
+      "bytes": 3823
+    },
+    {
+      "source_path": ".claude/skills/product-research/scripts/insight_synthesizer.py",
+      "sha256": "1af06a3cfa685a70426e51027a7967f3b371f87bedaa0ff9007bdbb4a6698e86",
+      "source_git_blob_sha": "6cd86ff86adb2434d5d6760672929683683ab09f",
+      "source_git_mode": "100644",
+      "bytes": 4929
+    },
+    {
+      "source_path": ".claude/skills/product-research/scripts/onboard.py",
+      "sha256": "11c365148e55741ac32424f2912c0c41d99aa679fefdb32555a596be759b89f9",
+      "source_git_blob_sha": "884ad6e9313ec3e5eab63176d3cfd74426d0fa85",
+      "source_git_mode": "100644",
+      "bytes": 4320
+    },
+    {
+      "source_path": ".claude/skills/product-research/scripts/saturation_planner.py",
+      "sha256": "e2d096cfa15aff2ebfdccf69cf6c54f254cdb3d5c7ae2b383504ef69aae5225b",
+      "source_git_blob_sha": "ba05ccea84fd6bf40c244c3d2b534e702ca10bab",
+      "source_git_mode": "100644",
+      "bytes": 5919
+    },
+    {
+      "source_path": ".claude/skills/product-research/scripts/study_designer.py",
+      "sha256": "d79a05e0caaae22bd3cdc26569f7460e7844164cce9b41b355b84687f754c36a",
+      "source_git_blob_sha": "58d4824630143094e44e2b85b7a27829a2b3b003",
+      "source_git_mode": "100644",
+      "bytes": 6534
+    }
+  ]
+}

@@ -4,12 +4,14 @@
   "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/browser-use-1-0-0/SKILL.md",
   "source_path": "data/browser-use-1-0-0/SKILL.md",
   "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
-  "retrieved_at": "2026-11-04T18:12:25.021505+00:00",
+  "retrieved_at": "2026-11-04T19:57:55.187873+00:00",
   "source_git_blob_sha": "4aaff11f2329203fe2b58f17f3f7be0cb220991f",
   "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 18,
   "discovery_origins": [
-    "skills.sh:expansion-1:interview:interview feedback"
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -19,7 +21,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:12:25.021505+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "browser-use",
   "description": "Use Browser Use cloud API to spin up cloud browsers for Clawdbot and run autonomous browser tasks. Primary use is creating browser sessions with profiles (persisted logins/cookies) that Clawdbot can control. Secondary use is running task subagents for fast autonomous browser automation. Docs at docs.browser-use.com and docs.cloud.browser-use.com.",
   "sha256": "44b125920476c6d0805ae314fc8045cd3410713a49fbf329559dcdf0f4d5d49e",
@@ -33,9 +41,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/browser-use-1-0-0/SKILL.md",
-  "resource_files": [],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "resource_files": []
 }

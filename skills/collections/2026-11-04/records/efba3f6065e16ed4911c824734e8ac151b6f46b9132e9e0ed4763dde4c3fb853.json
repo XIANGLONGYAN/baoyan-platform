@@ -4,13 +4,15 @@
   "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/c-level-agents/skills/founder-mode/SKILL.md",
   "source_path": "c-level-agents/skills/founder-mode/SKILL.md",
   "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
-  "retrieved_at": "2026-11-04T15:34:20.280225+00:00",
+  "retrieved_at": "2026-11-04T20:26:54.465930+00:00",
   "source_git_blob_sha": "b2d4119a55d6aaddd9cb9ec5275c626d491eabc3",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 29275,
   "discovery_origins": [
-    "scope-expansion:existing-frontmatter"
+    "scope-expansion:existing-frontmatter",
+    "skillsmp:pagination-followup:advisor selection:page2",
+    "skillsmp:pagination-followup:offer comparison:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -24,7 +26,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:34:20.280225+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "founder-mode",
   "description": "Use for /c-level-agents:founder-mode, or any founder strategy question that hasn't been routed yet. Sends it to the right C-suite advisor or the boardroom.",
   "sha256": "be37503d8d66962bf0f4dc505929fec3420daec6d80b7d2697d5f7c3ad95b1ae",
@@ -47,8 +55,5 @@
       "source_git_mode": "100644",
       "bytes": 5869
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

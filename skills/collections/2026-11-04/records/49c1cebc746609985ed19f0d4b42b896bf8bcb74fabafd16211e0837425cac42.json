@@ -1,0 +1,69 @@
+{
+  "id": "ZJU-REAL/HugAgentOS@00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c:src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-vc/SKILL.md",
+  "repository": "ZJU-REAL/HugAgentOS",
+  "source_url": "https://github.com/ZJU-REAL/HugAgentOS/blob/00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c/src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-vc/SKILL.md",
+  "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-vc/SKILL.md",
+  "source_commit": "00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c",
+  "retrieved_at": "2026-11-04T20:09:24.546841+00:00",
+  "source_git_blob_sha": "2623de1aa512172c87c06cf022c79285f581d339",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 628,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:幻灯片:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lark-vc",
+  "description": "飞书视频会议：搜索历史会议、查询会议纪要产物（总结、待办、章节、逐字稿）、查询会议参会人快照。1. 查询已经结束的会议数量或详情时使用本技能（如历史日期｜昨天｜上周｜今天已经开过的会议等场景），查询未开始的会议日程使用 lark-calendar 技能。2. 支持通过关键词、时间范围、组织者、参与者、会议室等筛选条件搜索会议。3. 获取或整理会议纪要、逐字稿、录制产物时使用本技能。4. 查询“谁参加过某会议”“参会人列表”等参会人快照信息用 vc meeting get --with-participants（任意时点可查，含已结束会议）。注意：**Agent 真实入会/离会、感知正在进行中会议的实时事件**请使用 lark-vc-agent 技能，本技能不覆盖写操作和会中事件流。",
+  "sha256": "c15bb7a74ed25df100c0fdaa5c3350d2193cfd880e98ea71b533ed58657ffe86",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-calendar/SKILL.md",
+    "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-minutes/SKILL.md",
+    "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-shared/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/HugAgentOS/00cac9a9e87b/src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-vc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-minutes/references/lark-minutes-upload.md",
+      "sha256": "3f7914a791f12e2cf4ae2ae512888d8cf92a08f5b87c4b2806b42f34dc642812",
+      "source_git_blob_sha": "af3c6923c17d59859408a7b89de86931c0f7dd21",
+      "source_git_mode": "100644",
+      "bytes": 4405
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-vc/references/lark-vc-notes.md",
+      "sha256": "5668fac9867c52cee0ebc4b3c24c7d711ad770b3b3ed2fac1c1727a526ae166f",
+      "source_git_blob_sha": "1ada83534c9c3e54fb1ddcc7fc123c071cdbfd36",
+      "source_git_mode": "100644",
+      "bytes": 5950
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-vc/references/lark-vc-recording.md",
+      "sha256": "676951fe9dcd63fb6c81750eac7a599f3fcdf27a227c288812f4f9b77172faa6",
+      "source_git_blob_sha": "b87c0632bbc687c101526da36468f2435dbaf34c",
+      "source_git_mode": "100644",
+      "bytes": 5788
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-vc/references/lark-vc-search.md",
+      "sha256": "21d6d1be03742102cbd3fbe2b47635b9f75cc49b90eb0efa6d2960172245b146",
+      "source_git_blob_sha": "91361134c1df9d8290f843710c50d984d6a09e41",
+      "source_git_mode": "100644",
+      "bytes": 9083
+    }
+  ]
+}

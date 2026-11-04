@@ -1,0 +1,58 @@
+{
+  "id": "browser-act/skills@593316aa0f8ccd88bdf745c92b24a50641701973:solutions/ecommerce/ebay-sold-listings-search/SKILL.md",
+  "repository": "browser-act/skills",
+  "source_url": "https://github.com/browser-act/skills/blob/593316aa0f8ccd88bdf745c92b24a50641701973/solutions/ecommerce/ebay-sold-listings-search/SKILL.md",
+  "source_path": "solutions/ecommerce/ebay-sold-listings-search/SKILL.md",
+  "source_commit": "593316aa0f8ccd88bdf745c92b24a50641701973",
+  "retrieved_at": "2026-11-04T20:29:55.179805+00:00",
+  "source_git_blob_sha": "3efcbf69eb9acabe7ab09d4d15a4f5f28af18499",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 6318,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ebay-sold-listings-search",
+  "description": "eBay sold-listings scraper across 8 marketplaces (ebay.com/.co.uk/.de/.fr/.it/.es/.ca/.com.au). Takes keyword plus filters (category, price range, item condition, item location, sort order, completed toggle) and returns paginated real-sale records with itemId, url, title, condition, conditionId, endedAt, soldPrice, soldCurrency, listingType (best_offer_accepted / buy_it_now / auction), isBestOfferAccepted, buyingFormat, bidCount, shipping, totalPrice, thumbnails, seller info, sellerType. Use when user mentions ebay sold, ebay sold listings, ebay sold prices, ebay completed listings, ebay comps, ebay resale prices, ebay auction sold results, ebay best offer accepted, scrape ebay sold, ebay market research, ebay pricing intelligence, ebay flipping research, real sold prices ebay, get sold prices from ebay. Also applies to price benchmarking, sold-price analytics, resale valuation, cross-marketplace price arbitrage, appraisal for collectibles, brand demand tracking on ebay.",
+  "sha256": "22575b34bdfa22ef1dcb6d356046f91f17fbd8b789943c25f4d4cafb3218110f",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/browser-act/skills/593316aa0f8c/solutions/ecommerce/ebay-sold-listings-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "solutions/ecommerce/ebay-sold-listings-search/scripts/build-url.py",
+      "sha256": "5a48867925a6004a44db809051c0f6eab5d277d90cc62e8f5d6897e2ee673fec",
+      "source_git_blob_sha": "ba01ad44912d596c89211598cf62b531c0282606",
+      "source_git_mode": "100644",
+      "bytes": 3246
+    },
+    {
+      "source_path": "solutions/ecommerce/ebay-sold-listings-search/scripts/enum-categories.py",
+      "sha256": "b5a83a7ca4d662a60398c1f248c2bf29de53388747eeb2338112f3f694798bb5",
+      "source_git_blob_sha": "c8c640c417b1f5b5f338c13c3db1414ce40f4da4",
+      "source_git_mode": "100644",
+      "bytes": 1186
+    },
+    {
+      "source_path": "solutions/ecommerce/ebay-sold-listings-search/scripts/extract-page.py",
+      "sha256": "bf42c1ac63b2c1ce835293fe4cc7eb9decd53db9dec6bfdb28fc185241e288fa",
+      "source_git_blob_sha": "25a88095eda6df4bf34949ecb6e95d22ed784ac0",
+      "source_git_mode": "100644",
+      "bytes": 16492
+    }
+  ]
+}

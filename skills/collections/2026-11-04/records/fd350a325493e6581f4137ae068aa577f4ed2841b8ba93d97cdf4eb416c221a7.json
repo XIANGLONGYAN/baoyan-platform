@@ -1,0 +1,67 @@
+{
+  "id": "zjunlp/Skills@0a76d47c37fcb9badc654a872341a2185c45902e:skills/skill-collections/toolathlon/sla-compliance-monitor/SKILL.md",
+  "repository": "zjunlp/Skills",
+  "source_url": "https://github.com/zjunlp/Skills/blob/0a76d47c37fcb9badc654a872341a2185c45902e/skills/skill-collections/toolathlon/sla-compliance-monitor/SKILL.md",
+  "source_path": "skills/skill-collections/toolathlon/sla-compliance-monitor/SKILL.md",
+  "source_commit": "0a76d47c37fcb9badc654a872341a2185c45902e",
+  "retrieved_at": "2026-11-04T21:40:09.376923+00:00",
+  "source_git_blob_sha": "2049a5a8a6488f7370d3dd0ac3a84f5218f09971",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8,
+  "discovery_origins": [
+    "github-code-size-partition:\"presentation slides\" filename:SKILL.md size:18432..24575:page7",
+    "github-code-size-partition:\"presentation slides\" filename:SKILL.md size:24576..49151:page4"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sla-compliance-monitor",
+  "description": "When the user needs to monitor SLA compliance for support tickets or service requests, this skill identifies overdue items by querying databases, analyzing SLA documentation from PDFs, and generating automated notifications. It handles 1) Database exploration to find relevant tables (support tickets, users), 2) PDF analysis to extract SLA rules and email templates, 3) SQL queries to identify tickets exceeding response times based on user service levels, and 4) Automated email generation for manager reminders and customer apologies using extracted templates. Triggers include 'SLA compliance', 'overdue tickets', 'response time monitoring', 'send reminder emails', 'apology emails', 'ticket monitoring', and 'service level agreement'.",
+  "sha256": "c7ec6c2e9a3addaefa4ff11b19862c195c0dec96e744226ebd9a36a4f46ef358",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "outreach",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Skills/0a76d47c37fc/skills/skill-collections/toolathlon/sla-compliance-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skill-collections/toolathlon/sla-compliance-monitor/assets/customer_apology_template.txt",
+      "sha256": "82cce48b3db4ca1d5d72787e0e805843486c5db04a4f7546a6f3121a48493f2d",
+      "source_git_blob_sha": "4e6aa0eae43937c68106849f7b5972492f7d6293",
+      "source_git_mode": "100644",
+      "bytes": 530
+    },
+    {
+      "source_path": "skills/skill-collections/toolathlon/sla-compliance-monitor/assets/manager_reminder_template.txt",
+      "sha256": "bd84ea526656634e2f1130719092e1de2e388b55432fa21451571e6aea0add95",
+      "source_git_blob_sha": "230253af421e8cdbad6e3d85f82e169a85cecb65",
+      "source_git_mode": "100644",
+      "bytes": 236
+    },
+    {
+      "source_path": "skills/skill-collections/toolathlon/sla-compliance-monitor/references/sla_query.sql",
+      "sha256": "cf5556933e04ac0f4ded8a648c5e6c3c55f95e776068c60cf1572284595dadb4",
+      "source_git_blob_sha": "16c5342bba351645861aef97f259c5fcebb1f37b",
+      "source_git_mode": "100644",
+      "bytes": 1228
+    },
+    {
+      "source_path": "skills/skill-collections/toolathlon/sla-compliance-monitor/references/sla_response_times.md",
+      "sha256": "2cbae028c128c0457811f42f5d0536e21951afb4cf1dc585ed6daefe703fe68f",
+      "source_git_blob_sha": "9838f932c021028baa671b6692cd298e8684448f",
+      "source_git_mode": "100644",
+      "bytes": 1045
+    }
+  ]
+}

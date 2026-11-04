@@ -1,0 +1,49 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/polymarket-monitor/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/polymarket-monitor/SKILL.md",
+  "source_path": "data/polymarket-monitor/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:46:46.839720+00:00",
+  "source_git_blob_sha": "7fc8e913e269f35676cba7f04f0035fbcdfa5027",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "polymarket-monitor",
+  "description": "Monitor Polymarket prediction markets and alert when odds cross a threshold. Use when a user wants to track any Polymarket market probability, set up recurring price checks, or get notified when a market's Yes/No probability exceeds a specific percentage. Covers searching for markets by topic, fetching current odds, and setting up cron-based alerts via Slack or other channels.",
+  "sha256": "22079b8d86446b04dffeb8494ef3a5e6916ea22bcbc20ab62858912f00c074db",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/polymarket-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/polymarket-monitor/references/api.md",
+      "sha256": "392bad3ac28174d89ce6551c3250013ab0d6656685b50b2e83d20e4ac1d11047",
+      "source_git_blob_sha": "1419633fdd54ea39fff4d65026b52512c7f784ba",
+      "source_git_mode": "100755",
+      "bytes": 1588
+    },
+    {
+      "source_path": "data/polymarket-monitor/scripts/check_markets.py",
+      "sha256": "722609ec1cdd086e19fec06e7018f62cbd8d02bc9214fc8d51675a8037356e89",
+      "source_git_blob_sha": "e1052e4b87dde1de6e01dae68b7367609e8ccf43",
+      "source_git_mode": "100755",
+      "bytes": 1606
+    }
+  ]
+}

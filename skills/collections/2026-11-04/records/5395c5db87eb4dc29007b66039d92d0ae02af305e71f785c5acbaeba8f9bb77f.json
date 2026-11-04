@@ -1,0 +1,43 @@
+{
+  "id": "wangjs-jacky/jacky-skills@b2abb50254f895c03271f6ea7516c6582dbfb95e:plugins/dev-tools/web-search/SKILL.md",
+  "repository": "wangjs-jacky/jacky-skills",
+  "source_url": "https://github.com/wangjs-jacky/jacky-skills/blob/b2abb50254f895c03271f6ea7516c6582dbfb95e/plugins/dev-tools/web-search/SKILL.md",
+  "source_path": "plugins/dev-tools/web-search/SKILL.md",
+  "source_commit": "b2abb50254f895c03271f6ea7516c6582dbfb95e",
+  "retrieved_at": "2026-11-04T19:57:06.671100+00:00",
+  "source_git_blob_sha": "94e2f325bbbdadd5e46ca4fa8c4291a9ed4cc0df",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 15,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "web-search",
+  "description": "网络信息获取唯一决策入口。三层能力： ① Layer 1 — OpenCLI 100+ 站点直采（含 External CLI 桥接 + 本机扩展 CLI） ② Layer 2 — 通用搜索降级链（WebSearch → Tavily → DuckDuckGo） ③ Layer 3/4 — 已知 URL 读取 + 浏览器 CDP 兜底 触发场景：搜索、查询、调研、读取网页、抓 SPA、登录后内容、采集前置「先搜后采」 不触发场景：URL 已明确且已确认走 OpenCLI（如 ob-collect 拿到具体视频 URL 后直接执行） 特殊指令：/web-search setup（注册 Tavily + 扫描本机 CLI） 沉淀机制：搜索完成后按规则更新 experience.local.md",
+  "sha256": "f30ac733e36cc1f626c72c422672517e0f41eddf72e6b2f6eab9bcf511d225f9",
+  "candidate_categories": [
+    "information",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/wangjs-jacky/jacky-skills/b2abb50254f8/plugins/dev-tools/web-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/dev-tools/web-search/.gitignore",
+      "sha256": "df6b9f1b83a9b323d4cd37f07055281d47627e9bfcbec560d345c667f2f240fb",
+      "source_git_blob_sha": "1361ac778df5f59e510fdf40d6bc1f466d909813",
+      "source_git_mode": "100644",
+      "bytes": 38
+    }
+  ]
+}

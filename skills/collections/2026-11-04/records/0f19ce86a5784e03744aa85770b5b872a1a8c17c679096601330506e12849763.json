@@ -1,0 +1,120 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/researching-in-parallel/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/researching-in-parallel/SKILL.md",
+  "source_path": "data/researching-in-parallel/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T21:58:16.360079+00:00",
+  "source_git_blob_sha": "f223964d1a5e0aa98257abefad3f92c0867b40ce",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "researching-in-parallel",
+  "description": "Research any topic thoroughly by running three sub-agents with distinct analytical lenses (breadth, critique, evidence), then giving their outputs to a final sub-agent to produce/update one review report with a unified bibliography. Supports iterative research — outputs from one run can be fed back as starting-point sources for the next. Use when the user wants a deep, comprehensive, or multi-perspective synthesis of a topic. Not for quick factual lookups or conversational questions.",
+  "sha256": "558c3447ac4a17648da5e77ec76b3bcf95cdfd7405f29363e5b946ce42f5dc8a",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/researching-in-parallel/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/researching-in-parallel/AUTHORS.md",
+      "sha256": "85636b0568f4e41fdc4e93c2ccf052606d158866dfc4e74221825e30a5a13012",
+      "source_git_blob_sha": "c87548be567c0bea0fc476da61e70a7a63ba356d",
+      "source_git_mode": "100755",
+      "bytes": 1377
+    },
+    {
+      "source_path": "data/researching-in-parallel/assets/bibliography-template.md",
+      "sha256": "f0ae53846bc561115c245ad18ba077f9dc5d2e06044c781999286367405bd901",
+      "source_git_blob_sha": "c19fa19b0c8d33c2e7a0348c2c17584232e74aa7",
+      "source_git_mode": "100755",
+      "bytes": 1770
+    },
+    {
+      "source_path": "data/researching-in-parallel/assets/report-template.md",
+      "sha256": "51cfd54d971ba588254968c3a1fd972ef2ba474b3d55813038463697f5698ba6",
+      "source_git_blob_sha": "da0c507e1f8268bcab9c34fe9f10635048975a4c",
+      "source_git_mode": "100755",
+      "bytes": 2042
+    },
+    {
+      "source_path": "data/researching-in-parallel/references/configuration.md",
+      "sha256": "9553f9c3fa0a38e139be883d0188ba8783f8da64a56e809f3a47e449459e2753",
+      "source_git_blob_sha": "7f49104c1b07160b1cb1879202dce437edf2e587",
+      "source_git_mode": "100755",
+      "bytes": 8086
+    },
+    {
+      "source_path": "data/researching-in-parallel/references/prompts/breadth.md",
+      "sha256": "a3cbed0fc19379c5104f4d1ea9b556c1805b3b83b186b49eb760a60a29c535f8",
+      "source_git_blob_sha": "1d7020b7719aafcb29e51e08fa0778edacbac5a2",
+      "source_git_mode": "100755",
+      "bytes": 3950
+    },
+    {
+      "source_path": "data/researching-in-parallel/references/prompts/critical.md",
+      "sha256": "cc781bd473caf20cb032747756159e224ac4adda529b2e5818483126b89f9fd9",
+      "source_git_blob_sha": "70efa0e919181414dafe9310efaf9f0e82f797f1",
+      "source_git_mode": "100755",
+      "bytes": 3775
+    },
+    {
+      "source_path": "data/researching-in-parallel/references/prompts/evidence.md",
+      "sha256": "7c15e5ca3499f372929a1c7073c9bf16f563a5897b0b8de7db77c9199d2fbf65",
+      "source_git_blob_sha": "05792772e592489cde0cb46deee45b889774db7f",
+      "source_git_mode": "100755",
+      "bytes": 5034
+    },
+    {
+      "source_path": "data/researching-in-parallel/references/prompts/shared-blocks.md",
+      "sha256": "197cfc5929ebf472d3d14410d3f70399f66d6fcc2e01a867f3bf98908fc651df",
+      "source_git_blob_sha": "a63d51efc7f348998adaeb6872fee4b3e40edf13",
+      "source_git_mode": "100755",
+      "bytes": 5121
+    },
+    {
+      "source_path": "data/researching-in-parallel/references/prompts/synthesis.md",
+      "sha256": "e2dc2ae759f669a4470bf73237d222c30cee29a41fe03b7db4180d6cbb64caba",
+      "source_git_blob_sha": "9928f235dfb1e3d54a2d8ef92b65008752a8567c",
+      "source_git_mode": "100755",
+      "bytes": 4726
+    },
+    {
+      "source_path": "data/researching-in-parallel/references/prompts/updater.md",
+      "sha256": "37bf5ec7537b2e62484e726aafb42758f888b62004270bb23fc687c27f23bb38",
+      "source_git_blob_sha": "01552b03729774e9dfe392cd27fdf30f8b6094d7",
+      "source_git_mode": "100755",
+      "bytes": 3268
+    },
+    {
+      "source_path": "data/researching-in-parallel/scripts/assemble_prompts.py",
+      "sha256": "2d34c3c4db7244bc5b441295a52f6f7e92db627906a5265b32eaf05289a2e36b",
+      "source_git_blob_sha": "a208f0e23fe422b3ebe8541ccad8e6ae4b141f38",
+      "source_git_mode": "100755",
+      "bytes": 5835
+    },
+    {
+      "source_path": "data/researching-in-parallel/skill-config.json",
+      "sha256": "7e56def588623750aeb79d8bf5f283312594460f675ca05366551b9500b7ee07",
+      "source_git_blob_sha": "c01ec3b9c71a6b4b9147723274d50dcc3ed74ee5",
+      "source_git_mode": "100755",
+      "bytes": 3359
+    }
+  ]
+}

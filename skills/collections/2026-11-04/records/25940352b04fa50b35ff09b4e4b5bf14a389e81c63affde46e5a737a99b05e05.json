@@ -4,12 +4,14 @@
   "source_url": "https://github.com/mikubaka88/CCFA-Skills/blob/91ca9e2801698466f934b557a75ce46db8ba46b5/ccf-paper-writer/SKILL.md",
   "source_path": "ccf-paper-writer/SKILL.md",
   "source_commit": "91ca9e2801698466f934b557a75ce46db8ba46b5",
-  "retrieved_at": "2026-11-04T15:28:45.074780+00:00",
+  "retrieved_at": "2026-11-04T20:16:55.186523+00:00",
   "source_git_blob_sha": "ce6709bbce2e598d87ebae335799c74528510eb2",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 3410,
   "discovery_origins": [
-    "skills.sh:expansion-1:research:文献检索"
+    "skills.sh:expansion-1:research:文献检索",
+    "skillsmp:pagination-followup:论文阅读:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -29,10 +31,6 @@
     {
       "path": "ccf-paper-writer/references/exemplars/papers/acmmm-2025-aff3dfunc.pdf",
       "reason": "large_resource_not_downloaded"
-    },
-    {
-      "path": "ccf-paper-writer/references/exemplars/papers/cvpr-2023-planning-oriented-ad.pdf",
-      "reason": "source_curl_exit_35"
     },
     {
       "path": "ccf-paper-writer/references/exemplars/papers/eccv-2022-partial-distance-correlation.pdf",
@@ -67,7 +65,13 @@
       "reason": "large_resource_not_downloaded"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:28:45.074780+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "ccf-paper-writer",
   "description": "Draft, revise, polish, compress, or presentation-adapt CCF manuscript prose. Use for 写作, 润色论文, research documents to complete papers, 完整初稿, 实验留空, 改写, 压缩论文, abstracts, sections, and slides. Draft content before fitting pages; preserve evidence and format. Assessment without rewriting belongs to ccf-paper-reviewer; rebuttal belongs to ccf-rebuttal-writer.",
   "sha256": "058443596b595c5d4de010eecf51e45db18b5688cba06093b68a9d508570a237",
@@ -86,6 +90,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/mikubaka88/CCFA-Skills/91ca9e280169/ccf-paper-writer/SKILL.md",
   "resource_files": [
     {
@@ -465,6 +470,13 @@
       "source_git_blob_sha": "55de38312e1018ba8dafa0cab5ab9c9dcd44a458",
       "source_git_mode": "100644",
       "bytes": 49761
+    },
+    {
+      "source_path": "ccf-paper-writer/references/exemplars/papers/cvpr-2023-planning-oriented-ad.pdf",
+      "sha256": "6fb3776df9ce258e993358478bd4325e276275938dca380d165f0490f3919128",
+      "source_git_blob_sha": "2741b2847d2f3a18f16b0cb8c0a7fa4541f5685f",
+      "source_git_mode": "100644",
+      "bytes": 2936312
     },
     {
       "source_path": "ccf-paper-writer/references/exemplars/papers/cvpr-2023-visual-programming.md",
@@ -1677,8 +1689,5 @@
       "source_git_mode": "100644",
       "bytes": 12149
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

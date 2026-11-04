@@ -1,0 +1,86 @@
+{
+  "id": "daymade/claude-code-skills@2fee8ded56cf322fc5182d77208cfd7aaf58370a:daymade-claude-code/claude-migrate-memory-to-doc/SKILL.md",
+  "repository": "daymade/claude-code-skills",
+  "source_url": "https://github.com/daymade/claude-code-skills/blob/2fee8ded56cf322fc5182d77208cfd7aaf58370a/daymade-claude-code/claude-migrate-memory-to-doc/SKILL.md",
+  "source_path": "daymade-claude-code/claude-migrate-memory-to-doc/SKILL.md",
+  "source_commit": "2fee8ded56cf322fc5182d77208cfd7aaf58370a",
+  "retrieved_at": "2026-11-04T20:43:41.717053+00:00",
+  "source_git_blob_sha": "43046fd7e25e7528a0fb4b5b92f6a782e38ce87d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1514,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:professor outreach:page2",
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "claude-migrate-memory-to-doc",
+  "description": "Migrates Claude Code personal memory (the per-project memory/ directory) into tool-agnostic reference docs so other AI CLIs that auto-load AGENTS.md (Codex primarily) can read the same user profile and preferences. Use when the user says \"migrate my memory\", \"my memory is locked to Claude Code\", \"make Codex/Cursor read my profile\", or reports memory has grown bloated with content that should be shared across tools. Also use it to retire a project's auto memory entirely (turn it off, move everything into documents, archive the directory).",
+  "sha256": "526d6dcc905bd3010bc5b89ec96493596a1125c387d8d350fd63466d9b7760fa",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/daymade/claude-code-skills/2fee8ded56cf/daymade-claude-code/claude-migrate-memory-to-doc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "daymade-claude-code/claude-migrate-memory-to-doc/references/diagnosis_and_scoping.md",
+      "sha256": "a96810a0a6d9c2e5c49727fd1f06d688d75c4b861331a15c1e89b45ef6807ead",
+      "source_git_blob_sha": "33adde46d96aa44efb5aaff11ecc657a359a04f2",
+      "source_git_mode": "100644",
+      "bytes": 5091
+    },
+    {
+      "source_path": "daymade-claude-code/claude-migrate-memory-to-doc/references/failure_cases.md",
+      "sha256": "e624a35b006874f99b0b91f0c6f72422936c0b5d824313789b230b002777f52e",
+      "source_git_blob_sha": "67c0b8ff79f266d29f4594aea2e434cdc661fa34",
+      "source_git_mode": "100644",
+      "bytes": 8266
+    },
+    {
+      "source_path": "daymade-claude-code/claude-migrate-memory-to-doc/references/retire_auto_memory.md",
+      "sha256": "9ece1e4be0bc3866d83df1bc262f1f87787c8e45be388baf86ebc58fc5424beb",
+      "source_git_blob_sha": "f186d8b3209ebdf8de052aa88671e3f57170fd61",
+      "source_git_mode": "100644",
+      "bytes": 6380
+    },
+    {
+      "source_path": "daymade-claude-code/claude-migrate-memory-to-doc/references/review_and_verification.md",
+      "sha256": "18c5528976ff51d56927b623901a0767ac35c78b7400d4ae68bfa647e8f218e7",
+      "source_git_blob_sha": "5531f3b8d78b9ee57f723357e2a9ce90dbb8d14d",
+      "source_git_mode": "100644",
+      "bytes": 6698
+    },
+    {
+      "source_path": "daymade-claude-code/claude-migrate-memory-to-doc/references/tool_agnostic_migration.md",
+      "sha256": "2626edd38a6387b16b0c8b8c8b42ebee7229ab136ef7390a37b1a0aa0485d673",
+      "source_git_blob_sha": "906e04677ac7a032c95f3fe9ac0b8b720ea3c53a",
+      "source_git_mode": "100644",
+      "bytes": 4663
+    },
+    {
+      "source_path": "daymade-claude-code/claude-migrate-memory-to-doc/scripts/migrate_verbatim.py",
+      "sha256": "34bde93696bc2ec39cbed26f5480805569adcdcb67187226c4069d34d852ef0f",
+      "source_git_blob_sha": "0f87c8e45cd32bd59abbeb1e6ee5f8117d30d7d8",
+      "source_git_mode": "100644",
+      "bytes": 4864
+    },
+    {
+      "source_path": "daymade-claude-code/claude-migrate-memory-to-doc/tests/test_migrate_verbatim.py",
+      "sha256": "445e8ce8528ea434f42cd7374158c99607f3e8b2301271d5ca1410c01911f57b",
+      "source_git_blob_sha": "857509378f949bc9556eee5ac0fd567151ef0bdf",
+      "source_git_mode": "100644",
+      "bytes": 3972
+    }
+  ]
+}

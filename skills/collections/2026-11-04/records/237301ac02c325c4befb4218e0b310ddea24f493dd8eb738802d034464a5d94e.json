@@ -1,0 +1,205 @@
+{
+  "id": "charliedream1/ai_quant_trade@035f5423899462f68989efef4c11c04dceb870bd:egs_skill/broker-research-analyst/SKILL.md",
+  "repository": "charliedream1/ai_quant_trade",
+  "source_url": "https://github.com/charliedream1/ai_quant_trade/blob/035f5423899462f68989efef4c11c04dceb870bd/egs_skill/broker-research-analyst/SKILL.md",
+  "source_path": "egs_skill/broker-research-analyst/SKILL.md",
+  "source_commit": "035f5423899462f68989efef4c11c04dceb870bd",
+  "retrieved_at": "2026-11-04T20:47:25.598992+00:00",
+  "source_git_blob_sha": "470145be12604c1c54394bae107dd018cdf6d3ff",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 6714,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:决策分析:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "broker-research-analyst",
+  "description": "券商研报分析助手，聚焦\"研报获取→结构化提取→多机构观点对比→风险识别→决策辅助\"。使用时机：汇总个股券商研报、追踪行业研报、对比多机构观点、识别卖方利益冲突、验证研报时效性。默认数据源为东方财富研报中心公开接口（无需 API Key）。",
+  "sha256": "549729b3717440ef66a7cdd1eb158ca59407632858079dd16833def7a9c4f4a8",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/charliedream1/ai_quant_trade/035f54238994/egs_skill/broker-research-analyst/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "egs_skill/PDF_IMAGE_RESEARCH.md",
+      "sha256": "9d1b71801bc42575d0984c017fa6c409a2f1febf478cf048b0d816a80f5e65e1",
+      "source_git_blob_sha": "3d2f487b320238860ed14b16048ee765de68d3cb",
+      "source_git_mode": "100644",
+      "bytes": 6630
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/.env.example",
+      "sha256": "e0ff7c574f0a2150339f79a5509c72a5bb5d8cd83fc051914d6966aa461d26fd",
+      "source_git_blob_sha": "22b7001d4d2ded6295116131506ccf8aa607b60c",
+      "source_git_mode": "100644",
+      "bytes": 458
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/.gitignore",
+      "sha256": "87cc7f357d6bee056b3eff1ce84bfe7c424d98e95428647091b0a5099056984c",
+      "source_git_blob_sha": "8fbc9075739891d37c5fcab26dffb599f45947eb",
+      "source_git_mode": "100644",
+      "bytes": 54
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/README.md",
+      "sha256": "cc4bacbbbab3c065315ce4375c879beacf239bff402153653f480145e59b3308",
+      "source_git_blob_sha": "2a4acc9102142e8b5d29e7e6a93a111ab3d13667",
+      "source_git_mode": "100644",
+      "bytes": 5345
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/agents/consensus-aggregator.md",
+      "sha256": "8fc7f0ae52fba3b9b351f065b3987d5cd60202ad97559e5c0159bb3c24c2365a",
+      "source_git_blob_sha": "3472685bf5b0766f9a7dfb120f4faac5eaa0873d",
+      "source_git_mode": "100644",
+      "bytes": 2048
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/agents/fundamental-extractor.md",
+      "sha256": "b693e0076344e7e6954e6f535cc9dd2dc3d7473dc8cc244ae0f043cd30bd614e",
+      "source_git_blob_sha": "b879cda0d7ca0a63f08fe4b575eac8b23d655f7c",
+      "source_git_mode": "100644",
+      "bytes": 2134
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/agents/rating-extractor.md",
+      "sha256": "b3932488b5783d7a2fab934132335d5877d490366a66faf16f17cd1daa1b4595",
+      "source_git_blob_sha": "31f424fefed397653a3f633a522a0203bbf0d94b",
+      "source_git_mode": "100644",
+      "bytes": 1806
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/agents/report-auditor.md",
+      "sha256": "76c9dfe43207c587d554c8c9c4b79e2f4dd13e357f8be10dd85380376bddffa4",
+      "source_git_blob_sha": "e3a0879eca13217b707899808dcaaecc47fad334",
+      "source_git_mode": "100644",
+      "bytes": 1705
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/agents/risk-spotter.md",
+      "sha256": "265b2da4e8d0780c981d38aa29bc09c830fff7b7d2f9549f7fc33bee33c32ea3",
+      "source_git_blob_sha": "79061b4a1888cc68a5f0eb16bc7f14fedbfa9cd7",
+      "source_git_mode": "100644",
+      "bytes": 1853
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/agents/supervisor.md",
+      "sha256": "ddb0312d75358caeb935950128bc954ca2e16e852b1fb7502be7188123c87014",
+      "source_git_blob_sha": "1c9ffd05640b3f8cea6a3efea5a31fdddcf25586",
+      "source_git_mode": "100644",
+      "bytes": 2208
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/assets/研报分析模板.md",
+      "sha256": "6a1a12a1e230e5a4aa6cfd6b78176bc4d781342c051362b547a50431f070c577",
+      "source_git_blob_sha": "a34bbe918f35a376bb1d7e12e46d422597b47c79",
+      "source_git_mode": "100644",
+      "bytes": 2100
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/config/settings.json",
+      "sha256": "8c68746a6340c77791e9e097ffeccc531909ba4243e750583ac897ef5ac42a23",
+      "source_git_blob_sha": "193928d8a724cf0823c19f6cd41acc26cef240ce",
+      "source_git_mode": "100644",
+      "bytes": 1100
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/references/机构白名单.md",
+      "sha256": "ecaf20ece11d4fca99d15322493073933b98cc953b7c239d736bf4094b452fcf",
+      "source_git_blob_sha": "0dcacf9f37e1f917b98c887899c5c419529b4c52",
+      "source_git_mode": "100644",
+      "bytes": 1162
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/references/评级体系说明.md",
+      "sha256": "c8eb78b212a8cfe11532e42afbd559bb12715f42713fb16a0510f811b12488d0",
+      "source_git_blob_sha": "3e69cfcf48e5514365453ed8730b1d56a6fd5bc7",
+      "source_git_mode": "100644",
+      "bytes": 1371
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/requirements.txt",
+      "sha256": "37b1dec85d3113ebe5499ccad9891a2606ea681fa98dc08fa2066e5477775b5c",
+      "source_git_blob_sha": "61599cb45654f5bd36a2ff0dcb129109aee8dc44",
+      "source_git_mode": "100644",
+      "bytes": 851
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/scripts/eastmoney_adapter.py",
+      "sha256": "c40aea06d3e767e1546dcd3bfa67a078979a8c6da447d77e0fde1d187b9b8f5a",
+      "source_git_blob_sha": "d5bfddb36f1caf7094ffbdf1fb14796bc9296b59",
+      "source_git_mode": "100644",
+      "bytes": 11363
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/scripts/error_logger.py",
+      "sha256": "a83e43ccac20347d674b4f0c8036ab2ce3e475dc380512c2fc7383dc7926b5b6",
+      "source_git_blob_sha": "80c2328af5f5ab3720d3beddfcb04defc99a41d4",
+      "source_git_mode": "100644",
+      "bytes": 4809
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/scripts/generate_report.py",
+      "sha256": "aedbe08a7a0defbff7a6673da8b6b064e1e0cff6d74c2ff0c0579bce595b740b",
+      "source_git_blob_sha": "ca20306cde18edbeb56dd0ccf1ccb1dabaab4f0b",
+      "source_git_mode": "100644",
+      "bytes": 11506
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/scripts/pdf_downloader.py",
+      "sha256": "276e85ea68af760bc5671c5769a0aa88f5d166491f152427c199819e41535761",
+      "source_git_blob_sha": "ed0703be3360468503aaa1bc8b6c37198f06c3c5",
+      "source_git_mode": "100644",
+      "bytes": 11163
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/scripts/pdf_parser.py",
+      "sha256": "5e4f93dbb3f6dd4a397bcf4edaffcabe7fadc69eff4195f3cc35f1e6c1b917e9",
+      "source_git_blob_sha": "434d5257c39cd3d46c8d05e2a7cb9fdfef60e147",
+      "source_git_mode": "100644",
+      "bytes": 19887
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/scripts/report_quality_gate.py",
+      "sha256": "be623ccf98d2fe8ea8dec0a4117a0bc7eb1406160ab125ab70d1319cb4d164b4",
+      "source_git_blob_sha": "65d77e9610abe2020c9519bc00ff410e43ddd3db",
+      "source_git_mode": "100644",
+      "bytes": 5253
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/scripts/report_router.py",
+      "sha256": "4df5123e35d26f90a03a59ebcffeb95b027548ce7e747cc57811b7f1977a9115",
+      "source_git_blob_sha": "7b763521694f5af17cc5d344018266aea3953d71",
+      "source_git_mode": "100644",
+      "bytes": 11848
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/scripts/report_validator.py",
+      "sha256": "8b049c3ca38abf809d563d762d03b7e18254b7e34ff8c01cd3a75b82d93ad643",
+      "source_git_blob_sha": "ce15952a45d18b25dfd65f7343453719cc87f848",
+      "source_git_mode": "100644",
+      "bytes": 17962
+    },
+    {
+      "source_path": "egs_skill/broker-research-analyst/tests/test_adapter.py",
+      "sha256": "e5ffb1b73491cc15c9ada3dc51422e291b5d3dd35ecf944bd203f77426118782",
+      "source_git_blob_sha": "ce9e99196a718b7fc7c7f858cf15028a246fca70",
+      "source_git_mode": "100644",
+      "bytes": 2578
+    }
+  ]
+}

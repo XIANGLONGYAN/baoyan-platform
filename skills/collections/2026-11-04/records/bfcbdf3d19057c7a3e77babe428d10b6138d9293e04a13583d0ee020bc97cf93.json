@@ -1,0 +1,101 @@
+{
+  "id": "OpenAisec/Miko@85f6ab54577064f42b64095213a5b236d458ba82:data/skills/web-access/SKILL.md",
+  "repository": "OpenAisec/Miko",
+  "source_url": "https://github.com/OpenAisec/Miko/blob/85f6ab54577064f42b64095213a5b236d458ba82/data/skills/web-access/SKILL.md",
+  "source_path": "data/skills/web-access/SKILL.md",
+  "source_commit": "85f6ab54577064f42b64095213a5b236d458ba82",
+  "retrieved_at": "2026-11-04T21:40:14.112009+00:00",
+  "source_git_blob_sha": "c3ee740f80284f8820f6b6738289c7137d2c26f5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 904,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:推免:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/skills/web-access/scripts/check-deps.mjs",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "web-access",
+  "description": "所有联网操作必须通过此 skill 处理，包括：搜索、网页抓取、登录后操作、网络交互等。",
+  "sha256": "58d70080c976bf172ea0d3c9027d01bdb26bb4088de6b7b464511750330f299c",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/OpenAisec/Miko/85f6ab545770/data/skills/web-access/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills/web-access/.claude-plugin/marketplace.json",
+      "sha256": "f008631cd33408ed16f3cb828cc108b9fdf5ced64e02a5aaf3872d88a0e50659",
+      "source_git_blob_sha": "55668f0a788bdde22119b7f28071b030c8518892",
+      "source_git_mode": "100644",
+      "bytes": 463
+    },
+    {
+      "source_path": "data/skills/web-access/.claude-plugin/plugin.json",
+      "sha256": "98ae113d4ea3e64cdf7c47d0c44de03440fa42ac7c9102ee201d1f4784267006",
+      "source_git_blob_sha": "04f365a3d87564b4d3d0a510b30965e9c261e98e",
+      "source_git_mode": "100644",
+      "bytes": 474
+    },
+    {
+      "source_path": "data/skills/web-access/.gitignore",
+      "sha256": "1746cae748f71636c1d8076236baf2fc93370da0c6784ed47be4e3314ac5cf53",
+      "source_git_blob_sha": "72dd5c14998ada3eee0de1354cb0454ba0c74d2b",
+      "source_git_mode": "100644",
+      "bytes": 46
+    },
+    {
+      "source_path": "data/skills/web-access/README.md",
+      "sha256": "8e322a5547159fb8d46c7183da81c8d4548fc2442a4d411e7e39bfec2bb92153",
+      "source_git_blob_sha": "ecbba7bb5e1d6016b7aff3e8732297835408e657",
+      "source_git_mode": "100644",
+      "bytes": 8880
+    },
+    {
+      "source_path": "data/skills/web-access/references/cdp-api.md",
+      "sha256": "486a8a0199da0d3bdf6e15fc87346dce497db97eca3eb6aa9a21d07c06988d6e",
+      "source_git_blob_sha": "e64c838742f84b2e16e61665e0ac56c55b176cb3",
+      "source_git_mode": "100644",
+      "bytes": 3811
+    },
+    {
+      "source_path": "data/skills/web-access/references/site-patterns/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "data/skills/web-access/scripts/cdp-proxy.mjs",
+      "sha256": "e674a8a3e81efaf4796144bda3cb5261fe178034b162e09c84f54456ebdd1f0e",
+      "source_git_blob_sha": "08668514e6ba7e8e722340b62eacf56d7707bfa0",
+      "source_git_mode": "100644",
+      "bytes": 23390
+    },
+    {
+      "source_path": "data/skills/web-access/scripts/find-url.mjs",
+      "sha256": "460090f88081d531a004135a2801f26243ccbb50d98d8202f47fee9163d1653d",
+      "source_git_blob_sha": "bfff7cc077cb15d35d72c51cab77d16c30f0e6ed",
+      "source_git_mode": "100644",
+      "bytes": 9458
+    },
+    {
+      "source_path": "data/skills/web-access/scripts/match-site.mjs",
+      "sha256": "75a5bd66db947dc7cb894f2c14ba04845fca832d22ca664edd8e471eb72125c1",
+      "source_git_blob_sha": "36f6c47513c79d4cd4eb0c9b5466359c1b3830eb",
+      "source_git_mode": "100644",
+      "bytes": 1664
+    }
+  ]
+}

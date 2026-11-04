@@ -1,0 +1,219 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/media-news-digest/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/media-news-digest/SKILL.md",
+  "source_path": "data/media-news-digest/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:28:32.122016+00:00",
+  "source_git_blob_sha": "97036797dccbcc9857c639e9b72cfb0af441e9fc",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "media-news-digest",
+  "description": "Generate media & entertainment industry news digests. Covers Hollywood trades (THR, Deadline, Variety), box office, streaming, awards season, film festivals, and production news. Four-source data collection from RSS feeds, Twitter/X KOLs, Reddit, and web search. Pipeline-based scripts with retry mechanisms and deduplication. Supports Discord and email output with PDF attachments.",
+  "sha256": "b383e8d0eba6333d1b4dcab8b038495dd2d8b813278f50ca79e5baf0d63aa489",
+  "candidate_categories": [
+    "information",
+    "outreach",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/media-news-digest/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/media-news-digest/CHANGELOG.md",
+      "sha256": "2e1fa1465db140fa92774029fad4a4b05eb3c19afcb27961da49bc23265a407e",
+      "source_git_blob_sha": "bcb073f2daf84b374bf25359c922549aeaea8741",
+      "source_git_mode": "100755",
+      "bytes": 8376
+    },
+    {
+      "source_path": "data/media-news-digest/CONTRIBUTING.md",
+      "sha256": "a5d7602e48298dffd3645cd1e8280f8b4a8a1c528bdb1ebb4e321f5f056b0f22",
+      "source_git_blob_sha": "1a8dfaef8bc6547e46b8868a4ecab5ffa993edde",
+      "source_git_mode": "100755",
+      "bytes": 2340
+    },
+    {
+      "source_path": "data/media-news-digest/README.md",
+      "sha256": "046dc3ff08c7b54df606e2358d6d7a6ce312aa1cb262306f50cab045719a0b8c",
+      "source_git_blob_sha": "1861f41705d7952ef734d551cb8366c872fd2560",
+      "source_git_mode": "100755",
+      "bytes": 3853
+    },
+    {
+      "source_path": "data/media-news-digest/README_CN.md",
+      "sha256": "8cf35398be03f777ed4befe67a1967f7ffe06cd6c46dcce0fcfe319c8ae1de8e",
+      "source_git_blob_sha": "dd0152529b3ca059fe5e7352eade26fb84fc338d",
+      "source_git_mode": "100755",
+      "bytes": 3291
+    },
+    {
+      "source_path": "data/media-news-digest/config/defaults/sources.json",
+      "sha256": "947b4e0c51b03b42cce4b871807b4af323a20e48edeac15a9e14342ae42f9d55",
+      "source_git_blob_sha": "5f3a4cb1d18d336bf42c5eab06fce6cf7e906517",
+      "source_git_mode": "100755",
+      "bytes": 27497
+    },
+    {
+      "source_path": "data/media-news-digest/config/defaults/topics.json",
+      "sha256": "824eeea1cee2c7128a5d3a75f6357a547d1b44659b528c47053b9a289503004d",
+      "source_git_blob_sha": "1dc57146d6a9fbb7134b010598221e7e5cf0b6b6",
+      "source_git_mode": "100755",
+      "bytes": 11502
+    },
+    {
+      "source_path": "data/media-news-digest/config/schema.json",
+      "sha256": "a2fcd8d9fa0d04f570e907ee4afdfabce792ad5f7a555cac6cb9a7aee9f9f683",
+      "source_git_blob_sha": "4cd8548c4c191d8f46551d38aa834e59bdaa9343",
+      "source_git_mode": "100755",
+      "bytes": 5202
+    },
+    {
+      "source_path": "data/media-news-digest/references/digest-prompt.md",
+      "sha256": "acb4697c1f964c525760464c281988aae1b87187e6eed0035b1bf938396b9b52",
+      "source_git_blob_sha": "58a300d4bed778a604fb164766482bc7bd890ff8",
+      "source_git_mode": "100755",
+      "bytes": 7006
+    },
+    {
+      "source_path": "data/media-news-digest/references/templates/discord.md",
+      "sha256": "eabd5d17b297f0eeb0e123be3b05806e67410fa83ff99979a95735fd42a237ec",
+      "source_git_blob_sha": "643f4bda36726532f9d671cbac9e625bc77aa374",
+      "source_git_mode": "100755",
+      "bytes": 1686
+    },
+    {
+      "source_path": "data/media-news-digest/references/templates/email.md",
+      "sha256": "5ccfe2924d7bbbc73ea90ba4b29af9bb86b90ee24f8ff7c524dbc5871c0f422a",
+      "source_git_blob_sha": "b64e6693519909392a870d306cc92e0bba8d9331",
+      "source_git_mode": "100755",
+      "bytes": 3013
+    },
+    {
+      "source_path": "data/media-news-digest/requirements.txt",
+      "sha256": "ed9da2b88df18803c94f19851b8f82f3e1419eb802aee87c0ee7f95faad2c7d0",
+      "source_git_blob_sha": "984427aa6205a78ce7a15601a3f62408954ba8ae",
+      "source_git_mode": "100755",
+      "bytes": 633
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/config_loader.py",
+      "sha256": "8c9970247b7b40d75306f87c9f2eab6eff3def8b568ddef8a948fcf5af557ac2",
+      "source_git_blob_sha": "a7499eaadd398aec127da47477e91bfc3dbe7554",
+      "source_git_mode": "100755",
+      "bytes": 8713
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/enrich-articles.py",
+      "sha256": "ed8097d4b2e9a57557e82f51f3aa1407faa966b72fe830e1cffc02e29366f2ce",
+      "source_git_blob_sha": "553841023867e852b2cd1f10e6b914b3f9b43683",
+      "source_git_mode": "100755",
+      "bytes": 9638
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/fetch-reddit.py",
+      "sha256": "6ca2eecdcabfcd319fa3f781bc6a1b8a3ae1c8b6f116cdbda9aa1e7619987c20",
+      "source_git_blob_sha": "1f8c21952e3ebfb46cbdab34f45b648c822b3526",
+      "source_git_mode": "100755",
+      "bytes": 12540
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/fetch-rss.py",
+      "sha256": "0341c68b0fb380cb6db79e23ac97dc573aa33648b715ca832c8b61143614315f",
+      "source_git_blob_sha": "66d8aed4fbe8eb043a4043cf7988aecd76780e87",
+      "source_git_mode": "100755",
+      "bytes": 19906
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/fetch-twitter.py",
+      "sha256": "a0324c63ae4e856bc09349cf491216d318bd3d04a3cff78e92e1e3925304e8dd",
+      "source_git_blob_sha": "a24c2ac74e15b01c7f320c6bea2f8bede6daa83e",
+      "source_git_mode": "100755",
+      "bytes": 29188
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/fetch-web.py",
+      "sha256": "114d47290c2e269e1f6766d9af8c9e07434846bdac61606930c0fefcdc65ba36",
+      "source_git_blob_sha": "21ec89478bd62356d8836a41476457640304bc91",
+      "source_git_mode": "100755",
+      "bytes": 27512
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/generate-pdf.py",
+      "sha256": "c9744c8e01d95fe2bbda9138ce7f6b3b056969269715549cdefabaf0d4d0e4b0",
+      "source_git_blob_sha": "92ec6ef7958c1d4fb116dd8226c4d0d05d6b6865",
+      "source_git_mode": "100755",
+      "bytes": 10135
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/merge-sources.py",
+      "sha256": "e1fc7b85c8f2e39bcc0868a16b148919777452472dd113bb376e414c66cf4c89",
+      "source_git_blob_sha": "e46be596640a050d28e8950890001a71c0c1432d",
+      "source_git_mode": "100755",
+      "bytes": 26302
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/run-pipeline.py",
+      "sha256": "e188661fcc82966c4bdc8cf84d5271d416f1a54fdfe195ee064ba6b850563dc2",
+      "source_git_blob_sha": "6bce84716adab009dcf37b56a1351325cf7b097e",
+      "source_git_mode": "100755",
+      "bytes": 11192
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/sanitize-html.py",
+      "sha256": "07d9b7d6e6f14264f9c3d361f48cf19c1972f90c49b06650ccc77754ae0199e4",
+      "source_git_blob_sha": "433698400ea4d6e815a638fd63a380c024b220a9",
+      "source_git_mode": "100755",
+      "bytes": 7579
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/send-email.py",
+      "sha256": "6c136d9cc6ef90a5f70e1adc3d4df3c525c799b5b56d222b21747b9552fefe6c",
+      "source_git_blob_sha": "7c889ae7019a53932dad7f0157fce2520bfed6a4",
+      "source_git_mode": "100755",
+      "bytes": 5349
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/source-health.py",
+      "sha256": "2c6c8ec892ed7baabd4217b26a56aa768d74037fd996e307cd5c01a903d7ddde",
+      "source_git_blob_sha": "b65fb78aef475fe7cd87d8f44cedaf33cceaf4f6",
+      "source_git_mode": "100755",
+      "bytes": 5081
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/summarize-merged.py",
+      "sha256": "23af2c909033c6cf30e3f1a93fa921c89b63c23da295aec190485168d8967a91",
+      "source_git_blob_sha": "ec5b389e4fae05c839c3a0a7cb542be2b977d025",
+      "source_git_mode": "100755",
+      "bytes": 3628
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/test-pipeline.sh",
+      "sha256": "45702ff4a64cce1f25cb265951983de039eff90050a3b139eef6823a882c7989",
+      "source_git_blob_sha": "4236f664799e9c9ad6dd4ddbcc7d10cc615ac4cd",
+      "source_git_mode": "100755",
+      "bytes": 11282
+    },
+    {
+      "source_path": "data/media-news-digest/scripts/validate-config.py",
+      "sha256": "24c13d787465b0532adfe4d4d531a92b47d87b30af1a39f15fbf26c8413de424",
+      "source_git_blob_sha": "737081ce20caf697fb0267ae66a34674a0bcb07e",
+      "source_git_mode": "100755",
+      "bytes": 9939
+    }
+  ]
+}

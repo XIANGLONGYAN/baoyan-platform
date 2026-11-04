@@ -1,0 +1,58 @@
+{
+  "id": "pollinations/pollinations@870797edfaeba137a73adada480aee88491cda16:.claude/skills/monitor-services/SKILL.md",
+  "repository": "pollinations/pollinations",
+  "source_url": "https://github.com/pollinations/pollinations/blob/870797edfaeba137a73adada480aee88491cda16/.claude/skills/monitor-services/SKILL.md",
+  "source_path": ".claude/skills/monitor-services/SKILL.md",
+  "source_commit": "870797edfaeba137a73adada480aee88491cda16",
+  "retrieved_at": "2026-11-04T20:30:31.968476+00:00",
+  "source_git_blob_sha": "d36d5d4e5dd4a0c1266925582ae46dd390dda964",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 5268,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "monitor-services",
+  "description": "Check the active Pollinations GPU backends and recover a confirmed failure of an existing worker when the task authorizes repair. Use for recurring health checks and GPU incidents; use manage-vast-gpu-fleet for replacements.",
+  "sha256": "be8cdda42e099fcaf5f0e3bc897d9bc683baa2e58463971b783bfc3759d0930a",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".claude/skills/manage-vast-gpu-fleet/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/pollinations/pollinations/870797edfaeb/.claude/skills/monitor-services/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "enter.pollinations.ai/observability/endpoints/model_health.pipe",
+      "sha256": "50f3d7026b18efc76ba22b49e5fbaa7d8d59dac760334d281d54dc4dee680ce8",
+      "source_git_blob_sha": "4fbb2389636eaed72c0617e612e255aa9f6dbf35",
+      "source_git_mode": "100644",
+      "bytes": 4977
+    },
+    {
+      "source_path": "enter.pollinations.ai/observability/endpoints/recent_server_errors.pipe",
+      "sha256": "ad85ec7defb12cc0217e60622270943cb9156eb46c02a386df4c7562bb0a6335",
+      "source_git_blob_sha": "96ac09280e4ff7e9f0e4f77a2a1b98855cf0fbee",
+      "source_git_mode": "100644",
+      "bytes": 857
+    },
+    {
+      "source_path": "operations/infrastructure/gpu/GPU_INSTANCES.md",
+      "sha256": "a4015b4bfedac7cf29696222d9c2231b23276149d5f53b6df0170bbef2b490e1",
+      "source_git_blob_sha": "00f84444be07108a763d7bd37f2c02a40249b68a",
+      "source_git_mode": "100644",
+      "bytes": 46832
+    }
+  ]
+}

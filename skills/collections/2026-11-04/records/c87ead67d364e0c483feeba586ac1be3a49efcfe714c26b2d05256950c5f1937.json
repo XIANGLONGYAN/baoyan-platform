@@ -1,0 +1,275 @@
+{
+  "id": "openai/plugins@b767f8fa3be1a22b093127dd59956c91ecffca9d:plugins/zoom/skills/cobrowse-sdk/SKILL.md",
+  "repository": "openai/plugins",
+  "source_url": "https://github.com/openai/plugins/blob/b767f8fa3be1a22b093127dd59956c91ecffca9d/plugins/zoom/skills/cobrowse-sdk/SKILL.md",
+  "source_path": "plugins/zoom/skills/cobrowse-sdk/SKILL.md",
+  "source_commit": "b767f8fa3be1a22b093127dd59956c91ecffca9d",
+  "retrieved_at": "2026-11-04T20:12:40.187979+00:00",
+  "source_git_blob_sha": "71b853de2a1ef0ed519e6dc73171cfa3ab54af0d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7749,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:offer comparison:page2",
+    "skillsmp:pagination-followup:study plan:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "zoom-cobrowse-sdk",
+  "description": "Use when using Cobrowse.",
+  "sha256": "00fb2c1a24c1cc39730605ce683edee5be402384fb972d310050390f6d30beaa",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/zoom/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/openai/plugins/b767f8fa3be1/plugins/zoom/skills/cobrowse-sdk/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/RUNBOOK.md",
+      "sha256": "0ca9108d09d6d8be0e31536017dbb6207c7391018185a01b4579f7cb609a84f2",
+      "source_git_blob_sha": "64f4387835927770aea12fd698fb841b9ecdb3ba",
+      "source_git_mode": "100644",
+      "bytes": 2769
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/agents/openai.yaml",
+      "sha256": "805daf2a8765c50c654e1b2c423767b86aa0d700bf0ac9b04dba17e2cb59cd8a",
+      "source_git_blob_sha": "f46769d3b1b14f1666fd48a3659572ed023815ad",
+      "source_git_mode": "100644",
+      "bytes": 134
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/concepts/distribution-methods.md",
+      "sha256": "7aba87cbad056b947cc0cca468028b5757a42b8d9b2ab133376e30509617a15b",
+      "source_git_blob_sha": "91d0f71d52ddaed8bbf1ddd542524324da429710",
+      "source_git_mode": "100644",
+      "bytes": 348
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/concepts/jwt-authentication.md",
+      "sha256": "0544d840ad5e462af18ccaa94f7870b24281dc418c15a3e5acce1863331bab19",
+      "source_git_blob_sha": "2f08ecf489cc9a8f1ee64ea024a11c0b4d9e756d",
+      "source_git_mode": "100644",
+      "bytes": 362
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/concepts/session-lifecycle.md",
+      "sha256": "05f9879e6e4e4c2bae7236bcf00fb1fd6f3aad050dc0d09fb6a9e5971e01aa42",
+      "source_git_blob_sha": "f61984358215ac6d09436da28e7685fdb7509fc9",
+      "source_git_mode": "100644",
+      "bytes": 360
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/concepts/two-roles-pattern.md",
+      "sha256": "8bdac674622343a8b1983e29bd49c8437ec73e5090e39fe50f12cae1afb3dfe6",
+      "source_git_blob_sha": "06920522e0b0b061ddfdbdc8cf2ea90e44cd035e",
+      "source_git_mode": "100644",
+      "bytes": 1389
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/examples/agent-integration.md",
+      "sha256": "88ae5afd26c768b5b1bf8403ca39cc2ef0bf2854eb6a363ff719cb405b9b0253",
+      "source_git_blob_sha": "afb2fb0b1e6d9402e0f2c25c90f8fe9c43b41ef8",
+      "source_git_mode": "100644",
+      "bytes": 217
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/examples/annotations.md",
+      "sha256": "e61e613c6781a26a0aa80839f73e12e3f3d8bcc1ed16012cb7f314dc7864e13b",
+      "source_git_blob_sha": "b2906b83654ef1c212113a4db3465e98b1ebbbe8",
+      "source_git_mode": "100644",
+      "bytes": 224
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/examples/auto-reconnection.md",
+      "sha256": "4ba6fd9ceddaaadaf4da6f93595f78ad20b8ec07613797b2d73eaa515ff7951b",
+      "source_git_blob_sha": "c59153f3e35d33d036b9f2298109db38288e08a7",
+      "source_git_mode": "100644",
+      "bytes": 213
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/examples/byop-custom-pin.md",
+      "sha256": "0d3f68eb0ab4e9d6ed06d69d5c52de8ac6828c6ea736be4690391ed89b42613b",
+      "source_git_blob_sha": "0e80dbbd7f79573d19ead28f003468c091205b92",
+      "source_git_mode": "100644",
+      "bytes": 223
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/examples/customer-integration.md",
+      "sha256": "cf3f579494b54500fb3a758ace40e80b6dc647d4cd045282dac7ea51542e612a",
+      "source_git_blob_sha": "3d9156fb6cf2e926458fc5acbe0ad085c1d66199",
+      "source_git_mode": "100644",
+      "bytes": 222
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/examples/multi-tab-persistence.md",
+      "sha256": "b78f692d3752422929a802fc48379ccbbc2011d1707a878277a82bfd28108712",
+      "source_git_blob_sha": "6f80e37628c9a344f76df58362d3d785e285831a",
+      "source_git_mode": "100644",
+      "bytes": 228
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/examples/privacy-masking.md",
+      "sha256": "42da992d9f88f52d7c22a3de8513e11f49aa1a18a32e49973018e7af4a837501",
+      "source_git_blob_sha": "58c16b15d78214053afce14a41555b5f3789ce33",
+      "source_git_mode": "100644",
+      "bytes": 218
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/examples/remote-assist.md",
+      "sha256": "4effa3cabfaa876f8db479cdca23eccfc71c608a14da5fae1130ec9e8c01e90b",
+      "source_git_blob_sha": "631055ea9cc8135de003a1deb4f883d186aa1733",
+      "source_git_mode": "100644",
+      "bytes": 231
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/examples/session-events.md",
+      "sha256": "7de2fa50c500ab7527283e8040727b547624dcf56c5e6120fee0019fe1876d74",
+      "source_git_blob_sha": "c1d1f453e892c7736a3759d412fb254b68ec4fd7",
+      "source_git_mode": "100644",
+      "bytes": 220
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/get-started.md",
+      "sha256": "78c758ef90f5e59f30e35087a81dcc84ca5138451988513ead7c3eb3684ca1f3",
+      "source_git_blob_sha": "559a8cf482458916f5ac217b7230d54a91302b6e",
+      "source_git_mode": "100644",
+      "bytes": 14871
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/api-official.md",
+      "sha256": "4b0fcacac4c61a698b51742afc9ba75c09501805e3d65e4e4f043dc07e684980",
+      "source_git_blob_sha": "09307df3a21409299c10c26690ac7f0182170967",
+      "source_git_mode": "100644",
+      "bytes": 1676
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/api-reference.md",
+      "sha256": "68525140dde8a2090d297aedaf1d8207159da0b153474cf80b23eb6e56e988db",
+      "source_git_blob_sha": "2f96d3b3db9b0d78b3aa31a49f8325ddf6a64768",
+      "source_git_mode": "100644",
+      "bytes": 117
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/api.md",
+      "sha256": "8bd6312fe45ecf19c52dbc27495ca3454d0cd4cb842d0ccd334234dbfded79eb",
+      "source_git_blob_sha": "fcec5efe7a9cb3bd087ab0b2300bfe6119ce1f73",
+      "source_git_mode": "100644",
+      "bytes": 74
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/authorization-official.md",
+      "sha256": "cd88175c41640439aaf46d00453ea91f3c7b67abbdc1f62831ab222d1c194b3f",
+      "source_git_blob_sha": "722b85892327501031056671ae724d74c930c5a0",
+      "source_git_mode": "100644",
+      "bytes": 2001
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/authorization.md",
+      "sha256": "7e7d68f5c0935b56902d4c4868cfef8ae88e191ac90d25b9ef52975096e9fb63",
+      "source_git_blob_sha": "8e0f6864311f0b3f8c168efc81c2a86a2c32293a",
+      "source_git_mode": "100644",
+      "bytes": 104
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/environment-variables.md",
+      "sha256": "13ee5182ca7dced6701f1cbae21b9d26d356330033066a5870eb5a6ba459ad3d",
+      "source_git_blob_sha": "d9c3b5bb0e16b566729f39958972dd3b3d2222d1",
+      "source_git_mode": "100644",
+      "bytes": 778
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/error-codes.md",
+      "sha256": "f991155e55e08d7f4b77355d667f48ec9a1e11bc1ba4da4f17cbbce5715295c4",
+      "source_git_blob_sha": "8574b439b5b1e9cfc14ef18040253dec9b9f91d6",
+      "source_git_mode": "100644",
+      "bytes": 190
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/features-official.md",
+      "sha256": "b9b2a7cc3b7942a32dc4e94237824c3ca5e4960f8966363b8006c54c6475ee43",
+      "source_git_blob_sha": "96574f511242b03621ff01e03156a3e4be25defb",
+      "source_git_mode": "100644",
+      "bytes": 1925
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/features.md",
+      "sha256": "c9438780bb1db6e70710ed1a3e0dcfe518a202d609ec801cdc8929f871c6b4e9",
+      "source_git_blob_sha": "7c9725fa51db958fe20d5fdabf18f1dac10f8727",
+      "source_git_mode": "100644",
+      "bytes": 89
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/full-guide.md",
+      "sha256": "d841d4a4079036c3bf24989276be3de2f917226f3ef17fee9fda82b8fe3b4d7c",
+      "source_git_blob_sha": "783adbee419a18123db5c9db9c9d69f55e95a942",
+      "source_git_mode": "100644",
+      "bytes": 32578
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/get-started-official.md",
+      "sha256": "380ea77b739f7304e1ff4cd6328b37bb85c849229a68c5a2911a28cdbdf63cd1",
+      "source_git_blob_sha": "c0c9ed62c3bd91c21eb02d80256e5a10e0e3b167",
+      "source_git_mode": "100644",
+      "bytes": 1993
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/get-started.md",
+      "sha256": "bb5734fe1018eefbccff985e2328f7111bc3038b1672ac915e5023ae9cf1c9a2",
+      "source_git_blob_sha": "db6d6831a7432aae9eb51fda21a4391880af2a13",
+      "source_git_mode": "100644",
+      "bytes": 98
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/session-events.md",
+      "sha256": "bc9a0d8e1d1e2c3a94dd3beff31c94455c5210d62878b162468af260e98b9d5e",
+      "source_git_blob_sha": "a99f29c2647ff3f2b23b49101e66c8032708427a",
+      "source_git_mode": "100644",
+      "bytes": 150
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/references/settings-reference.md",
+      "sha256": "b24a61b3cb414ff66c41a9848cec23b0f14b12d379e7a997eca2b21859919203",
+      "source_git_blob_sha": "d3529aa65c722a4c9e7651664c6d743da0fff191",
+      "source_git_mode": "100644",
+      "bytes": 193
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/troubleshooting/browser-compatibility.md",
+      "sha256": "fa936308d8993a504be26a593ba3c5a5ef8084a8f1042e4516f2735918dac98d",
+      "source_git_blob_sha": "aa595c6a2fd7086b32e0f86f672359b6f98d1161",
+      "source_git_mode": "100644",
+      "bytes": 227
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/troubleshooting/common-issues.md",
+      "sha256": "07df915acbca4f14cd6a167a118143758749cf96e34d02274ad91290bcaa84af",
+      "source_git_blob_sha": "34554d707b8d5fe02c140dd27174f27218fa87cf",
+      "source_git_mode": "100644",
+      "bytes": 2538
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/troubleshooting/cors-csp.md",
+      "sha256": "59bd2b339481a6c01f93faa3c06457c3e3219a84640f1576e9c8b52adb2473b4",
+      "source_git_blob_sha": "ea3757780823588fa339234f163e4033d20b69b5",
+      "source_git_mode": "100644",
+      "bytes": 283
+    },
+    {
+      "source_path": "plugins/zoom/skills/cobrowse-sdk/troubleshooting/error-codes.md",
+      "sha256": "e77d95781b16d1446312932281fc1e72ed2fbe0b979d6adafe4d23830b38bcbf",
+      "source_git_blob_sha": "7f7cb56a1ad29b8f90538ea6adc4e85cb44cfc7b",
+      "source_git_mode": "100644",
+      "bytes": 216
+    }
+  ]
+}

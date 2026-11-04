@@ -4,32 +4,88 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/simpy/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/simpy/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:39:14.840522+00:00",
+  "retrieved_at": "2026-11-04T22:00:22.883563+00:00",
   "source_git_blob_sha": "210bf6d637bb0c0e74220e37d5bc33d853037616",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:39:14.840522+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "simpy",
-  "description": "Process-based discrete-event simulation framework in Python. Use this skill when building simulations of systems with processes",
+  "description": "Process-based discrete-event simulation framework in Python. Use this skill when building simulations of systems with processes, queues, resources, and time-based events such as manufacturing systems, service operations, network traffic, logistics, or any system where entities interact with shared resources over time.",
   "sha256": "cd4babd52e04ad11ddc4a3d9690b1d223d3ff524f5ef50481cb5d5ced46119b2",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/simpy/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/simpy/references/events.md",
+      "sha256": "ec53d2242372565fdbbe15c6d85ac65be79558bec589abda9f658851ea2856a7",
+      "source_git_blob_sha": "3b215a776a08cb8cace6d21ec6ba8fe2fcc29c14",
+      "source_git_mode": "100755",
+      "bytes": 8579
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/simpy/references/monitoring.md",
+      "sha256": "115230919df1c97b49a599720e025ac9f7514cf12613b2765e208ed708aad20a",
+      "source_git_blob_sha": "8a1abd52a69e0b161023498a6c4e1a66d92dcd89",
+      "source_git_mode": "100755",
+      "bytes": 12923
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/simpy/references/process-interaction.md",
+      "sha256": "07607eae087b6bd07b83acd76c23135a8376a52c01b06f02f2ebc4e8bd2bf5b5",
+      "source_git_blob_sha": "158d0d0af4c9de9fa2e5a7bd7a184d42ef0bcf96",
+      "source_git_mode": "100755",
+      "bytes": 11525
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/simpy/references/real-time.md",
+      "sha256": "70c08f55ab65c5ff92d2b17023485b42be8a82b2a8139b6437263352b9fb3aa2",
+      "source_git_blob_sha": "70ba789d8781c83e1109670375fb336a7d81b858",
+      "source_git_mode": "100755",
+      "bytes": 10728
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/simpy/references/resources.md",
+      "sha256": "3f87b67d8db3bdf7101dfe31f952bf9688fdba3c1b86b5c3a8bec0bfdc5d0e1b",
+      "source_git_blob_sha": "6a12543e1d6bd72106b8e7dfd0572afa40dddc80",
+      "source_git_mode": "100755",
+      "bytes": 7327
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/simpy/scripts/basic_simulation_template.py",
+      "sha256": "664c2d8427a14f0a9db9e4f9cd3138e1d8f8a83702fa31e99115b6c2d8bd0210",
+      "source_git_blob_sha": "a047fed9fde3367cd1f3efa05e5ea8df8e07df52",
+      "source_git_mode": "100755",
+      "bytes": 5558
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/simpy/scripts/resource_monitor.py",
+      "sha256": "e069449c87109851e8fe0b6d9e899dfef8c37065e420a6d5f661765e58588b86",
+      "source_git_blob_sha": "e2f623dc87d702252186cf5c6985d23198d9007a",
+      "source_git_mode": "100755",
+      "bytes": 11680
+    }
+  ]
 }

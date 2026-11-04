@@ -1,0 +1,70 @@
+{
+  "id": "Agents365-ai/365-skills@0a1679d1c9188656b104eddea9ae8d677920f13c:plugins/figshare/skills/figshare-skill/SKILL.md",
+  "repository": "Agents365-ai/365-skills",
+  "source_url": "https://github.com/Agents365-ai/365-skills/blob/0a1679d1c9188656b104eddea9ae8d677920f13c/plugins/figshare/skills/figshare-skill/SKILL.md",
+  "source_path": "plugins/figshare/skills/figshare-skill/SKILL.md",
+  "source_commit": "0a1679d1c9188656b104eddea9ae8d677920f13c",
+  "retrieved_at": "2026-11-04T20:41:30.802045+00:00",
+  "source_git_blob_sha": "dbbd14f7ce925cf8aa3de09e70de07b23c7ca173",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 100,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "figshare-skill",
+  "description": "Use whenever the user wants to interact with Figshare - searching public datasets/articles, downloading Figshare files, listing their own articles/collections/projects, creating or updating articles, or uploading files (including large multi-part uploads) via the Figshare v2 REST API. Trigger on mentions of \"figshare\", figshare DOIs (10.6084/m9.figshare.*), figshare.com URLs, or phrases like \"upload my dataset to figshare\", \"publish to figshare\", \"get figshare article\".",
+  "sha256": "c4e9854fb2fe0fbdc0d6f558ae6ce022f36e6e8b523c0d63b197b27eed20c4eb",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/figshare/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Agents365-ai/365-skills/0a1679d1c918/plugins/figshare/skills/figshare-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/figshare/skills/figshare-skill/.gitignore",
+      "sha256": "4affbd8df39c858757239ec9d0220ca1b25623ddb7be6d888996adb1c6b4020f",
+      "source_git_blob_sha": "4a6b2e3807ab4a5b69e57c66fde7f54a8c926e9c",
+      "source_git_mode": "100644",
+      "bytes": 22
+    },
+    {
+      "source_path": "plugins/figshare/skills/figshare-skill/agents/openai.yaml",
+      "sha256": "d9b9ba076c34610e274cff9463f7ed3e4d89c29c181aff7ffcd1c0c7484f7082",
+      "source_git_blob_sha": "def04025b91f3ca9838c2637dcc2941d43c70abd",
+      "source_git_mode": "100644",
+      "bytes": 222
+    },
+    {
+      "source_path": "plugins/figshare/skills/figshare-skill/scripts/download.sh",
+      "sha256": "d6f52281657a4258b8106f003db0cc36bb1da2d6ffc5b5a9ee38a2dd06c8b5aa",
+      "source_git_blob_sha": "b220d1a3c968567ca9a2fc47410e100c17d41c3e",
+      "source_git_mode": "100755",
+      "bytes": 705
+    },
+    {
+      "source_path": "plugins/figshare/skills/figshare-skill/scripts/new-version.sh",
+      "sha256": "840110905149185e9172677b7694a89c68498aa351cf645b90a0120ddd7d767d",
+      "source_git_blob_sha": "3e1246c4a3c1a19af9d702a8a99d882dcd8bd435",
+      "source_git_mode": "100755",
+      "bytes": 1041
+    },
+    {
+      "source_path": "plugins/figshare/skills/figshare-skill/scripts/upload.sh",
+      "sha256": "5b7a744d7983cee20e27f25febf1d3ae070739baf664475920e85227e317c61a",
+      "source_git_blob_sha": "7db2c6b375150cfd1e328d987ec4b1e10b63b4d2",
+      "source_git_mode": "100755",
+      "bytes": 2179
+    }
+  ]
+}

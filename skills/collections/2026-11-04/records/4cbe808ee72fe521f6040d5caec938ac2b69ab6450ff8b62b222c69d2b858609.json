@@ -4,19 +4,27 @@
   "source_url": "https://github.com/zhangmask/promptfigure-skill/blob/b8b23246a1f489f99417a0e4954512b32799daa1/plugin/adapters/codex/promptfigure/skills/promptfigure-api/SKILL.md",
   "source_path": "plugin/adapters/codex/promptfigure/skills/promptfigure-api/SKILL.md",
   "source_commit": "b8b23246a1f489f99417a0e4954512b32799daa1",
-  "retrieved_at": "2026-11-04T16:08:27.593339+00:00",
+  "retrieved_at": "2026-11-04T21:22:27.826241+00:00",
   "source_git_blob_sha": "1fbccea0d689c5c68fe09441fec6afc9bf856fe9",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 1,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:documents:学术PPT"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:08:27.593339+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "promptfigure-api",
-  "description": "用 promptFigure 生成科研/学术配图（流程图、机制图",
+  "description": "用 promptFigure 生成科研/学术配图（流程图、机制图、管线图、技术路线图、图形摘要），以及优化已有图表、整文批量升级（数据图本地重绘 + 示意图 AI 重构 + 可编辑矢量版 + 追溯台账）。当用户要「画一张图」「生成论文配图/示意图/机制图/graphical abstract」「把论文里的图变好看/变高级」「批量优化整篇文章的图」「要可编辑的矢量图/PPT 版」、给了 PDF/WPS/Word 文稿要配图或要主动建议插图位、或要配置 promptFigure API key、或要用 REST 接口批量出图时使用。走 https://promptfigure.top 的 /api/v1/generate，Bearer pf_ key 鉴权，返回 base64 PNG。强制学术字体规范（图内无衬线、禁手写/花体）与上下文蒸馏规则（原文段落绝不直接进 prompt，先蒸馏成实体/结构/图种三清单再组装）。网页端有多轮问询/二次确认，API 端一次性提交——所以要把用户绘图意图一次说清楚，服务端负责润色成完整示意。",
   "sha256": "cfbbd6b575c03ca1b82800d6b1761a2b9f29501677e5c920b4272964dbca6b07",
   "candidate_categories": [
     "application_writing",
@@ -29,9 +37,87 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/zhangmask/promptfigure-skill/b8b23246a1f4/plugin/adapters/codex/promptfigure/skills/promptfigure-api/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugin/adapters/codex/promptfigure/skills/promptfigure-api/INSTALL.md",
+      "sha256": "b17d2e426c2b57113dd4e98e12c8ad4b7e87d141ac59660f75ca53d2e4d9b6fe",
+      "source_git_blob_sha": "ce63e6c40044678a93c118ccde7b7e6e91f96a18",
+      "source_git_mode": "100644",
+      "bytes": 3272
+    },
+    {
+      "source_path": "plugin/adapters/codex/promptfigure/skills/promptfigure-api/references/api-contract.md",
+      "sha256": "4022a9863ef29bfaff599f8f4a3278554fbfe70f3ad306fe5ea9dd1a6e689acb",
+      "source_git_blob_sha": "73a6ce1692b9b1f368583d0395e466d920d2482c",
+      "source_git_mode": "100644",
+      "bytes": 14794
+    },
+    {
+      "source_path": "plugin/adapters/codex/promptfigure/skills/promptfigure-api/references/deliverables-ledger.md",
+      "sha256": "2f4dbca3308606f8b8318fc20ca268876832b49c4427acf125df9bdda1cecca0",
+      "source_git_blob_sha": "950f41a36d450bd6e0904acaec42a9a4d7de91bf",
+      "source_git_mode": "100644",
+      "bytes": 8429
+    },
+    {
+      "source_path": "plugin/adapters/codex/promptfigure/skills/promptfigure-api/references/document-workflow.md",
+      "sha256": "f0716cd5565e10d58f7e470f4a0745fc38fb8666b5913b61a7181664012f5a78",
+      "source_git_blob_sha": "3bc5112040cc0ffd87feb476a60c0e64771b5c29",
+      "source_git_mode": "100644",
+      "bytes": 16664
+    },
+    {
+      "source_path": "plugin/adapters/codex/promptfigure/skills/promptfigure-api/references/figure-quality-standard.md",
+      "sha256": "bb1634861147762d6b2610bcd1a03b899f64a2896cf453a5a126db48a10e7e17",
+      "source_git_blob_sha": "96c88560cd7e559d2641a251569b8d014e9bf302",
+      "source_git_mode": "100644",
+      "bytes": 6381
+    },
+    {
+      "source_path": "plugin/adapters/codex/promptfigure/skills/promptfigure-api/references/figure-upgrade-workflow.md",
+      "sha256": "a2dfd816e22d7eddb959f7a0c11fb9294aabfe8dea4fd1c72460751dccfa7015",
+      "source_git_blob_sha": "70d1b21df0d83f3e9a03a083a47b99072dd1babf",
+      "source_git_mode": "100644",
+      "bytes": 22142
+    },
+    {
+      "source_path": "plugin/adapters/codex/promptfigure/skills/promptfigure-api/references/proactive-upgrade.md",
+      "sha256": "6e8763ea0e962e45bc804a43a106eede0efb6fd4cb6e290d569d57ec60960901",
+      "source_git_blob_sha": "a26598b0a696888e8c81492ed0a277ab4a5996e1",
+      "source_git_mode": "100644",
+      "bytes": 7441
+    },
+    {
+      "source_path": "plugin/adapters/codex/promptfigure/skills/promptfigure-api/references/prompt-cookbook.md",
+      "sha256": "c2afed8dd4760ed593f3d855cb34423ab1e1301f80c6ee4076817a17983d39c8",
+      "source_git_blob_sha": "4617f50690d4ab9a41bcd06a14e3b9821cdb6e51",
+      "source_git_mode": "100644",
+      "bytes": 9542
+    },
+    {
+      "source_path": "plugin/adapters/codex/promptfigure/skills/promptfigure-api/references/prompt-review-workflow.md",
+      "sha256": "dda5288293120f60533d37c20f5cc2c508a7c08963e42694185fa3641ed91dc5",
+      "source_git_blob_sha": "4ba6d00d0cec4d1bd0d82d937bed3d523babe90e",
+      "source_git_mode": "100644",
+      "bytes": 18947
+    },
+    {
+      "source_path": "plugin/adapters/codex/promptfigure/skills/promptfigure-api/references/setup-guide.md",
+      "sha256": "3d23370a1000f0f56ea0e85dc46ad1d81038a8fa20392df3ff6d419ff9b8e9b3",
+      "source_git_blob_sha": "c35eae997a1054c5036591853bc6be3b94b7d3e9",
+      "source_git_mode": "100644",
+      "bytes": 6120
+    },
+    {
+      "source_path": "plugin/adapters/codex/promptfigure/skills/promptfigure-api/references/troubleshooting.md",
+      "sha256": "bb48b122e7475593b46bf9828ea0594d535c41e03ad980cd40f0f60df041edd6",
+      "source_git_blob_sha": "56c9d70f86a50a8057dba055f0293649ba72653f",
+      "source_git_mode": "100644",
+      "bytes": 10728
+    }
+  ]
 }

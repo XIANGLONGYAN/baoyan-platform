@@ -1,0 +1,111 @@
+{
+  "id": "skillhub.cn/indiv-user888/aiquality-studio@1.2.2@sha256:bc371cf5a330b6e81a868db62c3a31d22ff9843bb1db799b043a8e5f290deee5:SKILL.md",
+  "repository": "skillhub.cn/indiv-user888/aiquality-studio",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.2.2@sha256:bc371cf5a330b6e81a868db62c3a31d22ff9843bb1db799b043a8e5f290deee5",
+  "source_version": "1.2.2",
+  "source_url": "https://skillhub.cn/skills/aiquality-studio?namespace=indiv-user888",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=aiquality-studio&namespace=indiv-user888&version=1.2.2",
+  "publisher": "indiv-user888",
+  "retrieved_at": "2026-11-04T21:57:47.804404+00:00",
+  "name": "aiquality-studio",
+  "description": "AI 生成的交付物（报告、邮件、PPT 大纲、数据表、代码、合同、招标文件、财务报告、Word/Excel/PPT 文件）在发出去之前跑一遍机械自检，抓的是\"不需要大模型、纯正则就能判、但人最容易漏\"的那类硬伤。十五个检查器：C01 占位符残留（[待补充]/TODO/TBD，含注释里的）判不通过；C04 敏感信息泄露（手机号/身份证/银行卡/API 密钥/明文密码/含用户名的本地绝对路径）判不通过；C10 交付要素缺失（按类型要求报告有编制单位与日期、邮件有主题收件人日期）判不通过；C03 数字自相矛盾（按量级归一后同量纲多值，如 150 兆瓦 vs 2100 万千瓦）提示核对；C05 时间线矛盾（13 月、45 日、5 季度）；C06 结构损坏（代码围栏不闭合、标题跳级、表格列数不齐）；C07 单位混用（MW 与兆瓦、千瓦与 kW 混写）；C08 过度承诺（保证 100%/必然/远超预期/国内领先，对外文件法律风险）；C02 AI 口头禅（综上所述、随着…快速发展、希望对您有帮助）；C09 空话密度（段落既无数字也无动作动词，超 35% 报警）；C11 引用编号与文献表不对应（正文引了 [7] 但文献表里没有）；C12 引用的图片文件缺失（正文引了图但磁盘上没有）；C13 表格合计与明细纵向求和不符；C14 含税/不含税口径混用；C15 英文常见拼写错误（recieve/seperate 等）。自动识别交付物类型（report/mail/ppt/data/code/contract/tender/finance）并只启用适用检查器。支持 .docx/.xlsx/.pptx 直接解析（zipfile+re 抠文本，不装任何依赖），支持输出 Markdown/HTML/JSON 三种报告格式。支持批量 gate 整个目录（有 ERROR 退出码非 0，可直接挂 CI/脚本），compare 两稿交叉核对数字差异，rules/profile 查看规则与类型档案。当用户说：交付前自检、交付检查、质检、把关、审一遍、发出去之前检查、检查一下报告有没有问题、有没有占位符忘了改、数字对不对、会不会泄露手机号、帮我检查这个文件、交付质量、提交前检查、pre-delivery check、quality gate、发布前质检、卡点检查、交付红线、红队自检、引用核查、参考文献核对、引用与文献表是否对应、图片引用检查、表格合计核对、数据一致性校验、含税不含税、财务口径核对、英文拼写检查、错别字检查、招标文件检查、财务报告检查、招投标文件质检、论文格式检查、PPT 排版检查、Word 文档检查、Excel 数据检查 时触发。纯 Python 标准库零依赖，不联网，不做 OCR、不调大模型做语义审查，规则库可自定义扩展。",
+  "candidate_categories": [
+    "profile",
+    "outreach",
+    "research",
+    "documents",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/aiquality-studio/file?path=LICENSE.md&version=1.2.2&namespace=indiv-user888",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/indiv-user888/aiquality-studio/1.2.2-bc371cf5a330/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/indiv-user888/aiquality-studio/1.2.2-bc371cf5a330/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/indiv-user888/aiquality-studio/1.2.2-bc371cf5a330/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "bc371cf5a330b6e81a868db62c3a31d22ff9843bb1db799b043a8e5f290deee5",
+  "sha256": "1044404555186f6f097421a008d8fb1bb484dfe52984c45a38d92779f2743762",
+  "provider_sha256": "1044404555186f6f097421a008d8fb1bb484dfe52984c45a38d92779f2743762",
+  "resource_files": [
+    {
+      "source_path": "LICENSE.md",
+      "sha256": "001d986872506cc04a3d03a72fbe4b953203f5fd4f395d0a322e38b9bd5afb2f",
+      "bytes": 1086,
+      "provider_sha256": "001d986872506cc04a3d03a72fbe4b953203f5fd4f395d0a322e38b9bd5afb2f"
+    },
+    {
+      "source_path": "README.md",
+      "sha256": "5e96298597b39d074b7cfb5f0df377eb09726c37024edf19e7fb7b250f929da2",
+      "bytes": 5028,
+      "provider_sha256": "5e96298597b39d074b7cfb5f0df377eb09726c37024edf19e7fb7b250f929da2"
+    },
+    {
+      "source_path": "data/baseline.json",
+      "sha256": "835dbe5b74fb3c7402b1fa599bbe46220fe1985e8c1328e113ca77adede22b0e",
+      "bytes": 25204,
+      "provider_sha256": "835dbe5b74fb3c7402b1fa599bbe46220fe1985e8c1328e113ca77adede22b0e"
+    },
+    {
+      "source_path": "data/rules.json",
+      "sha256": "687eb042af0288053b92ca6d48602e919498830171339736330ed38a978a1f0e",
+      "bytes": 14991,
+      "provider_sha256": "687eb042af0288053b92ca6d48602e919498830171339736330ed38a978a1f0e"
+    },
+    {
+      "source_path": "references/checkers.md",
+      "sha256": "14df7d35ae11824406a5fdf6137d7797719d09117f334de0c0ebc0ea058033f3",
+      "bytes": 10718,
+      "provider_sha256": "14df7d35ae11824406a5fdf6137d7797719d09117f334de0c0ebc0ea058033f3"
+    },
+    {
+      "source_path": "references/final-review.md",
+      "sha256": "dfd32ab2626eac66d7bea405a3ad5d2e05437285a36f735f5a827bdc7e6702a7",
+      "bytes": 3458,
+      "provider_sha256": "dfd32ab2626eac66d7bea405a3ad5d2e05437285a36f735f5a827bdc7e6702a7"
+    },
+    {
+      "source_path": "references/self-upgrade.md",
+      "sha256": "84f26211e82e38a858bd1de2a7fe2da56d9214742a5ee80d15b887ddd2cee1af",
+      "bytes": 5443,
+      "provider_sha256": "84f26211e82e38a858bd1de2a7fe2da56d9214742a5ee80d15b887ddd2cee1af"
+    },
+    {
+      "source_path": "scripts/aiqc.py",
+      "sha256": "8257e8a365330c737e93931752ce522d59ccaa0d63471debdc76a41cb7e79bbe",
+      "bytes": 47589,
+      "provider_sha256": "8257e8a365330c737e93931752ce522d59ccaa0d63471debdc76a41cb7e79bbe"
+    },
+    {
+      "source_path": "scripts/make_demo.py",
+      "sha256": "dc19dc0662c8f1bc6cc185c5d1cb7d16cdfe717d3d154f07b253c4eb70750969",
+      "bytes": 9991,
+      "provider_sha256": "dc19dc0662c8f1bc6cc185c5d1cb7d16cdfe717d3d154f07b253c4eb70750969"
+    },
+    {
+      "source_path": "scripts/market_watch.py",
+      "sha256": "bf4f74e9d2806e4a15b07101c3fb50a9a752288adb7b35cb76bfc54409605e5b",
+      "bytes": 9137,
+      "provider_sha256": "bf4f74e9d2806e4a15b07101c3fb50a9a752288adb7b35cb76bfc54409605e5b"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "0d609e1f75b8aabc25f1a62e6f75d6bb138c7c07624df3c81e3f070a13eb5374",
+      "bytes": 109,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:PPT"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

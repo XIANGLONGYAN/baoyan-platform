@@ -1,0 +1,128 @@
+{
+  "id": "ahmet-cetinkaya/dotfiles@b02647b5cbbf2cd9c2cb84345d8d05c1d413f836:agent-ctrl/profiles/godot/skills/godot-genre-roguelike/SKILL.md",
+  "repository": "ahmet-cetinkaya/dotfiles",
+  "source_url": "https://github.com/ahmet-cetinkaya/dotfiles/blob/b02647b5cbbf2cd9c2cb84345d8d05c1d413f836/agent-ctrl/profiles/godot/skills/godot-genre-roguelike/SKILL.md",
+  "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/SKILL.md",
+  "source_commit": "b02647b5cbbf2cd9c2cb84345d8d05c1d413f836",
+  "retrieved_at": "2026-11-04T21:05:43.564407+00:00",
+  "source_git_blob_sha": "693637004df638a0ae8d22a20c613fa2e16c11c2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "godot-genre-roguelike",
+  "description": "Expert blueprint for roguelikes including procedural generation (Walker method, BSP rooms), permadeath with meta-progression (unlock persistence), run state vs meta state separation, seeded RNG (shareable runs), loot/relic systems (hook-based modifiers), and difficulty scaling (floor-based progression). Use for dungeon crawlers, action roguelikes, or roguelites. Trigger keywords: roguelike, procedural_generation, permadeath, meta_progression, seeded_RNG, relic_system, run_state.",
+  "sha256": "5fde6a0f8318c882b7b303ec091a4998e08501d484f1fe044db8d96ea2f73ea1",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "agent-ctrl/profiles/godot/skills/godot-master/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ahmet-cetinkaya/dotfiles/b02647b5cbbf/agent-ctrl/profiles/godot/skills/godot-genre-roguelike/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/scripts/astar_grid_handler.gd",
+      "sha256": "36b9fca131426fa7974ce4254a72431f96ad241f74ed432883e64b2b4f3d7231",
+      "source_git_blob_sha": "5715447ce2e6f01e06fa5c2d8f48d32be51ece69",
+      "source_git_mode": "100644",
+      "bytes": 944
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/scripts/dungeon_generator.gd",
+      "sha256": "3c0ef160c03c58c399992f0148025fe762cab11440a5ecb42d69bcf1c2502b59",
+      "source_git_blob_sha": "faca5af93cc7d9ff3f039d66a450325835b1e927",
+      "source_git_mode": "100644",
+      "bytes": 2490
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/scripts/dungeon_generator_walker.gd",
+      "sha256": "54c54ccd39540f3b3730e15ae01883086fa46bf239883089fdf1f3051d05a398",
+      "source_git_blob_sha": "2518b7bae145bdcea4d1902b494051f17a9571a9",
+      "source_git_mode": "100644",
+      "bytes": 781
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/scripts/fog_of_war_masker.gd",
+      "sha256": "351cde006331241a7bb8d78433fa03700f54223bca3c8c44318b0a88748de440",
+      "source_git_blob_sha": "4c79368d768caed7572954fb66d4c0eee5932d57",
+      "source_git_mode": "100644",
+      "bytes": 746
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/scripts/fov_raycast_calculator.gd",
+      "sha256": "1f66f8c9a2e1eb78f45f994f91fae5bf9e6f78ae9329272604f8f6aa7b1e149c",
+      "source_git_blob_sha": "ffde39a69ca1008db08bdff42ce9158a56472785",
+      "source_git_mode": "100644",
+      "bytes": 942
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/scripts/json_state_serializer.gd",
+      "sha256": "ad31255b8af5189852b5794897f43aad53048ea030cc0574bbb79299dcf8da1e",
+      "source_git_blob_sha": "004f9d04282cb65916e2a0a205a4a20c50805780",
+      "source_git_mode": "100644",
+      "bytes": 918
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/scripts/meta_progression_manager.gd",
+      "sha256": "2d3c03bd01747bc891e079daa29d865206d9a398168534358cf26d39134367aa",
+      "source_git_blob_sha": "0c648d6d001d73f63cbc8049729d0bc140acc740",
+      "source_git_mode": "100644",
+      "bytes": 2502
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/scripts/meta_progression_resource.gd",
+      "sha256": "c41eb1fd5c5f9d6bbe5208841837c2581d47e4da901263598ba19fea9af9947f",
+      "source_git_blob_sha": "123869e8a5e146c92560459a75a88cd3f56c8c61",
+      "source_git_mode": "100644",
+      "bytes": 689
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/scripts/move_command_object.gd",
+      "sha256": "daecdd4e639ee0a5fbcf578e22d3ec3292d989c64776cb69f2a9351fe592b805",
+      "source_git_blob_sha": "f65b64f9cf5d66024d1b8242b172a0c20b3ed7c8",
+      "source_git_mode": "100644",
+      "bytes": 1027
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/scripts/roguelike_patterns.gd",
+      "sha256": "4200879cb83f7f0fa4414f2060673ac835fb74cabc293d9529ecf2bd70ce3e9d",
+      "source_git_blob_sha": "af322281a022e73ca9fbfae095f374c848de0ac4",
+      "source_git_mode": "100644",
+      "bytes": 3070
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/scripts/seeded_rng_resource.gd",
+      "sha256": "0e5ec55d25d699555b36ce887bcdf4448c524002d448d96ba50d867ec70f4737",
+      "source_git_blob_sha": "8a8af08f8e081b0793d6b6a044e4f6bae303a422",
+      "source_git_mode": "100644",
+      "bytes": 708
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/scripts/turn_manager_decoupled.gd",
+      "sha256": "6d4fd718c6df92d50579116a3c008c99f513771389de086a406a8f382ba4cf43",
+      "source_git_blob_sha": "a1125db2485f2456d50b8b51831d6acc4da50c54",
+      "source_git_mode": "100644",
+      "bytes": 939
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-roguelike/scripts/weighted_loot_table.gd",
+      "sha256": "7147bec9ae238e53475094ddb5151d44827e66fbe6f66fbe046f5e6d39a2a1e3",
+      "source_git_blob_sha": "16c417ed3dc2bcd112051dfbf7c86ea24d39a3ad",
+      "source_git_mode": "100644",
+      "bytes": 714
+    }
+  ]
+}

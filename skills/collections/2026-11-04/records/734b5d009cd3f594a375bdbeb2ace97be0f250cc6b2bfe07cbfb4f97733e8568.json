@@ -1,0 +1,706 @@
+{
+  "id": "HuangShengZeBlueSky/china-agent-practices@d0e6ab4ca4685a063c1287b682a6895b05915d3c:snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/SKILL.md",
+  "repository": "HuangShengZeBlueSky/china-agent-practices",
+  "source_url": "https://github.com/HuangShengZeBlueSky/china-agent-practices/blob/d0e6ab4ca4685a063c1287b682a6895b05915d3c/snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/SKILL.md",
+  "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/SKILL.md",
+  "source_commit": "d0e6ab4ca4685a063c1287b682a6895b05915d3c",
+  "retrieved_at": "2026-11-04T18:57:34.267626+00:00",
+  "source_git_blob_sha": "93a77b72377eb627758e96a3710091dceab215d4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:information:推免 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page9",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:language:英语口语 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:outreach:套磁 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page9",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page9"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "trtc-conference",
+  "description": "Guides users through building a TRTC Conference Web application step by step. Handles capability overview, scenario matching, integration mode selection, and dispatches to the appropriate playbook or slice-based topic flow. Use when the user wants to integrate TRTC Conference on Web — \"搭建会议\", \"接入会议室\", \"多人视频\", \"语音聊天室\", \"build a meeting app\", \"integrate conference\", \"step-by-step\", \"帮我接入\", \"从零开始\", \"add screen sharing\", \"给项目加功能\". Keywords: Conference, 会议, TUIRoom, RoomKit, UIKit, 视频会议, 语音房间, screen share, participant management, Web, Vue, React.",
+  "sha256": "ae4668f04d86208903146afe4babac70856f1686ce69ba8e7b28728d1fac814a",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/HuangShengZeBlueSky/china-agent-practices/d0e6ab4ca468/snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/flows/onboarding.md",
+      "sha256": "54d23497a6f9828c7ca01abe626f732994dafd1a1544cfae2da44eea247d9c44",
+      "source_git_blob_sha": "44ccd6583114b7aa22487ed821a7b09bcfa47d38",
+      "source_git_mode": "100644",
+      "bytes": 9691
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/flows/topic.md",
+      "sha256": "b25868cb5da3119c587a52adfca4043c6261d338b384d78ff33e6d80f9b4937b",
+      "source_git_blob_sha": "ff0fa5e431b090e02ed48fc8c02eadc067c67077",
+      "source_git_mode": "100644",
+      "bytes": 27643
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/flows/troubleshoot.md",
+      "sha256": "23eb2986e1b20ab20d0a0c22edb13433c084ef5112b78a01f46172071ce32cfe",
+      "source_git_blob_sha": "42b357345ad639aeb89767cb748d03ce7a825233",
+      "source_git_mode": "100644",
+      "bytes": 4745
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/hooks/pretooluse_require_business_decisions.py",
+      "sha256": "dbae7fd31cacd9208633e88f47edadb0d5c5c2350868c1ed572214a769dbed73",
+      "source_git_blob_sha": "2ed2e1567904d1c6515ad9bf4e1c6ecdef34f4d6",
+      "source_git_mode": "100644",
+      "bytes": 7223
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/playbooks/medical-quickstart.md",
+      "sha256": "2385809b9379f183efec3f9414ef364de1a8bba2ca7590098e610f19422a6575",
+      "source_git_blob_sha": "901333360acf736b20d66b65aa3a3401363f522e",
+      "source_git_mode": "100644",
+      "bytes": 2683
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/playbooks/official-roomkit.md",
+      "sha256": "72ed3bfc17ba373cb33a55e989e340bf041b3437aae354bd7d31a202967afc33",
+      "source_git_blob_sha": "1aea11db59830ea8408a7bc2e59c1f8ebba1d042",
+      "source_git_mode": "100644",
+      "bytes": 4813
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/references/execution-units.yaml",
+      "sha256": "46e49ac6e43c41c91944987670152f936eb5bcde8edee472cc1f9411a27f64ec",
+      "source_git_blob_sha": "3ece0da20a5a4c0b987ddf3e3d8ef506862d86a4",
+      "source_git_mode": "100644",
+      "bytes": 1609
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/references/local-usersig/basic-info-config.ts",
+      "sha256": "5c70576e6b869701ca0ab1b6ce7a9f8f1923cf4a35945a33009af9a4c760c4a3",
+      "source_git_blob_sha": "2998294b5b5a737dcd58b94771dcbb50a0f88018",
+      "source_git_mode": "100644",
+      "bytes": 1187
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/references/local-usersig/lib-generate-test-usersig-es.min.d.ts",
+      "sha256": "005b7030fcddd4e4f7daf053e5370ce87a200a521929a88b6dbc40f419cfed92",
+      "source_git_blob_sha": "384757227339538886684d48f8f8ebcc614a1748",
+      "source_git_mode": "100644",
+      "bytes": 162
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/references/local-usersig/lib-generate-test-usersig-es.min.js",
+      "sha256": "64ada79767b5d68dff79d1b00fd2d38181dba4f8f3b63912beaa020a10cbf5d7",
+      "source_git_blob_sha": "b01b70b705136da9a1d9cae42eaaa5f8ddfcbd8a",
+      "source_git_mode": "100644",
+      "bytes": 150683
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/references/usersig-handling.md",
+      "sha256": "14fef00c870a939510523b4a5a1419c8a05e3fd25c8bd619c3db50db6d9fbacd",
+      "source_git_blob_sha": "ae692c1f01c5f7c6f686c76b0d61a0bb929d69b3",
+      "source_git_mode": "100644",
+      "bytes": 5253
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/.gitignore",
+      "sha256": "1b796d1e0d098711f436f6b54956daa0aa66ab919b5c0b50e19a81dffc8c3d95",
+      "source_git_blob_sha": "ba34fb68b679130d38113ec68a627b5302d4308a",
+      "source_git_mode": "100644",
+      "bytes": 30
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/docs/backend-contract.zh-CN.md",
+      "sha256": "a1a2d874f3697ddd4ada137e29d42c27f58a8547a27d22cee84a1cda8c54be8e",
+      "source_git_blob_sha": "d6a776be2febe3c775702b0fc630f2d7ad9fd475",
+      "source_git_mode": "100644",
+      "bytes": 3440
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/docs/integration.zh-CN.md",
+      "sha256": "d2f03f2746ecfe0e135c5a6561bf7be051f2cf1fbbee77eae9718d5ecfe20b99",
+      "source_git_blob_sha": "ce74ddef35981d8404fb7c9305da9e713d77631b",
+      "source_git_mode": "100644",
+      "bytes": 4764
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/docs/theme.zh-CN.md",
+      "sha256": "c26407542d21c4d6a5d1568019da2da8cabd4b062c2a9796fac495f2a93af056",
+      "source_git_blob_sha": "b345a917f62fc386329293086f41b44c0543ccbc",
+      "source_git_mode": "100644",
+      "bytes": 2685
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/index.html",
+      "sha256": "3053de0f99c512754dfebcaa4857d361c1408ac94ff5c5bb33f2c677eac0760e",
+      "source_git_blob_sha": "3441510e6d1424578b4bc4338b33859187ab1f23",
+      "source_git_mode": "100644",
+      "bytes": 302
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/package.json",
+      "sha256": "980aeb373e35fc5fd39c69e74bf297df91ee1de04f19788d43366e6467412bd5",
+      "source_git_blob_sha": "6e3744a7ae46ea2a8d0891a6ac43122395f551e2",
+      "source_git_mode": "100644",
+      "bytes": 724
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/postcss.config.js",
+      "sha256": "323d21314f4ee8f2a44c196b2a0cfc87b98144ac5eae429c1749dd5a4da9da1f",
+      "source_git_blob_sha": "e5640725a9e3294ba06d151e73f408ba97af4a7e",
+      "source_git_mode": "100644",
+      "bytes": 72
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/App.vue",
+      "sha256": "04bc4d4bc17ae2484fed63978c34826f810776aba6380281bb1e66b9fa95e674",
+      "source_git_blob_sha": "833ece5ea2455e162ee98c64990c667caa0df163",
+      "source_git_mode": "100644",
+      "bytes": 549
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/components/ConsultationManagePanel.vue",
+      "sha256": "3fe8a7c6c487121ee554157e307e943d5896051d4461c91769561aa26344380b",
+      "source_git_blob_sha": "6abe1ced155de72ae1b458360b54567df8830535",
+      "source_git_mode": "100644",
+      "bytes": 25202
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/components/LanguageSwitch.vue",
+      "sha256": "d09e33999883c17b0b181417b7ad1d3c00011ed2775c44635f461e55cac0b82c",
+      "source_git_blob_sha": "a633714945ca7cbf6e6cff507ead5d335c9aaba4",
+      "source_git_mode": "100644",
+      "bytes": 2758
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/components/LoadingSpinner.vue",
+      "sha256": "50b358f9642c735dbca1aff22286715b9dad89fee782d52c582eb94c984edf4d",
+      "source_git_blob_sha": "ea5007e7a40fd7c2e411e6863b02dbb824a0eebf",
+      "source_git_mode": "100644",
+      "bytes": 182
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/components/MedicalAlert.vue",
+      "sha256": "28fc0219cce97ddfc1afc0c0020498eeae391aab163b70f40372c5e4db7c7d6b",
+      "source_git_blob_sha": "65f7ba882b98df43c30f7753218e67873670295b",
+      "source_git_mode": "100644",
+      "bytes": 943
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/components/MedicalBusinessPanel.vue",
+      "sha256": "548ffdbbbc6063f206619f167c5eef8efa95f18c2f23105223088385ea09944b",
+      "source_git_blob_sha": "07f079e8ea4952805fe3960c07f980ed0c7a0a73",
+      "source_git_mode": "100644",
+      "bytes": 5468
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/components/MedicalButton.vue",
+      "sha256": "fce3f35fb5b3763716207f48d8ea7902a813b1e13e39f584794087699a5b560c",
+      "source_git_blob_sha": "74396a0ccaa9ccfbcd9d0bbdc872f7e366fbc8ae",
+      "source_git_mode": "100644",
+      "bytes": 1509
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/components/MedicalConfirmDialog.vue",
+      "sha256": "61cde331320af07ffef8c3aaa0079bc5c86df8e9483fe46b72ba58bb86024e1e",
+      "source_git_blob_sha": "8f67c9bdb2a414d98b872bc3629b319bd6a6c236",
+      "source_git_mode": "100644",
+      "bytes": 1824
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/components/MedicalDataPanel.vue",
+      "sha256": "3318d152b2d70a6d50ede1dea0ce67d77af7168ecb807eb87c6f2c355924c8a8",
+      "source_git_blob_sha": "4688f51d7eeb1673a3f2c66ae2a39be467fb517b",
+      "source_git_mode": "100644",
+      "bytes": 6362
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/components/MedicalRecordPanel.vue",
+      "sha256": "6a31a14e11339ad9a936041557efb2ef923602f439ae70d442a25b51813cdcfa",
+      "source_git_blob_sha": "2a1b5c7265d04f5d3e0277f929115b5482e73276",
+      "source_git_mode": "100644",
+      "bytes": 9741
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/components/PrescriptionPanel.vue",
+      "sha256": "eef4c42f455b4a74317c3f38059703a68aa33cb21733a1660c5ec45dff3d1c85",
+      "source_git_blob_sha": "9daad780aae3a2d5037d62f93632f40a0bad40f9",
+      "source_git_mode": "100644",
+      "bytes": 13009
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/config/basic-info-config.ts",
+      "sha256": "b6b0c68933d9655cd7e97ab083d52ab05297249957824d31f64aedff98a003d8",
+      "source_git_blob_sha": "b6360401e7fe2a2899e6ecd22720a6a103c851a7",
+      "source_git_mode": "100644",
+      "bytes": 715
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/config/lib-generate-test-usersig-es.min.d.ts",
+      "sha256": "005b7030fcddd4e4f7daf053e5370ce87a200a521929a88b6dbc40f419cfed92",
+      "source_git_blob_sha": "384757227339538886684d48f8f8ebcc614a1748",
+      "source_git_mode": "100644",
+      "bytes": 162
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/config/lib-generate-test-usersig-es.min.js",
+      "sha256": "64ada79767b5d68dff79d1b00fd2d38181dba4f8f3b63912beaa020a10cbf5d7",
+      "source_git_blob_sha": "b01b70b705136da9a1d9cae42eaaa5f8ddfcbd8a",
+      "source_git_mode": "100644",
+      "bytes": 150683
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/config/runtime-config.ts",
+      "sha256": "d4f6d13640cf0fc0d6a49ef9efcf124b8d151515af7e0867d860795165245be5",
+      "source_git_blob_sha": "9ad57f70fd07ce1e9cef3855ad40422926a9cca0",
+      "source_git_mode": "100644",
+      "bytes": 499
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/env.d.ts",
+      "sha256": "f13d6f50692706267a51fb57edb89d3aee281edbb35b6daed5ae8e098ff30740",
+      "source_git_blob_sha": "1444ad05a3a944d20b5fa06b10a24c4c09940151",
+      "source_git_mode": "100644",
+      "bytes": 751
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/features/consultation/components/ConsultationChatPanel.vue",
+      "sha256": "697bcb515bd5be3fdb052c6b09d2876a4ad63041dfa0956dda936772e915efe0",
+      "source_git_blob_sha": "1216b61621c1701bab96dfb69c8de706de170142",
+      "source_git_mode": "100644",
+      "bytes": 4267
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/features/consultation/components/ConsultationMembersPanel.vue",
+      "sha256": "12891b431f9ca3932e14a908ec46ddea4b9ac23b2bb375350bee580f9a8cc43e",
+      "source_git_blob_sha": "c101bc4f90a2f561933ea8053f7fda83d943aac7",
+      "source_git_mode": "100644",
+      "bytes": 8855
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/features/consultation/components/ConsultationTranscriptionPanel.vue",
+      "sha256": "3b8827097989dd13a1b5668bfd7b5d5099a9068f25907e382239e161d640a878",
+      "source_git_blob_sha": "054b42e7b1a49ba8b8f918af222425cef14e6cdc",
+      "source_git_mode": "100644",
+      "bytes": 5209
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/features/consultation/components/ConsultationVideoStage.vue",
+      "sha256": "cea66e74805717bc8d45015673c44a768f225f9c69aa6429ea8d4c8a4c6f78f7",
+      "source_git_blob_sha": "db1d20b953f230f2aadc3b84e093683044605fcf",
+      "source_git_mode": "100644",
+      "bytes": 3657
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/features/consultation/components/InviteDoctorDialog.vue",
+      "sha256": "dcf2f98c1bae9ebcc3144e87b4ee739f3738d12907f144dec6d201e0827aeb54",
+      "source_git_blob_sha": "b597c2ff983e226a998300f404bc0dbac432da35",
+      "source_git_mode": "100644",
+      "bytes": 4809
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/features/consultation/components/KickMemberConfirmDialog.vue",
+      "sha256": "ef8b92d155e5d0253b8aa4ff590bdbce8b51e184d2cfb79680a860ecd59673dc",
+      "source_git_blob_sha": "c043670997efda3ec3ef59fe00b30cd02ef5be9d",
+      "source_git_mode": "100644",
+      "bytes": 1646
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/features/consultation/types.ts",
+      "sha256": "dc2a414ff6f8766f796843a4bf6d44d93835d48e8d0e891b569ebb5f4ca419f1",
+      "source_git_blob_sha": "297a54b42439312683888ddabb89b08246bb0421",
+      "source_git_mode": "100644",
+      "bytes": 1516
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/features/consultation/useConsultationChat.ts",
+      "sha256": "1edd0adf3cbcb3e353cbbb3fedbf0bfbafa8bd012bd007cf80f9b6f6564f82e2",
+      "source_git_blob_sha": "0aac754a783d24e7f6351ac06eb9fedec582d152",
+      "source_git_mode": "100644",
+      "bytes": 2639
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/features/consultation/useConsultationDevices.ts",
+      "sha256": "291a6c4fed74b498f9ae25472e90a183fa3eb9ef9501c5bd7e6d76372af0c646",
+      "source_git_blob_sha": "81ee02e4276b5bfcfe04496f96648b3af6133e97",
+      "source_git_mode": "100644",
+      "bytes": 1385
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/features/consultation/useConsultationParticipants.ts",
+      "sha256": "b1c8f2f9b74de6f29161cf58ec63481cc4d75b7ba41d92c57cecad3417a64b5e",
+      "source_git_blob_sha": "58c74f27c04d6c922e0dd136062904e01c533291",
+      "source_git_mode": "100644",
+      "bytes": 3517
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/features/consultation/useConsultationPermissions.ts",
+      "sha256": "a0e2a28060ff2aeb1677c432a60e5c21091c1a5ba6df34f6115bdfeaa9d34736",
+      "source_git_blob_sha": "c5eaccb69fef9e08fe2495aa0d4df8a055ecded4",
+      "source_git_mode": "100644",
+      "bytes": 735
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/features/consultation/utils.ts",
+      "sha256": "fed29dcbf89a77f2ccc2eac3ee1782489f0c852ace1203a09b9440e7497da0b6",
+      "source_git_blob_sha": "305f51b7d47451c5d0bad6f0c976f64d94be174c",
+      "source_git_mode": "100644",
+      "bytes": 2025
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/i18n/en-US/index.ts",
+      "sha256": "215513c73d2e9d1bce7f91547da19e337dd51e704bd7a316f446cf5fd08fa283",
+      "source_git_blob_sha": "ef6f8e8e2367352ae9b06d2ed3611dd27db31f5e",
+      "source_git_mode": "100644",
+      "bytes": 29969
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/i18n/index.ts",
+      "sha256": "ae9128a5a8115a7185110c652427090ad06372a536023d0e62da7c9805105ecf",
+      "source_git_blob_sha": "cffd844b2202c1db47703be90f9ade336ae8db5d",
+      "source_git_mode": "100644",
+      "bytes": 555
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/i18n/medicalTranslate.ts",
+      "sha256": "dccd213a71fa88818ade4fd877fef34b9e81e1f6925301392d75e3c1963c5ff5",
+      "source_git_blob_sha": "1858e98d8ed4c7020e52a4530322a1db92342220",
+      "source_git_mode": "100644",
+      "bytes": 3571
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/i18n/state.ts",
+      "sha256": "55a15e2d532f7d2a5b58acbce1bafdb42e80ec58858297f7fa307d46b74d3ae1",
+      "source_git_blob_sha": "ec0605be1d1284f87cf1a0ccc681a796cd506ec0",
+      "source_git_mode": "100644",
+      "bytes": 1430
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/i18n/zh-CN/index.ts",
+      "sha256": "496318971c5842055a7f4e68b5e2078df79e3c3476629cc4f01c875070064f08",
+      "source_git_blob_sha": "85ed1d12a5c4758d4c99c475c6b6bea6ea68e0c9",
+      "source_git_mode": "100644",
+      "bytes": 27838
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/main.ts",
+      "sha256": "5dab2fe9ef17f5b9bd0cd5d2dab70f2f3d7d1f9aacc8054ab085db0a50f8db32",
+      "source_git_blob_sha": "b14d6e36d03ebd03e8aaf1416fac958472653153",
+      "source_git_mode": "100644",
+      "bytes": 300
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/mock/appointments.ts",
+      "sha256": "bfdff5312ce3e1fd629e5704db9dd270ee260d827d7e59bd9a9ec83e22eeacdc",
+      "source_git_blob_sha": "4a681744091416b3161bd0da2ab0d13e60ca8ef6",
+      "source_git_mode": "100644",
+      "bytes": 2897
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/mock/users.ts",
+      "sha256": "409546f6c3c5394acc20e4b04d9589f1fe3258e5951aa228002077d37e224b99",
+      "source_git_blob_sha": "0366e9fae0e9fcfdbae061ba90467540ebc183ca",
+      "source_git_mode": "100644",
+      "bytes": 2028
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/router/index.ts",
+      "sha256": "ef7782d676a0b4d176d29fc6d62d4a9c96d60c5faca224d64a8edd383ef5664d",
+      "source_git_blob_sha": "5b10ebb9e3efb6cf0b24ca2570593a83497c2279",
+      "source_git_mode": "100644",
+      "bytes": 1511
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/services/adapters/index.ts",
+      "sha256": "4420c07157c7f453417011d27ba2db17ea958fa2701abaec7478564f4e61bd1d",
+      "source_git_blob_sha": "adb0610dde695a86428cb914d64a81e1a6764dd0",
+      "source_git_mode": "100644",
+      "bytes": 1076
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/services/adapters/integration/appointmentService.ts",
+      "sha256": "b3bad0d5e7f86491ea5cd1a8393598798accca2276f6303a0f43330ba482a423",
+      "source_git_blob_sha": "e55f3dd899014e7aa21bde9dc01b1cd589666699",
+      "source_git_mode": "100644",
+      "bytes": 2540
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/services/adapters/integration/authService.ts",
+      "sha256": "5ef1952f09b4b12533fc934dd7aa8ea104f314555b37bdd489d5a1747ace5fad",
+      "source_git_blob_sha": "0b172b286c6b1a32c3075dfad2bdb78ff7cf4698",
+      "source_git_mode": "100644",
+      "bytes": 1078
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/services/adapters/integration/launchContext.ts",
+      "sha256": "a8502ff3112b6a4510d685400c634365bd29aebb7b1bbda8053d5e651daaedce",
+      "source_git_blob_sha": "0372a0fa3d82ebe91161dd895e84d1b2d9b4b999",
+      "source_git_mode": "100644",
+      "bytes": 1008
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/services/adapters/integration/userService.ts",
+      "sha256": "62000335e625a6665319c5da20be0e4cc75480cc28968dc2b9e973291588855b",
+      "source_git_blob_sha": "1f8849226e7c6f62753f0906fabf960be6a0688c",
+      "source_git_mode": "100644",
+      "bytes": 718
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/services/adapters/mock/appointmentService.ts",
+      "sha256": "ceebeddf23ab44f2d88ae5a216728a9ce4e9cf846e52edc943c40fcccdd3d1d5",
+      "source_git_blob_sha": "f18b2f4e3551fbda3b8ce4a60d4e489bd5edd4ad",
+      "source_git_mode": "100644",
+      "bytes": 1452
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/services/adapters/mock/authService.ts",
+      "sha256": "f415968aa6a0b656aff82ffe6096c9e92242bbb79d86d23c4558a78b922b3afe",
+      "source_git_blob_sha": "8c6bec11a24b528b63d91c7728a7891170908cc4",
+      "source_git_mode": "100644",
+      "bytes": 813
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/services/adapters/mock/userService.ts",
+      "sha256": "ad84056ff6853c8a3f4c1710f8cdf323fbd7daa0ef5fc75ecfcbed02a82ff19a",
+      "source_git_blob_sha": "e9ea550926169fe662b64fd1525dc18ee8d5e0cc",
+      "source_git_mode": "100644",
+      "bytes": 1592
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/services/adapters/types.ts",
+      "sha256": "ab3da263cfc650ca2f8ad4b3b8539cb9c08134d409b202ab034898e4274c278d",
+      "source_git_blob_sha": "344b9a19b5cbb372bdeb3a70b3e0afbd01c02cc7",
+      "source_git_mode": "100644",
+      "bytes": 3419
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/shared/icons.ts",
+      "sha256": "86d6dff48841165f4e569893ee1437487295aa3ddf7220e56043ec769c13e9d0",
+      "source_git_blob_sha": "76c9197304410c5f48484e5f7c18e81c14472b64",
+      "source_git_mode": "100644",
+      "bytes": 605
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/styles/index.css",
+      "sha256": "0bebb379d6abaefdb54be6e2a23d20c226400cad1dd5dec5490320bcc286decc",
+      "source_git_blob_sha": "a602ae86da76c8280f99fbf67f3325f7a660d7c3",
+      "source_git_mode": "100644",
+      "bytes": 2145
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/styles/tailwind.css",
+      "sha256": "408dc4c934281eba4ad454c80d208943fa9c9a05957094da4b0a7b95301ed881",
+      "source_git_blob_sha": "4f40d8d1d82d77b098d7d2d7782b741a2bf4fde1",
+      "source_git_mode": "100644",
+      "bytes": 72
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/styles/theme.css",
+      "sha256": "ff1f49e2d1aeb3887c99fa0b370812b5ee20b1d570301893c26ed7e1baba7275",
+      "source_git_blob_sha": "13677ab01b31c099d42aa5125152989216d810d4",
+      "source_git_mode": "100644",
+      "bytes": 5853
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/utils/auth.ts",
+      "sha256": "98fd62f837017b84a1b27d34c2f163833b983adb659607995edec96601bd2b24",
+      "source_git_blob_sha": "e019e3a516f33117a9af611b25c9d6e4ff0d9cb6",
+      "source_git_mode": "100644",
+      "bytes": 1208
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/utils/format.ts",
+      "sha256": "e96f2c8159853896f42b8438d9041d86e8dba9ec1f81d129328190a44b0bc592",
+      "source_git_blob_sha": "f262295b4e4c4a866ea3853a80c470390285795b",
+      "source_git_mode": "100644",
+      "bytes": 1123
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/utils/navigation.ts",
+      "sha256": "54b16b38b1fb451aedf63fab1e99818e00bb34a2d0110f9c60d8fb102ca1a125",
+      "source_git_blob_sha": "7f8ed3bb3901d49c2a35a4df555f84cc15d727b3",
+      "source_git_mode": "100644",
+      "bytes": 360
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/utils/session.ts",
+      "sha256": "3513002af6e5279e51cc0182755ba5fbefb6f4766b4d345cdbc2662954d15df0",
+      "source_git_blob_sha": "4d5ed51d2e98dcc512e2661789e701a5660a6fe3",
+      "source_git_mode": "100644",
+      "bytes": 650
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/views/DoctorConsultationView.vue",
+      "sha256": "c1c0b59ae760289a468c1c9710ec34f5774b396821f727aee76bb27fb372d27b",
+      "source_git_blob_sha": "085901614eb86b6b87bb9fa712120d3959879739",
+      "source_git_mode": "100644",
+      "bytes": 27578
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/views/DoctorDashboardView.vue",
+      "sha256": "63a129ee9a03efbdabe44febd406f2917064f342a33b6a60ac9008ba4e89bee9",
+      "source_git_blob_sha": "3eff88dcfc665632b4b0475980ea2725791257a7",
+      "source_git_mode": "100644",
+      "bytes": 24483
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/views/LoginView.vue",
+      "sha256": "ee7d8f257c27194cdf80db7e7784a1bdef7f641869bb9ec462f5f62dcd32c11e",
+      "source_git_blob_sha": "018f68b30a75ca62380e47ac558edb512b4476b9",
+      "source_git_mode": "100644",
+      "bytes": 16520
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/views/PatientConsultationFinishedView.vue",
+      "sha256": "2aebdad3a4d21eb7bbe429dbdd0ee25092a238b507452cc858e7cc03183cb41c",
+      "source_git_blob_sha": "8eb48bddce311924af9231973502b825dc92bf6c",
+      "source_git_mode": "100644",
+      "bytes": 7016
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/views/PatientConsultationView.vue",
+      "sha256": "cb5b13d440f3929a141d332619c4b202065b3d164e03dc0d6503720bd6b78661",
+      "source_git_blob_sha": "f33408a667b710b51520a20fa27532c77e6f001e",
+      "source_git_mode": "100644",
+      "bytes": 32573
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/views/PatientSelectDoctorView.vue",
+      "sha256": "f9d6edec594b88fc067d002dcef9f17f3fdb745253a75b9f2a8acf72bf1b8ed2",
+      "source_git_blob_sha": "374de57eb0f8ceb1437c38fd73751ebdbcfe8f12",
+      "source_git_mode": "100644",
+      "bytes": 11140
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/src/views/PatientWaitingView.vue",
+      "sha256": "eee6a4c423f139369b60b593af7057dbb7eec6f967bc0285a9b7b1f4405d2409",
+      "source_git_blob_sha": "1b291fa8b301561806b1b557148f1cc54eeb4085",
+      "source_git_mode": "100644",
+      "bytes": 17024
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/tsconfig.json",
+      "sha256": "c878d1b83bfaee54bd9a6b6782cfcd0d20eab3da41df64a00ff6e1e26b3f905f",
+      "source_git_blob_sha": "dc362601d9e4853960f6a3c6e5ce7cdc39625468",
+      "source_git_mode": "100644",
+      "bytes": 535
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/tsconfig.node.json",
+      "sha256": "10f9074ee898789581312e6d6ce0cfee7443e09df4bb461cb2267d2037426577",
+      "source_git_blob_sha": "f6252d97861a7f00ed5e56d6a38c72caa02ff2cb",
+      "source_git_mode": "100644",
+      "bytes": 145
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/vite.config.ts",
+      "sha256": "7381ff12fc68afaa57b406b5c51e988f233d26096f707e54701d8bb93ff31282",
+      "source_git_blob_sha": "17ea4d643bb432f62ff6507e73c8b0cdb5ff48c5",
+      "source_git_mode": "100644",
+      "bytes": 353
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/templates/medical-consultation/接入说明.md",
+      "sha256": "6ba619c353719c4c60ab47a33a111831d0b92edc9c28b8684946db9e36d7faf4",
+      "source_git_blob_sha": "e6f706c08894220ca73274619773a431fd771afb",
+      "source_git_mode": "100644",
+      "bytes": 153
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/tests/test_conference_index_contract.py",
+      "sha256": "51617881dac68f5ef053c2dcf8cd6bb76a02c9df9a06073d57c5b972782a92b3",
+      "source_git_blob_sha": "5b7fe822474ac6028992f8b24eac222812bf05b3",
+      "source_git_mode": "100644",
+      "bytes": 2062
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/tests/test_conference_onboarding_contract.py",
+      "sha256": "e00f72c6c2eb74b2c53bd57ca3f0bc5a84a036b88f69bdb2ad217b1e564b501b",
+      "source_git_blob_sha": "75164ed6d417444ff4575cf6a1a9ab5e52893872",
+      "source_git_mode": "100644",
+      "bytes": 4399
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/tests/test_conference_template_contract.py",
+      "sha256": "878343620486f35675a85e5ae4c59d4f8baca2dc05583e0a43a73b8a38911ee0",
+      "source_git_blob_sha": "6b4ad0be77eb332d22b7f4606d3ae3ababd8422a",
+      "source_git_mode": "100644",
+      "bytes": 1062
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/tests/test_conference_topic_flow_contract.py",
+      "sha256": "f626fa5f225a01d757d633a1c0dd84bea4d0c793dbc30d93d5b719ec3d2aa7cc",
+      "source_git_blob_sha": "0023b5bac98c4bd74fac7321b2f455c556eec46e",
+      "source_git_mode": "100644",
+      "bytes": 6741
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/tools/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/tools/apply_checks.py",
+      "sha256": "adaac874f6929b0e48f9af4ba1e80aa0c3be97b3d8940f4f82e34bf2bb379711",
+      "source_git_blob_sha": "7bac76c0dbd35998baa87a4df65c288143e024f9",
+      "source_git_mode": "100644",
+      "bytes": 11701
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/verify_lib/.gitignore",
+      "sha256": "fbe0d641579abc15b737c0b41c290928d54045653ceb0c75bfe4c506c8ac20ba",
+      "source_git_blob_sha": "39f2501171734a96bfec67e303391374168bd078",
+      "source_git_mode": "100644",
+      "bytes": 20
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/verify_lib/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "snapshots/Tencent-RTC/agent-skills/55a6bcf643acb4104105359ed0a1d194bdee7696/files/skills/trtc-conference/verify_lib/rule_parser.py",
+      "sha256": "f6b0b86bdd0feb0641f0ef69d08fe14db03b2b8e63d0265263a487b5dc0816d4",
+      "source_git_blob_sha": "1386232a822a05f6476c422461aaa29cdc5fb5b1",
+      "source_git_mode": "100644",
+      "bytes": 9186
+    }
+  ]
+}

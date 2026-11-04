@@ -4,20 +4,27 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/esm/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/esm/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:32:34.347519+00:00",
+  "retrieved_at": "2026-11-04T21:59:49.397276+00:00",
   "source_git_blob_sha": "c563a9dba457bb95698c023322d447bbcf43d73f",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:34.347519+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "esm",
-  "description": "Comprehensive toolkit for protein language models including ESM3 (generative multimodal protein design across sequence, structure",
+  "description": "Comprehensive toolkit for protein language models including ESM3 (generative multimodal protein design across sequence, structure, and function) and ESM C (efficient protein embeddings and representations). Use this skill when working with protein sequences, structures, or function prediction; designing novel proteins; generating protein embeddings; performing inverse folding; or conducting protein engineering tasks. Supports both local model usage and cloud-based Forge API for scalable inference.",
   "sha256": "91ab8aee3ee72ead3c5df7d670c63be215a09ca69ffa4b94f892776a074e80c8",
   "candidate_categories": [
     "documents"
@@ -25,13 +32,41 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/esm/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/esm/references/esm-c-api.md",
+      "sha256": "4560fc041627553239c9999984212e904e28efdb260a2e8f7761301178dc3ec7",
+      "source_git_blob_sha": "ff9aabc5e1105d7b228b8d6ded1d48b518ddb9d3",
+      "source_git_mode": "100644",
+      "bytes": 15715
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/esm/references/esm3-api.md",
+      "sha256": "ddad21afa5d218a2f01d15ad1bd11fc2918c86aafe271113ed40dd152234f487",
+      "source_git_blob_sha": "b9799420e4158f891dee8efddb6b239bd7b97a97",
+      "source_git_mode": "100644",
+      "bytes": 11852
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/esm/references/forge-api.md",
+      "sha256": "f5faad59554489be2d6058a362700bfb22960ef7d4e8db4280f039cf5a3fa2e1",
+      "source_git_blob_sha": "ba4e0cad7076814a78d2384dcece1db9b36408f0",
+      "source_git_mode": "100644",
+      "bytes": 17615
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/esm/references/workflows.md",
+      "sha256": "4633ece829c70dd801d7959aac7b719ac79622bc5afb8b28381b5c98ee199546",
+      "source_git_blob_sha": "8c3716ef6efae0b2a21ee916936099377a63e001",
+      "source_git_mode": "100644",
+      "bytes": 20667
+    }
+  ]
 }

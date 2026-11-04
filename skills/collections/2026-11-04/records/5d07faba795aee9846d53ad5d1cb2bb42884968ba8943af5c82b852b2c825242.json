@@ -1,0 +1,212 @@
+{
+  "id": "ahmet-cetinkaya/dotfiles@b02647b5cbbf2cd9c2cb84345d8d05c1d413f836:agent-ctrl/profiles/godot/skills/godot-2d-physics/SKILL.md",
+  "repository": "ahmet-cetinkaya/dotfiles",
+  "source_url": "https://github.com/ahmet-cetinkaya/dotfiles/blob/b02647b5cbbf2cd9c2cb84345d8d05c1d413f836/agent-ctrl/profiles/godot/skills/godot-2d-physics/SKILL.md",
+  "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/SKILL.md",
+  "source_commit": "b02647b5cbbf2cd9c2cb84345d8d05c1d413f836",
+  "retrieved_at": "2026-11-04T20:47:03.429493+00:00",
+  "source_git_blob_sha": "2548a9a6f6d5a0a8d50b70c930dec5701d7a9128",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "godot-2d-physics",
+  "description": "Expert patterns for Godot 2D physics including collision layers/masks, Area2D triggers, raycasting, and PhysicsDirectSpaceState2D queries. Use when implementing collision detection, trigger zones, line-of-sight systems, or manual physics queries. Trigger keywords: CollisionShape2D, CollisionPolygon2D, collision_layer, collision_mask, set_collision_layer_value, set_collision_mask_value, Area2D, body_entered, body_exited, RayCast2D, force_raycast_update, PhysicsPointQueryParameters2D, PhysicsShapeQueryParameters2D, direct_space_state, move_and_collide, move_and_slide.",
+  "sha256": "0008a63dd5589c91cc1765057f318694275950b6c9777ea1acce2faa324da3ab",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "agent-ctrl/profiles/godot/skills/godot-master/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ahmet-cetinkaya/dotfiles/b02647b5cbbf/agent-ctrl/profiles/godot/skills/godot-2d-physics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/collision_bitmask_helper.gd",
+      "sha256": "8c04aca0537fb766d200943d2265751b90b43b010ce2724a16e27a410539307b",
+      "source_git_blob_sha": "1e42441e65655641d86c236a981bc6e59b118cc7",
+      "source_git_mode": "100644",
+      "bytes": 879
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/collision_debouncer.gd",
+      "sha256": "aef832e594f0387fe8611f53a4e95d7d2180966f2138d611f10e98ed6cdf4276",
+      "source_git_blob_sha": "6ba965f0ac5d08ae6becbd134fe28c50e651aaf9",
+      "source_git_mode": "100644",
+      "bytes": 526
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/collision_layer_matrix_manager.gd",
+      "sha256": "c91293a661d867ec83a5901e3b0d4fc48f56ab714d2384e6ca6053d5a57165a7",
+      "source_git_blob_sha": "8c6bd5c45374527309e405dc9a118d158fc47a3a",
+      "source_git_mode": "100644",
+      "bytes": 749
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/collision_setup.gd",
+      "sha256": "a8f4ccb4398e2acdb394601848b0976aa123a0fcb5caab746f4112a413b5ce1f",
+      "source_git_blob_sha": "2ff4da27d333743862c48f60f4c2f11fcc8d8a28",
+      "source_git_mode": "100644",
+      "bytes": 1063
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/continuous_collision_detection.gd",
+      "sha256": "c34207ca1478182f9922b4ef978c860a8b7f6e6376798995b9449042cdfd355b",
+      "source_git_blob_sha": "e493782d167e7b0cc265863f410ef16cf83c61b5",
+      "source_git_mode": "100644",
+      "bytes": 545
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/custom_gravity_area.gd",
+      "sha256": "029f26bf048fa14d5b81b373fd0e4120118a397214432fa80faffaaddfe19d17",
+      "source_git_blob_sha": "b9e6788bc8251c5a73e5daa30f7ea07f84bd14b0",
+      "source_git_mode": "100644",
+      "bytes": 552
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/custom_gravity_override.gd",
+      "sha256": "928e713fe4cdcdf409f3c59e74725ae170ffd70684c14f111a4742e59df3b5a9",
+      "source_git_blob_sha": "41a3fbe07e303aa14c913332072c23459be1db13",
+      "source_git_mode": "100644",
+      "bytes": 498
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/custom_physics.gd",
+      "sha256": "9fe9b13dc8bbfbeca36f28745e0b76cde0a1ab43bbe8724675b819baea264e0a",
+      "source_git_blob_sha": "273c6732e2d778ea7039bd28d2c0e24cedf2a173",
+      "source_git_mode": "100644",
+      "bytes": 1483
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/custom_physics_2d.gd",
+      "sha256": "a8dccbf6034787892b8a3f77736b4c516e079ddef7901178b4a7a4e8e085510c",
+      "source_git_blob_sha": "ee496787ce75b276d5002dd0a8ec610898daad77",
+      "source_git_mode": "100644",
+      "bytes": 1390
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/jitter_interpolation_fix.gd",
+      "sha256": "2b865ed4640b9d453b5d80a1bd3bb8a9865cafc168c1520536ef294202f5de6f",
+      "source_git_blob_sha": "6ca80e04f217e9aff639dc4f07408f07d6b3d5bd",
+      "source_git_mode": "100644",
+      "bytes": 731
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/move_and_collide_precision.gd",
+      "sha256": "581bb722ed6b59d2e672da609188e8bcc30fb52fd6ed45c14311e88ada209c89",
+      "source_git_blob_sha": "dd1639103f9d1b1d7bec923462152448c7603bed",
+      "source_git_mode": "100644",
+      "bytes": 685
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/performance_batch_mover.gd",
+      "sha256": "5b4ce2937b2615c8b341d587b6a6f3c0fe4ba1de6d3b40711d3960e446b9dd19",
+      "source_git_blob_sha": "7c962dc73553c9f47a0071f4ca58961c5b7cf1f3",
+      "source_git_mode": "100644",
+      "bytes": 568
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/physics_direct_query.gd",
+      "sha256": "fd65f6eec813a63a3319520ad5a0403613d148f15abcdd4c0af3db8606e1b930",
+      "source_git_blob_sha": "096d1a11b1467d394566aa51dd19b1d57e1fff51",
+      "source_git_mode": "100644",
+      "bytes": 590
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/physics_direct_space_query.gd",
+      "sha256": "470d024e0199f98c6d8c3636088d3ea0217c858eb16bc27db3b93e51fd4644e3",
+      "source_git_blob_sha": "2ea613ed0dcbcb043121704ab389722876e740bc",
+      "source_git_mode": "100644",
+      "bytes": 649
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/physics_interpolation_smoothing.gd",
+      "sha256": "b37299155e061750ca260036453367b35c4fe94b1464bbf36e20832639f5feec",
+      "source_git_blob_sha": "41543ca821eb32f41e0dc4e263cdbc25465954e0",
+      "source_git_mode": "100644",
+      "bytes": 823
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/physics_queries.gd",
+      "sha256": "3f6bca199a9e7ef2d92e271545670801ff7946689e90579ad81879db1abb5555",
+      "source_git_blob_sha": "43c6f9a5b699c7a73a876ddfbe07f3c03a42b921",
+      "source_git_mode": "100644",
+      "bytes": 1604
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/physics_query_cache.gd",
+      "sha256": "e3083c729f2616278e2abc0d202e93dcb4afa3e11461c15bb93139cddfbb2dc7",
+      "source_git_blob_sha": "fc730230c2be696152bdc704692589f4a8418f09",
+      "source_git_mode": "100644",
+      "bytes": 1702
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/physics_server_direct_body.gd",
+      "sha256": "41ec83be35d9c28a1c920570c6242f61d3901763036727b1468f24b9b92f19de",
+      "source_git_blob_sha": "ceb4e1ab7e5fb0c36c710e81799b1946a29f7255",
+      "source_git_mode": "100644",
+      "bytes": 1020
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/physics_server_swarm.gd",
+      "sha256": "8ba00f3dd2a9a6236b2da0bd90605db722f326dfb566e67d6706bb2f439df0fa",
+      "source_git_blob_sha": "c40acc9a21b0cee5683b64a0d67c529860820798",
+      "source_git_mode": "100644",
+      "bytes": 987
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/raycast_hit_prediction.gd",
+      "sha256": "933f23b4fab4c4f978436eeda330186f1fafcb1491f83439c9b2884d8613be8a",
+      "source_git_blob_sha": "e1fae3b4ec5d1b98ba7375403b3468280fef8bd2",
+      "source_git_mode": "100644",
+      "bytes": 611
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/raycast_vision_stack.gd",
+      "sha256": "7e58994837b2ac89407cdddc623ee1e52b455c148f84e1a4f95098dfcf13167e",
+      "source_git_blob_sha": "3002982f1255fca4e626c443d47b395f3bc84cc1",
+      "source_git_mode": "100644",
+      "bytes": 794
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/safe_rigidbody_state.gd",
+      "sha256": "bd9458b0f188b620bdf230b1f7407df35ec94696b164b42f3a62db4bc891641e",
+      "source_git_blob_sha": "4f6e747df51d87eb85af4c857cf62cfd1f2a7503",
+      "source_git_mode": "100644",
+      "bytes": 667
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/shapecast_aoe.gd",
+      "sha256": "31bb203709ed6402837469f522522ecc461855742ff4c720474982441ee2b3f5",
+      "source_git_blob_sha": "8e6871eea2dec1e8ae91efc235db918824340358",
+      "source_git_mode": "100644",
+      "bytes": 474
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/shapecast_aoe_detection.gd",
+      "sha256": "c05093d9cf9d13da4a93977b473afa2e566eaf25926881a8583049227020180e",
+      "source_git_blob_sha": "12d4efd0ac72aaab7270170b47f480ea45d13d9e",
+      "source_git_mode": "100644",
+      "bytes": 593
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-2d-physics/scripts/substepping_logic.gd",
+      "sha256": "0bd56c9136f8a868eb21fcd1b5e1bcf675a847a7cb3c87fc86303445d6cb1c16",
+      "source_git_blob_sha": "583f09f8dc94adb5728bbab875e9ec6fd7f7b70e",
+      "source_git_mode": "100644",
+      "bytes": 703
+    }
+  ]
+}

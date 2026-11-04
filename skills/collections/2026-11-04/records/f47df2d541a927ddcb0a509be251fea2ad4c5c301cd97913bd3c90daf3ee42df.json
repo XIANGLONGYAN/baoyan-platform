@@ -4,20 +4,27 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/matchms/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/matchms/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:38:01.907135+00:00",
+  "retrieved_at": "2026-11-04T21:39:27.883661+00:00",
   "source_git_blob_sha": "b52f77bed38bb9c2997fd1424f718dbf972a02ac",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:38:01.907135+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "matchms",
-  "description": "Spectral similarity and compound identification for metabolomics. Use for comparing mass spectra, computing similarity scores (cosine",
+  "description": "Spectral similarity and compound identification for metabolomics. Use for comparing mass spectra, computing similarity scores (cosine, modified cosine), and identifying unknown compounds from spectral libraries. Best for metabolite identification, spectral matching, library searching. For full LC-MS/MS proteomics pipelines use pyopenms.",
   "sha256": "fb53c90ef579942c4feb566a72e4744e193af4b1ceb59931e71d58078121ffdd",
   "candidate_categories": [
     "information"
@@ -25,13 +32,41 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/matchms/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/matchms/references/filtering.md",
+      "sha256": "822714316f0a3da3956d095c9efa39c98e0d86ed65a346c85c46873cf88cb67b",
+      "source_git_blob_sha": "4aefc3e5e7161e21ca710425bae379cdab03bc4c",
+      "source_git_mode": "100755",
+      "bytes": 10038
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/matchms/references/importing_exporting.md",
+      "sha256": "25bc6d6e74f88f0e14824cce307fac75b662e95b3f2061541cf0b9571de2b8a5",
+      "source_git_blob_sha": "d3d5317c24f4b07e8d3e94037f19a1fd10a45fbe",
+      "source_git_mode": "100755",
+      "bytes": 10894
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/matchms/references/similarity.md",
+      "sha256": "1d37dd43f61c1868b3b284358d0339e5246d60669a93d8e37dc22cd28d28dc14",
+      "source_git_blob_sha": "70441ddc95dc14355ef411324521a94e2b4a39cb",
+      "source_git_mode": "100755",
+      "bytes": 12974
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/matchms/references/workflows.md",
+      "sha256": "d3c279c63370e94da95f6b5962abdae8e1a103837607c9586ac36548aa742005",
+      "source_git_blob_sha": "22e0ac64182a15162b14e69c6f69c8736779ccec",
+      "source_git_mode": "100755",
+      "bytes": 22230
+    }
+  ]
 }

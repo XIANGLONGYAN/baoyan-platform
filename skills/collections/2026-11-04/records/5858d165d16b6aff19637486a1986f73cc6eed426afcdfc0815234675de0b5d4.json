@@ -4,20 +4,27 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/markitdown/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/markitdown/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:32:53.520022+00:00",
+  "retrieved_at": "2026-11-04T20:48:05.729814+00:00",
   "source_git_blob_sha": "9ac11d75c665fb74c86cdb6828faf9b73dc0a51a",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:53.520022+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "markitdown",
-  "description": "Convert files and office documents to Markdown. Supports PDF, DOCX, PPTX, XLSX, images (with OCR), audio",
+  "description": "Convert files and office documents to Markdown. Supports PDF, DOCX, PPTX, XLSX, images (with OCR), audio (with transcription), HTML, CSV, JSON, XML, ZIP, YouTube URLs, EPubs and more.",
   "sha256": "bcaaa0535a3989030051d84adbe3095bffacda6935d6a31abcbca3a6db4ba440",
   "candidate_categories": [
     "documents"
@@ -25,13 +32,55 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/markitdown/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/markitdown/assets/example_usage.md",
+      "sha256": "cb36f98b1d1650817d1ae09ea05f4ee3375ecb5625ddfcfab4b8d828f05ef62d",
+      "source_git_blob_sha": "ff09f3c31d133dac1338783bfce5c7dfcb8e415d",
+      "source_git_mode": "100644",
+      "bytes": 10381
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/markitdown/references/api_reference.md",
+      "sha256": "23fcbcb50e051c4a01a3b975d6ce8b4f4fd93e4eae005e8d642e72a9e2fc0785",
+      "source_git_blob_sha": "90ac446aa0f1211a8c84cdf72a1fc0e4ed38c28a",
+      "source_git_mode": "100644",
+      "bytes": 8980
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/markitdown/references/file_formats.md",
+      "sha256": "8af4558784b7fa727d496e79efeecf46aa71c4d4aa3b5ca68dbd9f201abc09aa",
+      "source_git_blob_sha": "9cc27bb2bc6e15fd77423e3ed4d152bb724ee165",
+      "source_git_mode": "100644",
+      "bytes": 8985
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/markitdown/scripts/batch_convert.py",
+      "sha256": "3409effe9aae9611fd5249d2b4c09150a945ee1181d1519f59a4811cbf7ba0a3",
+      "source_git_blob_sha": "e763210bb2c1da32d0e3cb150722a8892eb63531",
+      "source_git_mode": "100644",
+      "bytes": 6650
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/markitdown/scripts/convert_literature.py",
+      "sha256": "7023e2f3e915bf2995d72886dd37bf6e4726c8e9a258a09b540ecc150c4e108c",
+      "source_git_blob_sha": "c45f35001e44914a99373002b8e8c626d0a2ba6f",
+      "source_git_mode": "100644",
+      "bytes": 8915
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/markitdown/scripts/convert_with_ai.py",
+      "sha256": "81d23983087d40b077401b42ee6105d794b324eef193ed8271eae64a02dbdf9c",
+      "source_git_blob_sha": "47dcebc98290b998a00af12aaae41e9a94eb6b5b",
+      "source_git_mode": "100644",
+      "bytes": 7629
+    }
+  ]
 }

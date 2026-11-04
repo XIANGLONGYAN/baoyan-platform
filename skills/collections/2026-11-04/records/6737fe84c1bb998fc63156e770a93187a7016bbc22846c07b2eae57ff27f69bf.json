@@ -4,19 +4,27 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/acedergren/agentic-tools/firecrawl/SKILL.md",
   "source_path": "data/skills-md/acedergren/agentic-tools/firecrawl/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:55:01.624828+00:00",
+  "retrieved_at": "2026-11-04T21:22:30.674880+00:00",
   "source_git_blob_sha": "15a7bd2505b6d0c00cb50ca657256c39cbf608f1",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:55:01.624828+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "firecrawl",
-  "description": "Web scraping and search CLI returning clean Markdown from any URL (handles JS-rendered pages, SPAs). Use",
+  "description": "Web scraping and search CLI returning clean Markdown from any URL (handles JS-rendered pages, SPAs). Use when user requests: (1) \"search the web for X\", (2) \"scrape/fetch URL content\", (3) \"get content from website\", (4) \"find recent articles about X\", (5) research tasks needing current web data, (6) extract structured data from pages.",
   "sha256": "ffa5af56ae2e6d208921b3e6880406f94c365310c25dc4a2cbcee9866ed9d946",
   "candidate_categories": [
     "information",
@@ -30,9 +38,94 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/acedergren/agentic-tools/firecrawl/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/acedergren/agentic-tools/firecrawl/description_ar.txt",
+      "sha256": "c31aa0aa0f5326a8d76bba0c07e150eff4ec1c8d7f8b2350476e63cda56a1fc8",
+      "source_git_blob_sha": "11e7c2d2cc1965fc04868ac3ebc21621df2bf6d2",
+      "source_git_mode": "100644",
+      "bytes": 1170
+    },
+    {
+      "source_path": "data/skills-md/acedergren/agentic-tools/firecrawl/description_cn.txt",
+      "sha256": "7ca5597b1b084174182cf0ad592460ec44bb878192f23016e5a66d0271303b74",
+      "source_git_blob_sha": "55ed095250bcc5da79e25ca90b874d96baee1b20",
+      "source_git_mode": "100644",
+      "bytes": 673
+    },
+    {
+      "source_path": "data/skills-md/acedergren/agentic-tools/firecrawl/description_de.txt",
+      "sha256": "e2a807665477203357f61e60aa14d828abcfd0fb9d0cbdc4ee2eab0cd66ded3f",
+      "source_git_blob_sha": "7b906648ed6f1b665722ef4c4498dc27395739cc",
+      "source_git_mode": "100644",
+      "bytes": 801
+    },
+    {
+      "source_path": "data/skills-md/acedergren/agentic-tools/firecrawl/description_en.txt",
+      "sha256": "1059133435ea8720d2e289ae08590ed8df6d9d06cfb2cea775eab4a92e7661cd",
+      "source_git_blob_sha": "bbe5e2b8f0a78de6ca4b378b8381ce1859c13f53",
+      "source_git_mode": "100644",
+      "bytes": 655
+    },
+    {
+      "source_path": "data/skills-md/acedergren/agentic-tools/firecrawl/description_es.txt",
+      "sha256": "ed5618ce8475424ba97ba95b5051954b04731b70cb3215c07ce94449192c6c7a",
+      "source_git_blob_sha": "fc422941abe41106b658bb55801f11be334c6cf3",
+      "source_git_mode": "100644",
+      "bytes": 841
+    },
+    {
+      "source_path": "data/skills-md/acedergren/agentic-tools/firecrawl/description_fr.txt",
+      "sha256": "ed8f0684d1134cc2ec15990c12de3c066343880e195245c6647cba693bbc8c0b",
+      "source_git_blob_sha": "ecbb9c777e60b066ca6e1747cdc2210547cd1162",
+      "source_git_mode": "100644",
+      "bytes": 873
+    },
+    {
+      "source_path": "data/skills-md/acedergren/agentic-tools/firecrawl/description_it.txt",
+      "sha256": "b922d736460aa4904cfa897fd4a77e6d0077f6005dfe40728109a4ad633e3226",
+      "source_git_blob_sha": "472fd82351e8ae2dfc7103a4e27cea82c3d861e9",
+      "source_git_mode": "100644",
+      "bytes": 805
+    },
+    {
+      "source_path": "data/skills-md/acedergren/agentic-tools/firecrawl/description_ja.txt",
+      "sha256": "fd8373657827b891276a4d38bcd5115b681417c337374a944170d3aa5d6563af",
+      "source_git_blob_sha": "f1243b985792e89da8e79c966451f45035edfe2c",
+      "source_git_mode": "100644",
+      "bytes": 1068
+    },
+    {
+      "source_path": "data/skills-md/acedergren/agentic-tools/firecrawl/description_ko.txt",
+      "sha256": "697ddf6263d6ab18c1ac5af75793731d98b51a883a3c577b872f79f549242d0a",
+      "source_git_blob_sha": "dacde3d1f5316bf3084c9f564de7a15253e8399c",
+      "source_git_mode": "100644",
+      "bytes": 819
+    },
+    {
+      "source_path": "data/skills-md/acedergren/agentic-tools/firecrawl/description_ru.txt",
+      "sha256": "cdf8a0e7f105a06a18c8f507cb1bf14e01e96f74cb977ac5de5939a507e35ea3",
+      "source_git_blob_sha": "415d26c33a68c593913b8204dc79351ab21f6707",
+      "source_git_mode": "100644",
+      "bytes": 1480
+    },
+    {
+      "source_path": "data/skills-md/acedergren/agentic-tools/firecrawl/description_tw.txt",
+      "sha256": "ab7d597fee33ef31201c2134e36c79c4fea6c20bec1349b509b9491e491a1de5",
+      "source_git_blob_sha": "105738776cbe9b8374c107bf34628684eafb6c10",
+      "source_git_mode": "100644",
+      "bytes": 673
+    },
+    {
+      "source_path": "data/skills-md/acedergren/agentic-tools/firecrawl/stats.json",
+      "sha256": "0fe1790eab85179dbe35383480df796920b2a3538794435ed46645faf2fe55d5",
+      "source_git_blob_sha": "643872d83c71a86754b761522375129544912671",
+      "source_git_mode": "100644",
+      "bytes": 66
+    }
+  ]
 }

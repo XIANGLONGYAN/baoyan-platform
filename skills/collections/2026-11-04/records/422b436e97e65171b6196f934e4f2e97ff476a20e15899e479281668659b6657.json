@@ -4,20 +4,27 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/hypothesis-generation/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/hypothesis-generation/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:37:49.189642+00:00",
+  "retrieved_at": "2026-11-04T20:47:41.456411+00:00",
   "source_git_blob_sha": "6f181ff408baf9e62615dfccd33f753824cab83e",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:37:49.189642+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "hypothesis-generation",
-  "description": "Structured hypothesis formulation from observations. Use when you have experimental observations or data and need to",
+  "description": "Structured hypothesis formulation from observations. Use when you have experimental observations or data and need to formulate testable hypotheses with predictions, propose mechanisms, and design experiments to test them. Follows scientific method framework. For open-ended ideation use scientific-brainstorming; for automated LLM-driven hypothesis testing on datasets use hypogenic.",
   "sha256": "f779ddef502b53df097ee2dc929ab4c69ad0987d23920bae314047c72f4d4710",
   "candidate_categories": [
     "research"
@@ -25,13 +32,55 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/hypothesis-generation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/hypothesis-generation/assets/FORMATTING_GUIDE.md",
+      "sha256": "bb5ebc0f46afaf000ec0d8a91f2d3388cd2c4a836d5ad9997acef0d0a7298897",
+      "source_git_blob_sha": "82b0737635bb69f7298a0532c72a90622b481cf5",
+      "source_git_mode": "100755",
+      "bytes": 19304
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/hypothesis-generation/assets/hypothesis_generation.sty",
+      "sha256": "423b9a41cf0e67860b5cdd73ac9b4264bdb1241d2896ee0bc1ccb7f710fdec4a",
+      "source_git_blob_sha": "6515d4b6d7578242dab37bb5b5234106a41237f0",
+      "source_git_mode": "100755",
+      "bytes": 7625
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/hypothesis-generation/assets/hypothesis_report_template.tex",
+      "sha256": "7a50e244eb7f16898c65ea892b2d2c5784661a5a6e27950daa366e6891a4fb8a",
+      "source_git_blob_sha": "e54a2d0a1cb2243b249e5e9c49117001e6261fa2",
+      "source_git_mode": "100755",
+      "bytes": 20148
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/hypothesis-generation/references/experimental_design_patterns.md",
+      "sha256": "c625281acf21123be76d6d8f829737cdda0b71646762e4a6eab96d01ba1bded1",
+      "source_git_blob_sha": "484043a437d4f9b46538665f64df483c0b9b9f4a",
+      "source_git_mode": "100755",
+      "bytes": 14208
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/hypothesis-generation/references/hypothesis_quality_criteria.md",
+      "sha256": "be9e67528305e4e6ad3731c97f804173e843cf235fcac16cb10f8a8b982de08f",
+      "source_git_blob_sha": "3ba8761757b089c5c6335e97c4a28ccf5bd87fbd",
+      "source_git_mode": "100755",
+      "bytes": 8051
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/hypothesis-generation/references/literature_search_strategies.md",
+      "sha256": "a0f0633f2b51fd560ba3e64690be65a914982f7b8a072462f498435b16b15714",
+      "source_git_blob_sha": "69fe19651a08602dcd22fa2cac4e225a33a97aa4",
+      "source_git_mode": "100755",
+      "bytes": 20046
+    }
+  ]
 }

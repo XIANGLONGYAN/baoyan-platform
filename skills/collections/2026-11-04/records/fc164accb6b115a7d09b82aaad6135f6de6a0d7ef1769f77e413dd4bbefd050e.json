@@ -1,0 +1,137 @@
+{
+  "id": "ayushsaklani-min/skills@b5e00a6744c34e6ad2b010624cb1a19cb3db59da:skills/2813223285/xiaohongshu-note-fetcher/SKILL.md",
+  "repository": "ayushsaklani-min/skills",
+  "source_url": "https://github.com/ayushsaklani-min/skills/blob/b5e00a6744c34e6ad2b010624cb1a19cb3db59da/skills/2813223285/xiaohongshu-note-fetcher/SKILL.md",
+  "source_path": "skills/2813223285/xiaohongshu-note-fetcher/SKILL.md",
+  "source_commit": "b5e00a6744c34e6ad2b010624cb1a19cb3db59da",
+  "retrieved_at": "2026-11-04T20:14:04.610537+00:00",
+  "source_git_blob_sha": "9ad10914fcbb1b3582201cfef740e863ddb5d48a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "xiaohongshu-note-fetcher",
+  "description": "抓取并整理小红书笔记公开页面信息（标题、正文摘要、作者、发布时间、互动数据、标签、封面图等）为结构化 JSON 或 Markdown。用于“根据笔记链接提取内容”“批量收集笔记基础信息”“生成笔记摘要素材”等场景；当用户提供小红书笔记 URL、URL 列表或需要导出机器可读结果时触发。",
+  "sha256": "21e0b986f1f788d9636527e018f7f81b352d70b42bc48475f14b86f2fe288871",
+  "candidate_categories": [
+    "information",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ayushsaklani-min/skills/b5e00a6744c3/skills/2813223285/xiaohongshu-note-fetcher/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/PUBLISHING_NOTES.txt",
+      "sha256": "9df9cf24dd5cc7078f218bad1ed3ef320aa9965e941067ac748c984056c8333d",
+      "source_git_blob_sha": "d163e3af47f4eca8481e2fe8f2e2316eb1431c16",
+      "source_git_mode": "100644",
+      "bytes": 372
+    },
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/_meta.json",
+      "sha256": "6c5bf54397f25b66abdb0fbf0d57222d77637c5eac0d38734129158fcf63072f",
+      "source_git_blob_sha": "7b5723539df2ab2d4b46e2c724c50fc01e47bfbe",
+      "source_git_mode": "100644",
+      "bytes": 316
+    },
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/agents/openai.yaml",
+      "sha256": "96d050a45be111dc4d3358e746dbb6f996b96c6ee0e05bffa35a2d770fe952ac",
+      "source_git_blob_sha": "368e33750f8e2382950cd832f698d13a3223f1f8",
+      "source_git_mode": "100644",
+      "bytes": 255
+    },
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/references/output-schema.md",
+      "sha256": "21ae597183cae67ce8638897a39c70b484bd7ad337af30e47c70bd0d44ca892a",
+      "source_git_blob_sha": "d2c4d24ae065b648720cd90fdcbc490c0411899f",
+      "source_git_mode": "100644",
+      "bytes": 830
+    },
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/scripts/build_article_list_from_tikhub.py",
+      "sha256": "88864662458980154926e256811443044e1644757d77446f09e6248230dee476",
+      "source_git_blob_sha": "55fe85f68c1a6be8b48ccde2d3719552c8961e32",
+      "source_git_mode": "100644",
+      "bytes": 11269
+    },
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/scripts/fetch_xiaohongshu_note_playwright.js",
+      "sha256": "aea2b1b24109ed6f6526e9dbc91ea25ae8f5cdc27549751d3c5bd6e95ec924f3",
+      "source_git_blob_sha": "66cc95bbb69fd6becd2d719eb43e8cc3f02b9b1a",
+      "source_git_mode": "100644",
+      "bytes": 12345
+    },
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/scripts/fetch_xiaohongshu_notes.py",
+      "sha256": "a6cc3d4a7411a417fd887db2b15e2a38d8d5993fd3b27d7332382745a514a977",
+      "source_git_blob_sha": "a64442c9a31ed839949ed7885775e54e821ffdd2",
+      "source_git_mode": "100644",
+      "bytes": 10159
+    },
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/scripts/generate_wow_pack.py",
+      "sha256": "c900aaaf63f8439c2ddcc9969c9120b02f9cfcc955f407a91959ca5172422088",
+      "source_git_blob_sha": "4163503233cc304db28e5837d20468fc7defdd28",
+      "source_git_mode": "100644",
+      "bytes": 4603
+    },
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/scripts/interactive_filter_view.py",
+      "sha256": "7fa4f41a19a4f6a4bff866498c7999da3d7dfdd5c2ae6b558cdf05a0b67a8a29",
+      "source_git_blob_sha": "b6f4df0a2e233b924b41bb1acf20608808df619a",
+      "source_git_mode": "100644",
+      "bytes": 5761
+    },
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/scripts/list_hot_notes_playwright.js",
+      "sha256": "7809d0b8fcd3ba3444146dd5462ec714376acb0f637cad206d169ed66a6acffd",
+      "source_git_blob_sha": "e127995155f570e4a0404bcf1cdcee10920a4073",
+      "source_git_mode": "100644",
+      "bytes": 7886
+    },
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/scripts/package-lock.json",
+      "sha256": "a27bb6895ea52c825ba325c594d4c8080bd28587f0613030457c7d6d3624ac88",
+      "source_git_blob_sha": "a4afe8ffd980930943e59d3ce481cf57ecea8294",
+      "source_git_mode": "100644",
+      "bytes": 1688
+    },
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/scripts/package.json",
+      "sha256": "c0762d068adb69b04adbf3099f260dc77ee1630270c19eae89091c1130f6ca1c",
+      "source_git_blob_sha": "56d88c37a2c3ace86c29a112de111818979913c5",
+      "source_git_mode": "100644",
+      "bytes": 324
+    },
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/scripts/search_notes_generic.py",
+      "sha256": "df688ce6589f3d3a6c3c64db5a7c97e533aa0982ccd2aa8bdbe468be82d848b1",
+      "source_git_blob_sha": "b638c68ffb6bb71da10940e45f21e184c91ca1b1",
+      "source_git_mode": "100644",
+      "bytes": 3609
+    },
+    {
+      "source_path": "skills/2813223285/xiaohongshu-note-fetcher/scripts/search_notes_tikhub.py",
+      "sha256": "b77f183020b13576bb8fadb32091549e96e6874b80a427e8c1c1c98ee4a17df4",
+      "source_git_blob_sha": "39bb92b20c897a8f6244b0b26098a0a60d274410",
+      "source_git_mode": "100644",
+      "bytes": 6530
+    }
+  ]
+}

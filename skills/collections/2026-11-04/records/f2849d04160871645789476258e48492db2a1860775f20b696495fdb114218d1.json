@@ -1,0 +1,47 @@
+{
+  "id": "aiskillstore/marketplace@4190338538698238e3efbcef23f4949ffbe0cef5:skills/cmj-hub/cold-email-reply-scoring/SKILL.md",
+  "repository": "aiskillstore/marketplace",
+  "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/cmj-hub/cold-email-reply-scoring/SKILL.md",
+  "source_path": "skills/cmj-hub/cold-email-reply-scoring/SKILL.md",
+  "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
+  "retrieved_at": "2026-11-04T22:00:10.177060+00:00",
+  "source_git_blob_sha": "69317304a88bcaf8b9a1c1ef11152a83d3578d10",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 452,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "cold-email-reply-scoring",
+  "description": "Classify replies to cold email into 4 categories — buy-signal, positive, neutral, not-interested — using deterministic features (intent keywords, time-to-reply, length, question count, calendar/asset asks). Routes each reply per brand-config.operations.reply_routing. Backed by a Python script that uses regex + features (no LLM). Loaded by the main cold-email skill when the operator processes their reply queue.",
+  "sha256": "92211bfd7491dee3bbd61e44f27b96365c48e659e05b6c39a8d652668239a213",
+  "candidate_categories": [
+    "outreach",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/cmj-hub/cold-email-weekly-rhythm/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/cmj-hub/cold-email-reply-scoring/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/cmj-hub/cold-email-reply-scoring/skill-report.json",
+      "sha256": "27aa35667810f90f0f24c4e72a678ec79012700645d3e98b191dadb0fdf8f35a",
+      "source_git_blob_sha": "0ab9f5643a807802a0274726b64c6ac72492db12",
+      "source_git_mode": "100644",
+      "bytes": 26888
+    }
+  ]
+}

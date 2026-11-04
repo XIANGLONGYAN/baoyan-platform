@@ -4,7 +4,7 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/scientific-writing/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scientific-writing/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:39:05.913603+00:00",
+  "retrieved_at": "2026-11-04T22:00:48.604513+00:00",
   "source_git_blob_sha": "988bc16dc521b9445c61824a82d045c2bb6eca8f",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
@@ -34,14 +34,22 @@
     "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
     "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
     "github-code:initial:mentor:保研:page1",
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:39:05.913603+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "scientific-writing",
-  "description": "Core skill for the deep research and writing tool. Write scientific manuscripts in full paragraphs (never",
+  "description": "Core skill for the deep research and writing tool. Write scientific manuscripts in full paragraphs (never bullet points). Use two-stage process with (1) section outlines with key points using research-lookup then (2) convert to flowing prose. IMRAD structure, citations (APA/AMA/Vancouver), figures/tables, reporting guidelines (CONSORT/STROBE/PRISMA), for research papers and journal submissions.",
   "sha256": "8a7e1f3031e7caa16bcd1ebcaf11c89017817be42e741e37a135a7b47815a3ea",
   "candidate_categories": [
     "information",
@@ -51,13 +59,76 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/scientific-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scientific-writing/assets/REPORT_FORMATTING_GUIDE.md",
+      "sha256": "55ed2581203a85b54c0d1cfbab7c8f58d4b58b9ae87eaddb846bc6375a79cbff",
+      "source_git_blob_sha": "e476fcd405284b8fb6d3c11246d52185a3105e6c",
+      "source_git_mode": "100755",
+      "bytes": 14173
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scientific-writing/assets/scientific_report.sty",
+      "sha256": "d6b4a186ef1dfa49737e084925339ed62a1b35c9fab634ff91ffdd5487383f91",
+      "source_git_blob_sha": "a7ec307a024aa1fa470da4ff86ef37ca0b980c1d",
+      "source_git_mode": "100755",
+      "bytes": 16643
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scientific-writing/assets/scientific_report_template.tex",
+      "sha256": "aac8fe86e6d61d7b02bc9d23c6380184b1e4127b4b58a005d7f4ae45b1a4932f",
+      "source_git_blob_sha": "cc45036922776f8bcfef34b7546077730ae43677",
+      "source_git_mode": "100755",
+      "bytes": 15638
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scientific-writing/references/citation_styles.md",
+      "sha256": "23e4e2d07858d8a73f8c4168fbc74436cfbee4b484a2fa38a6d3d72c09eeaaa9",
+      "source_git_blob_sha": "e27d1bb7980e773af55a7fb5d8c7eaeedaa3e4c5",
+      "source_git_mode": "100755",
+      "bytes": 23705
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scientific-writing/references/figures_tables.md",
+      "sha256": "fdbd4a65f624c0582fb9ee07ede8279e05955bcf1ac1eeaa7c03baf5288f30e3",
+      "source_git_blob_sha": "4f612425a8bed3c3202ec8abd0c745a899e3e0f8",
+      "source_git_mode": "100755",
+      "bytes": 27883
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scientific-writing/references/imrad_structure.md",
+      "sha256": "f68094c7adba333ff3d628cd99e335e4beea250e47e4cf3e0d476ed79978d410",
+      "source_git_blob_sha": "800e571e1d4c5fe7b168ab1864aed3c65d59e443",
+      "source_git_mode": "100755",
+      "bytes": 23921
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scientific-writing/references/professional_report_formatting.md",
+      "sha256": "d51abc2ab9dd9fbb155fcbcd5a7c949a2f039e0f0cfa3f6351846f4e040e670f",
+      "source_git_blob_sha": "58c581c14236e2a153af1bcf840051f6c182603d",
+      "source_git_mode": "100755",
+      "bytes": 20620
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scientific-writing/references/reporting_guidelines.md",
+      "sha256": "02a58157e8e7fe54e241fedb6bc7721c435c16399bdfad62200c1124c766f43c",
+      "source_git_blob_sha": "e9864705275fdd96f9865b00119b0de893642531",
+      "source_git_mode": "100755",
+      "bytes": 25012
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/scientific-writing/references/writing_principles.md",
+      "sha256": "c786f9fe6f21b346fe3e43da20c4fa19206e93e5488ba9600d45a3b34b8c6c40",
+      "source_git_blob_sha": "83cb57728221de190f9c8c0717066c15c0e26d3a",
+      "source_git_mode": "100755",
+      "bytes": 27593
+    }
+  ]
 }

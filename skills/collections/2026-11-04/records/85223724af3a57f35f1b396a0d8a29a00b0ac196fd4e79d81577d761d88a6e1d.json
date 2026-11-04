@@ -4,22 +4,25 @@
   "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/browser-secure/SKILL.md",
   "source_path": "data/browser-secure/SKILL.md",
   "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
-  "retrieved_at": "2026-11-04T17:56:24.245496+00:00",
+  "retrieved_at": "2026-11-04T19:57:54.561353+00:00",
   "source_git_blob_sha": "354b97131bb815234f352e727661a3d9a655c3ed",
   "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 18,
   "discovery_origins": [
-    "skills.sh:expansion-1:interview:interview feedback"
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "data/browser-secure/src/security/isolation.ts",
-      "reason": "source_curl_exit_28"
+      "retrieved_at": "2026-11-04T17:56:24.245496+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "browser-secure",
   "description": "Secure browser automation with Chrome profile support, vault integration, approval gates, and comprehensive audit logging. Use for authenticated sites, sensitive operations, or compliance requirements.",
   "sha256": "269616b24df4da891b5f5b1d073cd17ca89535dbd0d00eafd6a53245082feaf2",
@@ -33,6 +36,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/browser-secure/SKILL.md",
   "resource_files": [
     {
@@ -134,6 +138,13 @@
       "bytes": 5932
     },
     {
+      "source_path": "data/browser-secure/src/security/isolation.ts",
+      "sha256": "2ef346d76220c72f42b0f8098c9db54a0096ea141af4fdd5224447d592f1b86a",
+      "source_git_blob_sha": "2edb2008f53c01e852e9788445a3b0bafbb36d38",
+      "source_git_mode": "100755",
+      "bytes": 3727
+    },
+    {
       "source_path": "data/browser-secure/src/security/network.ts",
       "sha256": "91ecd8ce94f7099abddd122bbb05acc4b2c148a83011b563349e132459479ea4",
       "source_git_blob_sha": "c4d4b43b4f567fb472175d35451eb958e339c50b",
@@ -161,8 +172,5 @@
       "source_git_mode": "100755",
       "bytes": 373
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

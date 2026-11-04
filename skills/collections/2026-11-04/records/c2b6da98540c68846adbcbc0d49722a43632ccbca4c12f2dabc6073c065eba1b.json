@@ -1,0 +1,377 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/qst-memory/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/qst-memory/SKILL.md",
+  "source_path": "data/qst-memory/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T21:22:48.194735+00:00",
+  "source_git_blob_sha": "114ac74e1a9f831c202e9787fb10caf7195a9ce2",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/qst-memory/scripts/heartbeat_integration.py",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "qst-memory",
+  "description": "Universal Memory Management System v1.8.2 for OpenClaw agents. Provides: 1. Multi-Agent Support (qst, mengtian, lisi, custom) 2. Agent State System (\"I'm Doing\") - IDLE/DOING/WAITING/PAUSED/COMPLETED/FAILED/BLOCKED 3. Heartbeat Integration - State-driven intelligent checking strategy 4. **NEW v1.8.2**: Loop Protection & User Priority - Auto-detection and handling of stuck tasks 5. Tree-based classification structure (3-level hierarchy) 6. Three search methods: Tree, Semantic, Hybrid 7. Auto-classification with AI inference 8. Appendix Indexing for technical documents 9. Memory encryption (AES-128-CBC + HMAC) for sensitive data 10. Event history tracking with timeline",
+  "sha256": "c3064c99eaa6a92e4d2069d68cbd772b427896b64a026ab590aa999ae8cb4692",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/qst-memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/qst-memory/CHANGELOG-v1.6.md",
+      "sha256": "ced516be8cec2897ce1863e868d6d2d56e7e1b469d888bff57ff0a1b6f593885",
+      "source_git_blob_sha": "0b027e8ddcfc5cf66cb42bbc53fc08cb1c59042d",
+      "source_git_mode": "100755",
+      "bytes": 1883
+    },
+    {
+      "source_path": "data/qst-memory/INTEGRATION.md",
+      "sha256": "cc2db38f1ddfbe7d742a9227670d3d3f1ee1f100b0a1f4d03eb38c3d4d146bc0",
+      "source_git_blob_sha": "d5c8d8267382a6a6fa7cf389fe59ea27c9b0bc59",
+      "source_git_mode": "100755",
+      "bytes": 5382
+    },
+    {
+      "source_path": "data/qst-memory/README.md",
+      "sha256": "ce0d367865385b4d16f00ee10b08c9455096b05507e4480ae465f378de2cc8d0",
+      "source_git_blob_sha": "9e62a2475d4196a40d625d15bd48c2a8492ef74b",
+      "source_git_mode": "100755",
+      "bytes": 10534
+    },
+    {
+      "source_path": "data/qst-memory/RELEASE_CHECKLIST.md",
+      "sha256": "2f2e3c981d859500e503a539a61cc142ba040c25446f7f72e419ff1011a67357",
+      "source_git_blob_sha": "7c496ba38104bffc93d1fc8a88ccd6d4ce31262c",
+      "source_git_mode": "100755",
+      "bytes": 5042
+    },
+    {
+      "source_path": "data/qst-memory/SOUL.md",
+      "sha256": "b2bcb7aaaae806321a6a5b2097080a0630faff4960ca50b1685af4fb50d70b12",
+      "source_git_blob_sha": "11262241fa8f82fa2cb4f8dfeed48c3685bd7204",
+      "source_git_mode": "100755",
+      "bytes": 7538
+    },
+    {
+      "source_path": "data/qst-memory/agent_memory.py",
+      "sha256": "fe019c58a65d48532bcd47b27cbb7477c0d2521c528f9e4e47d1a15a00520f48",
+      "source_git_blob_sha": "5bf94c305d1e87c4b58199b1728c8d5d95a698e3",
+      "source_git_mode": "100755",
+      "bytes": 9196
+    },
+    {
+      "source_path": "data/qst-memory/agent_memory_cli.py",
+      "sha256": "2b55d6a5e4fd6ece814890f22d4971cc19564eb5eeb7c33c6194f750564bed72",
+      "source_git_blob_sha": "201115a9753f7092834b9ed6601eb8d5479fe718",
+      "source_git_mode": "100755",
+      "bytes": 3885
+    },
+    {
+      "source_path": "data/qst-memory/config.yaml",
+      "sha256": "c4bf46a8c0cd6163b2751994e02a26e1f7e269caea7018aadc6164ab3ef68031",
+      "source_git_blob_sha": "7d583b0793cab81c282f5b2b311d9bb9e5370939",
+      "source_git_mode": "100755",
+      "bytes": 6613
+    },
+    {
+      "source_path": "data/qst-memory/config/lisi_config.json",
+      "sha256": "50d89c537fd2c9f358ff8d9da41dd90768e5ca438c0cb33cbd40808fe3972da9",
+      "source_git_blob_sha": "75c350f0fc63a7ff512cff8211730230904b4154",
+      "source_git_mode": "100755",
+      "bytes": 803
+    },
+    {
+      "source_path": "data/qst-memory/config/mengtian_config.json",
+      "sha256": "b03c258172218a33fd1cf3117db101d6996c90714c06c4927f0f9e79511053a8",
+      "source_git_blob_sha": "a480b34ea38715e48b26760651d9e3c1c79bacea",
+      "source_git_mode": "100755",
+      "bytes": 788
+    },
+    {
+      "source_path": "data/qst-memory/config/qst_config.json",
+      "sha256": "75f3bdaf4487c8a4652eed4da749045986c12bcafad1d6e0408459d0c650273b",
+      "source_git_blob_sha": "e6204e2937bdd281381125b6d3733a97acc25783",
+      "source_git_mode": "100755",
+      "bytes": 1090
+    },
+    {
+      "source_path": "data/qst-memory/config/task_templates.json",
+      "sha256": "d993b4156df9d6e70e1ad6a974cd3dc5b7217b0fbe0cbd9cc5f55284746ecf01",
+      "source_git_blob_sha": "156254065d569841af32e89f166f99e6e3a2579e",
+      "source_git_mode": "100755",
+      "bytes": 4338
+    },
+    {
+      "source_path": "data/qst-memory/config_universal.yaml",
+      "sha256": "9e71e8c4863a7fac2f5a2d356e46e9884fe31b2b2715fd100884e2273e4b4ed7",
+      "source_git_blob_sha": "9ce449961a2c960e269d389328781992cae53e61",
+      "source_git_mode": "100755",
+      "bytes": 5152
+    },
+    {
+      "source_path": "data/qst-memory/data/lisi_doing-state.json",
+      "sha256": "76720f1eb192f2ce67994d3cc273bde16e00eaeaf00076068bba40d8a6eb28d7",
+      "source_git_blob_sha": "d3df09cb49032f14abe640c8951f4d4faef950a6",
+      "source_git_mode": "100755",
+      "bytes": 2285
+    },
+    {
+      "source_path": "data/qst-memory/data/lisi_events.json",
+      "sha256": "e532241997e26e2f834621c5f40298aaa39d65858128ac97d9a029381f8b84c5",
+      "source_git_blob_sha": "44bb4ba448eff2e05f3a851bd7c7ad7b67c80454",
+      "source_git_mode": "100755",
+      "bytes": 14667
+    },
+    {
+      "source_path": "data/qst-memory/data/lisi_heartbeat.json",
+      "sha256": "24f7edc50a9694da673bdb6e68e5106f9a3d210549d2978a6e75b730654829bc",
+      "source_git_blob_sha": "34ba6e3ef4711d8dcbc335e8ef88564fb9d7a59a",
+      "source_git_mode": "100755",
+      "bytes": 4094
+    },
+    {
+      "source_path": "data/qst-memory/data/lisi_memories.md",
+      "sha256": "471266cb7fa16dcb9ea8b2b07c73f8c1e6a0409b47c7ef91e0d247cd96963da7",
+      "source_git_blob_sha": "8be81ce39cf7e2324135613fc67a49a45e2d7ffe",
+      "source_git_mode": "100755",
+      "bytes": 214
+    },
+    {
+      "source_path": "data/qst-memory/data/mengtian_memories.md",
+      "sha256": "ceb98f7491fac92fb22d146985a180323389280cd987d953adf110544a9e0bc1",
+      "source_git_blob_sha": "f88085c8be615914968b51b6bdd31d0b24fd6cf1",
+      "source_git_mode": "100755",
+      "bytes": 181
+    },
+    {
+      "source_path": "data/qst-memory/data/qst_doing-state.json",
+      "sha256": "ada664adebac974c43cbbb7da799738e79cc223235e02f1c570b63ab36dc9fdf",
+      "source_git_blob_sha": "17ea9a3e05654520ee10c97273bec1d956e36f26",
+      "source_git_mode": "100755",
+      "bytes": 1729
+    },
+    {
+      "source_path": "data/qst-memory/data/qst_events.json",
+      "sha256": "47116767c7aa5894ee8936bc38396fad2aee1960a690a6c09f2a53b3a79ebb5a",
+      "source_git_blob_sha": "437d393d15198df555e4dc09d1bc2808abdb5823",
+      "source_git_mode": "100755",
+      "bytes": 57506
+    },
+    {
+      "source_path": "data/qst-memory/data/qst_memories.md",
+      "sha256": "d71f729b0799dffeadf798c2ee03d078de3bebcb27e1cd1cf9d849091209356f",
+      "source_git_blob_sha": "9d030517924d2dc67fd27ae78ccd73c04b2e313b",
+      "source_git_mode": "100755",
+      "bytes": 18093
+    },
+    {
+      "source_path": "data/qst-memory/qst_memory.py",
+      "sha256": "d89ba93344f4f002634078fb2abc22daab267126d9fe3302c22929dd343da7ee",
+      "source_git_blob_sha": "22fb22d2987dccd99f40a711edb30692ccc0d9e0",
+      "source_git_mode": "100755",
+      "bytes": 11213
+    },
+    {
+      "source_path": "data/qst-memory/references/memory-structure.md",
+      "sha256": "0c4b40c1dbaa8f05c6982850ca7c4fa1680f1f380305c74b540dcaf704feb34f",
+      "source_git_blob_sha": "d0ead78ef7fc3ecf944aa3013609016a8cd88bba",
+      "source_git_mode": "100755",
+      "bytes": 1275
+    },
+    {
+      "source_path": "data/qst-memory/scripts/accelerated_search.py",
+      "sha256": "5dd6e7dc0d49b2dd1cbcc2b1433d115d7832ca85ecd0df61b4710d215dd703a1",
+      "source_git_blob_sha": "0157420ac6cb3054b92a8e5d9fda396659597e70",
+      "source_git_mode": "100755",
+      "bytes": 5010
+    },
+    {
+      "source_path": "data/qst-memory/scripts/add_category.py",
+      "sha256": "e51738956a4e76f990d09b501ea31c0eb96d2427e64a300fd431c148714ffa6b",
+      "source_git_blob_sha": "758315b10b67889be28b20882346f5b764f5c6a2",
+      "source_git_mode": "100755",
+      "bytes": 7925
+    },
+    {
+      "source_path": "data/qst-memory/scripts/agent_state.py",
+      "sha256": "93adcf981a18045ac9d1fc46633cae57347d66f318c7118696bd2928dd81ef5c",
+      "source_git_blob_sha": "4d5b7dff4356e300c3cc0b848951ad5133258dfc",
+      "source_git_mode": "100755",
+      "bytes": 27331
+    },
+    {
+      "source_path": "data/qst-memory/scripts/auto_classify.py",
+      "sha256": "db6368802b41b447011e3478b105f806510203abbbe64c938b84c89e4bbc7b37",
+      "source_git_blob_sha": "04339d3a0eba6975398c506e5b2285e84615e8b0",
+      "source_git_mode": "100755",
+      "bytes": 9408
+    },
+    {
+      "source_path": "data/qst-memory/scripts/auto_tag.py",
+      "sha256": "8cf54ad73fa3549aa01ece01b4d74e8d8e97ac9168fac62ef4ac35cc6e1deb6b",
+      "source_git_blob_sha": "4360bc123c1ddb72633dfdfd6699f9eac053e50c",
+      "source_git_mode": "100755",
+      "bytes": 2252
+    },
+    {
+      "source_path": "data/qst-memory/scripts/bfs_search.py",
+      "sha256": "54ef051e4ae6c3fad3c87eb25a23d25f62a5e58bc721872e4e152e2f6fe470da",
+      "source_git_blob_sha": "7147d13a6a693b54440ea57a971acb2d7690f8e5",
+      "source_git_mode": "100755",
+      "bytes": 6086
+    },
+    {
+      "source_path": "data/qst-memory/scripts/cleanup.py",
+      "sha256": "77986fc08e83ff841aa0a92757925e9338cbdfb0a4c297b1ada2f294f889f454",
+      "source_git_blob_sha": "dd7f7d9f6ef229a0d80d1868132db15dc092675c",
+      "source_git_mode": "100755",
+      "bytes": 10816
+    },
+    {
+      "source_path": "data/qst-memory/scripts/completion_detector.py",
+      "sha256": "3e23840d9ca5a60eeff384c48fa324995f65c08a00ad5da06e2a9c077e17a627",
+      "source_git_blob_sha": "34839ae98d64c48f872a0c0dc4cec81d8fe89a13",
+      "source_git_mode": "100755",
+      "bytes": 8581
+    },
+    {
+      "source_path": "data/qst-memory/scripts/crypto.py",
+      "sha256": "791bbe5bfb093baf04a3744bf019b19ca3d346b16b58410ec4382173ceb5ab65",
+      "source_git_blob_sha": "80dfa101b231011e303bfee34a2f84ea5094c31e",
+      "source_git_mode": "100755",
+      "bytes": 5727
+    },
+    {
+      "source_path": "data/qst-memory/scripts/heartbeat_doing_check.py",
+      "sha256": "31c77b7632a69a46c83a6a669c0ec4885a66723372f6ed5b1d0209fbbc3dd17e",
+      "source_git_blob_sha": "65c73379ddb09e0906ae026167399559513e981d",
+      "source_git_mode": "100755",
+      "bytes": 7513
+    },
+    {
+      "source_path": "data/qst-memory/scripts/hybrid_search.py",
+      "sha256": "dbac750d5a03db016b8fec4894b84bf56746fc1932c0833c0ffeb74e789ad640",
+      "source_git_blob_sha": "d88427201aab36b097c3c9cca79d3004e0951084",
+      "source_git_mode": "100755",
+      "bytes": 10990
+    },
+    {
+      "source_path": "data/qst-memory/scripts/index_appendix.py",
+      "sha256": "977bbdc5d9357021e1eff4c63cf745f9feaa5c9db6fb09e7661ede95e1458aa3",
+      "source_git_blob_sha": "3551d069c4dbe3c7fe92593950a588b350636b60",
+      "source_git_mode": "100755",
+      "bytes": 3328
+    },
+    {
+      "source_path": "data/qst-memory/scripts/integration_test.py",
+      "sha256": "c8b3ff891fdfe4416f28be038b49ed35e2e84f8866c0168bb7ab8be7270d00e4",
+      "source_git_blob_sha": "8e762e7bd7b8b934aa3a4db62795c1799fb6d63a",
+      "source_git_mode": "100755",
+      "bytes": 8195
+    },
+    {
+      "source_path": "data/qst-memory/scripts/migrate_short_term.py",
+      "sha256": "787d98463845f2a01e858aaeba196d18b3d3d25eafcd007a05d3934de478f71b",
+      "source_git_blob_sha": "0e878d4f2e463a38a4b5902ecb28191cbaa5ed49",
+      "source_git_mode": "100755",
+      "bytes": 1597
+    },
+    {
+      "source_path": "data/qst-memory/scripts/progress_reminder.py",
+      "sha256": "bc66e7b352361312725980ecdce11059a1e1fc684bd3a5ad293a8d68509ed3b5",
+      "source_git_blob_sha": "2ff13d3f3dab56bd9f3e8bd9dce05ab76487d3e4",
+      "source_git_mode": "100755",
+      "bytes": 10404
+    },
+    {
+      "source_path": "data/qst-memory/scripts/save_memory.py",
+      "sha256": "70c3d9439766eeefec9faf9af0f5c1ea6e7b1f40be81d2c891bb0fe3f4868fed",
+      "source_git_blob_sha": "b5558e9341b926990e8907c4584e6db52798249a",
+      "source_git_mode": "100755",
+      "bytes": 7243
+    },
+    {
+      "source_path": "data/qst-memory/scripts/search_memory.py",
+      "sha256": "bfdfb84b71c200babd9f55b44a9a78b8f72821eeae9aa9710989a767d76902a8",
+      "source_git_blob_sha": "49216ab03785ea9060fa7c7fd421b274f3bbc220",
+      "source_git_mode": "100755",
+      "bytes": 1380
+    },
+    {
+      "source_path": "data/qst-memory/scripts/semantic_search.py",
+      "sha256": "9b0f7be229bcf6871f868497ffe8920c4c5fc0bc56a649dc7f542280129ee955",
+      "source_git_blob_sha": "d51af4acdd5d7be3fd37abddadad38c157a365e6",
+      "source_git_mode": "100755",
+      "bytes": 6953
+    },
+    {
+      "source_path": "data/qst-memory/scripts/semantic_search_v15.py",
+      "sha256": "8b33919db1a520d9370735139b0099ccb21539fa04030a481e000675a92bdd93",
+      "source_git_blob_sha": "e2fa9be9190a547bbc9f9b16687ed2a6d7970e9a",
+      "source_git_mode": "100755",
+      "bytes": 14519
+    },
+    {
+      "source_path": "data/qst-memory/scripts/stats_panel.py",
+      "sha256": "be2c2e209944c608e0fb0ac6ff71f1c8cd716a8eff42390e59a112afde79796f",
+      "source_git_blob_sha": "faae0b6d61aaf23681f4385e01544eda5546287b",
+      "source_git_mode": "100755",
+      "bytes": 7336
+    },
+    {
+      "source_path": "data/qst-memory/scripts/subtask_manager.py",
+      "sha256": "6b9af7d9823452f37f6c39a96a5d50a203c601289411854505974c319cb17799",
+      "source_git_blob_sha": "c0391dd9344b7e9a037b5cac2e16ebb553d17de9",
+      "source_git_mode": "100755",
+      "bytes": 10336
+    },
+    {
+      "source_path": "data/qst-memory/scripts/template_manager.py",
+      "sha256": "2bc8f4dcf596815f0168448d73aad96d048b6222f1570b7ae7015e210048c47a",
+      "source_git_blob_sha": "25226ab2732c19e6371e2bbab929a4bfde74a5e0",
+      "source_git_mode": "100755",
+      "bytes": 7271
+    },
+    {
+      "source_path": "data/qst-memory/scripts/tree_search.py",
+      "sha256": "d4a1373ad4841d876ebcddee078b35d016e3e167f448e499c10e481d18114abb",
+      "source_git_blob_sha": "f383cfc89c3e4668bbf073ffa65065337e1339d7",
+      "source_git_mode": "100755",
+      "bytes": 6722
+    },
+    {
+      "source_path": "data/qst-memory/universal_memory.py",
+      "sha256": "8b09c67667288328ab7dc9f4ddcf4d4b33aa06f73c10cec232fc04a5d977acd1",
+      "source_git_blob_sha": "038e9344dbac48c4a88dfa954e1f78006c9503f7",
+      "source_git_mode": "100755",
+      "bytes": 15180
+    },
+    {
+      "source_path": "data/qst-memory/universal_memory_v184.py",
+      "sha256": "e1e8fe6dfe1fb292df048ff5f8d4ed6c81df4571dfd36d5ad5a84a8968db91d2",
+      "source_git_blob_sha": "f5e58b5577982dba152db890f961618d6ff2903d",
+      "source_git_mode": "100755",
+      "bytes": 8392
+    }
+  ]
+}

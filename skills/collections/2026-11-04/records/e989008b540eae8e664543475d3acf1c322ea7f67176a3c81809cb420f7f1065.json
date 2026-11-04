@@ -4,14 +4,15 @@
   "source_url": "https://github.com/garrytan/gbrain/blob/79dc93ee3311ade04c47866c54ab96e130ec7982/plugin-variants/gbrain-daily/skills/perplexity-research/SKILL.md",
   "source_path": "plugin-variants/gbrain-daily/skills/perplexity-research/SKILL.md",
   "source_commit": "79dc93ee3311ade04c47866c54ab96e130ec7982",
-  "retrieved_at": "2026-11-04T16:35:50.559150+00:00",
+  "retrieved_at": "2026-11-04T19:58:59.154206+00:00",
   "source_git_blob_sha": "f69b9b377e8e230ddd577e12a6a262e7ab47b4b4",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 31519,
   "discovery_origins": [
     "skillsmp:initial:mentor:advisor selection",
-    "skillsmp:initial:planning:study plan"
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:pagination-followup:academic cv:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -25,7 +26,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:35:50.559150+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "perplexity-research",
   "description": "Brain-augmented web research. Sends brain context about a topic to Perplexity, which searches the web with citations and returns what is NEW vs what the brain already knows. Use for entity enrichment, current-state checks, deal monitoring, and freshness deltas. NOT for simple URL fetches (use web_fetch) or brain-only queries (use gbrain query).",
   "sha256": "2ea626055d28e6b0e1e1eed1746707fd1b1563bd0727882aa5297372e917ef48",
@@ -39,6 +46,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/garrytan/gbrain/79dc93ee3311/plugin-variants/gbrain-daily/skills/perplexity-research/SKILL.md",
   "resource_files": [
     {
@@ -69,8 +77,5 @@
       "source_git_mode": "100644",
       "bytes": 760
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

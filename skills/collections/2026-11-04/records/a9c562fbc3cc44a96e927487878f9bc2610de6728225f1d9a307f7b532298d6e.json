@@ -1,0 +1,122 @@
+{
+  "id": "ZJU-REAL/HugAgentOS@00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c:src/backend/extensions/skills/marketplace/sop-extractor-plus/SKILL.md",
+  "repository": "ZJU-REAL/HugAgentOS",
+  "source_url": "https://github.com/ZJU-REAL/HugAgentOS/blob/00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c/src/backend/extensions/skills/marketplace/sop-extractor-plus/SKILL.md",
+  "source_path": "src/backend/extensions/skills/marketplace/sop-extractor-plus/SKILL.md",
+  "source_commit": "00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c",
+  "retrieved_at": "2026-11-04T20:09:10.835837+00:00",
+  "source_git_blob_sha": "b535bd63709f006e2ad47cc456217f87addb8d48",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 628,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:幻灯片:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sop-extractor",
+  "description": "SOP标准化流程提取器 — 将用户口述/转录的操作流程自动整理为标准SOP文档（含步骤、注意事项、所需工具、检查点），支持多维度质量评分、缺口分析、冗余检测、改进建议和多格式输出（Markdown/HTML/流程图/检查清单/培训卡片）。适用场景：经验沉淀、新人培训、流程标准化、外包交接、AI Agent 工作流定义。",
+  "sha256": "f28938ad136094276917394c216ee0bea333fe41c83ea768753f3732237d3000",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/HugAgentOS/00cac9a9e87b/src/backend/extensions/skills/marketplace/sop-extractor-plus/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/sop-extractor-plus/marketplace.json",
+      "sha256": "76fc175f7d48cf55a7889d98e09080b79c64fd1f5223198051786b778b2a2232",
+      "source_git_blob_sha": "cc98e4a25bed9a00ff9dd7ee15e22e055ceed3be",
+      "source_git_mode": "100644",
+      "bytes": 1045
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/sop-extractor-plus/references/collaboration_guide.md",
+      "sha256": "fb7146e4661c55d4cd365930960f5a915a5a92da4a0358e39c36c6c4ca49ddad",
+      "source_git_blob_sha": "8b554fa5b5c9115341de10becbdd0ff8d446557e",
+      "source_git_mode": "100644",
+      "bytes": 3569
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/sop-extractor-plus/references/examples.md",
+      "sha256": "03e5dadf4157c18ec903c5d45a54f1bebe1410c7167fc38d0cc02da1a045da74",
+      "source_git_blob_sha": "3c9992d169ea9af2c259fd46555fcdd65cba5a02",
+      "source_git_mode": "100644",
+      "bytes": 4181
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/sop-extractor-plus/references/faq.md",
+      "sha256": "492eccd3efe7c45147110be4ac535118fe36a1aef2a5569129e0f67f92e81657",
+      "source_git_blob_sha": "35f8894b15aebc71905c0132c35e1033a6c788ab",
+      "source_git_mode": "100644",
+      "bytes": 6211
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/sop-extractor-plus/references/prompt_guide.md",
+      "sha256": "a416b2841a262a264a1d4b68dfd78782f5ce98743d3d099df436d4d439567c3a",
+      "source_git_blob_sha": "2f757084009b2d146474a95e9f3eb571aeb7a71e",
+      "source_git_mode": "100644",
+      "bytes": 3246
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/sop-extractor-plus/references/quality_checklist.json",
+      "sha256": "4f18673a7120024d421584f850b699c38d8ad2e272743de3b6a8ac16e9dff5a0",
+      "source_git_blob_sha": "c3d65574d2d9d6c18182b688cc1c4d494cd2211b",
+      "source_git_mode": "100644",
+      "bytes": 3462
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/sop-extractor-plus/references/sop_templates.json",
+      "sha256": "e5e2d14f0eae73da433f6047f1ddec202c51ad35b5bfac5d063503b35ec087ee",
+      "source_git_blob_sha": "819dfe10b980d6925d3549ff938028fc7ce29243",
+      "source_git_mode": "100644",
+      "bytes": 3154
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/sop-extractor-plus/scripts/report_generator.py",
+      "sha256": "c47063955300bb907eb91592636ae8ab766a6152185c72aaaa4d2c5045e72f36",
+      "source_git_blob_sha": "33d0ffa800e2459bf2b8d8dce121ede3a3e67cc5",
+      "source_git_mode": "100644",
+      "bytes": 27719
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/sop-extractor-plus/scripts/run_all.py",
+      "sha256": "c758064a30e438ff12aa6b6492960c3c120412dfd732ec3b983e26d72008bea8",
+      "source_git_blob_sha": "2b8a14601340e3050c2b0d10cfbc1ffc80f994a7",
+      "source_git_mode": "100644",
+      "bytes": 10692
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/sop-extractor-plus/scripts/sop_extractor.py",
+      "sha256": "41afa4de4dd5df289669f1a2eea333d1b5d5401b659b225aba45a47fb56e9326",
+      "source_git_blob_sha": "930c94036dd3f20371af1148fa3e294d017b1a25",
+      "source_git_mode": "100644",
+      "bytes": 23688
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/sop-extractor-plus/scripts/sop_formatter.py",
+      "sha256": "bc90d0242b7d3d991c6631e0d030901cfbc2c16ea7795701a9a56088e3f9219d",
+      "source_git_blob_sha": "1c4fd0fb1f547f398965be890d4686f7bac4a918",
+      "source_git_mode": "100644",
+      "bytes": 25067
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/sop-extractor-plus/scripts/sop_optimizer.py",
+      "sha256": "8375c859de6e78cff30cc526d61a7f4ad9c6f05fbd96f47a05af32e2d091520a",
+      "source_git_blob_sha": "98683f0b764acbf42a61edc8f8419b276f96b5ab",
+      "source_git_mode": "100644",
+      "bytes": 25796
+    }
+  ]
+}

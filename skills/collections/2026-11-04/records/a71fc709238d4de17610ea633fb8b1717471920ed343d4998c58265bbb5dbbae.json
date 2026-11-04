@@ -1,0 +1,100 @@
+{
+  "id": "skillhub.cn/user_d18c97ea/aladin-invoice-forge@1.0.1@sha256:3a1e6cc39ee3073f8933d533f789b97d5870929499aae9832ccab53c869c2432:SKILL.md",
+  "repository": "skillhub.cn/user_d18c97ea/aladin-invoice-forge",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.1@sha256:3a1e6cc39ee3073f8933d533f789b97d5870929499aae9832ccab53c869c2432",
+  "source_version": "1.0.1",
+  "source_url": "https://skillhub.cn/skills/aladin-invoice-forge?namespace=user_d18c97ea",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=aladin-invoice-forge&namespace=user_d18c97ea&version=1.0.1",
+  "publisher": "user_d18c97ea",
+  "retrieved_at": "2026-11-04T21:58:47.889510+00:00",
+  "name": "aladin-invoice-forge",
+  "description": "发票整理、报销台账、查重防重复报销一站式工具。批量直读电子发票 OFD/XML/PDF 原生数据（非OCR，数字零误差）+ CSV/JSON 手工台账，自动查重（同号重复/拆票疑似/连号预警）+ 合规体检（抬头/税号/金额勾稽/税率/大额）+ 一键生成 Excel 台账、HTML 审计看板、Markdown 摘要。当用户提到\"整理发票、报销台账、发票查重、发票合规检查、电子发票解析、月底报销、invoice、reimbursement\"时触发。区别于 OCR 类发票技能：零 API、零账号、纯本地离线，财务数据不外传。",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/aladin-invoice-forge/file?path=SKILL.md&version=1.0.1&namespace=user_d18c97ea",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/user_d18c97ea/aladin-invoice-forge/1.0.1-3a1e6cc39ee3/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/user_d18c97ea/aladin-invoice-forge/1.0.1-3a1e6cc39ee3/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/user_d18c97ea/aladin-invoice-forge/1.0.1-3a1e6cc39ee3/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "3a1e6cc39ee3073f8933d533f789b97d5870929499aae9832ccab53c869c2432",
+  "sha256": "3f6a3de2eed4d1596023447ea8e33c715e22436d7eb504a65c7e136e78b91eed",
+  "provider_sha256": "3f6a3de2eed4d1596023447ea8e33c715e22436d7eb504a65c7e136e78b91eed",
+  "resource_files": [
+    {
+      "source_path": "assets/make_demo_invoices.py",
+      "sha256": "3d9f6972357f5c8c05a73574a92493a6c3d1975e630217ec87c2f481863e0ab4",
+      "bytes": 4768,
+      "provider_sha256": "3d9f6972357f5c8c05a73574a92493a6c3d1975e630217ec87c2f481863e0ab4"
+    },
+    {
+      "source_path": "references/audit-rules.md",
+      "sha256": "2cc71a8ab0b52c3f9c161ae256a05f0b01ed1365171f1db09ebab5b97538f212",
+      "bytes": 1797,
+      "provider_sha256": "2cc71a8ab0b52c3f9c161ae256a05f0b01ed1365171f1db09ebab5b97538f212"
+    },
+    {
+      "source_path": "references/ir-schema.md",
+      "sha256": "78f468acbef59e72632a2c2cad5c1cb118d08581d8a556e9ec60e39d0960aa50",
+      "bytes": 1681,
+      "provider_sha256": "78f468acbef59e72632a2c2cad5c1cb118d08581d8a556e9ec60e39d0960aa50"
+    },
+    {
+      "source_path": "references/usage-examples.md",
+      "sha256": "a65c4285acebf3ab460947a46cb547130b08e465f865cb3c53ec40176ff85dce",
+      "bytes": 2653,
+      "provider_sha256": "a65c4285acebf3ab460947a46cb547130b08e465f865cb3c53ec40176ff85dce"
+    },
+    {
+      "source_path": "scripts/invoice_audit.py",
+      "sha256": "37bda075a3beb48b0c495f291ed0adad38c1bfa5db8f9b9ddd42368dddca3862",
+      "bytes": 7486,
+      "provider_sha256": "37bda075a3beb48b0c495f291ed0adad38c1bfa5db8f9b9ddd42368dddca3862"
+    },
+    {
+      "source_path": "scripts/invoice_ingest.py",
+      "sha256": "db1f46f818afc3cb1ef716aa8bec7e1a330d1c6358f02f339f1d36c56012fc4b",
+      "bytes": 13399,
+      "provider_sha256": "db1f46f818afc3cb1ef716aa8bec7e1a330d1c6358f02f339f1d36c56012fc4b"
+    },
+    {
+      "source_path": "scripts/invoice_report.py",
+      "sha256": "879c7e7b644ab5a8f3aa3ba9bbfff045fec828005e9ae556edc8a6d8e2ab78b7",
+      "bytes": 8827,
+      "provider_sha256": "879c7e7b644ab5a8f3aa3ba9bbfff045fec828005e9ae556edc8a6d8e2ab78b7"
+    },
+    {
+      "source_path": "scripts/_pdftext.py",
+      "sha256": "c53c017a1b84b3f1cbccf07256605d0c2a9f50e86d2646b8fefc16b1d4c02f6d",
+      "bytes": 35377,
+      "provider_sha256": "c53c017a1b84b3f1cbccf07256605d0c2a9f50e86d2646b8fefc16b1d4c02f6d"
+    },
+    {
+      "source_path": "scripts/_xlsx.py",
+      "sha256": "07605dedca5d28f896463365d57fd722847a6be6a5888c5907543f323c47ef12",
+      "bytes": 13506,
+      "provider_sha256": "07605dedca5d28f896463365d57fd722847a6be6a5888c5907543f323c47ef12"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "5e51e095fa23a48041ae8fdfd24c332c34f173efee0a046b8cd8aa31d676124a",
+      "bytes": 113,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:PDF OCR"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

@@ -4,32 +4,199 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:38:13.697854+00:00",
+  "retrieved_at": "2026-11-04T21:58:46.155497+00:00",
   "source_git_blob_sha": "f27a6792fef7b8688f24580b49b520b177a753cf",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/reference/standard_workflow.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/reference/api_reference.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/reference/plotting_guide.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/reference/PREPROCESSING.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/reference/SPIKE_SORTING.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/reference/MOTION_CORRECTION.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/reference/QUALITY_METRICS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/reference/AUTOMATED_CURATION.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/reference/AI_CURATION.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/reference/ANALYSIS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:38:13.697854+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "neuropixels-analysis",
-  "description": "Neuropixels neural recording analysis. Load SpikeGLX/OpenEphys data, preprocess, motion correction, Kilosort4 spike sorting, quality",
+  "description": "Neuropixels neural recording analysis. Load SpikeGLX/OpenEphys data, preprocess, motion correction, Kilosort4 spike sorting, quality metrics, Allen/IBL curation, AI-assisted visual analysis, for Neuropixels 1.0/2.0 extracellular electrophysiology. Use when working with neural recordings, spike sorting, extracellular electrophysiology, or when the user mentions Neuropixels, SpikeGLX, Open Ephys, Kilosort, quality metrics, or unit curation.",
   "sha256": "85bda21806c94e0b2642bb2f9d5fa90aab73896a4a6823ba3ab34f0415e4b96e",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/assets/analysis_template.py",
+      "sha256": "bc3baf3396454701ab364d9fd9d24fefceeabd9f86e9d5b1524b75de256b9a6f",
+      "source_git_blob_sha": "e6df66a123e03e0b31820989a9d645b249dab245",
+      "source_git_mode": "100755",
+      "bytes": 9014
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/references/AI_CURATION.md",
+      "sha256": "824f5afa681d1250cad43dfa19993c0e64460aecc7c9fae628fc17d31233de8f",
+      "source_git_blob_sha": "0127c4f0b8a593670144787404c50af4934f7640",
+      "source_git_mode": "100755",
+      "bytes": 8681
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/references/ANALYSIS.md",
+      "sha256": "b4a688e9b5420bc7754331f15e9144e7db6791496746d1990850593aa8e56974",
+      "source_git_blob_sha": "bf20d13341f7f572a67b54a0229855015bab5dad",
+      "source_git_mode": "100755",
+      "bytes": 9869
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/references/AUTOMATED_CURATION.md",
+      "sha256": "f3ddc9fd2bff9bbfa75e35ea841084e8a9330fb95de97414ae71d047d73e3c7b",
+      "source_git_blob_sha": "4efc48199db8c728a68279332c7b21b157546019",
+      "source_git_mode": "100755",
+      "bytes": 10033
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/references/MOTION_CORRECTION.md",
+      "sha256": "c9e2d07028d9a6e0cfdc313cdc0338e012fe5c23a1907f337f57011469f4c0e7",
+      "source_git_blob_sha": "488860d3983f3ebf0b667c3e16774ea02a251b28",
+      "source_git_mode": "100755",
+      "bytes": 8670
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/references/PREPROCESSING.md",
+      "sha256": "99ecb6c53041e978f8d613e610063a314520129c1984ddf73fd9c62d15b0b072",
+      "source_git_blob_sha": "bc5117e878c67d177dda8c769c845b7c8876f504",
+      "source_git_mode": "100755",
+      "bytes": 6696
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/references/QUALITY_METRICS.md",
+      "sha256": "4a7d35ebddf63ba44fea91a7caaa8bc320d5093d2f450098155ea6d31da48189",
+      "source_git_blob_sha": "ddc853c322950feadcab543b82e50013c674e9ef",
+      "source_git_mode": "100755",
+      "bytes": 9454
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/references/SPIKE_SORTING.md",
+      "sha256": "a1d975f3b9418385d2ed1b1bf347805efbe59c9027783a2f927c3a2984ab924f",
+      "source_git_blob_sha": "085fc63aa8cdaaef35c3c98e33045c97e871b42d",
+      "source_git_mode": "100755",
+      "bytes": 7918
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/references/api_reference.md",
+      "sha256": "99643f7f091f84de858247342851664224fb1fbf860f29ea94b6ac5258dbd837",
+      "source_git_blob_sha": "395ba44b052429107a95ee04281fadd9d7e5bd5b",
+      "source_git_mode": "100755",
+      "bytes": 8175
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/references/plotting_guide.md",
+      "sha256": "c509423f1af5ad1c29d937cebe264db55c74b28bc1b932ba5ac8daf43382b543",
+      "source_git_blob_sha": "3c07056e09eb33dd270e22bfbd9b68455fd480d7",
+      "source_git_mode": "100755",
+      "bytes": 10837
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/references/standard_workflow.md",
+      "sha256": "459c2d7b25a36274d6129480fb881230fdc749de04ce9014e1eeaa103edbdc05",
+      "source_git_blob_sha": "35bfba6c64cf8e375437dcd1751d1dfa7e6aa456",
+      "source_git_mode": "100755",
+      "bytes": 8646
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/scripts/compute_metrics.py",
+      "sha256": "1f5fc68df09cfc11b4f42394a15f854b006548a84657ab75bb4897828515a0df",
+      "source_git_blob_sha": "c9f246ee38973b3eff44c58562ffc28eb675574b",
+      "source_git_mode": "100755",
+      "bytes": 5226
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/scripts/explore_recording.py",
+      "sha256": "bb683fd4021faf00fb29784c85db38eb8156da8321ee91d937f6fa29b83dc33e",
+      "source_git_blob_sha": "873fdbd6e33ae9d2d92b28f6b249a16af572aeec",
+      "source_git_mode": "100755",
+      "bytes": 5529
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/scripts/export_to_phy.py",
+      "sha256": "d16a94cfee7153c9baf7e7a4f87c178881258a62e3445f6beb790e2ea4f3632f",
+      "source_git_blob_sha": "d4fdaa7bfe7c357fed7c0124ec48b5bc8f038c68",
+      "source_git_mode": "100755",
+      "bytes": 2477
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/scripts/neuropixels_pipeline.py",
+      "sha256": "6c5ce1956415339e3002c17535520067d104230ed4284f71d5c5fc0de572af07",
+      "source_git_blob_sha": "2b2a580b431b7b8e1d8b271ef3c140f0ad540957",
+      "source_git_mode": "100755",
+      "bytes": 13286
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/scripts/preprocess_recording.py",
+      "sha256": "c223c01c7e9d57b8d93a3e6f0e6d4e2155e4f51b63de6a296131740ff4d8be07",
+      "source_git_blob_sha": "5ef8e663fbb7caaf1a231fb0373844255c90a93b",
+      "source_git_mode": "100755",
+      "bytes": 4235
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/neuropixels-analysis/scripts/run_sorting.py",
+      "sha256": "b8fd612f4337e12a83afd8005dffab01df4dbd31887a446c68ecc29ff0a7e920",
+      "source_git_blob_sha": "dd8676eed5548d3f370adb7c5d4f377e42f89e8f",
+      "source_git_mode": "100755",
+      "bytes": 2573
+    }
+  ]
 }

@@ -4,21 +4,76 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/aaron-he-zhu/performance-monitor/SKILL.md",
   "source_path": "skills/aaron-he-zhu/performance-monitor/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:31:06.956701+00:00",
+  "retrieved_at": "2026-11-04T21:59:08.221206+00:00",
   "source_git_blob_sha": "c3645544c457597a3ed1396e0d5b39a83ab3c070",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/optimize/content-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/measurement-protocol.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "scripts/connectors/README.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/measurement-protocol.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/measurement-protocol.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/optimize/content-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:31:06.956701+00:00",
+      "status": "metadata-only",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T20:44:36.819194+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "performance-monitor",
-  "description": "Use when the user asks to \"generate an SEO report\", \"出月报\", \"set SEO alerts",
+  "description": "Use when the user asks to \"generate an SEO report\", \"出月报\", \"set SEO alerts\", or \"排名掉了提醒我\"; two modes — report builds multi-metric traffic/ranking/authority/content dashboards, and alert configures threshold notifications for future ranking, traffic, technical, backlink, competitor, and AI-visibility changes. Not for raw position-by-position deltas — use rank-tracker. SEO报告/绩效仪表盘/SEO预警/排名监控",
   "sha256": "f95a3fcbad925ec13267195cf9c90a0385d8d2a1f542e18e8f5edfeac435aeb6",
   "candidate_categories": [
     "information"
@@ -32,9 +87,51 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/aaron-he-zhu/performance-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/aaron-he-zhu/performance-monitor/references/alert-configuration-templates.md",
+      "sha256": "850131d944128ab040204f5fb5554ac8b8f16f16aa345569c7b48a903ee62bdf",
+      "source_git_blob_sha": "85a81e00920c2b0df36cde68d068bd4cfcfaa4f9",
+      "source_git_mode": "100644",
+      "bytes": 4662
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/performance-monitor/references/alert-threshold-guide.md",
+      "sha256": "2f5f240e3f7537111df434fc3142377e6fdc67c2cadfa6e065239a8d99babc44",
+      "source_git_blob_sha": "f11cf37cec079c5bc7c717ceaf764d048e355845",
+      "source_git_mode": "100644",
+      "bytes": 3453
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/performance-monitor/references/kpi-definitions.md",
+      "sha256": "74d71ac579c3112f211b86d8b831f568eddd6b2d11ffbd81db6442e682fdf1b6",
+      "source_git_blob_sha": "02d09e2b88be12f7ec9cb6cf967eed75d82767d3",
+      "source_git_mode": "100644",
+      "bytes": 6667
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/performance-monitor/references/report-output-templates.md",
+      "sha256": "fc1e28a722c99c43f9142541551789234170bf8ccaf1499d2fdea1eb5e731151",
+      "source_git_blob_sha": "d08a6976d174b989b7123d890dd895d6baff0054",
+      "source_git_mode": "100644",
+      "bytes": 2540
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/performance-monitor/references/report-templates.md",
+      "sha256": "cb515fc2ed257b62bb5d348f126638abdea754c4b8050e0ce42297c5ae78efad",
+      "source_git_blob_sha": "02b8b89a328da6a3f2d55e828b07b6bfa9a38192",
+      "source_git_mode": "100644",
+      "bytes": 4975
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/performance-monitor/skill-report.json",
+      "sha256": "3d247eef9b2df15a5598948ecb5c503ca188818ffe51011756ed0ac52bc8007b",
+      "source_git_blob_sha": "6e4a0d007a97b7a5e637278240e82aea54bc9be6",
+      "source_git_mode": "100644",
+      "bytes": 40863
+    }
+  ]
 }

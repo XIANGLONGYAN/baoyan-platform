@@ -1,0 +1,120 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/ollama-memory-embeddings/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/ollama-memory-embeddings/SKILL.md",
+  "source_path": "data/ollama-memory-embeddings/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:38:27.902231+00:00",
+  "source_git_blob_sha": "13388ed5c833dd4164918305c174ad54bc721044",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ollama-memory-embeddings",
+  "description": "Configure OpenClaw memory search to use Ollama as the embeddings server (OpenAI-compatible /v1/embeddings) instead of the built-in node-llama-cpp local GGUF loading. Includes interactive model selection and optional import of an existing local embedding GGUF into Ollama.",
+  "sha256": "d9e4222f96787987780ee0ba31f0232bc9e9f220a3fabac55e07afd78f87296f",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "data/ollama-memory-embeddings/LICENSE.md",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/ollama-memory-embeddings/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/ollama-memory-embeddings/LICENSE.md",
+      "sha256": "7dac97aa1458cfbb86dc465a05f5dbd4957f267c3e1fdd451058002ad20b4107",
+      "source_git_blob_sha": "7107a940155d5fd9955ea3d51a797d68a06074fc",
+      "source_git_mode": "100755",
+      "bytes": 1089
+    },
+    {
+      "source_path": "data/ollama-memory-embeddings/README.md",
+      "sha256": "f3d09fef30208bfc58ed09a4ca6e1b062ffe6eb30987336e8a6e357f59855ee0",
+      "source_git_blob_sha": "c41a8b5c4d745dcdf7ca9180d043b08c1da8a404",
+      "source_git_mode": "100755",
+      "bytes": 6680
+    },
+    {
+      "source_path": "data/ollama-memory-embeddings/SECURITY.md",
+      "sha256": "c30dc16ebfad498ac69f3852a350cc07f6fb78c4cd212cd8a1c2d3029b14c4e1",
+      "source_git_blob_sha": "38bc765b564b0a3ba2d2e55de7b9d76f5957048c",
+      "source_git_mode": "100755",
+      "bytes": 1761
+    },
+    {
+      "source_path": "data/ollama-memory-embeddings/VERSION.txt",
+      "sha256": "eb8d72a2c4783965876f89d494d6ecdd3502c814e0229d50cea66eb65169856d",
+      "source_git_blob_sha": "cbe16b327b9b927c39ae5eb4d9b4e7b7e6f47125",
+      "source_git_mode": "100755",
+      "bytes": 7
+    },
+    {
+      "source_path": "data/ollama-memory-embeddings/audit.sh",
+      "sha256": "f00186ad3e975fac8d6091454b8d0f93df59730f4cb739b7b9a8550f0af9bd3d",
+      "source_git_blob_sha": "bc5e3df8aede88a9a3efad16a371c216cdf3da54",
+      "source_git_mode": "100755",
+      "bytes": 6620
+    },
+    {
+      "source_path": "data/ollama-memory-embeddings/enforce.sh",
+      "sha256": "2dfbe70e82a0dd9252f8731266c534c64299290adcf4a732db6868f0b496900e",
+      "source_git_blob_sha": "043d5619230b766458f56bd4d23d3bdd3d5041e2",
+      "source_git_mode": "100755",
+      "bytes": 6730
+    },
+    {
+      "source_path": "data/ollama-memory-embeddings/install.sh",
+      "sha256": "fc211a73270452e82fbd3ff5f11c3f55723dacb48313ad33385b217782d6714a",
+      "source_git_blob_sha": "5b273842b66de4f2c859bbc97bc1a947e21456b6",
+      "source_git_mode": "100755",
+      "bytes": 19921
+    },
+    {
+      "source_path": "data/ollama-memory-embeddings/lib/common.sh",
+      "sha256": "b8960d46422b531fc8efeaebb5e05338c3cc91d9c6a9773f697e4be6944fea19",
+      "source_git_blob_sha": "ecb16b06969272183ef44e76638abf4c4e6c08e5",
+      "source_git_mode": "100755",
+      "bytes": 1392
+    },
+    {
+      "source_path": "data/ollama-memory-embeddings/lib/config.js",
+      "sha256": "5503e0b619f42e003f807c5d5b050c896144f967155a194871f98c66b2870f16",
+      "source_git_blob_sha": "60b2fb3a4f1fcfdbf52046dc2039fd63b8a138e5",
+      "source_git_mode": "100755",
+      "bytes": 7338
+    },
+    {
+      "source_path": "data/ollama-memory-embeddings/uninstall.sh",
+      "sha256": "6123ae3ffa902dfb74c13f9170e5a8585756cf37919f6d6643a2969896457d60",
+      "source_git_blob_sha": "e23bac206bb473b6adf2c82a24785100fed1eaac",
+      "source_git_mode": "100755",
+      "bytes": 2065
+    },
+    {
+      "source_path": "data/ollama-memory-embeddings/verify.sh",
+      "sha256": "ab069dcfa7813ba3e842677e55c8e5c140b888363da6af1c2fdf1b3c251c955f",
+      "source_git_blob_sha": "b01dc14fe7a77c2cb67737a1819a59e6164da12e",
+      "source_git_mode": "100755",
+      "bytes": 6330
+    },
+    {
+      "source_path": "data/ollama-memory-embeddings/watchdog.sh",
+      "sha256": "70410602dab2a79dba09117284d0d0e701960a15acc2b2d608f772c5756cdd36",
+      "source_git_blob_sha": "e2590d5acdeeb8b67e71cc1db68d4ae0cad59981",
+      "source_git_mode": "100755",
+      "bytes": 7837
+    }
+  ]
+}

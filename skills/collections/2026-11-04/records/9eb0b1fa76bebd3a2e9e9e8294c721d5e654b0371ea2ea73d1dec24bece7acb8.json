@@ -4,22 +4,29 @@
   "source_url": "https://github.com/Agents365-ai/365-skills/blob/0a1679d1c9188656b104eddea9ae8d677920f13c/plugins/scholar-deep-research/skills/scholar-deep-research/SKILL.md",
   "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/SKILL.md",
   "source_commit": "0a1679d1c9188656b104eddea9ae8d677920f13c",
-  "retrieved_at": "2026-11-04T15:34:28.986178+00:00",
+  "retrieved_at": "2026-11-04T20:46:21.879020+00:00",
   "source_git_blob_sha": "743334df3edb4caae59e4b6461dd357c346f2d2d",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 100,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:application_writing:research proposal",
     "skills.sh:initial:language:translation",
     "skills.sh:initial:research:文献综述"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:34:28.986178+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "scholar-deep-research",
-  "description": "Use when the user asks for a literature review, academic deep dive, research report, state-of-the-art survey",
+  "description": "Use when the user asks for a literature review, academic deep dive, research report, state-of-the-art survey, topic scoping, comparative analysis of methods/papers, grant background, or any request that needs multi-source scholarly evidence with citations. Also trigger proactively when a user question clearly requires academic grounding (e.g. \"what's known about X\", \"compare approach A vs B in the literature\", \"summarize the field of Y\"). Runs an 8-phase (Phase 0..7), script-driven research workflow across 7 federated sources (OpenAlex, arXiv, Crossref, PubMed, DBLP, bioRxiv, Exa) with optional Semantic Scholar / Brave MCP enrichment, with deduplication, transparent ranking, dual-backend citation chasing (OpenAlex + Semantic Scholar), self-critique, and structured report output with verifiable citations.",
   "sha256": "4945b04760a4ef4cade7ce31838db36709273e81ddaed3c2a764a9a9e34b96ba",
   "candidate_categories": [
     "information",
@@ -32,9 +39,612 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/Agents365-ai/365-skills/0a1679d1c918/plugins/scholar-deep-research/skills/scholar-deep-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/CHANGELOG.md",
+      "sha256": "fc4fdae35a0edc8af233283828da0861cd07d6c656e800fb768f9dd038499827",
+      "source_git_blob_sha": "6a924501b36f2e8b869c5eaaa1950b0c8b9ce8b4",
+      "source_git_mode": "100644",
+      "bytes": 10901
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/assets/prompts/self_critique.md",
+      "sha256": "62434bb1850915f24e026826a0e96585ac09e16f1010d1da3824353b2d042836",
+      "source_git_blob_sha": "b1e77f63768e4b8f854b68ba54b25c6c001d4995",
+      "source_git_mode": "100644",
+      "bytes": 5125
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/assets/templates/comparative_analysis.md",
+      "sha256": "69e46f8880fda196ee7e58c5d366c8c5d375880a62c12c043228c1dd1c25a1ea",
+      "source_git_blob_sha": "e60e4bf72112444de9283c7c4ebef06be2324414",
+      "source_git_mode": "100644",
+      "bytes": 2141
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/assets/templates/grant_background.md",
+      "sha256": "3a7d31f8f30d71fcc8539ec3d11332ee2d0ab7685ab84969723da017ab3b446d",
+      "source_git_blob_sha": "8b4080bfa7901760091d738395bc4d19c30f7a61",
+      "source_git_mode": "100644",
+      "bytes": 1914
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/assets/templates/literature_review.md",
+      "sha256": "9250a69965ef2ad23ca331c9f37df6abb3145a15234ff7405adcddbdbee2e0fd",
+      "source_git_blob_sha": "2c30bb7017b8c9a96a93e0b47b2a1f549e645141",
+      "source_git_mode": "100644",
+      "bytes": 2190
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/assets/templates/scoping_review.md",
+      "sha256": "ff90a11807b69b9013d872725bc1f2673210db43f336ec0969ab133ca0bf6777",
+      "source_git_blob_sha": "1e6187c8057db310b671f29bfb1a1b3f5c250e16",
+      "source_git_mode": "100644",
+      "bytes": 2156
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/assets/templates/systematic_review.md",
+      "sha256": "01bf28b620c948e63f3ffe91f6eb923c3391f43ff65e8e54289a0347ae595e90",
+      "source_git_blob_sha": "0798d96a543728110fa7a3b5632a5a13ecc3e8cb",
+      "source_git_mode": "100644",
+      "bytes": 2814
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/changelog.d/README.md",
+      "sha256": "589d3b2563875f535533dd07887ffe2bc1f8271905e7779f985ffc361d2a42b1",
+      "source_git_blob_sha": "744357ad7eabe6666b948da440860392ef952670",
+      "source_git_mode": "100644",
+      "bytes": 1902
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/references/agent_prompts/phase3_deep_read.md",
+      "sha256": "85fa732159ef996992114320d4779cffde151f7f9af7b57b07d8021cf2d22b3b",
+      "source_git_blob_sha": "799399aa6db8d428cf8290d84f1a1b4a42f92459",
+      "source_git_mode": "100644",
+      "bytes": 9899
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/references/cli_contract.md",
+      "sha256": "623765b9188918ac448c4a156fe37fcc09b49985a289ac0bb3d97b70e3c8f7a8",
+      "source_git_blob_sha": "51aad72aebdb3cd671de8bb6d128fcd488791f3c",
+      "source_git_mode": "100644",
+      "bytes": 3299
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/references/env_vars.md",
+      "sha256": "5edf5b05488627aaa5d036a7a6c86d401d0b824693a253a300eed7c430a405cf",
+      "source_git_blob_sha": "0033a1c916c3c64a5a0eedb1f62977746c935bd0",
+      "source_git_mode": "100644",
+      "bytes": 5098
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/references/example_run.md",
+      "sha256": "72777837e85f23c73c3487dd5bb8b98ef6894d95e50dd211ecddac3347e2d2fd",
+      "source_git_blob_sha": "62963babf2c2baf99ff325a485b475dedf373009",
+      "source_git_mode": "100644",
+      "bytes": 3071
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/references/pitfalls.md",
+      "sha256": "113aeb808a9dc2948b55bbea68f31a719208a6ea1dadb6b0e3878b71f441c422",
+      "source_git_blob_sha": "bc844dd0d6d512b46658d9cee9cddcb6dd08b8d1",
+      "source_git_mode": "100644",
+      "bytes": 6456
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/references/quality_assessment.md",
+      "sha256": "06eddfa61ddf630bc466172c9a434b790454cdd10b11b71f0a3e9119f72b51d2",
+      "source_git_blob_sha": "cd55c38842226e3fca968c204e0a9f16bf858fc2",
+      "source_git_mode": "100644",
+      "bytes": 4955
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/references/report_templates.md",
+      "sha256": "04833521f1147d9733af2d21bae5f54902b8315d47f922633ceef04a23df8ac0",
+      "source_git_blob_sha": "2fe00b2ce9d9928532e5e589b17dcbd0a36cb53d",
+      "source_git_mode": "100644",
+      "bytes": 4094
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/references/search_strategies.md",
+      "sha256": "09683f6d10359de22708e87818905c562bbb2339d698e77878ff8a643ae3cfbb",
+      "source_git_blob_sha": "6d6cf0e5a6e9182b42d9a3d693e3536bc3631dca",
+      "source_git_mode": "100644",
+      "bytes": 4418
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/references/source_selection.md",
+      "sha256": "972a5b9fe5d3e2eee9c5bc674c749c9adbaf92ebf1897ed04f8bde24a1a77ade",
+      "source_git_blob_sha": "910513ef5487fe4572395b8dca277fb310d2db7d",
+      "source_git_mode": "100644",
+      "bytes": 3214
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/references/state_schema.md",
+      "sha256": "0ff65636d69da8bd383756f13090bcf35e12a3ccf857b1b9b6c480dca1484954",
+      "source_git_blob_sha": "9f92dfe2830b7385d68d44bfabe29d5e0ca2b5c7",
+      "source_git_mode": "100644",
+      "bytes": 2843
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/requirements.txt",
+      "sha256": "0a6c43c6513fd2ba379e94be5cb131caebbaa44bb4408d4c19590ad66c493a06",
+      "source_git_blob_sha": "572d3b82174a8fd107864466b402541655fa9e29",
+      "source_git_mode": "100644",
+      "bytes": 310
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/_common.py",
+      "sha256": "ff344addfb8fc3ad0479561e91a2c0422a06837c837ec1698a6938664e941378",
+      "source_git_blob_sha": "63ccdafdd1adc64b6cef3f51450264fd88050290",
+      "source_git_mode": "100644",
+      "bytes": 37208
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/_gates.py",
+      "sha256": "55b57ffdb36dae6020034fbe9e13de1fba8f3fea84ee90e74f3ce958757fe192",
+      "source_git_blob_sha": "f400e32effa0512c59bc4161b233ef599af5af5f",
+      "source_git_mode": "100644",
+      "bytes": 19588
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/_locking.py",
+      "sha256": "1fce3ffe2f2ab6ceb49ea7032d880a881e912e262b1c38c6de0c55d0cc5e5b81",
+      "source_git_blob_sha": "95a21b6db843a4d0236740214c33e82ea03a496d",
+      "source_git_mode": "100644",
+      "bytes": 5105
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/_pdf_fetch.py",
+      "sha256": "13525b253ef0c7262bb757442d742fde97842103f0eae422ae48bd583d79cf93",
+      "source_git_blob_sha": "e1ece368e42e9fc1cf6d904a0bf139f33386a21d",
+      "source_git_mode": "100644",
+      "bytes": 11962
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/_s2_citations.py",
+      "sha256": "f80e6980427f8453875809668a5018fa651c05862a3565718b3f60be8089666f",
+      "source_git_blob_sha": "f78a3f54a347ee29b289c2029167370f77e0e060",
+      "source_git_mode": "100644",
+      "bytes": 7115
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/_search_meta.py",
+      "sha256": "bb84cac91530e078974d11608c526d5daf48ed7466bcf4d843f4e3477fc07c54",
+      "source_git_blob_sha": "6535c9cfec7e1ae451e1e4cbfc3bd2e8d28e9acc",
+      "source_git_mode": "100644",
+      "bytes": 5321
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/build_citation_graph.py",
+      "sha256": "7485d1d2636506db022eb64f3876c6497d6df1cd3c10c983b5ae78334a8d0b87",
+      "source_git_blob_sha": "d2d92ba09f5f13a2e9099f0148ce989cb0c5e662",
+      "source_git_mode": "100644",
+      "bytes": 19408
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/dedupe_papers.py",
+      "sha256": "bd77dad25c218c2e5a33959ab0b2868ca42ce6662435e73170e139271d2f2932",
+      "source_git_blob_sha": "b46191560d7e183c294ee62ad698bfc7c12397a2",
+      "source_git_mode": "100644",
+      "bytes": 12129
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/export_bibtex.py",
+      "sha256": "af8613de024063b461de7ca2b65b7e48b186613d17848ae4716a235e61ac5af3",
+      "source_git_blob_sha": "c8c7e77f489b26630a0e22394e8687a0fbd96862",
+      "source_git_mode": "100644",
+      "bytes": 7215
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/extract_pdf.py",
+      "sha256": "182e57ed57bef35c714a4b032523c798c943384b94b0b170b4ab8113adfcb801",
+      "source_git_blob_sha": "c0436158c83712065f634d9b694be1c6a5ea4085",
+      "source_git_mode": "100644",
+      "bytes": 19169
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/list_sources.py",
+      "sha256": "b8e3ee538e87057cfcc01a2f9239ce6ee1942810412c033d51cdd87fdeeb3e7d",
+      "source_git_blob_sha": "72bfed1b2590f0005ef39126a55215a79a65f9cb",
+      "source_git_mode": "100644",
+      "bytes": 5085
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/prefetch_pdfs.py",
+      "sha256": "8c2c98d3b9b81ee540ae69f30d4ff1dba71a6a485e72c84a7a1147cc08486b0f",
+      "source_git_blob_sha": "81bd3b8a3ec54e2d13a21073a7a7e9fcf6587027",
+      "source_git_mode": "100644",
+      "bytes": 14366
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/rank_papers.py",
+      "sha256": "861aeaa19ab5ba10c0873270b47511656838622625504ee96628de485e5fcfc4",
+      "source_git_blob_sha": "b796cbc613e628a8e115ed7483eb9aba1b50f77d",
+      "source_git_mode": "100644",
+      "bytes": 11666
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/render_report.py",
+      "sha256": "3e94294c6792e2012abebdce49b54506d685f74722895a86d6adfb51e437441d",
+      "source_git_blob_sha": "c730b082e2497bcc44e9b8ab2527bb7fa928b65f",
+      "source_git_mode": "100644",
+      "bytes": 18416
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/research_state.py",
+      "sha256": "26e6bded52f81b4b00dbcc2aba3ad379312a134137d453a234f04c9f6949fd5e",
+      "source_git_blob_sha": "3ca37f0bd5f6cd668234b8f17fa9fc59f6fb46b2",
+      "source_git_mode": "100644",
+      "bytes": 61659
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/resolve_id.py",
+      "sha256": "b83d87a1e8a38c126a64d584b4e6de66ea031d32a3e32ea6c7ffe987b34d7996",
+      "source_git_blob_sha": "45ac40edeb0a1f0f882aa24d15ec2aadeebecc0b",
+      "source_git_mode": "100644",
+      "bytes": 5980
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/search_arxiv.py",
+      "sha256": "2ac5ffc854d92e92f58439288e8cc0979515703a4b9462a88c90509295083b07",
+      "source_git_blob_sha": "8fd7993075925ca82313eb4ac8637cc1e5ef814f",
+      "source_git_mode": "100644",
+      "bytes": 6349
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/search_biorxiv.py",
+      "sha256": "2af519f736906279891415765fd15915789e3ee4b93463a56d4d7094a0955ca3",
+      "source_git_blob_sha": "36e665d5dabca52b6de367a48724e016732d480d",
+      "source_git_mode": "100644",
+      "bytes": 7731
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/search_crossref.py",
+      "sha256": "eb4e67c8f73656f48c570af7da2584326d3f6664d61510900b7d5d6ec24071d6",
+      "source_git_blob_sha": "9516f26ba9b779dd43fa4e8956195f6b3c76ed4b",
+      "source_git_mode": "100644",
+      "bytes": 5410
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/search_dblp.py",
+      "sha256": "0ac5d709794004dc82b28b9140393f5df0275ce8b824d5feab0be6f3f2db6cdc",
+      "source_git_blob_sha": "a212f0b021e40bf1d04c21d096510414c1f12312",
+      "source_git_mode": "100644",
+      "bytes": 6205
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/search_exa.py",
+      "sha256": "108e01ba081da4e9e90695c93915f371fbe1d4ecd3d7d3d0d2c60a9bdf55687f",
+      "source_git_blob_sha": "97430707738c3c449bfa22b4b34f9665e3990157",
+      "source_git_mode": "100644",
+      "bytes": 11827
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/search_openalex.py",
+      "sha256": "fbc049fd505d787973fbb107aa0bd3895c97a158525e0a947a59bf64b8d75bf7",
+      "source_git_blob_sha": "0a736f610abd8e513f66b829ede0ca988efa7bab",
+      "source_git_mode": "100644",
+      "bytes": 7014
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/search_pubmed.py",
+      "sha256": "7f247719c8ed6f849ec93ce7c026c09ee6df6240d2539714ae5c492befaa3361",
+      "source_git_blob_sha": "8dcc83178995182d6683a99974117682228c11fd",
+      "source_git_mode": "100644",
+      "bytes": 6820
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/skim_papers.py",
+      "sha256": "1a293ff67fc5019e8cc5d3ca6fe1d3c978c9cb2ac986b4f856c547fd12d95624",
+      "source_git_blob_sha": "d39dd00619225ced2b1f311645e033bd46608de0",
+      "source_git_mode": "100644",
+      "bytes": 10119
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/state_apply.py",
+      "sha256": "10d97b8a96e97b61ad0ed8f631b8110c404ae01084042911bad5cf9a3381f579",
+      "source_git_blob_sha": "589d158343eb233a947947f7f5b8e66575bcdcb6",
+      "source_git_mode": "100644",
+      "bytes": 18229
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/_helpers.py",
+      "sha256": "2109436bccb535cf2467b0a7364a1bb08e3f5b5a79e0b74da553514964d6547a",
+      "source_git_blob_sha": "2683dd725f18fc86e0f97461f8fa1918c2290e01",
+      "source_git_mode": "100644",
+      "bytes": 3289
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/run.py",
+      "sha256": "c8d77042f2c98af857f477beca4d75c090e229cea47aae05a6edae073ebc8fbb",
+      "source_git_blob_sha": "01c9f21ededf06640818bbd9a6bb51790efbbc69",
+      "source_git_mode": "100644",
+      "bytes": 1112
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_agent_native.py",
+      "sha256": "a0b38fc8c4fafc0a0e1fe4ef5a4d3c2565eab7c73fffe5fd50b2e667655d75f1",
+      "source_git_blob_sha": "8b74255ccab8c958c608cb830edccac615b7a716",
+      "source_git_mode": "100644",
+      "bytes": 10371
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_citation_chase_filter.py",
+      "sha256": "2de9310240c1cc04b410f3ddd5473674c377defcdc5229ea1ae08a65fb655e37",
+      "source_git_blob_sha": "5fab93dd4ddf47bb1cb5a676bc79fe4bb7fe5215",
+      "source_git_mode": "100644",
+      "bytes": 3878
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_citation_chase_s2.py",
+      "sha256": "619a2828b10314bd98aa4aa6c702da63600325e64dc8fcb0d0072e2495dfe630",
+      "source_git_blob_sha": "229633f8e37e9871c3dffe344b617f8293fbd17f",
+      "source_git_mode": "100644",
+      "bytes": 10570
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_dedupe_bridge.py",
+      "sha256": "6b59cf66f2c6143775c4d64ffabb9286abe063c4f85eb4a566c15cc952e437e9",
+      "source_git_blob_sha": "c91a43a6befc6a046c66c5204f720f0abf3b8a8a",
+      "source_git_mode": "100644",
+      "bytes": 9957
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_envelope.py",
+      "sha256": "7a716edc642b8ae9d2ee02484aa547ee76b003b94e710f21d5509461e53aeaa0",
+      "source_git_blob_sha": "3b67a7ee72af34eb706888943a059761f3df5b8a",
+      "source_git_mode": "100644",
+      "bytes": 1902
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_evidence_from_json.py",
+      "sha256": "7d89e0361e9d305947ea3dede0bd921c2f8857f3b0357af74b88bef450e3aad6",
+      "source_git_blob_sha": "14b3d4ac63be26e636b144485a09b4bcae9a2533",
+      "source_git_mode": "100644",
+      "bytes": 10741
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_export_formats.py",
+      "sha256": "ec7ddbb032bbb12c72436b97fba5b5e4952339e8152262905f5f78aba34e1319",
+      "source_git_blob_sha": "ca21463c9a8d4e5f3abba36f562271f29efd703e",
+      "source_git_mode": "100644",
+      "bytes": 2344
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_extract_pdf_engine.py",
+      "sha256": "67346c398d2de7a6da38913f3687d884e33da7b8666359059579b6ba685df656",
+      "source_git_blob_sha": "a6f5966ebfe89659d3b0ddbbb8aa436b966d86be",
+      "source_git_mode": "100644",
+      "bytes": 7732
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_g4_topic_mismatch.py",
+      "sha256": "bad61afbd34891caae0b1cf9250e73ddcb38cc803970060040834d283b1b84a2",
+      "source_git_blob_sha": "fba394240029f39931b42710d37f9068aa2b1d40",
+      "source_git_mode": "100644",
+      "bytes": 4498
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_gate_hint_coverage.py",
+      "sha256": "d13dd93b48343192d69745f22a1ce765f50137a57c6827d4724076ad8b1a608e",
+      "source_git_blob_sha": "f014a5ae6c35c7ec455c934bede481b66172fc76",
+      "source_git_mode": "100644",
+      "bytes": 3608
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_gates.py",
+      "sha256": "f3ae2ac020b86c99f6f93995f225334e33e4b09bab94ca90c2a6999a97ce330f",
+      "source_git_blob_sha": "cfd0835a0630c6da4f962a952f4cb9f7aed5fc2f",
+      "source_git_mode": "100644",
+      "bytes": 12083
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_ingest_roundtrip.py",
+      "sha256": "ee3ce21a4f8b0e8c492834c83ff8a7745743236c6afc12ca8c69ae3927be956b",
+      "source_git_blob_sha": "41dc852af94383546258d89bf69dd074b4039e1d",
+      "source_git_mode": "100644",
+      "bytes": 2111
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_locking.py",
+      "sha256": "b7fe2696fdf70db6099eff0c318589ea610596777aca89379e8ece5628139c22",
+      "source_git_blob_sha": "16c701bd386451b3cef022d3027780a5959830ad",
+      "source_git_mode": "100644",
+      "bytes": 1724
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_normalize_title_none.py",
+      "sha256": "70f36edde14e2732cf7fb029638a3e5d5ec1824a2c0fb79baa1511e74ff38925",
+      "source_git_blob_sha": "a5a331b9e7ece7a25421f2bbf503e14b5bb8a4df",
+      "source_git_mode": "100644",
+      "bytes": 2179
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_openalex_concepts.py",
+      "sha256": "4509c6b1ee41f391433d6c81d5a648d7eca335adbe78806e504cf6dff47d3689",
+      "source_git_blob_sha": "58d0edea139f45f6118c6231eadb661103f895e4",
+      "source_git_mode": "100644",
+      "bytes": 6479
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_pdf_fetch.py",
+      "sha256": "67365b01a3228e9149bff869da9a469edf625b50ceb33ea3139de8c7a8a0b859",
+      "source_git_blob_sha": "85dd2fe8858eee4b6d98faa1da4692fcdc583f96",
+      "source_git_mode": "100644",
+      "bytes": 6578
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_phase1_budget.py",
+      "sha256": "50aa6379327c34e7d587de995452e6c33d4b940e93b08fcd5ef907ab7b4cbb2c",
+      "source_git_blob_sha": "de7a50b3c779f89d91cd4c850e355afda8604436",
+      "source_git_mode": "100644",
+      "bytes": 6314
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_prefetch.py",
+      "sha256": "9b812cc8a85b656f72862e441e8a0ccd58dc5965a38a691bf71154213ef49114",
+      "source_git_blob_sha": "6c6e86956a6a5a65d71d74a6b6f5470c5bd63026",
+      "source_git_mode": "100644",
+      "bytes": 13982
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_rank_relevance.py",
+      "sha256": "d34c690f400cfb94c65aa0a9a804b19557d426aeee1914db67c88b110dc437e0",
+      "source_git_blob_sha": "1bff453225b4d3035790624655a5f272708a2b3a",
+      "source_git_mode": "100644",
+      "bytes": 7753
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_rate_limit.py",
+      "sha256": "c6134999187b5e0e9d11e3fc09181b9c323fea4b776688034d01b78848e0ee78",
+      "source_git_blob_sha": "5b03c9ac8906ae49dfab7e708ee20e59fce0a66b",
+      "source_git_mode": "100644",
+      "bytes": 7008
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_render_report.py",
+      "sha256": "78e122c5402223c3ae64fabd984c1c706787a2da0b62166c3029168ffebf2c4b",
+      "source_git_blob_sha": "c81b6c16ba4ac17e5e80cda10b3fa08c6426671c",
+      "source_git_mode": "100644",
+      "bytes": 14527
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_resolve_id.py",
+      "sha256": "9bf02ad50df80b8ed75534b442776511adfe4aba64972858f2291229794b3333",
+      "source_git_blob_sha": "b6a87a2126f9fdcf65fb0e95f800044db9b96cd6",
+      "source_git_mode": "100644",
+      "bytes": 5899
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_safe_get.py",
+      "sha256": "4360f34b32b34046e8a5550b1d792c620ef7f05919c8edfc1b17f094231a7d41",
+      "source_git_blob_sha": "1a7c0525961791c04a5b079c86f32ae31fd28d18",
+      "source_git_mode": "100644",
+      "bytes": 3533
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_saturation.py",
+      "sha256": "3b65327c3c9c446b798b14ebc92321ab52a6d0688098504b7f8624451202c761",
+      "source_git_blob_sha": "24d74b3d2b42ec07b24ea42a120b7e200aaed8bf",
+      "source_git_mode": "100644",
+      "bytes": 17651
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_saturation_env.py",
+      "sha256": "849eb06cb62e400e283c1db88c47463d8b7bff31fd286fcd15d6b374c74be4ca",
+      "source_git_blob_sha": "8a36b36f14ce03a4362c7577b43059f037993a8a",
+      "source_git_mode": "100644",
+      "bytes": 6958
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_schema.py",
+      "sha256": "fbca7f5c9259fa443cb00321f91fcf72c3e5d103c6e759aeaca103adfd8611c1",
+      "source_git_blob_sha": "5d2e8caa53725f2ebf5a6bd8f8a6322a15c55342",
+      "source_git_mode": "100644",
+      "bytes": 1051
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_search_biorxiv.py",
+      "sha256": "1dbba756df42f4784b56d6f897ea56bbc4a5fcf10eb33fa10caa9051f5a529cb",
+      "source_git_blob_sha": "0a12da5802f78ff3063c9139a4e38483f951de17",
+      "source_git_mode": "100644",
+      "bytes": 4690
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_search_cache.py",
+      "sha256": "956d844ed46df85bfc203cf251692995e4c02da80a20045afd60a4dfe1cdd23c",
+      "source_git_blob_sha": "b3fc159cd22cd6f206e15bfc8c6df210d0c4f849",
+      "source_git_mode": "100644",
+      "bytes": 6803
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_search_dblp.py",
+      "sha256": "8ccda90775ca65998a2828cdd621d916e732a6c946cc330ba0f3692ac29dbab1",
+      "source_git_blob_sha": "220e0594733c117fa962fc9ebf60485fde099235",
+      "source_git_mode": "100644",
+      "bytes": 4577
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_search_exa.py",
+      "sha256": "dbb55e6c7c67134518e67a7b400df5efa10a886cfbeed70a88a9ae9782dfecf2",
+      "source_git_blob_sha": "8b46c25b7e716c23175d6af70ebb413c8cf91bde",
+      "source_git_mode": "100644",
+      "bytes": 11756
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_search_round.py",
+      "sha256": "4fae079c9f5031122ff6058d899d8e0f91128ad485d5eb52c3d663c7afc8324a",
+      "source_git_blob_sha": "31995e82b4cc5ef619f9e43ed7a882f34712b5f0",
+      "source_git_mode": "100644",
+      "bytes": 3992
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_select_include_ids.py",
+      "sha256": "697bd3b31561aab8b1cacd3eb4f7977936688c097c02538b710569ad3d4014fd",
+      "source_git_blob_sha": "66ae759bd7c392609547d3bb23df840b0fdcaef5",
+      "source_git_mode": "100644",
+      "bytes": 5304
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_smart_title.py",
+      "sha256": "55e7cb44b503cd4d4c2db81d0717ffc25d3ffba752ffa08c3f279da6ba5df746",
+      "source_git_blob_sha": "48021b6977a456a1bfbdea1528bd76b02431807d",
+      "source_git_mode": "100644",
+      "bytes": 3352
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_source_diagnostics.py",
+      "sha256": "40e999e07d79b94e4739c80c6c4632e6481b7cee2427ede5b9a5adc825efa3bf",
+      "source_git_blob_sha": "73e0316472048315373c72a5dde2c2b2730d46e0",
+      "source_git_mode": "100644",
+      "bytes": 7682
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_source_meta.py",
+      "sha256": "55280daf5d9ba37237e92bc3a5934a8d6881bf04a87df17c4c4c452b129a56e1",
+      "source_git_blob_sha": "23cec2e9c8b8088866c7062664121e8b76914574",
+      "source_git_mode": "100644",
+      "bytes": 4742
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_status.py",
+      "sha256": "9e90d240183d5c281300d9b948cb640c86738044c7e4c60077e75a03e1801381",
+      "source_git_blob_sha": "9ee913ceca5b91324cf7d4ffa0174161b8e4d84f",
+      "source_git_mode": "100644",
+      "bytes": 6654
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_terminal_advance.py",
+      "sha256": "e3c0533a0e6d33371b2014f8bf6a0363cd26da514df92327555c54c7a8781ee3",
+      "source_git_blob_sha": "8e560acf27ad118ddfa7d86c28e0356367b92137",
+      "source_git_mode": "100644",
+      "bytes": 4208
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/scripts/tests/test_upstream_endpoints.py",
+      "sha256": "323e7a9488da5b628edb17cebc2a006a78e1e23c59d9aa491cf244bec2754a14",
+      "source_git_blob_sha": "6c5f7d5fb9fd98baf738103d0eae072aee267076",
+      "source_git_mode": "100644",
+      "bytes": 2043
+    },
+    {
+      "source_path": "plugins/scholar-deep-research/skills/scholar-deep-research/towncrier.toml",
+      "sha256": "fbe6774b887c6aba3a8a9c29348e1e91e817aa58c94c3b77b214cc3a357374f6",
+      "source_git_blob_sha": "89a76d81bb0ae8be1f974aade521f8e44c9e7df0",
+      "source_git_mode": "100644",
+      "bytes": 959
+    }
+  ]
 }

@@ -1,0 +1,49 @@
+{
+  "id": "eightmm/codex-science@79a408e0987dbad2e54e14469b74a84c95a42fa8:vendor/gdm-science-skills/skills/foldseek_structural_search/SKILL.md",
+  "repository": "eightmm/codex-science",
+  "source_url": "https://github.com/eightmm/codex-science/blob/79a408e0987dbad2e54e14469b74a84c95a42fa8/vendor/gdm-science-skills/skills/foldseek_structural_search/SKILL.md",
+  "source_path": "vendor/gdm-science-skills/skills/foldseek_structural_search/SKILL.md",
+  "source_commit": "79a408e0987dbad2e54e14469b74a84c95a42fa8",
+  "retrieved_at": "2026-11-04T20:25:21.181092+00:00",
+  "source_git_blob_sha": "57edf17d622e370a646ec9994c49293282853e3b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "foldseek-structural-search",
+  "description": "Performs 3D structural searches of proteins against various databases (PDB, AlphaFold, CATH, MGnify, etc.) using the Foldseek API. Use ONLY when the user provides a physical 3D coordinate file (.cif, .mmcif, or .pdb) and wants to find structurally similar proteins. Do NOT use if the user only provides a protein sequence, gene name, or UniProt ID.",
+  "sha256": "3aff6e5f47256cfcb156efb8a07e60a8bd9510a9a3510cc0990c69798c031731",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "vendor/gdm-science-skills/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/eightmm/codex-science/79a408e0987d/vendor/gdm-science-skills/skills/foldseek_structural_search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "vendor/gdm-science-skills/skills/foldseek_structural_search/references/citation.bib",
+      "sha256": "2730f403a96bfa4669df5b5451d97ccaa4a56abb3ed452e03d9e9d6c1c0c97ed",
+      "source_git_blob_sha": "81cca695bed8c383c3d22aa0f0cd25faa55109e6",
+      "source_git_mode": "100644",
+      "bytes": 445
+    },
+    {
+      "source_path": "vendor/gdm-science-skills/skills/foldseek_structural_search/scripts/search.py",
+      "sha256": "79ef6af90e865286e4dabdb26755c547d3d4c59bfb5a81e8011141bcde9b3cac",
+      "source_git_blob_sha": "0ee8886f9fbcc63e9ce59c6d92c9e438fab35a50",
+      "source_git_mode": "100644",
+      "bytes": 8005
+    }
+  ]
+}

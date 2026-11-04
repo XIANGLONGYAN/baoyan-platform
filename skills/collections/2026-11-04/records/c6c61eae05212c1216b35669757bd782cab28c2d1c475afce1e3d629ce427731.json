@@ -1,0 +1,494 @@
+{
+  "id": "cat-xierluo/legal-skills@f5dafa46cd0c4b5bb2aee8ac40f38400cb6077c7:skills/yuandian-law-search/SKILL.md",
+  "repository": "cat-xierluo/legal-skills",
+  "source_url": "https://github.com/cat-xierluo/legal-skills/blob/f5dafa46cd0c4b5bb2aee8ac40f38400cb6077c7/skills/yuandian-law-search/SKILL.md",
+  "source_path": "skills/yuandian-law-search/SKILL.md",
+  "source_commit": "f5dafa46cd0c4b5bb2aee8ac40f38400cb6077c7",
+  "retrieved_at": "2026-11-04T20:46:35.254706+00:00",
+  "source_git_blob_sha": "7be4138d99ec2dba17bb79da5799cb27a7e4875a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 775,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2",
+    "skillsmp:pagination-followup:幻灯片:page2",
+    "skillsmp:pagination-followup:模拟面试:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "yuandian-law-search",
+  "description": "元典法律检索与精选报告。查询中国法律法规、案例或围绕案件争点查找依据时使用；优先直接调用可用的元典 MCP，无 MCP 时使用 API。轻量理解问题、筛除不适用候选，按需生成可追溯报告。不要用于替代完整证据审查、诉讼方案或正式法律意见。",
+  "sha256": "38537106baca861baed22e5dd73c076335b56914f7824ad0761a19b6805e91df",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/yuandian-law-search/LICENSE.txt",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/cat-xierluo/legal-skills/f5dafa46cd0c/skills/yuandian-law-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/yuandian-law-search/.gitignore",
+      "sha256": "e89340c9b65a785ac5a710aaf9b1ad9e0e01a6d5fd0db098a7757fc0fdbefaa8",
+      "source_git_blob_sha": "b68849c39bd8011e31f1335a37834687e04ba734",
+      "source_git_mode": "100644",
+      "bytes": 488
+    },
+    {
+      "source_path": "skills/yuandian-law-search/CHANGELOG.md",
+      "sha256": "b43de1de94f75e5cc195e2019c10bfc372cd02e69a8a7b5ced3700d5f7751bd7",
+      "source_git_blob_sha": "23cf55ea882c85b9709fe957737ab91969a60b8c",
+      "source_git_mode": "100644",
+      "bytes": 41371
+    },
+    {
+      "source_path": "skills/yuandian-law-search/LICENSE.txt",
+      "sha256": "ed4ff28c587cd8943f7198f3b14282bb0712b9775fcd3d82a699995318fe28de",
+      "source_git_blob_sha": "072ca2f4d45e104c7b26bea851941320f8394054",
+      "source_git_mode": "100644",
+      "bytes": 1090
+    },
+    {
+      "source_path": "skills/yuandian-law-search/README.md",
+      "sha256": "49a4862d4924d0e6f1142d253854339e4fc4b58da4e4faa3886a392a92ca732f",
+      "source_git_blob_sha": "a3c69af68aa2ba115032a36ddf6d71db3aeeda68",
+      "source_git_mode": "100644",
+      "bytes": 3288
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/01-law-vector-search.md",
+      "sha256": "79c809cb4b7b4c8b0fb2708065206aa7f80306b4d305c101741842ad1b042ef5",
+      "source_git_blob_sha": "49ad418691d0cedcd1311600c03699385c255d39",
+      "source_git_mode": "100644",
+      "bytes": 2692
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/02-law-keyword-search.md",
+      "sha256": "c91fd3f65b211af133eb46bd695f0287316f60808fbb83c23e5bd3272210aa9c",
+      "source_git_blob_sha": "47a962aef0235752478b8411afda8de2aed3e664",
+      "source_git_mode": "100644",
+      "bytes": 3804
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/03-law-detail.md",
+      "sha256": "aa0f6b2eea27f6d087ac2e8189a75f58b5e5827b6c09acf9bb337588385bdbb3",
+      "source_git_blob_sha": "30665dd238527c32cd08b72b49d223989aca04df",
+      "source_git_mode": "100644",
+      "bytes": 675
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/04-case-semantic-search.md",
+      "sha256": "bebde4b4947b84f08845c2fa04602f05682b8f16826f399957e165e25eaf73f4",
+      "source_git_blob_sha": "6c68435813040dbfb2c2e964ec88b524c76f3c77",
+      "source_git_mode": "100644",
+      "bytes": 2148
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/05-case-keyword-search.md",
+      "sha256": "036e3d9b513ea7c07e0b01f23acba373c083dafc38ec4f4a1f26618bc8f2e35a",
+      "source_git_blob_sha": "c9df18514d3c2c54502270e65b238ccd0a235928",
+      "source_git_mode": "100644",
+      "bytes": 2640
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/06-case-keyword-search-authority.md",
+      "sha256": "7245e7c634c4375aae90e0f85442f91ae3eeb4fa3a11a64932be36d5a9f28912",
+      "source_git_blob_sha": "5c1708409cde7a04fc7c0a86a5be989bbf3f6741",
+      "source_git_mode": "100644",
+      "bytes": 1044
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/07-case-detail.md",
+      "sha256": "95a03b9d51882722f5eeb6813c5fe62ee8573fabb8625cc4505ea8324ff7d2f6",
+      "source_git_blob_sha": "195d13046420d8580d4e6514dcef36f54f157ad8",
+      "source_git_mode": "100644",
+      "bytes": 1141
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/08-regulation-search.md",
+      "sha256": "4fd7e63b1877100edb4072bb7b6ad0c73679aed08f0b8001ffca3aa95ffafe65",
+      "source_git_blob_sha": "b76d8cb9a4b35bba7b7401e76b10e18ed3c24748",
+      "source_git_mode": "100644",
+      "bytes": 1031
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/09-regulation-detail.md",
+      "sha256": "82faf7eef19c75d9170ab88ed5930a9894d6c7b122eb3e5f85e13c8d0ca3b8b2",
+      "source_git_blob_sha": "5ef046d20e3c85c49429f33752518b9e68a05b7d",
+      "source_git_mode": "100644",
+      "bytes": 569
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/10-enterprise-search.md",
+      "sha256": "5cd3e5bbea300c7a852b3c00c6b8335c591a26948df9ce17fddc8550178d83cc",
+      "source_git_blob_sha": "690195e978378631bd8926b4f3342e110c22a8db",
+      "source_git_mode": "100644",
+      "bytes": 1014
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/11-enterprise-detail.md",
+      "sha256": "50ad3f0fab8b0ceeaf7d34be82f4bfb4a2086ed0f9f7f5318b7ca543735c7edf",
+      "source_git_blob_sha": "8b16ace169e731c2e151efb8f6783344c3c8982e",
+      "source_git_mode": "100644",
+      "bytes": 606
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/12-hall-detect.md",
+      "sha256": "0865bb0a7e724262e7005cb11216e4cf7e402dff5ccec57408b93067f6cf8a85",
+      "source_git_blob_sha": "fbc770dbcbb4aa410697d18d1915bcb5ce1864f4",
+      "source_git_mode": "100644",
+      "bytes": 2877
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/13-enterprise-search-lightweight.md",
+      "sha256": "c217d6fc55a82a2bc3c9b5f3bde8563b43d4e8253d2db1253f75c7783e254253",
+      "source_git_blob_sha": "8dbb361c3a86a26a2e8cd11816ab5ad0cc488c5d",
+      "source_git_mode": "100644",
+      "bytes": 1102
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/14-enterprise-base-info.md",
+      "sha256": "aa103acfcf20a40d0efb38e9c3ee9b29eddb7fd20a5420450f295f7a90aec998",
+      "source_git_blob_sha": "b3bb4640dc06273dfc2f0fff0356103491fdcf36",
+      "source_git_mode": "100644",
+      "bytes": 794
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/15-enterprise-aggregation-summary.md",
+      "sha256": "91e1cf5b3c1cd75d18211d51a4aafff21129f43f29d47925b835a0e72461fd1f",
+      "source_git_blob_sha": "c50f7d3956de10499629f7680414af710e7696e4",
+      "source_git_mode": "100644",
+      "bytes": 584
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/16-enterprise-out-invest.md",
+      "sha256": "66820c61829e70c78dc045a2b419a81a535c9d880f60d5bc15a74f6a458025a1",
+      "source_git_blob_sha": "3f3f853523c3a55a5e26f6c478c3b8ef809e9123",
+      "source_git_mode": "100644",
+      "bytes": 643
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/17-enterprise-brand.md",
+      "sha256": "0e6d5508ba33181d841caaa3526a5353d9af6e0888f301c56a203ab096e0157a",
+      "source_git_blob_sha": "0c192eb9292f0650abb9395449afb8200e5896f7",
+      "source_git_mode": "100644",
+      "bytes": 618
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/18-enterprise-patent.md",
+      "sha256": "b370cc36c94244255370a4e089a8f330a2a7f3ac814d088f50c5d7d3bddbf639",
+      "source_git_blob_sha": "b4262afe1efb5528d66734efcec359f4d09d97a0",
+      "source_git_mode": "100644",
+      "bytes": 619
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/19-enterprise-soft-right.md",
+      "sha256": "01284da8337bc31ff0801973cd775f0d76f6e207b30a07053d1d55d10c3a3c6c",
+      "source_git_blob_sha": "9010b28bbf5affac53dce851d94680d9e800e0d9",
+      "source_git_mode": "100644",
+      "bytes": 658
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/20-enterprise-works-right.md",
+      "sha256": "2586652430205764f8adc6a4ed5901313994faa669672039ff74eeab06e2c9b0",
+      "source_git_blob_sha": "cce0e37ad0e9ecded1b929932cf36ec877306e7d",
+      "source_git_mode": "100644",
+      "bytes": 656
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/21-enterprise-icp.md",
+      "sha256": "ae571d6ef7d250589be8837c1edabe23ec7bd138eedee4daa0ada9e09289d4c2",
+      "source_git_blob_sha": "2fe19015b3c8b787b72edf459402e435bb7bdc4a",
+      "source_git_mode": "100644",
+      "bytes": 624
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/22-enterprise-change-info.md",
+      "sha256": "7e3a2e5e5edbbc39b92685f385465f9525ba503a443686ba11a514ed6212a4c7",
+      "source_git_blob_sha": "b123875204c889ad921a221bab5da1846898fd1c",
+      "source_git_mode": "100644",
+      "bytes": 650
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/23-enterprise-writ-agg.md",
+      "sha256": "1ec7c428a41c6c21a184705f0e2237f32d6bedbf5a83c338e17768dfa3d71f06",
+      "source_git_blob_sha": "aeb59c7eec673ae29861767ec35eb4c7f80a77c3",
+      "source_git_mode": "100644",
+      "bytes": 660
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/24-enterprise-writ-list.md",
+      "sha256": "cac26960f0b0c62b2f8021025de854692cbf64ba6f2f06aa0bbaccabb8bf6987",
+      "source_git_blob_sha": "ea12c02839911ec666d49aaf2aef35988458ee31",
+      "source_git_mode": "100644",
+      "bytes": 646
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/25-enterprise-court-session-notice.md",
+      "sha256": "391b9006a4b0f1bcd3e36fc11d4177e535747fff6aae26e48128250b25d102f8",
+      "source_git_blob_sha": "4e670e7d25302e52a9cea06cdb4ee29a1f8e937a",
+      "source_git_mode": "100644",
+      "bytes": 652
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/26-enterprise-court-notice.md",
+      "sha256": "3d74b4cc851bbf8265c4a0e35d2484135b626c8bf08dbcc7321fa1f9ae5531f3",
+      "source_git_blob_sha": "45e752c3e2261c704f60a457d2014eccb0caaeb4",
+      "source_git_mode": "100644",
+      "bytes": 642
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/27-enterprise-executions.md",
+      "sha256": "e326185c03d65f7f6b948cef39ec387936d08a41b43ad6255aade19eba3fe1e2",
+      "source_git_blob_sha": "980a3d1affb3bdbf369d783d7232105e084c29f1",
+      "source_git_mode": "100644",
+      "bytes": 680
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/28-enterprise-executed-person.md",
+      "sha256": "5d6089d4feac2c74c176b16b06cbc7af11ead4df9c9e067cab9e4e7f1846279d",
+      "source_git_blob_sha": "b2f60b6aa0d5e6cc8d41e25a5c18ae6f1bee5c73",
+      "source_git_mode": "100644",
+      "bytes": 666
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/29-enterprise-frozen-equity.md",
+      "sha256": "c11e19de608fd0f5b45ad1e1147171cadbe338fdee5bb69369072bdeebf1a254",
+      "source_git_blob_sha": "d528a55292249d939fe52a71dac9038b92b0f541",
+      "source_git_mode": "100644",
+      "bytes": 646
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/30-enterprise-punishment.md",
+      "sha256": "c5dae10490ab12af4e1c9bcbdec3f360f45337df84484a3b6bc56401bd890ba1",
+      "source_git_blob_sha": "9551ec2558402267c5006a9baead739e024eebbd",
+      "source_git_mode": "100644",
+      "bytes": 647
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/31-enterprise-pledge.md",
+      "sha256": "1053f2ea756264eeea97a331eb07ae48432341f97ddb87cecf62cc6da52ced78",
+      "source_git_blob_sha": "da25ae0dad4768c2250e82709c09354c5e825374",
+      "source_git_mode": "100644",
+      "bytes": 649
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/32-enterprise-guaranty.md",
+      "sha256": "4f0866fdac0792e7fd1e195c6a672f3421b1e2630dabf64bb72ac0510f913803",
+      "source_git_blob_sha": "b041550791db528b2cdb9d5763ccb648193d52c9",
+      "source_git_mode": "100644",
+      "bytes": 648
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/33-enterprise-abnormal-operation.md",
+      "sha256": "ccfd2183d1d6c72ab5b240c1a284e43aa4fc035194cafce903dde1bc3048df09",
+      "source_git_blob_sha": "7154eb566d28b63632b4518f8a880665ad47f78b",
+      "source_git_mode": "100644",
+      "bytes": 672
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/34-enterprise-corporate-tax.md",
+      "sha256": "bd77409f8db15a6861d20314610ba759d10259b215b38600f471dbe500c77026",
+      "source_git_blob_sha": "d02dbf21c900eeafb268f4ac81186d52838cfd4c",
+      "source_git_mode": "100644",
+      "bytes": 646
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/35-enterprise-serious-illegal.md",
+      "sha256": "4ee220c8d1eba0b28a9354f53a9075946880db51cf18c001f7004d5d29286892",
+      "source_git_blob_sha": "f5333e7a155407fdb9ddc0160395c2fcf16309a3",
+      "source_git_mode": "100644",
+      "bytes": 654
+    },
+    {
+      "source_path": "skills/yuandian-law-search/endpoints/MANIFEST.json",
+      "sha256": "7b1d94d73fce3d05c9505eb9261176c0b78eddc4177171d083aaf0ca3d3d63a0",
+      "source_git_blob_sha": "2db857db0a602c166a212bb8a1dab9d514de3c45",
+      "source_git_mode": "100644",
+      "bytes": 10975
+    },
+    {
+      "source_path": "skills/yuandian-law-search/evals/additional-diagnostic-cases.json",
+      "sha256": "bdd357dd904af7802f06e625079427e2b974735525f22597a255ea89c4ce08ac",
+      "source_git_blob_sha": "758bf85c4fd3613944b43c906c90f649be917ed2",
+      "source_git_mode": "100644",
+      "bytes": 5305
+    },
+    {
+      "source_path": "skills/yuandian-law-search/evals/diagnostic-selection.json",
+      "sha256": "ea1fbb8edc556c04cc03a22f8779293987d2456d7a4b3d25928928e403a7a21b",
+      "source_git_blob_sha": "95f67e9ae5fca0e6fcd723d9883115e7c8ee5ec1",
+      "source_git_mode": "100644",
+      "bytes": 2086
+    },
+    {
+      "source_path": "skills/yuandian-law-search/evals/lightweight-regression-cases.json",
+      "sha256": "634658a514514f9d45151613920d304dbafcebd6f6069b635a06a18a20900c5d",
+      "source_git_blob_sha": "7eeddc9bcac62a60b7273e659b2e7f702fc9039a",
+      "source_git_mode": "100644",
+      "bytes": 3328
+    },
+    {
+      "source_path": "skills/yuandian-law-search/references/01-keyword-expansion.md",
+      "sha256": "eb9100627cfc5ed4ed5cb8a2847a18335d4f0f072ec8e0755f96a28f0a440a7d",
+      "source_git_blob_sha": "c26e91c5e382d09db6f5c751b683409143035d15",
+      "source_git_mode": "100644",
+      "bytes": 1619
+    },
+    {
+      "source_path": "skills/yuandian-law-search/references/02-typical-workflows.md",
+      "sha256": "5b14c38c4d00b5ef76ef78a06e4472f52158b05cbc23493b0d4ac18a10f22aec",
+      "source_git_blob_sha": "ebe2e2c627156d559e38d753d5c153cd65f251d1",
+      "source_git_mode": "100644",
+      "bytes": 2453
+    },
+    {
+      "source_path": "skills/yuandian-law-search/references/03-report-consolidation.md",
+      "sha256": "6952214adde94447b3c3f8fc952df6a256acdd08b3aa34d048d2c61f231769f6",
+      "source_git_blob_sha": "1299b8cdc5b32ef66b1aa2f4cf6b47100285c7f2",
+      "source_git_mode": "100644",
+      "bytes": 4648
+    },
+    {
+      "source_path": "skills/yuandian-law-search/references/04-report-design-notes.md",
+      "sha256": "ebfeccda079e099ade272fb828e3730500ddd5aae2a6db12d7bf2bc3121c6477",
+      "source_git_blob_sha": "a72bbe1a1619505f66f3ceb9e93595aed61fc85d",
+      "source_git_mode": "100644",
+      "bytes": 3070
+    },
+    {
+      "source_path": "skills/yuandian-law-search/references/05-mcp-workflow.md",
+      "sha256": "a83dfc2138f37c34c9e33db7ff5d2d1194bb2cf08bac8346aa5ae6afc9413ba7",
+      "source_git_blob_sha": "bc8c50ee521ba41b68ed36f5e1d64466d8847576",
+      "source_git_mode": "100644",
+      "bytes": 2476
+    },
+    {
+      "source_path": "skills/yuandian-law-search/references/06-enterprise-portrait.md",
+      "sha256": "584312a1ab8bce7e98de4013e95d4ed57fb9a3d4fda3f7d1f5c63a7c93123778",
+      "source_git_blob_sha": "8e06a9cffb31a497d01775b74f64f12b1c22667b",
+      "source_git_mode": "100644",
+      "bytes": 2011
+    },
+    {
+      "source_path": "skills/yuandian-law-search/references/07-research-middleware.md",
+      "sha256": "7061ba69a84651ecfc7487c0bb24e2b3c82eafc0e4d60fd95999e36d488e3ebc",
+      "source_git_blob_sha": "3f19df08c363035596b2ee1c6b2f367593def6c9",
+      "source_git_mode": "100644",
+      "bytes": 24135
+    },
+    {
+      "source_path": "skills/yuandian-law-search/references/08-selected-sources-delivery.md",
+      "sha256": "9931f97d1f8a4dbb77274bf44182ff52705d49e20a4781beb9e105f311247e01",
+      "source_git_blob_sha": "465b9ddf6892e0086e883fbd44ca9451915c759f",
+      "source_git_mode": "100644",
+      "bytes": 8461
+    },
+    {
+      "source_path": "skills/yuandian-law-search/references/09-api-usage.md",
+      "sha256": "3c41408ba2107b08e1f1960e40265634e84801f8a732cfb797e3814e7cedd139",
+      "source_git_blob_sha": "bc25ffa7362779407aac16420ce1652562ed7627",
+      "source_git_mode": "100644",
+      "bytes": 2606
+    },
+    {
+      "source_path": "skills/yuandian-law-search/scripts/.env.example",
+      "sha256": "0284727ef606ef2c587479d073893be473022a46b4cd1dd8cb97a6e8061f6075",
+      "source_git_blob_sha": "8580444cf6d95a5907d09b69d6bac21b181db1a7",
+      "source_git_mode": "100644",
+      "bytes": 332
+    },
+    {
+      "source_path": "skills/yuandian-law-search/scripts/.mcp.json.example",
+      "sha256": "c0663f56df6d20191988c07f9fa5d30ccddc5cc720ce42e7ca52d465b96ed9ab",
+      "source_git_blob_sha": "ed69d18467bb2b382df74295f3f6423808f99453",
+      "source_git_mode": "100644",
+      "bytes": 1255
+    },
+    {
+      "source_path": "skills/yuandian-law-search/scripts/query_filter_validator.py",
+      "sha256": "09b537f5a590301b90865f703e42daf500297c74317e984be0bce9828ef1a0a8",
+      "source_git_blob_sha": "63285f4e3e68c65e8d6615a6841d5d360abfa4cb",
+      "source_git_mode": "100644",
+      "bytes": 8278
+    },
+    {
+      "source_path": "skills/yuandian-law-search/scripts/research_contract.py",
+      "sha256": "c3a0f711e7ac4c8ef764f4e5322da0209c8e0acf122b9fcb35616b96197607b7",
+      "source_git_blob_sha": "a23ebfc707dcb49a747d4fba9e3915c3a03b6bbd",
+      "source_git_mode": "100644",
+      "bytes": 32633
+    },
+    {
+      "source_path": "skills/yuandian-law-search/scripts/validate-query-filters.py",
+      "sha256": "e41dbe9f0c5335b91c836f15521d15ff1b8562df934cd32d4aa19b8915aff430",
+      "source_git_blob_sha": "f76678c43102abab076d53017cf8755b7f964224",
+      "source_git_mode": "100755",
+      "bytes": 214
+    },
+    {
+      "source_path": "skills/yuandian-law-search/scripts/validate-research-contract.py",
+      "sha256": "267dd5370746a3def5cf5f9b7478c2a5f6db73acefb33282be20f1d089fbbfd4",
+      "source_git_blob_sha": "6ed5a42ca111a914adbf015f5449f4ea8d9e0519",
+      "source_git_mode": "100755",
+      "bytes": 2162
+    },
+    {
+      "source_path": "skills/yuandian-law-search/scripts/verify-archive-failure-contracts.py",
+      "sha256": "64f944c26f101e7aab3654570b6610a9a1fc3f0ec925238f746c5a169771c451",
+      "source_git_blob_sha": "92479ae79f6939cbf9622d2a6e9293f9922ce5cf",
+      "source_git_mode": "100644",
+      "bytes": 6642
+    },
+    {
+      "source_path": "skills/yuandian-law-search/scripts/verify-lightweight-contracts.py",
+      "sha256": "bdee434cda43aab747ae8c4cacceeca8d8d25570a4eec8cc23b342ab08bbd284",
+      "source_git_blob_sha": "f01cd094d7f3670fd756e543825a2264957f9993",
+      "source_git_mode": "100644",
+      "bytes": 8710
+    },
+    {
+      "source_path": "skills/yuandian-law-search/scripts/verify-research-delivery-contracts.py",
+      "sha256": "8455b579f63a9e999087427d0e35bbd64d80970b5e729e87f2c8e8340dda5ed8",
+      "source_git_blob_sha": "fcf466ddc2e99592304edcf06748a7e0ddda9dbc",
+      "source_git_mode": "100755",
+      "bytes": 16602
+    },
+    {
+      "source_path": "skills/yuandian-law-search/scripts/verify-runtime-contracts.py",
+      "sha256": "b87abab9dcb43d963aee94c8586428cd255f0bba6cae7ead4290faf9f21e35c6",
+      "source_git_blob_sha": "08eadacd98ec3fcf991b75f734b7ce0830994dbb",
+      "source_git_mode": "100755",
+      "bytes": 5636
+    },
+    {
+      "source_path": "skills/yuandian-law-search/scripts/yd-run",
+      "sha256": "b3bc9acc2e6630cd48f1295a0ae7c2da17eb3d3911cf7ee15381c61e2c2f5799",
+      "source_git_blob_sha": "49575599aef4d14a2751c48b4a2b9449e89c8276",
+      "source_git_mode": "100755",
+      "bytes": 2151
+    },
+    {
+      "source_path": "skills/yuandian-law-search/scripts/yd_search.py",
+      "sha256": "2fc798fa6a6dde8a8e94d90e042eaf5e8b36b83104df86afd61bcb9e41c5ade4",
+      "source_git_blob_sha": "632a0d41b2f5dae100cf3761f1bf95e725f1eb09",
+      "source_git_mode": "100644",
+      "bytes": 98743
+    },
+    {
+      "source_path": "skills/yuandian-law-search/templates/legal-research-report.md",
+      "sha256": "2c0778e7d21d96f015ca5d6d82b7e4d84449f79d7e74d2aea0fbac168dfdf866",
+      "source_git_blob_sha": "f07fc284a7b353e6388a98ee9e50bffc6165a0ce",
+      "source_git_mode": "100644",
+      "bytes": 2111
+    }
+  ]
+}

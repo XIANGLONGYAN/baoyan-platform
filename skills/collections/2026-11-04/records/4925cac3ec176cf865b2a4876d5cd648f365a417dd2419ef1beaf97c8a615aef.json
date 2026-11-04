@@ -4,7 +4,7 @@
   "source_url": "https://github.com/tools-only/X-Skills/blob/efb931b2e3f5d32b229105a9364b072ac5f51d85/data-analysis/195-scientific-visualization_aa862d5a/skill.md",
   "source_path": "data-analysis/195-scientific-visualization_aa862d5a/skill.md",
   "source_commit": "efb931b2e3f5d32b229105a9364b072ac5f51d85",
-  "retrieved_at": "2026-11-04T18:45:32.345866+00:00",
+  "retrieved_at": "2026-11-04T21:58:48.071975+00:00",
   "source_git_blob_sha": "2630d662eb2be103ac32109878b51810edc7e6c3",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
@@ -40,14 +40,21 @@
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page5",
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page6",
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page8",
-    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page8"
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page8",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:45:32.345866+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "scientific-visualization",
-  "description": "Meta-skill for publication-ready figures. Use when creating journal submission figures requiring multi-panel layouts, significance annotations, error",
+  "description": "Meta-skill for publication-ready figures. Use when creating journal submission figures requiring multi-panel layouts, significance annotations, error bars, colorblind-safe palettes, and specific journal formatting (Nature, Science, Cell). Orchestrates matplotlib/seaborn/plotly with publication styles. For quick exploration use seaborn or plotly directly.",
   "sha256": "aa862d5ad6a8cb191e9f8515b0d88c7e89a097a55d52fed9dd674353cc5d4939",
   "candidate_categories": [
     "research"
@@ -55,10 +62,20 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/tools-only/X-Skills/efb931b2e3f5/data-analysis/195-scientific-visualization_aa862d5a/skill.md",
+  "resource_files": [
+    {
+      "source_path": "data-analysis/195-scientific-visualization_aa862d5a/README.md",
+      "sha256": "b690bedb902846f8a9f90ab406a67b7cebd291fa3d5ec89f7e975bb77b724fe4",
+      "source_git_blob_sha": "b0dd24946038f9ecb845a76a2ea5341fe5199bab",
+      "source_git_mode": "100644",
+      "bytes": 1135
+    }
+  ]
 }

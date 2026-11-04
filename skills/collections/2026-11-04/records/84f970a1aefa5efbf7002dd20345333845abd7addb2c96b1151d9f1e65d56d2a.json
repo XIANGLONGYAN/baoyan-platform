@@ -4,17 +4,18 @@
   "source_url": "https://github.com/bytedance/deer-flow/blob/a46d9221f8ab029ef0b7b8caae25c10ab4153395/skills/public/newsletter-generation/SKILL.md",
   "source_path": "skills/public/newsletter-generation/SKILL.md",
   "source_commit": "a46d9221f8ab029ef0b7b8caae25c10ab4153395",
-  "retrieved_at": "2026-11-04T15:39:27.356886+00:00",
+  "retrieved_at": "2026-11-04T20:09:51.425550+00:00",
   "source_git_blob_sha": "0f0221e50b2bef41d376c2a15d494e168b9355c7",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 84982,
   "discovery_origins": [
     "skillsmp:initial:documents:pdf",
     "skillsmp:initial:information:website monitor",
     "skillsmp:initial:planning:study plan",
     "skillsmp:initial:research:literature review",
-    "skillsmp:initial:resume:academic cv"
+    "skillsmp:initial:resume:academic cv",
+    "skillsmp:pagination-followup:research proposal:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -48,7 +49,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:39:27.356886+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "newsletter-generation",
   "description": "Use this skill when the user requests to generate, create, write, or draft a newsletter, email digest, weekly roundup, industry briefing, or curated content summary. Supports topic-based research, content curation from multiple sources, and professional formatting for email or web distribution. Trigger on requests like \"create a newsletter about X\", \"write a weekly digest\", \"generate a tech roundup\", or \"curate news about Y\".",
   "sha256": "cc66adb99053a781d6b5ce65f5e698c62384b8793421d15067d880e7b32538dc",
@@ -63,9 +70,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/bytedance/deer-flow/a46d9221f8ab/skills/public/newsletter-generation/SKILL.md",
-  "resource_files": [],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "resource_files": []
 }

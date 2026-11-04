@@ -1,0 +1,35 @@
+{
+  "id": "maziyarpanahi/openmed@29ffa70050cc7729a0051be419a1b090699a5ed1:skills/extracting-pii-entities/SKILL.md",
+  "repository": "maziyarpanahi/openmed",
+  "source_url": "https://github.com/maziyarpanahi/openmed/blob/29ffa70050cc7729a0051be419a1b090699a5ed1/skills/extracting-pii-entities/SKILL.md",
+  "source_path": "skills/extracting-pii-entities/SKILL.md",
+  "source_commit": "29ffa70050cc7729a0051be419a1b090699a5ed1",
+  "retrieved_at": "2026-11-04T20:12:56.568335+00:00",
+  "source_git_blob_sha": "f7496cde80d85d68926e59ef89d6b927a8712f34",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 5777,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:study plan:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "extracting-pii-entities",
+  "description": "Detect PHI/PII spans in clinical text with OpenMed's extract_pii without altering the text. Use when the user wants to find names, dates, MRNs, phone numbers, addresses, SSNs, or other identifiers and get their offsets and labels (not redact them), inspect what would be removed before de-identifying, route spans to a custom redactor, normalize labels to a canonical taxonomy, or filter by confidence and language. Covers extract_pii, the PIIEntity fields, CANONICAL_LABELS / normalize_label, and how it differs from deidentify. Pairs before reidentifying-text and deidentifying-clinical-text.",
+  "sha256": "a96084543874b904e5f21a19091627b67884a6ce7fb7262aa4601f1a190b456e",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/maziyarpanahi/openmed/29ffa70050cc/skills/extracting-pii-entities/SKILL.md",
+  "resource_files": []
+}

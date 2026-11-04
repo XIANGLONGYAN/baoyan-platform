@@ -4,32 +4,74 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/anndata/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/anndata/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:32:12.195945+00:00",
+  "retrieved_at": "2026-11-04T22:02:18.520768+00:00",
   "source_git_blob_sha": "a724c92741a44443270a5e71348170154aff69fe",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:12.195945+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "anndata",
-  "description": "Data structure for annotated matrices in single-cell analysis. Use when working with .h5ad files",
+  "description": "Data structure for annotated matrices in single-cell analysis. Use when working with .h5ad files or integrating with the scverse ecosystem. This is the data format skill—for analysis workflows use scanpy; for probabilistic models use scvi-tools; for population-scale queries use cellxgene-census.",
   "sha256": "ba894f9e96555f568d51404a7662c9046db15b445bf9da34fb34ed00800a55c9",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "BSD-3-Clause",
   "source_license_path": null,
   "declared_skill_license": "BSD-3-Clause license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "BSD-3-Clause",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/BSD-3-Clause.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/anndata/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/anndata/references/best_practices.md",
+      "sha256": "14eb30f34ea679c663fa25b923d0e2a31b7a1b7c4f89e4b8bf4f9cc9ed10cb40",
+      "source_git_blob_sha": "50747402f16d9b23911fc76ccc0a3265ed2a83d0",
+      "source_git_mode": "100644",
+      "bytes": 12106
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/anndata/references/concatenation.md",
+      "sha256": "a45f38572f56708d785050a3bafec5d918185cba013c409d678f9fbff1f7c091",
+      "source_git_blob_sha": "6cb307c638c70839303e82411b2f18ad418174e0",
+      "source_git_mode": "100644",
+      "bytes": 10504
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/anndata/references/data_structure.md",
+      "sha256": "41d00139454a6d5fa5f8071583d9074effd1af9ff6658034274398939ca7fb3d",
+      "source_git_blob_sha": "c41966000ef053e2c8e80623794b44765271112b",
+      "source_git_mode": "100644",
+      "bytes": 8744
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/anndata/references/io_operations.md",
+      "sha256": "20885ec82a36d76ccfb415945b1530fb2da9567fda52718a5156ff7b12bcdee5",
+      "source_git_blob_sha": "9f4892a15e2034f5f50ef3f93c32af25f4e0ff4b",
+      "source_git_mode": "100644",
+      "bytes": 9456
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/anndata/references/manipulation.md",
+      "sha256": "e68cfa0c287a9d5fc562e3901339236e56344c6b529c5fbc7028593077656ba4",
+      "source_git_blob_sha": "de0afb01179b6bb42b189a81f445575eba2c1f86",
+      "source_git_mode": "100644",
+      "bytes": 11866
+    }
+  ]
 }

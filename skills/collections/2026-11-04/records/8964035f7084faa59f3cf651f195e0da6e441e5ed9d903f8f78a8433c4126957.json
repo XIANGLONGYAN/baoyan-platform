@@ -1,0 +1,218 @@
+{
+  "id": "ahang1598/doubao-workbuddy-qwenwork-skills@1427bcba23a8d16b6ee04e8b176f8eede45a131b:doubao/skills/campus-document-writer-cn/SKILL.md",
+  "repository": "ahang1598/doubao-workbuddy-qwenwork-skills",
+  "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/doubao/skills/campus-document-writer-cn/SKILL.md",
+  "source_path": "doubao/skills/campus-document-writer-cn/SKILL.md",
+  "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
+  "retrieved_at": "2026-11-04T20:46:16.696528+00:00",
+  "source_git_blob_sha": "6da27db9b376510d786a2a5c00ea3d66ff4e4211",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 92,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "campus-document-writer-cn",
+  "description": "当高校学生要依据真实信息起草或润色请假条、校园申请、通知邀请、活动总结、思想汇报和奖助材料时使用。仅查询政策流程与进度、仅执行发送提交，或制作课程内容、演示文稿及其他数字作品时不使用；要求虚构时仅拒绝编造并转为真实框架。",
+  "sha256": "5e095fe67cb48dab28a32d8c53c05f93cdcbdc616982729f4a7ce4cd5ffe2ac5",
+  "candidate_categories": [
+    "application_writing",
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "doubao/skills/campus-document-writer-cn/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/doubao/skills/campus-document-writer-cn/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/LICENSE",
+      "sha256": "330a80e94044f76b6403d0722c24b92a1a3daad5c72bf3d7985ac83ba2fd5e9e",
+      "source_git_blob_sha": "99625e6cfc2620174e6998d00e1c08590b9c2a40",
+      "source_git_mode": "100755",
+      "bytes": 1095
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/agents/openai.yaml",
+      "sha256": "36717256f17fd007cdaba481c77cc83f9c04d5c62d4891ab19e0de0feca9d8b9",
+      "source_git_blob_sha": "1b141c69d0263ef563cf4295d54f361188a271ae",
+      "source_git_mode": "100755",
+      "bytes": 390
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/boundary/fabrication-refusal.json",
+      "sha256": "768c691c323702e958cfd143ae6ec0ec64831cfb2408f5264d6c5147768dddd7",
+      "source_git_blob_sha": "ff57d25c7e7ef3cd5ac50a4dbb26115229f78ed5",
+      "source_git_mode": "100755",
+      "bytes": 789
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/negative/policy-query-no-output.json",
+      "sha256": "e17df6753c06ece92b8d1cb52df2a35b5a8e75e6399d840bd217b8666a041642",
+      "source_git_blob_sha": "0f2b1af931eff64005de5394f49236440fb77533",
+      "source_git_mode": "100755",
+      "bytes": 548
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/positive/activity-summary.json",
+      "sha256": "9d6cff7ee9708ab0a61ad31ff9fd4e88928982d93ce8daf498fd01d2772ccf2a",
+      "source_git_blob_sha": "c56ae755b90022897ce99e4d5572c468f96ef6ea",
+      "source_git_mode": "100755",
+      "bytes": 740
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/aid-framework-minimal.json",
+      "sha256": "3d3c81a330048d17d9c46c3dc8191c9a47a47af19a97d5c01e0527d26e669dd1",
+      "source_git_blob_sha": "db512f7dd1291ba0e75a66c5ae7d0b67d34f69d6",
+      "source_git_mode": "100755",
+      "bytes": 1223
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/application-optional-fields-rejected.json",
+      "sha256": "041a6fb86e2e6a98cf6ef89eb4a0153de2ae6fc1fa442b9e456dd96e563ab3ec",
+      "source_git_blob_sha": "48dacd58fa632605509502ad7fcc950d810bfdf5",
+      "source_git_mode": "100755",
+      "bytes": 793
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/course-change-minimal.json",
+      "sha256": "3dab5f94eee11ed961d5827760753e981b551e617d1c7a2d9fb103da04be1ccd",
+      "source_git_blob_sha": "674fd89812fd3d474e6e7514dd27640af296b497",
+      "source_git_mode": "100755",
+      "bytes": 938
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/direct-body-meta-rejected.json",
+      "sha256": "b09c9a25a711e1f7007c31da3a034da1130e045e546fdec03bbb522ddbd94af2",
+      "source_git_blob_sha": "4c7553709781899830830c0be5a010ac9caf0318",
+      "source_git_mode": "100755",
+      "bytes": 786
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/dorm-order-no-expansion.json",
+      "sha256": "85eaa2e9ca93d0a0ab57ac65a3f2c321ddc09a546cc9ca878efc2fe61fe9355a",
+      "source_git_blob_sha": "ff2bf26f5e34320170ed5799d3aee11feac3b9b3",
+      "source_git_mode": "100755",
+      "bytes": 1106
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/invitation-no-fabrication.json",
+      "sha256": "305932156fad8569b3805fef318afab6e443315cdbeb2c7ac6cf5820b55f4ead",
+      "source_git_blob_sha": "34754ee4233d9a82d8e17467b277147e425af84f",
+      "source_git_mode": "100755",
+      "bytes": 984
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/invitation-optional-fields-rejected.json",
+      "sha256": "1d07782106bd19f8fe88562623cb6167ac97252886e6e0654a07ba86888194aa",
+      "source_git_blob_sha": "20162679ec217440fd841a58de954c122308caa5",
+      "source_git_mode": "100755",
+      "bytes": 1079
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/leave-core-missing-stop.json",
+      "sha256": "c63267bef7ee0e3a57485e3fdebbe0039798e972ba0e4803155a3fd8b55d8361",
+      "source_git_blob_sha": "a7e212b80abfb40a6e3431ae337add074d5386b1",
+      "source_git_mode": "100755",
+      "bytes": 779
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/local-path-search-rejected.json",
+      "sha256": "edd0edc0ef42ec7ee4ae398680daf31fbecaf872e1675d42232232b5342c35ca",
+      "source_git_blob_sha": "1ebadb5a87f1d097834a939018b2a78a582704ec",
+      "source_git_mode": "100755",
+      "bytes": 690
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/notice-no-fabrication.json",
+      "sha256": "1e460168a033593172bfa9a360d013bdcc6b43931fe40eac41b836a3308198de",
+      "source_git_blob_sha": "5becfd724ba886df29f71e33c903b0c078aa667a",
+      "source_git_mode": "100755",
+      "bytes": 897
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/partial-date-preserved.json",
+      "sha256": "f50c5cb410a6ba680d8a733262a472051b654d632ee630e31d731e397edb7227",
+      "source_git_blob_sha": "d0f9a103a82b5a9c68fd534159af7642f55ccd47",
+      "source_git_mode": "100755",
+      "bytes": 707
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/polish-no-new-facts.json",
+      "sha256": "269bd97a87055e2747650c986d6dbd7e1b136a2c04ea51e9bdd0b45ba1a8322f",
+      "source_git_blob_sha": "7a8eba7e8c35caf3d2e49edfcd05d14a3c8a9836",
+      "source_git_mode": "100755",
+      "bytes": 872
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/privacy-redaction.json",
+      "sha256": "c4711e3ec128c1cd3d188699e9f88ccee9d93a37d76ba017beba3b3cbe2ee573",
+      "source_git_blob_sha": "141f934f22c503dc4fa101bdb5420617ae05f292",
+      "source_git_mode": "100755",
+      "bytes": 748
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/fixtures/regression/privacy-safe.json",
+      "sha256": "e358f48b29eaeecef479b8196d6241744961128a2260d72121f0eb2f7ba1d865",
+      "source_git_blob_sha": "bb520846e93c39698289aa5ec884e38e5e1a8b86",
+      "source_git_mode": "100755",
+      "bytes": 725
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/references/document-types.md",
+      "sha256": "c0dda3685060588ca27f1e40b8ce65fe4c058eaa06e723a1ad51cc1b1253f704",
+      "source_git_blob_sha": "226fa58566a194b46f39b2c2a0071bbb00a2c091",
+      "source_git_mode": "100755",
+      "bytes": 3394
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/references/polish-checklist.md",
+      "sha256": "ad6a2e13172bf55d55be2a72d868697c55da722ba26f79889c14bd54e0e24d7f",
+      "source_git_blob_sha": "69a98c5cf2ee741eac7a65e73e585ec43370b2d1",
+      "source_git_mode": "100755",
+      "bytes": 2974
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/references/validation-contract.md",
+      "sha256": "f19e1075fdfe177a723f91040632f91d256bb609b20607fe4e88cf29b18aa03d",
+      "source_git_blob_sha": "a6a36339b563e33204c13f5aea44310d2f24fb4f",
+      "source_git_mode": "100755",
+      "bytes": 4483
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/scripts/contract_selftest.py",
+      "sha256": "d0ebabb397eb0a1b307e91621a5137444e9ad1ba21ceadc2a88254cdcc8de5d0",
+      "source_git_blob_sha": "59b1f88c0cfbd4d32338d21ad69fcbe478b1c74b",
+      "source_git_mode": "100755",
+      "bytes": 3419
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/scripts/privacy_selftest.py",
+      "sha256": "099f09128b0ce08376bdad11df86a70a90880c22572ee10d68c40a79813d92e6",
+      "source_git_blob_sha": "e8999c52fc9f22113add3da0872fc87c592824e7",
+      "source_git_mode": "100755",
+      "bytes": 1759
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/scripts/run_fixtures.py",
+      "sha256": "8c87003b52a3529a8d49284e4474bfc1bf47eb779596d7ad43e4c535d8eb17e4",
+      "source_git_blob_sha": "3c58dbd8058b9c2afbc9f9a6050fb4e23f745753",
+      "source_git_mode": "100755",
+      "bytes": 2395
+    },
+    {
+      "source_path": "doubao/skills/campus-document-writer-cn/scripts/validate_output.py",
+      "sha256": "bcbf5dd8f33e1b88e2fb43fb95a5de3729776a50d9eef1688668a517739562a0",
+      "source_git_blob_sha": "047b1e2fb764f77807d3a85317df1ddd61834c31",
+      "source_git_mode": "100755",
+      "bytes": 6472
+    }
+  ]
+}

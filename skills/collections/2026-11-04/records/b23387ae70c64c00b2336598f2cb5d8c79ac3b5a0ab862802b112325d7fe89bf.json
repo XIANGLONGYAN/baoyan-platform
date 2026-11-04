@@ -1,0 +1,98 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/erc-8004/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/erc-8004/SKILL.md",
+  "source_path": "skills/erc-8004/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T20:32:42.574794+00:00",
+  "source_git_blob_sha": "21410ec56e8e158f4ebcd0dcdb7439b9aca6f75a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "erc-8004",
+  "description": "Register AI agents on Ethereum mainnet using ERC-8004 (Trustless Agents). Use when the user wants to register their agent identity on-chain, create an agent profile, claim an agent NFT, set up agent reputation, or make their agent discoverable. Handles bridging ETH to mainnet, IPFS upload, and on-chain registration.",
+  "sha256": "e90b1b17c77ac01e7db5a888bf751d6f4b9830ce1b6d5ba506690ac49fa740ee",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/erc-8004/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/erc-8004/references/erc-8004-spec.md",
+      "sha256": "35fd2dfae277eba903a2bb2444d3fffbe504f87630c33d00bd67d917f9ae92ae",
+      "source_git_blob_sha": "0af30788e94c002874bc0518349ee9c5d45d2032",
+      "source_git_mode": "100644",
+      "bytes": 4585
+    },
+    {
+      "source_path": "skills/erc-8004/scripts/bridge-to-mainnet.sh",
+      "sha256": "0c90c4e3be5d88c5b86dbe8f4b267f63bacf4c54286147d42456274c02fef5ab",
+      "source_git_blob_sha": "42f89dcf97535dd2bca1fa5a0bd7eda60b7d7994",
+      "source_git_mode": "100755",
+      "bytes": 935
+    },
+    {
+      "source_path": "skills/erc-8004/scripts/create-registration.sh",
+      "sha256": "6665d2d5bd20c24ab5d53a9e849ed844e186a1276bfb2dfefde30a758f8d9c00",
+      "source_git_blob_sha": "07a9a615b4127102e55e2ac5c8fd2e6026a8a7c2",
+      "source_git_mode": "100755",
+      "bytes": 2071
+    },
+    {
+      "source_path": "skills/erc-8004/scripts/get-agent.sh",
+      "sha256": "3fb3cf9c9ca293ef7bb07a4210517385d45ff7549d4041941ce83f1e9ebdb960",
+      "source_git_blob_sha": "0a4eb1b0ea9b439947dad7a01d6fe77176b0cdca",
+      "source_git_mode": "100755",
+      "bytes": 2538
+    },
+    {
+      "source_path": "skills/erc-8004/scripts/register-http.sh",
+      "sha256": "8ea97d1303a5a21e629c4852f014bf2a55fcab6eda9a6014570b85d7fd9feb68",
+      "source_git_blob_sha": "1c7969e518c582875352abbfca5fec907bae3035",
+      "source_git_mode": "100755",
+      "bytes": 2199
+    },
+    {
+      "source_path": "skills/erc-8004/scripts/register-onchain.sh",
+      "sha256": "df2c996cdb9f25234f854a9ca87aacc6ba3672677aa2e2f33022f2c75d073368",
+      "source_git_blob_sha": "8e9d4fec153616d450a78a3ae0df2906fb9a40fd",
+      "source_git_mode": "100755",
+      "bytes": 2687
+    },
+    {
+      "source_path": "skills/erc-8004/scripts/register.sh",
+      "sha256": "c58489763d32c387fce7638ac8e83308cc9263ee1f83b156b6cfe58418c54079",
+      "source_git_blob_sha": "b56509da87ace5230ff345c55a4d8f1e39749a49",
+      "source_git_mode": "100755",
+      "bytes": 3751
+    },
+    {
+      "source_path": "skills/erc-8004/scripts/update-profile.sh",
+      "sha256": "9a268605d19f45c0f5e86ada3f985fd439afcb550bcf176391002ba52602bdb2",
+      "source_git_blob_sha": "c3f97da856d8ca521e7942e4e90abc85d1cc7ec3",
+      "source_git_mode": "100755",
+      "bytes": 2508
+    },
+    {
+      "source_path": "skills/erc-8004/scripts/upload-to-ipfs.sh",
+      "sha256": "b6f26a729f7bb2f72d3327897a88d5c46ba9748545f7e5e45b6ff9fecf30b2b5",
+      "source_git_blob_sha": "d7901ce77b719d1950a89a9138d277f0efbd4416",
+      "source_git_mode": "100755",
+      "bytes": 1228
+    }
+  ]
+}

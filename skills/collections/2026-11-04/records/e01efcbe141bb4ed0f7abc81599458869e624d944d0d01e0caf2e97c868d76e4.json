@@ -4,21 +4,86 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/aaron-he-zhu/bid-strategy-planner/SKILL.md",
   "source_path": "skills/aaron-he-zhu/bid-strategy-planner/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:30:57.804331+00:00",
+  "retrieved_at": "2026-11-04T21:58:52.338642+00:00",
   "source_git_blob_sha": "f38a8aa9a3c92bb8c1afa25eff6090e9aac29f35",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/activate/ad-account-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/roas-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/state-model.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "influencer/target/budget-optimizer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/activate/ad-account-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/activate/ad-account-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "influencer/target/budget-optimizer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/scale/budget-pacing-monitor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:57.804331+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "bid-strategy-planner",
-  "description": "Use when the user asks to \"pick a bid strategy\", \"set a tCPA/tROAS target\", or",
+  "description": "Use when the user asks to \"pick a bid strategy\", \"set a tCPA/tROAS target\", or \"plan the learning-phase entry\"; produces a bid-strategy choice (tCPA / tROAS / max-conversions / manual CPC), the starting target math, a portfolio grouping map, and a learning-phase entry plan. Not for splitting the budget across campaigns — use budget-optimizer; not for in-flight pacing/scale moves — use budget-pacing-monitor; not for scoring the account — use ad-account-auditor. 出价策略/tCPA目标/tROAS/学习期",
   "sha256": "f43d54ae258b8e26255662205ceeb9da753939e16f708088bc0388f5f9043aa9",
   "candidate_categories": [
     "information",
@@ -32,9 +97,23 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/aaron-he-zhu/bid-strategy-planner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/aaron-he-zhu/bid-strategy-planner/references/bid-strategy-matrix.md",
+      "sha256": "cb7896c7afffc764d6a739949c7324cd09279d2596d5e35a55e175c8efeb7176",
+      "source_git_blob_sha": "191b198b65c4706b6807d4962b18e2059fba4ddb",
+      "source_git_mode": "100644",
+      "bytes": 6617
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/bid-strategy-planner/skill-report.json",
+      "sha256": "359bee5e5e3232cd54be09968ea3bfd8c3ae5336e26a2ea9b2161f68efb768a3",
+      "source_git_blob_sha": "d5422e5e040a1af32aa348c5bb2840cc0a2882c5",
+      "source_git_mode": "100644",
+      "bytes": 55318
+    }
+  ]
 }

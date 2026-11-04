@@ -1,0 +1,44 @@
+{
+  "id": "browser-act/skills@593316aa0f8ccd88bdf745c92b24a50641701973:solutions/ecommerce/ebay-search-listing/SKILL.md",
+  "repository": "browser-act/skills",
+  "source_url": "https://github.com/browser-act/skills/blob/593316aa0f8ccd88bdf745c92b24a50641701973/solutions/ecommerce/ebay-search-listing/SKILL.md",
+  "source_path": "solutions/ecommerce/ebay-search-listing/SKILL.md",
+  "source_commit": "593316aa0f8ccd88bdf745c92b24a50641701973",
+  "retrieved_at": "2026-11-04T20:29:53.973307+00:00",
+  "source_git_blob_sha": "fc86736fec50a576a612b75d7fcf673a3cc6871a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 6318,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ebay-search-listing",
+  "description": "Extracts product listings from any eBay search or category page URL, returning per-item cards (itemNumber, url, title, subtitle, caption, price, priceWithCurrency, currency, wasPrice, bids, shipping, seller, sellerFeedbackCount, sellerPositiveRating, reviewsCount, starRating, image) plus pagination state (currentPage, nextPageUrl, hasNextPage, totalResultsApprox). Works across all eBay regional TLDs. Use when user mentions eBay, ebay.com, eBay scraper, eBay search results, eBay category page, eBay SRP, eBay product list, eBay item cards, scrape eBay listings, extract eBay items, eBay bulk products, eBay keyword search, eBay category scraper, eBay pagination, eBay startUrls, eBay items scraper, eBay marketplace scraping. Also applies to price comparison across marketplaces, competitive listing monitoring, category catalog audits, brand keyword tracking on eBay, and paginated bulk extraction of eBay item cards from a search or category URL.",
+  "sha256": "cf346c301fdd3a8ebc2fd169e78fc2ea5a673310b52ee288e8ef26ff08e8fe6f",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/browser-act/skills/593316aa0f8c/solutions/ecommerce/ebay-search-listing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "solutions/ecommerce/ebay-search-listing/scripts/extract-listing.py",
+      "sha256": "fadc3ffdb3cf1b9e699e44d9908e927a63984ecb6bac15db7e29b76f5bfee95f",
+      "source_git_blob_sha": "ca34f3cff4a60e58b30b8d4f6d42098de83dde17",
+      "source_git_mode": "100644",
+      "bytes": 8580
+    }
+  ]
+}

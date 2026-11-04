@@ -1,0 +1,51 @@
+{
+  "id": "ayushsaklani-min/skills@b5e00a6744c34e6ad2b010624cb1a19cb3db59da:skills/archerweiye/rpi-cpu-monitor/SKILL.md",
+  "repository": "ayushsaklani-min/skills",
+  "source_url": "https://github.com/ayushsaklani-min/skills/blob/b5e00a6744c34e6ad2b010624cb1a19cb3db59da/skills/archerweiye/rpi-cpu-monitor/SKILL.md",
+  "source_path": "skills/archerweiye/rpi-cpu-monitor/SKILL.md",
+  "source_commit": "b5e00a6744c34e6ad2b010624cb1a19cb3db59da",
+  "retrieved_at": "2026-11-04T21:57:13.334042+00:00",
+  "source_git_blob_sha": "88bc91d92564b4502771d2700e08ac67beb1f781",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "rpi-cpu-monitor",
+  "description": "树莓派 CPU 温度监控。当需要监控树莓派 CPU 温度时使用此 skill。功能：(1) 读取当前 CPU 温度，(2) 设置定时监控任务，(3) 温度超标时自动告警。支持 crontab 方案（零消耗，推荐）和 OpenClaw cron 方案。",
+  "sha256": "848c27b6062ed687ae25d2b0dbff9877248fd7b3c0927d16893ddaed8369856d",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ayushsaklani-min/skills/b5e00a6744c3/skills/archerweiye/rpi-cpu-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/archerweiye/rpi-cpu-monitor/_meta.json",
+      "sha256": "27244d205b15fa68db79fd55976a9c05fc3485a6b0fd291179b56818c843ca99",
+      "source_git_blob_sha": "fbca57025240659018af425f5da60c563dade94b",
+      "source_git_mode": "100644",
+      "bytes": 287
+    },
+    {
+      "source_path": "skills/archerweiye/rpi-cpu-monitor/scripts/cpu-temp-monitor.sh",
+      "sha256": "40ebe03e96033fe9bfbd3289709a486dd2c9cd7b638fa12c66259727c572ddbb",
+      "source_git_blob_sha": "2ea4ccafd60dacf18afc13bbad1df8f1b617b390",
+      "source_git_mode": "100644",
+      "bytes": 760
+    }
+  ]
+}

@@ -4,12 +4,23 @@
   "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/exa-search/SKILL.md",
   "source_path": "skills/exa-search/SKILL.md",
   "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
-  "retrieved_at": "2026-11-04T15:53:10.903121+00:00",
+  "retrieved_at": "2026-11-04T21:40:00.758766+00:00",
   "source_git_blob_sha": "3f9ba4d45b1281832e89236416be1c4da367d911",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 2177,
   "discovery_origins": [
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:language:\"self introduction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
     "skillsmp:initial:application_writing:个人陈述",
     "skillsmp:initial:documents:幻灯片",
     "skillsmp:initial:information:推免",
@@ -19,7 +30,8 @@
     "skillsmp:initial:outreach:套磁",
     "skillsmp:initial:planning:申请管理",
     "skillsmp:initial:profile:个人知识库",
-    "skillsmp:initial:resume:学术简历"
+    "skillsmp:initial:resume:学术简历",
+    "skillsmp:pagination-followup:决策分析:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -29,7 +41,18 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:53:10.903121+00:00",
+      "status": "partial",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T19:15:54.678086+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "exa-search",
   "description": "Searches scientific and technical web content with Exa and extracts page or PDF text from URLs in batches. Supports scholarly discovery with the publication category and academic domain filters. Applies to requests to search the web, look up current research, fetch a page, or extract an article using Exa.",
   "sha256": "8cdedf5648783a209593ff91024f43bd8d8e066b03f0a72a6cf36d90e1650204",
@@ -47,6 +70,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/exa-search/SKILL.md",
   "resource_files": [
     {
@@ -77,8 +101,5 @@
       "source_git_mode": "100644",
       "bytes": 6577
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

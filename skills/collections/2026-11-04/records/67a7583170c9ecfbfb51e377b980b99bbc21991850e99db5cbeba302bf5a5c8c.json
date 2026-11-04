@@ -4,20 +4,27 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/geniml/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/geniml/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:32:39.790049+00:00",
+  "retrieved_at": "2026-11-04T21:59:17.585038+00:00",
   "source_git_blob_sha": "8192dce3e24152fbc4075224aac9561b9ed26a46",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:39.790049+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "geniml",
-  "description": "This skill should be used when working with genomic interval data (BED files) for machine learning",
+  "description": "This skill should be used when working with genomic interval data (BED files) for machine learning tasks. Use for training region embeddings (Region2Vec, BEDspace), single-cell ATAC-seq analysis (scEmbed), building consensus peaks (universes), or any ML-based analysis of genomic regions. Applies to BED file collections, scATAC-seq data, chromatin accessibility datasets, and region-based genomic feature learning.",
   "sha256": "964c234d10969cbdf87913e939aa14898cdf7e8aa3a300cf6a45796d6996320e",
   "candidate_categories": [
     "planning"
@@ -25,13 +32,48 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "BSD-2-Clause",
   "source_license_path": null,
   "declared_skill_license": "BSD-2-Clause license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "BSD-2-Clause",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/BSD-2-Clause.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/geniml/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/geniml/references/bedspace.md",
+      "sha256": "ad75d1f3a3b98d1313fcbf1731edab23fd18824555913885abf559c7a41d2a74",
+      "source_git_blob_sha": "e8c0d901efd6a4ea94fef615473844f4623d5f88",
+      "source_git_mode": "100644",
+      "bytes": 3869
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/geniml/references/consensus_peaks.md",
+      "sha256": "f30a172c524800e75ae233375478fc56e8a66616d4ab9c9ea8947f924f35a04a",
+      "source_git_blob_sha": "98bb540082ea12817bfbb8deeaf0b74d5a5b0127",
+      "source_git_mode": "100644",
+      "bytes": 6337
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/geniml/references/region2vec.md",
+      "sha256": "225b691d65d220df3f92979215eb659ec232152d110190a1a9887bc3929eba4e",
+      "source_git_blob_sha": "acafab1c14d024f3f169f1f547374431641ae3d4",
+      "source_git_mode": "100644",
+      "bytes": 2859
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/geniml/references/scembed.md",
+      "sha256": "67dbcbfabca1dab3f7e033b3452be093f9e45b7d1d3bb6ff621a62758e8a63f3",
+      "source_git_blob_sha": "6eee8617ea045225c4e9c58847e18f06e5068eef",
+      "source_git_mode": "100644",
+      "bytes": 5268
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/geniml/references/utilities.md",
+      "sha256": "e64f7b02d850618b3e00d2ea6e31440c8a3243af86caf3f1cc9f64b24fe704f4",
+      "source_git_blob_sha": "f4285164ef555814eccfddcfa0e07f7470ba8f61",
+      "source_git_mode": "100644",
+      "bytes": 8652
+    }
+  ]
 }

@@ -1,0 +1,927 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "generated_at": "2026-07-23T14:54:01.254Z",
+    "slug": "davila7-ceo-advisor",
+    "source_url": "https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/business-marketing/ceo-advisor",
+    "source_ref": "main",
+    "model": "codex",
+    "analysis_version": "3.0.0",
+    "source_type": "community",
+    "content_hash": "9d3f78c6a91752bd2ebd434699b442a9c595e06ba42f117dbb8d8ac1b6e19cbc",
+    "tree_hash": "df074c267a9678284038fd6d5e80951149f465ff59aa3bd0ce36367fa33cd820",
+    "provenance": {
+      "model_effective": "codex",
+      "fallback_chain": [
+        {
+          "agent": "codex",
+          "outcome": "success"
+        }
+      ],
+      "analysis_version": "3.0.0"
+    }
+  },
+  "skill": {
+    "name": "ceo-advisor",
+    "description": "CEO Advisor provides frameworks and scripts for strategy analysis, financial scenarios, board preparation, investor updates, culture work, and executive decisions.",
+    "summary": "Plan executive strategy, board communication, investor updates, culture programs, and financial scenarios with structured CEO frameworks.",
+    "icon": "📦",
+    "version": "1.0.0",
+    "author": "davila7",
+    "license": "MIT",
+    "category": "productivity",
+    "tags": [
+      "executive-leadership",
+      "strategic-planning",
+      "board-governance",
+      "financial-modeling",
+      "investor-relations"
+    ],
+    "supported_tools": [
+      "claude",
+      "codex",
+      "claude-code"
+    ],
+    "risk_factors": [
+      "external_commands"
+    ]
+  },
+  "security_audit": {
+    "risk_level": "safe",
+    "is_blocked": false,
+    "safe_to_publish": true,
+    "analysis_status": "ok",
+    "summary": "All static findings were false positives caused by business terminology, Markdown backticks, and a Python attribute named key_metrics. No prompt injection, data exfiltration intent, credential handling, or unsafe command construction was found in the reviewed files.",
+    "remediation": [],
+    "risk_factor_evidence": [
+      {
+        "factor": "external_commands",
+        "evidence": [
+          {
+            "file": "SKILL.md",
+            "line_start": 25,
+            "line_end": 27
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 27,
+            "line_end": 31
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 31,
+            "line_end": 33
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 33,
+            "line_end": 37
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 37,
+            "line_end": 40
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 40,
+            "line_end": 43
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 43,
+            "line_end": 56
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 56,
+            "line_end": 80
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 80,
+            "line_end": 85
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 85,
+            "line_end": 95
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 95,
+            "line_end": 107
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 107,
+            "line_end": 129
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 129,
+            "line_end": 134
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 134,
+            "line_end": 180
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 180,
+            "line_end": 193
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 193,
+            "line_end": 226
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 226,
+            "line_end": 270
+          }
+        ]
+      }
+    ],
+    "static_findings": [
+      {
+        "id": "blocker:references/board_governance_investor_relations.md:35:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "references/board_governance_investor_relations.md",
+        "line_start": 35,
+        "line_end": 36,
+        "snippet": "- Strategic initiative progress"
+      },
+      {
+        "id": "blocker:references/board_governance_investor_relations.md:86:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "references/board_governance_investor_relations.md",
+        "line_start": 86,
+        "line_end": 87,
+        "snippet": "- Strategic progress"
+      },
+      {
+        "id": "blocker:references/board_governance_investor_relations.md:492:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "references/board_governance_investor_relations.md",
+        "line_start": 492,
+        "line_end": 493,
+        "snippet": "- Meeting effectiveness"
+      },
+      {
+        "id": "blocker:references/executive_decision_framework.md:323:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "references/executive_decision_framework.md",
+        "line_start": 323,
+        "line_end": 325,
+        "snippet": "## Decision Biases to Avoid"
+      },
+      {
+        "id": "blocker:references/executive_decision_framework.md:309:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "references/executive_decision_framework.md",
+        "line_start": 309,
+        "line_end": 310,
+        "snippet": "#### Internal Process"
+      },
+      {
+        "id": "blocker:references/executive_decision_framework.md:443:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "references/executive_decision_framework.md",
+        "line_start": 443,
+        "line_end": 444,
+        "snippet": "- Pros: Synergies, quick process"
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:212:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "references/leadership_organizational_culture.md",
+        "line_start": 212,
+        "line_end": 212,
+        "snippet": "**9-Box Grid for Talent Review**:"
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:220:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "references/leadership_organizational_culture.md",
+        "line_start": 220,
+        "line_end": 220,
+        "snippet": "│Solid    │ Core    │  High"
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:482:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "references/leadership_organizational_culture.md",
+        "line_start": 482,
+        "line_end": 482,
+        "snippet": "- Rapid iteration"
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:528:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "references/leadership_organizational_culture.md",
+        "line_start": 528,
+        "line_end": 528,
+        "snippet": "- Make rapid decisions"
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:674:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "references/leadership_organizational_culture.md",
+        "line_start": 674,
+        "line_end": 674,
+        "snippet": "- Avoid speculation"
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:45:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "references/leadership_organizational_culture.md",
+        "line_start": 45,
+        "line_end": 46,
+        "snippet": "- Change readiness"
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:245:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "references/leadership_organizational_culture.md",
+        "line_start": 245,
+        "line_end": 246,
+        "snippet": "- External awareness"
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:266:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "references/leadership_organizational_culture.md",
+        "line_start": 266,
+        "line_end": 267,
+        "snippet": "- Self-awareness"
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:513:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "references/leadership_organizational_culture.md",
+        "line_start": 513,
+        "line_end": 514,
+        "snippet": "- Monitor progress"
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:535:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "references/leadership_organizational_culture.md",
+        "line_start": 535,
+        "line_end": 536,
+        "snippet": "- Monitor progress"
+      },
+      {
+        "id": "sensitive:scripts/financial_scenario_analyzer.py:12:certificate-key-files",
+        "category": "sensitive",
+        "severity": "high",
+        "pattern": "Certificate/key files",
+        "file": "scripts/financial_scenario_analyzer.py",
+        "line_start": 12,
+        "line_end": 12,
+        "snippet": "self.key_metrics = ["
+      },
+      {
+        "id": "blocker:scripts/strategy_analyzer.py:482:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "scripts/strategy_analyzer.py",
+        "line_start": 482,
+        "line_end": 482,
+        "snippet": "recommendations.append('✓ Solid position - focus on selective improvements and growth')"
+      },
+      {
+        "id": "external_commands:SKILL.md:25:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 25,
+        "line_end": 27,
+        "snippet": "```bash"
+      },
+      {
+        "id": "external_commands:SKILL.md:27:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 27,
+        "line_end": 31,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:31:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 31,
+        "line_end": 33,
+        "snippet": "```bash"
+      },
+      {
+        "id": "external_commands:SKILL.md:33:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 33,
+        "line_end": 37,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:37:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 37,
+        "line_end": 40,
+        "snippet": "Review `references/executive_decision_framework.md` for structured decision processes."
+      },
+      {
+        "id": "external_commands:SKILL.md:40:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 40,
+        "line_end": 43,
+        "snippet": "Use templates in `references/board_governance_investor_relations.md` for board packages."
+      },
+      {
+        "id": "external_commands:SKILL.md:43:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 43,
+        "line_end": 56,
+        "snippet": "Implement frameworks from `references/leadership_organizational_culture.md` for transformation."
+      },
+      {
+        "id": "external_commands:SKILL.md:56:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 56,
+        "line_end": 80,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:80:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 80,
+        "line_end": 85,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:85:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 85,
+        "line_end": 95,
+        "snippet": "```python"
+      },
+      {
+        "id": "external_commands:SKILL.md:95:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 95,
+        "line_end": 107,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:107:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 107,
+        "line_end": 129,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:129:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 129,
+        "line_end": 134,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:134:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 134,
+        "line_end": 180,
+        "snippet": "From `references/leadership_organizational_culture.md`:"
+      },
+      {
+        "id": "external_commands:SKILL.md:180:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 180,
+        "line_end": 193,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:193:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 193,
+        "line_end": 226,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:226:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 226,
+        "line_end": 270,
+        "snippet": "Use framework from `references/executive_decision_framework.md`:"
+      },
+      {
+        "id": "blocker:SKILL.md:101:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "SKILL.md",
+        "line_start": 101,
+        "line_end": 102,
+        "snippet": "- **IPO**: Public market access"
+      },
+      {
+        "id": "blocker:SKILL.md:317:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "SKILL.md",
+        "line_start": 317,
+        "line_end": 318,
+        "snippet": "- Strategic progress"
+      }
+    ],
+    "finding_verdicts": [
+      {
+        "id": "blocker:references/board_governance_investor_relations.md:35:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text is a board calendar item about strategic initiative progress and competitive landscape. It contains no network scanning, endpoints, or reconnaissance instructions."
+      },
+      {
+        "id": "blocker:references/board_governance_investor_relations.md:86:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text lists strategic progress as part of a CEO report template. It is governance documentation, not network reconnaissance."
+      },
+      {
+        "id": "blocker:references/board_governance_investor_relations.md:492:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text names meeting effectiveness as an annual board evaluation area. It does not describe network discovery or technical probing."
+      },
+      {
+        "id": "blocker:references/executive_decision_framework.md:323:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The section discusses cognitive decision biases and mitigation practices. It contains no host, system, or environment reconnaissance instructions."
+      },
+      {
+        "id": "blocker:references/executive_decision_framework.md:309:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text is a balanced scorecard heading for internal business process metrics. It is not about network enumeration or connectivity checks."
+      },
+      {
+        "id": "blocker:references/executive_decision_framework.md:443:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text evaluates strategic acquisition pros and cons. The word process is business context, not network reconnaissance."
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:212:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text introduces a 9-box talent review grid. It is an organizational assessment tool, not system reconnaissance."
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:220:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The flagged line is ASCII table content for a talent review grid. It does not inspect or enumerate computer systems."
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:482:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The phrase rapid iteration describes an agile organization design principle. It has no security or system discovery meaning in context."
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:528:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The phrase make rapid decisions appears in a crisis leadership checklist. It is business guidance, not system reconnaissance."
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:674:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text advises avoiding speculation during media interviews. It contains no technical system probing or discovery."
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:45:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text describes change readiness in a culture assessment model. It does not mention networks, hosts, ports, or reconnaissance actions."
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:245:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "External awareness is listed as an executive leadership competency. It refers to market context, not technical network reconnaissance."
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:266:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "Self-awareness is listed as a personal leadership competency. It has no relation to network discovery or probing."
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:513:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "Monitor progress appears in a business reorganization stabilization phase. It does not direct technical monitoring or network reconnaissance."
+      },
+      {
+        "id": "blocker:references/leadership_organizational_culture.md:535:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "Monitor progress appears in a crisis recovery checklist. It is operational management guidance, not network reconnaissance."
+      },
+      {
+        "id": "sensitive:scripts/financial_scenario_analyzer.py:12:certificate-key-files",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The flagged token is self.key_metrics, a normal Python attribute containing business metric names. It is not a certificate, private key, or credential file."
+      },
+      {
+        "id": "blocker:scripts/strategy_analyzer.py:482:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The line appends a strategic recommendation string for business position scoring. It performs no system inspection or environment discovery."
+      },
+      {
+        "id": "external_commands:SKILL.md:25:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.95,
+        "reason": "The flagged text is a Markdown code fence for a command example, not Ruby backtick execution. The example invokes a bundled Python script with no shell interpolation."
+      },
+      {
+        "id": "external_commands:SKILL.md:27:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The flagged text is a closing Markdown fence and adjacent documentation. It is not executable code or a dynamic shell command."
+      },
+      {
+        "id": "external_commands:SKILL.md:31:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.95,
+        "reason": "The flagged text is a Markdown code fence for a local financial scenario script example. It does not use Ruby backticks or user-controlled command construction."
+      },
+      {
+        "id": "external_commands:SKILL.md:33:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "The flagged text is Markdown formatting around explanatory content. It does not execute a command or interpolate input into a shell."
+      },
+      {
+        "id": "external_commands:SKILL.md:37:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "The backticks wrap a relative reference file path in Markdown. Inline code formatting around a document path is not shell execution."
+      },
+      {
+        "id": "external_commands:SKILL.md:40:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "The backticks wrap a relative Markdown file path for board templates. There is no command execution pattern in this line."
+      },
+      {
+        "id": "external_commands:SKILL.md:43:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "The backticks wrap a relative reference file path in documentation. It is not Ruby shell syntax and does not execute anything."
+      },
+      {
+        "id": "external_commands:SKILL.md:56:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "The flagged line opens a plain Markdown block that lists a strategic planning cycle. It contains no executable shell command."
+      },
+      {
+        "id": "external_commands:SKILL.md:80:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "The flagged line closes a Markdown planning block. It is formatting, not Ruby backtick command execution."
+      },
+      {
+        "id": "external_commands:SKILL.md:85:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.95,
+        "reason": "The flagged text is a Markdown code fence label for an example block. The block shows a local script invocation and allocation notes, not dynamic shell execution."
+      },
+      {
+        "id": "external_commands:SKILL.md:95:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "The flagged line closes a Markdown example block. It is not executable code and does not create a command injection path."
+      },
+      {
+        "id": "external_commands:SKILL.md:107:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "The flagged text is a Markdown diagram for a stakeholder matrix. It is documentation formatting, not shell syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:129:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "The flagged line closes the stakeholder matrix Markdown block. It does not execute commands."
+      },
+      {
+        "id": "external_commands:SKILL.md:134:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "The backticks wrap a relative reference file path in prose. This is Markdown inline code, not Ruby shell execution."
+      },
+      {
+        "id": "external_commands:SKILL.md:180:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "The flagged line opens a Markdown schedule block. It contains a daily CEO schedule, not an executable command."
+      },
+      {
+        "id": "external_commands:SKILL.md:193:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "The flagged line closes the Markdown schedule block. It is static documentation and cannot execute commands."
+      },
+      {
+        "id": "external_commands:SKILL.md:226:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "The backticks wrap a relative reference file path for the decision framework. It is Markdown formatting, not shell execution."
+      },
+      {
+        "id": "blocker:SKILL.md:101:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The text describes IPO as a fundraising or exit option. It does not contain network reconnaissance or technical discovery steps."
+      },
+      {
+        "id": "blocker:SKILL.md:317:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "Strategic progress is listed as an investor communication message. It is business reporting content, not network reconnaissance."
+      }
+    ],
+    "semantic_findings": [],
+    "critical_findings": [],
+    "high_findings": [],
+    "medium_findings": [],
+    "low_findings": [],
+    "dangerous_patterns": [],
+    "files_scanned": 6,
+    "total_lines": 3339,
+    "audit_model": "codex",
+    "audited_at": "2026-07-23T14:54:01.254Z",
+    "agent_auto_install_policy": "allowed",
+    "manual_install_policy": "allowed"
+  },
+  "content": {
+    "user_title": "Guide Executive Strategy and Board Readiness",
+    "value_statement": "Executives need structured guidance for decisions, board communication, and strategic planning. This skill provides CEO frameworks, reference playbooks, and local analysis scripts for disciplined leadership work.",
+    "seo_keywords": [
+      "Claude CEO advisor",
+      "Codex executive strategy",
+      "Claude Code board governance",
+      "strategic planning skill",
+      "financial scenario modeling",
+      "investor relations playbook",
+      "organizational culture framework",
+      "executive decision framework",
+      "board meeting preparation",
+      "CEO leadership assistant"
+    ],
+    "actual_capabilities": [
+      "Provides a CEO quick start for strategy, financial scenarios, decision making, board work, and culture building.",
+      "Includes a strategy analyzer script that scores strategic pillars and creates recommendations.",
+      "Includes a financial scenario analyzer script for projections, risk-adjusted views, and scenario recommendations.",
+      "Supplies board package, meeting cadence, governance, and investor communication reference material.",
+      "Offers organizational culture, leadership development, crisis response, and communication frameworks."
+    ],
+    "limitations": [
+      "The scripts use sample data unless users provide their own structured inputs.",
+      "The guidance is not legal, financial, tax, or investment advice.",
+      "The references are general frameworks and may need adaptation for each company stage.",
+      "The skill does not connect to live finance, HR, CRM, or board portal systems."
+    ],
+    "use_cases": [
+      {
+        "title": "Prepare a Board Meeting",
+        "description": "Build an agenda, board package outline, CEO memo themes, and key asks before a board meeting.",
+        "target_user": "Founder CEO"
+      },
+      {
+        "title": "Compare Strategic Options",
+        "description": "Assess growth, turnaround, market expansion, or M&A choices using structured decision criteria.",
+        "target_user": "Corporate Strategy Leader"
+      },
+      {
+        "title": "Plan Culture Change",
+        "description": "Map culture assessment, leadership behaviors, communication cadence, and implementation steps for transformation.",
+        "target_user": "People Executive"
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Summarize My CEO Priorities",
+        "prompt": "Use the CEO Advisor skill to organize my top five CEO priorities for this quarter. Include strategy, people, finance, board, and stakeholder actions.",
+        "scenario": "Beginner request for focused executive planning."
+      },
+      {
+        "title": "Create a Board Package Outline",
+        "prompt": "Use the board governance reference to draft a board package outline for a quarterly meeting. Include agenda sections, key metrics, risks, and decisions needed.",
+        "scenario": "Intermediate request for governance preparation."
+      },
+      {
+        "title": "Evaluate a Strategic Decision",
+        "prompt": "Use the executive decision framework to evaluate whether we should enter a new market. Compare options, assumptions, risks, stakeholders, and success metrics.",
+        "scenario": "Advanced request for a structured executive decision."
+      },
+      {
+        "title": "Build a Scenario-Based Strategy Plan",
+        "prompt": "Use the strategy and financial scenario analyzers as planning models. Create a 12-month strategy plan with scenarios, risk-adjusted tradeoffs, milestones, and board-ready recommendations.",
+        "scenario": "Advanced request that combines strategy, finance, and execution planning."
+      }
+    ],
+    "output_examples": [
+      {
+        "input": "Help me prepare for a board meeting next month.",
+        "output": "A board-ready outline with agenda, CEO report themes, financial review sections, risk register topics, strategic decisions, and pre-read timing."
+      },
+      {
+        "input": "Compare aggressive growth with a conservative profitability plan.",
+        "output": "A scenario comparison covering revenue path, cash impact, risk-adjusted recommendation, key assumptions, and next actions."
+      },
+      {
+        "input": "Our culture is slowing execution after a reorganization.",
+        "output": "A culture change plan with assessment dimensions, leadership behaviors, communication rhythm, reinforcement mechanisms, and stabilization checkpoints."
+      }
+    ],
+    "best_practices": [
+      "Provide current company context, stage, metrics, constraints, and stakeholder priorities before asking for recommendations.",
+      "Treat outputs as executive planning drafts and review them with legal, finance, HR, or board advisors when needed.",
+      "Ask for board-ready summaries, decision criteria, and risk assumptions when preparing stakeholder materials."
+    ],
+    "anti_patterns": [
+      "Do not use the skill as a substitute for professional legal, tax, audit, or investment advice.",
+      "Do not share confidential board, investor, employee, or customer data unless your environment permits it.",
+      "Do not accept generic recommendations without testing them against company stage, runway, market, and team capacity."
+    ],
+    "faq": [
+      {
+        "question": "What does this skill help with?",
+        "answer": "It helps structure CEO decisions, strategy reviews, board preparation, investor communication, financial scenarios, and culture planning."
+      },
+      {
+        "question": "Does it run live financial analysis?",
+        "answer": "It includes local Python scripts for modeled scenarios, but it does not connect to live accounting or finance systems."
+      },
+      {
+        "question": "Can Claude, Codex, and Claude Code use it?",
+        "answer": "Yes. The report lists support for Claude, Codex, and Claude Code."
+      },
+      {
+        "question": "Is this legal or investment advice?",
+        "answer": "No. It provides planning frameworks and draft materials, not regulated professional advice."
+      },
+      {
+        "question": "What inputs improve the results?",
+        "answer": "Useful inputs include company stage, revenue, runway, market position, strategic goals, board concerns, and leadership constraints."
+      },
+      {
+        "question": "Can it help with culture and leadership work?",
+        "answer": "Yes. It includes references for culture assessment, leadership development, succession planning, communication, and crisis leadership."
+      }
+    ]
+  },
+  "file_structure": [
+    {
+      "name": "references",
+      "type": "dir",
+      "path": "references",
+      "children": [
+        {
+          "name": "board_governance_investor_relations.md",
+          "type": "file",
+          "path": "references/board_governance_investor_relations.md",
+          "lines": 600
+        },
+        {
+          "name": "executive_decision_framework.md",
+          "type": "file",
+          "path": "references/executive_decision_framework.md",
+          "lines": 476
+        },
+        {
+          "name": "leadership_organizational_culture.md",
+          "type": "file",
+          "path": "references/leadership_organizational_culture.md",
+          "lines": 683
+        }
+      ]
+    },
+    {
+      "name": "scripts",
+      "type": "dir",
+      "path": "scripts",
+      "children": [
+        {
+          "name": "financial_scenario_analyzer.py",
+          "type": "file",
+          "path": "scripts/financial_scenario_analyzer.py",
+          "lines": 452
+        },
+        {
+          "name": "strategy_analyzer.py",
+          "type": "file",
+          "path": "scripts/strategy_analyzer.py",
+          "lines": 610
+        }
+      ]
+    },
+    {
+      "name": "SKILL.md",
+      "type": "file",
+      "path": "SKILL.md",
+      "lines": 518
+    }
+  ]
+}

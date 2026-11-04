@@ -1,0 +1,43 @@
+{
+  "id": "volcengine/OpenViking@3e0c9dcc47cffec3de07e82e238d11a6c21e8915:examples/claude-code-memory-plugin/skills/ov-memory-doctor/SKILL.md",
+  "repository": "volcengine/OpenViking",
+  "source_url": "https://github.com/volcengine/OpenViking/blob/3e0c9dcc47cffec3de07e82e238d11a6c21e8915/examples/claude-code-memory-plugin/skills/ov-memory-doctor/SKILL.md",
+  "source_path": "examples/claude-code-memory-plugin/skills/ov-memory-doctor/SKILL.md",
+  "source_commit": "3e0c9dcc47cffec3de07e82e238d11a6c21e8915",
+  "retrieved_at": "2026-11-04T20:42:36.866678+00:00",
+  "source_git_blob_sha": "0e742e9fd3b985100a487844accb267362290326",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 41525,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:pdf:page2",
+    "skillsmp:pagination-followup:resume extraction:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ov-memory-doctor",
+  "description": "Diagnose and fix the OpenViking memory plugin on this machine: the plugin install (enablement, hooks, MCP server), the client configuration (ovcli.conf / ov.conf / OPENVIKING_* env) and the connection to the OpenViking server (reachability, 401/403, /mcp). Use whenever memory \"isn't working\": no <openviking-context> block, empty recall, captures not landing, missing or failing MCP memory tools, 401/403, an offline statusline, right after installing/updating the plugin or switching servers/keys, or when the user asks for the plugin's status. Triggers: \"memory not working\", \"check OpenViking\", \"plugin status\", \"记忆没生效\", \"插件状态\", \"连不上 OpenViking\", \"recall 为空\", \"401\".",
+  "sha256": "89f939e6854e3c45c88792e7d4b1e2dda57e02d312ec2d14a908d504678a8db3",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "examples/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/volcengine/OpenViking/3e0c9dcc47cf/examples/claude-code-memory-plugin/skills/ov-memory-doctor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "examples/claude-code-memory-plugin/skills/ov-memory-doctor/reference.md",
+      "sha256": "d67b967b608360d60ae61d438fe06c53d6d4338f2f8e25ea1c9169ebdd7ab5ee",
+      "source_git_blob_sha": "3b900deb1844b15a2f004c3f61d3eef43dcc7187",
+      "source_git_mode": "100644",
+      "bytes": 22926
+    }
+  ]
+}

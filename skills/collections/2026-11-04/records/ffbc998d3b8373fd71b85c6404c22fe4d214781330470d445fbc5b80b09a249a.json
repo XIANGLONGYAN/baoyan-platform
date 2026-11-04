@@ -1,0 +1,77 @@
+{
+  "id": "skillhub.cn/infimind/ai-hive-life-exam-review-plan@1.0.0@sha256:03d730e893288a75f86cb5f07f138d1bfd5a49cae50e55fad9d607f533195fbe:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-hive-life-exam-review-plan",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:03d730e893288a75f86cb5f07f138d1bfd5a49cae50e55fad9d607f533195fbe",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-hive-life-exam-review-plan?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-hive-life-exam-review-plan&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T20:30:12.632578+00:00",
+  "name": "ai-hive-life-exam-review-plan",
+  "description": "当用户搜索“AI生成考试复习计划”或提到AI复习计划,考试时间表,备考规划,复习日历时使用。面向普通个人、学生、家庭用户和第一次使用生成式AI的人，用普通人的表达把资料整理、模型选择、生成与验收串成一步步可执行的流程，通过AI-HIVE MCP实时查询可用模型，并交付知识范围、优先级、日历、模拟安排、调整规则。不适合在缺少授权或事实资料时直接生成最终结果；付费、批量、发送和公开发布必须另行确认。",
+  "candidate_categories": [
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-hive-life-exam-review-plan/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-life-exam-review-plan/1.0.0-03d730e89328/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-life-exam-review-plan/1.0.0-03d730e89328/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-life-exam-review-plan/1.0.0-03d730e89328/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "03d730e893288a75f86cb5f07f138d1bfd5a49cae50e55fad9d607f533195fbe",
+  "sha256": "737de84e573dd06163cb05a4bc18946f81d4472a9a2f76dabbb68222d46d4002",
+  "provider_sha256": "737de84e573dd06163cb05a4bc18946f81d4472a9a2f76dabbb68222d46d4002",
+  "resource_files": [
+    {
+      "source_path": "references/workflow.md",
+      "sha256": "f85c7b4e28088b6e4324aaffa24103b106aa22d94c7848bf6c202880a21a714b",
+      "bytes": 1697,
+      "provider_sha256": "f85c7b4e28088b6e4324aaffa24103b106aa22d94c7848bf6c202880a21a714b"
+    },
+    {
+      "source_path": "references/mcp-binding.md",
+      "sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8",
+      "bytes": 4526,
+      "provider_sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8"
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "e4d255794349a0fd325b4ebdb223ff8f685ddccaa13ad20e410683a8927d7d33",
+      "bytes": 600,
+      "provider_sha256": "e4d255794349a0fd325b4ebdb223ff8f685ddccaa13ad20e410683a8927d7d33"
+    },
+    {
+      "source_path": "scripts/plan.py",
+      "sha256": "2e06120a116e7b27335fb857e7cc2ac9fcd1922c4d59579a7f561b09b9924f74",
+      "bytes": 1876,
+      "provider_sha256": "2e06120a116e7b27335fb857e7cc2ac9fcd1922c4d59579a7f561b09b9924f74"
+    },
+    {
+      "source_path": "scripts/ai_hive_mcp.py",
+      "sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6",
+      "bytes": 6857,
+      "provider_sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "80e1666eb42b6ca3c2052b68c6550107c17f672b395abd28705436071271e183",
+      "bytes": 122,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:模拟面试"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

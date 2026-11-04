@@ -4,19 +4,27 @@
   "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/931184f93d78d90841bc66971fde8cc00539e027/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cpo-advisor/SKILL.md",
   "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cpo-advisor/SKILL.md",
   "source_commit": "931184f93d78d90841bc66971fde8cc00539e027",
-  "retrieved_at": "2026-11-04T16:32:26.377104+00:00",
+  "retrieved_at": "2026-11-04T19:55:57.203196+00:00",
   "source_git_blob_sha": "d7456a4f792d552cb8957488d6b6178a8f8b1cbf",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 33,
   "discovery_origins": [
-    "skills.sh:expansion-1:resume:简历优化"
+    "skills.sh:expansion-1:resume:简历优化",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:32:26.377104+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "cpo-advisor",
-  "description": "Product leadership for scaling companies. Product vision, portfolio strategy, product-market fit, and product org design. Use",
+  "description": "Product leadership for scaling companies. Product vision, portfolio strategy, product-market fit, and product org design. Use when setting product vision, managing a product portfolio, measuring PMF, designing product teams, prioritizing at the portfolio level, reporting to the board on product, or when user mentions CPO, product strategy, product-market fit, product organization, portfolio prioritization, or roadmap strategy.",
   "sha256": "83cd48fd19dc630ced093a647452ccde867750955fb99b2bec9cbb76d082ad87",
   "candidate_categories": [
     "mentor"
@@ -27,9 +35,44 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/dvcrn/openclaw-skills-marketplace/931184f93d78/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cpo-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cpo-advisor/references/pmf_playbook.md",
+      "sha256": "7608fa2d3e458d0c8a30c28501ad38e608b731513e0cecefbcea4a2fd00132ea",
+      "source_git_blob_sha": "847700f8736d0cf898066bff5634b6319392a605",
+      "source_git_mode": "100644",
+      "bytes": 11877
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cpo-advisor/references/product_org_design.md",
+      "sha256": "dc1be29ac67b904861819f1779f4e65402a9845c244435b5076649847da53dd9",
+      "source_git_blob_sha": "a1b810d6dbcc62e05eab2311d108e70acfe56686",
+      "source_git_mode": "100644",
+      "bytes": 15025
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cpo-advisor/references/product_strategy.md",
+      "sha256": "e57c892900f4032da5f4ca161ce3c3b0beceea0f9c2f7fad26f2f3ee49299dc0",
+      "source_git_blob_sha": "014b8e5d80da703898a78d1dfd3eba98fd115ef9",
+      "source_git_mode": "100644",
+      "bytes": 16866
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cpo-advisor/scripts/pmf_scorer.py",
+      "sha256": "e1f546a9dfbbaca4aadfabfd744cef82c71272e07b75ab381a74e11b138ec84e",
+      "source_git_blob_sha": "5fd1a4f0cb0b1fa124c1ef09d26bbb99569e3385",
+      "source_git_mode": "100644",
+      "bytes": 23692
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/cpo-advisor/scripts/portfolio_analyzer.py",
+      "sha256": "c291fe812790ab11c6ee703fd7428241b20c5b149d01c19b4be6ee9814345947",
+      "source_git_blob_sha": "ea6d9c5e6f3b20678ba26e69764bdbdef56ec499",
+      "source_git_mode": "100644",
+      "bytes": 21214
+    }
+  ]
 }

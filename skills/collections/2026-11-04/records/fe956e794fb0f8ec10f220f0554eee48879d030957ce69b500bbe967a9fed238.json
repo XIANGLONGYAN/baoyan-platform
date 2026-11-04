@@ -1,0 +1,87 @@
+{
+  "id": "daymade/claude-code-skills@2fee8ded56cf322fc5182d77208cfd7aaf58370a:daymade-financial/daymade-sector-research/SKILL.md",
+  "repository": "daymade/claude-code-skills",
+  "source_url": "https://github.com/daymade/claude-code-skills/blob/2fee8ded56cf322fc5182d77208cfd7aaf58370a/daymade-financial/daymade-sector-research/SKILL.md",
+  "source_path": "daymade-financial/daymade-sector-research/SKILL.md",
+  "source_commit": "2fee8ded56cf322fc5182d77208cfd7aaf58370a",
+  "retrieved_at": "2026-11-04T20:44:52.124051+00:00",
+  "source_git_blob_sha": "a6be67553893dd178c34f721cff9eae0631abf3f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1514,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:professor outreach:page2",
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "daymade-sector-research",
+  "description": "A-share sector research: computes board-wide Top N gainers, cross-checks week/month announcement windows across two sources, and grades market-sentiment evidence (L1–L3), via parallel Agent Team execution with fresh-context adversarial verification. Use for 「XX 行业 Top N/Top 10 标的」, 「这些标的最近一周/一个月发过哪些公告」, 「判断 XX 行业/板块现在的市场情绪」, or 「用 Agent Team 做行业投研」/对抗验证行业研究结论。",
+  "sha256": "9705d3f42cca98fa225f9e959bcf28df703c65f2a9a7f364386cdee2ef5dba1c",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/daymade/claude-code-skills/2fee8ded56cf/daymade-financial/daymade-sector-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "daymade-financial/daymade-sector-research/references/agent-orchestration.md",
+      "sha256": "8f1d57c9a63348fd6892aa2e4bc7643ad2ac5572a6ff2da4a3de86b3d5f7759a",
+      "source_git_blob_sha": "e5df30822971b49f13918deeeaa1208506c84388",
+      "source_git_mode": "100644",
+      "bytes": 3080
+    },
+    {
+      "source_path": "daymade-financial/daymade-sector-research/references/cninfo-announcements.md",
+      "sha256": "059bf8a423c39c603c94902b2db25713de82c78577f5bff637cb1d8a81b58186",
+      "source_git_blob_sha": "07491a78f55738984b9909c386a7822c21e7e65f",
+      "source_git_mode": "100644",
+      "bytes": 7378
+    },
+    {
+      "source_path": "daymade-financial/daymade-sector-research/references/gangtise-scout.md",
+      "sha256": "ebc07f1e04d8b87a6cabb54ba00b8d687d4f03310f95e691ea446c1254810061",
+      "source_git_blob_sha": "ac691440922305b21f5cf175dc0c7fb76054ead3",
+      "source_git_mode": "100644",
+      "bytes": 2164
+    },
+    {
+      "source_path": "daymade-financial/daymade-sector-research/references/market-data.md",
+      "sha256": "c9c7540efe6047ec9671fac2b7bcf46de170d8a47c3f66607e3524cfd894e607",
+      "source_git_blob_sha": "5f754e841aef38d8461aa15180cbe27c33c545b1",
+      "source_git_mode": "100644",
+      "bytes": 5357
+    },
+    {
+      "source_path": "daymade-financial/daymade-sector-research/references/sentiment-evidence.md",
+      "sha256": "19758b4abf4a764837de6e9d1dc5ddb144ad677b00f6ef6dce61dd474861d177",
+      "source_git_blob_sha": "6886844dd77a6189005d0fe638f6b5a34bbd68f6",
+      "source_git_mode": "100644",
+      "bytes": 3117
+    },
+    {
+      "source_path": "daymade-financial/daymade-sector-research/scripts/ann_query.py",
+      "sha256": "31363ad9627f2b33526151a7192809f62696817b93e3da6c9d20e2bd235f44f5",
+      "source_git_blob_sha": "33ef0ffb37afc2652490f01c4804b075e82803ee",
+      "source_git_mode": "100644",
+      "bytes": 15436
+    },
+    {
+      "source_path": "daymade-financial/daymade-sector-research/scripts/top_n_pipeline.py",
+      "sha256": "42b036f54a1dc80bcd40a0cb6d35ed9a3a3ab2efa8392db7045f91f2a2953abe",
+      "source_git_blob_sha": "6231631e75f3aa918d7ecdfa4117f19b458998bf",
+      "source_git_mode": "100644",
+      "bytes": 9264
+    }
+  ]
+}

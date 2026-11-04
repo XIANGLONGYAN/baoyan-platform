@@ -4,10 +4,10 @@
   "source_url": "https://github.com/Imbad0202/academic-research-skills/blob/530659d983c2f4aa584ba3f2df224df08d90b264/academic-pipeline/SKILL.md",
   "source_path": "academic-pipeline/SKILL.md",
   "source_commit": "530659d983c2f4aa584ba3f2df224df08d90b264",
-  "retrieved_at": "2026-11-04T15:40:02.486998+00:00",
+  "retrieved_at": "2026-11-04T20:40:10.741295+00:00",
   "source_git_blob_sha": "d0ebe3318877acabe09ed259381018553b65598e",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 55330,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -16,12 +16,19 @@
     "skillsmp:initial:planning:study plan",
     "skillsmp:initial:research:literature review",
     "skillsmp:initial:research:论文阅读",
-    "skillsmp:initial:resume:academic cv"
+    "skillsmp:initial:resume:academic cv",
+    "skillsmp:pagination-followup:pdf:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:40:02.486998+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "academic-pipeline",
   "description": "Orchestrator for the full academic research pipeline: research -> write -> integrity check -> review -> revise -> re-review -> re-revise -> final",
   "sha256": "7fd09a9933394df54c2587ba936b48952e236228dfb460a83fbd4b86a8f0372c",
@@ -35,9 +42,7 @@
   "license": "NOASSERTION",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

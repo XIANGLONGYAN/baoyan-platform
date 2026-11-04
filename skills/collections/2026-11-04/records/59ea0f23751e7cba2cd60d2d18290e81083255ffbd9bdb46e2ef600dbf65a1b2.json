@@ -1,0 +1,112 @@
+{
+  "id": "lza6/Armor-piercing-system-prompts@d69096e239f2a89aabc2cd078c47664a9d3b1e11:05-技能与代理开发/stock-research/SKILL.md",
+  "repository": "lza6/Armor-piercing-system-prompts",
+  "source_url": "https://github.com/lza6/Armor-piercing-system-prompts/blob/d69096e239f2a89aabc2cd078c47664a9d3b1e11/05-技能与代理开发/stock-research/SKILL.md",
+  "source_path": "05-技能与代理开发/stock-research/SKILL.md",
+  "source_commit": "d69096e239f2a89aabc2cd078c47664a9d3b1e11",
+  "retrieved_at": "2026-11-04T19:48:15.861040+00:00",
+  "source_git_blob_sha": "d2cda51d21935c1fc95cfd341ed9dee600bca5fd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 11,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"personal statement\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "stock-research",
+  "description": "个股深度研究（多 Agent 框架版）— 借鉴 TradingAgents-CN 多角色编排（技术/新闻/资金情绪/基本面/市场 5 分析师并行 → 多空辩论 → 研究经理汇总），数据全部走 QuantMind 本地（QuantDB + PG 新闻富集 + Huntly），新闻双通道（自家 FinBERT 量化情绪 + 实时搜索补充）。用户说「深度研究」「个股深度研究」「研究某只股票」「多角度分析」时使用：跑 research_data.py 取数 → 并行分析师 → 辩论 → 汇总报告 → PDF → 落盘深度分析目录。触发词：深度研究、个股研究、研究600519、多角度分析、全面分析某股",
+  "sha256": "ba760e1963dfe13bf77cb02025d16ea5056732175559b33e4a592dca5eb79baa",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lza6/Armor-piercing-system-prompts/d69096e239f2/05-技能与代理开发/stock-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "05-技能与代理开发/stock-research/commands/stock-research.md",
+      "sha256": "c4193e30bcd9f799fef4dd1f3b2708cb609134a8ace274a180c89e8dbc470665",
+      "source_git_blob_sha": "ff341317cc968f7ffb4a8999200ff970543efd98",
+      "source_git_mode": "100644",
+      "bytes": 3993
+    },
+    {
+      "source_path": "05-技能与代理开发/stock-research/prompts/bear.md",
+      "sha256": "3566c45fadc4f64dccbc82d09a1c7cae9b78e36dc103435996a4ae27e08a447f",
+      "source_git_blob_sha": "4e878d16b160dd55679854da31fef858ec18477e",
+      "source_git_mode": "100644",
+      "bytes": 786
+    },
+    {
+      "source_path": "05-技能与代理开发/stock-research/prompts/bull.md",
+      "sha256": "35b2f7c0769894c9941a50b58ccaf5acd859f8c21c4620dc8ad1d6a157b93d8b",
+      "source_git_blob_sha": "bb3b390e23ba5c77377e1ecbd309694f3b9407e9",
+      "source_git_mode": "100644",
+      "bytes": 782
+    },
+    {
+      "source_path": "05-技能与代理开发/stock-research/prompts/fundamentals.md",
+      "sha256": "8ec9b34486643cd38a21ee4fa58e1d242031cb127aa0374f67cbbca91edeceeb",
+      "source_git_blob_sha": "2be2ce785448c4b9a5fa74f6f23ea27ea7b3a5dd",
+      "source_git_mode": "100644",
+      "bytes": 1407
+    },
+    {
+      "source_path": "05-技能与代理开发/stock-research/prompts/market.md",
+      "sha256": "b118cd5ce2b72af18c16cf1042cdcd3b2fd9e6d65dea274cc5ceeeb86c9d4a60",
+      "source_git_blob_sha": "ab6a353e7dd0f37e6531c4781613c474870675cd",
+      "source_git_mode": "100644",
+      "bytes": 1434
+    },
+    {
+      "source_path": "05-技能与代理开发/stock-research/prompts/news.md",
+      "sha256": "daef86023b7195edd9e38f50189f90ab968520b8445a98508b3d48c7b4e11c31",
+      "source_git_blob_sha": "d30479278c8a60262a9be2e7ba80fff5c1b52bf7",
+      "source_git_mode": "100644",
+      "bytes": 2434
+    },
+    {
+      "source_path": "05-技能与代理开发/stock-research/prompts/research_manager.md",
+      "sha256": "fa7261d4bb677fd2eb8600c7b306fd448f02f70b017f436fcea8cee5274bc00c",
+      "source_git_blob_sha": "56b72928b55e60e10845c8ce4ad1efe03d6b75b3",
+      "source_git_mode": "100644",
+      "bytes": 1602
+    },
+    {
+      "source_path": "05-技能与代理开发/stock-research/prompts/sentiment.md",
+      "sha256": "e82773648306e8607a37ebbd106bd4c12df4b7df98295d70947b1b71771d533f",
+      "source_git_blob_sha": "670465533eec7be45335580830dffe6e6b24329c",
+      "source_git_mode": "100644",
+      "bytes": 1252
+    },
+    {
+      "source_path": "05-技能与代理开发/stock-research/prompts/technical.md",
+      "sha256": "230c43397e537d9e3fefcbf7d952c1355c41b11ce4cf705c5d0f43c1bd231c7a",
+      "source_git_blob_sha": "3423fa9a38465b1dd44cd6ab2723ef08549cefdd",
+      "source_git_mode": "100644",
+      "bytes": 1744
+    }
+  ]
+}

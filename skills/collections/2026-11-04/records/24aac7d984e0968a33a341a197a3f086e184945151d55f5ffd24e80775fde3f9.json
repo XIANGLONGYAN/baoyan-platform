@@ -1,0 +1,100 @@
+{
+  "id": "binggandata/bggg-skills@1034ee5805f3fd5b010a4f57affa4aa796ab75d5:bggg-tiktok-search/SKILL.md",
+  "repository": "binggandata/bggg-skills",
+  "source_url": "https://github.com/binggandata/bggg-skills/blob/1034ee5805f3fd5b010a4f57affa4aa796ab75d5/bggg-tiktok-search/SKILL.md",
+  "source_path": "bggg-tiktok-search/SKILL.md",
+  "source_commit": "1034ee5805f3fd5b010a4f57affa4aa796ab75d5",
+  "retrieved_at": "2026-11-04T20:21:02.529063+00:00",
+  "source_git_blob_sha": "90b1b3981c0d20a1fedf2beeaac86fc609ac82c6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 614,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:幻灯片:page2",
+    "skillsmp:pagination-followup:推免:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "bggg-tiktok-search",
+  "description": "使用本地真实 Chrome 登录态做 TikTok 调研，支持 WebBridge、Chrome/CDP、Apple Events 或人工辅助路径。 当用户要求在 TikTok 上搜索关键词、搜索博主、采样视频、打开博主主页、 采集最近作品、提取视频链接/标题/作者/互动指标、截图留证、 输出 CSV/Markdown/JSON 调研包，或做 TikTok 博主/内容/选题/带货方向研究时， 使用此 skill。它不依赖第三方 TikTok API，核心原则是只做可见页面读取、滚动、截图和结构化整理。",
+  "sha256": "33c15b01e533c4714fb84cc163bbc8932be8bf04d88f0b17f3b9863886ddca21",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/binggandata/bggg-skills/1034ee5805f3/bggg-tiktok-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "bggg-tiktok-search/README.md",
+      "sha256": "f9a4f9b929b2c331bdcce63eca1646b1433b3195a1123b37f1a902edd1201d17",
+      "source_git_blob_sha": "b8f1b6d527e42be248f06bf3c4b37ad686eeb9bf",
+      "source_git_mode": "100644",
+      "bytes": 1726
+    },
+    {
+      "source_path": "bggg-tiktok-search/README_EN.md",
+      "sha256": "d888c0592da552dd3e81504fa22b845745d89a25c6dc98fc39e99f5cfcbacee9",
+      "source_git_blob_sha": "1b670075ac7ec3918ac58683246e7c391a786a51",
+      "source_git_mode": "100644",
+      "bytes": 1341
+    },
+    {
+      "source_path": "bggg-tiktok-search/evals/evals.json",
+      "sha256": "0880ce74a885076e77b59219b7175d460fd2c7d806ef5aa4742939a048b63e64",
+      "source_git_blob_sha": "10625631304b73cdfaa4a51f81f89fd88741a7d0",
+      "source_git_mode": "100644",
+      "bytes": 2577
+    },
+    {
+      "source_path": "bggg-tiktok-search/projects/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "bggg-tiktok-search/references/codex-browser-workflows.md",
+      "sha256": "da93f2463b311f131574345dfc81968989e3ab5f6d803fa53a5e6bf856aa850b",
+      "source_git_blob_sha": "5da7533bcd95e6739ec7cf44a6e3ff6f77e0f3d2",
+      "source_git_mode": "100644",
+      "bytes": 4344
+    },
+    {
+      "source_path": "bggg-tiktok-search/references/implementation-notes.md",
+      "sha256": "aa3550b25d3e27e629a92bbbd20abaf5fd4c5fa26d4b535ea1ae14deabe363ac",
+      "source_git_blob_sha": "f7ec186487e190a7160d9ad867040d86901bb78a",
+      "source_git_mode": "100644",
+      "bytes": 4242
+    },
+    {
+      "source_path": "bggg-tiktok-search/scripts/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "source_git_blob_sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "source_git_mode": "100644",
+      "bytes": 1
+    },
+    {
+      "source_path": "bggg-tiktok-search/scripts/tk_real_chrome.py",
+      "sha256": "cd77d18377645f7a47bb5c6a44db4f4c135c65fa11e37d3d9624e6d7d8d4c09b",
+      "source_git_blob_sha": "80f308222118c74b3d5c477cb074dbf8231bf184",
+      "source_git_mode": "100644",
+      "bytes": 19436
+    },
+    {
+      "source_path": "bggg-tiktok-search/scripts/tk_research.py",
+      "sha256": "7d7dd554187d1134f807e86da89757515dea2051769d546b8bbb1df33ef1a66f",
+      "source_git_blob_sha": "4277a645658b5b3e3a4fb1ca9ced13c8ee8216e6",
+      "source_git_mode": "100755",
+      "bytes": 26526
+    }
+  ]
+}

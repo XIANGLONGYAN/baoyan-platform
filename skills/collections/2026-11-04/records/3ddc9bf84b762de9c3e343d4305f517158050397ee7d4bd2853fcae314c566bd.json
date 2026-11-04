@@ -4,7 +4,7 @@
   "source_url": "https://github.com/tools-only/X-Skills/blob/efb931b2e3f5d32b229105a9364b072ac5f51d85/research/255-instructions_1b858180/skill.md",
   "source_path": "research/255-instructions_1b858180/skill.md",
   "source_commit": "efb931b2e3f5d32b229105a9364b072ac5f51d85",
-  "retrieved_at": "2026-11-04T18:50:14.245393+00:00",
+  "retrieved_at": "2026-11-04T21:58:45.370345+00:00",
   "source_git_blob_sha": "a30b23208aed5dbc56544f5c99a8b0112fe3dc8e",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
@@ -40,14 +40,21 @@
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page5",
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page6",
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page8",
-    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page8"
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page8",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:50:14.245393+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "scientific-critical-thinking",
-  "description": "Evaluate scientific claims and evidence quality. Use for assessing experimental design validity, identifying biases and confounders",
+  "description": "Evaluate scientific claims and evidence quality. Use for assessing experimental design validity, identifying biases and confounders, applying evidence grading frameworks (GRADE, Cochrane Risk of Bias), or teaching critical analysis. Best for understanding evidence quality, identifying flaws. For formal peer review writing use peer-review.",
   "sha256": "1b858180d8067460ab2cef9421270b7e5a08070dd303a1093bf5b4d1b241116b",
   "candidate_categories": [
     "application_writing",
@@ -56,10 +63,20 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/tools-only/X-Skills/efb931b2e3f5/research/255-instructions_1b858180/skill.md",
+  "resource_files": [
+    {
+      "source_path": "research/255-instructions_1b858180/README.md",
+      "sha256": "8a5b504877bbbe46757eb72862158d80d4a9b8bb3d0aeff716871712a5593a55",
+      "source_git_blob_sha": "02668dcae3ba1645b1b96eae365a8b22149dbcd4",
+      "source_git_mode": "100644",
+      "bytes": 1204
+    }
+  ]
 }

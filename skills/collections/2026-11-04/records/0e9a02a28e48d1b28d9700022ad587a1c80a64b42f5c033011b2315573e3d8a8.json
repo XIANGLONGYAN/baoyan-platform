@@ -1,0 +1,122 @@
+{
+  "id": "khoih-prog/skills@8ed31b437d83431543da83b5bb6643f31f347a55:skills/a-i-r/mineru-pdf-extractor/SKILL.md",
+  "repository": "khoih-prog/skills",
+  "source_url": "https://github.com/khoih-prog/skills/blob/8ed31b437d83431543da83b5bb6643f31f347a55/skills/a-i-r/mineru-pdf-extractor/SKILL.md",
+  "source_path": "skills/a-i-r/mineru-pdf-extractor/SKILL.md",
+  "source_commit": "8ed31b437d83431543da83b5bb6643f31f347a55",
+  "retrieved_at": "2026-11-04T20:30:05.222427+00:00",
+  "source_git_blob_sha": "d8ecc69685dac4cc94a51ee53ced0f9afeab91d5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mineru-pdf-extractor",
+  "description": "Extract PDF content to Markdown using MinerU API. Supports formulas, tables, OCR. Provides both local file and online URL parsing methods.",
+  "sha256": "c36c1e7d6ab5a64b89ec31fa94c41d7ab968fac29120d04cb54649f099b246e6",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/khoih-prog/skills/8ed31b437d83/skills/a-i-r/mineru-pdf-extractor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/a-i-r/mineru-pdf-extractor/SKILL_zh.md",
+      "sha256": "70507be071e917e1e1200cbf8c3c34c1af3e61634f0d128e29b004718bcce372",
+      "source_git_blob_sha": "03cc2f4405db41c3ae96d2035bd379756685d3db",
+      "source_git_mode": "100644",
+      "bytes": 9946
+    },
+    {
+      "source_path": "skills/a-i-r/mineru-pdf-extractor/_meta.json",
+      "sha256": "0ec83702b134ddc542d6401449109513e4d6f150231f3b68fd5f1078ecf9f2d4",
+      "source_git_blob_sha": "0f6d86b1f59735dfef91f1d2852f8b89755fa73c",
+      "source_git_mode": "100644",
+      "bytes": 469
+    },
+    {
+      "source_path": "skills/a-i-r/mineru-pdf-extractor/docs/Local_File_Parsing_Guide.md",
+      "sha256": "19a54e806bdb12d66dbfc5d403642471a0ab8ad5131aa0a04538a6430549d9e7",
+      "source_git_blob_sha": "bfc692da488a3e8c20e416de700480b105063c6e",
+      "source_git_mode": "100644",
+      "bytes": 18097
+    },
+    {
+      "source_path": "skills/a-i-r/mineru-pdf-extractor/docs/MinerU_在线文档解析完整流程.md",
+      "sha256": "4abfc955be4125026036ad57b87d03980deb4fd0938e77a97b3dbe56a4e069da",
+      "source_git_blob_sha": "cf11002fe4b268aa8f5b4770954599dd19d39afc",
+      "source_git_mode": "100644",
+      "bytes": 16402
+    },
+    {
+      "source_path": "skills/a-i-r/mineru-pdf-extractor/docs/MinerU_本地文档解析完整流程.md",
+      "sha256": "eded8038dc1cd298a524b12f6e770e13ba52247de7f2ac0182e5944bda8f681a",
+      "source_git_blob_sha": "0350ff115ff6aa970c844c9f675a7e661451a062",
+      "source_git_mode": "100644",
+      "bytes": 17172
+    },
+    {
+      "source_path": "skills/a-i-r/mineru-pdf-extractor/docs/Online_URL_Parsing_Guide.md",
+      "sha256": "299ccdb5c975f09bede506bc269493930274695c95d9353766955c1978cd02a4",
+      "source_git_blob_sha": "6911c641dae1a41e627f94dbe54226c6398eb983",
+      "source_git_mode": "100644",
+      "bytes": 17291
+    },
+    {
+      "source_path": "skills/a-i-r/mineru-pdf-extractor/scripts/local_file_step1_apply_upload_url.sh",
+      "sha256": "80ad98bd0b16000f1d8e30d626778ed7bbe14004c9fbe02a6246fba90ed36545",
+      "source_git_blob_sha": "2fe2d1c709a265b5697e1b11db283e61e176014e",
+      "source_git_mode": "100644",
+      "bytes": 4095
+    },
+    {
+      "source_path": "skills/a-i-r/mineru-pdf-extractor/scripts/local_file_step2_upload_file.sh",
+      "sha256": "f3a332fbf720adf445cebc2e2ecc81f0d235393442d8695e4814e4f49866e8a6",
+      "source_git_blob_sha": "4f0a58f50af3dbc3d27a14fb66d6a44e5e5639aa",
+      "source_git_mode": "100644",
+      "bytes": 1018
+    },
+    {
+      "source_path": "skills/a-i-r/mineru-pdf-extractor/scripts/local_file_step3_poll_result.sh",
+      "sha256": "e56dedbb92d908590b04d6e6fb9371d272291468da55f561de95bc7752fba66c",
+      "source_git_blob_sha": "b376ecb19e8ef6f70f503eb1d74cc1f49d5c090d",
+      "source_git_mode": "100644",
+      "bytes": 3146
+    },
+    {
+      "source_path": "skills/a-i-r/mineru-pdf-extractor/scripts/local_file_step4_download.sh",
+      "sha256": "11e5ea3ea83f10898a7859bf45913a281913d0e8e491d3c25b8daa467eea478f",
+      "source_git_blob_sha": "1cac30692dd206257a61eebb26fc7948ea8da6e5",
+      "source_git_mode": "100644",
+      "bytes": 2963
+    },
+    {
+      "source_path": "skills/a-i-r/mineru-pdf-extractor/scripts/online_file_step1_submit_task.sh",
+      "sha256": "10122679b8adfb0bb3a5737d95fc5a7d9ab1170a5df746eb995af03d2291d9cd",
+      "source_git_blob_sha": "37b4596a157391fdaee502093be74954cab28be9",
+      "source_git_mode": "100644",
+      "bytes": 3737
+    },
+    {
+      "source_path": "skills/a-i-r/mineru-pdf-extractor/scripts/online_file_step2_poll_result.sh",
+      "sha256": "ed41519b98ceeaebe6ded176ddc1ce01e10d444561474317a6b0def4cad0b06b",
+      "source_git_blob_sha": "b4aefda5d95363ddd466741eb4d9084aab1e3caf",
+      "source_git_mode": "100644",
+      "bytes": 5342
+    }
+  ]
+}

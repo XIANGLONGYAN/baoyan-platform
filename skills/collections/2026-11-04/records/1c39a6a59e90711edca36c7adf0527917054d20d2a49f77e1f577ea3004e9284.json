@@ -1,0 +1,143 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/credit-risk-manager/credit-risk-cot/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/credit-risk-manager/credit-risk-cot/SKILL.md",
+  "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T20:38:03.747106+00:00",
+  "source_git_blob_sha": "e9bdb2c7df750646d1c9ca3436fe7307f86b3bed",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2",
+    "skillsmp:pagination-followup:模拟面试:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "credit-risk-cot",
+  "description": "对公授信客户信贷风险逆向思维链(CoT)生成技能。给定原始信贷数据和目标风险点,深度模拟资深风险经理的研判逻辑,构建逻辑严密、证据确凿的推理链,解释为何从该数据能推导出该风险结论。触发词包括:\"风险推理链生成\"、\"思维链分析\"、\"CoT生成\"、\"帮我分析一下这个风险点\"、\"生成思维链\"、\"这个结论的数据支撑是什么\"、\"风险点数据支撑分析\"。不适用于:无原始数据的纯猜测分析、个人信贷风险评估、非风险类的正向财务分析、贷后风险监测(请使用loan-risk-monitor)。",
+  "sha256": "bad8343fbc992f641e95b9503c1ad7a7e757a45b342d47284ea6ea8d7bbb2bbf",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/credit-risk-manager/credit-risk-cot/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/PROVENANCE.md",
+      "sha256": "7e792462fc48d0330507de0b63ab4a701b8baebc8366fa2d4cd8fd371938bb57",
+      "source_git_blob_sha": "57478ebe23751c2d8363c2ab4dd55b4ab4e8ac2c",
+      "source_git_mode": "100644",
+      "bytes": 10517
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/assets/cot-report-template.md",
+      "sha256": "1d88c62160b12e7816096b06a81dcaa9e71210d53fabc978db780f74aeb21cfe",
+      "source_git_blob_sha": "aea183380c3aff74f6c6a6e41f47dedb10b8e6af",
+      "source_git_mode": "100644",
+      "bytes": 1386
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/assets/disclaimer-template.md",
+      "sha256": "18eb9ae9f0288a285da5a2e9d3c11a64718370b7898d158bbd1fd173de1d08bf",
+      "source_git_blob_sha": "557be4aad142f24143f8d8ff97c8a9b8e5c8d833",
+      "source_git_mode": "100644",
+      "bytes": 856
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/audit/credit-risk-cot_2026-05-06_refactor_audit.json",
+      "sha256": "44bccc3e67750f72e7bad1229630e19a0fb485df93af67881c7acf00a03a82bd",
+      "source_git_blob_sha": "0924b46692a263de74ede1809f84567ee6ccb9c7",
+      "source_git_mode": "100644",
+      "bytes": 3118
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/provenance/01-framework-design/README.md",
+      "sha256": "50c6596345541b46f1427f04e409e2e6dd896e17f4ae1ba247612d76ebabb2be",
+      "source_git_blob_sha": "789222fded11f7d269df7bd7f24d19818d616abb",
+      "source_git_mode": "100644",
+      "bytes": 1736
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/provenance/02-methodology-research/README.md",
+      "sha256": "edbb6ff763cbdee750ed7dfa8a1bcdcaf3b8dfeef81b85602ace7b9c3e18e634",
+      "source_git_blob_sha": "63498b2e66dd03eb3cab4ec287d5b2ceb82cd238",
+      "source_git_mode": "100644",
+      "bytes": 1468
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/provenance/03-testing-validation/README.md",
+      "sha256": "c4d947f661f736950d076ce7ac9343ef1f096aa83641606bc1b470f5980422da",
+      "source_git_blob_sha": "909eb25b40016a961d176b81ac066380689fd712",
+      "source_git_mode": "100644",
+      "bytes": 1313
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/provenance/04-skill-synthesis/README.md",
+      "sha256": "61e74ddbb9c4bdea540165ee135a2041fec8ed7860ff8ca083e3d278f241968c",
+      "source_git_blob_sha": "7dddf96346d8515dd859ffad90a458dac75fdbd8",
+      "source_git_mode": "100644",
+      "bytes": 1260
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/references/cot-signal-library.md",
+      "sha256": "fa867405ded71a877ad7cc42bab432410c753b90b2904736f96275fca81c02bc",
+      "source_git_blob_sha": "402a42dc04f77e1ca5fe215cef3ec0c331308763",
+      "source_git_mode": "100644",
+      "bytes": 2288
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/references/financial-stress-test-params.md",
+      "sha256": "8c7900a34808c7916469b7d1d80026a6ecffafd648eb0cc7aa8c3da0a3adfcd9",
+      "source_git_blob_sha": "31cf36217eb6aa09c4c0225533737cc82bfd345a",
+      "source_git_mode": "100644",
+      "bytes": 1907
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/references/industry-benchmarks.md",
+      "sha256": "ebc97bb52a30109ef2d0c9032532d9e79ed41678c72e5eabb27b9651e85bd254",
+      "source_git_blob_sha": "d79482a4964218ae140d876b549582027537d447",
+      "source_git_mode": "100644",
+      "bytes": 1960
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/references/policy-regulatory-framework.md",
+      "sha256": "735fc7739fb6ce4f18dc3bb7b58ad4fa1c6d3dae41861c457bc08be561d55297",
+      "source_git_blob_sha": "86361928d80bbd5d61b5674f18228468103d232c",
+      "source_git_mode": "100644",
+      "bytes": 1638
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/scripts/requirements.txt",
+      "sha256": "0acb2d3c24ab83242a5dc8e80a36341084379062ed1c943c810447110d2afccb",
+      "source_git_blob_sha": "286de2623156b6e822e5a2ce81b22081e597aad8",
+      "source_git_mode": "100644",
+      "bytes": 138
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/scripts/validate_financial_data.py",
+      "sha256": "37530b515348e685b76a46b7501ea26a27858a2a161a650c1e55662a180c7c34",
+      "source_git_blob_sha": "e3fed1e7dd283a46064dc7fe6c659c19b2caa347",
+      "source_git_mode": "100644",
+      "bytes": 3314
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-cot/tests/test_cases.yaml",
+      "sha256": "cf65943c0b64a7763609fcaea722324dc52a89345bd3d0d25cd7d9a79593045a",
+      "source_git_blob_sha": "4e71d54eb144963d658476435d00ad1664d995c9",
+      "source_git_mode": "100644",
+      "bytes": 4380
+    }
+  ]
+}

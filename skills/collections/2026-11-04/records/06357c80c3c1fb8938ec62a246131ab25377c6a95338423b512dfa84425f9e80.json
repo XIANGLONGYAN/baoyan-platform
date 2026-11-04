@@ -4,22 +4,29 @@
   "source_url": "https://github.com/jwynia/agent-skills/blob/e02ec7e226a6e4f8419fd3b88a1d8e472d421b32/skills/general/document-processing/presentation/revealjs-presenter/SKILL.md",
   "source_path": "skills/general/document-processing/presentation/revealjs-presenter/SKILL.md",
   "source_commit": "e02ec7e226a6e4f8419fd3b88a1d8e472d421b32",
-  "retrieved_at": "2026-11-04T16:19:12.690204+00:00",
+  "retrieved_at": "2026-11-04T22:00:27.547356+00:00",
   "source_git_blob_sha": "cc05c65d671309092e8874366271a5af1d05886b",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 180,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
     "skills.sh:initial:information:web research",
     "skills.sh:initial:language:translation"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:19:12.690204+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "revealjs-presenter",
-  "description": "Generate RevealJS HTML presentations with reliable layout, professional typography, and effective visual communication. Use when creating",
+  "description": "Generate RevealJS HTML presentations with reliable layout, professional typography, and effective visual communication. Use when creating slide decks, pitch presentations, technical talks, or any reveal.js output.",
   "sha256": "77544f12fb5af9b56e3741c7215609d77e180d72ecf9f7063aa53b09840f8937",
   "candidate_categories": [
     "documents"
@@ -30,9 +37,31 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/jwynia/agent-skills/e02ec7e226a6/skills/general/document-processing/presentation/revealjs-presenter/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/general/document-processing/presentation/revealjs-presenter/themes/bold.md",
+      "sha256": "c2f1c29ff48524f1ab44de464c2a414d0bfa74ea363c6229db585694e25c7dc7",
+      "source_git_blob_sha": "19a3c274d6728286d569d25b1e00dc1816304244",
+      "source_git_mode": "100644",
+      "bytes": 8071
+    },
+    {
+      "source_path": "skills/general/document-processing/presentation/revealjs-presenter/themes/corporate.md",
+      "sha256": "4955bc409d01e7c9ee3ac0ef2f7a29fdce61d9c754247001360e0486022332dd",
+      "source_git_blob_sha": "838156d9e268d4e108006ea54bdaeafa35c70f36",
+      "source_git_mode": "100644",
+      "bytes": 8285
+    },
+    {
+      "source_path": "skills/general/document-processing/presentation/revealjs-presenter/themes/delft.md",
+      "sha256": "fdcd327bcc15b745308ec69d0ab0d2b25bfe6f6921984be365507af1517464bc",
+      "source_git_blob_sha": "554a16d6b947eb46ef8db9d2be88883946d9687c",
+      "source_git_mode": "100644",
+      "bytes": 11472
+    }
+  ]
 }

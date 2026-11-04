@@ -1,0 +1,193 @@
+{
+  "id": "ZJU-REAL/HugAgentOS@00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c:src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/SKILL.md",
+  "repository": "ZJU-REAL/HugAgentOS",
+  "source_url": "https://github.com/ZJU-REAL/HugAgentOS/blob/00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c/src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/SKILL.md",
+  "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/SKILL.md",
+  "source_commit": "00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c",
+  "retrieved_at": "2026-11-04T20:09:27.988629+00:00",
+  "source_git_blob_sha": "e98f07c5c2418934c2d2c75fe4d46d22892ffe17",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 628,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:幻灯片:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lark-drive",
+  "description": "飞书云空间：管理云空间中的文件和文件夹。上传和下载文件、创建文件夹、复制/移动/删除文件、查看文件元数据、管理文档评论、管理文档权限、订阅用户评论变更事件、修改文件标题（docx、sheet、bitable、file、folder、wiki）；也负责把本地 Word/Markdown/Excel/CSV 以及 Base 快照（.base）导入为飞书在线云文档（docx、sheet、bitable）。当用户需要上传或下载文件、整理云空间目录、查看文件详情、管理评论、管理文档权限、修改文件标题、订阅用户评论变更事件，或要把本地文件导入成新版文档、电子表格、多维表格/Base 时使用。",
+  "sha256": "b897acba7b99140ef9b0ac30b5dcf657272b4849494c4c09b8b944ac7d958980",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-shared/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/HugAgentOS/00cac9a9e87b/src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-add-comment.md",
+      "sha256": "fe525e148476829acabbe7d4eb38ee9d7ac9606c74aafaf68d3eec4990d4790f",
+      "source_git_blob_sha": "41ac99975630570da72b07c5f87b779ad530f228",
+      "source_git_mode": "100644",
+      "bytes": 9717
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-apply-permission.md",
+      "sha256": "d267016d3cac5f73d5be1fdfab8e28c495c6eea3389eff641398acd666d814e7",
+      "source_git_blob_sha": "700366a1629722dd441bcb991cc3a1008070138b",
+      "source_git_mode": "100644",
+      "bytes": 3605
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-create-folder.md",
+      "sha256": "2dcc2d29b4c9119395b9ca1b13aa6d04c4cbe2478985db15455430c511eb4c8f",
+      "source_git_blob_sha": "cb67d34cf3bd5f30f0e7faa465a282c461cfa513",
+      "source_git_mode": "100644",
+      "bytes": 3618
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-create-shortcut.md",
+      "sha256": "aca426b7dfbfb44c2fe17d1801bb2525ef770e7bc763fb2e0e6dbe3f13bb829d",
+      "source_git_blob_sha": "f2a892b64770ead3f6b6c8d44e1ada2449a5292f",
+      "source_git_mode": "100644",
+      "bytes": 4332
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-delete.md",
+      "sha256": "efd530e3d60eeca98fa1314a01be4d7f6905ff9693f26b9c79bce7ae53b05106",
+      "source_git_blob_sha": "0048364cdce3d383b0b58313715d920c111c9ac8",
+      "source_git_mode": "100644",
+      "bytes": 2655
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-download.md",
+      "sha256": "0ee64549dff3dc86eacd0f940784e2fa8b04cd91ad77be32a44f45920a572ded",
+      "source_git_blob_sha": "a7ce629ec60a97d5a94a108b7e48904a1be4a912",
+      "source_git_mode": "100644",
+      "bytes": 755
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-export-download.md",
+      "sha256": "e02cb3e43a485371bc491f9ce214e4b620d45560bacff0999d223c2f911166e1",
+      "source_git_blob_sha": "42c4fdc80c8276caf574c6d8aebc9c256702cdd1",
+      "source_git_mode": "100644",
+      "bytes": 1515
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-export.md",
+      "sha256": "7a7fb4091dec735e640c9d477d2bc38d45d175cf7b6c16cb739c4445ebe913b2",
+      "source_git_blob_sha": "9d62c77abe9a96a691a31ed15b868963b9cd3a40",
+      "source_git_mode": "100644",
+      "bytes": 3607
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-import.md",
+      "sha256": "afe8098b86c3311cc460b0fa7866727eb5de5e9d96eb0e72ffefdf11bfdbeae1",
+      "source_git_blob_sha": "1e88f7041932d16e6b94905b604383c3e5be38dc",
+      "source_git_mode": "100644",
+      "bytes": 9318
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-inspect.md",
+      "sha256": "43e6bd8dc6db61af07758a107ce6af681dba97dd99a9263691765058b4109aac",
+      "source_git_blob_sha": "1edbc6d85fdc6e4f40d85468bd0d2a1fb8b599e7",
+      "source_git_mode": "100644",
+      "bytes": 1850
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-move.md",
+      "sha256": "c4da1157d8994dc1ec4d94173f6f1e613fd04ec39eee0b5e9fd0af48f6db4c81",
+      "source_git_blob_sha": "1a11bc799067afa33a0410fc985211bc1d410698",
+      "source_git_mode": "100644",
+      "bytes": 4647
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-pull.md",
+      "sha256": "722d735ca1676da24ca871b67f43f118aff8087814ccbb0e7331d026dbdfc908",
+      "source_git_blob_sha": "44ac67a155c711bf5372f30c522eb5e3f20f3634",
+      "source_git_mode": "100644",
+      "bytes": 9654
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-push.md",
+      "sha256": "48075fcf824cb1d031a295de0ce23ca65854316e2827f0327575c16d6ef907f1",
+      "source_git_blob_sha": "9c3b2c8047323b92ad0450967651888a85f1224a",
+      "source_git_mode": "100644",
+      "bytes": 14348
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-reactions.md",
+      "sha256": "7c6761ac97e2e65f1ddb9a368a916a2a2b17b2d7c8b3146f1cad531b394c720d",
+      "source_git_blob_sha": "1ddc68235a40344eb7fc0fa53c2bdbdb1211ae29",
+      "source_git_mode": "100644",
+      "bytes": 6271
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-search.md",
+      "sha256": "3c1650922298f38c417dc9387f0121c34cf0138e672496a35df308d0758494e4",
+      "source_git_blob_sha": "94338f42e73360dae24472253ffddbf1d8490841",
+      "source_git_mode": "100644",
+      "bytes": 15810
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-status.md",
+      "sha256": "10769fc4e3ca8f4f9dedee6f23c225996e401bd23b7bea2f33971afefc116139",
+      "source_git_blob_sha": "ef54ac03bf8b0784d8516ba7486f489c64c3b6d3",
+      "source_git_mode": "100644",
+      "bytes": 7464
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-task-result.md",
+      "sha256": "0feba3abac5e5ec64ed1336792159b00befee57af69a4c40fdb2b62c779535e4",
+      "source_git_blob_sha": "018e0938689056db19df5a6c383c5046af39e4d0",
+      "source_git_mode": "100644",
+      "bytes": 10924
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-upload.md",
+      "sha256": "20cbd4ce992d67b1fe83526165461abeed73c41f490dcb9a94fa4fe5941140ee",
+      "source_git_blob_sha": "f504596d6a7190f8a32a6ed255a65057809d3575",
+      "source_git_mode": "100644",
+      "bytes": 5067
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-version-delete.md",
+      "sha256": "0e47f7d95496c97c8143f74bcdd829b41a5d5a6ad10c3998c995cdf774497704",
+      "source_git_blob_sha": "58bf6eced135f8a0370766efbfc1da0927c9e04f",
+      "source_git_mode": "100644",
+      "bytes": 1022
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-version-get.md",
+      "sha256": "7bfe1629ff5f6838dbc251619d9bd7226f3c89e11a97a2c2204357c7354a057f",
+      "source_git_blob_sha": "ec72e32fc74d67a9be37d560b977582ee9500402",
+      "source_git_mode": "100644",
+      "bytes": 2042
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-version-history.md",
+      "sha256": "aa1110d97a19ccd6dfdc78e1a5ac9cb74bbc6d74379a8a22d78bb5de99575294",
+      "source_git_blob_sha": "e1a22977654641ccc056c343bbc8622c75b55195",
+      "source_git_mode": "100644",
+      "bytes": 1890
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-drive/references/lark-drive-version-revert.md",
+      "sha256": "c909d6a84cb0e6c783b0685e8c1c4bfe9f79db8a59bac056e60c46b033aacf3e",
+      "source_git_blob_sha": "31a9e3078c3e5db4978017ec3b9cbaa0ed330f3e",
+      "source_git_mode": "100644",
+      "bytes": 957
+    }
+  ]
+}

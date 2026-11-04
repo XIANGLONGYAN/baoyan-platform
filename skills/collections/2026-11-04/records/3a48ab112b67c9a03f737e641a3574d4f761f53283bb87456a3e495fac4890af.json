@@ -1,0 +1,434 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/openclaw-security-monitor/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/openclaw-security-monitor/SKILL.md",
+  "source_path": "data/openclaw-security-monitor/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:40:43.904629+00:00",
+  "source_git_blob_sha": "a767581edb7f67d849c26490ebb027eca4e74572",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "openclaw-security-monitor",
+  "description": "Proactive security monitoring, threat scanning, and auto-remediation for OpenClaw deployments",
+  "sha256": "aded8214c6fccf90b26c57d540a5f91d94305c86a826f938b85c58e6d50c9207",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/openclaw-security-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/openclaw-security-monitor/README.md",
+      "sha256": "f435b04ffd10a16a58765c0d7426a7a49167bfa10df00571bd072c1de8b2d3e8",
+      "source_git_blob_sha": "54978e5802a3f79681b572a298a5bc5ed18baacb",
+      "source_git_mode": "100755",
+      "bytes": 58298
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/dashboard/index.html",
+      "sha256": "4c72893d30264c8a9d39c8570db3b395ea95d35433a51245b2989dc0dd41e3bc",
+      "source_git_blob_sha": "8e768db2745453ccafba5303eb401c5f9260b277",
+      "source_git_mode": "100755",
+      "bytes": 29348
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/dashboard/server.js",
+      "sha256": "5154084b2b63c838fb4309235c3cd045afd24efed3add5083e54dd206c1a280d",
+      "source_git_blob_sha": "fff663bed4ca29a0ee117808e95f497b3ce1272b",
+      "source_git_mode": "100755",
+      "bytes": 15236
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/docs/threat-model.md",
+      "sha256": "5c44b2384b847ff2f773011052eafd0867b7788b03005de1d7ba0d5e8d863a38",
+      "source_git_blob_sha": "51292cde7f6ec2f490ef154699f609c1cb1c8d86",
+      "source_git_mode": "100755",
+      "bytes": 16572
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/ioc/c2-ips.txt",
+      "sha256": "9d9d8164ad50bd66f1f8b754704a17b0204acd334ea306875804b0259e260362",
+      "source_git_blob_sha": "07b331fb1085ff098ca354cb72d5d3e36b173af7",
+      "source_git_mode": "100755",
+      "bytes": 1096
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/ioc/file-hashes.txt",
+      "sha256": "47d8db050df959d036ab01a0f3a13770cb35bc1051de181081b90050a9445a81",
+      "source_git_blob_sha": "a26fe94bf5741de2a2ab6531a71c8af4c9d65065",
+      "source_git_mode": "100755",
+      "bytes": 702
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/ioc/malicious-domains.txt",
+      "sha256": "0dc2afa9de9293abfad4fca02ebd01d6e6b32399da2cd2f09015f14bfa4287a8",
+      "source_git_blob_sha": "22357634ffd7728ad8b79d4dceb75d0602b3e1cc",
+      "source_git_mode": "100755",
+      "bytes": 1927
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/ioc/malicious-publishers.txt",
+      "sha256": "5f1e78fa4f68f254e2f894f61b7501c1344a49158239354f0f4874dcf752c778",
+      "source_git_blob_sha": "e9e477a448900ae31adcb682c698dccb238c20b7",
+      "source_git_mode": "100755",
+      "bytes": 1789
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/ioc/malicious-skill-patterns.txt",
+      "sha256": "09bcf01bb21a419f581369cef68b0fe953d4524482e481c585b005067292063b",
+      "source_git_blob_sha": "4122c61fd56418e9a154d52811421fedc605c6d8",
+      "source_git_mode": "100755",
+      "bytes": 3041
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/daily-scan-cron.sh",
+      "sha256": "0db83f255deb39879bc5c6e44d12c2263e34eeb5b43cc0bed0712d2d3d397d12",
+      "source_git_blob_sha": "988e59ac6645fe2464727a674dd99870d4edf880",
+      "source_git_mode": "100755",
+      "bytes": 3289
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/dashboard.sh",
+      "sha256": "053e9d3db948d905c58e09d40b8cb7a864316f9abd77e6912aaf6694765b382e",
+      "source_git_blob_sha": "a4981876b29a91e5220835427fc72fc6afaed452",
+      "source_git_mode": "100755",
+      "bytes": 6064
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/network-check.sh",
+      "sha256": "4f810f01418cb4d54a9ec811a2f23b8b0123338305c3d01623f1024967fb6977",
+      "source_git_blob_sha": "f8cb2400cf6a768d5a3322e3a33f9666d11b2c29",
+      "source_git_mode": "100755",
+      "bytes": 3249
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate.sh",
+      "sha256": "afe11b135df697033c9941ba0d6976052976bd762b0881ebd8446cbe952f30c4",
+      "source_git_blob_sha": "c9fa16f5ccc5acb8a20b587a952a7fbb31c31c80",
+      "source_git_mode": "100755",
+      "bytes": 8544
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/_common.sh",
+      "sha256": "d2df54bc8ba88bea2c355a4c7c50e7068f4c1b08cd55cd06002a15fef096f606",
+      "source_git_blob_sha": "af77ed26237a8657ad5911da06bde6718e3a6f0a",
+      "source_git_mode": "100755",
+      "bytes": 2773
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-01-c2-ips.sh",
+      "sha256": "32b4cfe51b3ccb318560d9503e31ebfc09806789e829a937dc7284ca2da97a82",
+      "source_git_blob_sha": "7022285631e353ba115d6eff9081e8a12d2266ef",
+      "source_git_mode": "100755",
+      "bytes": 1710
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-02-amos-stealer.sh",
+      "sha256": "0f7974a5b949728651e343ae29a6cea68b8e2ecb6fae708fca9af7b3d602807b",
+      "source_git_blob_sha": "0dec842a561101122430f310bc98c8315516a42f",
+      "source_git_mode": "100755",
+      "bytes": 2609
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-03-reverse-shells.sh",
+      "sha256": "c92f03da311d6e6ae859a39dd02eaf5714145bdb39e5800561e8143f63f564d4",
+      "source_git_blob_sha": "44c2d7d7c92453eef13fe66f8c7e6147e84bc8db",
+      "source_git_mode": "100755",
+      "bytes": 2798
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-04-exfil-endpoints.sh",
+      "sha256": "4f18dd1f735e796e2dda4fb0f8ede7344319ae313b5e12ca4c5dfaf25ece335d",
+      "source_git_blob_sha": "d92ec1c48c48de92638075d36a05465a92d9c561",
+      "source_git_mode": "100755",
+      "bytes": 3653
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-05-crypto-wallet.sh",
+      "sha256": "2b5cbff14bb0b297169ec617aca7f2c23018a4ed39441aca678ad8f9c676be76",
+      "source_git_blob_sha": "9d9d0e0d853d4f300f0373c4d2bd7962d1b20a28",
+      "source_git_mode": "100755",
+      "bytes": 3194
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-06-curl-pipe.sh",
+      "sha256": "5e44da847bca00b2d70327c820886feb6c646f445006f808bf95f85ce8e8db55",
+      "source_git_blob_sha": "5aeda3611a5c7f56d2664e0c463ab9347fb63227",
+      "source_git_mode": "100755",
+      "bytes": 3995
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-07-file-perms.sh",
+      "sha256": "5d69bdd0275a5da7c7605b6a5d1d29c4c1c5ea02251fcd007375118ea005f0fa",
+      "source_git_blob_sha": "e3531b51afe529f054cc3256647948d0b5e762ac",
+      "source_git_mode": "100755",
+      "bytes": 2846
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-08-skill-integrity.sh",
+      "sha256": "29d931ceb8dd0ff83c93f3f8a31db2eea202209223965607f74dc6276287d4dd",
+      "source_git_blob_sha": "4acbf66af71f9a091b0fc92aa25d8d66ec2ca5c0",
+      "source_git_mode": "100755",
+      "bytes": 5029
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-09-skillmd-inject.sh",
+      "sha256": "ff2ee62c92105e8a9d9af30e34571130140654cd80f1f870e7df341c8d9e985b",
+      "source_git_blob_sha": "2e266c3d7a10113cb1c1999ca121b4c7fde1b857",
+      "source_git_mode": "100755",
+      "bytes": 2050
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-10-memory-poison.sh",
+      "sha256": "24c21318b7173c434ae2d8bdbe845b306af158b9330edfbeb3ad46830e5fa452",
+      "source_git_blob_sha": "40ac13e5d6a103760e7b26f918dd502e1ff5cf87",
+      "source_git_mode": "100755",
+      "bytes": 2941
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-11-base64-obfusc.sh",
+      "sha256": "eb4f340a754b19a1401e2002044d8861facbae90c8d62bb9507d725d5d1ce9f4",
+      "source_git_blob_sha": "517b192481cb213ec12e472295dc0a2cbc0f1fb0",
+      "source_git_mode": "100755",
+      "bytes": 2705
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-12-binary-dl.sh",
+      "sha256": "8b39d955183d3e8f671770a680f8a7381c7807f1a5de2d322d01ba2d2b3a1a7a",
+      "source_git_blob_sha": "28208dadf700092ed1c8df7f4d6a974338c8dae8",
+      "source_git_mode": "100755",
+      "bytes": 2685
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-13-gateway-config.sh",
+      "sha256": "696f62ab882d9c1b4820c2804e9a47915fc143206b8a2e6f962bfa472fe6f419",
+      "source_git_blob_sha": "9fb4689799f7fee1bd30aa1e09d473a4e98da26d",
+      "source_git_mode": "100755",
+      "bytes": 3115
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-14-websocket-sec.sh",
+      "sha256": "51ab3d79a5c007f15ba16f76bb7a6fc056c71ae52b970c9d09253c5fadb2405e",
+      "source_git_blob_sha": "1a273ccd2fda5972c6b5a267a94c0874d4a9ee0b",
+      "source_git_mode": "100755",
+      "bytes": 2500
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-15-malicious-pub.sh",
+      "sha256": "d25f16fd2311442f3e8bc07649b9b33ad0f77a320d77cefba50340d7af915126",
+      "source_git_blob_sha": "24726a5fb5f978e64b7fad27a3d6e3975feb195d",
+      "source_git_mode": "100755",
+      "bytes": 3213
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-16-env-leakage.sh",
+      "sha256": "ea45e03f84da0f947451139d4fcee81b9334c82ab8964c848cffd3202b8ffcf1",
+      "source_git_blob_sha": "e5e9be1cfb6525dc53eac1b1cf6fa6ebabae996d",
+      "source_git_mode": "100755",
+      "bytes": 4545
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-17-dm-policy.sh",
+      "sha256": "731374119892448bd49ae297561fea3dc46a064546e95ba2be970ecc1c54fb0d",
+      "source_git_blob_sha": "46beeef8fe1d935188688f1209dace72290fbef3",
+      "source_git_mode": "100755",
+      "bytes": 1772
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-18-tool-policy.sh",
+      "sha256": "15f27a155c856faad9c2941554a235b005c07721441d04b7972168a403cfc75d",
+      "source_git_blob_sha": "c86d3d20521bb0a574e392d155046b3061fcc4f4",
+      "source_git_mode": "100755",
+      "bytes": 2340
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-19-sandbox-config.sh",
+      "sha256": "8abfe90c1310fab119b00cb53e78a90f2b0dc5ea52bbe618424571fc38029714",
+      "source_git_blob_sha": "79ea1b1de47e49f749de5e6134fd41ab2178b98a",
+      "source_git_mode": "100755",
+      "bytes": 1713
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-20-mdns-exposure.sh",
+      "sha256": "36ef75d037ce82d4ca525a6da94eb5ad31f10aa0ef0cf20e61e332060333642b",
+      "source_git_blob_sha": "0dfff7f3a0743752665fffceae01f285deee266d",
+      "source_git_mode": "100755",
+      "bytes": 1267
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-21-session-perms.sh",
+      "sha256": "f3d4fb3a6f6af08a0c5ddaa2d29089cd529c4f1b254a33102ca679e636e3c384",
+      "source_git_blob_sha": "8dc730c056d053f85fa47ffb5b529bd625c4e461",
+      "source_git_mode": "100755",
+      "bytes": 1640
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-22-persistence.sh",
+      "sha256": "6517e719f38d841c5da90d42202b9f3b579e4fcac005602543fbefd3e0f261fa",
+      "source_git_blob_sha": "3824fdb516ecddefe5c30741775ec5f0bb7de33b",
+      "source_git_mode": "100755",
+      "bytes": 2852
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-23-plugin-audit.sh",
+      "sha256": "74085d7e5f2913bf5209098352ea601d1bff8092a534220194413d51e27044bc",
+      "source_git_blob_sha": "c6c350c5abea49830494f44761af1fbbef5ddb8c",
+      "source_git_mode": "100755",
+      "bytes": 2278
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-24-log-redaction.sh",
+      "sha256": "3cc3f45991702e9bf94de8da7ec2e6bb72e13ab544133176b0ce87d38adb7818",
+      "source_git_blob_sha": "0f06231aceb0ce8602f89cb726d1dfee18c35823",
+      "source_git_mode": "100755",
+      "bytes": 2577
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-25-proxy-bypass.sh",
+      "sha256": "dcb031cfe2b37cecea3b38cd9e407afe88c3990056531d1c7f8660904be4048d",
+      "source_git_blob_sha": "8c15f656d55cd5a44bea49c6c9d905779af7a2c0",
+      "source_git_mode": "100755",
+      "bytes": 2193
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-26-exec-approvals.sh",
+      "sha256": "f5e69eb5d08889ca92cc0fde461121f19d319d940d2f89936a47f8656306e7ce",
+      "source_git_blob_sha": "a8f45c219eeaf3b43ac87ffbe52e55aed6dc0665",
+      "source_git_mode": "100755",
+      "bytes": 2341
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-27-docker-sec.sh",
+      "sha256": "1daac07d67544dd876baccb947b8eb7d043549487f3cb2149c83c0e1c52e4bf7",
+      "source_git_blob_sha": "aa54c1fc45a530ad7962bd10d93228404f37c0ce",
+      "source_git_mode": "100755",
+      "bytes": 3300
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-28-nodejs-cve.sh",
+      "sha256": "4995f38de4baad999600f55283b36907be6847131ec9030d89241f351ff164b4",
+      "source_git_blob_sha": "465044588a1bfe91ec06c32557059fbc6cf26e23",
+      "source_git_mode": "100755",
+      "bytes": 2683
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-29-plaintext-creds.sh",
+      "sha256": "2b9fbf4cd3f790fd25794d9b190f3cf5d99f7d65bd0214d0a5c9d0c966e4e1e0",
+      "source_git_blob_sha": "94b0dba181ff7df7120ccbf6602178b936cfc5e6",
+      "source_git_mode": "100755",
+      "bytes": 4078
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-30-vscode-trojans.sh",
+      "sha256": "d00e51942fe1cef98560a4b2c6788fb37dc94aba0da3f3dd744d693871603822",
+      "source_git_blob_sha": "3a03a07ae269dfe502f63ab9431ea2ad770562ae",
+      "source_git_mode": "100755",
+      "bytes": 3349
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-31-internet-expose.sh",
+      "sha256": "f7463a5019e047ad339acd01595e941e31c605e1a354b8ce9e46fd3fe62582c0",
+      "source_git_blob_sha": "9580df688e84403dc29943069a4f0a0de388eb3f",
+      "source_git_mode": "100755",
+      "bytes": 7374
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-32-mcp-security.sh",
+      "sha256": "5bdf9cecd63aadfac27ed04f697311a36268192c5e2b3000dfa362cf33105876",
+      "source_git_blob_sha": "1bdd42bc5ed76e63a7fc97b6b356b3d346ce9f5b",
+      "source_git_mode": "100755",
+      "bytes": 6327
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-33-clawjacked.sh",
+      "sha256": "180138f8da3eb48065911c301cad889dd6ac2eae4d06f7f125e61fc3ca2fcefa",
+      "source_git_blob_sha": "d2360412a049490742cf04db824802b41e0b075e",
+      "source_git_mode": "100755",
+      "bytes": 3568
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-34-ssrf.sh",
+      "sha256": "17cf878ed7999de36add04d542e4013bd7d5daaf9346105e1ae71ae7f621eaa8",
+      "source_git_blob_sha": "8be3f3e5a528b8c9a8149e854231e5e6eb029ec7",
+      "source_git_mode": "100755",
+      "bytes": 2576
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-35-safebins.sh",
+      "sha256": "2ca6d0db919c407d2d804e156fed82505228aadb0f4d80e16ea9d95a4946487a",
+      "source_git_blob_sha": "033a07aa5ffffd69ccbb60c083200686293f9a3d",
+      "source_git_mode": "100755",
+      "bytes": 2482
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-36-acp-approval.sh",
+      "sha256": "24b6d171e8b8d152b7a13867439e44e3cf93e61fbe01b1b560c68e72cfa6dc4c",
+      "source_git_blob_sha": "152c1e95410ca3a96bd8ba8c4c81fd3c86391769",
+      "source_git_mode": "100755",
+      "bytes": 2478
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-37-path-hijack.sh",
+      "sha256": "cbf9d06aeb1f2a9664c6c1aaf8c71fe46eec09e7a2afdf4b3c6259d0c20a389b",
+      "source_git_blob_sha": "7eeea83a4e57b09f6993801d19889eda80d475a3",
+      "source_git_mode": "100755",
+      "bytes": 2016
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-38-env-override.sh",
+      "sha256": "bef43d41efc6ea4f849a940b0289a5f7b60b0d86d6e919ac96c8635eed13fe66",
+      "source_git_blob_sha": "254543ab30203482b3482f734c70128d0faf490c",
+      "source_git_mode": "100755",
+      "bytes": 2538
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-39-deeplink.sh",
+      "sha256": "65d08264cfbaefd51028d74898d36f7736e5bdb9839d7027738c4109cbd4176b",
+      "source_git_blob_sha": "be1a89f22b35b16533d06d4ce349504537ea9d7a",
+      "source_git_mode": "100755",
+      "bytes": 2375
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/remediate/check-40-log-poisoning.sh",
+      "sha256": "c40fe3c4ff821cde82742e5b64a6423e6f1d031d689a47af386a834eb82a2ab3",
+      "source_git_blob_sha": "46e480030dd9b167ec2ada9805359987e63e40b2",
+      "source_git_mode": "100755",
+      "bytes": 3689
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/scan.sh",
+      "sha256": "71dfb9f7b8e173fdce472fdaad5ebe23608c8bdccb3b608dfbe978ff9545189f",
+      "source_git_blob_sha": "739847aef92222ffbbf90895ce77d9758b1f1571",
+      "source_git_mode": "100755",
+      "bytes": 59056
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/telegram-setup.sh",
+      "sha256": "c159f7db469b5b6051bc7635bf1d792a6e22fa569979b53ace3823d58b8b0f0e",
+      "source_git_blob_sha": "a0097fd48351d5582f29e005bf80b02ad619b595",
+      "source_git_mode": "100755",
+      "bytes": 1678
+    },
+    {
+      "source_path": "data/openclaw-security-monitor/scripts/update-ioc.sh",
+      "sha256": "5ea98c7d71a0707a813e056016859190e8e0e934cb69cebc5901a385a741955b",
+      "source_git_blob_sha": "5df1008ed1d3c22ff846c96f2996300a32b7a170",
+      "source_git_mode": "100755",
+      "bytes": 7390
+    }
+  ]
+}

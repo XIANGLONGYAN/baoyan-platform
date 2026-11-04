@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-__CSP_NONCE__'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>__REPORT_TITLE__</title>
+  <style>
+    :root {
+      --ink: #17233f;
+      --muted: #62708b;
+      --paper: #f4f7fb;
+      --surface: #ffffff;
+      --line: #d9e1ed;
+      --blue: #2854c5;
+      --seal: #c7453d;
+      --mint: #dff3eb;
+      --focus: #ffbf47;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    .page { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 80px; }
+    .masthead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+    .eyebrow { margin: 0 0 8px; color: var(--seal); font: 700 12px/1.2 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+    h1, h2, h3, h4 { margin-top: 0; }
+    h1 { margin-bottom: 8px; font-family: ui-serif, "Songti SC", serif; font-size: clamp(32px, 6vw, 64px); line-height: 1.05; letter-spacing: -.035em; }
+    .subtitle { margin: 0; color: var(--muted); }
+    .stamp { border: 2px solid var(--seal); color: var(--seal); padding: 8px 10px; transform: rotate(-2deg); font-weight: 800; letter-spacing: .08em; }
+    .priority-board { margin: 32px 0; background: var(--ink); color: white; padding: 24px; border-radius: 4px; }
+    .priority-board h2 { margin-bottom: 16px; font-size: 15px; letter-spacing: .08em; }
+    .priority-board ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 0; padding: 0; list-style: none; background: #52617c; }
+    .priority-board li { display: flex; gap: 14px; align-items: baseline; min-height: 84px; padding: 16px; background: var(--ink); }
+    .priority-index { color: var(--focus); font: 700 13px/1 ui-monospace, monospace; }
+    .controls { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 2fr repeat(5, 1fr); gap: 8px; padding: 12px; background: rgba(244, 247, 251, .96); border-block: 1px solid var(--line); backdrop-filter: blur(8px); }
+    input[type="search"], select, textarea, button { border: 1px solid var(--line); border-radius: 3px; background: var(--surface); color: var(--ink); padding: 8px 10px; font: inherit; }
+    input[type="search"], select { width: 100%; min-height: 42px; }
+    button { cursor: pointer; font-weight: 700; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .question-list { display: grid; gap: 16px; margin-top: 24px; }
+    .question-card { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--blue); padding: 22px; box-shadow: 0 12px 30px rgba(23, 35, 63, .06); }
+    .question-card[hidden] { display: none; }
+    .question-header { display: flex; justify-content: space-between; gap: 16px; }
+    .question-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .question-meta span, .keywords li { padding: 3px 8px; background: #edf2fa; color: #3c4d6b; border-radius: 999px; font-size: 12px; }
+    .practice-check { color: var(--muted); white-space: nowrap; font-size: 13px; }
+    .practice-note-label { display: grid; gap: 6px; margin-top: 16px; color: var(--muted); font-size: 12px; }
+    .practice-note { width: 100%; resize: vertical; }
+    .question-card h3 { margin: 18px 0 6px; font-family: ui-serif, "Songti SC", serif; font-size: clamp(22px, 3vw, 32px); line-height: 1.25; }
+    .source { margin: 0; color: var(--muted); font-size: 13px; }
+    .source-badge { display: inline-block; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; }
+    .keywords { display: flex; gap: 6px; padding: 0; margin: 16px 0; list-style: none; }
+    .keywords li { background: var(--mint); color: #265f50; }
+    .answer { border-top: 1px solid var(--line); padding-top: 16px; }
+    .answer h4 { margin-bottom: 6px; color: var(--blue); font: 700 12px/1.2 ui-monospace, monospace; letter-spacing: .08em; }
+    .answer p { margin: 0; white-space: pre-wrap; }
+    .answer[data-answer-status="pending"] p { color: var(--seal); }
+    .answer-details summary { cursor: pointer; margin-top: 14px; color: var(--blue); font-weight: 700; }
+    .pending-board { margin: 24px 0 0; padding: 18px 22px; background: #fff8ed; border: 1px solid #f0d7aa; }
+    .pending-board h2 { margin-bottom: 8px; font-size: 16px; }
+    .pending-board ul { margin: 0; padding-left: 20px; }
+    .pending-board a { color: var(--ink); }
+    .pending-empty { color: var(--muted); }
+    .practice-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0; }
+    .practice-message { margin: 0; color: var(--muted); }
+    .practice-message[data-kind="error"] { color: var(--seal); }
+    .orphan-board { margin: 18px 0; padding: 16px 20px; background: #f1effb; border: 1px solid #d9d1f2; }
+    .orphan-board h2 { margin-bottom: 6px; font-size: 16px; }
+    .orphan-board p { margin: 0 0 6px; color: var(--muted); }
+    .orphan-board ul { margin: 0; padding-left: 20px; }
+    .empty { padding: 32px; background: white; border: 1px dashed var(--line); }
+    .no-results { margin: 18px 0; color: var(--seal); }
+    .render-progress { margin: 18px 0; color: var(--muted); }
+    @media (max-width: 760px) {
+      .masthead { grid-template-columns: 1fr; }
+      .stamp { justify-self: start; }
+      .priority-board ol, .controls { grid-template-columns: 1fr; }
+      .controls { position: static; }
+      .question-header { align-items: flex-start; flex-direction: column; }
+    }
+    @media print {
+      body { background: white; }
+      .page { width: 100%; padding: 0; }
+      .controls, .stamp, .practice-check { display: none; }
+      .question-card { break-inside: avoid; box-shadow: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Campus Ready / Interview Notes</p>
+        <h1>__REPORT_TITLE__</h1>
+        <p class="subtitle">先练最重要的内容，再补完整度。</p>
+      </div>
+      <div class="stamp" aria-label="离线报告">本地离线</div>
+    </header>
+
+    <section class="priority-board" aria-labelledby="priority-title">
+      <h2 id="priority-title">今天优先准备</h2>
+      <ol>__PRIORITIES__</ol>
+    </section>
+
+    <section class="controls" aria-label="筛选问题">
+      <input id="search" type="search" placeholder="搜索问题、答案或关键词">
+      <select id="company-filter" aria-label="公司"><option value="">全部公司</option></select>
+      <select id="round-filter" aria-label="轮次"><option value="">全部轮次</option></select>
+      <select id="type-filter" aria-label="题型"><option value="">全部题型</option></select>
+      <select id="status-filter" aria-label="状态"><option value="">全部状态</option></select>
+      <select id="length-filter" aria-label="答案长度">
+        <option value="90">90 秒</option>
+        <option value="30">30 秒</option>
+        <option value="deep">2–3 分钟</option>
+      </select>
+    </section>
+
+    <section class="pending-board" aria-labelledby="pending-title">
+      <h2 id="pending-title">待补充清单</h2>
+      <ul id="pending-list">__PENDING_ITEMS__</ul>
+    </section>
+
+    <section class="practice-tools" aria-label="练习进度工具">
+      <button id="practice-export" type="button">导出练习进度</button>
+      <button id="practice-import-trigger" type="button">导入练习进度</button>
+      <input id="practice-import" type="file" accept="application/json,.json" hidden>
+      <p id="practice-message" class="practice-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="orphan-board" aria-labelledby="orphan-title">
+      <h2 id="orphan-title">孤立练习记录</h2>
+      <p>导入文件中已不在当前报告的问题会保留在这里。</p>
+      <ul id="orphan-list"><li class="pending-empty">暂无孤立记录</li></ul>
+    </section>
+
+    <p id="no-results" class="no-results" hidden>没有匹配问题，请调整筛选。</p>
+    <p id="render-progress" class="render-progress" role="status" aria-live="polite" hidden></p>
+    <section id="question-list" class="question-list">__QUESTION_CARDS__</section>
+  </main>
+
+  <script id="report-data" type="application/json">__REPORT_DATA__</script>
+  <script nonce="__CSP_NONCE__">
+    (() => {
+      "use strict";
+      const report = JSON.parse(document.getElementById("report-data").textContent);
+      if (typeof performance !== "undefined" && performance.mark) performance.mark("campus-ready:data-loaded");
+      const storageKey = report.practice_storage_key;
+      const PRACTICE_SCHEMA_VERSION = 1;
+      const MAX_NOTE_LENGTH = 2000;
+      const MAX_RECORDS = 5000;
+      const INITIAL_CARD_LIMIT = 100;
+      const RENDER_BATCH_SIZE = 50;
+      const SEARCH_DEBOUNCE_MS = 80;
+      const ALLOWED_STATUSES = new Set(["not_started", "in_progress", "completed"]);
+      const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+      let cards = [...document.querySelectorAll(".question-card")];
+      const cardByPracticeId = new Map(cards.map((card) => [card.querySelector("[data-practice-id]").dataset.practiceId, card]));
+      const knownPracticeIds = new Set(report.questions.map((question) => question.practice_id));
+      const search = document.getElementById("search");
+      const companyFilter = document.getElementById("company-filter");
+      const roundFilter = document.getElementById("round-filter");
+      const typeFilter = document.getElementById("type-filter");
+      const statusFilter = document.getElementById("status-filter");
+      const lengthFilter = document.getElementById("length-filter");
+      const noResults = document.getElementById("no-results");
+      const exportButton = document.getElementById("practice-export");
+      const importTrigger = document.getElementById("practice-import-trigger");
+      const importInput = document.getElementById("practice-import");
+      const practiceMessage = document.getElementById("practice-message");
+      const orphanList = document.getElementById("orphan-list");
+      const questionList = document.getElementById("question-list");
+      const renderProgress = document.getElementById("render-progress");
+
+      function emptyMap() {
+        return Object.create(null);
+      }
+
+      function emptyState() {
+        return {
+          schema_version: PRACTICE_SCHEMA_VERSION,
+          workspace_id: report.workspace_id,
+          target_id: report.target_id,
+          practice: emptyMap(),
+          orphans: emptyMap(),
+        };
+      }
+
+      function parseStrictJson(text) {
+        let index = 0;
+        const fail = (message) => { throw new Error(`${message} at character ${index}`); };
+        const whitespace = () => {
+          while (index < text.length && /[\t\n\r ]/.test(text[index])) index += 1;
+        };
+        const parseString = () => {
+          if (text[index] !== '"') fail("Expected string");
+          const start = index;
+          index += 1;
+          while (index < text.length) {
+            const character = text[index];
+            if (character === '"') {
+              index += 1;
+              return JSON.parse(text.slice(start, index));
+            }
+            if (character === "\\") {
+              index += 1;
+              if (index >= text.length || !/["\\/bfnrtu]/.test(text[index])) fail("Invalid escape");
+              if (text[index] === "u") {
+                if (!/^[0-9a-fA-F]{4}$/.test(text.slice(index + 1, index + 5))) fail("Invalid Unicode escape");
+                index += 4;
+              }
+            } else if (character.charCodeAt(0) < 0x20) {
+              fail("Control character in string");
+            }
+            index += 1;
+          }
+          fail("Unterminated string");
+        };
+        const parseValue = () => {
+          whitespace();
+          if (text[index] === "{") return parseObject();
+          if (text[index] === "[") return parseArray();
+          if (text[index] === '"') return parseString();
+          for (const [literal, value] of [["true", true], ["false", false], ["null", null]]) {
+            if (text.startsWith(literal, index)) {
+              index += literal.length;
+              return value;
+            }
+          }
+          const number = text.slice(index).match(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/);
+          if (number) {
+            index += number[0].length;
+            const value = Number(number[0]);
+            if (!Number.isFinite(value)) fail("Invalid number");
+            return value;
+          }
+          fail("Unexpected value");
+        };
+        const parseObject = () => {
+          index += 1;
+          const value = emptyMap();
+          whitespace();
+          if (text[index] === "}") { index += 1; return value; }
+          while (index < text.length) {
+            whitespace();
+            const key = parseString();
+            if (FORBIDDEN_KEYS.has(key)) fail(`Forbidden key ${key}`);
+            if (Object.prototype.hasOwnProperty.call(value, key)) fail(`Duplicate key ${key}`);
+            whitespace();
+            if (text[index] !== ":") fail("Expected colon");
+            index += 1;
+            value[key] = parseValue();
+            whitespace();
+            if (text[index] === "}") { index += 1; return value; }
+            if (text[index] !== ",") fail("Expected comma");
+            index += 1;
+          }
+          fail("Unterminated object");
+        };
+        const parseArray = () => {
+          index += 1;
+          const value = [];
+          whitespace();
+          if (text[index] === "]") { index += 1; return value; }
+          while (index < text.length) {
+            value.push(parseValue());
+            whitespace();
+            if (text[index] === "]") { index += 1; return value; }
+            if (text[index] !== ",") fail("Expected comma");
+            index += 1;
+          }
+          fail("Unterminated array");
+        };
+        const result = parseValue();
+        whitespace();
+        if (index !== text.length) fail("Trailing data");
+        return result;
+      }
+
+      function exactKeys(value, expected, label) {
+        if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(`${label} must be an object`);
+        const keys = Object.keys(value).sort();
+        const wanted = [...expected].sort();
+        if (keys.length !== wanted.length || keys.some((key, position) => key !== wanted[position])) {
+          throw new Error(`${label} has invalid fields`);
+        }
+      }
+
+      function validatedRecord(record, label) {
+        exactKeys(record, ["status", "note"], label);
+        if (!ALLOWED_STATUSES.has(record.status)) throw new Error(`${label}.status is invalid`);
+        if (typeof record.note !== "string" || record.note.length > MAX_NOTE_LENGTH) {
+          throw new Error(`${label}.note is invalid`);
+        }
+        return {status: record.status, note: record.note};
+      }
+
+      function validateImportedState(value) {
+        exactKeys(value, ["schema_version", "workspace_id", "target_id", "practice", "orphans"], "practice state");
+        if (!Number.isInteger(value.schema_version) || value.schema_version !== PRACTICE_SCHEMA_VERSION) {
+          throw new Error("practice state schema_version is unsupported");
+        }
+        if (value.workspace_id !== report.workspace_id || value.target_id !== report.target_id) {
+          throw new Error("practice state belongs to a different workspace or target");
+        }
+        const staged = emptyState();
+        const seen = new Set();
+        let count = 0;
+        for (const field of ["practice", "orphans"]) {
+          exactKeys(value[field], Object.keys(value[field]), field);
+          for (const [practiceId, record] of Object.entries(value[field])) {
+            count += 1;
+            if (count > MAX_RECORDS) throw new Error("practice state has too many records");
+            if (!/^practice-[0-9a-f]{64}$/.test(practiceId)) throw new Error(`invalid practice ID ${practiceId}`);
+            if (seen.has(practiceId)) throw new Error(`Duplicate key ${practiceId} across practice maps`);
+            seen.add(practiceId);
+            const safeRecord = validatedRecord(record, `${field}.${practiceId}`);
+            // unknown practice IDs remain visible and are never applied to current cards.
+            if (knownPracticeIds.has(practiceId)) staged.practice[practiceId] = safeRecord;
+            else staged.orphans[practiceId] = safeRecord;
+          }
+        }
+        return staged;
+      }
+
+      function serializeState(state) {
+        return JSON.stringify(state);
+      }
+
+      function mergeStates(current, imported) {
+        const staged = emptyState();
+        for (const [practiceId, record] of Object.entries(current.practice)) {
+          staged.practice[practiceId] = {status: record.status, note: record.note};
+        }
+        for (const [practiceId, record] of Object.entries(current.orphans)) {
+          staged.orphans[practiceId] = {status: record.status, note: record.note};
+        }
+        for (const [practiceId, record] of Object.entries(imported.practice)) {
+          staged.practice[practiceId] = {status: record.status, note: record.note};
+        }
+        for (const [practiceId, record] of Object.entries(imported.orphans)) {
+          staged.orphans[practiceId] = {status: record.status, note: record.note};
+        }
+        if (Object.keys(staged.practice).length + Object.keys(staged.orphans).length > MAX_RECORDS) {
+          throw new Error("merged practice state has too many records");
+        }
+        return staged;
+      }
+
+      function cloneState(state) {
+        const staged = emptyState();
+        for (const field of ["practice", "orphans"]) {
+          for (const [practiceId, record] of Object.entries(state[field])) {
+            staged[field][practiceId] = {status: record.status, note: record.note};
+          }
+        }
+        return staged;
+      }
+
+      let savedStateError = "";
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(storageKey);
+          if (!raw) return emptyState();
+          return validateImportedState(parseStrictJson(raw));
+        } catch (error) {
+          savedStateError = error instanceof Error ? error.message : "无法读取练习进度";
+          return emptyState();
+        }
+      }
+
+      let practiceState = loadSaved();
+
+      function renderOrphans() {
+        orphanList.replaceChildren();
+        const entries = Object.entries(practiceState.orphans).sort(([left], [right]) => left.localeCompare(right));
+        if (!entries.length) {
+          const item = document.createElement("li");
+          item.className = "pending-empty";
+          item.textContent = "暂无孤立记录";
+          orphanList.append(item);
+          return;
+        }
+        entries.forEach(([practiceId, record]) => {
+          const item = document.createElement("li");
+          item.textContent = `${practiceId} · ${record.status}${record.note ? ` · ${record.note}` : ""}`;
+          orphanList.append(item);
+        });
+      }
+
+      function renderPracticeState() {
+        document.querySelectorAll("[data-practice-id]").forEach((checkbox) => {
+          const record = practiceState.practice[checkbox.dataset.practiceId];
+          checkbox.checked = Boolean(record && record.status === "completed");
+        });
+        document.querySelectorAll("[data-practice-note]").forEach((note) => {
+          const record = practiceState.practice[note.dataset.practiceNote];
+          note.value = record ? record.note : "";
+        });
+        renderOrphans();
+      }
+
+      function commitState(staged) {
+        const validated = validateImportedState(staged);
+        localStorage.setItem(storageKey, serializeState(validated));
+        practiceState = validated;
+        renderPracticeState();
+      }
+
+      function showPersistenceError(prefix, error) {
+        renderPracticeState();
+        practiceMessage.dataset.kind = "error";
+        practiceMessage.textContent = `${prefix}：${error instanceof Error ? error.message : "无法保存练习进度"}`;
+      }
+
+      function textNode(tag, text, className = "") {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        element.textContent = text == null || text === "" ? "待补充" : String(text);
+        return element;
+      }
+
+      function createAnswer(label, length, value) {
+        const answer = document.createElement("section");
+        answer.className = `answer answer-${length}`;
+        answer.dataset.answerStatus = value === "待补充" ? "pending" : "complete";
+        answer.append(textNode("h4", label), textNode("p", value));
+        answer.hidden = lengthFilter.value !== length;
+        return answer;
+      }
+
+      function createQuestionCard(question) {
+        const article = document.createElement("article");
+        article.id = `question-${question.id || "question"}`;
+        article.className = "question-card";
+        article.dataset.id = question.id || "question";
+        article.dataset.company = question.company || "当前公司";
+        article.dataset.round = question.round || "未分轮";
+        article.dataset.type = question.type || "未分类";
+        article.dataset.status = question.status || "待补充";
+
+        const header = document.createElement("header");
+        header.className = "question-header";
+        const meta = document.createElement("div");
+        meta.className = "question-meta";
+        [article.dataset.company, article.dataset.round, article.dataset.type, article.dataset.status]
+          .forEach((value) => meta.append(textNode("span", value)));
+        const practiceLabel = document.createElement("label");
+        practiceLabel.className = "practice-check";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.dataset.practiceId = question.practice_id;
+        practiceLabel.append(checkbox, document.createTextNode(" 已练习"));
+        header.append(meta, practiceLabel);
+
+        const source = document.createElement("p");
+        source.className = "source";
+        source.append(textNode("span", `来源｜${question.source || "待补充"}`, "source-badge"));
+        const keywords = document.createElement("ul");
+        keywords.className = "keywords";
+        const keywordValues = Array.isArray(question.keywords) && question.keywords.length ? question.keywords : ["待补充"];
+        keywordValues.forEach((keyword) => keywords.append(textNode("li", keyword)));
+
+        const details = document.createElement("details");
+        details.className = "answer-details";
+        details.open = true;
+        details.append(textNode("summary", "查看与折叠答案"));
+        const answers = document.createElement("div");
+        answers.className = "answers";
+        answers.append(
+          createAnswer("30 秒", "30", question.answer_30),
+          createAnswer("90 秒", "90", question.answer_90),
+          createAnswer("2–3 分钟", "deep", question.answer_deep),
+        );
+        details.append(answers);
+
+        const noteLabel = document.createElement("label");
+        noteLabel.className = "practice-note-label";
+        noteLabel.append(document.createTextNode("练习备注"));
+        const note = document.createElement("textarea");
+        note.className = "practice-note";
+        note.dataset.practiceNote = question.practice_id;
+        note.maxLength = MAX_NOTE_LENGTH;
+        note.rows = 2;
+        note.placeholder = "记录要改进的一点";
+        noteLabel.append(note);
+
+        article.append(
+          header,
+          textNode("h3", question.question || "待补充问题"),
+          source,
+          keywords,
+          details,
+          noteLabel,
+        );
+        bindPracticeControls(article);
+        applyPracticeToCard(article);
+        return article;
+      }
+
+      function applyPracticeToCard(card) {
+        const checkbox = card.querySelector("[data-practice-id]");
+        const note = card.querySelector("[data-practice-note]");
+        const record = practiceState.practice[checkbox.dataset.practiceId];
+        checkbox.checked = Boolean(record && record.status === "completed");
+        note.value = record ? record.note : "";
+      }
+
+      function bindPracticeControls(root) {
+        root.querySelectorAll("[data-practice-id]").forEach((checkbox) => {
+          if (checkbox.dataset.practiceBound === "true") return;
+          checkbox.dataset.practiceBound = "true";
+          checkbox.addEventListener("change", () => {
+            const practiceId = checkbox.dataset.practiceId;
+            try {
+              const staged = cloneState(practiceState);
+              const current = staged.practice[practiceId] || {status: "not_started", note: ""};
+              staged.practice[practiceId] = {
+                status: checkbox.checked ? "completed" : "not_started",
+                note: current.note,
+              };
+              commitState(staged);
+              practiceMessage.dataset.kind = "success";
+              practiceMessage.textContent = "练习进度已保存。";
+            } catch (error) {
+              showPersistenceError("保存失败", error);
+            }
+          });
+        });
+        root.querySelectorAll("[data-practice-note]").forEach((note) => {
+          if (note.dataset.practiceBound === "true") return;
+          note.dataset.practiceBound = "true";
+          note.addEventListener("input", () => {
+            const practiceId = note.dataset.practiceNote;
+            try {
+              const staged = cloneState(practiceState);
+              const current = staged.practice[practiceId] || {status: "not_started", note: ""};
+              staged.practice[practiceId] = {status: current.status, note: note.value.slice(0, MAX_NOTE_LENGTH)};
+              commitState(staged);
+              practiceMessage.dataset.kind = "success";
+              practiceMessage.textContent = "练习备注已保存。";
+            } catch (error) {
+              showPersistenceError("保存失败", error);
+            }
+          });
+        });
+      }
+
+      function addOptions(select, values) {
+        [...new Set(values.filter(Boolean))].sort().forEach((value) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          select.append(option);
+        });
+      }
+
+      addOptions(companyFilter, report.questions.map((question) => question.company));
+      addOptions(roundFilter, report.questions.map((question) => question.round));
+      addOptions(typeFilter, report.questions.map((question) => question.type));
+      addOptions(statusFilter, report.questions.map((question) => question.status));
+
+      function applyAnswerLength() {
+        document.querySelectorAll(".answer").forEach((answer) => {
+          answer.hidden = !answer.classList.contains(`answer-${lengthFilter.value}`);
+        });
+      }
+
+      function matchesFilters(question, query) {
+        return (!query || question.search_text.includes(query))
+          && (!companyFilter.value || question.company === companyFilter.value)
+          && (!roundFilter.value || question.round === roundFilter.value)
+          && (!typeFilter.value || question.type === typeFilter.value)
+          && (!statusFilter.value || question.status === statusFilter.value);
+      }
+
+      function cardFor(question) {
+        let card = cardByPracticeId.get(question.practice_id);
+        if (!card) {
+          card = createQuestionCard(question);
+          cardByPracticeId.set(question.practice_id, card);
+        }
+        return card;
+      }
+
+      let renderGeneration = 0;
+      function markSearchComplete() {
+        if (typeof performance === "undefined" || !performance.mark) return;
+        performance.mark("campus-ready:search-complete");
+        if (performance.measure) {
+          performance.measure("campus-ready:search", "campus-ready:search-start", "campus-ready:search-complete");
+          const entries = performance.getEntriesByName ? performance.getEntriesByName("campus-ready:search") : [];
+          if (entries.length) document.body.dataset.searchMs = entries.at(-1).duration.toFixed(2);
+        }
+      }
+
+      function renderMatches(matches, measureSearch = false) {
+        const generation = ++renderGeneration;
+        questionList.replaceChildren();
+        cards = [];
+        noResults.hidden = matches.length !== 0;
+        renderProgress.hidden = matches.length <= INITIAL_CARD_LIMIT;
+        let rendered = 0;
+
+        const appendBatch = (limit) => {
+          const end = Math.min(rendered + limit, matches.length);
+          for (; rendered < end; rendered += 1) {
+            const card = cardFor(matches[rendered]);
+            card.hidden = false;
+            questionList.append(card);
+            cards.push(card);
+          }
+          applyAnswerLength();
+          if (matches.length > INITIAL_CARD_LIMIT) {
+            renderProgress.textContent = `已加载 ${rendered} / ${matches.length} 道题`;
+          }
+        };
+
+        appendBatch(INITIAL_CARD_LIMIT);
+        if (measureSearch) markSearchComplete();
+        if (rendered >= matches.length) {
+          renderProgress.hidden = true;
+          return;
+        }
+        const continueRendering = () => {
+          if (generation !== renderGeneration) return;
+          appendBatch(RENDER_BATCH_SIZE);
+          if (rendered < matches.length) requestAnimationFrame(continueRendering);
+          else renderProgress.hidden = true;
+        };
+        requestAnimationFrame(continueRendering);
+      }
+
+      function applyFilters(measureSearch = false) {
+        const query = search.value.trim().normalize("NFKC").toLowerCase();
+        renderMatches(
+          report.questions.filter((question) => matchesFilters(question, query)),
+          measureSearch,
+        );
+      }
+
+      exportButton.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(practiceState, null, 2)], {type: "application/json"});
+        const link = document.createElement("a");
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        link.download = "campus-ready-practice.json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 0);
+        practiceMessage.dataset.kind = "success";
+        practiceMessage.textContent = "练习进度已导出。";
+      });
+
+      importTrigger.addEventListener("click", () => importInput.click());
+      importInput.addEventListener("change", async () => {
+        const file = importInput.files && importInput.files[0];
+        if (!file) return;
+        try {
+          if (file.size > 1024 * 1024) throw new Error("导入文件超过 1 MiB");
+          const imported = validateImportedState(parseStrictJson(await file.text()));
+          const staged = mergeStates(practiceState, imported);
+          commitState(staged);
+          practiceMessage.dataset.kind = "success";
+          practiceMessage.textContent = "练习进度已导入。";
+        } catch (error) {
+          practiceMessage.dataset.kind = "error";
+          practiceMessage.textContent = `导入失败：${error instanceof Error ? error.message : "无法解析文件"}`;
+        } finally {
+          importInput.value = "";
+        }
+      });
+
+      let searchTimer = 0;
+      search.addEventListener("input", () => {
+        if (typeof performance !== "undefined" && performance.mark) performance.mark("campus-ready:search-start");
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => applyFilters(true), SEARCH_DEBOUNCE_MS);
+      });
+      [companyFilter, roundFilter, typeFilter, statusFilter].forEach((control) => {
+        control.addEventListener("input", () => applyFilters(false));
+      });
+      lengthFilter.addEventListener("change", applyAnswerLength);
+      bindPracticeControls(document);
+      renderPracticeState();
+      applyAnswerLength();
+      applyFilters();
+      if (typeof performance !== "undefined" && performance.mark) {
+        performance.mark("campus-ready:interactive");
+        if (performance.measure) {
+          performance.measure("campus-ready:interactive", "campus-ready:data-loaded", "campus-ready:interactive");
+          const entries = performance.getEntriesByName ? performance.getEntriesByName("campus-ready:interactive") : [];
+          if (entries.length) document.body.dataset.interactiveMs = entries.at(-1).duration.toFixed(2);
+        }
+      }
+      if (savedStateError) {
+        practiceMessage.dataset.kind = "error";
+        practiceMessage.textContent = `已保存的练习进度未应用：${savedStateError}`;
+      }
+    })();
+  </script>
+</body>
+</html>

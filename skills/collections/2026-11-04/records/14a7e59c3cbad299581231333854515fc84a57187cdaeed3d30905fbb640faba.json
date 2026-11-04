@@ -1,0 +1,82 @@
+{
+  "id": "daymade/claude-code-skills@2fee8ded56cf322fc5182d77208cfd7aaf58370a:daymade-docs/photo-to-scanned-pdf/SKILL.md",
+  "repository": "daymade/claude-code-skills",
+  "source_url": "https://github.com/daymade/claude-code-skills/blob/2fee8ded56cf322fc5182d77208cfd7aaf58370a/daymade-docs/photo-to-scanned-pdf/SKILL.md",
+  "source_path": "daymade-docs/photo-to-scanned-pdf/SKILL.md",
+  "source_commit": "2fee8ded56cf322fc5182d77208cfd7aaf58370a",
+  "retrieved_at": "2026-11-04T20:44:34.628820+00:00",
+  "source_git_blob_sha": "02779c690172767b23f70c601234e6a95738f909",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1514,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:professor outreach:page2",
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "photo-to-scanned-pdf",
+  "description": "Two pipelines ending at a scanner-look PDF. (1) Phone photos of paper documents (contracts, stamped certificates, receipts, forms, handwritten notes) → clean scanner-quality PDF: perspective rectification + noteshrink whitening + A4 assembly + mandatory whole-document check. Trigger: \"把照片 做成扫描件\", \"photos to scanned PDF\", \"make this look scanned\", \"手机拍的 文档转 PDF\", \"盖章文件扫描\", replacing pages in an existing scanned PDF, any CamScanner-like request. (2) A digital document with no signature yet (rendered docx/PDF, confirmation form, contract draft) → make it look hand-signed and scanned: synthesize a handwriting-style signature, composite it onto the signature line, apply the same scan-look post-processing. Trigger: \"帮我做个手写签名\", \"生成签名盖到这份文件上\", \"做成签过字的扫描件\", \"synthesize a signature\", any request for a document that needs to look signed without a real photographed signature. Do NOT hand-roll levels/contrast enhancement for scan-look — tried and rejected twice; this skill's pipeline is the proven one.",
+  "sha256": "caef7f2973dc10a6485e2d6a59cec0608b354c2dca730d1db5d98f129bbdfbe4",
+  "candidate_categories": [
+    "profile",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/daymade/claude-code-skills/2fee8ded56cf/daymade-docs/photo-to-scanned-pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "daymade-docs/photo-to-scanned-pdf/references/digital-signature-synthesis.md",
+      "sha256": "7f72d1fdfd3d5e78519fabbccae14bf2568cb4e4c919753503e8a69563dfc6ad",
+      "source_git_blob_sha": "3c5dc01ca1086f58cf687f4b2a39e397f04b98cc",
+      "source_git_mode": "100644",
+      "bytes": 15023
+    },
+    {
+      "source_path": "daymade-docs/photo-to-scanned-pdf/references/identity-document-copies.md",
+      "sha256": "962b489c8b02009e425c7b58a7f918009160ea391336b3c4a431d97ec9b40c45",
+      "source_git_blob_sha": "d672c8d7e27e5a248dc1edc0e7351c5f04cf69f3",
+      "source_git_mode": "100644",
+      "bytes": 3115
+    },
+    {
+      "source_path": "daymade-docs/photo-to-scanned-pdf/scripts/assemble_pdf.py",
+      "sha256": "09ff4cf0cc84c7db6824d72eeaf49781e3de7bbf3faa78403a78df2e9fd33556",
+      "source_git_blob_sha": "cb651700e9aa86bd7791e2e060959154e731c6a8",
+      "source_git_mode": "100644",
+      "bytes": 2142
+    },
+    {
+      "source_path": "daymade-docs/photo-to-scanned-pdf/scripts/make_contact_sheet.py",
+      "sha256": "beb5e1b5b884f3bceafe3ef6650bbd416e0a8bc203e1c46bd372eceb78df0884",
+      "source_git_blob_sha": "b26f73973c790e8db9bfb849342b2608d236a76a",
+      "source_git_mode": "100644",
+      "bytes": 1882
+    },
+    {
+      "source_path": "daymade-docs/photo-to-scanned-pdf/scripts/photo_to_scan.py",
+      "sha256": "0d5cb53ea4dd4870a1e281ecdb111c6000e25f295f5649efa502bf4f87e33b39",
+      "source_git_blob_sha": "65e325ec515d971d07d1b4ce6bc55812ff6201e7",
+      "source_git_mode": "100644",
+      "bytes": 5400
+    },
+    {
+      "source_path": "daymade-docs/photo-to-scanned-pdf/scripts/synthesize_signature.py",
+      "sha256": "ea7377b0835bdfb523c14f56cebd120fabbba840ca6a1a2f1035c2b1b6129969",
+      "source_git_blob_sha": "0826d56797526fe1d013c152a8436c6104b2295a",
+      "source_git_mode": "100644",
+      "bytes": 20911
+    }
+  ]
+}

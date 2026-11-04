@@ -4,19 +4,128 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/SKILL.md",
   "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:53:33.405777+00:00",
+  "retrieved_at": "2026-11-04T21:57:37.389997+00:00",
   "source_git_blob_sha": "f063bc8ef5686fe1cea559137ee5f005a96b5ed7",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/list-segment-builder/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/engage/email-creative-builder/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/scripts/connectors/README.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/list-segment-builder/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/engage/email-creative-builder/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/protocol/consent-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/list-segment-builder/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/influencer/report/landing-optimizer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/influencer/scout/audience-mapper/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/engage/email-creative-builder/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:53:33.405777+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "email-sequence-designer",
-  "description": "Use when the user asks to \"design a welcome flow\", \"set up an abandoned-cart sequence\", \"build",
+  "description": "Use when the user asks to \"design a welcome flow\", \"set up an abandoned-cart sequence\", \"build a light re-engagement branch inside a lifecycle flow\", or \"plan a cold-outbound sequence\"; produces general lifecycle automation flows (welcome, cart, browse-abandon, post-purchase, in-flow re-engagement, B2B cold outbound) with trigger, step timing, branch/exit conditions, goal, frequency governance (send caps, quiet hours, fatigue guardrail), a sunset path, and a SEND N-dimension score. Not for the closed-loop win-back / re-consent (re-permission) program on a lapsed cohort — use reactivation-specialist; not for writing each email''s copy — use email-creative-builder; not for computing EQS or the N1 unsubscribe veto — use email-quality-auditor. 邮件自动化流程设计/购物车挽回/流失召回序列",
   "sha256": "5f38c68224daffe7e554650172c1222c90a98face09f940f4ec53f1112c3aff3",
   "candidate_categories": [
     "information",
@@ -33,9 +142,94 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/description_ar.txt",
+      "sha256": "cd4389772df0cb6da51afb94fe14c2b853478579f565ace135af78ae25f6a8fd",
+      "source_git_blob_sha": "8fdbb497f4ae47b56584e5b41b7060ceaac080e8",
+      "source_git_mode": "100644",
+      "bytes": 1386
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/description_cn.txt",
+      "sha256": "ca365051d33276d2794e5d95271ccb8489defe5cd04eb12ffafb30a62ac46ffc",
+      "source_git_blob_sha": "394009d33b0c84c2866a455b1f10d5d80151c14a",
+      "source_git_mode": "100644",
+      "bytes": 821
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/description_de.txt",
+      "sha256": "8cb6572ec4614b42549c08aac0e5df4ce00a905179c87613b7515b1bad954d2c",
+      "source_git_blob_sha": "434a8507ee769050b98fbec77ab44001c0460f6e",
+      "source_git_mode": "100644",
+      "bytes": 1064
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/description_en.txt",
+      "sha256": "e7f3b3bbe7db50319a6720b7da7b7b1e3410e2ff5d85f985d024148242136ccd",
+      "source_git_blob_sha": "24e6370652f8bfcbad61be2cf7b3553cc995fdca",
+      "source_git_mode": "100644",
+      "bytes": 818
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/description_es.txt",
+      "sha256": "a6dcbf05a7aad9b4ad2de109b33fc15b94d79d53aeec701d611c2b553de07309",
+      "source_git_blob_sha": "4735b39a0691c77e8651e636e509aa2bd177a22a",
+      "source_git_mode": "100644",
+      "bytes": 1096
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/description_fr.txt",
+      "sha256": "07941b1d20e7ceb7f758e3be43930c05e0d890f63426b0487022a57beaf06ce4",
+      "source_git_blob_sha": "d3b1cef17a6494c1bd672b380b63e0c2d309382c",
+      "source_git_mode": "100644",
+      "bytes": 1104
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/description_it.txt",
+      "sha256": "bc51e1753379ed18c8cbbce5156d0ac416f46c04f57d71904f360fb2993848a0",
+      "source_git_blob_sha": "48f48a66f44fa74bc80da7294142913976e99a21",
+      "source_git_mode": "100644",
+      "bytes": 1076
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/description_ja.txt",
+      "sha256": "c57c1072cdf64dcabd0c8bbbccb8d1026747edf2f7ee9b7bb9880cf4033e24e8",
+      "source_git_blob_sha": "b145f3249dce8261da2a9c02cbb6bf07f44e47a0",
+      "source_git_mode": "100644",
+      "bytes": 1286
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/description_ko.txt",
+      "sha256": "476ca3bdfc5aa900631008c40e274c5f75ba4c256058e0df483b905f7cc5cb6f",
+      "source_git_blob_sha": "52320a56611d76c0dc6225c18df29e34ffebb497",
+      "source_git_mode": "100644",
+      "bytes": 974
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/description_ru.txt",
+      "sha256": "0241ffdb6eb05d44a71633376a718074f54beb8c3d215aa7a5afd9e72d9417ef",
+      "source_git_blob_sha": "44f2fae77b4f7327276fdac0434c4417654c71cb",
+      "source_git_mode": "100644",
+      "bytes": 1746
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/description_tw.txt",
+      "sha256": "b2772e42989580bc365f63ce35ccffa7534b47762bd8a62f1a4783e26a189422",
+      "source_git_blob_sha": "81e0f9e06180be615aba599e736de383d24ac019",
+      "source_git_mode": "100644",
+      "bytes": 702
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/email-sequence-designer/stats.json",
+      "sha256": "6a0bb7ad7b1c72d3b4189134e166bd4bb08fe9e0eb0d225eb974426b66d8018c",
+      "source_git_blob_sha": "b4d6a6df880eacb61ed29b6a3fd133c45174efca",
+      "source_git_mode": "100644",
+      "bytes": 70
+    }
+  ]
 }

@@ -4,20 +4,27 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:32:10.859959+00:00",
+  "retrieved_at": "2026-11-04T21:39:43.999676+00:00",
   "source_git_blob_sha": "c2e4febacaec3955a068e3d00d03618ed9fa879f",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:10.859959+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "aeon",
-  "description": "This skill should be used for time series machine learning tasks including classification, regression, clustering, forecasting",
+  "description": "This skill should be used for time series machine learning tasks including classification, regression, clustering, forecasting, anomaly detection, segmentation, and similarity search. Use when working with temporal data, sequential patterns, or time-indexed observations requiring specialized algorithms beyond standard ML approaches. Particularly suited for univariate and multivariate time series analysis with scikit-learn compatible APIs.",
   "sha256": "d3c3f426cb478da1ac1c4529bc078cd5021acd1db06c2f25893c7d0555b9605a",
   "candidate_categories": [
     "information",
@@ -26,13 +33,90 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "BSD-3-Clause",
   "source_license_path": null,
   "declared_skill_license": "BSD-3-Clause license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "BSD-3-Clause",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/BSD-3-Clause.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/references/anomaly_detection.md",
+      "sha256": "f7121dbcfff6ed13356a5540488272ef7fbd6cee4eeb139d33bb1b8214cf573b",
+      "source_git_blob_sha": "a205c7c6a30039c672d08892791315482196a0d4",
+      "source_git_mode": "100644",
+      "bytes": 4912
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/references/classification.md",
+      "sha256": "5aea5ecf30840d0748077a9ac617ec460711ba70f8ef5df650a31f134b605067",
+      "source_git_blob_sha": "af5b8bef8a025f8df910484c4c2582e5bf8bd6be",
+      "source_git_mode": "100644",
+      "bytes": 5377
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/references/clustering.md",
+      "sha256": "ab2635b7d55ae727bc027c0b0f21dc65167c35b0379acbd19396db82594c2832",
+      "source_git_blob_sha": "87dd4695fd6b7ba4f9014e7287cc7fc2640d4e32",
+      "source_git_mode": "100644",
+      "bytes": 3744
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/references/datasets_benchmarking.md",
+      "sha256": "6e5f238279fab676e44f0638fef7e11d963d8dc174a21eb02b063a51de2bb453",
+      "source_git_blob_sha": "5f08fd0bb0f1cfe8fe3ca2403af8ef3cfa397446",
+      "source_git_mode": "100644",
+      "bytes": 8871
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/references/distances.md",
+      "sha256": "1b9a0371bad5babf386cf52405fc48b93097b05706a5c79ef6d216f94f502d04",
+      "source_git_blob_sha": "47102032c6893829747314f2435dad36fab4db82",
+      "source_git_mode": "100644",
+      "bytes": 6409
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/references/forecasting.md",
+      "sha256": "556c176695ab11e82c5c2e83445efcdfa4a18de042b562ad5c45987afbd097cd",
+      "source_git_blob_sha": "c03cb41ca4b7bea3a11c17f4ed229e2b0a5590fd",
+      "source_git_mode": "100644",
+      "bytes": 3879
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/references/networks.md",
+      "sha256": "7702e9632a084d55b31fbd94a653e126fd2c27c7cb8a884911046c875d3771b7",
+      "source_git_blob_sha": "9f83cda78e39d52a76651f53cbda5f43eff23317",
+      "source_git_mode": "100644",
+      "bytes": 7849
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/references/regression.md",
+      "sha256": "39ccf444ec621c1e4c89fe4ba56db5d5b7b3c55bce12cd4035fd6451f734c294",
+      "source_git_blob_sha": "f3580e72a6939cafaeade9f8ac4ce7c299347061",
+      "source_git_mode": "100644",
+      "bytes": 3960
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/references/segmentation.md",
+      "sha256": "7495a53b149750c2fc310a545c9f9b27523626f5d38689cde34ec9585450573a",
+      "source_git_blob_sha": "9807d930bea047bee4b31e021f569e262a6c4dfc",
+      "source_git_mode": "100644",
+      "bytes": 4924
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/references/similarity_search.md",
+      "sha256": "9d803e450a82dd864f7f7b8859fe7dc2d210b14369d0ae2ab8b74922446741e5",
+      "source_git_blob_sha": "d5a1e5cdb021cffa1298d468805bfb15d269dbf5",
+      "source_git_mode": "100644",
+      "bytes": 5242
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/aeon/references/transformations.md",
+      "sha256": "e7807df13949b036f30212d98b921ad6f31e0720d145ff3196f85a3584788da4",
+      "source_git_blob_sha": "17ec86e5a78c237140ce01f0d29a502775bfdcb9",
+      "source_git_mode": "100644",
+      "bytes": 7725
+    }
+  ]
 }

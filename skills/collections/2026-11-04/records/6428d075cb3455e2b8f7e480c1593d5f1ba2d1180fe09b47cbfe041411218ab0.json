@@ -1,0 +1,121 @@
+{
+  "id": "ahmet-cetinkaya/dotfiles@b02647b5cbbf2cd9c2cb84345d8d05c1d413f836:agent-ctrl/profiles/godot/skills/godot-performance-optimization/SKILL.md",
+  "repository": "ahmet-cetinkaya/dotfiles",
+  "source_url": "https://github.com/ahmet-cetinkaya/dotfiles/blob/b02647b5cbbf2cd9c2cb84345d8d05c1d413f836/agent-ctrl/profiles/godot/skills/godot-performance-optimization/SKILL.md",
+  "source_path": "agent-ctrl/profiles/godot/skills/godot-performance-optimization/SKILL.md",
+  "source_commit": "b02647b5cbbf2cd9c2cb84345d8d05c1d413f836",
+  "retrieved_at": "2026-11-04T21:22:35.345412+00:00",
+  "source_git_blob_sha": "bc31603c7e864a4c0151c33359d3622a6f2a28ee",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "godot-performance-optimization",
+  "description": "Expert blueprint for performance profiling and optimization (frame drops, memory leaks, draw calls) using Godot Profiler, object pooling, visibility culling, and bottleneck identification. Use when diagnosing lag, optimizing for target FPS, or reducing memory usage. Keywords profiling, Godot Profiler, bottleneck, object pooling, VisibleOnScreenNotifier, draw calls, MultiMesh.",
+  "sha256": "17a4d132f0c18bea4864386fbf15793a4a203126a2364d610673a332c487bd12",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "agent-ctrl/profiles/godot/skills/godot-master/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ahmet-cetinkaya/dotfiles/b02647b5cbbf/agent-ctrl/profiles/godot/skills/godot-performance-optimization/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-performance-optimization/scripts/custom_monitor_profiler.gd",
+      "sha256": "44f15fa7e4ce03286ba3e16e58eae134fbdbf2694d59df1ed29e0d6e688ff84e",
+      "source_git_blob_sha": "a969062043e7cd8cecefc26ce71f929fad7bd5c7",
+      "source_git_mode": "100644",
+      "bytes": 567
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-performance-optimization/scripts/custom_performance_monitor.gd",
+      "sha256": "38010b618cc6e33a436cd749d0302291c848af87e0605da199ea88ea1cec2f28",
+      "source_git_blob_sha": "490199d559dc13a363c5b1c5226dddb6bc3bb2f2",
+      "source_git_mode": "100644",
+      "bytes": 1523
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-performance-optimization/scripts/low_level_physics_query.gd",
+      "sha256": "62711d898e6237c1124bad48708d8f42106bc830cd3a26ab7f932693c0ea793c",
+      "source_git_blob_sha": "1d621c471c94f3c43530c9337179ed7378ae3e36",
+      "source_git_mode": "100644",
+      "bytes": 574
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-performance-optimization/scripts/manual_culling_logic.gd",
+      "sha256": "c64a5f776b60b2384fda20876a6cb784f856b5101f988afaa6d42716c5e05995",
+      "source_git_blob_sha": "9b2b70408ad0d4113df4e4d193038dad975f078d",
+      "source_git_mode": "100644",
+      "bytes": 509
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-performance-optimization/scripts/multimesh_foliage_manager.gd",
+      "sha256": "26b08d721244a97c7e5a8b9d6c8914565b4dc3b69d7a5a44dde087f09eb18000",
+      "source_git_blob_sha": "6de5c1595c39d5e4b2d1a796d17d470b2bb3fba2",
+      "source_git_mode": "100644",
+      "bytes": 1601
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-performance-optimization/scripts/multimesh_optimizer.gd",
+      "sha256": "5c5a47ae9cf39d219df732ccd20ac9a5771e0163a382511f69abb3670068bda7",
+      "source_git_blob_sha": "ac101573eb3a6c243d1c3d560a835ec9a577d8e8",
+      "source_git_mode": "100644",
+      "bytes": 539
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-performance-optimization/scripts/navigation_agent_optimization.gd",
+      "sha256": "542b64f2a5931f0f121aaf94803dea922d2a2157740cb96ec027e37c988fb29f",
+      "source_git_blob_sha": "ff7090bd742df8671cddbf4d369f3b8ebbf892c6",
+      "source_git_mode": "100644",
+      "bytes": 466
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-performance-optimization/scripts/object_pool_system.gd",
+      "sha256": "442b3d29720fc7f7cc6f24323cd1fda1e35763a712993dd9e81f1f23b8f1dcc0",
+      "source_git_blob_sha": "0e9cc67c8a5c953286358637ace93d7179bcad40",
+      "source_git_mode": "100644",
+      "bytes": 830
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-performance-optimization/scripts/rendering_server_direct.gd",
+      "sha256": "834a40e60f411c5a1212bfa4752c29b3e86da2b0a8bd16985a9f1d019820feea",
+      "source_git_blob_sha": "a8b0f0e8655abc8ca05b452ebb6b7c282551f074",
+      "source_git_mode": "100644",
+      "bytes": 646
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-performance-optimization/scripts/shared_resource_strategy.gd",
+      "sha256": "84f8fd74242096e0cd95f8c291c8b00affcb2eb576b64b6538fd06f87ca98892",
+      "source_git_blob_sha": "66a70438a15650e3b9431f61662b023792ab53f8",
+      "source_git_mode": "100644",
+      "bytes": 471
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-performance-optimization/scripts/texture_array_batching.gd",
+      "sha256": "fb14d6db22afcca6d5d98d8196f0abab3bbd60988187f5086147f5a572edb74d",
+      "source_git_blob_sha": "c8f1a6668852849247c88de9c58d181a53ce051c",
+      "source_git_mode": "100644",
+      "bytes": 465
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-performance-optimization/scripts/worker_thread_pool_manager.gd",
+      "sha256": "55a7de02bd4301c67e93067ebff2f7436328be35f5aa680c59825d296c3120ea",
+      "source_git_blob_sha": "7c5bde8b312187f037b991ee795bf18ccecd00da",
+      "source_git_mode": "100644",
+      "bytes": 604
+    }
+  ]
+}

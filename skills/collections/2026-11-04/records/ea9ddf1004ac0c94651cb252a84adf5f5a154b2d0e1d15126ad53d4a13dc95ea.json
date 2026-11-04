@@ -4,21 +4,28 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/presentation-builder/SKILL.md",
   "source_path": ".agent-skills/presentation-builder/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:30:46.224133+00:00",
+  "retrieved_at": "2026-11-04T20:43:42.279098+00:00",
   "source_git_blob_sha": "a56daee3947975d83eaf162b06e1d390a1cff8c8",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:46.224133+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "presentation-builder",
-  "description": "Build real deck artifacts when the user needs editable slides, not just prose: investor decks, roadmap",
+  "description": "Build real deck artifacts when the user needs editable slides, not just prose: investor decks, roadmap/QBR decks, launch decks, architecture/demo decks, workshop/training decks, and game pitch or milestone decks. Use when the job is to choose one deck mode, one smallest useful artifact packet, and one honest handoff surface (HTML review, PPTX, PDF, Google Slides, or Figma Slides). Triggers on: presentation, slide deck, slides, pitch deck, roadmap deck, investor deck, launch deck, architecture review deck, demo deck, workshop slides, keynote, board deck, QBR deck, and game pitch deck. Route long-form docs to `technical-writing`, end-user tutorials to `technical-writing`, research manuscripts to `research-paper-writing`, and broad marketing planning to `marketing-automation`.",
   "sha256": "60723526649a8202adf1899a710c00fb649994c8bd84680dd593ebf954164925",
   "candidate_categories": [
     "information",
@@ -33,9 +40,52 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/presentation-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/presentation-builder/SKILL.toon",
+      "sha256": "1c55101f3796fd19691debc66892cbdfa3162dc4c517c400e46a747635ad605b",
+      "source_git_blob_sha": "85f31bf22825594d8ba910d2ae61319f1427503f",
+      "source_git_mode": "100644",
+      "bytes": 729
+    },
+    {
+      "source_path": ".agent-skills/presentation-builder/evals/evals.json",
+      "sha256": "3ee76f4ded70ac530dc384a84e4af3a119133644698ca6c164ad05c5f0eae89c",
+      "source_git_blob_sha": "765ddc2b04d4eb512b9ae8370b2cc6f7a2908f1a",
+      "source_git_mode": "100644",
+      "bytes": 3625
+    },
+    {
+      "source_path": ".agent-skills/presentation-builder/references/artifact-packets-and-last-mile-handoffs.md",
+      "sha256": "028db5892a8b31287640a7188c47e3e0736534d40a7bc50f4c99ee941fba3f09",
+      "source_git_blob_sha": "fedd5ed35b3d783b04c94b08012ae5f80d70c0cf",
+      "source_git_mode": "100644",
+      "bytes": 4310
+    },
+    {
+      "source_path": ".agent-skills/presentation-builder/references/presentation-modes-and-routing.md",
+      "sha256": "847f8c71e6ec5b2dfbed1579ee9841d11fffd8b7e367cc3dc18ef0362e898055",
+      "source_git_blob_sha": "025461d3a5e88ea87351f36a7caa524847f91995",
+      "source_git_mode": "100644",
+      "bytes": 2225
+    },
+    {
+      "source_path": ".agent-skills/presentation-builder/references/review-and-export-checklist.md",
+      "sha256": "55e75385b62a465116fbee157ceae5822dced782a73521a4268a2f3c24e975ee",
+      "source_git_blob_sha": "905e929c2fe8f89ff49fad1b836e8888e420d686",
+      "source_git_mode": "100644",
+      "bytes": 1518
+    },
+    {
+      "source_path": ".agent-skills/presentation-builder/references/source-and-handoff-patterns.md",
+      "sha256": "4cd0b859693d24d8feac8d65b9cc28fe1cefb961eef8622272eeab4e803c5bd3",
+      "source_git_blob_sha": "be149bee32b3ad542c8dd83c98e6f98a905ce318",
+      "source_git_mode": "100644",
+      "bytes": 1464
+    }
+  ]
 }

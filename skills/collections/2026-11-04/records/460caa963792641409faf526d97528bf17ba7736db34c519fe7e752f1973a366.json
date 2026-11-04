@@ -1,0 +1,65 @@
+{
+  "id": "zts212653/clowder-ai@42017e0cea07e3e259e7fb183be70433f05e131c:cat-cafe-skills/browser-automation/SKILL.md",
+  "repository": "zts212653/clowder-ai",
+  "source_url": "https://github.com/zts212653/clowder-ai/blob/42017e0cea07e3e259e7fb183be70433f05e131c/cat-cafe-skills/browser-automation/SKILL.md",
+  "source_path": "cat-cafe-skills/browser-automation/SKILL.md",
+  "source_commit": "42017e0cea07e3e259e7fb183be70433f05e131c",
+  "retrieved_at": "2026-11-04T20:16:47.597257+00:00",
+  "source_git_blob_sha": "a0bd63c8d7db7c0b12afd263f4bb7e049422467b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3668,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:决策分析:page2",
+    "skillsmp:pagination-followup:论文阅读:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "browser-automation",
+  "description": "浏览器工作流总路由：为外部网站浏览、登录态流程、浏览器自动化、证据采集选择合适后端。 Use when: 需要操作外部网站、登录页、JS 重页面、没有 webfetch/VL 但需要浏览器、或需要在多种浏览器工具之间路由。 Not for: localhost 页面预览（用 browser-preview）、本地 WebApp 确定性测试（用 webapp-testing）、简单网页抓取/搜索。 Output: 选定浏览器后端 + 执行路径 + 证据/结果。",
+  "sha256": "2d751b6b7bd55375e15577796e71b963d5156bade775ad3cd7ded3f97e7ca3fe",
+  "candidate_categories": [
+    "information",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zts212653/clowder-ai/42017e0cea07/cat-cafe-skills/browser-automation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cat-cafe-skills/browser-automation/refs/agent-browser.md",
+      "sha256": "e5eee2b91d09b277026deec6ef2e98f363248b80a8c5678577d0850f5e9e88f3",
+      "source_git_blob_sha": "c0f334601cf48ce1b6a8657342e91f4630e4bf3b",
+      "source_git_mode": "100644",
+      "bytes": 2057
+    },
+    {
+      "source_path": "cat-cafe-skills/browser-automation/refs/pinchtab.md",
+      "sha256": "bdd0b65fe15f37b14be9f3f1aa1d01ad11ce4e7a66951acb19531fbf284c6cd5",
+      "source_git_blob_sha": "4ef9663268ca1924c4715b89345215636c8da26b",
+      "source_git_mode": "100644",
+      "bytes": 3231
+    },
+    {
+      "source_path": "cat-cafe-skills/browser-automation/refs/playwright-mcp.md",
+      "sha256": "d7014470b3a2c122b2a20e6eb3865691fdf959429a861d38a832f4cce9824923",
+      "source_git_blob_sha": "fa347140f0476dba2d68bb09f0cb37e2b2428b54",
+      "source_git_mode": "100644",
+      "bytes": 3677
+    },
+    {
+      "source_path": "cat-cafe-skills/browser-automation/refs/playwriter.md",
+      "sha256": "7e8c099b7ac0ab4fc3699f1bae9890de825c100184af8a258082fbf478926115",
+      "source_git_blob_sha": "a43f43a306db4068c31704571187bf35ec3933a4",
+      "source_git_mode": "100644",
+      "bytes": 2261
+    }
+  ]
+}

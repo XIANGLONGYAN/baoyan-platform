@@ -1,0 +1,108 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/credit-review-expert/credit-case-intake-check/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/credit-review-expert/credit-case-intake-check/SKILL.md",
+  "source_path": "DianJin-SKILLS/credit-review-expert/credit-case-intake-check/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T20:37:56.876224+00:00",
+  "source_git_blob_sha": "bd52d56b8853c27c3fd29a4adaea7a676cb1ae35",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2",
+    "skillsmp:pagination-followup:模拟面试:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "credit-case-intake-check",
+  "description": "授信申请案件进件合规检查技能。对客户提交的授信申请材料进行完整性校验、基本信息有效性核查、申请金额合理性审查,输出材料清单状态(齐全/缺失)、缺失项严重度分级(阻断/建议补充/信息提示),并给出补充指引。触发词包括:\"进件检查\"、\"进件材料检查\"、\"case intake check\"、\"帮我检查一下进件材料\"、\"这个案子材料齐了吗\"、\"材料校验\"、\"进件合规检查\"、\"检查授信材料\"。不适用于:贷后管理、风险分类调整、不良资产处置、授信审批决策、客户经理访前分析(请使用pre-visit-credit-analysis)、或无具体案件背景的一般合规咨询。",
+  "sha256": "c808059f5ee76978c54d80ddf453519d17d82980a5c6c6e8b776a9cdfd535f21",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/credit-review-expert/credit-case-intake-check/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/credit-case-intake-check/PROVENANCE.md",
+      "sha256": "ffda69dbe26ee85530a3297dabe39d34b74c46cb68a5182dc0d44b3cfe13dcc1",
+      "source_git_blob_sha": "b91cb04b42eaee2e1d28df464903a74bea9b950e",
+      "source_git_mode": "100644",
+      "bytes": 8095
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/credit-case-intake-check/provenance/01-regulatory-review/README.md",
+      "sha256": "2a4a00fe6843204c6239b990d59a9a0d2b94402739c32528fff904bb696f3a22",
+      "source_git_blob_sha": "f4e14a07c0759e8351c319f0236ef757088c50bb",
+      "source_git_mode": "100644",
+      "bytes": 1987
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/credit-case-intake-check/provenance/02-rule-extraction/README.md",
+      "sha256": "f6425fdb1ee03b6130bb0a20db2ada40f930639d7f561ba90a28cf396baae36f",
+      "source_git_blob_sha": "71d89121e93d7dca6b5756f3f695699069c367ef",
+      "source_git_mode": "100644",
+      "bytes": 2182
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/credit-case-intake-check/provenance/03-structured-design/README.md",
+      "sha256": "8931539267f3c32313dced40d7e9e53d618fa5dbda72430318afc3d402bb5b61",
+      "source_git_blob_sha": "f12db7843d719c8224e2c51a2a3a6cfacca1ba75",
+      "source_git_mode": "100644",
+      "bytes": 1563
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/credit-case-intake-check/provenance/04-skill-synthesis/README.md",
+      "sha256": "026f3e044bbed121e5dc40bade7dcdec411dc21b97f7d4b4373515efde66ed8a",
+      "source_git_blob_sha": "9af922b62c5f469ae65abbc068bb076d534b8e72",
+      "source_git_mode": "100644",
+      "bytes": 2686
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/credit-case-intake-check/scripts/requirements.txt",
+      "sha256": "312e856e85b81f4afa4fae6d197e9f6c5b76861557c1e59eb2d47096dcadff4f",
+      "source_git_blob_sha": "6f7fa7a22a635a5eefe919b9a1fe1bdf46e3a00b",
+      "source_git_mode": "100644",
+      "bytes": 231
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/credit-case-intake-check/scripts/validate_intake_check.py",
+      "sha256": "3f389933b1a3f71b9a5c8497fcb483585b28333bf4a2d4b669e7c35541ed0fc0",
+      "source_git_blob_sha": "01c464446017b31b58b46fa1fbf3931a001f806d",
+      "source_git_mode": "100644",
+      "bytes": 7179
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/credit-case-intake-check/tests/golden/TC001_standard_new_customer.md",
+      "sha256": "cbdffb67bf22fe9162edae33647188ef0454d02481b4b98a2bd6a443f1409b79",
+      "source_git_blob_sha": "45969f5e6bc29f0d7e3f1606f0c730281101c41c",
+      "source_git_mode": "100644",
+      "bytes": 7603
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/credit-case-intake-check/tests/golden/TC012_I1_rejection.md",
+      "sha256": "7c1b00ab67925d9674f11283afeadc25ae0fb989b900f1979cd28860c6cf4bcd",
+      "source_git_blob_sha": "9446565920f3d798ee25c16387ea415a8fa212bf",
+      "source_git_mode": "100644",
+      "bytes": 7722
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/credit-case-intake-check/tests/test_cases.yaml",
+      "sha256": "a2fd702574441d415038e5b2ff60fc284f56c2a8a069dde71714d8bb601b4223",
+      "source_git_blob_sha": "3ff10e1697e29cf618de192e436625bf4b79e2cd",
+      "source_git_mode": "100644",
+      "bytes": 8570
+    }
+  ]
+}

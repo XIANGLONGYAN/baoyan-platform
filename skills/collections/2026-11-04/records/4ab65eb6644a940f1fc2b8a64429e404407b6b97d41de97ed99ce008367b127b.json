@@ -1,0 +1,213 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/knowledge-graph-skill/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/knowledge-graph-skill/SKILL.md",
+  "source_path": "data/knowledge-graph-skill/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:22:26.618587+00:00",
+  "source_git_blob_sha": "cc489c93324ad0a6a6dc85345e94032dcd4e0fc3",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "knowledge-graph",
+  "description": "Embedded knowledge graph for persistent structured knowledge. ALWAYS use proactively — do NOT wait for user to ask. Auto-triggers on: (1) any mention of people, projects, devices, services, organizations, or infrastructure — search KG first, add if new, (2) decisions or architectural choices worth remembering, (3) credentials or API keys (store in vault), (4) relationships between entities (who owns what, what runs where, what depends on what), (5) recurring concepts, principles, or lessons learned, (6) preferences and opinions (likes, dislikes, reviews), (7) places and locations (where someone lives, travels, frequents), (8) life events and milestones (birthdays, trips, meetings), (9) habits and routines (daily patterns, recurring behaviors), (10) knowledge artifacts — research papers, articles, insights, ideas, interesting facts shared by the user, (11) know-how and procedures — how to do something, debugging approaches, workflows, mental models, problem-solving frameworks. Also use when recalling facts, answering questions about known entities, or needing structured context. Run install script on first use. NOT for: ephemeral daily notes (use memory/), transient conversation, or",
+  "sha256": "94f70c245045c4788b0fd5bbee3112dd7cb8fbea00902e7f5c1a9f75c15e85f0",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/knowledge-graph-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/knowledge-graph-skill/DESIGN.md",
+      "sha256": "7ec3c8c92d65a71272e5d51244f5e8002b83ec83ae92792a2e696d55ddbef3db",
+      "source_git_blob_sha": "61bbbddcfd577926e864b022def6ce523cb4d8c9",
+      "source_git_mode": "100755",
+      "bytes": 29079
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/README.md",
+      "sha256": "327a8c08c81ff92073e9aa6a65eaba75df380b8d2051c435d504c6b638b3737a",
+      "source_git_blob_sha": "f8671e40699c280038ce4c8f9defd2eff8a5854f",
+      "source_git_mode": "100755",
+      "bytes": 6903
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/data/kg-defaults.json",
+      "sha256": "c399526b28d0e589a62a201026e857c0babb99c5b0723da204415a1f0ea45939",
+      "source_git_blob_sha": "dd6183f4e0ded55cdbda8387a561b9447ec39718",
+      "source_git_mode": "100755",
+      "bytes": 754
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/lib/config.mjs",
+      "sha256": "4c6baf98c0668ac8f30efef72996a88c858031dc6b7474e1b7fd1da7a6502ef6",
+      "source_git_blob_sha": "adf2fa45ab2253e8c255fa0f2b86f67bc21e9f23",
+      "source_git_mode": "100755",
+      "bytes": 6260
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/lib/graph.mjs",
+      "sha256": "09ac9663ad996c63e024dea6f418a627b4ed83eaf1703938bc1a4b0374d10300",
+      "source_git_blob_sha": "7d65559b4d9321dff1a2b11cd405250004507594",
+      "source_git_mode": "100755",
+      "bytes": 7706
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/lib/query.mjs",
+      "sha256": "47a8759e3229a96a494761190fe87a6438afd3cd4e9542b528ccd22be54de69e",
+      "source_git_blob_sha": "6381635709705cd29e53095670c5e2db64447108",
+      "source_git_mode": "100755",
+      "bytes": 10114
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/lib/reader.mjs",
+      "sha256": "50905feae755b2627abf3a66b43c3a72a790c569650ab4740eec5e3bd27ba8e1",
+      "source_git_blob_sha": "1a5811247ee0f0f07a6b069b98a21e3568f6c011",
+      "source_git_mode": "100755",
+      "bytes": 8194
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/lib/serialize.mjs",
+      "sha256": "eb407c79d91aa9718c11b4ba4b6d5cdb7f8f53e982db15b4aecac8734583c57e",
+      "source_git_blob_sha": "5b3b828f84d4db295411c136a12fd2eb74f3b7d3",
+      "source_git_mode": "100755",
+      "bytes": 8900
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/lib/vault.mjs",
+      "sha256": "cbe0a70572a94d8903618ea0f7ab08c8b81551a6f93accacd2506ba4593ecc71",
+      "source_git_blob_sha": "4c13da594392803f105314c6f8cae1a750ae5bbe",
+      "source_git_mode": "100755",
+      "bytes": 3253
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/package.json",
+      "sha256": "d72005333ce59ce599197662c891fb561de06de4d228d457d9a202262c967ba8",
+      "source_git_blob_sha": "370e1684483fa825ee6a0c04f9a395e4f6698f5d",
+      "source_git_mode": "100755",
+      "bytes": 1024
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/add.mjs",
+      "sha256": "be8ed57d05cd0a33978f1e8810bbbe8ae5b62d22b6c44204704172b3a71e63af",
+      "source_git_blob_sha": "f5c919967dfc0c63eaf2a8268bfa388c1846db0a",
+      "source_git_mode": "100755",
+      "bytes": 3564
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/config.mjs",
+      "sha256": "66e25a03540163f77b24de43e109c0428f953808f2b4cad27cd150601d1951f9",
+      "source_git_blob_sha": "b4b74e562737c7c68e3f6a8f0ca3f1611f934707",
+      "source_git_mode": "100755",
+      "bytes": 4178
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/consolidate.mjs",
+      "sha256": "ea48cbe2c41209e004f7a40250fa4118e7306b6e84a69bc6d4274b2c5761a5ab",
+      "source_git_blob_sha": "aa3e7ef542b2cc077fe3cd75b9984e563794089f",
+      "source_git_mode": "100755",
+      "bytes": 4455
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/depth-check.mjs",
+      "sha256": "6bd754d049c5718bfd26c7d6e8facb2b8bac96d9c06a4e60f3e719839cf80f51",
+      "source_git_blob_sha": "4ad186901b1c956251d1d8bc4f627eee4d8c621b",
+      "source_git_mode": "100755",
+      "bytes": 13205
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/export.mjs",
+      "sha256": "e335c8263e49feefa932f033b93e503d19d74ee336521be3ce35bf796ceb8c62",
+      "source_git_blob_sha": "0c03b31c18e1db8b8afc8381060a0af2d422069b",
+      "source_git_mode": "100755",
+      "bytes": 3170
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/import-memory.mjs",
+      "sha256": "b3fa8f0d562961713a6fd7013ae8a742f74f38494cc1ad1e9bf84dac0c839943",
+      "source_git_blob_sha": "d94fe850eda2cbf2d8d9cd67d6ededcc020c4026",
+      "source_git_mode": "100755",
+      "bytes": 10028
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/install.mjs",
+      "sha256": "1f86ce6b375c73799bb6d945d7e7503a118ea2a9d510dcf8e676510ce003084f",
+      "source_git_blob_sha": "f0466e53ad0739feca87f9591b8ca382fe1076d5",
+      "source_git_mode": "100755",
+      "bytes": 14341
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/merge.mjs",
+      "sha256": "8cf546b7bb92e427ccf6f7513f229834274fcb289d8b10dfcc59f7489b80d1e1",
+      "source_git_blob_sha": "59db4dc894526c1c2e90f449712bb82959310ea8",
+      "source_git_mode": "100755",
+      "bytes": 796
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/query.mjs",
+      "sha256": "5aa0e00e48be5aa3db44c80710eeaa261a960cda106cfdecb52560d896962eb4",
+      "source_git_blob_sha": "1305e9f18cf4cb43b94c7d40283be30b2d0dc079",
+      "source_git_mode": "100755",
+      "bytes": 6853
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/remove.mjs",
+      "sha256": "4a5ccc9b3f88ee2911a691db92b5efdf299f4107bcd265ac65820af73fbb94d7",
+      "source_git_blob_sha": "8e197b2abf4bd6116fe701bb3d70d2723ec81006",
+      "source_git_mode": "100755",
+      "bytes": 1237
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/summarize.mjs",
+      "sha256": "ee2d28091a7e5dce7a827dc34b67b396cd7f14278708a934a8d061003c41148d",
+      "source_git_blob_sha": "b15e410d1438f22195f4e688ec11d4b625580fc8",
+      "source_git_mode": "100755",
+      "bytes": 865
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/test-retrieval.mjs",
+      "sha256": "74c7ecf36d9c2614de5e6d53a2feff708179286ac272e4348eb306fa1f2d6869",
+      "source_git_blob_sha": "1ccf778bff95a6668cfa73147692aa4eb60b53c4",
+      "source_git_mode": "100755",
+      "bytes": 17844
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/validate-kg.mjs",
+      "sha256": "d578e4113ccd53c06bfd277ba002783cf07e4632c50300cb586553c5c3086f8e",
+      "source_git_blob_sha": "19e22e695bcb90d4cf175561de1d2d9bda8f3cfc",
+      "source_git_mode": "100755",
+      "bytes": 20539
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/vault.mjs",
+      "sha256": "201b00b112af5fe793e1e748d3c80560bc40b699bc0e0fa33372e08239179379",
+      "source_git_blob_sha": "62f391d838082e1d4e681ff3bf669516c553b8c5",
+      "source_git_mode": "100755",
+      "bytes": 1800
+    },
+    {
+      "source_path": "data/knowledge-graph-skill/scripts/visualize.mjs",
+      "sha256": "acaca5c929bbd5b70dda7e00ea6dbc7ed8a4d14f2484122b0426ef30f953c065",
+      "source_git_blob_sha": "daaca4b653c49b70d69b6b5c22ac414b26f1bece",
+      "source_git_mode": "100755",
+      "bytes": 29924
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/rpi-cpu-monitor/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/rpi-cpu-monitor/SKILL.md",
+  "source_path": "data/rpi-cpu-monitor/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T22:00:10.550629+00:00",
+  "source_git_blob_sha": "f9c5dadd3c3bf43390b9ff0ed3438eef6955fa79",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "rpi-cpu-monitor",
+  "description": "树莓派 CPU 温度监控。当需要监控树莓派 CPU 温度时使用此 skill。功能：(1) 读取当前 CPU 温度，(2) 设置定时监控任务，(3) 温度超标时自动告警。支持 crontab 方案（零消耗，推荐）和 OpenClaw cron 方案。",
+  "sha256": "0dff9a91e96bf98ccacad97d36d9ffb03e05786246d4bcfeeb7c14af56679c24",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/rpi-cpu-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/rpi-cpu-monitor/scripts/cpu-temp-monitor.sh",
+      "sha256": "6ea2509de54443d56b9f686166f5362b2ee6115e973106625ba49a444cb8c6db",
+      "source_git_blob_sha": "18fa7280a5e476bb9b2ab588e5914e17a6847542",
+      "source_git_mode": "100755",
+      "bytes": 782
+    }
+  ]
+}

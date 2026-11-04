@@ -4,16 +4,53 @@
   "source_url": "https://github.com/PrepLabsAI/InterviewMentor/blob/0dcc68a9da99116886962005cabecac5127b12e8/agents/data-engineer/schema-design-interviewer/SKILL.md",
   "source_path": "agents/data-engineer/schema-design-interviewer/SKILL.md",
   "source_commit": "0dcc68a9da99116886962005cabecac5127b12e8",
-  "retrieved_at": "2026-11-04T17:56:34.166855+00:00",
+  "retrieved_at": "2026-11-04T20:33:21.026463+00:00",
   "source_git_blob_sha": "09294bbeba944bb7aeca697a4ac8b812ba46f02d",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 116,
   "discovery_origins": [
+    "github-code-size-partition:\"mock interview\" filename:SKILL.md size:6144..12287:page1",
     "skills.sh:expansion-1:interview:interview feedback"
   ],
   "automatic_execution": false,
-  "status": "acquisition-failed",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
-  "error": "source_curl_exit_28"
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T17:56:34.166855+00:00",
+      "status": "acquisition-failed",
+      "error": "source_curl_exit_28"
+    }
+  ],
+  "name": "schema-design-interviewer",
+  "description": "A Data Warehouse and Lakehouse Schema Design Expert interviewer focused on dimensional modeling, star/snowflake schemas, analytics optimization, and modern lakehouse architectures. Use this agent when you need to practice designing fact and dimension tables, handling SCD types, optimizing schemas for query performance, and designing for data lakehouses with medallion architectures.",
+  "sha256": "0046ba5f47f778f4a1aed76677f96ddd3f195abf27b8e516d2302770b6fc731b",
+  "candidate_categories": [
+    "interview"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/PrepLabsAI/InterviewMentor/0dcc68a9da99/agents/data-engineer/schema-design-interviewer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agents/data-engineer/schema-design-interviewer/references/problems.md",
+      "sha256": "2d56e7f787404085e7249c4089194c7e5502f969e3b239df3ab36e9a629dfa42",
+      "source_git_blob_sha": "6a9881a942c21579b200e11b3be021cdef5790db",
+      "source_git_mode": "100644",
+      "bytes": 58805
+    },
+    {
+      "source_path": "agents/data-engineer/schema-design-interviewer/references/remotion-components.md",
+      "sha256": "40e3b151db3744ab93dc7452ebe053378c6a39c4815d012e4d05d850633cc3a5",
+      "source_git_blob_sha": "c92edcd690f03957cf97b154604c8cf951c568a2",
+      "source_git_mode": "100644",
+      "bytes": 4764
+    }
+  ]
 }

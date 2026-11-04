@@ -4,19 +4,100 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/SKILL.md",
   "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:53:34.648014+00:00",
+  "retrieved_at": "2026-11-04T21:39:05.748630+00:00",
   "source_git_blob_sha": "ffba1b08089ebfc29236f1821a17c5173ad4b1a9",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/scripts/connectors/README.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/references/placement-telemetry-checklist.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/setup/deliverability-qa/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:53:34.648014+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "inbox-placement-monitor",
-  "description": "Use when the user asks to \"track where my emails are actually landing after I send",
+  "description": "Use when the user asks to \"track where my emails are actually landing after I send\", \"read my seed-list inbox vs spam vs promotions results\", \"trend my Gmail Postmaster / Microsoft SNDS reputation\", or \"did placement drop after my last send\"; produces a per-provider inbox/spam/promotions placement read, a domain/IP reputation trend from Postmaster + SNDS, a send-over-send delta with named regressions, and a reusable SEND-S placement snapshot on your own exported telemetry. Not for the pre-send SPF/DKIM/DMARC auth pre-flight — use deliverability-qa; not for computing the EQS or running the vetoes — use email-quality-auditor. 邮件收件箱落点监测/收件箱vs垃圾邮件/Postmaster声誉趋势",
   "sha256": "6fde430f359e05c031e22628ffe3c670dff02a303f2c86266756e74e5729941e",
   "candidate_categories": [
     "information",
@@ -31,9 +112,94 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/description_ar.txt",
+      "sha256": "bba71a4995cd08404d8f7f300054965d611f2a81eae5d9f23b94bd1277197848",
+      "source_git_blob_sha": "38f7dd91d25ae445dd5171fb1a2bac67cb38eeb6",
+      "source_git_mode": "100644",
+      "bytes": 1234
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/description_cn.txt",
+      "sha256": "727922b56a89a51a6bdb668c2eb964fa5baf37ab97471f0ff69eddce2a435066",
+      "source_git_blob_sha": "2de668dc9d521692bb42bc501c688d1c0332a6ee",
+      "source_git_mode": "100644",
+      "bytes": 751
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/description_de.txt",
+      "sha256": "fe34212a5c98ae5763f8864a13141d80428544b11a07e28dad96fc2990d5be79",
+      "source_git_blob_sha": "93ce0186f5d1891dbf87e3412ae76815a5f44870",
+      "source_git_mode": "100644",
+      "bytes": 947
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/description_en.txt",
+      "sha256": "7278c385d807ba92bbe0dd8e99b5747b1dd71b6a5d2d24819e8e2866a115f3fb",
+      "source_git_blob_sha": "7a8ff0e2c1c2147bc3b3c5dce412b9cc4aa62a96",
+      "source_git_mode": "100644",
+      "bytes": 711
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/description_es.txt",
+      "sha256": "3a070dfe48667f8974f872b3a8d8889993a59fe6c09e9a7a732626dcd0de30a6",
+      "source_git_blob_sha": "248a0030d8e9b5931768f034957d8479b42c7d97",
+      "source_git_mode": "100644",
+      "bytes": 957
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/description_fr.txt",
+      "sha256": "7a207b3f0fc6579fe7fd7b491aae8d10c7f699b7ed055163e4c8da700aacb16d",
+      "source_git_blob_sha": "eb65b9ae862b8098f6fd74018c413331a40112f2",
+      "source_git_mode": "100644",
+      "bytes": 919
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/description_it.txt",
+      "sha256": "1cca2730ee5cb155178e1a8290f4242f883ff27e98f802fe409c589ac5565326",
+      "source_git_blob_sha": "7d71ad63bf4e914b604043c3213355634e9d109f",
+      "source_git_mode": "100644",
+      "bytes": 887
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/description_ja.txt",
+      "sha256": "c7d1e75760fd21157a7080ac20775df7e5be79227579f8248d70052550e6c750",
+      "source_git_blob_sha": "a27f8a9ac22bf0642b3921b10a607ac62719d34a",
+      "source_git_mode": "100644",
+      "bytes": 1118
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/description_ko.txt",
+      "sha256": "304824d6fcfa4e10f8c7edf62ecb4de4c8ed55c3a191d76b2b15da38e109ddac",
+      "source_git_blob_sha": "fd7b986e9aa64f60884dd4570f136eb658d3043a",
+      "source_git_mode": "100644",
+      "bytes": 896
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/description_ru.txt",
+      "sha256": "64ccf9bd88c69ff165c1aa918cfee0edba9d04129f3023518901080a25eaf224",
+      "source_git_blob_sha": "e221c5ce035ab9038bc7fa685ee45f3fd6209c57",
+      "source_git_mode": "100644",
+      "bytes": 1488
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/description_tw.txt",
+      "sha256": "9f74dd77c81abbc5b54a30a1c02fc093a508247e570c721dae900ddf78e54f52",
+      "source_git_blob_sha": "e3afdfd69061de86a853d8bce1dbbe1f90dca24d",
+      "source_git_mode": "100644",
+      "bytes": 750
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/inbox-placement-monitor/stats.json",
+      "sha256": "1d13b960bd85a556ff64c075055a479cbf88aaf7d4bf8448a6be40ebe939caff",
+      "source_git_blob_sha": "a001bdd68bf32ee93483205b55c947ca84b3fcc3",
+      "source_git_mode": "100644",
+      "bytes": 70
+    }
+  ]
 }

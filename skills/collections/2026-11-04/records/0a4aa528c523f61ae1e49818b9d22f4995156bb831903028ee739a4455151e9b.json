@@ -1,0 +1,368 @@
+{
+  "id": "cat-xierluo/legal-skills@f5dafa46cd0c4b5bb2aee8ac40f38400cb6077c7:skills/pdf-processor/SKILL.md",
+  "repository": "cat-xierluo/legal-skills",
+  "source_url": "https://github.com/cat-xierluo/legal-skills/blob/f5dafa46cd0c4b5bb2aee8ac40f38400cb6077c7/skills/pdf-processor/SKILL.md",
+  "source_path": "skills/pdf-processor/SKILL.md",
+  "source_commit": "f5dafa46cd0c4b5bb2aee8ac40f38400cb6077c7",
+  "retrieved_at": "2026-11-04T20:44:26.227835+00:00",
+  "source_git_blob_sha": "2756f5b941807d2890de2b7f62ca7006723f85ff",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 775,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2",
+    "skillsmp:pagination-followup:幻灯片:page2",
+    "skillsmp:pagination-followup:模拟面试:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-processor",
+  "description": "PDF 处理工具，支持扫描件预处理、OCR 双层 PDF、页码添加、PDF 合并、解密、水印去除和压缩。本技能应在用户需要一键处理、优化或整理 PDF 文档时使用。不要用于：纯文本 PDF 内容编辑、PDF 阅读与批注、电子签名、非压缩目的的格式转换。",
+  "sha256": "6068c49a6b4c57ba9b0e06f28872cdfdac7d940785ab23ec0899f4d7ed745fe8",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/pdf-processor/LICENSE.txt",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/cat-xierluo/legal-skills/f5dafa46cd0c/skills/pdf-processor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pdf-processor/CHANGELOG.md",
+      "sha256": "1dd14ffd0a4a74a06ddd84382edae2d2d783ac2eb491ad52e56e52fcf2cd0e9d",
+      "source_git_blob_sha": "6c7eaf69c5c036450d6864105c2241fc2570b358",
+      "source_git_mode": "100644",
+      "bytes": 71723
+    },
+    {
+      "source_path": "skills/pdf-processor/LICENSE.txt",
+      "sha256": "ed4ff28c587cd8943f7198f3b14282bb0712b9775fcd3d82a699995318fe28de",
+      "source_git_blob_sha": "072ca2f4d45e104c7b26bea851941320f8394054",
+      "source_git_mode": "100644",
+      "bytes": 1090
+    },
+    {
+      "source_path": "skills/pdf-processor/archive/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/pdf-processor/config/.env.example",
+      "sha256": "2ada48d07772b25ca7d4d1b012d40520a1959100e3b890f3be2acd0ce4df56f0",
+      "source_git_blob_sha": "7024d0d90aa48de4f64b75a6c1ca8a8faf552c3b",
+      "source_git_mode": "100644",
+      "bytes": 1006
+    },
+    {
+      "source_path": "skills/pdf-processor/references/mineru-api-guide.md",
+      "sha256": "832d9a278b5b41b30da91944b582c97ee6db14c91d9a8e5db92c0c5384267513",
+      "source_git_blob_sha": "2740f8c324b1fc50681e3a1d4c7c83bb907fd182",
+      "source_git_mode": "100644",
+      "bytes": 6550
+    },
+    {
+      "source_path": "skills/pdf-processor/references/ocr-backend-guide.md",
+      "sha256": "b4567abb6874fe485fa09c8a055dba72fd07f9ee75def4c1a2a0f24d90ceb351",
+      "source_git_blob_sha": "43bee83125cd0bd6dd10c94952db8d2f028d863e",
+      "source_git_mode": "100644",
+      "bytes": 5937
+    },
+    {
+      "source_path": "skills/pdf-processor/references/ocr-corrections-reference.json",
+      "sha256": "47f8adf2325e0ff31a4a7963702443440c70d1d81709dac93e59775c9e7ecb8d",
+      "source_git_blob_sha": "b158aebc0e82fa103c811e941bc0b8e5890e8f08",
+      "source_git_mode": "100644",
+      "bytes": 2838
+    },
+    {
+      "source_path": "skills/pdf-processor/references/optional-dependencies.txt",
+      "sha256": "084905a120b7683d2b3b8f0063cef2e4859f7bd563a8605cdae4bdb1c9885e01",
+      "source_git_blob_sha": "c071971611f6ef41677c0952658fe44e256b031f",
+      "source_git_mode": "100644",
+      "bytes": 596
+    },
+    {
+      "source_path": "skills/pdf-processor/references/paddleocr-api-guide.md",
+      "sha256": "1d814cc5511d821c089deb34dded4c49eb63a3a8df53ee194823ddc92f4769c8",
+      "source_git_blob_sha": "a3175c7d98d231d6d71e807032fce6000e506215",
+      "source_git_mode": "100644",
+      "bytes": 18410
+    },
+    {
+      "source_path": "skills/pdf-processor/references/pdf-workflows.md",
+      "sha256": "e76b1d1e559592ba4d3d991a2414ce668230769ec3918063e4dcfc81670351b1",
+      "source_git_blob_sha": "50176b5f1cfd08d5fbd999de52338bcff0f0b983",
+      "source_git_mode": "100644",
+      "bytes": 5036
+    },
+    {
+      "source_path": "skills/pdf-processor/references/troubleshooting.md",
+      "sha256": "6590f19bfe560aa4f4604278d4da5a0cad3dfa569e7941c2deef827a72a8102b",
+      "source_git_blob_sha": "fddb7168669397b3cb262377f1a4cd8219c8b47c",
+      "source_git_mode": "100644",
+      "bytes": 5127
+    },
+    {
+      "source_path": "skills/pdf-processor/references/v27-alignment-baseline/baseline_results.json",
+      "sha256": "54e4936a014d7d469cec4dfe7a55e7871eb97b1ef4e0dcba11cd88297e59cc62",
+      "source_git_blob_sha": "8e0a43185e434df0a6942fc8d91ea932ae40115e",
+      "source_git_mode": "100644",
+      "bytes": 8225
+    },
+    {
+      "source_path": "skills/pdf-processor/references/v27-alignment-baseline/research_harness.py",
+      "sha256": "da09419a7c36aac4cece1c6254a94e2d6a5aec2b66bf15c2d4d85f8f9a07694e",
+      "source_git_blob_sha": "775a216acaf85a337070ce0a56d8dd98f8969c33",
+      "source_git_mode": "100644",
+      "bytes": 19122
+    },
+    {
+      "source_path": "skills/pdf-processor/references/v27-alignment-baseline/scanned_A_ocrmypdf.png",
+      "sha256": "9e2a8926042b37cca20e72d8b3552516e3d6741c0a86e68ce6ba85670b66e13c",
+      "source_git_blob_sha": "065bd4b30be23cb3927866c3d080a3555b2298d3",
+      "source_git_mode": "100644",
+      "bytes": 514541
+    },
+    {
+      "source_path": "skills/pdf-processor/references/v27-alignment-baseline/scanned_D_block_line.png",
+      "sha256": "aa10b0559be79f3a7935f33d5c911a04d918f2ec9f277a69d1fab356d4e1add7",
+      "source_git_blob_sha": "391ed8d5247f8026563c15248f3bc939acd1548a",
+      "source_git_mode": "100644",
+      "bytes": 388222
+    },
+    {
+      "source_path": "skills/pdf-processor/references/v27-alignment-baseline/scanned_D_block_para.png",
+      "sha256": "6aee98879d64be1b3e9e3a98ff3939e7c7fe96f3a80bee28691286a3f9f32466",
+      "source_git_blob_sha": "27dd92c52751ecf052936f8ff0375438369bd960",
+      "source_git_mode": "100644",
+      "bytes": 429220
+    },
+    {
+      "source_path": "skills/pdf-processor/references/v27-alignment-baseline/scanned_D_legacy_word.png",
+      "sha256": "dff9c9e1920e7d4c90aa1bc1dffa503a0267b9ed18e277e4c3cddc072c484247",
+      "source_git_blob_sha": "a31b2ea9296bc3db35929c8c57828ee8b3dc5ce0",
+      "source_git_mode": "100644",
+      "bytes": 437106
+    },
+    {
+      "source_path": "skills/pdf-processor/references/v27-alignment-baseline/v27-improved/scanned_D_line.png",
+      "sha256": "1fc24af91ead7108a5fff4087bee733322d81611f59a17adc1b17afd5816a1ac",
+      "source_git_blob_sha": "7904d38c1be18c90c989e15e7a957e7d32bfcf2f",
+      "source_git_mode": "100644",
+      "bytes": 387115
+    },
+    {
+      "source_path": "skills/pdf-processor/references/v27-alignment-baseline/v27-improved/scanned_D_para.png",
+      "sha256": "e8ad4397c9ec1d77dd839f87693eb3d98bb2585484500a060a45e7e5ecf40bf6",
+      "source_git_blob_sha": "65eda8cccd9199b59e3ae1c512f340f54ee1af3a",
+      "source_git_mode": "100644",
+      "bytes": 449079
+    },
+    {
+      "source_path": "skills/pdf-processor/references/v27-alignment-baseline/v27-improved/scanned_D_word.png",
+      "sha256": "1a5da9e058f5cf0c33db6f6955b63bf4ceca737eef19f4e8a99134ed17e00e21",
+      "source_git_blob_sha": "cc3ffb086d19bba4cf1ff3e943eb0cf302679db1",
+      "source_git_mode": "100644",
+      "bytes": 452609
+    },
+    {
+      "source_path": "skills/pdf-processor/references/v27-alignment-baseline/v27-improved/v27_final_summary.json",
+      "sha256": "794b86fc13ab57f45e9409a575520e47fe61827a4b651024d2161fbae26cdc07",
+      "source_git_blob_sha": "d7c8b00db355516d50c9e7999e59bc5525d24bda",
+      "source_git_mode": "100644",
+      "bytes": 2782
+    },
+    {
+      "source_path": "skills/pdf-processor/references/v27-alignment-baseline/v27-improved_results.json",
+      "sha256": "e8686465ec767114bc476d1c7c9fbaa0b39bea9a9cfd349f40aed6230f2072fe",
+      "source_git_blob_sha": "3c93763ca93473cba4a3317a6caf7cb4869b3346",
+      "source_git_mode": "100644",
+      "bytes": 7005
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-add-page-numbers.py",
+      "sha256": "5b09895d5dfc1f1f1a72e8f5bf0bc1818a090fa1812dd3adab9454e0ab78fac7",
+      "source_git_blob_sha": "bde25b83bf99b954312321cbf55edaf50ac19ae4",
+      "source_git_mode": "100755",
+      "bytes": 7316
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-compress.py",
+      "sha256": "4bc7382c2df3631c390630c348ae3a0599d78c55bcac994d41e5631423113f7f",
+      "source_git_blob_sha": "46da447ac795065c4621586250eb08bc437e459f",
+      "source_git_mode": "100644",
+      "bytes": 10362
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-decrypt.py",
+      "sha256": "ff0486c10f6574e7e97d426806c59ee69c96025d7c88c1ef9c0a5c8ebc5f1e7a",
+      "source_git_blob_sha": "4b6573f7189164a951aa4c8f42c915fed7dce31d",
+      "source_git_mode": "100644",
+      "bytes": 3992
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-merge.py",
+      "sha256": "069a7110669ca1164420c68de9cf777adead7b2a6be805a2f79db0fbf990bf3d",
+      "source_git_blob_sha": "ba5ede0a98f97b8bbc07f67b400b1998faff4952",
+      "source_git_mode": "100755",
+      "bytes": 7919
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-ocr-benchmark.py",
+      "sha256": "c9ea900d067fbee71968205b7beb2530e93607078621acfea12304eb3dec160d",
+      "source_git_blob_sha": "089108ed358127f223acbd82ad674ab892326b4c",
+      "source_git_mode": "100755",
+      "bytes": 14465
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-ocr-quality-check.py",
+      "sha256": "425b8fd047fd88ea57049d798e90a004a036af9002cbf38f5799aca53c7dd14d",
+      "source_git_blob_sha": "222b800553706ce7063c948d1b92728d64cea01f",
+      "source_git_mode": "100644",
+      "bytes": 11469
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-ocr.py",
+      "sha256": "ccfbb90bff20c2676211e7551935038fa51452ccfc31ea2da12eed2a7f8bc280",
+      "source_git_blob_sha": "357977346d3645dba67e4b7aeb468dee0f17ab32",
+      "source_git_mode": "100644",
+      "bytes": 36922
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-preprocess-core.py",
+      "sha256": "770e9cd78780fb583b6f96275685e0320cd046559aa99ad0f2202d2bf5793cef",
+      "source_git_blob_sha": "dbf46deb3f78b97723d1f4bf72d1e32ff47a0752",
+      "source_git_mode": "100644",
+      "bytes": 35633
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-preprocess-ocr.py",
+      "sha256": "72dcd6e8d03a4a262ddac39886293ee91ba6fd3ea5d4acca28d1009a8b3e5fc0",
+      "source_git_blob_sha": "3782ac799fa0f159bbf6c1dc71d21b0291f9768d",
+      "source_git_mode": "100644",
+      "bytes": 51368
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-remove-watermark.py",
+      "sha256": "99cbef50bcf880c592b0819962d8226e7dc8a1171e7433fe9de0ed4fc25941ce",
+      "source_git_blob_sha": "ffc03216f353783d347b91a89df47f83fd733b49",
+      "source_git_mode": "100644",
+      "bytes": 7605
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-rotate.py",
+      "sha256": "d1d4425478447ed5e12d3095dbb58bd29a84e6d693ca2f73755f62ad4bbf66d1",
+      "source_git_blob_sha": "325e792514a42a46ab34e6f6b06427e2783fbf1e",
+      "source_git_mode": "100644",
+      "bytes": 6487
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_ocr_corrections.py",
+      "sha256": "b8bbcc925d14f4b05f0392d09a28dd403d7e422f713434ec6561b2644f4173dc",
+      "source_git_blob_sha": "fdd735c4058514668a871a5af66173a37aa31457",
+      "source_git_mode": "100644",
+      "bytes": 9722
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_ocr_layered.py",
+      "sha256": "d5ee449dca0ec72c0d893376b10f5e6a018a2493b3e85a171b0295b0635e2687",
+      "source_git_blob_sha": "9f8f9a7d98991299be5fbbd6703dea244237140c",
+      "source_git_mode": "100644",
+      "bytes": 43916
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_ocr_mineru.py",
+      "sha256": "26740df174063c86eaa0cd49cabac38d00f60c232731c55804c394b64a743e00",
+      "source_git_blob_sha": "6bb1d550d50e1b3f5e2859679ebf14c07a107bc7",
+      "source_git_mode": "100644",
+      "bytes": 17517
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_ocr_paddle_api.py",
+      "sha256": "66265d2c20eb0df4257c4b60d70f74dc49f3ae1f862e24d5aef37e9b92755eba",
+      "source_git_blob_sha": "34287b956ba963950960fc451eb79baf728f72bc",
+      "source_git_mode": "100644",
+      "bytes": 47353
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_ocr_paddle_local.py",
+      "sha256": "b1ed15dc74d605428445988d6445489742a44c2ce57c97351a8546b8953d3ca2",
+      "source_git_blob_sha": "4e299955a270e25ecdc8dcaa7bce23f36124702b",
+      "source_git_mode": "100644",
+      "bytes": 11823
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_ocr_paragraphs.py",
+      "sha256": "da899395b66de5d51acb404e9b23f916889e7a3a4a450bf8556f927f1cdb99e1",
+      "source_git_blob_sha": "e6071f08818a6e8b64c31ab8a02f2cab438ce7ec",
+      "source_git_mode": "100644",
+      "bytes": 30186
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_ocr_rapid_local.py",
+      "sha256": "124da5d360f216e439a6646268d220313a2f241c0d08cddc00da2a7c2c16a6a3",
+      "source_git_blob_sha": "ac4607ce69c417b2460533db2776e82529054934",
+      "source_git_mode": "100644",
+      "bytes": 10691
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_preprocess_skew.py",
+      "sha256": "5ce7bbc9f4220f0a3ccb16483c2d190acf8471a934e15f95257f34680314cc85",
+      "source_git_blob_sha": "67bf9b28feee3b0520b43550e4b407dcd210d434",
+      "source_git_mode": "100644",
+      "bytes": 9602
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_runtime.py",
+      "sha256": "a0ae9166e864f0d344524eec9534828e6a975f88ac6597e88f4ec878ac830b48",
+      "source_git_blob_sha": "9581b84612f497e4116b9b1033f535bddcd0cbd5",
+      "source_git_mode": "100644",
+      "bytes": 10752
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/test_pdf_ocr_benchmark.py",
+      "sha256": "2df3cc8ed790283956314a6c5c468d81e5844969e44556c8461f76f22846c0cb",
+      "source_git_blob_sha": "b3f98e5eedacb53229cc4d473a6d4b1da101470d",
+      "source_git_mode": "100644",
+      "bytes": 5375
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/test_pdf_ocr_layered_v27.py",
+      "sha256": "8ff28c95b6ca43708f9897575b03dc7ecb7011c6a029f2b23fbeb652fe90f78a",
+      "source_git_blob_sha": "de8af878e5e218c797e9bc39be7099320750b5d4",
+      "source_git_mode": "100644",
+      "bytes": 28681
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/test_pdf_ocr_paragraphs.py",
+      "sha256": "4b0564e76372eb21c468d381d77ae5568ec18cd76cd9be410e1dd2fe1069baaf",
+      "source_git_blob_sha": "e36ee24618d35fc6a61eb81c1b5e98877e63538b",
+      "source_git_mode": "100644",
+      "bytes": 15802
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/test_pdf_preprocess_skew.py",
+      "sha256": "447c5e4fd5c7f3a330f69cb6247c9fb3727bd4dea205e867207b381d6b78b030",
+      "source_git_blob_sha": "1d7047005128e8a3bf5504f754ab9420b82b9867",
+      "source_git_mode": "100644",
+      "bytes": 2680
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/test_pdf_preprocess_speed_options.py",
+      "sha256": "79f5970c11d238d48c25303d76d1a8c6434381499e0c2e45868b707f29d0a6d2",
+      "source_git_blob_sha": "36e6a49224a15ab5009287159f26aad8cf957f8f",
+      "source_git_mode": "100644",
+      "bytes": 23571
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "id": "huytran1120/vie-agentic-skills@82ab22bd228a654a7eaa218686ba3da87d277db3:skills/glance-appwidget-updates-and-memory/SKILL.md",
+  "repository": "huytran1120/vie-agentic-skills",
+  "source_url": "https://github.com/huytran1120/vie-agentic-skills/blob/82ab22bd228a654a7eaa218686ba3da87d277db3/skills/glance-appwidget-updates-and-memory/SKILL.md",
+  "source_path": "skills/glance-appwidget-updates-and-memory/SKILL.md",
+  "source_commit": "82ab22bd228a654a7eaa218686ba3da87d277db3",
+  "retrieved_at": "2026-11-04T20:47:20.340488+00:00",
+  "source_git_blob_sha": "ee1363f1384e935969b53b8141e259b14c8f0641",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 50,
+  "discovery_origins": [
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..4607:page1",
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..6143:page1",
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:12288..24575:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page2",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..24575:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "glance-appwidget-updates-and-memory",
+  "description": "Manages Android AppWidget state updates, background syncs, and RemoteViews bitmap memory limits with Jetpack Glance (androidx.glance:glance-appwidget) and AppWidgetProvider receivers on Android 17 (API 37). Use this skill when configuring Android 17 (API level 37) compileSdk/targetSdk and AndroidManifest.xml widget receivers, refreshing frozen or stale Glance widget UI after CoroutineWorker DataStore preference updates (updateAppWidgetState), downsampling images within the WindowMetrics memory limit for SizeMode.Responsive, SizeMode.Exact, or LazyColumn, sharing content:// URIs with FileProvider, or fixing ActionCallback NoSuchMethodException and AppWidgetProvider ForegroundServiceStartNotAllowedException crashes with WorkManager. Don't use for Glance layout templates (suggest the glance-canonical-layouts skill) or in-app Compose screens.",
+  "sha256": "78e2513e895efc195be7830e47805efb9c87c8bc63401c92b4e3e6080703209f",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/glance-appwidget-updates-and-memory/LICENSE.txt",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/huytran1120/vie-agentic-skills/82ab22bd228a/skills/glance-appwidget-updates-and-memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/glance-appwidget-updates-and-memory/LICENSE.txt",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "source_git_blob_sha": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "source_git_mode": "100644",
+      "bytes": 11357
+    },
+    {
+      "source_path": "skills/glance-appwidget-updates-and-memory/references/AndroidManifest.xml",
+      "sha256": "05e781d9f266ba49a73c49081207e6a0fb79b5802f33e06b9678a6095475dee6",
+      "source_git_blob_sha": "04d773930519d16db5f34d120ae3b61e7d1b3875",
+      "source_git_mode": "100644",
+      "bytes": 1127
+    },
+    {
+      "source_path": "skills/glance-appwidget-updates-and-memory/references/ClassicWidgetImageUpdater.kt",
+      "sha256": "e1bb4a82b50e78fffab1e7baf1e91b4d6796670e35a801bf7d9945792f0f6268",
+      "source_git_blob_sha": "4f871f97373596346341a2a2faa207e3c182d041",
+      "source_git_mode": "100644",
+      "bytes": 2028
+    },
+    {
+      "source_path": "skills/glance-appwidget-updates-and-memory/references/FeedCollectionGlanceWidget.kt",
+      "sha256": "c2b4b6c607dcf413e2e06487afc374c7814976dd1c01d89a09ef27a2b261a5c9",
+      "source_git_blob_sha": "95b0dc01959f4e0868bf417021d863281c08d671",
+      "source_git_mode": "100644",
+      "bytes": 2380
+    },
+    {
+      "source_path": "skills/glance-appwidget-updates-and-memory/references/SampleGlanceWidget.kt",
+      "sha256": "17d2cc6abbeb2a8864cc61d048918620b582471c9cf69c9816fb313190bc1500",
+      "source_git_blob_sha": "1cefc059c2443ddb90c50d7d36c136101d8c0af6",
+      "source_git_mode": "100644",
+      "bytes": 4063
+    },
+    {
+      "source_path": "skills/glance-appwidget-updates-and-memory/references/WidgetBitmapUtils.kt",
+      "sha256": "f48763efda989c89e6dea73f5b90e1061006fa3e7466d8b4c03078ae21eea94e",
+      "source_git_blob_sha": "acd40a6aeaf9f428e0b2c122729a544736ad1568",
+      "source_git_mode": "100644",
+      "bytes": 4485
+    },
+    {
+      "source_path": "skills/glance-appwidget-updates-and-memory/references/WidgetStateAndActions.kt",
+      "sha256": "08651b83f7e34035dbabb43d64e980e25866827c19a5dbf7dfca3fd6776dfcca",
+      "source_git_blob_sha": "21a3f5e95d20b10b152e1c941becd549d128c074",
+      "source_git_mode": "100644",
+      "bytes": 1893
+    },
+    {
+      "source_path": "skills/glance-appwidget-updates-and-memory/references/android/about/versions/17/behavior-changes-17.md",
+      "sha256": "1bfb0486147bbbbb76c5684f56122555e5760a8747a1e71a45cfd3446faa61c9",
+      "source_git_blob_sha": "2ba57051b644f1dab7327076d3d9542c7cc54723",
+      "source_git_mode": "100644",
+      "bytes": 24035
+    },
+    {
+      "source_path": "skills/glance-appwidget-updates-and-memory/references/android/develop/ui/compose/glance/create-app-widget.md",
+      "sha256": "f2c51cc909abb77940e200b6e39c093f8a50245c8ab7e2033c3afba5e564defa",
+      "source_git_blob_sha": "384901d286547b12795d1aee4f72f2a0cd6988e5",
+      "source_git_mode": "100644",
+      "bytes": 22264
+    },
+    {
+      "source_path": "skills/glance-appwidget-updates-and-memory/references/android/develop/ui/views/appwidgets/index.md",
+      "sha256": "9abcaa6c7170ef092adb6d63e79337a2c1affcb713fbd57ebfcbd7b82d7cdaea",
+      "source_git_blob_sha": "ea5ed02542bcdced21a6a58eb9bf94c6c98119c7",
+      "source_git_mode": "100644",
+      "bytes": 9750
+    },
+    {
+      "source_path": "skills/glance-appwidget-updates-and-memory/references/proguard-rules.pro",
+      "sha256": "e469cc810455ad61132f82a0121c2d9299c24c241702213d4039c7345a340525",
+      "source_git_blob_sha": "68fc5fe8ac0932e3a815f16a2b365ee3ac99f4bb",
+      "source_git_mode": "100644",
+      "bytes": 98
+    },
+    {
+      "source_path": "skills/glance-appwidget-updates-and-memory/references/res/xml/file_paths.xml",
+      "sha256": "581545bb0d5972a035f342f8a69856247016a6809f9ed11808f5389cd17023a9",
+      "source_git_blob_sha": "aa08063ce5ad25287282593c0e0acea836ee762a",
+      "source_git_mode": "100644",
+      "bytes": 117
+    },
+    {
+      "source_path": "skills/glance-appwidget-updates-and-memory/references/res/xml/sample_widget_info.xml",
+      "sha256": "f9ad4878033363fe8a9c12b97a57f001a0eb1bf5ba1ab8a56503149355503e5e",
+      "source_git_blob_sha": "958b198f8f42eaa37982a8afb3e10b9ae845692f",
+      "source_git_mode": "100644",
+      "bytes": 307
+    }
+  ]
+}

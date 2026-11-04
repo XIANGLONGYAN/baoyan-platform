@@ -1,0 +1,203 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/bb-scalper/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/bb-scalper/SKILL.md",
+  "source_path": "skills/bb-scalper/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T20:27:52.464257+00:00",
+  "source_git_blob_sha": "9322842fbb922784db8f79b87586fdd4b2dbaef4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "bb-scalper",
+  "description": "BB 双向套利策略：加密合约 10x 杠杆布林带均值回归。布林带收窄=横盘→在下轨买、上轨卖；三重过滤器(1h趋势/RSI/BB甜区)确认碗平放，轨对轨止盈(RR 2:1~4:1)。含实时WebSocket模拟盘(paper)、历史回测(simulate/backtest_daily)、币安永续实盘CLI(trade_exec)。触发：'bb套利'、'布林带'、'bollinger'、'横盘策略'、'NEAR'、'回测'、'模拟盘'、'paper trading'。",
+  "sha256": "c00861690be4439693c3497f5dc18b5b8785f23b754a707705b6fa30bb042ea9",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/bb-scalper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bb-scalper/cli/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100755",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/bb-scalper/cli/backtest_daily.py",
+      "sha256": "90503d30dc2e9da1ffc878f7dfb2ae05042d99104d4efc653d2c88ee4b2fd254",
+      "source_git_blob_sha": "277175ff46561ef4a386cf36b8e58a5314ede80f",
+      "source_git_mode": "100644",
+      "bytes": 12017
+    },
+    {
+      "source_path": "skills/bb-scalper/cli/kline_fetch.py",
+      "sha256": "251af753546044e9eaa0b6137a69679457c272610e23864e0f1efe8543fca2ec",
+      "source_git_blob_sha": "500d512a3e0fc812c83a0a500a67f5cbc5895f75",
+      "source_git_mode": "100755",
+      "bytes": 3287
+    },
+    {
+      "source_path": "skills/bb-scalper/cli/paper.py",
+      "sha256": "4d64ad9f544f8c30b3f66fda71b3a97c8e9c44ce6e51dfdfccac3d34366f8d9b",
+      "source_git_blob_sha": "3621e3e4ce61931b0743f0dba40dab2139dd4401",
+      "source_git_mode": "100644",
+      "bytes": 22246
+    },
+    {
+      "source_path": "skills/bb-scalper/cli/paper_testnet.py",
+      "sha256": "0c76742aa8192048f93bd6c65711070df1703e8fb5a58cd4a1de66e70ef84e16",
+      "source_git_blob_sha": "98bedea9215ef9d250f295e0d155c9db9cd84f64",
+      "source_git_mode": "100644",
+      "bytes": 19662
+    },
+    {
+      "source_path": "skills/bb-scalper/cli/simulate.py",
+      "sha256": "89e8b9a2b1f9c22c9c177b671b92090065c169da74f4c129810fbcfb8e4a7753",
+      "source_git_blob_sha": "f350974acf878b638c82023630c3e47d4bbd30e3",
+      "source_git_mode": "100755",
+      "bytes": 10429
+    },
+    {
+      "source_path": "skills/bb-scalper/cli/test_trade_exec.py",
+      "sha256": "d9a92afb00dc5f77ee641394a95dc2e817bfd29f3efbf89daf730d40a11cba96",
+      "source_git_blob_sha": "688fac832948ee19dc7368af7ab2c6cb6479f31c",
+      "source_git_mode": "100644",
+      "bytes": 6655
+    },
+    {
+      "source_path": "skills/bb-scalper/cli/testnet_exec.py",
+      "sha256": "1f7256d1b6d2e05f480e6044a01ce26c4ae3d85c49bc545934e497710b89b1fe",
+      "source_git_blob_sha": "b4d4fe6be8dfb0a58e8ae8b3450d6aebd1cd02d4",
+      "source_git_mode": "100644",
+      "bytes": 16870
+    },
+    {
+      "source_path": "skills/bb-scalper/cli/trade_exec.py",
+      "sha256": "6989f6e5c2d223d63ff29ba8b1f145675f24673937fed3a1a84b9cdf005e30a2",
+      "source_git_blob_sha": "08468aafc79d03b858faafe51e6361b02f8ad855",
+      "source_git_mode": "100755",
+      "bytes": 18072
+    },
+    {
+      "source_path": "skills/bb-scalper/cli/trade_log.py",
+      "sha256": "7bb7ab335c3d3b422ec159c5c5d7929cf8d33a144e03ee3a3088555b54323a21",
+      "source_git_blob_sha": "5ea735fbca984c1994ac983efaeedfea911ff251",
+      "source_git_mode": "100755",
+      "bytes": 6995
+    },
+    {
+      "source_path": "skills/bb-scalper/config.yaml",
+      "sha256": "bc39a33dabeb51cae6b17e7ae473a338de00330c19a3ee0c26b14cb48b0e3582",
+      "source_git_blob_sha": "c0cb6cba757fa140e26bf9f1b7fba1143472945a",
+      "source_git_mode": "100644",
+      "bytes": 4263
+    },
+    {
+      "source_path": "skills/bb-scalper/core/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/bb-scalper/core/binance_client.py",
+      "sha256": "6e1dba365c25344b2ff887eec4a79c7592163f509a68627bc6932265b5b85d5b",
+      "source_git_blob_sha": "bcca57ca0664435507e723039b3205d036638991",
+      "source_git_mode": "100644",
+      "bytes": 15018
+    },
+    {
+      "source_path": "skills/bb-scalper/core/filters.py",
+      "sha256": "5d027eb18aa56a46a90357d6bd49173c6cc488f55adee541fec8b1a203ce5735",
+      "source_git_blob_sha": "85de7c4994b43ff9740352016a2c76757aa06afa",
+      "source_git_mode": "100644",
+      "bytes": 6017
+    },
+    {
+      "source_path": "skills/bb-scalper/core/logger.py",
+      "sha256": "df16c24ef1dc823a67689927b59fbeea96e13c8da197e913591e19b8c002647a",
+      "source_git_blob_sha": "954509668cad5d604438b3a99ac0ab1fddd565eb",
+      "source_git_mode": "100644",
+      "bytes": 1866
+    },
+    {
+      "source_path": "skills/bb-scalper/core/strategy.py",
+      "sha256": "a7caeb004598fa0c80e7d1683cdc3948d370a500ad6aa03cdabd28dbf8136320",
+      "source_git_blob_sha": "dc8317e21cbb96c618a2c79c03abc768a68c6834",
+      "source_git_mode": "100644",
+      "bytes": 5685
+    },
+    {
+      "source_path": "skills/bb-scalper/core/test_binance_client.py",
+      "sha256": "20dbb1827bb1f39ec0a1ce83b478e5c1f4e4de6bb33d26e95c640aa6c1b26855",
+      "source_git_blob_sha": "fa9849ef467e1869f137140afb4be5d5dd40608a",
+      "source_git_mode": "100644",
+      "bytes": 6297
+    },
+    {
+      "source_path": "skills/bb-scalper/docs/backtest-records.md",
+      "sha256": "78a2f30232c4c9947de439c2c874258dd188e52fd9456300b2fe5d3909a7e891",
+      "source_git_blob_sha": "8528dc7dd12d960da4876c4e99b223a327637404",
+      "source_git_mode": "100644",
+      "bytes": 10910
+    },
+    {
+      "source_path": "skills/bb-scalper/docs/paper-reviews.md",
+      "sha256": "051d269a9c1cdbd21dba2e249d892cb9cc67c6ab16d32de8413960f1c895c572",
+      "source_git_blob_sha": "4d094bfd791f115d257c8801b82564cc7840b02f",
+      "source_git_mode": "100644",
+      "bytes": 3557
+    },
+    {
+      "source_path": "skills/bb-scalper/docs/paper-trading-record.md",
+      "sha256": "c9a7adc7e579a8e8ed766d00d33e4617676ecc6b6c99b1d5c15439f4e9a87c5a",
+      "source_git_blob_sha": "f58120c3fdb9fe15718e6146dab50a7c16e8dd1d",
+      "source_git_mode": "100644",
+      "bytes": 3736
+    },
+    {
+      "source_path": "skills/bb-scalper/docs/telegram-push-report.md",
+      "sha256": "13c3d4696ab524bc56d767ca8a30d2dc17f962bbe715adc1b10fa982246b71aa",
+      "source_git_blob_sha": "6e1917b69215897087626e902fa82a82aef52794",
+      "source_git_mode": "100644",
+      "bytes": 1866
+    },
+    {
+      "source_path": "skills/bb-scalper/scripts/bb_report.py",
+      "sha256": "6d292a2a42db67294f14a71f107aa02bfd52db188f3a2a053dc034baf553c90e",
+      "source_git_blob_sha": "2b4e960f31c8bb0ecdfcf7e6395a2cbd756ad190",
+      "source_git_mode": "100755",
+      "bytes": 3923
+    },
+    {
+      "source_path": "skills/bb-scalper/scripts/fix_testnet_exit_prices.py",
+      "sha256": "e9630d8982ba4e3e168e9a454e1d0aaea6a0c8d5b8083231fb9eae802932421e",
+      "source_git_blob_sha": "af0ad20ff32771368366feb6033b25afcd907f0f",
+      "source_git_mode": "100644",
+      "bytes": 6393
+    },
+    {
+      "source_path": "skills/bb-scalper/scripts/telegram_push.py",
+      "sha256": "28649866a1bf8a4716e74cb05b46609625d9f6f47a7ef42aa696e424ba4e285b",
+      "source_git_blob_sha": "177ce060498c2f59de1f45d549e9ab7942a77097",
+      "source_git_mode": "100755",
+      "bytes": 1719
+    }
+  ]
+}

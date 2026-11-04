@@ -1,0 +1,165 @@
+{
+  "id": "yanliudesign/offer-toolkit-skill@3b85d2e1b8363bbd6dab06866641bdc6e61071df:salary-negotiation-skill/SKILL.md",
+  "repository": "yanliudesign/offer-toolkit-skill",
+  "source_url": "https://github.com/yanliudesign/offer-toolkit-skill/blob/3b85d2e1b8363bbd6dab06866641bdc6e61071df/salary-negotiation-skill/SKILL.md",
+  "source_path": "salary-negotiation-skill/SKILL.md",
+  "source_commit": "3b85d2e1b8363bbd6dab06866641bdc6e61071df",
+  "retrieved_at": "2026-11-04T20:39:11.142019+00:00",
+  "source_git_blob_sha": "5be27c139ad3fcd4cbd1ec845a31703907914930",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 557,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:推免:page2",
+    "skillsmp:pagination-followup:模拟面试:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "salary-negotiation-skill",
+  "description": "薪资谈判教练。模拟前 FAANG 招聘官 + 薪酬策略师，把「拿到 offer → 签字」这一步拆成 6 个动作：Offer 诊断（Base / RSU / Sign-on / Bonus 每项标 LOW/MED/HIGH leverage）→ 谈判杠杆图（我的力量 / 招聘官的力量 / 弱点）→ 策略排序（Base → RSU → Sign-on → Bonus，按 context 调整）→ 脚本生成（电话 / 邮件 / 招聘官回话模拟）→ Counter 模拟（\"这是最好的了\" / \"预算固定\" / \"会考虑其他候选人\" 三种硬回答）→ 最终建议（要什么 / 别推什么 / 何时停）。三步：贴 offer → 说 context（有没有竞争 offer / deadline / 级别 / 风险偏好 / 最看重什么）→ 自动生成并打开一份 HTML Negotiation Playbook。关键词：salary negotiation, offer negotiation, comp negotiation, RSU, sign-on, base salary, counter offer, competing offer, TC, total comp, 薪资谈判, offer 谈判, 谈薪, 反 offer, 加薪, 谈 package, levels.fyi, 招聘官话术, recruiter script。",
+  "sha256": "3630a25e938bd587b30af0cad910777ba302fb1cfba942ca039855c91aae0288",
+  "candidate_categories": [
+    "outreach",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "salary-negotiation-skill/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/yanliudesign/offer-toolkit-skill/3b85d2e1b836/salary-negotiation-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "salary-negotiation-skill/.gitignore",
+      "sha256": "72751bfbb52463628ba56c96ddd9a95480a96bd0abc763cd04ad3825ad552c6b",
+      "source_git_blob_sha": "4db4729136f7ee51ac4c095e6826ecad821374e9",
+      "source_git_mode": "100644",
+      "bytes": 46
+    },
+    {
+      "source_path": "salary-negotiation-skill/LICENSE",
+      "sha256": "2870bb9c760365c3767d36fcd79a55dc600d3d451cf030871cb1e636ee3db4e6",
+      "source_git_blob_sha": "8a74ba3e49ce902c880e3bdaaf31fc0978d96036",
+      "source_git_mode": "100644",
+      "bytes": 1069
+    },
+    {
+      "source_path": "salary-negotiation-skill/README.md",
+      "sha256": "cce30df299fa9e6f802041b9edd444ea173ddf98c93fd008a6718c4b2c4fa0a7",
+      "source_git_blob_sha": "2007a831f88460a7abb77c159e3a0c523deaeedf",
+      "source_git_mode": "100644",
+      "bytes": 9203
+    },
+    {
+      "source_path": "salary-negotiation-skill/README.zh.md",
+      "sha256": "dbaa49821a4f3af28b08013316a614a90c39df5466a4637a5a31b1883402c75f",
+      "source_git_blob_sha": "fdb9385b77bd464a6d5293047d11978c936f8bc1",
+      "source_git_mode": "100644",
+      "bytes": 9039
+    },
+    {
+      "source_path": "salary-negotiation-skill/deal-bank/_deal-template.md",
+      "sha256": "5d297aacc0eafe041cecfe1305069421f7e772af6d0c80ca9a2dff7f5ba2625e",
+      "source_git_blob_sha": "c1f7c8eaa21375411077e130e3522ef7e560dfb0",
+      "source_git_mode": "100644",
+      "bytes": 2626
+    },
+    {
+      "source_path": "salary-negotiation-skill/deal-bank/_index.md",
+      "sha256": "7377e583c26bfcafdd363606e2b4de8c045419d45238bf4e2e9f60d26769aefa",
+      "source_git_blob_sha": "a8e1ba21e4d9336a1f198b5e3e0d7174341d4f06",
+      "source_git_mode": "100644",
+      "bytes": 1013
+    },
+    {
+      "source_path": "salary-negotiation-skill/examples/negotiation-report-template.html",
+      "sha256": "2f0c48540e6d7798ba3a979673dfd56ce6c9579108b6dcce205517873d668adf",
+      "source_git_blob_sha": "479741fc14db5ff39ad9ff522ca28cac8c61d9eb",
+      "source_git_mode": "100644",
+      "bytes": 65828
+    },
+    {
+      "source_path": "salary-negotiation-skill/frameworks/comp-benchmarks.md",
+      "sha256": "25452792041e25ea17701b1e4b94f71e20d041b2ec93fab821954e40c6e49a66",
+      "source_git_blob_sha": "76f076a6aee1eb7d859228989be0dc3fc77b295f",
+      "source_git_mode": "100644",
+      "bytes": 5978
+    },
+    {
+      "source_path": "salary-negotiation-skill/frameworks/leverage-heuristics.md",
+      "sha256": "9291888e6ae7183619a8e10af5429a95ed1b125b13cd2e55af2046d78b30d74d",
+      "source_git_blob_sha": "3a3620df98e35f943e468320130ec9fb976ce707",
+      "source_git_mode": "100644",
+      "bytes": 5838
+    },
+    {
+      "source_path": "salary-negotiation-skill/frameworks/negotiation-report.md",
+      "sha256": "4965fbf63d511ae06b85c3916f44f1f44d4b627aadac21d5515ea7e500a1cd41",
+      "source_git_blob_sha": "03ed6cbde5707f41c55823a326184a365021f966",
+      "source_git_mode": "100644",
+      "bytes": 15232
+    },
+    {
+      "source_path": "salary-negotiation-skill/frameworks/negotiation-tactics.md",
+      "sha256": "f53c796887c223be6a83f681e5636dab523c452fc4e0034e81aac3a84652ff60",
+      "source_git_blob_sha": "9eb2a2f9cc7192303ccaef22f4c992ff1934d987",
+      "source_git_mode": "100644",
+      "bytes": 8220
+    },
+    {
+      "source_path": "salary-negotiation-skill/frameworks/recruiter-playbook.md",
+      "sha256": "ba5a3b19220da3cea3f26cb497398c198992e073b01174271002c6f79429a815",
+      "source_git_blob_sha": "f42f99fa4270bea84fa8ca8371b5de097c1f0e4f",
+      "source_git_mode": "100644",
+      "bytes": 9612
+    },
+    {
+      "source_path": "salary-negotiation-skill/prompts/counter-simulation.md",
+      "sha256": "78c01e076f68fcd87f955c3e0ffe2189df84f60e5b0fd48c623f024530bb3652",
+      "source_git_blob_sha": "59dd7129701bc6f370339365b1006bae7e10764a",
+      "source_git_mode": "100644",
+      "bytes": 13220
+    },
+    {
+      "source_path": "salary-negotiation-skill/prompts/final-recommendation.md",
+      "sha256": "1644646d24d80a558795f34887e943ce78143854ed632dc0608e5426bc713f5d",
+      "source_git_blob_sha": "b9c5edbb3f4f2512113bfc5585eb7053df4bf3df",
+      "source_git_mode": "100644",
+      "bytes": 8861
+    },
+    {
+      "source_path": "salary-negotiation-skill/prompts/leverage-map.md",
+      "sha256": "1c12407d5a55055ef6322d99be94050bb101d86c6d43c36c79103b1b84d21941",
+      "source_git_blob_sha": "f448172e60825002ab02d5b2df2192834318f52c",
+      "source_git_mode": "100644",
+      "bytes": 6791
+    },
+    {
+      "source_path": "salary-negotiation-skill/prompts/negotiation-strategy.md",
+      "sha256": "616301a0dc3372fab714ebbf2d5cc26b4f12d7562b16bee69233a8a54cf10155",
+      "source_git_blob_sha": "8fcfc1d5833aae8ca9cee8bc02a791b00c865e80",
+      "source_git_mode": "100644",
+      "bytes": 7654
+    },
+    {
+      "source_path": "salary-negotiation-skill/prompts/offer-diagnosis.md",
+      "sha256": "adbc484a4d61d0ba5f67182d981a696a756dde7c1beed050ea43b9dc129a8e76",
+      "source_git_blob_sha": "39801e52a5996ebacf70d42501444d4addf4b11b",
+      "source_git_mode": "100644",
+      "bytes": 7665
+    },
+    {
+      "source_path": "salary-negotiation-skill/prompts/script-generator.md",
+      "sha256": "51297bdd2d383381f3816e57c42ff0d20d9b24606e8071c51288e2f7e7541fac",
+      "source_git_blob_sha": "b3c5ecb6757d3121f3ac087abdad9c3b03d073d4",
+      "source_git_mode": "100644",
+      "bytes": 11242
+    }
+  ]
+}

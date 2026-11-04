@@ -1,0 +1,105 @@
+{
+  "id": "wangjs-jacky/jacky-skills@b2abb50254f895c03271f6ea7516c6582dbfb95e:plugins/dev-tools/browser-control/SKILL.md",
+  "repository": "wangjs-jacky/jacky-skills",
+  "source_url": "https://github.com/wangjs-jacky/jacky-skills/blob/b2abb50254f895c03271f6ea7516c6582dbfb95e/plugins/dev-tools/browser-control/SKILL.md",
+  "source_path": "plugins/dev-tools/browser-control/SKILL.md",
+  "source_commit": "b2abb50254f895c03271f6ea7516c6582dbfb95e",
+  "retrieved_at": "2026-11-04T19:56:59.446011+00:00",
+  "source_git_blob_sha": "b0bbc41529dc2347969bdace4cda25cfc52bdaa4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 15,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "browser-control",
+  "description": "本机网页自动化的统一入口。所有网页打开、交互、提取、截图、调试和回归都交由 Ego Ops 治理，并只通过 Ego Lite 的 ego-browser 执行与验证。",
+  "sha256": "64458a9c26f3ecf0e9b494a3a67b8309786daa1d234ab96f1e1aa681986a5cc6",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/wangjs-jacky/jacky-skills/b2abb50254f8/plugins/dev-tools/browser-control/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/dev-tools/browser-control/.gitignore",
+      "sha256": "7441e11266ad446a96e934c444540524528b5b02892b27dc95596b56204158e3",
+      "source_git_blob_sha": "5d6eb921b0b0b29e260fc34d8cc5f5b8b0831e0f",
+      "source_git_mode": "100644",
+      "bytes": 106
+    },
+    {
+      "source_path": "plugins/dev-tools/browser-control/agents/openai.yaml",
+      "sha256": "8ba51a98cb08e6772f55f1404dbe7a4a9aa05575f14a2dd624fb5042d3cfa29b",
+      "source_git_blob_sha": "ad6a98f0ac1296f381a180bddd407cfdbecc696a",
+      "source_git_mode": "100644",
+      "bytes": 295
+    },
+    {
+      "source_path": "plugins/dev-tools/browser-control/references/capabilities.md",
+      "sha256": "9a57292f7725f56a5227c16db48bbdb452ee95aea40ce4ab3efef55bed21e515",
+      "source_git_blob_sha": "5e63dc2c42989075496d58fb0c0b217e0f689b36",
+      "source_git_mode": "100644",
+      "bytes": 1194
+    },
+    {
+      "source_path": "plugins/dev-tools/browser-control/scripts/login-state-registry.mjs",
+      "sha256": "0e8c1f88b99236384921fc5e51bcf4ab3a78a7a113b3f6dea98ea2c821feaa0b",
+      "source_git_blob_sha": "0d551c9b48fffde63811b1e2cecf15c04ff89e2e",
+      "source_git_mode": "100644",
+      "bytes": 4037
+    },
+    {
+      "source_path": "plugins/dev-tools/browser-control/scripts/route-provider.mjs",
+      "sha256": "06d6ab29c53f1e3573bee6ca53b8f0efb3a7b200672938a8e16c71162aacd244",
+      "source_git_blob_sha": "6dc0a550a1fb1310ce5a32815e099310e3d47bb6",
+      "source_git_mode": "100644",
+      "bytes": 2968
+    },
+    {
+      "source_path": "plugins/dev-tools/browser-control/scripts/usage-ledger.mjs",
+      "sha256": "2724c98052e403a37577f3111feb2e6ca9a203eedf263922a96d4d7712ee7414",
+      "source_git_blob_sha": "bc3a7041489d74d5bc8b99cf7516cf173087ea94",
+      "source_git_mode": "100644",
+      "bytes": 30968
+    },
+    {
+      "source_path": "plugins/dev-tools/browser-control/scripts/verify-ego-only.mjs",
+      "sha256": "259c270f607f2cf7fbdb483937eccac92e7e0fc6a2e47b8125538e3b178096a6",
+      "source_git_blob_sha": "0deed847e4de110619aa76fb6cdb0af35111e8ba",
+      "source_git_mode": "100644",
+      "bytes": 3920
+    },
+    {
+      "source_path": "plugins/dev-tools/browser-control/tests/login-state-registry.test.mjs",
+      "sha256": "a4652a28b37cf7f52de7a848915f45aaba38438a0e3c14a95515a2da6ea31a80",
+      "source_git_blob_sha": "9901489df8bc298f195fb9c4c35b3e14d3b97dfb",
+      "source_git_mode": "100644",
+      "bytes": 3201
+    },
+    {
+      "source_path": "plugins/dev-tools/browser-control/tests/route-provider.test.mjs",
+      "sha256": "f361923e521b5936a21b2ce754dbf7b759b6c34bfee56cc4bcf862e781443281",
+      "source_git_blob_sha": "1d3a95d88f98c7662e5813a183b9886a9ebe88f3",
+      "source_git_mode": "100644",
+      "bytes": 1870
+    },
+    {
+      "source_path": "plugins/dev-tools/browser-control/tests/usage-ledger.test.mjs",
+      "sha256": "b7152d60b2b4e3221bce6a1e73380007f4a26292ba6b301f90e25b641fab5634",
+      "source_git_blob_sha": "efa1118fe6663c2e60beedb78c1b5d1063b6e9a3",
+      "source_git_mode": "100644",
+      "bytes": 29554
+    }
+  ]
+}

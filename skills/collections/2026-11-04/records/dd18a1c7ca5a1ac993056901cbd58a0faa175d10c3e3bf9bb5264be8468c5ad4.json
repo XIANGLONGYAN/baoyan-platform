@@ -4,20 +4,44 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/hypothesis-generation/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/hypothesis-generation/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:32:46.913715+00:00",
+  "retrieved_at": "2026-11-04T21:39:55.755078+00:00",
   "source_git_blob_sha": "6f181ff408baf9e62615dfccd33f753824cab83e",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page9",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
+    "github-code:initial:mentor:保研:page1",
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:46.913715+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "hypothesis-generation",
-  "description": "Structured hypothesis formulation from observations. Use when you have experimental observations or data and need to",
+  "description": "Structured hypothesis formulation from observations. Use when you have experimental observations or data and need to formulate testable hypotheses with predictions, propose mechanisms, and design experiments to test them. Follows scientific method framework. For open-ended ideation use scientific-brainstorming; for automated LLM-driven hypothesis testing on datasets use hypogenic.",
   "sha256": "f779ddef502b53df097ee2dc929ab4c69ad0987d23920bae314047c72f4d4710",
   "candidate_categories": [
     "research"
@@ -25,13 +49,55 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/hypothesis-generation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/hypothesis-generation/assets/FORMATTING_GUIDE.md",
+      "sha256": "bb5ebc0f46afaf000ec0d8a91f2d3388cd2c4a836d5ad9997acef0d0a7298897",
+      "source_git_blob_sha": "82b0737635bb69f7298a0532c72a90622b481cf5",
+      "source_git_mode": "100644",
+      "bytes": 19304
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/hypothesis-generation/assets/hypothesis_generation.sty",
+      "sha256": "423b9a41cf0e67860b5cdd73ac9b4264bdb1241d2896ee0bc1ccb7f710fdec4a",
+      "source_git_blob_sha": "6515d4b6d7578242dab37bb5b5234106a41237f0",
+      "source_git_mode": "100644",
+      "bytes": 7625
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/hypothesis-generation/assets/hypothesis_report_template.tex",
+      "sha256": "7a50e244eb7f16898c65ea892b2d2c5784661a5a6e27950daa366e6891a4fb8a",
+      "source_git_blob_sha": "e54a2d0a1cb2243b249e5e9c49117001e6261fa2",
+      "source_git_mode": "100644",
+      "bytes": 20148
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/hypothesis-generation/references/experimental_design_patterns.md",
+      "sha256": "c625281acf21123be76d6d8f829737cdda0b71646762e4a6eab96d01ba1bded1",
+      "source_git_blob_sha": "484043a437d4f9b46538665f64df483c0b9b9f4a",
+      "source_git_mode": "100644",
+      "bytes": 14208
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/hypothesis-generation/references/hypothesis_quality_criteria.md",
+      "sha256": "be9e67528305e4e6ad3731c97f804173e843cf235fcac16cb10f8a8b982de08f",
+      "source_git_blob_sha": "3ba8761757b089c5c6335e97c4a28ccf5bd87fbd",
+      "source_git_mode": "100644",
+      "bytes": 8051
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/hypothesis-generation/references/literature_search_strategies.md",
+      "sha256": "a0f0633f2b51fd560ba3e64690be65a914982f7b8a072462f498435b16b15714",
+      "source_git_blob_sha": "69fe19651a08602dcd22fa2cac4e225a33a97aa4",
+      "source_git_mode": "100644",
+      "bytes": 20046
+    }
+  ]
 }

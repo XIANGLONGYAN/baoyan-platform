@@ -4,19 +4,27 @@
   "source_url": "https://github.com/dvcrn/openclaw-skills-marketplace/blob/931184f93d78d90841bc66971fde8cc00539e027/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/competitive-intel/SKILL.md",
   "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/competitive-intel/SKILL.md",
   "source_commit": "931184f93d78d90841bc66971fde8cc00539e027",
-  "retrieved_at": "2026-11-04T16:32:23.487658+00:00",
+  "retrieved_at": "2026-11-04T21:22:49.266012+00:00",
   "source_git_blob_sha": "ef4223d8f64ad015bb79c322f049a45c939910f4",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 33,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:resume:简历优化"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:32:23.487658+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "competitive-intel",
-  "description": "Systematic competitor tracking that feeds CMO positioning, CRO battlecards, and CPO roadmap decisions. Use when analyzing",
+  "description": "Systematic competitor tracking that feeds CMO positioning, CRO battlecards, and CPO roadmap decisions. Use when analyzing competitors, building sales battlecards, tracking market moves, positioning against alternatives, or when user mentions competitive intelligence, competitive analysis, competitor research, battlecards, win/loss, or market positioning.",
   "sha256": "35de4f8b3c9924f1b355773a295efc4807b278f67eb97b924993318d39d46467",
   "candidate_categories": [
     "information",
@@ -29,9 +37,24 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/dvcrn/openclaw-skills-marketplace/931184f93d78/plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/competitive-intel/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/competitive-intel/references/ci-playbook.md",
+      "sha256": "3fc11b22280e03e056e88afa931ba79ee59b6ee0421d07f0e42a17a000304c14",
+      "source_git_blob_sha": "759c98865e8c15da56ded9dc596a435315eb4094",
+      "source_git_mode": "100644",
+      "bytes": 9978
+    },
+    {
+      "source_path": "plugins/alirezarezvani--c-level-advisor/skills/c-level-advisor/competitive-intel/templates/battlecard-template.md",
+      "sha256": "956474644e2961f2aeb340e19b44ceccf4a5cd562e16227de5096ebdb891d16d",
+      "source_git_blob_sha": "39b0a99ee86c124de46b52559b3d13d041636593",
+      "source_git_mode": "100644",
+      "bytes": 3589
+    }
+  ]
 }

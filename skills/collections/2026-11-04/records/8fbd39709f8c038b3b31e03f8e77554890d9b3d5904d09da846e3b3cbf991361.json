@@ -1,0 +1,57 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/paper-notion-summarizer/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/paper-notion-summarizer/SKILL.md",
+  "source_path": "data/paper-notion-summarizer/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:43:33.428509+00:00",
+  "source_git_blob_sha": "7aef116a0717709c105d9aa2d1c44eb1f7e2f95a",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-notion-summarizer",
+  "description": "Fetch paper metadata by title or arXiv/DOI link, create a deep structured summary, and post it as a Notion page. The agent reads the paper and writes a seminar-quality summary adapted to the user's language.",
+  "sha256": "383d9bccc4011fa9d2783959c883ce4835c08fbf0fa93ac1a3a5ed91b14ae029",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/paper-notion-summarizer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/paper-notion-summarizer/references/notion_api.md",
+      "sha256": "231b41b13adcbe5a846a71e669ed1221d3a47960ebd10f98bdbcf2de490d502f",
+      "source_git_blob_sha": "beab406f648ad14103c4e5b48ac39790b0a9550d",
+      "source_git_mode": "100755",
+      "bytes": 1030
+    },
+    {
+      "source_path": "data/paper-notion-summarizer/scripts/extract_paper.py",
+      "sha256": "7992fe4de72aa14ec408b6fc44742b5a4fd901536e17c2902b82e6fdeb0ffd24",
+      "source_git_blob_sha": "45332fcee2110f708726bc3ead1d7a3394a1c0a5",
+      "source_git_mode": "100755",
+      "bytes": 18726
+    },
+    {
+      "source_path": "data/paper-notion-summarizer/scripts/push_to_notion.py",
+      "sha256": "8e3477eab0567915eaaec2360d3025052e32fbdae9aaacca22830cab6e60716a",
+      "source_git_blob_sha": "006b18afc9df6b9fd5484bdc3d32c47a48a17410",
+      "source_git_mode": "100755",
+      "bytes": 15714
+    }
+  ]
+}

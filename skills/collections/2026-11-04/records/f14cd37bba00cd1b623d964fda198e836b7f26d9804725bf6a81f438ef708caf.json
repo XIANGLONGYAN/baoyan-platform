@@ -1,0 +1,94 @@
+{
+  "id": "akillness/jeo-skills@3f9fea12e63928cc960a068cea741b14d0538c62:.agent-skills/mcp-builder/SKILL.md",
+  "repository": "akillness/jeo-skills",
+  "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/mcp-builder/SKILL.md",
+  "source_path": ".agent-skills/mcp-builder/SKILL.md",
+  "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
+  "retrieved_at": "2026-11-04T22:01:05.021691+00:00",
+  "source_git_blob_sha": "cf77132eb31234601ca10538b428fc06bc9f5b5a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 52,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mcp-builder",
+  "description": "Build production MCP (Model Context Protocol) servers that let LLMs drive an external API through well-designed tools, in TypeScript (MCP SDK) or Python (FastMCP). Route one request to research and planning, tool design, transport choice, implementation, security review, or evaluation. Use when the user wants to wrap an API as MCP tools, name and shape those tools, choose between stdio and streamable HTTP, decide tools vs resources vs prompts, write a Server Card and publish to the MCP registry, fix a server whose tools the model cannot use correctly, or build the 10-question evaluation that proves it works. Requires confirmation before running an evaluation harness that spends API credits or calls a live service. Owns the retired `mcp-server-design` name. Route consuming an existing MCP server to that server's own skill, and generic API contract design to `api-design`.",
+  "sha256": "dd3be44e49e65300ccf5fdcffde59ead69037408efc2292d6f5da83b3366e9e8",
+  "candidate_categories": [
+    "information",
+    "planning",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": null,
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/mcp-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/mcp-builder/LICENSE.upstream.txt",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "source_git_blob_sha": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "source_git_mode": "100644",
+      "bytes": 11345
+    },
+    {
+      "source_path": ".agent-skills/mcp-builder/SKILL.toon",
+      "sha256": "dc1c368d22fd1ae8396a0156095acaccaaaa14cf0bd14e97145bdde2dccd7582",
+      "source_git_blob_sha": "fffd1c5e7f71e9149b8613c5a81326fb7359de02",
+      "source_git_mode": "100644",
+      "bytes": 3680
+    },
+    {
+      "source_path": ".agent-skills/mcp-builder/evals/evals.json",
+      "sha256": "4284c8eefcbf78e011781b79534e6d753c113122b80481da64b71529ff479055",
+      "source_git_blob_sha": "64413d693b799d341a2ce856fb7a76553b4b468d",
+      "source_git_mode": "100644",
+      "bytes": 5314
+    },
+    {
+      "source_path": ".agent-skills/mcp-builder/references/design-and-implementation.md",
+      "sha256": "20d45c16990f566dfde0ed9643bf2802b969a98a783bb52868d4555a2cf1bd62",
+      "source_git_blob_sha": "1a7d1c420f68b69445acbd10cc2c7d6c24e23a9f",
+      "source_git_mode": "100644",
+      "bytes": 4782
+    },
+    {
+      "source_path": ".agent-skills/mcp-builder/references/evaluation.md",
+      "sha256": "98875e95b8a340b175aed3cc28b5cc6af8e9403d6489c8f1ba78d1e21afbddd4",
+      "source_git_blob_sha": "8c56ee3bf7209109f7ff4e4f3167ba3315e9c23e",
+      "source_git_mode": "100644",
+      "bytes": 3541
+    },
+    {
+      "source_path": ".agent-skills/mcp-builder/references/server-card-and-registry.md",
+      "sha256": "07ee6689b942bd948b1341d19b0a9ee341fa3272f6c8a27cc996282d8b9b6898",
+      "source_git_blob_sha": "b4f17b26c008ddf45d24f238de0b7b6358a3247a",
+      "source_git_mode": "100644",
+      "bytes": 3390
+    },
+    {
+      "source_path": ".agent-skills/mcp-builder/references/upstream-and-licensing.md",
+      "sha256": "0438faddb60687161cc31f00a7d99efa565e64ea7d722b946332ca376452a22d",
+      "source_git_blob_sha": "e9ccb008642fda3debe2c00e1fb7bbd1eb70331c",
+      "source_git_mode": "100644",
+      "bytes": 3347
+    },
+    {
+      "source_path": ".agent-skills/mcp-builder/scripts/validate-evals.mjs",
+      "sha256": "cd764c9ad2bd9b32a6589c2c2052914016cd1ce5efad754831b50221c89bb667",
+      "source_git_blob_sha": "e4bb5325894dc1370463bfaff1c1dc1976e0bf93",
+      "source_git_mode": "100755",
+      "bytes": 5503
+    }
+  ]
+}

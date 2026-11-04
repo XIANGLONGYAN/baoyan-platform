@@ -1,0 +1,38 @@
+{
+  "id": "ZJU-REAL/HugAgentOS@00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c:src/backend/extensions/skills/default/officecli-docx/SKILL.md",
+  "repository": "ZJU-REAL/HugAgentOS",
+  "source_url": "https://github.com/ZJU-REAL/HugAgentOS/blob/00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c/src/backend/extensions/skills/default/officecli-docx/SKILL.md",
+  "source_path": "src/backend/extensions/skills/default/officecli-docx/SKILL.md",
+  "source_commit": "00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c",
+  "retrieved_at": "2026-11-04T20:08:15.089919+00:00",
+  "source_git_blob_sha": "807aaf4d6d42e0adc210aab019969a46e1487d4d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 628,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:幻灯片:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "officecli-docx",
+  "description": "**用 OfficeCLI 深度操作 .docx**。判断标准看**要什么能力**，不看文档叫什么：只要文档需要**自动更新的目录(TOC)**、**域**（PAGE / SEQ / PAGEREF / MERGEFIELD）、**编号公式与图表交叉引用**、脚注尾注、原生图表、批注与修订痕迹、水印、或 OpenXML 结构校验，就走本技能——**哪怕它被叫作技术方案 / 报告 / 标书 / 白皮书也一样**。纯版式中文公文（通知 / 批复 / 函 / 请示）起草、套用已有 .docx 模板、批量替换 {{占位符}}、按标题锚点改写既有文档、docx 转 PDF 这类**不涉及域与自动目录**的场景，同样走本技能——.docx 只有这一个入口。需要「指定字段可填、其余锁定」的真·可填写表单，才改走 `officecli-word-form`。 Use this skill any time a .docx file is involved -- as input, output, or both. This includes: creating Word documents, reports, letters, memos, or proposals; reading, parsing, or extracting text from any .docx file; editing, modifying, or updating existing documents; working with templates, tracked changes, comments, headers/footers, or tables of contents. Trigger whenever the user mentions 'Word doc', 'document', 'report', 'letter', 'memo', or references a .docx filename.",
+  "sha256": "ebc7866bbf7b6aab4cc2e6cf5cc84e0cd3dd726a532dc3d0a064ac7749167160",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/HugAgentOS/00cac9a9e87b/src/backend/extensions/skills/default/officecli-docx/SKILL.md",
+  "resource_files": []
+}

@@ -1,0 +1,64 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/enhanced-memory/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/enhanced-memory/SKILL.md",
+  "source_path": "data/enhanced-memory/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:09:44.966762+00:00",
+  "source_git_blob_sha": "011cef6ea2576d3f1fa31704cc0a82ad53aabbf2",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "enhanced-memory",
+  "description": "Enhanced memory search with hybrid vector+keyword scoring, temporal routing, filepath scoring, adaptive weighting, pseudo-relevance feedback, salience scoring, and knowledge graph cross-references. Replaces the default memory search with a 4-signal fusion retrieval system. Use when searching memories, indexing memory files, building cross-references, or scoring memory salience. Requires Ollama with nomic-embed-text model.",
+  "sha256": "92a329f30a0f53955bafa92a39cc43b69df33ecf7abc1458ba0ac280476d1007",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/enhanced-memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/enhanced-memory/scripts/crossref_memories.py",
+      "sha256": "a692176f80626622b7e13be69445b13aa5771d0330fb166ff129937732b48832",
+      "source_git_blob_sha": "a079aa29a9261d5d0d822f7d52da8b1a14f21768",
+      "source_git_mode": "100755",
+      "bytes": 5898
+    },
+    {
+      "source_path": "data/enhanced-memory/scripts/embed_memories.py",
+      "sha256": "b1e2d260220928a23f44ffceb20797058b1313f7e4c4194b2a26ea51bcfb2b9d",
+      "source_git_blob_sha": "3412df4204baaba0da40e7d7a9411f4564ed77fa",
+      "source_git_mode": "100755",
+      "bytes": 4227
+    },
+    {
+      "source_path": "data/enhanced-memory/scripts/memory_salience.py",
+      "sha256": "1d5101a4c6e3dae2c00ee791ebb5bd816ce5ed9d2f6bcc38d502b91cebf172aa",
+      "source_git_blob_sha": "163cbf16f7efbe1ec86ce9ba09cce356662f35fe",
+      "source_git_mode": "100755",
+      "bytes": 5592
+    },
+    {
+      "source_path": "data/enhanced-memory/scripts/search_memory.py",
+      "sha256": "1e8f488776e48182ebd33e286cb50b599bf7e2fc113183eb20bd417e25a36881",
+      "source_git_blob_sha": "5c136ce1307a5db33ca4f12ced72c7294a8764b4",
+      "source_git_mode": "100755",
+      "bytes": 10638
+    }
+  ]
+}

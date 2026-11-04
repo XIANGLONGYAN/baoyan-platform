@@ -1,0 +1,188 @@
+{
+  "id": "1679846776jmy-web/fusion_skills@f3a56515874ea9a81b129e3ccebe6e585adaa9fb:skills/fusion-reviewer/SKILL.md",
+  "repository": "1679846776jmy-web/fusion_skills",
+  "source_url": "https://github.com/1679846776jmy-web/fusion_skills/blob/f3a56515874ea9a81b129e3ccebe6e585adaa9fb/skills/fusion-reviewer/SKILL.md",
+  "source_path": "skills/fusion-reviewer/SKILL.md",
+  "source_commit": "f3a56515874ea9a81b129e3ccebe6e585adaa9fb",
+  "retrieved_at": "2026-11-04T20:24:49.421514+00:00",
+  "source_git_blob_sha": "638f2141fc04ff496463f93097e098f9ec7109de",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/fusion-reviewer/references/editorial",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "fusion-reviewer",
+  "description": "Simulate fusion-journal-style (Nuclear Fusion / PPCF / PoP / FED / PST / NME / FST) or general pre-submission peer review from the referee perspective, not an author rebuttal. Use for reviewer reports, mock peer review, manuscript critique, novelty/significance/technical-soundness assessment, 审稿人视角评估, 模拟审稿, 预审, 投稿前自审, 审稿意见模拟, 聚变审稿, 等离子体物理审稿, or 帮我审一下论文. Produce evidence-grounded Major Concerns, Minor Comments, and blocking flags; for fusion/plasma manuscripts, apply the four fusion gate families (plasma physics, diagnostics, simulation, engineering). For multiple reviewers, keep every reviewer mutually blind in a separate context, freeze all reports before comparison, and create any synthesis only afterward as a separate editor/author-facing artifact.",
+  "sha256": "689f5e13a07fcd9118087415977d5d0cef8d29b5bb91a368f9da37d6e13cc95e",
+  "candidate_categories": [
+    "decision",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/1679846776jmy-web/fusion_skills/f3a56515874e/skills/fusion-reviewer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/fusion-reviewer/README.md",
+      "sha256": "b72b7d7b68abd9cb0ececa87856c65218f094023eb559599a1b8b0713cfa404a",
+      "source_git_blob_sha": "88c64b6953b9c6799d14c16767591854cf020a96",
+      "source_git_mode": "100644",
+      "bytes": 3194
+    },
+    {
+      "source_path": "skills/fusion-reviewer/README_EN.md",
+      "sha256": "c13eac1eec42fe7a258d810b6f2e0678cc786ffce3c99b4917b439a36367a235",
+      "source_git_blob_sha": "1c33f276c32b0dafb942a4d84379faf4e658daeb",
+      "source_git_mode": "100644",
+      "bytes": 3634
+    },
+    {
+      "source_path": "skills/fusion-reviewer/agents/openai.yaml",
+      "sha256": "5e5c551eb85b795b9482eed7eefd0f8643a29162f0a6459331c3fe8ae9981789",
+      "source_git_blob_sha": "0593056cac04878a05b63569551bc7f7690e166c",
+      "source_git_mode": "100644",
+      "bytes": 253
+    },
+    {
+      "source_path": "skills/fusion-reviewer/manifest.yaml",
+      "sha256": "922cb2f8e8ebab2343d54b4eef06163a53d5a9cf59af352eed7dd9b8bae4a7ba",
+      "source_git_blob_sha": "5c7efeff54ec8e01162c080e61030caf50588f7a",
+      "source_git_mode": "100644",
+      "bytes": 3079
+    },
+    {
+      "source_path": "skills/fusion-reviewer/references/domain-specific-review-gates.md",
+      "sha256": "319157df1450fa90bbac19eda54159e3c0059c46fccb48b556abc4ec034c4fbb",
+      "source_git_blob_sha": "c40d9061412d52c82ce714629a3b3ed09654163e",
+      "source_git_mode": "100644",
+      "bytes": 10432
+    },
+    {
+      "source_path": "skills/fusion-reviewer/references/editorial criteria and processes.md",
+      "sha256": "4d4afa839e4d4c007b717cfdf20fc76851110bc04c54fca16a224c664aa7f6e4",
+      "source_git_blob_sha": "3333b21af4b16d60f4d22bc592feef9b7416554f",
+      "source_git_mode": "100644",
+      "bytes": 4855
+    },
+    {
+      "source_path": "skills/fusion-reviewer/references/fusion-domain-review-gates.md",
+      "sha256": "19d8171c72f2df731e5820b3b12445789360005c907be8901f6bc2b39fb7eaf9",
+      "source_git_blob_sha": "be1f46d4cdb5f09c1496d53f2b3bb281c17bfd6a",
+      "source_git_mode": "100644",
+      "bytes": 11098
+    },
+    {
+      "source_path": "skills/fusion-reviewer/references/fusion-journal-criteria.md",
+      "sha256": "a550540880f6c9e9c500fd243e953a11ba4b5d34dcb5ec325094103cfae278d1",
+      "source_git_blob_sha": "5e3ed3bdfbb846808140f91668d67c85be8e2052",
+      "source_git_mode": "100644",
+      "bytes": 7447
+    },
+    {
+      "source_path": "skills/fusion-reviewer/references/qa-checklist.md",
+      "sha256": "eb5fdbef19f4e8d1c51c36711ab500bfd6004f56ad6277aecdceb87bc4f5987c",
+      "source_git_blob_sha": "e664d0b789d27017c709fdb5db67af22c32f5f3a",
+      "source_git_mode": "100644",
+      "bytes": 6509
+    },
+    {
+      "source_path": "skills/fusion-reviewer/references/report-structure.md",
+      "sha256": "da4082315b9c2d87fb0a69d8fa6ac4d38ba2b7266088f0774c13650c1f6e39bd",
+      "source_git_blob_sha": "c77661c98928d69ec68ffc18c0512b27672b8b74",
+      "source_git_mode": "100644",
+      "bytes": 5724
+    },
+    {
+      "source_path": "skills/fusion-reviewer/references/review-axes.md",
+      "sha256": "88eb4fec5afe162238dd380bedcba052e6f5fce2b9a67afd94b3fd483efc941f",
+      "source_git_blob_sha": "a7f8feabeacabc212816a73cac9219449c65b7c5",
+      "source_git_mode": "100644",
+      "bytes": 3439
+    },
+    {
+      "source_path": "skills/fusion-reviewer/references/reviewer-workflow.md",
+      "sha256": "d0f1b49c1af93019fcd992b7d88d81a110308191fc414c1dacaaa557fc95ae0e",
+      "source_git_blob_sha": "f1acd259a3af6e97487a1398acabb97844c3e7ce",
+      "source_git_mode": "100644",
+      "bytes": 6478
+    },
+    {
+      "source_path": "skills/fusion-reviewer/references/role-boundaries.md",
+      "sha256": "1b5d09b4b8f9a1ef24bf3fdd49d7c0f2c4ea3db3834656193192341e2bf02b80",
+      "source_git_blob_sha": "a37906c3158896f833797768ab9268b0b862cbfb",
+      "source_git_mode": "100644",
+      "bytes": 3421
+    },
+    {
+      "source_path": "skills/fusion-reviewer/references/source-basis.md",
+      "sha256": "3f55c3c4210aaf7f923775454f9944eea1c6659b4a614b91f14ce7f9aeff846b",
+      "source_git_blob_sha": "10eb18c6ee66718abf5e59648328e2e8b18696f1",
+      "source_git_mode": "100644",
+      "bytes": 5755
+    },
+    {
+      "source_path": "skills/fusion-reviewer/references/technical-concern-taxonomy.md",
+      "sha256": "28b9bea09f53512fe515b2a2a71505e322337982b32f87b7c91f3f9ecc945b69",
+      "source_git_blob_sha": "c4146f23cb666f7d6b50107c7afecc3629ff6eee",
+      "source_git_mode": "100644",
+      "bytes": 6421
+    },
+    {
+      "source_path": "skills/fusion-reviewer/tests/punctuation-style.md",
+      "sha256": "65999daf645691fd294a9f5ade3857285951af2c7d0be75bf602eff6549f9b70",
+      "source_git_blob_sha": "b2d7fded943660cc2c102cd0dbc300210b2a5a06",
+      "source_git_mode": "100644",
+      "bytes": 1812
+    },
+    {
+      "source_path": "skills/fusion-reviewer/tests/reviewer-independence.md",
+      "sha256": "54019a6a23914d000aeaa07e9964bdf64d6647a13702c4cddd998043a2526f3e",
+      "source_git_blob_sha": "12a8f045c6f72ac17ba8c6fa9cb596bb354082c5",
+      "source_git_mode": "100644",
+      "bytes": 2738
+    },
+    {
+      "source_path": "skills/fusion-reviewer/tests/severity-tiering.md",
+      "sha256": "dd330c66eebcb599dd5f23bf0f8dd2cfef209d288219c3a5c677937b0fdeee16",
+      "source_git_blob_sha": "aaeb598e7a3d08880972e19f8b389948eccd37a9",
+      "source_git_mode": "100644",
+      "bytes": 2738
+    },
+    {
+      "source_path": "skills/fusion-reviewer/tests/test_reviewer_instruction_contracts.py",
+      "sha256": "4274a15562efa3c61141cf9a92a80a6ec5b7780fdc108a7deb3781db2be5b389",
+      "source_git_blob_sha": "7c6a88007431aa01e76c61b5d153c8ac8440be36",
+      "source_git_mode": "100644",
+      "bytes": 1229
+    },
+    {
+      "source_path": "skills/fusion-reviewer/tests/traceable-review.md",
+      "sha256": "b3a7380d3f466511f3c6946e875272676d9e5dbf139f10de159fc4a84d34e025",
+      "source_git_blob_sha": "b7744ec3c64a0cfeab210003b29404e92a5c400c",
+      "source_git_mode": "100644",
+      "bytes": 1746
+    },
+    {
+      "source_path": "skills/fusion-shared/core/consistency-sweep.md",
+      "sha256": "1b6604912f68ad7c422e4c227c5006e4eadc8b9dc29e899197ceb344a222d0f7",
+      "source_git_blob_sha": "126143f7b036e8d3233a8801dc1227c918af82ae",
+      "source_git_mode": "100644",
+      "bytes": 3256
+    }
+  ]
+}

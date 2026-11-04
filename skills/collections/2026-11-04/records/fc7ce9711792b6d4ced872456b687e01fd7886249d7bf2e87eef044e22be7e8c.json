@@ -1,0 +1,221 @@
+{
+  "id": "ayushsaklani-min/skills@b5e00a6744c34e6ad2b010624cb1a19cb3db59da:skills/17oko/ai-news-brief/SKILL.md",
+  "repository": "ayushsaklani-min/skills",
+  "source_url": "https://github.com/ayushsaklani-min/skills/blob/b5e00a6744c34e6ad2b010624cb1a19cb3db59da/skills/17oko/ai-news-brief/SKILL.md",
+  "source_path": "skills/17oko/ai-news-brief/SKILL.md",
+  "source_commit": "b5e00a6744c34e6ad2b010624cb1a19cb3db59da",
+  "retrieved_at": "2026-11-04T20:09:56.816068+00:00",
+  "source_git_blob_sha": "1391651dfbaf37707efc92698ed36d7e98e81ddc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ai-news-brief",
+  "description": "自动抓取 AI/算力/大模型/GPU 相关最新资讯简报，使用 Chrome 浏览器自动化绕过反爬，支持多个科技媒体来源，支持PDF生成和邮件推送",
+  "sha256": "d2a656d13f3a7e4168302c7245621a5a41485f4f104431c7d8eb156e3de88f3b",
+  "candidate_categories": [
+    "information",
+    "outreach",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ayushsaklani-min/skills/b5e00a6744c3/skills/17oko/ai-news-brief/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/17oko/ai-news-brief/_meta.json",
+      "sha256": "5c98a5bde830a84eb67bfd00afbc4aaaa9b65c264913ae1ebef87f70cd995272",
+      "source_git_blob_sha": "8f639dcb88ff0f7afb752632154908330ff7dd85",
+      "source_git_mode": "100644",
+      "bytes": 277
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/auto_run.py",
+      "sha256": "6ecbcc089ee7bcf5638141bc7fbe6d48c81047683c9fdc13ed2bb33b1c148732",
+      "source_git_blob_sha": "94630bfdff6999623a355a223bb44bfb84e111e0",
+      "source_git_mode": "100644",
+      "bytes": 2732
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/categorizer.py",
+      "sha256": "2b9d5feb926f12c769c2d5cd8aafed6049261e6890ffec33b721261b52a9794e",
+      "source_git_blob_sha": "0ed6c86fcadc3ed156491b5803e2436f377af99e",
+      "source_git_mode": "100644",
+      "bytes": 8629
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/check_deps.py",
+      "sha256": "eb2477d6772e04b38e0611ed83c173b8949e511193c945efa46beaf131ddf996",
+      "source_git_blob_sha": "97e339461b02c751a84a29e9c329a923d190c009",
+      "source_git_mode": "100644",
+      "bytes": 5387
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/content_processor.py",
+      "sha256": "6ac5d91568d5d8e1a6bc13ceccce4c67bb0eda4220643a08130c153a7c83ebed",
+      "source_git_blob_sha": "e7cfa59156c689869917f51251def84bc9576339",
+      "source_git_mode": "100644",
+      "bytes": 9197
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/email_config.py",
+      "sha256": "d474a8059292c8501228e088b37a74cb597878c8b3c41b8cdac3afdd476540b8",
+      "source_git_blob_sha": "3ee9286bda77df8dc0a726096cccf2540af792d1",
+      "source_git_mode": "100644",
+      "bytes": 2760
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/email_sender.py",
+      "sha256": "dd59275ded98214529b1c3765fea64d150aa5d0f5bb3227a1fb91b00ee816c6a",
+      "source_git_blob_sha": "e5df9a9bd1c89bc384d7a56bc49aaba75cd9e69a",
+      "source_git_mode": "100644",
+      "bytes": 10895
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/enhanced_summary.py",
+      "sha256": "3f49eecfd4723420d1826e7d48e9caa1850f189e492d2b7b8bd1b5cebf9be290",
+      "source_git_blob_sha": "7291c5ea6538038dcbe8ea4af79e74508d0c2e15",
+      "source_git_mode": "100644",
+      "bytes": 5387
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/fetch_ai_news.py",
+      "sha256": "44803f2f7e243383b928778fa09e057040bd73f1eda5e95d1f8b196a8218f33e",
+      "source_git_blob_sha": "14073cf3593d6863a6e16a417cc1e015a015cacb",
+      "source_git_mode": "100644",
+      "bytes": 37389
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/get_content.js",
+      "sha256": "24726f4fe0bf279554854e25976db0daee5a2287a8a4de6382613f391fdbd671",
+      "source_git_blob_sha": "8f3effd0eb5c7efee03f1620deb6e7d2775fab29",
+      "source_git_mode": "100644",
+      "bytes": 1901
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/incremental_fetch.py",
+      "sha256": "51a5594abb00d36dbd312308fa6fdb669eb6b81bbea885cc81792cf0ac1a3213",
+      "source_git_blob_sha": "9509157d6b543b981ae9a98c183723d882c46c50",
+      "source_git_mode": "100644",
+      "bytes": 5861
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/llm_summarizer.py",
+      "sha256": "81e04a7435e66c96a6068ff017740f4ef8329c2e59761910b331e2b19cf2b74d",
+      "source_git_blob_sha": "cea258dcd4713e4dc7c1bb584d26c24c3f6e67a9",
+      "source_git_mode": "100644",
+      "bytes": 5756
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/pdf_config.py",
+      "sha256": "88f36ee4f39b96940d85988ca715331c949550697d07c6c15ebb8271a2afdabd",
+      "source_git_blob_sha": "d0c8dd3f445331fa04a5fb830ef3c069b8afcfd4",
+      "source_git_mode": "100644",
+      "bytes": 2093
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/pdf_generator.py",
+      "sha256": "2152d05a6c30e8b135a874bb965625a4f1bef6634b5dddaae9ad72b54221a228",
+      "source_git_blob_sha": "f5b744396d8bb8db0a65bf6b926581d15ed50a2e",
+      "source_git_mode": "100644",
+      "bytes": 8064
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/policy_fetcher.py",
+      "sha256": "775e9ca22b32407cdbd38a021f9d9bab5f6bcad1f78bcee332ad92aab75cfb5f",
+      "source_git_blob_sha": "a8c1801ad309538018172d597bbaf61eff68ad08",
+      "source_git_mode": "100644",
+      "bytes": 7737
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/report_generator.py",
+      "sha256": "cc15c4c6652920bdc8ea7dc94ec505ae874b1ec3e55061b2c0dc798095a4557f",
+      "source_git_blob_sha": "3083f4561c11b1e152ffa40afbe41e9af46781ee",
+      "source_git_mode": "100644",
+      "bytes": 9658
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/smart_retry.py",
+      "sha256": "1cbbcfa48d478488eeb55c76064d5eff91e106d3dc016b8eb3adcdf671f75740",
+      "source_git_blob_sha": "40eed7e173648593d0a927c228cf907ab303bd20",
+      "source_git_mode": "100644",
+      "bytes": 9701
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/translator.py",
+      "sha256": "d396025b52b8a5b22aea9d67f4b72791afaa3760a04b1dd2a978024c06789c67",
+      "source_git_blob_sha": "2d01a50bc3f04f98b404ffa3073cae057f2dcb90",
+      "source_git_mode": "100644",
+      "bytes": 3165
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/scripts/user_feedback.py",
+      "sha256": "2058bd710046ef5ace6fad63678e504b584f6c29e5e84374c949a0e286a40d44",
+      "source_git_blob_sha": "0f1f8c7f4cf092a9907ed8ec231241a6c9c303a3",
+      "source_git_mode": "100644",
+      "bytes": 11358
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/user_config/email_config.json",
+      "sha256": "44789c397262edc683621151df03fdbd224e804105fd9a26f147a209fdc43a54",
+      "source_git_blob_sha": "c548e0797c29f21b79d58decbc63ab55e446b651",
+      "source_git_mode": "100644",
+      "bytes": 735
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/user_config/llm_config.json",
+      "sha256": "4a7fd1bc114083c745861234b3cd0bcdda1feb5c8467d7c77b5cd74750472943",
+      "source_git_blob_sha": "aefe5ad1db7525c470970ea00570976272a69022",
+      "source_git_mode": "100644",
+      "bytes": 694
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/user_config/pdf_config.json",
+      "sha256": "6eeeb843d48b8ef71f9dc5431a7638505286d1fd1fb79bdc8de076b97372f58c",
+      "source_git_blob_sha": "1872bc1fe015b2e2be998978be8824fb29140c61",
+      "source_git_mode": "100644",
+      "bytes": 191
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/user_config/report_config.json",
+      "sha256": "350ea5cb1e2aaabccfa6fea2d3ece60d906851c6db11d994fadada003cb79f38",
+      "source_git_blob_sha": "9aa92a3eecb5e8c05062c84cae435e1254e54cdf",
+      "source_git_mode": "100644",
+      "bytes": 1199
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/user_config/sites_config.json",
+      "sha256": "30c63c1848a3c836f30c40195c57a085d9fa862f69d5c3bbbd39720653b43811",
+      "source_git_blob_sha": "ef01865ca2b14ea1336ed144ca969f83c1f281ad",
+      "source_git_mode": "100644",
+      "bytes": 8307
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/user_config/translator_config.json",
+      "sha256": "e50c11664e540202949927e6c8a2597e8d1e47f6effa0aea80d46c2ab44743b5",
+      "source_git_blob_sha": "9c02c22d863dd0ce5d266ca540bc8383fb8f9691",
+      "source_git_mode": "100644",
+      "bytes": 405
+    },
+    {
+      "source_path": "skills/17oko/ai-news-brief/user_config/user_config.json",
+      "sha256": "a65e046aca39bfa45d227ff21e0d00bd734619fc00ee6c9bda81c5d69ae5e1cd",
+      "source_git_blob_sha": "4ec9ab78343935e662e61560acd98b17c0ed483c",
+      "source_git_mode": "100644",
+      "bytes": 2609
+    }
+  ]
+}

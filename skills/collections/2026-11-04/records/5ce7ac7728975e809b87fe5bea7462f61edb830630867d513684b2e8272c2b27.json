@@ -1,0 +1,113 @@
+{
+  "id": "tjxj/z-skills@a392935b0dbf593dc98f5185b6ec8aa78fcbfb2f:z-md-to-pdf/SKILL.md",
+  "repository": "tjxj/z-skills",
+  "source_url": "https://github.com/tjxj/z-skills/blob/a392935b0dbf593dc98f5185b6ec8aa78fcbfb2f/z-md-to-pdf/SKILL.md",
+  "source_path": "z-md-to-pdf/SKILL.md",
+  "source_commit": "a392935b0dbf593dc98f5185b6ec8aa78fcbfb2f",
+  "retrieved_at": "2026-11-04T20:06:08.527168+00:00",
+  "source_git_blob_sha": "e4b83d452de3dc85d86bfcdb03d2d8553c3c4870",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 623,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:幻灯片:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "z-md-to-pdf",
+  "description": "将 Markdown、Obsidian 笔记、技术文章、白皮书或长文排成中文 PDF。用户说“转成 PDF”“Markdown 转 PDF”“md 转 pdf”“排版成电子书”“生成指定风格 PDF”“一次生成多种风格”“学术风/书籍风/报告风”，或要编译 my-girlfriend-jingtian-latex 项目时，都应使用本 Skill。内置学术朴素风、文楷书籍风、现代报告风，支持只生成一种或批量生成全部风格，并附带上游 XeLaTeX 项目原样复编工具。",
+  "sha256": "bb559114fb7f20e6bfbeb16466e4688ff1cfeebb5f1306ccb6bcb096508cc418",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "z-md-to-pdf/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/tjxj/z-skills/a392935b0dbf/z-md-to-pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "z-md-to-pdf/LICENSE",
+      "sha256": "68a83a098e13f2c31893e79cab536137bfd23e0acf8ccd667211523f7258fd7b",
+      "source_git_blob_sha": "03eb4e2afea1dab36ce3d8e8536eec20c959f276",
+      "source_git_mode": "100644",
+      "bytes": 1068
+    },
+    {
+      "source_path": "z-md-to-pdf/README.md",
+      "sha256": "c13e0a43d2f6bcc8f60141326db360c1ab1cf09a397ac1f062e7f65a3ee052dd",
+      "source_git_blob_sha": "b277d94954fddb5557e36d4f8133533492e05ae3",
+      "source_git_mode": "100644",
+      "bytes": 1445
+    },
+    {
+      "source_path": "z-md-to-pdf/evals/evals.json",
+      "sha256": "82ccecfe57205c610587cef52b897486b0dcdf67d6ad7ce2900028484043d706",
+      "source_git_blob_sha": "db9c9f5aad27f2a718c804dc42faf5c4fe7beaf5",
+      "source_git_mode": "100644",
+      "bytes": 891
+    },
+    {
+      "source_path": "z-md-to-pdf/examples/sample.md",
+      "sha256": "353dcfcf5bb4a16649594a147153e52261424287d6b62a73add7afc643ac78a5",
+      "source_git_blob_sha": "52aecddd66356c081651e707b77e71b76ec7b808",
+      "source_git_mode": "100644",
+      "bytes": 876
+    },
+    {
+      "source_path": "z-md-to-pdf/scripts/academic-style.tex",
+      "sha256": "d59c577528649ec9c96b271d145950606012e3ff6604b5a81c1e61bb0ff8b06f",
+      "source_git_blob_sha": "b4f7b2df81d7510fcd17fa5483b3b270b21935ad",
+      "source_git_mode": "100644",
+      "bytes": 1588
+    },
+    {
+      "source_path": "z-md-to-pdf/scripts/book-style.tex",
+      "sha256": "b01810d54cbe59e7b413cbe4a56c0360d2521066a564538bd9730f09b8f33f1a",
+      "source_git_blob_sha": "55f34808cc3f35bfd5cd13da9699dc6a398097d3",
+      "source_git_mode": "100644",
+      "bytes": 1707
+    },
+    {
+      "source_path": "z-md-to-pdf/scripts/build-upstream.sh",
+      "sha256": "445d5adede9de9ab18ecb871fe4e6f25d8367fef482cb4a7a560038946d91c82",
+      "source_git_blob_sha": "75dc9feb6ab9dfdde03d49ce6bcd52d14970325d",
+      "source_git_mode": "100755",
+      "bytes": 2513
+    },
+    {
+      "source_path": "z-md-to-pdf/scripts/build.sh",
+      "sha256": "848fccd0edcec766e67df0d5978eb58ebb7fa94d2c0d79cad0bc072d700ccd13",
+      "source_git_blob_sha": "7d79648215e2e50cdbc0ddfc2fb0c611075dfd6b",
+      "source_git_mode": "100755",
+      "bytes": 5530
+    },
+    {
+      "source_path": "z-md-to-pdf/scripts/modern-report-style.tex",
+      "sha256": "5bde33feaa0ff1f1f576a6dcb4728078fee0639cb3c4495879153740f70340ec",
+      "source_git_blob_sha": "2b65bfeb7b07e3df983558af35b51454f2c1b884",
+      "source_git_mode": "100644",
+      "bytes": 2853
+    },
+    {
+      "source_path": "z-md-to-pdf/scripts/setup.sh",
+      "sha256": "de098aecbb58ff9032a8b8bba711055bd1895c675ac79d7b5d4475a126b51b87",
+      "source_git_blob_sha": "37f9ab49346c730ea2fef51eefa42234ff0fcdee",
+      "source_git_mode": "100755",
+      "bytes": 4444
+    },
+    {
+      "source_path": "z-md-to-pdf/scripts/smoke-test.sh",
+      "sha256": "f2ef22e2e14ad003e0ca6369825db2d8da48bbf068f55d86d23b6aeb7f436859",
+      "source_git_blob_sha": "a4319ca1b1138c84f1fcdf19ce4aa7269513b55f",
+      "source_git_mode": "100755",
+      "bytes": 1453
+    }
+  ]
+}

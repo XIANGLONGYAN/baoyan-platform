@@ -4,17 +4,26 @@
   "source_url": "https://github.com/njzjz/nsfc-agent-skills/blob/ac06208c6aa1a866b75348338b900432a7f4ddff/nsfc-literature/SKILL.md",
   "source_path": "nsfc-literature/SKILL.md",
   "source_commit": "ac06208c6aa1a866b75348338b900432a7f4ddff",
-  "retrieved_at": "2026-11-04T15:27:53.673703+00:00",
+  "retrieved_at": "2026-11-04T20:05:07.428114+00:00",
   "source_git_blob_sha": "9720d94562b5d3e551db2914d048287be8ab776c",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 740,
   "discovery_origins": [
-    "skills.sh:expansion-1:research:文献检索"
+    "skills.sh:expansion-1:research:文献检索",
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:27:53.673703+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "nsfc-literature",
   "description": "NSFC申请书文献检索与引用生成。使用OpenAlex API免费搜索学术文献，使用wenxian生成标准引用格式。",
   "sha256": "83a6a1079642fafa763f5aa7ee9c44fc39b9d0b5afc8c0a104450517adeb6084",
@@ -27,9 +36,7 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
+  "license_evidence": "unconfirmed",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

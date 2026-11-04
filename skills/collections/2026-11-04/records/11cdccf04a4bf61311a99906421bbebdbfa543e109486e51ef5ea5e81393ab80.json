@@ -1,0 +1,51 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/find-emails/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/find-emails/SKILL.md",
+  "source_path": "data/find-emails/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:13:21.529309+00:00",
+  "source_git_blob_sha": "19e3f7ed606e0b846504f8b31b86e3e1fb8253cb",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "find-emails",
+  "description": "Crawl websites locally with crawl4ai to extract contact emails. Accepts multiple URLs and outputs domain-grouped results for clear attribution. Uses deep crawling with URL filters (contact, about, support) to find emails on relevant pages. Use when extracting emails from websites, finding contact information, or crawling for email addresses.",
+  "sha256": "4a4434275877f9146978d84979387037ac1898e83e7b9e25633b142f46849836",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/find-emails/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/find-emails/scripts/find_emails.py",
+      "sha256": "55a403c65e56d7a0e4a99275c11babedc52297a0fd4898a15d1506007ae89f44",
+      "source_git_blob_sha": "1bf1759f26a2e3fb47ce73e8f480bf50493ca8e8",
+      "source_git_mode": "100755",
+      "bytes": 9013
+    },
+    {
+      "source_path": "data/find-emails/scripts/url_patterns.json",
+      "sha256": "090954f72eb9668eff9f40caffff8fcc2cc8f85b711d30d23dff09572e34e72f",
+      "source_git_blob_sha": "7eab1b140bf62e36edaeba6600dd18e3746f8a52",
+      "source_git_mode": "100755",
+      "bytes": 244
+    }
+  ]
+}

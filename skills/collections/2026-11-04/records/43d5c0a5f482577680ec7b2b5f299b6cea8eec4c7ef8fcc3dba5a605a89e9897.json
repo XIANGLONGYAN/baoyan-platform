@@ -4,21 +4,30 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/0xdarkmatter/file-search/SKILL.md",
   "source_path": "skills/0xdarkmatter/file-search/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:12:38.975863+00:00",
+  "retrieved_at": "2026-11-04T21:58:48.044101+00:00",
   "source_git_blob_sha": "759b65f7c32531be73752786804063e6edb9d6b4",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:12:38.975863+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "file-search",
-  "description": "Modern file and content search using fd, ripgrep (rg), and fzf. Triggers on: fd, ripgrep, rg",
+  "description": "Modern file and content search using fd, ripgrep (rg), and fzf. Triggers on: fd, ripgrep, rg, find files, search code, fzf, fuzzy find, search codebase.",
   "sha256": "43cddbf3b4a55bbad476c75dedbe918369023adc2be4e9d86d82705e025b039d",
   "candidate_categories": [
     "information"
@@ -29,9 +38,37 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/0xdarkmatter/file-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/0xdarkmatter/file-search/assets/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/0xdarkmatter/file-search/references/advanced-workflows.md",
+      "sha256": "f95df0e3b9f49301912fe6630bd3d44d7be66487659047a6d6fbf2e30677b409",
+      "source_git_blob_sha": "e1f3017074065887ca597d0c90fad3b3f54e3bb8",
+      "source_git_mode": "100644",
+      "bytes": 7978
+    },
+    {
+      "source_path": "skills/0xdarkmatter/file-search/scripts/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/0xdarkmatter/file-search/skill-report.json",
+      "sha256": "816b6c159dff1728483b73d6c8f75adc31aa0ca0a3aed3970d6de917bc6622c0",
+      "source_git_blob_sha": "b39e0ec251125cbd2f4a179d20ddf6ee443b089d",
+      "source_git_mode": "100644",
+      "bytes": 49859
+    }
+  ]
 }

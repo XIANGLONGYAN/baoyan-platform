@@ -1,0 +1,764 @@
+{
+  "id": "LeoLiang-cs/SkillStack@f86f58557ac59caefc8bee6a9857170abebf7df3:.agents/skills/idea-spark/SKILL.md",
+  "repository": "LeoLiang-cs/SkillStack",
+  "source_url": "https://github.com/LeoLiang-cs/SkillStack/blob/f86f58557ac59caefc8bee6a9857170abebf7df3/.agents/skills/idea-spark/SKILL.md",
+  "source_path": ".agents/skills/idea-spark/SKILL.md",
+  "source_commit": "f86f58557ac59caefc8bee6a9857170abebf7df3",
+  "retrieved_at": "2026-11-04T20:41:08.124768+00:00",
+  "source_git_blob_sha": "97a78f61771581083b89989029069c2e0aab447e",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:49152..98303:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "idea-spark",
+  "description": "Generate ONE reviewer-defensible, implementable research idea with a concrete method and falsification plan from a stated research direction. Use when the user asks for a research idea, novelty analysis, bottleneck diagnosis, or paper-shape suggestion. Skip code review, debugging, and unconstrained brainstorming without research context.",
+  "sha256": "ad9237cbc5476abc8e986643926fc7c5489f5679e81b1c21225830d8b5c00934",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/LeoLiang-cs/SkillStack/f86f58557ac5/.agents/skills/idea-spark/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/idea-spark/references/anti-patterns.md",
+      "sha256": "bdb25ffe55796ec6f2b3e8296fec53141fcca81c33ea50696f20ae5101256555",
+      "source_git_blob_sha": "8d3bf74287828724895ab261ba2b5ce9518d1cc8",
+      "source_git_mode": "100644",
+      "bytes": 5789
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/design-notes.md",
+      "sha256": "7e9bc3c7196c45ea4bf6b1053d860f8f044d2551b5059d074592e31825345ca1",
+      "source_git_blob_sha": "19c370aa98f9c269f0af228c4708cf3ec0c999c4",
+      "source_git_mode": "100644",
+      "bytes": 52055
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/adapt_via_conditioning.md",
+      "sha256": "fdeee19ab6fcaa5282e94976912e6a1727a724262d9898ac25e8318f24e7d1e9",
+      "source_git_blob_sha": "b6fa976771be4c29e2564cec3702935ad0e69c1b",
+      "source_git_mode": "100644",
+      "bytes": 13443
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/algebraic_equivalence_unification.md",
+      "sha256": "d7144ac2bb0a5538ed023a166d84acfcf0851ae0f2c386fdff7b5ba537f1f84a",
+      "source_git_blob_sha": "39baaf743bd8fae3b26f56341179b2b80aa0a128",
+      "source_git_mode": "100644",
+      "bytes": 12906
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/architectural_operator_substitution.md",
+      "sha256": "bdf4b42710165dd817d5033d1f8a75d7b5d01d8d88ca4354690cac9c296e4d57",
+      "source_git_blob_sha": "c3824a7b94e829d1066f554d78aca308ec2dd7e5",
+      "source_git_mode": "100644",
+      "bytes": 13457
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/assumption_audit_and_pivot.md",
+      "sha256": "8174ba111f11582802227a1d9c45da2467d390ccee796dd101317b83fe6b2379",
+      "source_git_blob_sha": "bc74004463fb1ed98edce4ae7c862657031c5ce1",
+      "source_git_mode": "100644",
+      "bytes": 13047
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/characterize_limit_then_surpass.md",
+      "sha256": "31823a647041094399ff138279eda6bef71443f2dff0363c3d41188e9fa9e228",
+      "source_git_blob_sha": "284f9973f67e8df618b49b354cca2040a617b681",
+      "source_git_mode": "100644",
+      "bytes": 11326
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/companion-combos.md",
+      "sha256": "d3165ba86ae1546da37f8de0cecff93499afa700847e491ec071acdad12d9f23",
+      "source_git_blob_sha": "5dbceb1523dcd85d06fb2c8e3dcc16821d79e6a7",
+      "source_git_mode": "100644",
+      "bytes": 7287
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/controlled_diagnostic_design.md",
+      "sha256": "ed1467df7d22a54714b98f8f10999a194a1aac187dd1a16c67cec1a33d9b097e",
+      "source_git_blob_sha": "669a64dae10ad46f7ee87b577fb9e3e7c721013f",
+      "source_git_mode": "100644",
+      "bytes": 12148
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/decompose_and_delegate.md",
+      "sha256": "db9e2b79960de2aec754406325bf5d0c4c0b4e0b67e103dd67429c5e6af5e40c",
+      "source_git_blob_sha": "78deb66b2b23cc1932faf728e77ebe47017bdd09",
+      "source_git_mode": "100644",
+      "bytes": 13728
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/generative_process_redesign.md",
+      "sha256": "2254dd1db3a0e8779cfd0fc63740abfb99679c64b02c2d2ef912a64b335e0fa7",
+      "source_git_blob_sha": "3eb15fecf1b6491359fcf8d45169b65d443d2b89",
+      "source_git_mode": "100644",
+      "bytes": 12390
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/heterogeneous_decomposition.md",
+      "sha256": "d543b85e71e700506112a8d1482435b034f7b5b13730f42d78529c19a456bd6b",
+      "source_git_blob_sha": "03bf38172945713fd0b8889d370f5723f8d5ec49",
+      "source_git_mode": "100644",
+      "bytes": 14540
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/overview.md",
+      "sha256": "20014a5167c41a0a71b492bb4b20e25947b4cf30c7f86234c020e8d45f7450b2",
+      "source_git_blob_sha": "9141ffaf1640abc45da1454cb8ace6865dd7788b",
+      "source_git_mode": "100644",
+      "bytes": 13284
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/reframe_as_solvable_object.md",
+      "sha256": "db4e6782ce9239a657d00dce8b3221652a3259561bb6f0a5a78adb2067d6de6e",
+      "source_git_blob_sha": "61e50d6399612f1be1c85ff8ed640cba54d7f96c",
+      "source_git_mode": "100644",
+      "bytes": 12860
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/relax_discrete_search_to_continuous.md",
+      "sha256": "85d0af955db85adea1f74c4efca66a9a2e83e7749e0e5b73cd1b3f36dc0e847b",
+      "source_git_blob_sha": "3872899ff6165cb4faa94979b5a02f0a4955a31c",
+      "source_git_mode": "100644",
+      "bytes": 13763
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/self_supervised_signal_engineering.md",
+      "sha256": "5eb66cf7b6d54457cdde0f6899aa4e7aa9fbb9814cca3e2bdeef369d8931153c",
+      "source_git_blob_sha": "c8ef35757594ab2820c8efeb758c69aa65ef60d1",
+      "source_git_mode": "100644",
+      "bytes": 13720
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/structural_prior_encoding.md",
+      "sha256": "56e81b56ba805cd648aee3bfcaf07f810e5e4f26e6a7246219c204171e5c4510",
+      "source_git_blob_sha": "25bbe6d1ab3779d9a468735afdaa944d662a5ed4",
+      "source_git_mode": "100644",
+      "bytes": 14398
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/targeted_self_supervised_objective.md",
+      "sha256": "e1bb0175ee3608d741d215115178bff40001e688bd8815e0eb884d485674001d",
+      "source_git_blob_sha": "e2cf7c3287ce26ac037d688d846f277650ed1772",
+      "source_git_mode": "100644",
+      "bytes": 11295
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-patterns/unify_into_shared_representation.md",
+      "sha256": "916029a9a89a5976a37279babded6640c35e3d983595d25c880280c6dfe38126",
+      "source_git_blob_sha": "2ab9f4ce54339dba3b0b28a31e70966e742ceb40",
+      "source_git_mode": "100644",
+      "bytes": 14710
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C00.md",
+      "sha256": "e3db79b579a7ea18424872a7eef7c62bca619e4f80f7fdfbe00bf4f7f269bd15",
+      "source_git_blob_sha": "460bf83d8265d88ba03cd9b1e5126f0fe32e5425",
+      "source_git_mode": "100644",
+      "bytes": 9563
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C01.md",
+      "sha256": "958310575dd328fe743062e7e8c82a69d00d81b85b3ba1196bb0cdbe361f4f66",
+      "source_git_blob_sha": "b64a3df1e1339e04390576564408f60071d06860",
+      "source_git_mode": "100644",
+      "bytes": 8932
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C02.md",
+      "sha256": "0bf4309f1ce0d10275c4521cdf9715717b6be7fbd260be5f6c63d0714bf86322",
+      "source_git_blob_sha": "e8afccccf04ffbff997c9ca3f21617c199b12484",
+      "source_git_mode": "100644",
+      "bytes": 8674
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C03.md",
+      "sha256": "6a964a33fed0ecab297ca07b411a238fac3e933ac14b4c16c97615b229b5f7bc",
+      "source_git_blob_sha": "e2ecea4b7c439556667800543eb39e09fd95038c",
+      "source_git_mode": "100644",
+      "bytes": 8603
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C04.md",
+      "sha256": "2a4656d8ebcd9f2becd7d165c0e8bdf6613ca847c6efe1e240e9cb4dd2c4c794",
+      "source_git_blob_sha": "f4b8c184142886b8789c574ab36408b3374f1ea7",
+      "source_git_mode": "100644",
+      "bytes": 8407
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C05.md",
+      "sha256": "af6f3a51f03a48872424a4115dbe5c677f1bf08365d64b95848201d64ce31d3f",
+      "source_git_blob_sha": "42106201151f1be787eaf041cfa580e96bed614e",
+      "source_git_mode": "100644",
+      "bytes": 9613
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C06.md",
+      "sha256": "b628712e5fa96f3a177db48ad83309145545c5060b22ba1a5817205b0ddbb9a7",
+      "source_git_blob_sha": "e15d02ccae2510a2ccf99ea808352bb8cc444774",
+      "source_git_mode": "100644",
+      "bytes": 8440
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C07.md",
+      "sha256": "e31cc4c67dbfb95fa622f037ed18dcf3960c35b9a02927098c830fc4f4fa022a",
+      "source_git_blob_sha": "25d5310cd724ef982e9d163c95503adb0855fb9d",
+      "source_git_mode": "100644",
+      "bytes": 9633
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C08.md",
+      "sha256": "6693a523efad5d06c1ac816b35b4806684c456680447bf1ff28f6a6a02bcebfc",
+      "source_git_blob_sha": "1c3fe4a4d5961ed83b7efe6b6d8f927c393127ad",
+      "source_git_mode": "100644",
+      "bytes": 9003
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C09.md",
+      "sha256": "a97928691f62c09f9b2d9e22ce003999ea14ec65fecb57df49e335319467977f",
+      "source_git_blob_sha": "3c73cfa98e72ce5077df11947939021a58e83dae",
+      "source_git_mode": "100644",
+      "bytes": 8486
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C10.md",
+      "sha256": "b033cb312d9cc0a1b214a4ee5a92c4ad4f2aa4fdbb29c2192be3c089c7ac8a32",
+      "source_git_blob_sha": "066b32f582bbafdede2c358d3a81daeee3a750af",
+      "source_git_mode": "100644",
+      "bytes": 8260
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C11.md",
+      "sha256": "e792db96668c77bb1247f8961600414eaaed0f1da8eef8f4e6100a6c13952742",
+      "source_git_blob_sha": "71e1fcf32308375e5d4a5e9560ce58739320c6be",
+      "source_git_mode": "100644",
+      "bytes": 9687
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C12.md",
+      "sha256": "0fe99ded4ef36095b1a2cdbd89c47eaa6fd43e114fac0708ce45583307f9dd06",
+      "source_git_blob_sha": "abb2038bdfbe7664384f85e8203cfbf30531ae50",
+      "source_git_mode": "100644",
+      "bytes": 9410
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C13.md",
+      "sha256": "1c9eb4cc80f2b786c650dd915438b1bef9699c5883563adf5ee05df2b698469a",
+      "source_git_blob_sha": "1898c2f50af926aacbe84876d46a94afab7cb479",
+      "source_git_mode": "100644",
+      "bytes": 9021
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C14.md",
+      "sha256": "fc431b4743ca5a2199b372d84bb8aede3ef8aa576cbf3c02b4fff0c2ad299e0c",
+      "source_git_blob_sha": "e3ec53d801a53dcfa4b2705bcc2f7326550673c1",
+      "source_git_mode": "100644",
+      "bytes": 9520
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C15.md",
+      "sha256": "8aa63471f797de03ff9908db9fe25255eac86aedf2c89316e83c842d6fd292d1",
+      "source_git_blob_sha": "0cde7bed151410d0199f539958fce80064a05e1a",
+      "source_git_mode": "100644",
+      "bytes": 9268
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C16.md",
+      "sha256": "c4f046832086a8b694220575869adce04c0d3f4a839e996d7448241af8ec488d",
+      "source_git_blob_sha": "6129865872b58bcc58ba7a0de73357a16fb72aad",
+      "source_git_mode": "100644",
+      "bytes": 9355
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C17.md",
+      "sha256": "8d5b108e1261a8c07bcba26281d66d91daf32f181825d69a083573e61df4b217",
+      "source_git_blob_sha": "5e22bc8718102c64f2aaff0ab44fba2a29c5f8ec",
+      "source_git_mode": "100644",
+      "bytes": 8080
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C18.md",
+      "sha256": "ccccdb4fddf8956edaec614c37254751d424b4512f01e841277aa96881e556c3",
+      "source_git_blob_sha": "12019aa5fcf9c3a5ec3844c2c3a2397ec0c728c0",
+      "source_git_mode": "100644",
+      "bytes": 8423
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C19.md",
+      "sha256": "656da997b757afe4a0cb11c33d3f7bd4ad176bf2ba3d35b4105d7b489c0a7380",
+      "source_git_blob_sha": "2b77984ef70637c52c76cb88d43afeb1743d86d8",
+      "source_git_mode": "100644",
+      "bytes": 9873
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C20.md",
+      "sha256": "d03ac96651771b00d29622e7af708f18e3ab1d69c93996f97c14c8450efda028",
+      "source_git_blob_sha": "e16fae50a449185a2bb1baac0de64b174afff21d",
+      "source_git_mode": "100644",
+      "bytes": 9046
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C21.md",
+      "sha256": "580253432441b951ba32eb89dede357bf08072edcb2bffb6fff9046e26ff1573",
+      "source_git_blob_sha": "ea0459b5a8b1bc4ae1a8fdbad0f889e1c5b6125a",
+      "source_git_mode": "100644",
+      "bytes": 8905
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C22.md",
+      "sha256": "4134e899e58540aec99858000f58136cd1e225880973e4432ea7f88b3cd36da2",
+      "source_git_blob_sha": "27dca676528b20cc2439a296d8d81f4a5f8ef9ff",
+      "source_git_mode": "100644",
+      "bytes": 8824
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C23.md",
+      "sha256": "dcdb8be254a934b4f7c152cc95035b6551dac31cfbb693c46dedfa903c767ff6",
+      "source_git_blob_sha": "69247d679d8b320f837f92ef86a02039320ee1ae",
+      "source_git_mode": "100644",
+      "bytes": 8810
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C24.md",
+      "sha256": "29238324dd262c47ab031888635e7a6f497b18ca43618e067326f9c1467d2f84",
+      "source_git_blob_sha": "a28a5e12b7a08a058c6e5c5832d1c35f5260bbd3",
+      "source_git_mode": "100644",
+      "bytes": 9524
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C25.md",
+      "sha256": "52b0150dde06721597cbe4934d84679ef1e33a9335cc31ad8d789b77dd294c76",
+      "source_git_blob_sha": "b210dc3fc0788e4b7384e9973b3025416792e65d",
+      "source_git_mode": "100644",
+      "bytes": 8370
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C26.md",
+      "sha256": "f8030cffacd79a3f75e3f1327b69cccdc428d64e1010927a1ba786c3f0bfe318",
+      "source_git_blob_sha": "f8e1d907a7f71985f11547141e5c8dfba20010f9",
+      "source_git_mode": "100644",
+      "bytes": 9017
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C27.md",
+      "sha256": "c7080e7a06732cec72da9792e47d195417103cb99167c08d246d6c6edfb1bfd8",
+      "source_git_blob_sha": "a461e3e3a6631ab16c8bdd03539708250d3f5f75",
+      "source_git_mode": "100644",
+      "bytes": 8493
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C28.md",
+      "sha256": "c8024ceb0867f51f913d2747ee5bb6921dfafd75188227aa68740e52d958fd8f",
+      "source_git_blob_sha": "a5d4f1476fb38273db347bd00de539f16199d058",
+      "source_git_mode": "100644",
+      "bytes": 9160
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C29.md",
+      "sha256": "086252a513a18d11d12d316612a65c7a4b47108a3e68c9c70345df7197d25e05",
+      "source_git_blob_sha": "5d6e7abc5a3d53a372ecc54082ff88ac030e97e5",
+      "source_git_mode": "100644",
+      "bytes": 9317
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/C30.md",
+      "sha256": "9e77af5a6b3e6ebd1f55cb038821abb41ea03a8eb89c549e416096cec69903cf",
+      "source_git_blob_sha": "fc2dcd303d3802f50ab3554eaad338f4fd00d978",
+      "source_git_mode": "100644",
+      "bytes": 9967
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/ideation-sub-patterns/overview.md",
+      "sha256": "bef036e8aed185e598f98caf45984b2444b47a45e3f35babe3bb038ff006a8fa",
+      "source_git_blob_sha": "2029a8ab6a14f8aa8f2f308be397f7b8545de911",
+      "source_git_mode": "100644",
+      "bytes": 3044
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/intake-routing.md",
+      "sha256": "234c9a1963c7e024d6365fb89844ed83ee29d494e8d64600a2dcf86d7541a3cd",
+      "source_git_blob_sha": "6b32cc3a9bbec3ec25741d2a43f37e31b7071311",
+      "source_git_mode": "100644",
+      "bytes": 2446
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/intent-recognition.md",
+      "sha256": "5560bf6a8c27ea903ce8690e73ef6ca9fcf15f0460da9f630ac1855d513babbb",
+      "source_git_blob_sha": "eb49002f311db394c9d105e633b60505bc417a99",
+      "source_git_mode": "100644",
+      "bytes": 11352
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/pattern-summary-rubric.md",
+      "sha256": "85d3a02a305c056582242b6800e9c10a132862aa62ebb474a577aba2c7b06a23",
+      "source_git_blob_sha": "31d770a94bc680800b59afc9a0897bc22f962e8f",
+      "source_git_mode": "100644",
+      "bytes": 8345
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/regression-directions.md",
+      "sha256": "d20dc3b3723f11e746b29cbfe3db36f81b9bbdcbe6397d682204c9e719b995ea",
+      "source_git_blob_sha": "ba599edd78532a9f92e8930d3e907f9dc6f0a119",
+      "source_git_mode": "100644",
+      "bytes": 4351
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/relevance-partition-rubric.md",
+      "sha256": "a55ad7fc652252d0de2cc4b1ba07edbcee18324518c694942c2303b554116edf",
+      "source_git_blob_sha": "1cf5332f2796c1271c2df91b863c0a8de3d268f4",
+      "source_git_mode": "100644",
+      "bytes": 3214
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/schemas.md",
+      "sha256": "94cf1024416b233c14414aa955843e33553a007eb019bff1c1fd5f015967da7d",
+      "source_git_blob_sha": "54bcfaf775d17750bb8e823ae99263435d569629",
+      "source_git_mode": "100644",
+      "bytes": 4559
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/setup.md",
+      "sha256": "f209e2f8c058dccc958505dd9ca68b0c848556f5b3fc7de3c7d2abee489e9016",
+      "source_git_blob_sha": "e7c1f5116ad3b00e0770f64a78573c9629fd3540",
+      "source_git_mode": "100644",
+      "bytes": 5671
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/source-routing.md",
+      "sha256": "7cef0e653290592a3bf0d343172aef46da259402f1f0f56ee339d975c28abe5c",
+      "source_git_blob_sha": "7521f37f5edeea07e163af5dac95ff9f1f923358",
+      "source_git_mode": "100644",
+      "bytes": 3828
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/system-prompts/bottleneck_identify.txt",
+      "sha256": "58b822ea26d9de94d10a9ad7dcf9a94879489361b435cbd610c5fb310adcf68c",
+      "source_git_blob_sha": "782c866d34acb704e3ea40d76faaa5292e569ac7",
+      "source_git_mode": "100644",
+      "bytes": 29213
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/system-prompts/coherence_trace.txt",
+      "sha256": "b53c6ff219a1b4eb1689a9f5728c21e9c8b8b0de1e93babf1b5814214447bb02",
+      "source_git_blob_sha": "806911419276636de6f6003989804ee9e98ef668",
+      "source_git_mode": "100644",
+      "bytes": 23224
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/system-prompts/critique.txt",
+      "sha256": "40aefebf711c07b7878a39bd1fb5e782dc82cead5513349a37c1535d85442089",
+      "source_git_blob_sha": "e6a7a1ac482acd3a0927f285648942c838928def",
+      "source_git_mode": "100644",
+      "bytes": 24818
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/system-prompts/derive_plain.txt",
+      "sha256": "a4d2dd61a92c6acf5d1c7562e39e2a1af434e4b07ca857603ec26bc183e7bf37",
+      "source_git_blob_sha": "429aca0391c9b36cdb82d1a1ea34d91cf40b94f1",
+      "source_git_mode": "100644",
+      "bytes": 9518
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/system-prompts/expand.txt",
+      "sha256": "3c9261d04821f51dd8f52678afc07ccdf929a44a7359606da2a3ce15270a9feb",
+      "source_git_blob_sha": "8be96b414a85c10ec57639191db17e86a88e697e",
+      "source_git_mode": "100644",
+      "bytes": 16139
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/system-prompts/falsification_reaudit.txt",
+      "sha256": "032d78e18ee9fd6e1e84bbe4d717c1fc1ab7a71e2cac4b9009e2bf9e413d9705",
+      "source_git_blob_sha": "e611a1ffd77711f0d51a6e4c3d363eee77b52964",
+      "source_git_mode": "100644",
+      "bytes": 5927
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/system-prompts/ideate_generate.txt",
+      "sha256": "60728c5c2b351352b7bc49fafdbb320cd4413dcc33a0f40f3c73062679afa3c0",
+      "source_git_blob_sha": "5742f9240fd2076a29f48ae2dc3c3d8a61fe7594",
+      "source_git_mode": "100644",
+      "bytes": 31700
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/system-prompts/ideate_select.txt",
+      "sha256": "2acf389b68e0a3f752d4fc20299219c6332767f704ab36dc494b51c36c4ec435",
+      "source_git_blob_sha": "fdad3875727a398b0c816963dd3562c7536d3959",
+      "source_git_mode": "100644",
+      "bytes": 25371
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/system-prompts/implementability_audit.txt",
+      "sha256": "952cf7a5950831d676ed6360b95f1b2833faf561c2fbd821c2c0eaaed6402ce1",
+      "source_git_blob_sha": "f3903323be4a1cae405e9053da148f67f94e50aa",
+      "source_git_mode": "100644",
+      "bytes": 16400
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/system-prompts/refutation_recheck.txt",
+      "sha256": "8aca641287a84db080f67f5aa7ddffe3100bb7588b970c80ef04569d619db25d",
+      "source_git_blob_sha": "6507bc104dc7f397dee5c6544d4fb2c9f84f0ebb",
+      "source_git_mode": "100644",
+      "bytes": 3233
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/references/system-prompts/revise.txt",
+      "sha256": "879eb4df40fc45c32f7f7c3dfe387b587c8abb2872de4b4fbeb39d72b138274a",
+      "source_git_blob_sha": "cdc3882feccae970d5b2467a499a940513c5e3c6",
+      "source_git_mode": "100644",
+      "bytes": 12641
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/_merge.py",
+      "sha256": "12a533a475ccba1670ac0d745a3e64914def8392d3dd575ee407abdfc710e7a6",
+      "source_git_blob_sha": "8c4025b67efd3d4c760e6908d4fc3a00a6dcff86",
+      "source_git_mode": "100644",
+      "bytes": 3015
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/_time_guard.py",
+      "sha256": "32bffce7ff793053198af53189d8d648e32c699c4f515d481883d0523dd618ea",
+      "source_git_blob_sha": "ca54ce0743c4fc82845d0be0ef6a8b94cb0924a7",
+      "source_git_mode": "100644",
+      "bytes": 3402
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/dedup_merge.py",
+      "sha256": "d24dc47bba0e0abab8e02728f2b0ff845ba33f7027480be04c5d7de7d70b5790",
+      "source_git_blob_sha": "0c8d0f32a5b65636712c5de21d5c638f341843a3",
+      "source_git_mode": "100644",
+      "bytes": 3510
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/extract_user_refs.py",
+      "sha256": "ecc020e7e9a841eeac278d5d6e22b783475bd14dd43035f89ebbdcc8161bea6e",
+      "source_git_blob_sha": "a2a838f6063acd1c15e32da0bb5f2f7e87000048",
+      "source_git_mode": "100644",
+      "bytes": 6738
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/fetch_sections.py",
+      "sha256": "81331e9b932a7ac91ee84b8ede48e0cb7fdf1183ac18b786e0097f6fc159f93b",
+      "source_git_blob_sha": "10e2cb92c48fd532b782a95362045d49dd39e2b3",
+      "source_git_mode": "100644",
+      "bytes": 46965
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/gen_pipeline.py",
+      "sha256": "459a7a6334160048d5c5c8a09a699f14e37e74be9b201d7ad35e180eb8419894",
+      "source_git_blob_sha": "85f6c55eb84be3e5f678a650a1533f4efbb41f8b",
+      "source_git_mode": "100644",
+      "bytes": 6747
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/intent.py",
+      "sha256": "6c6e406a67051f250359217b27d37e7527f674b372aa19c162f88f5e33b9cc46",
+      "source_git_blob_sha": "ab87c49db6d6a1a2a1a0a39ed8c5965d410425ef",
+      "source_git_mode": "100644",
+      "bytes": 4349
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/json_repair.py",
+      "sha256": "2118081b6a2b09f4eed89b97631d87600d2706fbf3007d514873c238693aa290",
+      "source_git_blob_sha": "1815aa426405abdde5a9bd48503973f539faa95c",
+      "source_git_mode": "100644",
+      "bytes": 3451
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/lint_markdown_safety.py",
+      "sha256": "fadce87ce7e4d7be37493495b9a4b6fe1e7fa8ffaadcda279ff71fa93e339f5c",
+      "source_git_blob_sha": "e2e98c025f53d2955359159755380c68822a7ce8",
+      "source_git_mode": "100644",
+      "bytes": 5289
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/merge_revisions.py",
+      "sha256": "6cb42d3fd91beb6412d330b1c947956a323aed912464c609b4d3e5474c50668b",
+      "source_git_blob_sha": "4d9b8f4566dd7e620d2ba50ededfd3ab53ff5729",
+      "source_git_mode": "100644",
+      "bytes": 16373
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/next_step.py",
+      "sha256": "ed33e8fcdad7e941cc86b38163d3e8e4bb4dc279a3034c880b8b7caa10f2c8cb",
+      "source_git_blob_sha": "059bd16a9b71bd62e24892e4b619ba05c43a4a13",
+      "source_git_mode": "100644",
+      "bytes": 80594
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/pattern_summary.py",
+      "sha256": "e814596241bb925db0fddeaf22f635a4bedd34b8d0da21b2169388f67bb0b793",
+      "source_git_blob_sha": "2cedc0d9c77b90f17ea97b9e927ba59bea5d2fea",
+      "source_git_mode": "100644",
+      "bytes": 8856
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/phase4_skeleton.py",
+      "sha256": "941ce573f6ea378b9bb79f792c61fc6383a015d704182333e425af9121d0b2b9",
+      "source_git_blob_sha": "00b74d4ba61bad8aa6583288d4fcb962858ef6f3",
+      "source_git_mode": "100644",
+      "bytes": 38476
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/regression_check.py",
+      "sha256": "862199fb98e2687781cef2b834c1d4abcdb5d90d382d1af9498f632dfdbd7df2",
+      "source_git_blob_sha": "cda106788443291d366240573edb3a55f7ffbd32",
+      "source_git_mode": "100644",
+      "bytes": 9116
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/render_pdf.py",
+      "sha256": "18ae43906618a8319a6a2153191d36c6569b33498dc789746b1bb3ca3c1ef0f4",
+      "source_git_blob_sha": "520d5ba30fe2bac8cc51b38cc2b83d3095256a27",
+      "source_git_mode": "100644",
+      "bytes": 44529
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/run.py",
+      "sha256": "0aec39ecb1cf0d3aa0d85694ac1da0f6ba2c39a55d96effa8cb21ca55aaff1b8",
+      "source_git_blob_sha": "8b8cbc7beb90fee81d48fd532f034bbce9f398ce",
+      "source_git_mode": "100644",
+      "bytes": 133313
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/schemas.md",
+      "sha256": "94cf1024416b233c14414aa955843e33553a007eb019bff1c1fd5f015967da7d",
+      "source_git_blob_sha": "54bcfaf775d17750bb8e823ae99263435d569629",
+      "source_git_mode": "100644",
+      "bytes": 4559
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/search_arxiv.py",
+      "sha256": "8c01c501932a411ead2e3f8ca113b8f3efd121b3aa31a4331b91df1ad5a5d999",
+      "source_git_blob_sha": "6bc4701b9b852139782ddfa6d05bb96966fc9746",
+      "source_git_mode": "100644",
+      "bytes": 8565
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/search_openalex.py",
+      "sha256": "c2b91318d7d80dcd5dbfc9506c27fdd59a0070adc29729d07573c0e06c77bb5e",
+      "source_git_blob_sha": "258e0257aea1968918277f4b38d41c12cc0f8593",
+      "source_git_mode": "100644",
+      "bytes": 13671
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/search_openreview.py",
+      "sha256": "3d892624cc0f28db1551f1c06a2ac982c41796ee7cfd11d835583f958be90943",
+      "source_git_blob_sha": "a7beeae1cfd5c8736c23ed3a4b81d2e882ef5994",
+      "source_git_mode": "100644",
+      "bytes": 9151
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/search_semanticscholar.py",
+      "sha256": "218d4d175b07e4ffa35f2b202be217610529a379206b3a6d6df4aa56657613d2",
+      "source_git_blob_sha": "02d30a04b31eefe2814c83eb57e50f1bf5a1322b",
+      "source_git_mode": "100644",
+      "bytes": 7922
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/selftest_routing.py",
+      "sha256": "bfd626e688c0a05dc95826e06ef9eb0e39f6d7d5581cdac4bbbc344b911a3ef4",
+      "source_git_blob_sha": "dcd570a3d41b2527a1b48180dc5cac1b94083e70",
+      "source_git_mode": "100644",
+      "bytes": 32741
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/selftest_units.py",
+      "sha256": "8e7fcbedbed98e685169943c1ac2709e53e11e4ed20833a6f8328656b54fe7b6",
+      "source_git_blob_sha": "a2f2bdc3b284dc60aa9d51f0acb58733f241cf5f",
+      "source_git_mode": "100644",
+      "bytes": 19711
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/source-routing.md",
+      "sha256": "7cef0e653290592a3bf0d343172aef46da259402f1f0f56ee339d975c28abe5c",
+      "source_git_blob_sha": "7521f37f5edeea07e163af5dac95ff9f1f923358",
+      "source_git_mode": "100644",
+      "bytes": 3828
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/validators/__init__.py",
+      "sha256": "86c98f353ab172a2a352d8f0dffdeaf7742b263396992a7f3035ff3ab2b440dc",
+      "source_git_blob_sha": "595852e3df720d4be845bf9e4957d70b6fee036a",
+      "source_git_mode": "100644",
+      "bytes": 4925
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/validators/alias_collateral_coverage.py",
+      "sha256": "c5115bc6f828e07f2480c594393c6c81702dc65fd6d7dd06768807ef1793792e",
+      "source_git_blob_sha": "c2f8f7022d7321e50f869c74463be2b2a6df8bd0",
+      "source_git_mode": "100644",
+      "bytes": 7414
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/validators/chinese_word_order.py",
+      "sha256": "1991b2d883e3009fe4fa30c50bc86705c105559af84cb5049b1848a03c7e18e4",
+      "source_git_blob_sha": "a15b21191a8c9e10256d6be51f168d3cda9eb51f",
+      "source_git_mode": "100644",
+      "bytes": 4736
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/validators/expansion_completeness.py",
+      "sha256": "5e88a010d250fb3abcbd9ff63d5cb128dc05bf391adf0728166214ce57726532",
+      "source_git_blob_sha": "0c23e8f9d8362f10250962ed5fffa291ab0ee564",
+      "source_git_mode": "100644",
+      "bytes": 11680
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/validators/implementability_completeness.py",
+      "sha256": "d0dd463c0730719acd1d2edb2170c6986fd3b663a78e035aed2819e57f21eca8",
+      "source_git_blob_sha": "98e7153fffd9ae16a2331a8d175dcbdbe8e4540e",
+      "source_git_mode": "100644",
+      "bytes": 6451
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/validators/implementability_readability.py",
+      "sha256": "95bda123d7cb982a8c7d7b32060811e731781c0d4967aaf779b3b52171e94123",
+      "source_git_blob_sha": "788fd0eee653984e1ef693380c53eeecfc18e23b",
+      "source_git_mode": "100644",
+      "bytes": 4007
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/validators/kill_switch_integrity.py",
+      "sha256": "ca7a3dbdfe664710deaa1d59df6f32f6209fb2b889bb397a54da89ff215658af",
+      "source_git_blob_sha": "a837ffd23418b223221fbf6e1346e7f6445e576e",
+      "source_git_mode": "100644",
+      "bytes": 13117
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/validators/subpattern_citation_consistency.py",
+      "sha256": "a8b4e7b5a31fd9245d6fbd1728a358c880a9c7790e44d12ded2cf5d4a1201e73",
+      "source_git_blob_sha": "d70041f90f8cb965eb7e402cd48d070dfd4ae82e",
+      "source_git_mode": "100644",
+      "bytes": 8068
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/validators/threat_grounding.py",
+      "sha256": "f484bdcd632fbad7b351022c33fa96ffda0525e24ff0c9a48bb1527730d8dbf8",
+      "source_git_blob_sha": "f6fde3248518739c3e73c92f836cdf0dd7387d44",
+      "source_git_mode": "100644",
+      "bytes": 4482
+    },
+    {
+      "source_path": ".agents/skills/idea-spark/scripts/validators/user_direction.py",
+      "sha256": "100b9b141f7ceae3eb6267851a0b4b48ee8dba2a4168b8190d73a4959a9d384e",
+      "source_git_blob_sha": "6e5fb558cea7321def07d419976f894df2952ae3",
+      "source_git_mode": "100644",
+      "bytes": 4564
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "openclaw/clawhub@ee7d691e3dce3ff063545cf2c3a0f7b9b727bd08:.agents/skills/writing-evals/SKILL.md",
+  "repository": "openclaw/clawhub",
+  "source_url": "https://github.com/openclaw/clawhub/blob/ee7d691e3dce3ff063545cf2c3a0f7b9b727bd08/.agents/skills/writing-evals/SKILL.md",
+  "source_path": ".agents/skills/writing-evals/SKILL.md",
+  "source_commit": "ee7d691e3dce3ff063545cf2c3a0f7b9b727bd08",
+  "retrieved_at": "2026-11-04T20:33:19.485212+00:00",
+  "source_git_blob_sha": "253a01f706484a4ae0c6fba4b162135d63092d8b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 9545,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:advisor selection:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "writing-evals",
+  "description": "Scaffolds evaluation suites for the Axiom AI SDK. Generates eval files, scorers, flag schemas, and config from natural-language descriptions. Use when creating evals, writing scorers, setting up flag schemas, or configuring axiom.config.ts.",
+  "sha256": "19e7aff207386de3db45cfa7bfa7814ec5a28a8152c07270f6c32d1696d1260c",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/openclaw/clawhub/ee7d691e3dce/.agents/skills/writing-evals/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/writing-evals/.meta/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/README.md",
+      "sha256": "abebed47a9791593563d5e52d026544fd2ab7c8ce8c69e399c87657570a308ab",
+      "source_git_blob_sha": "7e52fa602dc15d0320c14d7875ceb0e430bfe907",
+      "source_git_mode": "100644",
+      "bytes": 3129
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/reference/api-reference.md",
+      "sha256": "8435ff6f900da11a1da1deefe2ba192946c97e721e7c92fe99fe86168f93b492",
+      "source_git_blob_sha": "2421efd3e67bfc918b6bc94986873ba415634183",
+      "source_git_mode": "100644",
+      "bytes": 9645
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/reference/flag-schema-guide.md",
+      "sha256": "3a11cf1a6ff1392106ea1daf5caccf4c03fa84641d6d4bd47f2356757022b3ec",
+      "source_git_blob_sha": "dff204c787b0262aa995336e7f4731b6e48f4735",
+      "source_git_mode": "100644",
+      "bytes": 6924
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/reference/scorer-patterns.md",
+      "sha256": "a50e87f6d42efb6ac92f281f299cebc24603a3edfd6894ac5c4ce08b1f41ca63",
+      "source_git_blob_sha": "a67b45238de05a94e57219f46318ee866661c0ee",
+      "source_git_mode": "100644",
+      "bytes": 9367
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/reference/templates/app-scope.ts",
+      "sha256": "fd356b50e6759c908edb686e65de2e5e184bb37401fb459ee1ce51e465ade364",
+      "source_git_blob_sha": "88fdaed1271508532dd33369298d03765f6bb562",
+      "source_git_mode": "100644",
+      "bytes": 489
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/reference/templates/axiom.config.ts",
+      "sha256": "32e96905d17f69150cad0272348bde6bdc587d42a31a8c14b9f3edd60b0db55c",
+      "source_git_blob_sha": "d7ba51fbd43a1f9490978b42b4b0191129e33586",
+      "source_git_mode": "100644",
+      "bytes": 576
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/reference/templates/classification.eval.ts",
+      "sha256": "8b3cb3633fdfcca86744e40b9a26ba66d9250a401287362ba7dd896bdd289289",
+      "source_git_blob_sha": "37c15d0a45199003ca64dca3e47de4bbb1de7d26",
+      "source_git_mode": "100644",
+      "bytes": 1598
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/reference/templates/instrumentation.ts",
+      "sha256": "4adb37052cad1c815ad146a8e03ff1d155766f56892bd26c9db864cd7a83623a",
+      "source_git_blob_sha": "40f7e22d755f632599246f4b7f259a0cb2b4f0d8",
+      "source_git_mode": "100644",
+      "bytes": 1265
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/reference/templates/minimal.eval.ts",
+      "sha256": "b220999eab814cf3d5918f0bc75c1ca399ba52f2cad386467b644396fd4be027",
+      "source_git_blob_sha": "99fc03fcc074fc1d9be7bbb5d90ef1e50ddb12fb",
+      "source_git_mode": "100644",
+      "bytes": 545
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/reference/templates/retrieval.eval.ts",
+      "sha256": "d3d361de5a37149d4213e73f0ae6cc0d2cc8998d3db93b4adb751ee1727559f9",
+      "source_git_blob_sha": "daa6abeca007b0304d7515bde160040e9604b950",
+      "source_git_mode": "100644",
+      "bytes": 1886
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/reference/templates/structured-output.eval.ts",
+      "sha256": "69b1933ca990d31d40334c7f1293b5aba13823fd66469ec9b91f2a5fe72b230e",
+      "source_git_blob_sha": "0c0e4b372560db91e26fa37759235b993b84596c",
+      "source_git_mode": "100644",
+      "bytes": 2598
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/reference/templates/tool-use.eval.ts",
+      "sha256": "12f34cfb783885f794a106baaffb44452cfd0f4603b9b79f4f24717072e5ce0f",
+      "source_git_blob_sha": "42c75a46ef2fd9aa778b49fbd793c3b12677550b",
+      "source_git_mode": "100644",
+      "bytes": 1666
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/scripts/eval-add-cases",
+      "sha256": "b9c9d07b9fe513fad67ace8c3a1b04f49f93ddeda7dd08cc08b40fdf69cfeebd",
+      "source_git_blob_sha": "0f17a34758831369162db20741d78a5c4ac3cf26",
+      "source_git_mode": "100755",
+      "bytes": 4819
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/scripts/eval-init",
+      "sha256": "381863b5e5dc3966e1b88379ff5c1716715fd1052f936d1d03395fd7807f7754",
+      "source_git_blob_sha": "1047ab2649568fd0a21505fdd51248e42191d495",
+      "source_git_mode": "100755",
+      "bytes": 4662
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/scripts/eval-list",
+      "sha256": "8b2a2880642fa7e027f69f7529a156788de8792b94ecae497dd635354ed7e5fd",
+      "source_git_blob_sha": "d02aa92e66ffe043c338b755772be77ce942852b",
+      "source_git_mode": "100755",
+      "bytes": 367
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/scripts/eval-results",
+      "sha256": "7ce3fbcf2e08ed06d89c5d50e779a37b8d43035723b4c4c0ac88be01df06b2e1",
+      "source_git_blob_sha": "eac5fb05664b4e909aa65ed5dc87eb11c7815cf6",
+      "source_git_mode": "100755",
+      "bytes": 5533
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/scripts/eval-run",
+      "sha256": "7d9b3009f09fa296e3710aefa2cf26831bb51a033c3a5fa73e7276cb68968eea",
+      "source_git_blob_sha": "58b21a1e3d17f3ebe1b35053112e66383d5a3644",
+      "source_git_mode": "100755",
+      "bytes": 761
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/scripts/eval-scaffold",
+      "sha256": "59118effa39ab59e13c1a8fa22a124d2cf24fd83aa8fca215cfa42513c7e4ba7",
+      "source_git_blob_sha": "24721dc48058b947e234f4ec4ccc5f4a7f48a745",
+      "source_git_mode": "100755",
+      "bytes": 4280
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/scripts/eval-validate",
+      "sha256": "51ab937010a5ea42d0cd16de5d27df9457fe8e06c2851e75b594bf2b24c43ec7",
+      "source_git_blob_sha": "36988d8c781a463ce5af6181ab38f7deee9d30fd",
+      "source_git_mode": "100755",
+      "bytes": 2590
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/scripts/setup",
+      "sha256": "c5ab8c73605f55302749cb7132508b5eac9742517bfccc5be4c04e2c989c61b4",
+      "source_git_blob_sha": "ed4e21a4f4b25510b439510b5de393a771cdf1ad",
+      "source_git_mode": "100755",
+      "bytes": 1956
+    }
+  ]
+}

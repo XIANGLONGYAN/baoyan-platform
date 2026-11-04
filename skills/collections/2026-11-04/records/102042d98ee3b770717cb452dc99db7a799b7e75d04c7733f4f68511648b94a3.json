@@ -4,23 +4,25 @@
   "source_url": "https://github.com/ConardLi/garden-skills/blob/2b9a89340b70f632d31c0f1c69fce94a7912423e/skills/gpt-image-2/SKILL.md",
   "source_path": "skills/gpt-image-2/SKILL.md",
   "source_commit": "2b9a89340b70f632d31c0f1c69fce94a7912423e",
-  "retrieved_at": "2026-11-04T17:56:00.873833+00:00",
+  "retrieved_at": "2026-11-04T20:32:41.570665+00:00",
   "source_git_blob_sha": "6d14a11e7a8f619653ed1227adf926e38803f493",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 13798,
   "discovery_origins": [
-    "skillsmp:initial:resume:学术简历"
+    "skillsmp:initial:resume:学术简历",
+    "skillsmp:pagination-followup:advisor selection:page2"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "skills/gpt-image-2/references/maps/store-distribution-map.md",
-      "reason": "source_curl_exit_28"
+      "retrieved_at": "2026-11-04T17:56:00.873833+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "gpt-image-2",
   "description": "面向 GPT Image 2 的图像生成 / 编辑技能。可在 3 种环境下使用：(A) Garden 本地模式，通过 OpenAI 兼容接口直接出图并落盘；(B) Host-Native 模式，把本 Skill 当作提示词工程指引，把渲染好的 prompt 交给宿主 Agent 自带的图像工具出图；(C) Advisor 模式，宿主无任何图像工具时退化为高质量 prompt 顾问。涵盖 18 大类、80+ 个结构化模板，覆盖海报 / UI / 产品 / 信息图 / 学术图 / 技术架构图 / 漫画 / 头像 / 流程板 / 电影分镜 / IP 周边 / 编辑工作流等场景。",
   "sha256": "919cfb275970571cbf4b87657fbc8d5609076c45f6e07f678ac2ef4789b5feb1",
@@ -35,6 +37,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/ConardLi/garden-skills/2b9a89340b70/skills/gpt-image-2/SKILL.md",
   "resource_files": [
     {
@@ -344,6 +347,13 @@
       "source_git_blob_sha": "71dd47ff6c2de70a7f7c4d31268055f528c1391c",
       "source_git_mode": "100644",
       "bytes": 13874
+    },
+    {
+      "source_path": "skills/gpt-image-2/references/maps/store-distribution-map.md",
+      "sha256": "bb05d08f79ab0e4c4fceebf779da95f8b3d077559d3506a522f6565396b78f53",
+      "source_git_blob_sha": "70f162452fc71f6ef064600d8ee964f403fb615f",
+      "source_git_mode": "100644",
+      "bytes": 5549
     },
     {
       "source_path": "skills/gpt-image-2/references/maps/travel-route-map.md",
@@ -744,8 +754,5 @@
       "source_git_mode": "100644",
       "bytes": 6324
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

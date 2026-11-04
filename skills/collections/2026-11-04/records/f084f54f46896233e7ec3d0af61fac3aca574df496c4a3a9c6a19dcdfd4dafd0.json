@@ -1,0 +1,59 @@
+{
+  "id": "skillhub.cn/user_1530080c/ai-tutorial-daily@1.0.0@sha256:17adad03fd6bf5fcca7a2a241fc204d5867cac03860ba05f0b2be06b78b040ec:SKILL.md",
+  "repository": "skillhub.cn/user_1530080c/ai-tutorial-daily",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:17adad03fd6bf5fcca7a2a241fc204d5867cac03860ba05f0b2be06b78b040ec",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-tutorial-daily?namespace=user_1530080c",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-tutorial-daily&namespace=user_1530080c&version=1.0.0",
+  "publisher": "user_1530080c",
+  "retrieved_at": "2026-11-04T21:23:08.869266+00:00",
+  "name": "ai-tutorial-daily",
+  "description": "AI 实战教程多源日报生成器。从 AI HOT、Hacker News、掘金、阮一峰周刊四个免费源聚合数据，去重后用教程关键词过滤出纯实操内容（教程/指南/playbook/手册/实战/白皮书），生成单文件 HTML 仪表盘。触发词：AI 教程日报、教程聚合、多源日报、实战教程推荐、tutorial daily。",
+  "candidate_categories": [
+    "information",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-tutorial-daily/file?path=SKILL.md&version=1.0.0&namespace=user_1530080c",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/user_1530080c/ai-tutorial-daily/1.0.0-17adad03fd6b/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/user_1530080c/ai-tutorial-daily/1.0.0-17adad03fd6b/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/user_1530080c/ai-tutorial-daily/1.0.0-17adad03fd6b/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "17adad03fd6bf5fcca7a2a241fc204d5867cac03860ba05f0b2be06b78b040ec",
+  "sha256": "a529b570a7814ee43ac089e437fe147a5a87baeaf33c749eaa785e262220cbc5",
+  "provider_sha256": "a529b570a7814ee43ac089e437fe147a5a87baeaf33c749eaa785e262220cbc5",
+  "resource_files": [
+    {
+      "source_path": "manifest.yaml",
+      "sha256": "3639167f325f1f01aa5b5aff795e14d546a932082fd453e405cb7e134ef38dff",
+      "bytes": 637,
+      "provider_sha256": "3639167f325f1f01aa5b5aff795e14d546a932082fd453e405cb7e134ef38dff"
+    },
+    {
+      "source_path": "scripts/multi_source_tutorial_daily.py",
+      "sha256": "09b6cc44cf41f711f99ccb54d729036928e700bfac206822e5cc4ab352b4b0cc",
+      "bytes": 21260,
+      "provider_sha256": "09b6cc44cf41f711f99ccb54d729036928e700bfac206822e5cc4ab352b4b0cc"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "75c738f948eb2631b633dea110e585d0f44a0fb40aaf2701b683f96f8cac59b0",
+      "bytes": 110,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:推免"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

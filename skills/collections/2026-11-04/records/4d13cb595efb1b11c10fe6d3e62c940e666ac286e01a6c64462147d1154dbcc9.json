@@ -1,0 +1,63 @@
+{
+  "id": "OualidGuennif/aeion-factory@162ca035292941f75752d2b1a4ffb2db955194d6:skills/knowledge-work-plugins--small-business-skills-ticket-deflector/SKILL.md",
+  "repository": "OualidGuennif/aeion-factory",
+  "source_url": "https://github.com/OualidGuennif/aeion-factory/blob/162ca035292941f75752d2b1a4ffb2db955194d6/skills/knowledge-work-plugins--small-business-skills-ticket-deflector/SKILL.md",
+  "source_path": "skills/knowledge-work-plugins--small-business-skills-ticket-deflector/SKILL.md",
+  "source_commit": "162ca035292941f75752d2b1a4ffb2db955194d6",
+  "retrieved_at": "2026-11-04T20:10:28.551148+00:00",
+  "source_git_blob_sha": "a00ca857342b452594054fa4ad99105e652c7daf",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "shared/voice-profile.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "ticket-deflector",
+  "description": "Reads a forwarded customer email or ticket, pulls order and refund status from a payments connector (PayPal, Square, or Stripe) or Shopify, account history from the CRM, and open tickets from a support desk (Zoho Desk), drafts a tone-matched reply in the owner's writing voice, and can issue a refund through the payments connector with explicit owner approval. With Shopify connected it also runs a proactive order-triage mode that surfaces orders needing attention — unfulfilled past the promised window, payment problems, pending refunds, stuck shipments — and drafts the next action for each before the customer has to ask. Use when the user says \"draft a response,\" \"answer this customer,\" \"where's my order,\" \"I want a refund,\" \"check my orders,\" or \"anything about to blow up.",
+  "sha256": "81fdc654c5d6b6f780598ce4ea1fd664ba51ea7d6d82f19060a2c52590295968",
+  "candidate_categories": [
+    "profile",
+    "outreach",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/OualidGuennif/aeion-factory/162ca0352929/skills/knowledge-work-plugins--small-business-skills-ticket-deflector/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/knowledge-work-plugins--small-business-skills-ticket-deflector/reference/examples/deny-refund-request.md",
+      "sha256": "f779ea457a071fdf868f1771ef5ad2d7faa95285d0339c6518dbb82ff26e984f",
+      "source_git_blob_sha": "21b0ec5a581de5056e2891c6f021117babc826c7",
+      "source_git_mode": "100644",
+      "bytes": 4338
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--small-business-skills-ticket-deflector/reference/examples/respond-refund-request.md",
+      "sha256": "5220ba50b03ab6f3b25075d71d33c7df7c4100872cf35d30b84b3f1169417f5b",
+      "source_git_blob_sha": "be7f2589837e45fe1a84858d603788f5a8b30fe7",
+      "source_git_mode": "100644",
+      "bytes": 1997
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--small-business-skills-ticket-deflector/reference/gotchas.md",
+      "sha256": "6194ad1d2ebea6633871ff062150259fc1f2bdfb3e8abe4a50dad99ac0d9d2c6",
+      "source_git_blob_sha": "d9fe58f5af1774d6e4213b8742465e2e64fefedc",
+      "source_git_mode": "100644",
+      "bytes": 2382
+    }
+  ]
+}

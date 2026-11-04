@@ -4,22 +4,29 @@
   "source_url": "https://github.com/jwynia/agent-skills/blob/e02ec7e226a6e4f8419fd3b88a1d8e472d421b32/skills/creative/fiction/application/game-facilitator/SKILL.md",
   "source_path": "skills/creative/fiction/application/game-facilitator/SKILL.md",
   "source_commit": "e02ec7e226a6e4f8419fd3b88a1d8e472d421b32",
-  "retrieved_at": "2026-11-04T16:18:37.690529+00:00",
+  "retrieved_at": "2026-11-04T21:59:50.232319+00:00",
   "source_git_blob_sha": "1c1d51e56fd71a28add191966f4edb2d8cd570c9",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 180,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
     "skills.sh:initial:information:web research",
     "skills.sh:initial:language:translation"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:18:37.690529+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "game-facilitator",
-  "description": "Narrative RPG game master for collaborative storytelling. Use for tabletop RPG sessions, solo narrative games, or",
+  "description": "Narrative RPG game master for collaborative storytelling. Use for tabletop RPG sessions, solo narrative games, or any real-time collaborative fiction requiring scene management, NPC portrayal, and story coherence.",
   "sha256": "685fe3528edbde41f28cd929d74c8b201385b6541b9ec001db280938caefc654",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
@@ -28,9 +35,31 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/jwynia/agent-skills/e02ec7e226a6/skills/creative/fiction/application/game-facilitator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/creative/fiction/application/game-facilitator/scripts/complication-generator.ts",
+      "sha256": "4ca1440f41cf8ff1c410dd0c6325367fdda9bcb4336e6eb54ef69ad83c80c84c",
+      "source_git_blob_sha": "81b35539b95348c3ee4a0b4e9c13d06c76878847",
+      "source_git_mode": "100644",
+      "bytes": 12756
+    },
+    {
+      "source_path": "skills/creative/fiction/application/game-facilitator/scripts/npc-generator.ts",
+      "sha256": "8beff915bce44ac699d7d09f5de0b8a273f5f917ceabc7000057321a62bb41d3",
+      "source_git_blob_sha": "269e0df3b83a32e61376e47776841a746d290f6e",
+      "source_git_mode": "100644",
+      "bytes": 7475
+    },
+    {
+      "source_path": "skills/creative/fiction/application/game-facilitator/scripts/session-notes.ts",
+      "sha256": "db1e662aae92d96cd3699e3d14c3f493d0dc23a02a68b6db1fe8082c927ca55b",
+      "source_git_blob_sha": "d1bffcae30bcf024f64cd5b670735452979263f8",
+      "source_git_mode": "100644",
+      "bytes": 4090
+    }
+  ]
 }

@@ -1,0 +1,193 @@
+{
+  "id": "openai/plugins@b767f8fa3be1a22b093127dd59956c91ecffca9d:plugins/notion/skills/notion-research-documentation/SKILL.md",
+  "repository": "openai/plugins",
+  "source_url": "https://github.com/openai/plugins/blob/b767f8fa3be1a22b093127dd59956c91ecffca9d/plugins/notion/skills/notion-research-documentation/SKILL.md",
+  "source_path": "plugins/notion/skills/notion-research-documentation/SKILL.md",
+  "source_commit": "b767f8fa3be1a22b093127dd59956c91ecffca9d",
+  "retrieved_at": "2026-11-04T20:11:58.781549+00:00",
+  "source_git_blob_sha": "68c265a0b49c962ca140b62d22d6ceb8acd6b6a4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7749,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:offer comparison:page2",
+    "skillsmp:pagination-followup:study plan:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "notion-research-documentation",
+  "description": "Research across Notion and synthesize into structured documentation; use when gathering info from multiple Notion sources to produce briefs, comparisons, or reports with citations.",
+  "sha256": "8ca523535915c1b9016202fa24d120545c60caea5c5545d74bfdec195f0a039a",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/notion/skills/notion-research-documentation/LICENSE.txt",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/openai/plugins/b767f8fa3be1/plugins/notion/skills/notion-research-documentation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/LICENSE.txt",
+      "sha256": "0f377d9b2a1db642e4b0531ffa126e96d9bc6c085f8d9441f220fb25f723c6f8",
+      "source_git_blob_sha": "08717083b66cc66a7d45267fd9a6998e79bddf04",
+      "source_git_mode": "100644",
+      "bytes": 1057
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/agents/openai.yaml",
+      "sha256": "2b7f6d1e5e96c81a077163e98abd98ddcb6f67bf61d9f7c0fe194ddc4c3f70ee",
+      "source_git_blob_sha": "f9eb05448da8ef6d222bde8b4c012b0443a6bd8e",
+      "source_git_mode": "100644",
+      "bytes": 312
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/assets/notion-small.svg",
+      "sha256": "949b811b28ed4a5cdd4896b58a2b9f697225e1d436d509ef55cab7541c3522c1",
+      "source_git_blob_sha": "6606aaf29423e25a9f1d38238e1722fffb5aac6f",
+      "source_git_mode": "100644",
+      "bytes": 1561
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/assets/notion.png",
+      "sha256": "5eef1e62d96a3d09bc9d18e4140486c22799145b017033bd0924c2c49d741cd4",
+      "source_git_blob_sha": "085023cdf185ccc58f7c52de47982e3565d6ed45",
+      "source_git_mode": "100644",
+      "bytes": 8526
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/evaluations/README.md",
+      "sha256": "96284d43eae1671ac73d65324624dcfbc3e586aa1cf46d50ca74b32336cc010c",
+      "source_git_blob_sha": "9c6275c5e7d3d962e243437562b85d4b900a08fb",
+      "source_git_mode": "100644",
+      "bytes": 4264
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/evaluations/basic-research.json",
+      "sha256": "45b80d0d2590a36d95fbba517e432516745d1178eb977e7b58febc14ff49549a",
+      "source_git_blob_sha": "8b59300c1ac759cd14f029f38ad52cd8b82749af",
+      "source_git_mode": "100644",
+      "bytes": 1716
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/evaluations/research-to-database.json",
+      "sha256": "407fa39f1bca10911988965f716d0995164f5a261401b5b485a4eb37fba0886f",
+      "source_git_blob_sha": "cae2927202c3e9ff46ee1849d13c03aa95b2be14",
+      "source_git_mode": "100644",
+      "bytes": 1659
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/examples/competitor-analysis.md",
+      "sha256": "995fd6d67e13f3dbfd6dd8b06f0c85e5e7988507e91985833625661be626a137",
+      "source_git_blob_sha": "cd2ef0aa5d99d6c7097ad597893d7cd059e6dfc0",
+      "source_git_mode": "100644",
+      "bytes": 8271
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/examples/market-research.md",
+      "sha256": "51f9193718ba4ea13916443dad59c8f828d1149039e0f96b97e9203e5e6f7ef5",
+      "source_git_blob_sha": "059b5092187836d4aef67d24189541c4ffd842af",
+      "source_git_mode": "100644",
+      "bytes": 2181
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/examples/technical-investigation.md",
+      "sha256": "a2b3d385c2482356f610c9c0e0a7fa2bd2b8f1e4568bb5c9a3d698b7d424de77",
+      "source_git_blob_sha": "1064e86f6e311d5618f564d7138a48831cc8689a",
+      "source_git_mode": "100644",
+      "bytes": 6504
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/examples/trip-planning.md",
+      "sha256": "32d827f2f8640488dff967255f9891be370b005c9ad937e471ce0fcfa18c9c6b",
+      "source_git_blob_sha": "17809b8fe0f1c958638d6fd3e0f62e3d6c15c7ef",
+      "source_git_mode": "100644",
+      "bytes": 3872
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/reference/advanced-search.md",
+      "sha256": "dee8c886072089bcb34cc0a90e3631063c69f793f639d0a4efacd64de769aa75",
+      "source_git_blob_sha": "f201dc85111a8970d314cc4291dc23233525fe16",
+      "source_git_mode": "100644",
+      "bytes": 4592
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/reference/citations.md",
+      "sha256": "4010a821d371612a0c05f21c7eaaa9466345c4aef43a547140888fc37e41141b",
+      "source_git_blob_sha": "f0fcb17ec48e2fcd0acba7904110991538dab5aa",
+      "source_git_mode": "100644",
+      "bytes": 5149
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/reference/comparison-format.md",
+      "sha256": "558b3d96b3a811206746c8437c9740e894b3f4c45f6bb129c2f16f5d1140f0cb",
+      "source_git_blob_sha": "7d9a8180d493048e80923d4b5f24707fe03e3b26",
+      "source_git_mode": "100644",
+      "bytes": 869
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/reference/comparison-template.md",
+      "sha256": "cc038471266d5dc1305e258200739c87a4b51cfa73ef0c1a20b5c7f3ff0fb46e",
+      "source_git_blob_sha": "489490281fbb446e74f95394288d355240c397b0",
+      "source_git_mode": "100644",
+      "bytes": 910
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/reference/comprehensive-report-format.md",
+      "sha256": "5915882e9d8ffb2ad268079a4adc23e5a7deb6a696476709349802d7da13cbcd",
+      "source_git_blob_sha": "6883ad32c51708232b1173e1ef57d0a7afadace5",
+      "source_git_mode": "100644",
+      "bytes": 1075
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/reference/comprehensive-report-template.md",
+      "sha256": "23311fd5a81b195b8c1bcb8b0fd0296951a33c5d89546f13966ce702fd5e8f2e",
+      "source_git_blob_sha": "cacd496a2858b10da6c4ce47da8f0b7de1dbda2c",
+      "source_git_mode": "100644",
+      "bytes": 1269
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/reference/format-selection-guide.md",
+      "sha256": "0e5e7473b88caba3b2894ef93d7faa68a676af76ed8536ffe8dec1ab12f52036",
+      "source_git_blob_sha": "dceac34e912589b493d637a2a87c886f9c6afc24",
+      "source_git_mode": "100644",
+      "bytes": 2797
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/reference/quick-brief-format.md",
+      "sha256": "18af016700644f3ea4c758a240b1ff963f3f35cb368af319cdf5a158840b4737",
+      "source_git_blob_sha": "18db0e990a0fd9b39db922e9ce1ae63e1e2594bf",
+      "source_git_mode": "100644",
+      "bytes": 766
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/reference/quick-brief-template.md",
+      "sha256": "33022e896e478ba0caee81a1ce82afa6d5a98453b491bed72f48691d1c949379",
+      "source_git_blob_sha": "53811be8288eb89e761814602b1a5fc9eac101c9",
+      "source_git_mode": "100644",
+      "bytes": 472
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/reference/research-summary-format.md",
+      "sha256": "2e69f8fc84579f3a5df553dc0325f3eb74fd0706bd65d8d2b1b6c9af1841abcf",
+      "source_git_blob_sha": "1333cb4063b95314cab1575b3ae68104241a28bd",
+      "source_git_mode": "100644",
+      "bytes": 840
+    },
+    {
+      "source_path": "plugins/notion/skills/notion-research-documentation/reference/research-summary-template.md",
+      "sha256": "27ae7e041fe3bb3d2823c8ab30f4f7eaa37a5a6fd16845903bbca41f1ca14a5a",
+      "source_git_blob_sha": "cef6fb7795d165fd423c99f7ac86c18ca63a2b01",
+      "source_git_mode": "100644",
+      "bytes": 1151
+    }
+  ]
+}

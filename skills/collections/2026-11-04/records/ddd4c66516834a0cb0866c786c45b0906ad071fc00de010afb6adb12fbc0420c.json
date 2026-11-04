@@ -1,0 +1,52 @@
+{
+  "id": "agentara/skills@950e1bfb11e1df67b46df19804ed85ada9012c33:skills/aigc/presentation-design/SKILL.md",
+  "repository": "agentara/skills",
+  "source_url": "https://github.com/agentara/skills/blob/950e1bfb11e1df67b46df19804ed85ada9012c33/skills/aigc/presentation-design/SKILL.md",
+  "source_path": "skills/aigc/presentation-design/SKILL.md",
+  "source_commit": "950e1bfb11e1df67b46df19804ed85ada9012c33",
+  "retrieved_at": "2026-11-04T20:20:43.526187+00:00",
+  "source_git_blob_sha": "6e26aaa77b4bb80a4c935b2fd7091ebb4ecdc73b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 623,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:幻灯片:page2",
+    "skillsmp:pagination-followup:模拟面试:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "presentation-design",
+  "description": "Generate a premium 6-slide presentation design board as one single composite image. Use this skill whenever the user asks for PPT design concepts, keynote-style slide mockups, a strategy deck visual, an editorial / sports / news / business analysis deck, a TV-friendly slide layout, or any \"6-page slide board\" / \"design these slides\" / \"PPT 设计稿\" / \"幻灯片设计图\" request. The skill plans the deck slide-by-slide, asks the user to pick light vs dark mode, selects layouts from a named layout library, has the user approve the plan, then generates the composite image and self-reflects on the rendered result. Do NOT trigger for text-only deck outlines (the user wants writing, not visuals), single-slide design (this skill always produces 6), or live editable PPTX/Keynote files (this skill produces a rendered image).",
+  "sha256": "829ce503dc3b92892138475f627f52766c5ea463ac8b10fedaacad0e073c21c3",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/agentara/skills/950e1bfb11e1/skills/aigc/presentation-design/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/aigc/presentation-design/references/slide-layouts.md",
+      "sha256": "d796fc3faad505a5c4e1828ba770504938390c463481631ea9a33ab9930e63b0",
+      "source_git_blob_sha": "aff4f93a696a669529c087369843c46d67fc4947",
+      "source_git_mode": "100644",
+      "bytes": 11752
+    },
+    {
+      "source_path": "skills/aigc/presentation-design/references/style-modes.md",
+      "sha256": "3549f11a43b74588b9df78ca61e774a5cd638d268b50a985d258b527e1a764bd",
+      "source_git_blob_sha": "7938cfda79475b0eeae687a61dc4768ba3da8709",
+      "source_git_mode": "100644",
+      "bytes": 7520
+    }
+  ]
+}

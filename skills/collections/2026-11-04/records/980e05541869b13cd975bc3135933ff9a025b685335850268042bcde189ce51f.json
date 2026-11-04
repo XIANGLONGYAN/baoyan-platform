@@ -4,22 +4,29 @@
   "source_url": "https://github.com/sdyckjq-lab/llm-wiki-skill/blob/efa2294dd7c00479f7d8463fef88812d2fd5d1bc/SKILL.md",
   "source_path": "SKILL.md",
   "source_commit": "efa2294dd7c00479f7d8463fef88812d2fd5d1bc",
-  "retrieved_at": "2026-11-04T16:16:04.398834+00:00",
+  "retrieved_at": "2026-11-04T21:59:52.169040+00:00",
   "source_git_blob_sha": "944274d4672f44eb65e07f12bb339d04f9d64a26",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 2577,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skillsmp:initial:application_writing:个人陈述",
     "skillsmp:initial:information:推免",
     "skillsmp:initial:profile:个人知识库"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:16:04.398834+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "llm-wiki",
-  "description": "个人知识库构建系统（基于 Karpathy llm-wiki 方法论",
+  "description": "个人知识库构建系统（基于 Karpathy llm-wiki 方法论）。让 AI 持续构建和维护你的知识库， 支持多种素材源（网页、推特、公众号、小红书、知乎、YouTube、PDF、本地文件）， 自动整理为结构化的 wiki。 触发条件：用户明确提到\"知识库\"、\"wiki\"、\"llm-wiki\"，或要求对已初始化的知识库执行 消化、查询、健康检查等操作。不要在用户只是要求\"总结这篇文章\"时触发——必须是明确的 知识库相关意图。",
   "sha256": "14722714bc1a716765b4377cebeb7676577a6f67aa969c0ea16d94784b9f0697",
   "candidate_categories": [
     "documents"
@@ -30,9 +37,248 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/sdyckjq-lab/llm-wiki-skill/efa2294dd7c0/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "assets/graph-demo.gif",
+      "sha256": "99af157fbea17def2b23bf670e0cbbf3a8d9dcc12a3cfae65f121e1a336efa9f",
+      "source_git_blob_sha": "a600cf8b32f9d514d7b6f1bd8ea40fda973a585b",
+      "source_git_mode": "100644",
+      "bytes": 7026055
+    },
+    {
+      "source_path": "assets/graph-preview.png",
+      "sha256": "9dd243242800dc50e1e4a4ebfef84aee23107ab64db35c6cccb67907114d75d5",
+      "source_git_blob_sha": "80a077532fb5f584068631ecfaab600a3383f872",
+      "source_git_mode": "100644",
+      "bytes": 1192773
+    },
+    {
+      "source_path": "scripts/adapter-state.sh",
+      "sha256": "e918447a347ec2d9e31e078d8cf149eb01141b6c993a19e51d88583848bfb63b",
+      "source_git_blob_sha": "8f0db1fc349a7d9ef25a0504756bfd8e1c538de8",
+      "source_git_mode": "100644",
+      "bytes": 12053
+    },
+    {
+      "source_path": "scripts/build-graph-data.sh",
+      "sha256": "f58a0e305bd1c6e35a3bf8a8f6c2b867ce29397e88f1cc4aab21cc026f81b816",
+      "source_git_blob_sha": "7af4891796c53ea90c23477f984fd296341c0813",
+      "source_git_mode": "100755",
+      "bytes": 7167
+    },
+    {
+      "source_path": "scripts/build-graph-html.sh",
+      "sha256": "52394b4611fc50116ac3e6fe51dbd1121797af0bd0e11da9732a51595d9fe9c0",
+      "source_git_blob_sha": "0deb87c696846497b6d6894f73dbc65d9abaa79f",
+      "source_git_mode": "100755",
+      "bytes": 24340
+    },
+    {
+      "source_path": "scripts/cache.sh",
+      "sha256": "04d451e8f51740eafff97b833d42897de16cb3ab055fd20b086ecbfe711b9c2e",
+      "source_git_blob_sha": "fabd5cbf5308667d7016b8cdb0d161aa2fc0151a",
+      "source_git_mode": "100755",
+      "bytes": 9082
+    },
+    {
+      "source_path": "scripts/create-source-page.sh",
+      "sha256": "ff01e33a91c5468e436e75216f0f588364e3c9c7cacb51c4019953093736bd34",
+      "source_git_blob_sha": "d2958db1d034c682924550e8c895204327e7f4f5",
+      "source_git_mode": "100755",
+      "bytes": 2413
+    },
+    {
+      "source_path": "scripts/delete-helper.sh",
+      "sha256": "640b13a4fe217eab1b30aef5ecadcb2801e38f2ef019a0d45076ec89df2399ef",
+      "source_git_blob_sha": "65d94ec25a5e4d2f986d8d3487eec8b2db8c5a45",
+      "source_git_mode": "100755",
+      "bytes": 1207
+    },
+    {
+      "source_path": "scripts/graph-analysis.js",
+      "sha256": "a2b8eddeadc89b8d9fa3a6d2e9b5d0c935ff719f0f7e9af0f5f11a9102299d5e",
+      "source_git_blob_sha": "225709015f097628cca371575b29dd05dbffc01c",
+      "source_git_mode": "100644",
+      "bytes": 23429
+    },
+    {
+      "source_path": "scripts/hook-session-start.sh",
+      "sha256": "6a18ba2b2de6de36881c3f38edfb5a630546ef58a37028b6b16015be24442076",
+      "source_git_blob_sha": "df405038b8d1965aefa99cda9d1fad349d040b03",
+      "source_git_mode": "100755",
+      "bytes": 1143
+    },
+    {
+      "source_path": "scripts/init-wiki.sh",
+      "sha256": "07060f6ef1bd3f3a662967fafc19cded82a498e055d8bb553958f0d111ad79c3",
+      "source_git_blob_sha": "3e8bf9dbb9f24371d8b82ba2fab46ad58cc321e5",
+      "source_git_mode": "100755",
+      "bytes": 3121
+    },
+    {
+      "source_path": "scripts/lib/graph-warning-bundle.js",
+      "sha256": "003d4bb7d3c22421247cbbd7304ccd2bd8c2ffb346f97b9174905d6d5c91a54e",
+      "source_git_blob_sha": "82935efd2956bb2bcbbf2c3e34097c6af06fda86",
+      "source_git_mode": "100644",
+      "bytes": 23547
+    },
+    {
+      "source_path": "scripts/lib/source-signal-eligibility.js",
+      "sha256": "e2e50f5fddb1c108d3f853ba856e022c315838c9e73d52171ce063d3d8288afa",
+      "source_git_blob_sha": "22b35ad77f975307c308baa36607ec14b7ef00a6",
+      "source_git_mode": "100644",
+      "bytes": 4370
+    },
+    {
+      "source_path": "scripts/lib/unicode-case-folding.js",
+      "sha256": "8e3784c52be923ba8a5922938f8c77db7674deeb41ed5796fd87eb35803a10ef",
+      "source_git_blob_sha": "b2b44ca6aa31b1ca5338f9483e016989356e97f3",
+      "source_git_mode": "100644",
+      "bytes": 1880
+    },
+    {
+      "source_path": "scripts/lib/unicode-normalization.js",
+      "sha256": "9b9eb84409ff0f65c6fa85b674c43b12ee1ee9addadfd6e993eb22ff86e9713a",
+      "source_git_blob_sha": "0a77a4d244e34eef9ac3bd24dce70a3433d47f6d",
+      "source_git_mode": "100644",
+      "bytes": 9861
+    },
+    {
+      "source_path": "scripts/lib/wiki-file-discovery.js",
+      "sha256": "f1f558a44f70fedd0cfcd59d8b54a22be1b214eb929d00f9954b39c83a8b941d",
+      "source_git_blob_sha": "14dca30f84f7b12e037f6f479d32c4aece71280f",
+      "source_git_mode": "100644",
+      "bytes": 6488
+    },
+    {
+      "source_path": "scripts/lib/wiki-link-index.js",
+      "sha256": "f52735a305560ebdfa285fa170a2662dda80c021cb6b83d588433428d8e1ac94",
+      "source_git_blob_sha": "075b4db03abcd5ac1464ad3562d9b0d247f1dff8",
+      "source_git_mode": "100644",
+      "bytes": 15349
+    },
+    {
+      "source_path": "scripts/lib/wikilink-parser.js",
+      "sha256": "4bb6ccfd86d936dda144a22779a0b5d028b932a4edc771c9c92acc9f20fb3acb",
+      "source_git_blob_sha": "75c4c8706cb89946e33e67f5ad88bca9e795bab6",
+      "source_git_mode": "100644",
+      "bytes": 10104
+    },
+    {
+      "source_path": "scripts/lint-fix.sh",
+      "sha256": "94301e5b07c1cb8a4d85897d98f58450593cc418f71e06bb31d0c943af1a42f6",
+      "source_git_blob_sha": "b0982ddc494da5fc0d651302739c06b2bbf4744c",
+      "source_git_mode": "100755",
+      "bytes": 3675
+    },
+    {
+      "source_path": "scripts/lint-runner.sh",
+      "sha256": "008c95f591ef2221d4a7485373fc080f468981d39a276457293329b5e68c2fcb",
+      "source_git_blob_sha": "a68f725f5e1a7f6bce5a8e6f677fdffb8a0a3b83",
+      "source_git_mode": "100755",
+      "bytes": 10070
+    },
+    {
+      "source_path": "scripts/runtime-context.sh",
+      "sha256": "d60ae73f1ee0a6c0a081100d259ecd0ead4e9c6b1c6e9cdd6591715089a27a43",
+      "source_git_blob_sha": "912c69745690b177db168927f82f3ea583f73bde",
+      "source_git_mode": "100644",
+      "bytes": 1604
+    },
+    {
+      "source_path": "scripts/shared-config.sh",
+      "sha256": "0108d14dbb84f072cd544432795eb2a278139597aa4d883e708751a687f8d0a5",
+      "source_git_blob_sha": "91cea78dbd0e9f2cfccbb9acb4b8e0665e409737",
+      "source_git_mode": "100644",
+      "bytes": 2912
+    },
+    {
+      "source_path": "scripts/source-record-contract.tsv",
+      "sha256": "14dbbc762b2b7ab78834c21df3754e5dd2c51e683057955f532d4be4e14eb32e",
+      "source_git_blob_sha": "a670c59b107d8820cd938e992af94e8897a47eaf",
+      "source_git_mode": "100644",
+      "bytes": 783
+    },
+    {
+      "source_path": "scripts/source-registry.sh",
+      "sha256": "7d65dd27e02408df4619d29c18c8e69e693b719a217944ec05d13a013c4d76ee",
+      "source_git_blob_sha": "989d294dd02d22ee60308e983afe2827f6c12c54",
+      "source_git_mode": "100755",
+      "bytes": 9506
+    },
+    {
+      "source_path": "scripts/source-registry.tsv",
+      "sha256": "b8e425179024b6fd27e1fe08134d75dc4c1cd6e04147a95676d38f013d1066f1",
+      "source_git_blob_sha": "8972b2c56c1812ff135585db3f6851864d9ed5aa",
+      "source_git_mode": "100644",
+      "bytes": 1626
+    },
+    {
+      "source_path": "scripts/source-signal-coverage.js",
+      "sha256": "d818b0aa85049e9f35035ca7f5e46ffdbbd1eece8ac271654a2884e1c4a5652a",
+      "source_git_blob_sha": "3e6e7f4ae21668d8bce444069fe9265f6deecfa5",
+      "source_git_mode": "100644",
+      "bytes": 2023
+    },
+    {
+      "source_path": "scripts/validate-step1.sh",
+      "sha256": "849bb9d05bf52150d4cfb52565e45fd77f8ae01d30ee67489645ff2c9d47b7fb",
+      "source_git_blob_sha": "fa9c8551ac6e3b2b434fb33213f7446deba76fa1",
+      "source_git_mode": "100755",
+      "bytes": 5892
+    },
+    {
+      "source_path": "scripts/wiki-compat.sh",
+      "sha256": "bcd598ef691b054751b9554860f5eff68541f7e879022a21e2b109bdb7b6d7f8",
+      "source_git_blob_sha": "aa0d7572c75bb7eada66496708749f4564933c69",
+      "source_git_mode": "100755",
+      "bytes": 5394
+    },
+    {
+      "source_path": "scripts/wiki-link-cli.js",
+      "sha256": "2422d20e1ce98c8ebf562c5adfe0619c9994e94f0d454e524e2732b88038a6c4",
+      "source_git_blob_sha": "ec67b7dc50b4dce65f60c9498d2d474fb257df01",
+      "source_git_mode": "100644",
+      "bytes": 12781
+    },
+    {
+      "source_path": "templates/entity-template.md",
+      "sha256": "6cb34e74f74d6e2542c205f8064f3b59350c81887699f289d5d37a2d8dcb73ab",
+      "source_git_blob_sha": "50a29a5ddc387de6594d3fb9f09cfc8973bf037e",
+      "source_git_mode": "100644",
+      "bytes": 543
+    },
+    {
+      "source_path": "templates/query-template.md",
+      "sha256": "f6bc51b53e7a6e85efe38561a774affac501d36fc9ecb4529e0486e69fc56cf7",
+      "source_git_blob_sha": "b6510491351e16673a607c3340ee35e15b2cca9a",
+      "source_git_mode": "100644",
+      "bytes": 232
+    },
+    {
+      "source_path": "templates/source-template.md",
+      "sha256": "013d4c6627c172a3c2f0b9635875b5caf32512fdb0fbebc3ebf1958a097211fc",
+      "source_git_blob_sha": "84a00360f68eddab03e426f935b869ee22bfdb9c",
+      "source_git_mode": "100644",
+      "bytes": 943
+    },
+    {
+      "source_path": "templates/synthesis-template.md",
+      "sha256": "75de2292e69a59620bcb283899559186569743d9ef3d5216252853955fa49460",
+      "source_git_blob_sha": "bb54f1d3a7dbd381f9a3a5f5db0f0aabb815f2ad",
+      "source_git_mode": "100644",
+      "bytes": 481
+    },
+    {
+      "source_path": "templates/topic-template.md",
+      "sha256": "9872f54e64e744c00e93603ff401a96dab454326e5ef1b734de432c4f5691354",
+      "source_git_blob_sha": "fe206ad2d7002f175603ee8154a3055fa91d1a42",
+      "source_git_mode": "100644",
+      "bytes": 729
+    }
+  ]
 }

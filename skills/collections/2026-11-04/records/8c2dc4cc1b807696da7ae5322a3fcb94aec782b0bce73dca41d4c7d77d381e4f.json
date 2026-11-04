@@ -1,0 +1,126 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/grok-twitter-search/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/grok-twitter-search/SKILL.md",
+  "source_path": "data/grok-twitter-search/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:17:22.285173+00:00",
+  "source_git_blob_sha": "51f62f97da5bd65cc000ac11a38840e766a9a5d4",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "grok-twitter-search",
+  "description": "使用 xAI Grok 模型的 x_search 工具智能搜索 Twitter 内容。首创 Fast/Reasoning 双引擎动态路由，支持 SOCKS5 代理（WARP）精准流量分流。相比官方 X API 成本呈断崖式下降（实测约 $2.8/千次），语义理解更强、结果更智能。当用户需要搜索推特、监控舆情、分析热点话题、获取实时推文数据时使用此技能。",
+  "sha256": "546c82a5f580a69a1c786cae9c3ffe7a74bed54fd9d1a8b7a7b413c02628f1da",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/grok-twitter-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/grok-twitter-search/PUBLISH.md",
+      "sha256": "e29694112fc4dee280ae35d0490808f210284c781a5f967a01ab090c4959f792",
+      "source_git_blob_sha": "aa855b6cdc7bd3cb7bdd9ef996a63dce55f25da0",
+      "source_git_mode": "100755",
+      "bytes": 3392
+    },
+    {
+      "source_path": "data/grok-twitter-search/README.md",
+      "sha256": "bc39003fceb8989fc76e04c3bc0d41f07de5766c697020bb7fd7ed84a332e8dc",
+      "source_git_blob_sha": "acb12369d7a2551cbbdc07c8b9b882476d0d12c5",
+      "source_git_mode": "100755",
+      "bytes": 1869
+    },
+    {
+      "source_path": "data/grok-twitter-search/README_CONFIG.md",
+      "sha256": "09ab225b6a27f6749b8300afccb73bbb1c5b4c14360444794932f5fd364e9bab",
+      "source_git_blob_sha": "285ade83c2fac707b17ac30c3265515ddbcb3f10",
+      "source_git_mode": "100755",
+      "bytes": 2880
+    },
+    {
+      "source_path": "data/grok-twitter-search/references/CONFIG.md",
+      "sha256": "09af1eda993e6eb8d4a318da10682ed8f145ed5592c632a82c21cf1876b579ac",
+      "source_git_blob_sha": "e46adafa136e3bbcabca51cdbbca3d0bb1aa01a1",
+      "source_git_mode": "100755",
+      "bytes": 3387
+    },
+    {
+      "source_path": "data/grok-twitter-search/references/system_prompt.md",
+      "sha256": "f189075df7d8e6f1f324d2fafbb6745ca82b0a641c37aaeb17766281bdf2e332",
+      "source_git_blob_sha": "9a013a066c8c28dd642cdfee7bedb2d367e1c911",
+      "source_git_mode": "100755",
+      "bytes": 3220
+    },
+    {
+      "source_path": "data/grok-twitter-search/scripts/check_warp.sh",
+      "sha256": "cf2c54c66b85f11e6cf708b6357db79d137902ce603eebfd87ddda7828b93dcb",
+      "source_git_blob_sha": "ec709ee919284411ecd4110b4757fa2848b6b040",
+      "source_git_mode": "100755",
+      "bytes": 2134
+    },
+    {
+      "source_path": "data/grok-twitter-search/scripts/configure_api_key.sh",
+      "sha256": "03c9a3ad986f3ecfd5dd56887cbddcb759e3db272480e596490d518615610cb7",
+      "source_git_blob_sha": "fb70ea88fa6fdee55205c5c3e2b238a1a4f4ba57",
+      "source_git_mode": "100755",
+      "bytes": 3151
+    },
+    {
+      "source_path": "data/grok-twitter-search/scripts/search.sh",
+      "sha256": "df60cb47cd47594061e860e845e7d70f63e95291d05e18deb6c3e508fb53b1cd",
+      "source_git_blob_sha": "6dc7c0e8f52e3289f19658c516de8c32145dd10f",
+      "source_git_mode": "100755",
+      "bytes": 347
+    },
+    {
+      "source_path": "data/grok-twitter-search/scripts/search_twitter.py",
+      "sha256": "c69ce335177e0893e2ab868aab5ca915f4e28b125ed013c965afdc22cb0d5b10",
+      "source_git_blob_sha": "5a889e567d1586dc0302553c57f1fe4a0a71660d",
+      "source_git_mode": "100755",
+      "bytes": 9427
+    },
+    {
+      "source_path": "data/grok-twitter-search/scripts/setup_env.sh",
+      "sha256": "2e29ba0a6f31440948903b69687dac27caf8112d4a71df95fb6eb52766edbaaa",
+      "source_git_blob_sha": "ba20e67cb69cf8c6df5fc73120943957dc2c8312",
+      "source_git_mode": "100755",
+      "bytes": 3510
+    },
+    {
+      "source_path": "data/grok-twitter-search/scripts/setup_interactive.py",
+      "sha256": "dba103fa145d18cd200fc7cca50c814ec7196bf843970be0100f944c9c25a2c4",
+      "source_git_blob_sha": "5310f91f30b77a8f2751444ab9c65713f35a3e11",
+      "source_git_mode": "100755",
+      "bytes": 12504
+    },
+    {
+      "source_path": "data/grok-twitter-search/scripts/test_responses_api.py",
+      "sha256": "b328453b557009f3ab3a175e59aef76d3e61df8e511af692467473c534532638",
+      "source_git_blob_sha": "cbe9cf4a80267535f162c3219b372f37374cc52d",
+      "source_git_mode": "100755",
+      "bytes": 1163
+    },
+    {
+      "source_path": "data/grok-twitter-search/scripts/test_search.sh",
+      "sha256": "fb033ee3582f67f61fd64012722700e671d2aeb19703ed35f4ca2edaf312fb17",
+      "source_git_blob_sha": "abc4ef19d36da8558d64c8d3e7756dfc232c8bff",
+      "source_git_mode": "100755",
+      "bytes": 1742
+    }
+  ]
+}

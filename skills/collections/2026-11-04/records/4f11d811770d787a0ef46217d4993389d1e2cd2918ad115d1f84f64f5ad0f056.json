@@ -1,0 +1,113 @@
+{
+  "id": "CherryHQ/cherry-studio@e2fd716e569c73c1baa4ac226b6b0607792cdb9d:resources/skills/office-transform/SKILL.md",
+  "repository": "CherryHQ/cherry-studio",
+  "source_url": "https://github.com/CherryHQ/cherry-studio/blob/e2fd716e569c73c1baa4ac226b6b0607792cdb9d/resources/skills/office-transform/SKILL.md",
+  "source_path": "resources/skills/office-transform/SKILL.md",
+  "source_commit": "e2fd716e569c73c1baa4ac226b6b0607792cdb9d",
+  "retrieved_at": "2026-11-04T20:40:14.598747+00:00",
+  "source_git_blob_sha": "8c8ce1dded78c4a2a2ba8461fe2dcf303cde68ec",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 53249,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:pdf:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "office-transform",
+  "description": "Extract or edit a selection from xlsx, docx, pdf, or pptx into a new file; the source is never modified.",
+  "sha256": "37cf43d7feddbd75341f11bd93cce42dd71485581618e28583440a68fd0fda2c",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/CherryHQ/cherry-studio/e2fd716e569c/resources/skills/office-transform/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "resources/skills/office-transform/references/docx-edit.md",
+      "sha256": "8deaaf33733e16cbe199ded0c2168e5af0ec0d39cd054c04f116415fb6ccec7e",
+      "source_git_blob_sha": "b4b072b8c219d13fcdec9a3a3eabeeca9556d200",
+      "source_git_mode": "100644",
+      "bytes": 3784
+    },
+    {
+      "source_path": "resources/skills/office-transform/references/pptx-edit.md",
+      "sha256": "8ea689e49f2734e691dea7d3ab2d5a82684dcb9207c7850d6f6bda2907d463f6",
+      "source_git_blob_sha": "f07945b4a57db04c3c97b2b3daec8a99814da8cb",
+      "source_git_mode": "100644",
+      "bytes": 4691
+    },
+    {
+      "source_path": "resources/skills/office-transform/scripts/office/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "resources/skills/office-transform/scripts/office/common.py",
+      "sha256": "9f475e4a6aae74c9733d1bb222d014e047ab5b818d9bb6b872657e238b374fc4",
+      "source_git_blob_sha": "1e54c2c90d8a543a1225d978a1fa395fadbf08ed",
+      "source_git_mode": "100644",
+      "bytes": 7760
+    },
+    {
+      "source_path": "resources/skills/office-transform/scripts/office/docx.py",
+      "sha256": "89bebcd01e77590ad482b8e89511257ace1e4fd54a3db2e8542927897b972ff6",
+      "source_git_blob_sha": "5f6911d7a16249010f122f1f7352d5098c0beeab",
+      "source_git_mode": "100644",
+      "bytes": 19424
+    },
+    {
+      "source_path": "resources/skills/office-transform/scripts/office/ooxml.py",
+      "sha256": "ec040a001c6fd7e6063a029ae6970dce6e5253de14c18f243fb122d4171b7878",
+      "source_git_blob_sha": "7622575bd4abfbaa6782256adc06883640a6ebc5",
+      "source_git_mode": "100644",
+      "bytes": 7296
+    },
+    {
+      "source_path": "resources/skills/office-transform/scripts/office/pdf.py",
+      "sha256": "c9a96d1be0a18c2b5691f9cd9524eaa85472dc459693586fc9dab91320d3ea7a",
+      "source_git_blob_sha": "70efde088ea0dbbb45db60eab0201ee9cddd35bb",
+      "source_git_mode": "100644",
+      "bytes": 1880
+    },
+    {
+      "source_path": "resources/skills/office-transform/scripts/office/pptx.py",
+      "sha256": "15453c8263c02175025fbb57442c31f735aea7dc4cdff2025cb1afd59c2f4292",
+      "source_git_blob_sha": "00b20d68797ca86ad4e34d8b2c7425c662d0200a",
+      "source_git_mode": "100644",
+      "bytes": 4474
+    },
+    {
+      "source_path": "resources/skills/office-transform/scripts/office/xlsx.py",
+      "sha256": "13dba5112ad1cfd8ca5c192cd67e3157880dc2beab69336fadb704cde35c753e",
+      "source_git_blob_sha": "a2456cd95ddb023f7c3ec668ed089dbb2c4b6a10",
+      "source_git_mode": "100644",
+      "bytes": 29015
+    },
+    {
+      "source_path": "resources/skills/office-transform/scripts/office_extract.py",
+      "sha256": "b8cc8d0cf182c80fb647760e57a1bb08409c004edf34040a80f497ca09ec5815",
+      "source_git_blob_sha": "183a326cea6018eee6c03c374376adf2a8c47337",
+      "source_git_mode": "100644",
+      "bytes": 2694
+    },
+    {
+      "source_path": "resources/skills/office-transform/scripts/office_patch_copy.py",
+      "sha256": "d4d3e6700dcb7b9736b405b367f4ed6f26f9678185102c03d488857b4655cfd0",
+      "source_git_blob_sha": "8f288cce6d69a14310f1de2790f548714ad75f2d",
+      "source_git_mode": "100644",
+      "bytes": 5008
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "udecode/plate@88a43c5da3bb4c706635ffc7f595a800a7977d6c:.agents/skills/authored-decision-order/SKILL.md",
+  "repository": "udecode/plate",
+  "source_url": "https://github.com/udecode/plate/blob/88a43c5da3bb4c706635ffc7f595a800a7977d6c/.agents/skills/authored-decision-order/SKILL.md",
+  "source_path": ".agents/skills/authored-decision-order/SKILL.md",
+  "source_commit": "88a43c5da3bb4c706635ffc7f595a800a7977d6c",
+  "retrieved_at": "2026-11-04T20:27:29.548366+00:00",
+  "source_git_blob_sha": "d7d43cd262df223b507768c0a110fedccae93bcb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 16689,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".agents/skills/authored-decision-order/\"ab\"",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": ".agents/skills/authored-decision-order/\"a\"",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": ".agents/skills/authored-decision-order/\"a\"",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "authored-decision-order",
+  "description": "Check that deciding the authored review tree's pending changes one at a time, in any order, gives the document that deciding them all at once gives, and that no change adds a set of verdicts a reviewer can only decide together, for every document up to a bound. Use before and after changing packages/plitejs/src/authored/tree/resolve.ts or another file in its coverage record, when the authored-order step of pnpm check fails, when fixing a decision-order bug, or when recording gains a new kind of mark.",
+  "sha256": "9d0e596dd27f4c9bd6958beb47a826ae271f6f0ab149184aaa814acef4197554",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/udecode/plate/88a43c5da3bb/.agents/skills/authored-decision-order/SKILL.md",
+  "resource_files": []
+}

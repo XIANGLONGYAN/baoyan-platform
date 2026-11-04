@@ -1,0 +1,100 @@
+{
+  "id": "akillness/jeo-skills@3f9fea12e63928cc960a068cea741b14d0538c62:.agent-skills/langsmith/SKILL.md",
+  "repository": "akillness/jeo-skills",
+  "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/langsmith/SKILL.md",
+  "source_path": ".agent-skills/langsmith/SKILL.md",
+  "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
+  "retrieved_at": "2026-11-04T22:00:45.671436+00:00",
+  "source_git_blob_sha": "057b2fd33adfb1de4b0f5a6cc2f5af691410307c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 52,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "langsmith",
+  "description": "Route LangSmith work into one workflow packet before touching SDK code. Use when the user needs LangSmith tracing, offline evals, annotation/review queues, prompt-registry decisions, audit/gap review, or cross-service trace propagation for an LLM app or agent workflow. Choose one packet: trace-debug, eval, review, prompt-registry, propagation, or audit. Triggers on: LangSmith, LangChain tracing, `@traceable` / `traceable`, `wrap_openai` / `wrapOpenAI`, datasets, experiments, annotation queues, feedback criteria, Prompt Hub, run trees, trace IDs, or production confidence for an AI feature. Not for generic SLO/alert design, non-LangSmith deployment orchestration, or runtime guardrails outside LangSmith.",
+  "sha256": "e09be2ec1a2abfc9ba34143057769d3c09ae48ee927c0a87ce29c019031b6303",
+  "candidate_categories": [
+    "decision",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/langsmith/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/langsmith/SKILL.toon",
+      "sha256": "f09daa65061cc425b2b27deade9f60b6a8ea66913e9a3fd698203172cf7d5bf1",
+      "source_git_blob_sha": "776d0d92822dfb0a489a224b2792c923c597d4fc",
+      "source_git_mode": "100644",
+      "bytes": 2673
+    },
+    {
+      "source_path": ".agent-skills/langsmith/evals/evals.json",
+      "sha256": "df5af1a7a65f8622c34f157804b8a54308ab532f9bf4ae11817f7d8fa52182f8",
+      "source_git_blob_sha": "dae834f671b9f9aaa5f2f736d92c421110eb4b8b",
+      "source_git_mode": "100644",
+      "bytes": 3096
+    },
+    {
+      "source_path": ".agent-skills/langsmith/references/cli.md",
+      "sha256": "9adf4f831e60d85bd88df2e1296b869991ed88d48da2815f3ca4e757cb1e077a",
+      "source_git_blob_sha": "2f75083ee9d66ae8d1b44e696774b5405dfb6da0",
+      "source_git_mode": "100644",
+      "bytes": 2595
+    },
+    {
+      "source_path": ".agent-skills/langsmith/references/intake-packets-and-route-outs.md",
+      "sha256": "097317ab6316ec9941809beb45f5f55df3892172a78b500fb4f5833d61a6f48a",
+      "source_git_blob_sha": "19608ba6badc0756d8fce69a7943df43f7bc2391",
+      "source_git_mode": "100644",
+      "bytes": 2864
+    },
+    {
+      "source_path": ".agent-skills/langsmith/references/modes-and-routing.md",
+      "sha256": "31db1a8a646998fcefee446f8fc5af46b5056d435999c9bf3f7ecd08ba33b1da",
+      "source_git_blob_sha": "019801736c16ddd26fd4d4f6cec9ba75f384320f",
+      "source_git_mode": "100644",
+      "bytes": 3011
+    },
+    {
+      "source_path": ".agent-skills/langsmith/references/python-sdk.md",
+      "sha256": "c46a4372d36ff2fc732c6635ffa4089a9b30f6140c8c553fada35e337fe4bf33",
+      "source_git_blob_sha": "97b170336a9ca064d2b2bbb16bde13443a7828a0",
+      "source_git_mode": "100644",
+      "bytes": 7390
+    },
+    {
+      "source_path": ".agent-skills/langsmith/references/typescript-sdk.md",
+      "sha256": "55886d9894befde72412f050f8c464bbbb56b89d9317e888db8d5cc1dd883cd2",
+      "source_git_blob_sha": "6cf7039a910991fcff76c618739e014fe0cb74f7",
+      "source_git_mode": "100644",
+      "bytes": 5726
+    },
+    {
+      "source_path": ".agent-skills/langsmith/scripts/quickstart.py",
+      "sha256": "f15927c792d8d6df63331392d2a8f66e629b9339eb6a92bfaa2f754c63392a75",
+      "source_git_blob_sha": "87ae7d6de2814e86d73e21521528f1760a3fa47c",
+      "source_git_mode": "100644",
+      "bytes": 7809
+    },
+    {
+      "source_path": ".agent-skills/langsmith/scripts/setup.sh",
+      "sha256": "dce29885a52e389aa911c7af2f792e12217aaf38b4b5dab7acb1056cc494af2b",
+      "source_git_blob_sha": "ab5892790e7f212a66bf41061256909921894111",
+      "source_git_mode": "100644",
+      "bytes": 5118
+    }
+  ]
+}

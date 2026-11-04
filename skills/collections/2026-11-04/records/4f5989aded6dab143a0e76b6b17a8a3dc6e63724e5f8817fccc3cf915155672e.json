@@ -4,22 +4,25 @@
   "source_url": "https://github.com/skillmds/skillmd/blob/1b0ba8642a56d8e14dc879c560158e6f3b4612df/plugins/python-data-viz/skills/scientific-visualization/SKILL.md",
   "source_path": "plugins/python-data-viz/skills/scientific-visualization/SKILL.md",
   "source_commit": "1b0ba8642a56d8e14dc879c560158e6f3b4612df",
-  "retrieved_at": "2026-11-04T17:22:19.844345+00:00",
+  "retrieved_at": "2026-11-04T22:01:22.211831+00:00",
   "source_git_blob_sha": "dc6e40650f748a56b8487d22d8de14e0e7bd5a51",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 192,
   "discovery_origins": [
-    "skills.sh:expansion-1:profile:材料解析"
+    "skills.sh:expansion-1:profile:材料解析",
+    "skillsmp:pagination-followup:套磁:page2"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "plugins/python-data-viz/skills/scientific-visualization/references/sources.md",
-      "reason": "source_curl_exit_35"
+      "retrieved_at": "2026-11-04T17:22:19.844345+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "scientific-visualization",
   "description": "Meta-skill for publication-ready figures. Use when creating journal submission figures requiring multi-panel layouts, significance annotations, error bars, colorblind-safe palettes, and specific journal formatting (Nature, Science, Cell). Orchestrates matplotlib/seaborn/plotly with publication styles. For quick exploration use seaborn or plotly directly.",
   "sha256": "78ce62313187466d31456baa158f91395ebef7a6df92ef7412de4a5d0b693940",
@@ -32,6 +35,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "MIT license",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/skillmds/skillmd/1b0ba8642a56/plugins/python-data-viz/skills/scientific-visualization/SKILL.md",
   "resource_files": [
     {
@@ -98,6 +102,13 @@
       "bytes": 8555
     },
     {
+      "source_path": "plugins/python-data-viz/skills/scientific-visualization/references/sources.md",
+      "sha256": "186544985dba77fe948393483cd2c7fd2c4b543c04c1fc1bcc652190d0fb9cd0",
+      "source_git_blob_sha": "2025cc8e70ee66551510b6a19fe2141907f50e65",
+      "source_git_mode": "100644",
+      "bytes": 8837
+    },
+    {
       "source_path": "plugins/python-data-viz/skills/scientific-visualization/scripts/_common.py",
       "sha256": "1bbbfb48500af7dd6df98076584085b2b2a24aee3024a7d9ce91dcb27ebd4b15",
       "source_git_blob_sha": "6c8355a4ad1e6de09e045e277fd8360fa6b181ac",
@@ -146,8 +157,5 @@
       "source_git_mode": "100644",
       "bytes": 7762
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

@@ -1,0 +1,574 @@
+{
+  "id": "HwFee/AgentProject@503cbdd2104626cf48375e1e5f21ee7ea67c487f:skills/humanize-chinese/SKILL.md",
+  "repository": "HwFee/AgentProject",
+  "source_url": "https://github.com/HwFee/AgentProject/blob/503cbdd2104626cf48375e1e5f21ee7ea67c487f/skills/humanize-chinese/SKILL.md",
+  "source_path": "skills/humanize-chinese/SKILL.md",
+  "source_commit": "503cbdd2104626cf48375e1e5f21ee7ea67c487f",
+  "retrieved_at": "2026-11-04T20:28:01.074342+00:00",
+  "source_git_blob_sha": "ee6391f43ea8400862aee5101503ad89c3f8278d",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:文献综述 filename:SKILL.md size:49152..98303:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "qu-ai-wei",
+  "description": "去除简体中文文本中的 AI 写作痕迹,不虚构事实,让终稿干净、精准。 显式调用 `/qu-ai-wei`,或在「去 AI 味 / 改得说人话 / humanize 中文」类请求时自动触发。 顶层约束按 SKILL.md 的「冲突仲裁顺序」六级执行;终稿强制附打磨报告。 只支持简体中文。繁體(台 / 港用字)暂未纳入。",
+  "sha256": "28e69625c118c66091cb80437559fcd5da8b97ef2080f3fa20fa7ceca53f86fb",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/humanize-chinese/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/HwFee/AgentProject/503cbdd21046/skills/humanize-chinese/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/humanize-chinese/.cursorrules",
+      "sha256": "1b9827e6c93ff01ff1587d336da8c942ccc148bf6c97962efd553ec76ea0382c",
+      "source_git_blob_sha": "64ec6005174a54d5afd14d60e2a892d0c7925937",
+      "source_git_mode": "100755",
+      "bytes": 210766
+    },
+    {
+      "source_path": "skills/humanize-chinese/.github/DISCUSSION_TEMPLATE/show-and-tell.yml",
+      "sha256": "61fc1647c41d2eaf8cf9d4d3731967b5c45771e8375a90c7e42eaa7bff1d36b2",
+      "source_git_blob_sha": "c2afe97a3adbf3da5a3baf633c5f2176bb235faa",
+      "source_git_mode": "100755",
+      "bytes": 2352
+    },
+    {
+      "source_path": "skills/humanize-chinese/.github/ISSUE_TEMPLATE/bug_report.yml",
+      "sha256": "e40b971e7c00c3dbd6f0945f48d45e500760be303c21dc4b44bce2df55ce91f3",
+      "source_git_blob_sha": "61807ec62776d3077ce7cc294d624738fbe61029",
+      "source_git_mode": "100755",
+      "bytes": 1290
+    },
+    {
+      "source_path": "skills/humanize-chinese/.github/ISSUE_TEMPLATE/pattern_suggestion.yml",
+      "sha256": "be1e7680a249ed95ec001e819cc732cfe6846b94353c7bf625fdf956a5c9fbc9",
+      "source_git_blob_sha": "14ec1a8b6cf7a3b04d1563fd1f5c51b46d8466f3",
+      "source_git_mode": "100755",
+      "bytes": 1173
+    },
+    {
+      "source_path": "skills/humanize-chinese/.github/workflows/release.yml",
+      "sha256": "e0a61c57220512418e663a483875704bff31f10f4a7f4fad8013a29fae00bce2",
+      "source_git_blob_sha": "ea7a4eaa3f2f3210b8fa2be2aa5090fbf4214afd",
+      "source_git_mode": "100755",
+      "bytes": 5386
+    },
+    {
+      "source_path": "skills/humanize-chinese/.gitignore",
+      "sha256": "c3a309dc03c2f24d1136f9f520fcff1aede88feec3557aca8d637134c11d5d72",
+      "source_git_blob_sha": "4070062b0572c6ee4efded0155e87f371f3c0e62",
+      "source_git_mode": "100755",
+      "bytes": 1193
+    },
+    {
+      "source_path": "skills/humanize-chinese/AGENTS.md",
+      "sha256": "29749ef808be73e282662c85e9c2fa5719c691db5c090d73dd56fbfff6d41cc8",
+      "source_git_blob_sha": "d899f20e62332e6655d02cc632d1486a09537167",
+      "source_git_mode": "100755",
+      "bytes": 3391
+    },
+    {
+      "source_path": "skills/humanize-chinese/CHANGELOG.md",
+      "sha256": "8682750a3365efbd63ea15c01da2f32ded9af271372c3f58fe5a5c8eae3856d3",
+      "source_git_blob_sha": "4c6329aaff43bed6d1bec91bf0e90252e9bdc113",
+      "source_git_mode": "100755",
+      "bytes": 35469
+    },
+    {
+      "source_path": "skills/humanize-chinese/CLAUDE.md",
+      "sha256": "d631d88045f74623d568adfb4783b72e3d1b732330d749bc6c72e6648d4581d3",
+      "source_git_blob_sha": "fd25442bfe103cc8139958f676ef2fa1e743f313",
+      "source_git_mode": "100755",
+      "bytes": 12
+    },
+    {
+      "source_path": "skills/humanize-chinese/LICENSE",
+      "sha256": "8697444994f35b367275a083bcec1b157513820c239421f13babdf69d9665c60",
+      "source_git_blob_sha": "5a4d7ad35fed76e652ca0783e1f08b4d637f9cfd",
+      "source_git_mode": "100755",
+      "bytes": 1098
+    },
+    {
+      "source_path": "skills/humanize-chinese/README.en.md",
+      "sha256": "536cc3612085b3c65c440083aad5c83513a34982d65f23a5882ec46560fb5a86",
+      "source_git_blob_sha": "96746266f2a3e80f0839956d9e51e68edf2b9a35",
+      "source_git_mode": "100755",
+      "bytes": 2928
+    },
+    {
+      "source_path": "skills/humanize-chinese/README.es.md",
+      "sha256": "4891d76cafe908214ebedfbe775c53c1d7f4882ea99d91a8c448c6cb51775e1d",
+      "source_git_blob_sha": "e3a4666169a44cdcd732a267aee52d83e29d7d07",
+      "source_git_mode": "100755",
+      "bytes": 3206
+    },
+    {
+      "source_path": "skills/humanize-chinese/README.ja.md",
+      "sha256": "3382709193f6c2ed1115b6fd7a0fc89682b8cfcc0cbb76f2f10712ae94233f82",
+      "source_git_blob_sha": "72b7e0f50554586864b72252a4ece321041a1b07",
+      "source_git_mode": "100755",
+      "bytes": 3367
+    },
+    {
+      "source_path": "skills/humanize-chinese/README.ko.md",
+      "sha256": "2f3e1e916fdecdc92d541c0948296f73ac1efd223dda349916a782ef70503bf6",
+      "source_git_blob_sha": "1772946e20f7daeb86d2f3322bf8b7bd0c21ea56",
+      "source_git_mode": "100755",
+      "bytes": 3225
+    },
+    {
+      "source_path": "skills/humanize-chinese/README.md",
+      "sha256": "c7675bd23943731bdfa3e9e6f0eaefe8ed5d936279202ae64e6d28f45b6a2b4d",
+      "source_git_blob_sha": "c3d2d45ad88c9894500cd30fbfc019b3fb3adc94",
+      "source_git_mode": "100755",
+      "bytes": 33025
+    },
+    {
+      "source_path": "skills/humanize-chinese/WARP.md",
+      "sha256": "f4a32bab827ba9d225fdf7fe96dc2fc8507dfc809f017c53acfc614364d0670c",
+      "source_git_blob_sha": "86038ecc7eb927cbd736b64aab4353310a3ef399",
+      "source_git_mode": "100755",
+      "bytes": 210466
+    },
+    {
+      "source_path": "skills/humanize-chinese/references/brand-voice.md",
+      "sha256": "71be7f87e803f3e3af8ca092b180441c8b31e5b7e5ad12303ac5dada55aaa7f8",
+      "source_git_blob_sha": "5add324da7ea91b05f25648af118b0870b9fa8c2",
+      "source_git_mode": "100755",
+      "bytes": 14660
+    },
+    {
+      "source_path": "skills/humanize-chinese/references/examples.md",
+      "sha256": "38ed34ce30d5bb5214fd984f7055adbe0018f58231baf2014a31305b43caba92",
+      "source_git_blob_sha": "768fc3c3a229de03cdd4627612db5647dd6888ef",
+      "source_git_mode": "100755",
+      "bytes": 7702
+    },
+    {
+      "source_path": "skills/humanize-chinese/references/patterns.md",
+      "sha256": "9245345c618c2730641956e961ead120b57dabe63e7a74eef297d683ce39138f",
+      "source_git_blob_sha": "1e02db337f8bf7ad3c859691a03fa724ccddc301",
+      "source_git_mode": "100755",
+      "bytes": 77390
+    },
+    {
+      "source_path": "skills/humanize-chinese/references/punctuation.md",
+      "sha256": "315aa99c212876a3267603d269c3198b6b7d7830a90ef987c1ae7aa0a8e86973",
+      "source_git_blob_sha": "cebb747a92a09084ae2fcf3e60c8ae64aed3fb3d",
+      "source_git_mode": "100755",
+      "bytes": 6318
+    },
+    {
+      "source_path": "skills/humanize-chinese/references/reference-models.md",
+      "sha256": "1dc0292a60e6cbddb3485d2270d0b305dd0c858f339bfed0871c4a1a914cddda",
+      "source_git_blob_sha": "5c4342c7f91e35b00b9db542e60301ac9b55e1e2",
+      "source_git_mode": "100755",
+      "bytes": 5902
+    },
+    {
+      "source_path": "skills/humanize-chinese/references/sources.md",
+      "sha256": "1201254f399bc7822615cbf3ee6ea4ef75372179cf0cd5b5ad3931028e04d4f2",
+      "source_git_blob_sha": "b1e11c5e613a0fd6c72b2cb4e4087b72e4bc2c92",
+      "source_git_mode": "100755",
+      "bytes": 7133
+    },
+    {
+      "source_path": "skills/humanize-chinese/references/syntax.md",
+      "sha256": "20d253e2e100b87b7df0bd987d47a54f133573dbd4b71b4f7b58748702dfa1ac",
+      "source_git_blob_sha": "f332ca7bb0cd6c637a2b602d5035d948c2cd68e4",
+      "source_git_mode": "100755",
+      "bytes": 4676
+    },
+    {
+      "source_path": "skills/humanize-chinese/references/whitelists.md",
+      "sha256": "12381d20c35c25dd4ed3fb841f1ec1679aea0280f3fb238bb36204401c2ac1cd",
+      "source_git_blob_sha": "dfc6a31e511b2ccd5a4b75a5199ce3e94854cf7b",
+      "source_git_mode": "100755",
+      "bytes": 11854
+    },
+    {
+      "source_path": "skills/humanize-chinese/scripts/build-flat.sh",
+      "sha256": "3e6b0cf76b23c61cefc224e2a064de269757e7b14238a2f3b34b99ffb9c6fd7e",
+      "source_git_blob_sha": "583866d34a1b82811e8eb898b288f2d4284b4147",
+      "source_git_mode": "100755",
+      "bytes": 5897
+    },
+    {
+      "source_path": "skills/humanize-chinese/scripts/install-skill.sh",
+      "sha256": "18a7f965e28ca83639358e1d27642f3aecf3381cd432fef679456e5d3bcebe75",
+      "source_git_blob_sha": "756b3ab909a73e4f5f1a532a562ce8f644ba4eca",
+      "source_git_mode": "100755",
+      "bytes": 6051
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/README.md",
+      "sha256": "350ce4348e46811ae3c6d990294f09e428264dd60cb578d431f13cceca4fa64e",
+      "source_git_blob_sha": "525ec3d4de0d591080f9cc27ceb4ece0497be36c",
+      "source_git_mode": "100755",
+      "bytes": 7530
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/01-output-rerun.md",
+      "sha256": "eeb6f8646f5bc74682c62e81311eb5452cf2609408b5e8aa8a1b4379da05a97f",
+      "source_git_blob_sha": "88255dbd130fb0422d845d844c56a1fad1f30922",
+      "source_git_mode": "100755",
+      "bytes": 16506
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/01-output.md",
+      "sha256": "92a6d44a709ea63cd8a1a7c5ea8d1be5bb681f8b3e563b87dade674c700eaf2f",
+      "source_git_blob_sha": "11ed9178ffc2d5d3d7b7eca3536a101133584933",
+      "source_git_mode": "100755",
+      "bytes": 12473
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/02-output.md",
+      "sha256": "3f4aaa03a5022f097c4136c046d808ba12877a6e0ca4068bcd6500003134a404",
+      "source_git_blob_sha": "5b482268155109f7db3e9a83da2a9e097d808003",
+      "source_git_mode": "100755",
+      "bytes": 15466
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/03-output.md",
+      "sha256": "63435307f7757444cc2a0f67fa90aa10e0fb94de9c994adc0eeb953294f144bf",
+      "source_git_blob_sha": "7801c85b2d89cd6cfd4edc8e289dfd75f0872455",
+      "source_git_mode": "100755",
+      "bytes": 15867
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/04-output.md",
+      "sha256": "e75832dbcad1532ca8c1d0032c4d9f50758bdd8665d8b24ba7fdfeebf519f9ca",
+      "source_git_blob_sha": "b225ccda0877c2acfd6eb4a48a0fe3e3bca1b9df",
+      "source_git_mode": "100755",
+      "bytes": 4101
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/05-output.md",
+      "sha256": "a26b677a43c10923d8b515d346b46c171c49ef16afa15270b173ea596455c1d6",
+      "source_git_blob_sha": "8808076990a24cf7b6fc806f731abeedf4f28b17",
+      "source_git_mode": "100755",
+      "bytes": 451
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/06-output.md",
+      "sha256": "4609357890c9ca2d35fd790ad5c445d5977dbf06a2004c4953b8a0238caf3942",
+      "source_git_blob_sha": "f5b99f2474552fd9cdd35c80a5e6ca2861e24b90",
+      "source_git_mode": "100755",
+      "bytes": 7292
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/07-output.md",
+      "sha256": "9186aee8f4c14c93a4eb0f3cf8f413cb4a02aa2ab1f1a5fb4f411a9438c73b93",
+      "source_git_blob_sha": "faf5589cad3ae1859fed35727be1317f3e54d6ab",
+      "source_git_mode": "100755",
+      "bytes": 9429
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/08-output.md",
+      "sha256": "7ce8a2cde026f498bccafa95ebd9707ca6cb2455381b378ea5fef495c5e70e44",
+      "source_git_blob_sha": "277afece40409ea79453967551dcd3efb148e25b",
+      "source_git_mode": "100755",
+      "bytes": 8380
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/09-output.md",
+      "sha256": "1873d4fbc05b5e46bec2e289fa3b273320c871ba4125c2425d37ba35c16e2cdd",
+      "source_git_blob_sha": "2a4a8406de96578dda078749016ea18d582943dd",
+      "source_git_mode": "100755",
+      "bytes": 14632
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/10-output.md",
+      "sha256": "51ddc53169c23aa4fa6ca4b309b548b2b1e640f066a229d3907d85c7a93f2d1d",
+      "source_git_blob_sha": "ba5cb68b3c66df5705e2be384a9487458f1e5bee",
+      "source_git_mode": "100755",
+      "bytes": 10483
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/11-output.md",
+      "sha256": "ec516b5dbf0ab5866c672255d31ba1b34bb051ffc3db044fc6abd3b9f524abd8",
+      "source_git_blob_sha": "2f46c1dbf7d0569c3e01142a2e0061fa9301fcfd",
+      "source_git_mode": "100755",
+      "bytes": 7283
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/12-output.md",
+      "sha256": "6f1cd9a328f92896f3a97add94fc4fcf8714be4738e72dffbd573fe45a9cf135",
+      "source_git_blob_sha": "0b47f69fdcb1d0eb8d3421f8852719e6ccbc544a",
+      "source_git_mode": "100755",
+      "bytes": 5909
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/13-output.md",
+      "sha256": "cec4b1971f5109165f5fec7215b31fbbf755515d1c2b2cd3c1b35f7e71c51eff",
+      "source_git_blob_sha": "a766a566bb45fedbb74664c5e2b57e3fbc578e9d",
+      "source_git_mode": "100755",
+      "bytes": 8753
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/14-output.md",
+      "sha256": "0b32c9590b131c39c710ca9afaf837210b998904b34ec8ff8ce9c8a8f9cd4c17",
+      "source_git_blob_sha": "df2d674882889d0ad702454dd60d7f1da96b5cd5",
+      "source_git_mode": "100755",
+      "bytes": 8522
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/15-output.md",
+      "sha256": "734d3711fc934d3f02dcbf0ea70d0cf7cfd397ce9748c22ff4d2abf11bc883f9",
+      "source_git_blob_sha": "46270f8b27a3bd7d11d5f0415655b5931b4f3434",
+      "source_git_mode": "100755",
+      "bytes": 9373
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/16-output.md",
+      "sha256": "8f55f7586507213efdfb509e2b6b58597335a7d084e64acc29159145d5cd0473",
+      "source_git_blob_sha": "a63ce2e03bfc1ba0ff53f43f4a8b83eff090395f",
+      "source_git_mode": "100755",
+      "bytes": 9853
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/after/17-output.md",
+      "sha256": "329ef61eeb384c742ca6640df11551c9b5b7b18ed62b1780c4375c759628a581",
+      "source_git_blob_sha": "105f83dddb7f8bc36e0bdceae02699b15e02c62a",
+      "source_git_mode": "100755",
+      "bytes": 9982
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/baseline/01-output.md",
+      "sha256": "3efffe50887c988c0dc6c46fa39f7094e38c15f76dc8b982133ccc4fbe47bf32",
+      "source_git_blob_sha": "1e690c7baa79df09c072a200a8f14dd216a43505",
+      "source_git_mode": "100755",
+      "bytes": 16008
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/baseline/02-output.md",
+      "sha256": "cb5643cdc7294e084b64d95b5309b2536286c1100465900727616ba35fe2add5",
+      "source_git_blob_sha": "7eea32ebd0b33a1fae1ec4fc40ddc1bd46a68f26",
+      "source_git_mode": "100755",
+      "bytes": 17923
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/baseline/03-output.md",
+      "sha256": "29f5a1d425a99169d513ecee1a1169814676697c03584ebc292fa40545e5ad5c",
+      "source_git_blob_sha": "e8b722b48e4238537b85f61d65269eb2339b1629",
+      "source_git_mode": "100755",
+      "bytes": 18451
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/check-snapshot-smoke.sh",
+      "sha256": "9decd349c0802aede037eb9ed8ecddcda75ee2203fb083bd55181326b43a8bc1",
+      "source_git_blob_sha": "ddc8be68e6ca4aa657d4df955935733ab45fa026",
+      "source_git_mode": "100755",
+      "bytes": 11886
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/check-version-sync.sh",
+      "sha256": "99b96dabd8c7432dfafb68b0ed88f1d8a5786726f622c5e03c2d3ca030d862ab",
+      "source_git_blob_sha": "7c48c0b5fea1032f6fcd6aed18288e14608e5fa7",
+      "source_git_mode": "100755",
+      "bytes": 1417
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/01-ai-zh-overview.md",
+      "sha256": "1b735289295672a0bc4c35afabe853a9477aa6bc2ea3c73bf168ecd8e7a67fa7",
+      "source_git_blob_sha": "c2f79e6ad1d8369a552fc5b493519ba845f0e561",
+      "source_git_mode": "100755",
+      "bytes": 2094
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/02-gongzhonghao-weishendu.md",
+      "sha256": "ecb1e4a506a912152819db98d42edbbfe8ccb695bfb981993d3d8be9706fe2a1",
+      "source_git_blob_sha": "be76ac470cc92d09ec975db7698b2d41603c1e82",
+      "source_git_mode": "100755",
+      "bytes": 3832
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/03-xhs-kimi-anli.md",
+      "sha256": "2fbbf29eef0d48c099b9e719ba165e827cdb74bfb3362241c97fa4a1ae0f0b30",
+      "source_git_blob_sha": "274ec3bead2a4356031180f772b813bf088fbb8f",
+      "source_git_mode": "100755",
+      "bytes": 3725
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/04-negative-pairings.md",
+      "sha256": "da26df467553f95ea48def87cd22012baff98d39de8f80b9c5d7cd26370f65a5",
+      "source_git_blob_sha": "bc470d18f8fad20b0271354605cdfe2675a19577",
+      "source_git_mode": "100755",
+      "bytes": 451
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/05-human-stop.md",
+      "sha256": "16e06e20c1166bbdf539d72f39605e1fb07851a27bb8f3b7f33121470ea3a180",
+      "source_git_blob_sha": "ff5c4b0286041bc4b440792f748a3abda4f52267",
+      "source_git_mode": "100755",
+      "bytes": 384
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/06-brand-voice.md",
+      "sha256": "8aeafff978d17da59eed533f24041c26d54062f5b40918eb29d5d1269f9676b0",
+      "source_git_blob_sha": "c8d9b12cb615e9ea8b71c93880c85d1ae82cb654",
+      "source_git_mode": "100755",
+      "bytes": 653
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/07-academic-tech.md",
+      "sha256": "0f5db22a5268312693be39756e6443814568e670007a1472761f19fe4768e92f",
+      "source_git_blob_sha": "9af4944006bdaf36ee9749f0c9380081ed166001",
+      "source_git_mode": "100755",
+      "bytes": 885
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/08-weishendu-consulting.md",
+      "sha256": "824149e7144d38e40784dc0befb6ecb6f233626a780e9f4197ad02a610f44179",
+      "source_git_blob_sha": "213daf30c8686320adbd175003f74954fdabcabc",
+      "source_git_mode": "100755",
+      "bytes": 719
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/09-xhs-healing.md",
+      "sha256": "117c16090e68979bb445620a931e2e638733db399e5800ad03ecc7456678e65d",
+      "source_git_blob_sha": "3f53a4c89ede28e575d53416f9ec5dc112ad0fa2",
+      "source_git_mode": "100755",
+      "bytes": 819
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/10-bilibili-script.md",
+      "sha256": "8f0777a5ce4b749c0f5ea49b2d6207343ee46afaa2fce67893dbd44b81ad556e",
+      "source_git_blob_sha": "ff206e50d00efe0b1ca1ccf15115fca159981c62",
+      "source_git_mode": "100755",
+      "bytes": 852
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/11-negation-stacking.md",
+      "sha256": "18617f994197b21a4136c0f35a3b3590e1ae2e4830f6841ca98f406d7a2b260c",
+      "source_git_blob_sha": "faaa89ed199a1d993a2286b9fdaaf97d4f6ac6c8",
+      "source_git_mode": "100755",
+      "bytes": 490
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/12-table-abuse.md",
+      "sha256": "84420eb91d34d5d72a3cddbdfb78e8be34ba5e9d133829ed807998e4822c50b7",
+      "source_git_blob_sha": "af0305167795f899a6ee6b70cc4eca7d1dbd7f13",
+      "source_git_mode": "100755",
+      "bytes": 856
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/13-xhs-classic-templates.md",
+      "sha256": "7303e09a417b71e95b8026e90b6eba528502c19d1cd63cd50de293e55c21ffa7",
+      "source_git_blob_sha": "4c0301685c236797abec54863f7ac76f7ad6b304",
+      "source_git_mode": "100755",
+      "bytes": 745
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/14-xhs-ootd.md",
+      "sha256": "9e58ffd9eac20383f7dec17705f2a50cad0e9f4f387189cc36ac33bb25627397",
+      "source_git_blob_sha": "230c4861c23665ea08a540f97aaee7a0849b25b3",
+      "source_git_mode": "100755",
+      "bytes": 781
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/15-xhs-office-tips.md",
+      "sha256": "d5894b0bc47723f7658a4e04678d6185eee4a0c35de99d03cdbab5ff4093fe01",
+      "source_git_blob_sha": "ed1ae27aeb1221d4fe256935c6aa7764c8426312",
+      "source_git_mode": "100755",
+      "bytes": 880
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/16-xhs-skincare.md",
+      "sha256": "70868dca6bae37bd84c68ebd18b05532abd3480a23ff225a962f7b01183c2089",
+      "source_git_blob_sha": "0135fff814ee7ab076a3d926c81743f2addb7cd8",
+      "source_git_mode": "100755",
+      "bytes": 987
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/17-xhs-home.md",
+      "sha256": "5d022ebcf96a66417276f564623fc1f21626ab811e5101bbd8093379c7780bf0",
+      "source_git_blob_sha": "c3a892ac415b56c030a6f15b8c4d9e36eadcd9f0",
+      "source_git_mode": "100755",
+      "bytes": 894
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/corpus-queries-batch-1-content.txt",
+      "sha256": "63c14cda703c2e109f990ae220bca4015cab5c7b8f7156d10307720e07f766a9",
+      "source_git_blob_sha": "c4ec0935abe86e8cb78f602c798409c076237dd3",
+      "source_git_mode": "100755",
+      "bytes": 982
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/corpus-queries-batch-2a-language-hf.txt",
+      "sha256": "3fe21787ea535203e844aa87f835d72a7901f422f2cc5ea7b69e93aa47ae9eaf",
+      "source_git_blob_sha": "8b47e42e83da5f15da09bbca2abe96d082718e4e",
+      "source_git_mode": "100755",
+      "bytes": 584
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/corpus-queries-batch-2b-language-rest.txt",
+      "sha256": "845196f0b39946f36cb2a9105185a1e4f7d754c9aaaf6e2bbea4528e6dff41e5",
+      "source_git_blob_sha": "3dae472a2e37570de9774c8dc0149ff4ad45be77",
+      "source_git_mode": "100755",
+      "bytes": 1061
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/corpus-queries-batch-3-rhetoric-dialogue.txt",
+      "sha256": "2e480b8ff592aa35a2571fe74adb7cfa0389d1804749138336f56933ed5e42dd",
+      "source_git_blob_sha": "9155e772d72e6d5714a92a0271f3ce76f674aa04",
+      "source_git_mode": "100755",
+      "bytes": 994
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/corpus-queries-batch-4-fillers-translation.txt",
+      "sha256": "30fc91517a8fc990aadb8aea993be1bd9c49ec1ba5445470d836d9c719f6f0e1",
+      "source_git_blob_sha": "91b6a78546d21f12dc90f88ede94f129efe9d8c8",
+      "source_git_mode": "100755",
+      "bytes": 1061
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/corpus-queries-batch-5-platform.txt",
+      "sha256": "36b6562be322c52f3baff1e9365af0da5cddbc6c06cf9bff0e04a7d5929f2510",
+      "source_git_blob_sha": "79cfe9cc2355830c099a7547cfb6728b3db59a26",
+      "source_git_mode": "100755",
+      "bytes": 1356
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/corpus-queries-batch-6-popwords-whitelist.txt",
+      "sha256": "d087b2cd4b636350594f3c3b94966eae982212052dcf2568eb760f14786740c3",
+      "source_git_blob_sha": "41c0896e9c513de51512ae04d69f44459e83ba54",
+      "source_git_mode": "100755",
+      "bytes": 1103
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/corpus-queries-clean.txt",
+      "sha256": "b457d7cd5683be43c8856f7796984d67a270bcdf4c87e1d1d4edac7d763f38c7",
+      "source_git_blob_sha": "4666502282a3cc1e3c28e2255e97d85d2ddd6082",
+      "source_git_mode": "100755",
+      "bytes": 7141
+    },
+    {
+      "source_path": "skills/humanize-chinese/tests/fixtures/corpus-queries.txt",
+      "sha256": "907e1bb37c1d06e73fd16df13b8273e440973b08f50b18624b6bbef3afbf6938",
+      "source_git_blob_sha": "9ca22be4ca90f624d834fe35931dde51b285e09a",
+      "source_git_mode": "100755",
+      "bytes": 14357
+    },
+    {
+      "source_path": "skills/humanize-chinese/update.sh",
+      "sha256": "0a8e111d6b06daa2ce61136f6407f5ec9e0acba9e806e0d2bab3fd34b99acba9",
+      "source_git_blob_sha": "671b04a0a8525535ec9f23930e8d40c9b86620d0",
+      "source_git_mode": "100755",
+      "bytes": 502
+    }
+  ]
+}

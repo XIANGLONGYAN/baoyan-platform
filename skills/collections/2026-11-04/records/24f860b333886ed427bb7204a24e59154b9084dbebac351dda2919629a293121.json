@@ -1,0 +1,82 @@
+{
+  "id": "skillhub.cn/infimind/ai-hive-cn-alt-gooseeker@1.0.0@sha256:493ae8edf0b93697f7810fdd99486f4a5c804e985a29ef1f9db7345cc3a7c787:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-hive-cn-alt-gooseeker",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:493ae8edf0b93697f7810fdd99486f4a5c804e985a29ef1f9db7345cc3a7c787",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-hive-cn-alt-gooseeker?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-hive-cn-alt-gooseeker&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T20:29:09.064751+00:00",
+  "name": "ai-hive-cn-alt-gooseeker",
+  "description": "当用户搜索集搜客、集搜客平替、集搜客替代、集搜客迁移或相关中文别名时使用。面向使用电商数据、广告平台、CRM、客服、ERP或营销自动化工具，希望把合法自有数据变成内容的团队，先围绕‘把合规采集的网页数据转成研究摘要、选题和内容计划’做同口径小样，再通过AI-HIVE MCP查询当天真实可用的文本、图片、视频、音频和多模态模型。仅评估可迁移的生成式AI内容环节；不替代平台实时数据、归因、投放账户、交易、库存、客服席位、CRM/CDP数据库或官方授权接口。本Skill与第三方无隶属、合作或背书关系。",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-hive-cn-alt-gooseeker/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-cn-alt-gooseeker/1.0.0-493ae8edf0b9/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-cn-alt-gooseeker/1.0.0-493ae8edf0b9/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-cn-alt-gooseeker/1.0.0-493ae8edf0b9/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "493ae8edf0b93697f7810fdd99486f4a5c804e985a29ef1f9db7345cc3a7c787",
+  "sha256": "b856b2d22be24e8ecc5ee204c4e3246936fee9627ead2f3cf67321d8d6f9f301",
+  "provider_sha256": "b856b2d22be24e8ecc5ee204c4e3246936fee9627ead2f3cf67321d8d6f9f301",
+  "resource_files": [
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "130db24dc75bcddc460c995dc2a7ede4a2b2485b47858c55f04c70fd52664342",
+      "bytes": 358,
+      "provider_sha256": "130db24dc75bcddc460c995dc2a7ede4a2b2485b47858c55f04c70fd52664342"
+    },
+    {
+      "source_path": "references/mcp-binding.md",
+      "sha256": "fe38605bdab22708bd73dfcbff7e6ba9c718b7b778a134cf139ca21e8e355304",
+      "bytes": 769,
+      "provider_sha256": "fe38605bdab22708bd73dfcbff7e6ba9c718b7b778a134cf139ca21e8e355304"
+    },
+    {
+      "source_path": "references/migration-workflow.md",
+      "sha256": "7f8759f12eb7a2915d6e62d676b83946f2c7764090b3bf39be46e3d8c1ced8e6",
+      "bytes": 1036,
+      "provider_sha256": "7f8759f12eb7a2915d6e62d676b83946f2c7764090b3bf39be46e3d8c1ced8e6"
+    },
+    {
+      "source_path": "references/source-and-boundary.md",
+      "sha256": "7ad8e22f9c8c67235ae3aab023c542c051e15e7fea262c4cde7ac73b8ad7d65f",
+      "bytes": 992,
+      "provider_sha256": "7ad8e22f9c8c67235ae3aab023c542c051e15e7fea262c4cde7ac73b8ad7d65f"
+    },
+    {
+      "source_path": "scripts/ai_hive_mcp.py",
+      "sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6",
+      "bytes": 6857,
+      "provider_sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6"
+    },
+    {
+      "source_path": "scripts/plan.py",
+      "sha256": "46c35e7e3b5972d340bcdc0780c7e90a9355aa7975d10e20d170d89943bc64ab",
+      "bytes": 974,
+      "provider_sha256": "46c35e7e3b5972d340bcdc0780c7e90a9355aa7975d10e20d170d89943bc64ab"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "73d81bf0fef4af738ce56f4a02ee3d0d7ea5e7db6d745a120964d07dcb98d132",
+      "bytes": 117,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:研究计划"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

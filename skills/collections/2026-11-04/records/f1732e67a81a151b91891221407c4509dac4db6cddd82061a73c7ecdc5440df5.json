@@ -1,0 +1,140 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/literature-report/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/literature-report/SKILL.md",
+  "source_path": "data/literature-report/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:25:31.485645+00:00",
+  "source_git_blob_sha": "9994d18910e49973479592b1900ba162e7ea98c4",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-report",
+  "description": "自动科研文献汇报系统。每天自动检索顶级期刊最新论文，AI辅助筛选，生成双语摘要，推送到飞书。使用方法：1. 用户说\"设置文献汇报\"或\"每天推送论文\"时激活；2. 用户要求自定义研究主题时激活；3. 用户要求文献检索和推送时激活。",
+  "sha256": "c9de9a349962fe25d2e34665306673ddacb63547de4cc7d7f0c9f7f99de69478",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/literature-report/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/literature-report/GUIDE.md",
+      "sha256": "91ba8efdf4f52ed3b88b1fcd72b2a97a37e4f58aa2839f6d3382ef0ed5275029",
+      "source_git_blob_sha": "25cf58cc897bbae20ef2aee814d876c0f4cfe18a",
+      "source_git_mode": "100755",
+      "bytes": 4738
+    },
+    {
+      "source_path": "data/literature-report/README.md",
+      "sha256": "2317ae49f139e939738ef2e5a95e729317e19a76f2ec964256f5cb2d6acb0747",
+      "source_git_blob_sha": "67335fdb1c6126766a179f67fe992c44925bae82",
+      "source_git_mode": "100755",
+      "bytes": 610
+    },
+    {
+      "source_path": "data/literature-report/install.sh",
+      "sha256": "011ba0769ecb59125b5df2cdbc050c0514dfaa6a0a27120c73cf2f134b879c3f",
+      "source_git_blob_sha": "cae710c074b45607cac2fbb53b5bab363bf40cb1",
+      "source_git_mode": "100755",
+      "bytes": 2043
+    },
+    {
+      "source_path": "data/literature-report/package.json",
+      "sha256": "c8e748f5788340df5aa125bf216290b170e873f048f27fdca9af82c9931815e2",
+      "source_git_blob_sha": "fff825be8da1964d0c148cc74b97afa3c23dc276",
+      "source_git_mode": "100755",
+      "bytes": 1417
+    },
+    {
+      "source_path": "data/literature-report/scripts/ai_filter.py",
+      "sha256": "6e050e827b85dee493115dcf6314204f45afc63e3bc2a95755585f88c8d638dd",
+      "source_git_blob_sha": "69e66ce778dba230afb313d8705b5eb29d5aab23",
+      "source_git_mode": "100755",
+      "bytes": 5025
+    },
+    {
+      "source_path": "data/literature-report/scripts/config_loader.py",
+      "sha256": "54ed9f13a2e0612b5b58f2e81dec9c962a01e24d85f2b9814d6d000c744be3e2",
+      "source_git_blob_sha": "e6e0be10689ec5a5ae0cca823ee6fec7bbe49dbb",
+      "source_git_mode": "100755",
+      "bytes": 2496
+    },
+    {
+      "source_path": "data/literature-report/scripts/fetch_papers.py",
+      "sha256": "3d038ddf7e870ebf46d3ab873175c12cd00d662c702befc53bd5218218879e95",
+      "source_git_blob_sha": "6e6f418982182feb04cd282d3a3f4b2606f76113",
+      "source_git_mode": "100755",
+      "bytes": 11876
+    },
+    {
+      "source_path": "data/literature-report/scripts/generate_summary.py",
+      "sha256": "8d58af2ca1205295b975e4194dd32bf964158c999aae877bb9333a32db89563f",
+      "source_git_blob_sha": "2f3f1b5ad925ba006e8bca27b754c0bf8c5f6d01",
+      "source_git_mode": "100755",
+      "bytes": 1985
+    },
+    {
+      "source_path": "data/literature-report/scripts/llm_client.py",
+      "sha256": "1be04bdb60aba8d38fd4d8390842b777ae8a8190aae00b793e1e17ab9cd686c2",
+      "source_git_blob_sha": "23ac962724bccc48a8f1d043dc328bdfd898bc68",
+      "source_git_mode": "100755",
+      "bytes": 5501
+    },
+    {
+      "source_path": "data/literature-report/scripts/main.py",
+      "sha256": "47fb581b0cf8088894608b531dad4ccb53f6cee872a025f7fd8464934a550383",
+      "source_git_blob_sha": "f4822628289fc7f8a03508b03510036d1b015e5d",
+      "source_git_mode": "100755",
+      "bytes": 1569
+    },
+    {
+      "source_path": "data/literature-report/scripts/md_to_pdf.py",
+      "sha256": "6f7c499b1bc3b7052b43773e28aba68f688d60074d9d38a2d7ef7d3a915b29d9",
+      "source_git_blob_sha": "5a819104800b54a59556a721332cf3328884bf45",
+      "source_git_mode": "100755",
+      "bytes": 2598
+    },
+    {
+      "source_path": "data/literature-report/scripts/send_message.py",
+      "sha256": "3aa3368f500140c153d9d97ce989966011923ad6cfaeb2e86cbda204bcdeeefa",
+      "source_git_blob_sha": "2032931f27431adc124920d823179a1d4248d041",
+      "source_git_mode": "100755",
+      "bytes": 858
+    },
+    {
+      "source_path": "data/literature-report/scripts/send_to_feishu.py",
+      "sha256": "0e226205793f26ba430961a3a12fa019266ab4adb94b5dbb6670be38ddd33599",
+      "source_git_blob_sha": "6d1bae8abee334ebcacd069bc36499fbb48d6bd5",
+      "source_git_mode": "100755",
+      "bytes": 1310
+    },
+    {
+      "source_path": "data/literature-report/scripts/validate_config.py",
+      "sha256": "7321844c59bddece38e71b01963a6bb8cb58be973dc526d7bac9fc1a9da4c2e6",
+      "source_git_blob_sha": "b38fa5758ab96c0750c0a26d8b33e7246a41d2a7",
+      "source_git_mode": "100755",
+      "bytes": 3552
+    },
+    {
+      "source_path": "data/literature-report/scripts/verify_install.py",
+      "sha256": "a7e62b1891e66172de076b95d34f5d7004329b58024bda67f5d6bdfae6c15909",
+      "source_git_blob_sha": "f3be54dd433df0ca3912a2448e9da2652fe51f4b",
+      "source_git_mode": "100755",
+      "bytes": 4779
+    }
+  ]
+}

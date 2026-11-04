@@ -1,0 +1,54 @@
+{
+  "id": "huytran1120/vie-agentic-skills@82ab22bd228a654a7eaa218686ba3da87d277db3:skills/foldseek-structural-search/SKILL.md",
+  "repository": "huytran1120/vie-agentic-skills",
+  "source_url": "https://github.com/huytran1120/vie-agentic-skills/blob/82ab22bd228a654a7eaa218686ba3da87d277db3/skills/foldseek-structural-search/SKILL.md",
+  "source_path": "skills/foldseek-structural-search/SKILL.md",
+  "source_commit": "82ab22bd228a654a7eaa218686ba3da87d277db3",
+  "retrieved_at": "2026-11-04T20:47:01.149848+00:00",
+  "source_git_blob_sha": "31388abab554fa3ab0356868e07ed6b561d0f501",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 50,
+  "discovery_origins": [
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..4607:page1",
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..6143:page1",
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:12288..24575:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page2",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..24575:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "foldseek-structural-search",
+  "description": "Performs 3D structural searches of proteins against various databases (PDB, AlphaFold, CATH, MGnify, etc.) using the Foldseek API. Use ONLY when the user provides a physical 3D coordinate file (.cif, .mmcif, or .pdb) and wants to find structurally similar proteins. Do NOT use if the user only provides a protein sequence, gene name, or UniProt ID.",
+  "sha256": "181b1fc0d250bf36b2700fcd860c745e6dc67e1e1187b35b5e548cc538c1b95b",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/huytran1120/vie-agentic-skills/82ab22bd228a/skills/foldseek-structural-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/foldseek-structural-search/references/citation.bib",
+      "sha256": "2730f403a96bfa4669df5b5451d97ccaa4a56abb3ed452e03d9e9d6c1c0c97ed",
+      "source_git_blob_sha": "81cca695bed8c383c3d22aa0f0cd25faa55109e6",
+      "source_git_mode": "100644",
+      "bytes": 445
+    },
+    {
+      "source_path": "skills/foldseek-structural-search/scripts/search.py",
+      "sha256": "79ef6af90e865286e4dabdb26755c547d3d4c59bfb5a81e8011141bcde9b3cac",
+      "source_git_blob_sha": "0ee8886f9fbcc63e9ce59c6d92c9e438fab35a50",
+      "source_git_mode": "100755",
+      "bytes": 8005
+    }
+  ]
+}

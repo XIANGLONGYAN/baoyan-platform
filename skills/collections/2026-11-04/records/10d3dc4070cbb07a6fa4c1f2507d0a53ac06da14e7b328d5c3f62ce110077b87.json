@@ -4,17 +4,25 @@
   "source_url": "https://github.com/kngender5/hermes/blob/9a57353d3717eb68e206b5edd94bf656f87fbbce/skills/productivity/google-workspace/SKILL.md",
   "source_path": "skills/productivity/google-workspace/SKILL.md",
   "source_commit": "9a57353d3717eb68e206b5edd94bf656f87fbbce",
-  "retrieved_at": "2026-11-04T15:57:59.921860+00:00",
+  "retrieved_at": "2026-11-04T22:02:05.411463+00:00",
   "source_git_blob_sha": "5668d80f28a3e0dddaf612074fa9adff9df9a3d9",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 0,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:planning:exam preparation"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:57:59.921860+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "google-workspace",
   "description": "Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python.",
   "sha256": "014a4818ee1b363d11fafa2353bcea4fd4f8e0c0802322708023d3cd2e3f43b6",
@@ -27,9 +35,45 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/kngender5/hermes/9a57353d3717/skills/productivity/google-workspace/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/productivity/google-workspace/references/gmail-search-syntax.md",
+      "sha256": "340b78000fba67b9c5373978185446eb549a474870decf8c439edb03b3883bc5",
+      "source_git_blob_sha": "f662346791b62eff1bd9907f4b48c95f5ce4ca55",
+      "source_git_mode": "100644",
+      "bytes": 2150
+    },
+    {
+      "source_path": "skills/productivity/google-workspace/scripts/_hermes_home.py",
+      "sha256": "a8861702cefda8684e1bec353044dafc0c52dbdd85cf02bc21454126b596baf5",
+      "source_git_blob_sha": "456eaa93044749b37c184140a877d5ff3649eafd",
+      "source_git_mode": "100644",
+      "bytes": 1630
+    },
+    {
+      "source_path": "skills/productivity/google-workspace/scripts/google_api.py",
+      "sha256": "0adc3e1b8ddc359e76ed95520e09cae923f35e79bdc519b31a2f67d4acae2b7c",
+      "source_git_blob_sha": "231b1b6849fc9e9e821670a80872c0119927dc17",
+      "source_git_mode": "100644",
+      "bytes": 43428
+    },
+    {
+      "source_path": "skills/productivity/google-workspace/scripts/gws_bridge.py",
+      "sha256": "e8b6d7f492d33e3643ff8a27712aef75f51d9c95ba6b4ec736f555337023bc81",
+      "source_git_blob_sha": "7d10ba2574169557e6bd3da3349e86a423abdc3d",
+      "source_git_mode": "100755",
+      "bytes": 3648
+    },
+    {
+      "source_path": "skills/productivity/google-workspace/scripts/setup.py",
+      "sha256": "23a999312a52ec37d59ee4c9d723d008180bc3bbd0fa0d851f46a6c6a7655367",
+      "source_git_blob_sha": "d09085fe779e34daebc2766817b059779f5edd81",
+      "source_git_mode": "100644",
+      "bytes": 17642
+    }
+  ]
 }

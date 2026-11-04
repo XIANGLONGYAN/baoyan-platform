@@ -4,26 +4,32 @@
   "source_url": "https://github.com/wjm7614/ai-skills-library/blob/0817c0ef1ba3315cdf2a9ec7f2586f745ae56996/dsh-skills/scientific-toolkit-skill/references/scientific-skills/statsmodels/SKILL.md",
   "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/statsmodels/SKILL.md",
   "source_commit": "0817c0ef1ba3315cdf2a9ec7f2586f745ae56996",
-  "retrieved_at": "2026-11-04T16:32:12.359329+00:00",
+  "retrieved_at": "2026-11-04T21:59:09.968611+00:00",
   "source_git_blob_sha": "25d3aa2ee0635a4a10536ea38c66542f818c0501",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 0,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
   "prior_attempts": [
     {
       "retrieved_at": "2026-11-04T15:14:52.319672+00:00",
       "status": "metadata-only",
       "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T16:32:12.359329+00:00",
+      "status": "metadata-only",
+      "error": null
     }
   ],
   "name": "scientific-toolkit-skill",
-  "description": "Statistical models library for Python. Use when you need specific model classes (OLS, GLM, mixed models",
+  "description": "Statistical models library for Python. Use when you need specific model classes (OLS, GLM, mixed models, ARIMA) with detailed diagnostics, residuals, and inference. Best for econometrics, time series, rigorous inference with coefficient tables. For guided statistical test selection with APA reporting use statistical-analysis.",
   "sha256": "8093066553fac3c7e3b8580069be29984c990ca50eee379a5142fbaa8bbd3b47",
   "candidate_categories": [
     "research"
@@ -31,13 +37,48 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "BSD-3-Clause",
   "source_license_path": null,
   "declared_skill_license": "BSD-3-Clause license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "BSD-3-Clause",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/BSD-3-Clause.html",
+  "path": "skills/collections/2026-11-04/sources/wjm7614/ai-skills-library/0817c0ef1ba3/dsh-skills/scientific-toolkit-skill/references/scientific-skills/statsmodels/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/statsmodels/references/discrete_choice.md",
+      "sha256": "2509d706b2e954c34680df8e87957148eccbc4b75afe78d8a4d4c4cb378571ed",
+      "source_git_blob_sha": "6d51bee639d4fc1f6e27a20fbcc2a213c2086420",
+      "source_git_mode": "100644",
+      "bytes": 17182
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/statsmodels/references/glm.md",
+      "sha256": "3dc2690c504e51e30e881d9978dec9d6f1049f135e7a19081ae0534fc88116e3",
+      "source_git_blob_sha": "e8ab8e7f473bc9e5d67d62faf0f9afe81531a237",
+      "source_git_mode": "100644",
+      "bytes": 16581
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/statsmodels/references/linear_models.md",
+      "sha256": "b260fcc1d604592a1b960249cd835d1cb67f510f054e0270a5939dceb33aafaf",
+      "source_git_blob_sha": "cf42340536540bd1863fb597192093bf5a05b4bf",
+      "source_git_mode": "100644",
+      "bytes": 12966
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/statsmodels/references/stats_diagnostics.md",
+      "sha256": "f4d8ec3c6b149af355ae3cb33f29bea1776b873867dcc035906753b2b47d5620",
+      "source_git_blob_sha": "3d5432e6e00a54151afea44b88b5d8bd8ce47a7d",
+      "source_git_mode": "100644",
+      "bytes": 20526
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/statsmodels/references/time_series.md",
+      "sha256": "9046111210d39cda57cb2af5f929ab8c68d9c6b4965b14e14431ca51cf90707d",
+      "source_git_blob_sha": "1e7cb2f5f7fdddbce87db167e795433e49d1b31d",
+      "source_git_mode": "100644",
+      "bytes": 18934
+    }
+  ]
 }

@@ -1,0 +1,185 @@
+{
+  "id": "khoih-prog/skills@8ed31b437d83431543da83b5bb6643f31f347a55:skills/alexrudloff/caesar-research/SKILL.md",
+  "repository": "khoih-prog/skills",
+  "source_url": "https://github.com/khoih-prog/skills/blob/8ed31b437d83431543da83b5bb6643f31f347a55/skills/alexrudloff/caesar-research/SKILL.md",
+  "source_path": "skills/alexrudloff/caesar-research/SKILL.md",
+  "source_commit": "8ed31b437d83431543da83b5bb6643f31f347a55",
+  "retrieved_at": "2026-11-04T20:46:11.643313+00:00",
+  "source_git_blob_sha": "70e619743cd8f5e22766c9028730bc3ce3227cf2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "caesar-research",
+  "description": "Deep research using the Caesar API — run queries, follow up with chat, brainstorm, and manage collections.",
+  "sha256": "ebde10768540fb913a956e27dacc1cfe17b52b8a060a3ff2fdbc61d64188b9bf",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/khoih-prog/skills/8ed31b437d83/skills/alexrudloff/caesar-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/alexrudloff/caesar-research/CLAUDE.md",
+      "sha256": "afb1a4822ecddc2b21f42105a156d072fc598630687afa849b49363235529f72",
+      "source_git_blob_sha": "65a669dac4e24a2e4323bd10c6f202629ce07c7a",
+      "source_git_mode": "100644",
+      "bytes": 3831
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/README.md",
+      "sha256": "9af8e229eedd7248ff782cdeb6e9a924d170c3a1d7efe53cc3cca6f1130c5889",
+      "source_git_blob_sha": "8a25f7d2b20bb7e19d779dc3ebf0a87d4224cff0",
+      "source_git_mode": "100644",
+      "bytes": 2565
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/_meta.json",
+      "sha256": "95c8c2a47ba7195f03f5415085f718b4712720bdfdbf54dfdcddded35d48ef59",
+      "source_git_blob_sha": "357525584815eea9246b15ac70707110cf7dade5",
+      "source_git_mode": "100644",
+      "bytes": 301
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/cmd/brainstorm.go",
+      "sha256": "f004f0fb0bdc3515c40d3bbc034cbedd9b21d17ccbe06ef79b9b4c153d280b37",
+      "source_git_blob_sha": "e551bc9d1e58ef69ab2ae1c0182dba66b84b4e1a",
+      "source_git_mode": "100644",
+      "bytes": 949
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/cmd/brainstorm_test.go",
+      "sha256": "3b96fbf0e9620d3975f2c3b64c0205c755d86ed042c98be484bdf9adc2391180",
+      "source_git_blob_sha": "70c87424838df95618412e8989011250870573db",
+      "source_git_mode": "100644",
+      "bytes": 977
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/cmd/chat.go",
+      "sha256": "5dd115a95a089d000b1f4b4dc334f9dc73a605ee79a006c50c28d5beb49f5478",
+      "source_git_blob_sha": "9e354bc150416f28dbb2958a422cda8d8da7d2a2",
+      "source_git_mode": "100644",
+      "bytes": 1834
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/cmd/chat_test.go",
+      "sha256": "89a9ec45df7e76326819d88f9bdcea9b701344e2502484b37ac18fcd017d1a8a",
+      "source_git_blob_sha": "9c05774dac0d5880db2f36aa9a994df9da9528e1",
+      "source_git_mode": "100644",
+      "bytes": 3372
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/cmd/collections.go",
+      "sha256": "1fc8a44b712458ba65f4f0d80bab5d2d9f749be8da5529e51f049987029128cf",
+      "source_git_blob_sha": "bdbe92951b6818cb24fff4d1e9a640936cf9aa5a",
+      "source_git_mode": "100644",
+      "bytes": 815
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/cmd/collections_test.go",
+      "sha256": "9ce7d238c10730f516bc98faa47bea49a736e1966c025ac0bd93362696b62720",
+      "source_git_blob_sha": "1e0ee60936c9d32f574761d5c14920f9c9a4aad0",
+      "source_git_mode": "100644",
+      "bytes": 1486
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/cmd/research.go",
+      "sha256": "53ec383916593284d223089a3871eab927b887115c4e7dda9fe75cf04bd4afe4",
+      "source_git_blob_sha": "dc1fcd0b65a94ebc84155e7666f3e4321f8ec6e5",
+      "source_git_mode": "100644",
+      "bytes": 4249
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/cmd/research_test.go",
+      "sha256": "9393af4e972cd13477f4fa1ac5d3608ec81e034b7911f41db4684687ef960f8a",
+      "source_git_blob_sha": "8fdd55ce9e1d980d1d177a97d1caa8f7293ab79e",
+      "source_git_mode": "100644",
+      "bytes": 7058
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/cmd/root.go",
+      "sha256": "f6262c3ac0d0155cf583fc3919150b6f6fe0d09dd28b3e0bc3e1baf5f2327ab6",
+      "source_git_blob_sha": "bc7d7b95989606ee90b6ef82bf65050c3e3b8e52",
+      "source_git_mode": "100644",
+      "bytes": 576
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/cmd/testutil_test.go",
+      "sha256": "41a5dcae3a9949556898d05f02b04cd24fccef4c095036f9778fd080094af9ef",
+      "source_git_blob_sha": "a797df836bddca5772198ad21aebb9f6e377145e",
+      "source_git_mode": "100644",
+      "bytes": 1611
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/internal/client/client.go",
+      "sha256": "b694da5ee62752d2b68e8f826b6adbe63ed495fb2df32a01d864604e91d52568",
+      "source_git_blob_sha": "42b1c21463db61ae35ce479ec68c5a36962025e0",
+      "source_git_mode": "100644",
+      "bytes": 6390
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/internal/client/client_test.go",
+      "sha256": "b353a36a0e4eaa2bf2d768d81abd27549fec9a936ce4c80017b6303250756a45",
+      "source_git_blob_sha": "6f10d2ea8f1b0408493fd072e7645449b40c9f92",
+      "source_git_mode": "100644",
+      "bytes": 13311
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/internal/client/types.go",
+      "sha256": "3748ce1ae07da540996198470147e1b4145c484992c1df07186fe9c870e2917d",
+      "source_git_blob_sha": "711f8814d5d9a51e5d5ae323cacc6140e6640d55",
+      "source_git_mode": "100644",
+      "bytes": 2929
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/internal/config/config.go",
+      "sha256": "cedf50e34622c2ce8124fc05bf654ed25911b90ebc9fe7bcdb9b6b646e28d188",
+      "source_git_blob_sha": "06b2ccbcbb1a64d87d7ba493e0588aa1826ca767",
+      "source_git_mode": "100644",
+      "bytes": 297
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/internal/config/config_test.go",
+      "sha256": "fa8174da29a9577e2e08f2617d8182c9f38fcb42a8d3a293dfcbc640b62cac7f",
+      "source_git_blob_sha": "7a7a9ff3097480469bed4ff9a9f3a48901676ca2",
+      "source_git_mode": "100644",
+      "bytes": 790
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/internal/output/output.go",
+      "sha256": "2db3d2ce7425218012fd480d4b7d8f6d786ba7b3d47912c56ec16bf447723c02",
+      "source_git_blob_sha": "5bf4584902f5c74f3be646ef7e085a539e87ab9f",
+      "source_git_mode": "100644",
+      "bytes": 690
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/internal/output/output_test.go",
+      "sha256": "6cc9c58079f646f6c6f306c58b16d87fe20d828eb83d0ed2928c057f0e91696b",
+      "source_git_blob_sha": "b6c4a2840ee097198b203ed597ed5b1271eb6eb1",
+      "source_git_mode": "100644",
+      "bytes": 2479
+    },
+    {
+      "source_path": "skills/alexrudloff/caesar-research/main.go",
+      "sha256": "f6b3400df39942c44cda818fa7e333b4e2b44c2b496d6650456ee92f821c94a8",
+      "source_git_blob_sha": "7b4546b6006b1a277ce7175807cb34a5cefa4382",
+      "source_git_mode": "100644",
+      "bytes": 93
+    }
+  ]
+}

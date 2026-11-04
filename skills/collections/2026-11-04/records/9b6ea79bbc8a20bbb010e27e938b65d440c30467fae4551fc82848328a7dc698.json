@@ -4,21 +4,52 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/aaron-he-zhu/keyword-research/SKILL.md",
   "source_path": "skills/aaron-he-zhu/keyword-research/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:31:03.054598+00:00",
+  "retrieved_at": "2026-11-04T21:58:58.295731+00:00",
   "source_git_blob_sha": "1aaac7dca6e5349b37cb9f59537e3dce52f13111",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "scripts/connectors/README.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:31:03.054598+00:00",
+      "status": "metadata-only",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T20:47:14.692697+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "keyword-research",
-  "description": "Use when the user asks to \"find keywords\", \"挖词\", or \"搜什么词\"; prioritizes",
+  "description": "Use when the user asks to \"find keywords\", \"挖词\", or \"搜什么词\"; prioritizes search volume, keyword difficulty, intent, and topic clusters from provided or connected data. Not for competitor-relative coverage gaps — use content-gap-analysis. 关键词研究/内容选题",
   "sha256": "3c79d090ffaf9f3d47fceb7d662b0752a8e822597c1ce6918b7cd8accce21fe4",
   "candidate_categories": [
     "information",
@@ -34,9 +65,51 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/aaron-he-zhu/keyword-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/aaron-he-zhu/keyword-research/references/example-report.md",
+      "sha256": "40214f13ab403309a65c07b510f0335c808f9ece427587d327c106b13c65e7de",
+      "source_git_blob_sha": "3c0a0f495a21aef319bd9b8be8a4197b728c6290",
+      "source_git_mode": "100644",
+      "bytes": 3710
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/keyword-research/references/instructions-detail.md",
+      "sha256": "fcbf70ef164650fec1d914408f0b6f62e9a66ffd565891a8857b88a0fcd7826f",
+      "source_git_blob_sha": "b7e501753300d1d4741d8c22f169fb94998ce353",
+      "source_git_mode": "100644",
+      "bytes": 4658
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/keyword-research/references/keyword-intent-taxonomy.md",
+      "sha256": "762f9919aba2e2837c4b860e931c14389486f19bedd539f4165a600e462549df",
+      "source_git_blob_sha": "478bebafe77bd5565cffd13b2af70f694106bff3",
+      "source_git_mode": "100644",
+      "bytes": 4582
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/keyword-research/references/keyword-prioritization-framework.md",
+      "sha256": "e1cc7c3b8c1f8c32a0c8adc0a2870e20c622c8a8997f1b61fec8d66ac8a28d0e",
+      "source_git_blob_sha": "aa7025b7d2ef88f646290ac5d75126d652d8bc14",
+      "source_git_mode": "100644",
+      "bytes": 1930
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/keyword-research/references/topic-cluster-templates.md",
+      "sha256": "0da2b2baa789f0fd02e29299b16af3fa87a6160c12086944654883e3c1e836aa",
+      "source_git_blob_sha": "9437d813b626d27e967e13cd0e5383b1049f93f5",
+      "source_git_mode": "100644",
+      "bytes": 4304
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/keyword-research/skill-report.json",
+      "sha256": "d44688631303c0d716806a09fd27419a02aa54efbcadc6f996a27ffd9bbe2fd8",
+      "source_git_blob_sha": "9d871d72f6007a2c1180764e7fb5150d132abdb9",
+      "source_git_mode": "100644",
+      "bytes": 31789
+    }
+  ]
 }

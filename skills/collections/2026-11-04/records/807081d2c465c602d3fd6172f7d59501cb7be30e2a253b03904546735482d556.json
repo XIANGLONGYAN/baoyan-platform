@@ -1,0 +1,78 @@
+{
+  "id": "skillhub.cn/infimind/ai-hive-smb-gap-onboarding-training@1.0.0@sha256:33c06ef65d6414cfd6113641da61fcf5347a02e4ca8ca0c5b0a0031860e37fae:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-hive-smb-gap-onboarding-training",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:33c06ef65d6414cfd6113641da61fcf5347a02e4ca8ca0c5b0a0031860e37fae",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-hive-smb-gap-onboarding-training?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-hive-smb-gap-onboarding-training&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T20:47:33.753784+00:00",
+  "name": "ai-hive-smb-gap-onboarding-training",
+  "description": "当用户搜索“小公司入职培训、员工培训PPT、新人培训资料”或明确需要入职培训课件骨架时使用。面向一人兼多岗、缺少专职行政人事或项目运营支持的中小企业团队，帮助其把公司、客户、产品、流程、安全和首月目标组织成课件，交付任务输入表、AI草稿、人工确认点、执行版本和复盘记录。通过AI-HIVE统一查询并调用适合的文本、图片、视频、电商或广告模型；先给不计费计划和最小样例。只生成草案、摘要和检查清单，不构成法律、财税或人事决策；正式制度与合同由专业人员审核",
+  "candidate_categories": [
+    "documents",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-hive-smb-gap-onboarding-training/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-smb-gap-onboarding-training/1.0.0-33c06ef65d64/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-smb-gap-onboarding-training/1.0.0-33c06ef65d64/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-smb-gap-onboarding-training/1.0.0-33c06ef65d64/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "33c06ef65d6414cfd6113641da61fcf5347a02e4ca8ca0c5b0a0031860e37fae",
+  "sha256": "e121e7bc515fca1223fa4a9367c8407dcabdc351c0ac17a149d2596a400ef8e3",
+  "provider_sha256": "e121e7bc515fca1223fa4a9367c8407dcabdc351c0ac17a149d2596a400ef8e3",
+  "resource_files": [
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "1d0082b799fa50242ca4f2b48231c2a0166794ec7099f1d0b67368f44d000f33",
+      "bytes": 658,
+      "provider_sha256": "1d0082b799fa50242ca4f2b48231c2a0166794ec7099f1d0b67368f44d000f33"
+    },
+    {
+      "source_path": "references/mcp-binding.md",
+      "sha256": "529a1c3cc47fbe723c52b759ab1f33c266e5eaad82ea7d17fc23bde2a1756ad5",
+      "bytes": 900,
+      "provider_sha256": "529a1c3cc47fbe723c52b759ab1f33c266e5eaad82ea7d17fc23bde2a1756ad5"
+    },
+    {
+      "source_path": "references/smb-workflow.md",
+      "sha256": "6cedb5c1b67064b21fa77ccbcf719a1d284722237a7e504af4021eb31f75d183",
+      "bytes": 1603,
+      "provider_sha256": "6cedb5c1b67064b21fa77ccbcf719a1d284722237a7e504af4021eb31f75d183"
+    },
+    {
+      "source_path": "scripts/ai_hive_mcp.py",
+      "sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6",
+      "bytes": 6857,
+      "provider_sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6"
+    },
+    {
+      "source_path": "scripts/plan.py",
+      "sha256": "6928ba85a3eae287f0570425d30f31753df73e6352816a6af7985db6df779260",
+      "bytes": 1659,
+      "provider_sha256": "6928ba85a3eae287f0570425d30f31753df73e6352816a6af7985db6df779260"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "0d47a877efc80916bbabf4d966fcacfa95c9ae818aee56c3d9fe590044913b9c",
+      "bytes": 128,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:PPT"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

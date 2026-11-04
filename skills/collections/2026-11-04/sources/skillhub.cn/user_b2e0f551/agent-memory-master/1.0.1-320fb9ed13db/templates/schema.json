@@ -1,0 +1,98 @@
+{
+  "_doc": "本体图类型约束。required=必填属性；forbidden_properties=禁止落明文的属性（走引用，不存明文）；region_required=列出后该类型实体必须显式声明适用地区，缺失即 validate 报错（防止跨地区口径混用）；valid_until_types=支持有效期复核的类型。未在此表登记的类型允许开放扩展（validate 不阻断）。修改本文件属于治理动作，改前先 snapshot。",
+  "types": {
+    "Person": {
+      "required": ["name"],
+      "forbidden_properties": ["password", "secret", "token", "phone", "id_card"]
+    },
+    "Organization": {
+      "required": ["name"]
+    },
+    "Project": {
+      "required": ["name", "status"],
+      "forbidden_properties": ["contract_amount", "price"]
+    },
+    "Task": {
+      "required": ["title", "status"]
+    },
+    "Goal": {
+      "required": ["description"]
+    },
+    "Preference": {
+      "required": ["description"]
+    },
+    "Decision": {
+      "required": ["description", "decided_on"],
+      "valid_until_types": true
+    },
+    "Lesson": {
+      "required": ["description"]
+    },
+    "Account": {
+      "required": ["service", "credential_ref"],
+      "forbidden_properties": ["password", "secret", "token", "api_key"]
+    },
+    "Note": {
+      "required": ["content"]
+    },
+
+    "Rule": {
+      "required": ["statement", "scope"],
+      "_note": "通用可执行口径：任何领域的方法/规则都用它。scope 写明适用范围（如 报价/结算/对量）。"
+    },
+    "Measurement": {
+      "required": ["item", "formula", "source"],
+      "region_required": ["region"],
+      "_note": "计量口径：公式必须可复算，source 必须指到规则出处（页面名/条款号），禁止只写结论。"
+    },
+    "QuotaItem": {
+      "required": ["code", "name", "unit"],
+      "region_required": ["region"],
+      "_note": "定额子目：地区 + 版本 + 子目号 + 计量单位 + 换算。跨地区差异靠 region 区分，不合并成一条。"
+    },
+    "CaseRef": {
+      "required": ["title", "conclusion"],
+      "region_required": ["region"],
+      "_note": "判例/案例函：出处 + 争议点 + 结论 + 适用地区。"
+    },
+    "Discrepancy": {
+      "required": ["subject", "adopted"],
+      "_note": "矛盾点登记：各来源取值 + 采用值 + 采用理由。禁止静默取一个值。"
+    }
+  },
+  "relations": {
+    "has_owner": {
+      "from_types": ["Project", "Task", "Goal"],
+      "to_types": ["Person"],
+      "cardinality": "many_to_one"
+    },
+    "has_task": {
+      "from_types": ["Project"],
+      "to_types": ["Task"]
+    },
+    "relates_to": {
+      "from_types": ["Note", "Decision", "Lesson", "Preference", "Rule", "Measurement", "QuotaItem", "CaseRef", "Discrepancy"],
+      "to_types": ["Note", "Decision", "Lesson", "Preference", "Rule", "Measurement", "QuotaItem", "CaseRef", "Discrepancy", "Project", "Task"]
+    },
+    "supersedes": {
+      "from_types": ["Decision", "Lesson", "Preference", "Rule", "Measurement"],
+      "to_types": ["Decision", "Lesson", "Preference", "Rule", "Measurement"],
+      "cardinality": "many_to_one"
+    },
+    "depends_on": {
+      "from_types": ["Task"],
+      "to_types": ["Task"],
+      "acyclic": true
+    },
+    "applies_to": {
+      "from_types": ["Rule", "Measurement", "QuotaItem", "CaseRef"],
+      "to_types": ["Project", "Task", "Goal"],
+      "_note": "口径挂到具体活儿上：换项目时靠这条关系找到该带哪些规则。"
+    },
+    "derived_from": {
+      "from_types": ["Measurement", "Discrepancy"],
+      "to_types": ["QuotaItem", "CaseRef", "Rule"],
+      "_note": "溯源：口径/矛盾点从哪条规则或子目推出来的。"
+    }
+  }
+}

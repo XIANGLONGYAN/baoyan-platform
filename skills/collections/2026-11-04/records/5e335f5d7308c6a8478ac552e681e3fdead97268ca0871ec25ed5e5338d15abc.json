@@ -1,0 +1,56 @@
+{
+  "id": "eightmm/codex-science@79a408e0987dbad2e54e14469b74a84c95a42fa8:vendor/gdm-science-skills/skills/protein_sequence_similarity_search/SKILL.md",
+  "repository": "eightmm/codex-science",
+  "source_url": "https://github.com/eightmm/codex-science/blob/79a408e0987dbad2e54e14469b74a84c95a42fa8/vendor/gdm-science-skills/skills/protein_sequence_similarity_search/SKILL.md",
+  "source_path": "vendor/gdm-science-skills/skills/protein_sequence_similarity_search/SKILL.md",
+  "source_commit": "79a408e0987dbad2e54e14469b74a84c95a42fa8",
+  "retrieved_at": "2026-11-04T20:25:40.991485+00:00",
+  "source_git_blob_sha": "8f1d6e53db5458430d604a52d1b52c8f04877b77",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "protein-sequence-similarity-search",
+  "description": "Searches for homologous protein sequences using MMseqs2 (fast, default) or BLAST (comprehensive, fallback). Trigger this whenever the user provides a protein sequence or FASTA file and asks to find homologues, sequence matches, or wants to infer protein function based on sequence similarity, but not when the user wants to infer protein function based on structural similarity.",
+  "sha256": "489005b99c42614042e2ff56db551d989a1ffd65124c3af4748f78ce032df83e",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "vendor/gdm-science-skills/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/eightmm/codex-science/79a408e0987d/vendor/gdm-science-skills/skills/protein_sequence_similarity_search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "vendor/gdm-science-skills/skills/protein_sequence_similarity_search/references/citation.bib",
+      "sha256": "e3a05090d2bd7fb1cdddbe66fda8bb97a090482da3e823d94fcbf7b76a3dec40",
+      "source_git_blob_sha": "b1733d6168267ce6734251aa753ac1eab5c6bbcf",
+      "source_git_mode": "100644",
+      "bytes": 2128
+    },
+    {
+      "source_path": "vendor/gdm-science-skills/skills/protein_sequence_similarity_search/scripts/mmseqs2_search.py",
+      "sha256": "47506f43d32b29924454128b52ac694d1265632235b2a9141c1da7e13b55781d",
+      "source_git_blob_sha": "ef22e81c19a8b3db8ea4b2615797577fc7e6f3f1",
+      "source_git_mode": "100644",
+      "bytes": 11107
+    },
+    {
+      "source_path": "vendor/gdm-science-skills/skills/protein_sequence_similarity_search/scripts/uniprot_blast.py",
+      "sha256": "2f78855c217aca459a140fc91a72802befc3d7d1864b8b0523fd8050e5572a7f",
+      "source_git_blob_sha": "9c1a36087faecd5c775a3923010808c0f01974b3",
+      "source_git_mode": "100644",
+      "bytes": 9033
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "ahmet-cetinkaya/dotfiles@b02647b5cbbf2cd9c2cb84345d8d05c1d413f836:agent-ctrl/profiles/godot/skills/godot-platform-web/SKILL.md",
+  "repository": "ahmet-cetinkaya/dotfiles",
+  "source_url": "https://github.com/ahmet-cetinkaya/dotfiles/blob/b02647b5cbbf2cd9c2cb84345d8d05c1d413f836/agent-ctrl/profiles/godot/skills/godot-platform-web/SKILL.md",
+  "source_path": "agent-ctrl/profiles/godot/skills/godot-platform-web/SKILL.md",
+  "source_commit": "b02647b5cbbf2cd9c2cb84345d8d05c1d413f836",
+  "retrieved_at": "2026-11-04T21:22:48.032022+00:00",
+  "source_git_blob_sha": "c2d4cece915616103366d595d8b24c475bd9b5fd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "godot-platform-web",
+  "description": "Expert blueprint for web/browser platforms (HTML5 export) covering WebGL/WebGPU rendering, custom loading screens, JavaScriptBridge integration, LocalStorage saves, and size optimization. Use when exporting to web or implementing browser-specific features. Keywords web, HTML5, WebGL, WebGPU, JavaScriptBridge, localStorage, canvas, browser API.",
+  "sha256": "d0dee9564017636cdbcdfefe64dfd35c20fac471787da65f59b594014f233fe1",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "agent-ctrl/profiles/godot/skills/godot-master/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ahmet-cetinkaya/dotfiles/b02647b5cbbf/agent-ctrl/profiles/godot/skills/godot-platform-web/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-platform-web/scripts/platform_web_patterns.gd",
+      "sha256": "8d57a67412969e133ecdddc76420a2372e7d37ca538f4321a98410e0ff040ada",
+      "source_git_blob_sha": "7aefadeade73e990a630e926d2b233d48038d4e7",
+      "source_git_mode": "100644",
+      "bytes": 3281
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-platform-web/scripts/web_bridge_sync.gd",
+      "sha256": "0c94c52b94aec274746900d50a14b9c4f0814af7bca6a2b9f4d56b3f51b6b65b",
+      "source_git_blob_sha": "77c4c5553cdd63c12873b96b6f281ddd16800b98",
+      "source_git_mode": "100644",
+      "bytes": 1719
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-platform-web/scripts/web_browser_input_guard.gd",
+      "sha256": "9af45ffb98216e0dace22971a31dc4c620e16788c4196d086b40b9fb7f4ccf22",
+      "source_git_blob_sha": "899c22447319473553b929bb80f9f5f06a7ca86c",
+      "source_git_mode": "100644",
+      "bytes": 553
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-platform-web/scripts/web_clipboard_interface.gd",
+      "sha256": "4697dc52099661120c685e07f1f598c8eac38f437045a3a33982155251edad37",
+      "source_git_blob_sha": "bef6d0811a93c77682076a032bcb5d5c4b0a5602",
+      "source_git_mode": "100644",
+      "bytes": 793
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-platform-web/scripts/web_external_url_opener.gd",
+      "sha256": "3c40fb886f012fe19c1c7f4272b215419cb3d21387cb70d738664fc69aace5d7",
+      "source_git_blob_sha": "6e24f4b4d21a1b31cfa3a8c05e3f4649d49aa065",
+      "source_git_mode": "100644",
+      "bytes": 507
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-platform-web/scripts/web_javascript_bridge_callback.gd",
+      "sha256": "b9fb063da07714be00530f4975fa7b5ad7db6c6b4f7f3d1fe08718ad1368c2be",
+      "source_git_blob_sha": "9957d7fb818be0df78fd390ee3b0618d6c815249",
+      "source_git_mode": "100644",
+      "bytes": 762
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-platform-web/scripts/web_local_storage_wrapper.gd",
+      "sha256": "544bd9750bbaa0ae899cc286d39359b587db620992be3cbed9b5a992e8218c6f",
+      "source_git_blob_sha": "09c3a3243d40e0eb7a4df8aa419c03b5627fcf0e",
+      "source_git_mode": "100644",
+      "bytes": 816
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-platform-web/scripts/web_navigation_guard.gd",
+      "sha256": "49ff7a424720cbcbcc6da17b438cc6c1f8477922f0c1939f1366e3cd88dd3eb6",
+      "source_git_blob_sha": "7f1bbfa36400f5af2d49924d00c806886030a6e6",
+      "source_git_mode": "100644",
+      "bytes": 582
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-platform-web/scripts/web_performance_profiler.gd",
+      "sha256": "da94838922627764c2edb6dd3540bab266825ef09a23a36bdf7e6e941a564299",
+      "source_git_blob_sha": "d15d0649592c2400adb404e35d4e290239fb8e62",
+      "source_git_mode": "100644",
+      "bytes": 570
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-platform-web/scripts/web_resource_lazy_loader.gd",
+      "sha256": "cbac4996ad7a45d27823c360fdced7ba122221a4a653f0e5e97f2203f31d6848",
+      "source_git_blob_sha": "a0effe3550c11a9a58b65a888fd0a1966c4f4d01",
+      "source_git_mode": "100644",
+      "bytes": 666
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-platform-web/scripts/web_responsive_canvas_adaptor.gd",
+      "sha256": "94b51f8531cb51fabd4f87da563b8a9dfb100f1669226a6e825d31bacf8f8a99",
+      "source_git_blob_sha": "b5e4784aadaad767db2d1d13ec615bab510cff80",
+      "source_git_mode": "100644",
+      "bytes": 642
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-platform-web/scripts/web_visibility_auto_pause.gd",
+      "sha256": "e95da4e6ba57536d9496f0beed27243e8bb0ebdcde73d1138ed2d991d12cfa12",
+      "source_git_blob_sha": "a7da758c8c3a58a9d1997cbc741333d5726fa1ee",
+      "source_git_mode": "100644",
+      "bytes": 791
+    }
+  ]
+}

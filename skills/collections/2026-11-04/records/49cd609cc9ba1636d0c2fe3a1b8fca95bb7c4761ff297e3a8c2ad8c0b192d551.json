@@ -1,0 +1,123 @@
+{
+  "id": "QuZhan51496/paper2anything@72bf82dfe7bc8c170d64ed30086e178ddad50210:paper2html/SKILL.md",
+  "repository": "QuZhan51496/paper2anything",
+  "source_url": "https://github.com/QuZhan51496/paper2anything/blob/72bf82dfe7bc8c170d64ed30086e178ddad50210/paper2html/SKILL.md",
+  "source_path": "paper2html/SKILL.md",
+  "source_commit": "72bf82dfe7bc8c170d64ed30086e178ddad50210",
+  "retrieved_at": "2026-11-04T20:06:38.058733+00:00",
+  "source_git_blob_sha": "f36955a2539b4ba7e665a3168c2adb772ae2ed9b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 473,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:推免:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper2html",
+  "description": "Convert an academic paper PDF into a publish-ready, self-contained single-page **project homepage** (a self-contained index.html) — the kind of paper landing page researchers host on GitHub Pages. Triggers when the user says \"turn a paper into a project page/webpage\", \"paper2html\", \"generate a paper landing page / project page\", \"turn this PDF into an HTML page\", \"paper to webpage\", or \"make a paper homepage\". A you-led, coordinated skill: the mechanical steps (MinerU parsing + deterministic fact extraction at gate 1 + post-authoring QA at gate 2) call scripts, while **you hand-author index.html yourself** (calling no LLM API), choosing from several design languages.",
+  "sha256": "174cdb02113e2425a684e245073d3e558af34116ec9083cf622ae1db98aa12ab",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/QuZhan51496/paper2anything/72bf82dfe7bc/paper2html/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "paper2html/references/design-languages.md",
+      "sha256": "89771665e721d51cd8c413c0c58e269e09da3ed343a2a4ec8aa862f1947b4cb7",
+      "source_git_blob_sha": "c86e4c454dbd431189c9811c14692c78e26af5a6",
+      "source_git_mode": "100644",
+      "bytes": 2438
+    },
+    {
+      "source_path": "paper2html/references/html-authoring.md",
+      "sha256": "15703097cc60bafd27e47a0921838fe1cc8e1c42f68b0c3ca3e2d6ecc9166eb8",
+      "source_git_blob_sha": "a7a98895ceb428a02769e2eb1bfcfd43fb2f594a",
+      "source_git_mode": "100644",
+      "bytes": 4405
+    },
+    {
+      "source_path": "paper2html/references/qa-checklist.md",
+      "sha256": "267eba4d4d76339c5b6a6ee9d2c50640723e07032cc55768e4956656c4a31df4",
+      "source_git_blob_sha": "37befb3a6fa717f6178f83582c6113ce2fc180c8",
+      "source_git_mode": "100644",
+      "bytes": 3134
+    },
+    {
+      "source_path": "paper2html/scripts/_env.py",
+      "sha256": "01ca9e187177fb9bd3c2f1636aec429b7484aae5803c124f4665d7dca4db6896",
+      "source_git_blob_sha": "e0734402382d1f766df2070bdcd459c675c158d2",
+      "source_git_mode": "100644",
+      "bytes": 543
+    },
+    {
+      "source_path": "paper2html/scripts/lib/__init__.py",
+      "sha256": "1ca0651d0e8ce89d2d93b0bd11658b36066fd4314a0c8080315e198dc8d2d9db",
+      "source_git_blob_sha": "83ef156e00085af15b095dd6245b2f3d1c954be0",
+      "source_git_mode": "100644",
+      "bytes": 297
+    },
+    {
+      "source_path": "paper2html/scripts/lib/config.py",
+      "sha256": "9fda39433b22b64763a93c602e33140e6604544f708f06700aac983c23e2be47",
+      "source_git_blob_sha": "70b4898b7872ef917ae905cdb63893dd247823b8",
+      "source_git_mode": "100644",
+      "bytes": 1255
+    },
+    {
+      "source_path": "paper2html/scripts/lib/core.py",
+      "sha256": "b18cd56aba1060ea6a208a9a2ac382b04a2a678958908807d300eafd5b3b79a9",
+      "source_git_blob_sha": "1b37cc878a2f222763aaa1462787da356aac7376",
+      "source_git_mode": "100644",
+      "bytes": 45474
+    },
+    {
+      "source_path": "paper2html/scripts/lib/mineru_client.py",
+      "sha256": "b9652b1ad0ae310fc020ada4afc2763c6798d3eb0c06bc4638360c15028a5a33",
+      "source_git_blob_sha": "6327a3a458b8f458b5164627903096c00335e2c2",
+      "source_git_mode": "100644",
+      "bytes": 8653
+    },
+    {
+      "source_path": "paper2html/scripts/parse_pdf.py",
+      "sha256": "ddaaecc5f52dd9fe19ed43dabbf244f2f4e9ee66c1e48927a01078962d706bc7",
+      "source_git_blob_sha": "1aea1f3f4d82466326db14cb9f9eb5433dd654ad",
+      "source_git_mode": "100644",
+      "bytes": 6369
+    },
+    {
+      "source_path": "paper2html/scripts/render_check.py",
+      "sha256": "9ec9aaac8df61dd711374231be12c31ba4d31e75b50d1f4d9b7623ca1ae2f533",
+      "source_git_blob_sha": "154a888669e2eccd6fa62ee60978d7fc96a1f4a1",
+      "source_git_mode": "100644",
+      "bytes": 7545
+    },
+    {
+      "source_path": "paper2html/scripts/utils.py",
+      "sha256": "5eda05d5bf890f8c5601cbe160c981ddf7b00fb6fff25865359cfc4ee150d1b1",
+      "source_git_blob_sha": "da5c9d62049aee0ed85fa57cec25b8fd4797087c",
+      "source_git_mode": "100644",
+      "bytes": 3722
+    },
+    {
+      "source_path": "paper2html/scripts/validate.py",
+      "sha256": "2b93a0a45e06b01c2e2d99884defda6c2998929438393d75eb8ae0ad17b84330",
+      "source_git_blob_sha": "3c7182752e9d359a75b0930f39effeedcb921fd2",
+      "source_git_mode": "100644",
+      "bytes": 3338
+    }
+  ]
+}

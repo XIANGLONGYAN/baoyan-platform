@@ -1,0 +1,92 @@
+{
+  "id": "didi/mpx@d82f89fc062e1196de508d4f050c27909ea6f484:.agents/skills/skill2gene/SKILL.md",
+  "repository": "didi/mpx",
+  "source_url": "https://github.com/didi/mpx/blob/d82f89fc062e1196de508d4f050c27909ea6f484/.agents/skills/skill2gene/SKILL.md",
+  "source_path": ".agents/skills/skill2gene/SKILL.md",
+  "source_commit": "d82f89fc062e1196de508d4f050c27909ea6f484",
+  "retrieved_at": "2026-11-04T20:16:24.737345+00:00",
+  "source_git_blob_sha": "bc3c5e8304d6f8ca465b9ab15e95860b4fb1c571",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3951,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:论文阅读:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "skill2gene",
+  "description": "将传统文档导向的 Procedural Skill 转换为紧凑的 Strategy Gene 格式。基于论文 \"From Procedural Skills to Strategy Genes\" 的 Gene Evolution Protocol (GEP)，将 ~2500 token 的文档型 Skill 蒸馏为 ~200-300 token 的控制型 Gene 集合。当用户要求将 skill 转为 gene、优化 skill 的 token 效率、将经验知识蒸馏为紧凑控制指令、或提到 gene/GEP/strategy-gene 时调用。",
+  "sha256": "a211e2a539c25d9a4fa8b5b2d69814f8c45e13fdb12d87ae1b83fd3733ab3b13",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/didi/mpx/d82f89fc062e/.agents/skills/skill2gene/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/skill2gene/genes/GENES.md",
+      "sha256": "d33c6d9dd71ddc63541aa09c000895ad50a0ef94f3d6ee298f7e8738f6d873a8",
+      "source_git_blob_sha": "c20054ac76f6be00e7679abd480df616f4c0f054",
+      "source_git_mode": "100644",
+      "bytes": 2311
+    },
+    {
+      "source_path": ".agents/skills/skill2gene/genes/gene_distill.md",
+      "sha256": "902162267d100057b2a8b15e11e2382720f239842eb69f0a1822ca729254bb82",
+      "source_git_blob_sha": "ea71ec62aef68fb3109c768a3e6166e87598615d",
+      "source_git_mode": "100644",
+      "bytes": 1610
+    },
+    {
+      "source_path": ".agents/skills/skill2gene/genes/gene_evolution.md",
+      "sha256": "53a8985285387c0065469ff44befa8a79baf4eccc37725765838a9880c41b4a2",
+      "source_git_blob_sha": "9d05f80457c49d5b8acd3e57b866e69985c38832",
+      "source_git_mode": "100644",
+      "bytes": 1614
+    },
+    {
+      "source_path": ".agents/skills/skill2gene/genes/gene_failure_encoding.md",
+      "sha256": "2b470bd98858204ba76e754495fbc2ae5739b380cbfedb8ac8a456e22bbc6530",
+      "source_git_blob_sha": "bc719d60b031b008cfa3dac2cbbbd40eb42f869c",
+      "source_git_mode": "100644",
+      "bytes": 1413
+    },
+    {
+      "source_path": ".agents/skills/skill2gene/genes/gene_gep_format.md",
+      "sha256": "a9a0c6b5517e40a37308e0e2961b8656b3bc1f7a2783a07b331c06f19327a641",
+      "source_git_blob_sha": "77ed4fcb7c03836a702b8864dd16c5878a34c155",
+      "source_git_mode": "100644",
+      "bytes": 1622
+    },
+    {
+      "source_path": ".agents/skills/skill2gene/genes/gene_signal_density.md",
+      "sha256": "2db605b7453887e96ea42e515f29584cbfa735aadadff5ae10de18557706ae23",
+      "source_git_blob_sha": "ad98e7c6ccdeebfd5ae6bb18ba92e8f16f55830a",
+      "source_git_mode": "100644",
+      "bytes": 1413
+    },
+    {
+      "source_path": ".agents/skills/skill2gene/genes/gene_validation.md",
+      "sha256": "a3a6ba0550c67a929baae3806f5a1b5eac5cf62cdcc076db42191954c504d2ca",
+      "source_git_blob_sha": "ff2c0fb6229a2f6d86effcbc8373c141d9caea4e",
+      "source_git_mode": "100644",
+      "bytes": 1413
+    },
+    {
+      "source_path": ".agents/skills/skill2gene/references/gep-protocol.md",
+      "sha256": "6a4174cc6a0ed628bddbb684573fd986b2c0d042c978dd611f6bee9d9226b1c3",
+      "source_git_blob_sha": "81afcf3401242884c15028a9e7393d0921cf7c57",
+      "source_git_mode": "100644",
+      "bytes": 5620
+    }
+  ]
+}

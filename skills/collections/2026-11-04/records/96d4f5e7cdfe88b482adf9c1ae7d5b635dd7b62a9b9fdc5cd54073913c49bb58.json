@@ -1,0 +1,136 @@
+{
+  "id": "akillness/jeo-skills@3f9fea12e63928cc960a068cea741b14d0538c62:.agent-skills/plannotator/SKILL.md",
+  "repository": "akillness/jeo-skills",
+  "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/plannotator/SKILL.md",
+  "source_path": ".agent-skills/plannotator/SKILL.md",
+  "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
+  "retrieved_at": "2026-11-04T22:02:18.835710+00:00",
+  "source_git_blob_sha": "fbe0bb5b58d98cba20ebc264c95b2c2eaba27d11",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 52,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "plannotator",
+  "description": "Routing-first visual approval gate for AI agent plans, markdown specs, and diffs. Use when a human needs to review a concrete plan before execution, inspect a targeted diff in a browser, mark up a spec/PRD/architecture note, or set up the review loop on Claude Code, Gemini CLI, Codex CLI, or OpenCode. Route planning/spec creation to `task-planning` or `ralph`, broad PR-policy review to `code-review`, rendered-UI critique to `agentation`, and fresh-session browser verification to `browser-harness`.",
+  "sha256": "1f8e0a4dd61a5a63c0be4b6999767f62b66eb2b157961f02bb320ab8fbf364f8",
+  "candidate_categories": [
+    "documents",
+    "information",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/plannotator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/plannotator/SKILL.toon",
+      "sha256": "878d6f4f3726d4bfe702363d4e94a922c68cd35e10e529e308700f38e5d898d3",
+      "source_git_blob_sha": "4f4c16dca886803317d3242ae933689ec5aa8f6f",
+      "source_git_mode": "100644",
+      "bytes": 3098
+    },
+    {
+      "source_path": ".agent-skills/plannotator/evals/evals.json",
+      "sha256": "dcd9d9a62e720be0383680f36de7d0fd1d7b2fcdc7430a8a284028eb8884777f",
+      "source_git_blob_sha": "ebbc676266232c2df8ffb0ecf94325dc142ba59a",
+      "source_git_mode": "100644",
+      "bytes": 3093
+    },
+    {
+      "source_path": ".agent-skills/plannotator/references/intake-packets-and-route-outs.md",
+      "sha256": "4913fb4f74c238bb97c0d833bd8fee3201a10440c62a2d01d50be51828ac92d4",
+      "source_git_blob_sha": "344f4c21f8fed63daf73480f267b61e497837079",
+      "source_git_mode": "100644",
+      "bytes": 3729
+    },
+    {
+      "source_path": ".agent-skills/plannotator/references/notes-and-troubleshooting.md",
+      "sha256": "b389afbb76c7944caa733cc61a8a5868409667787a46d6826c2b7867636bf2f9",
+      "source_git_blob_sha": "cee0f29d9110d190064be4f339e88ff7f26deb48",
+      "source_git_mode": "100644",
+      "bytes": 2787
+    },
+    {
+      "source_path": ".agent-skills/plannotator/references/platform-setup.md",
+      "sha256": "03cde1cca33f21c077287f59ea7d6080ef5270e7c46cde772e0837c659014033",
+      "source_git_blob_sha": "beca4d28894e7a6a783c27ff8c07b5ee72de29c0",
+      "source_git_mode": "100644",
+      "bytes": 4215
+    },
+    {
+      "source_path": ".agent-skills/plannotator/references/review-modes-and-boundaries.md",
+      "sha256": "44fe805a94591ac8f4928fa47c7daf499e8d0c1c1051869c4e4810fcfb0b2af3",
+      "source_git_blob_sha": "dcb32509566e468094d8f5515876f503317a8061",
+      "source_git_mode": "100644",
+      "bytes": 3396
+    },
+    {
+      "source_path": ".agent-skills/plannotator/scripts/check-status.sh",
+      "sha256": "22d3dab55ff939b35d943852c03222fb7cb9ef4f227e8dff73e37a644b0604d1",
+      "source_git_blob_sha": "b52237c9269996bae41f02f15a608ff2fe3df53f",
+      "source_git_mode": "100755",
+      "bytes": 10611
+    },
+    {
+      "source_path": ".agent-skills/plannotator/scripts/configure-remote.sh",
+      "sha256": "93ed189de67c14d1f8109e63ae6a699c5ab4135ab369d7f3f47c380eaac8c277",
+      "source_git_blob_sha": "501ecb9605caabf3eabf2f029db46e2fc54451a6",
+      "source_git_mode": "100755",
+      "bytes": 5763
+    },
+    {
+      "source_path": ".agent-skills/plannotator/scripts/install.sh",
+      "sha256": "2914691a0e74f4d51bb887544f59bbe763d3fef64da09f5cf848d9aad2e22d70",
+      "source_git_blob_sha": "c7e51c27bb7ccdfb645486b58ab1e4b42b950380",
+      "source_git_mode": "100755",
+      "bytes": 8003
+    },
+    {
+      "source_path": ".agent-skills/plannotator/scripts/review.sh",
+      "sha256": "3fc2ccccef9ff60076ffdaf708a723e92a27155cf15d4326d4dbeb5fd7b6dc47",
+      "source_git_blob_sha": "864f9e6b88048a12b5f761b8bf92ba0dfafa0499",
+      "source_git_mode": "100755",
+      "bytes": 2730
+    },
+    {
+      "source_path": ".agent-skills/plannotator/scripts/setup-codex-hook.sh",
+      "sha256": "f2dcd19513bd93f72d251ed8b513b66cf5d1f7cf1a42e2a22c90bb60fece0c06",
+      "source_git_blob_sha": "3531cafd8784cc8756c474e23ba834a1e62875d9",
+      "source_git_mode": "100755",
+      "bytes": 8441
+    },
+    {
+      "source_path": ".agent-skills/plannotator/scripts/setup-gemini-hook.sh",
+      "sha256": "58a157064dfa5437f7ce177c59aeb16951de039bebce092da8c15975793dcefa",
+      "source_git_blob_sha": "077b85bb7d3132c985118005cad565fe0bb4a3d2",
+      "source_git_mode": "100755",
+      "bytes": 11532
+    },
+    {
+      "source_path": ".agent-skills/plannotator/scripts/setup-hook.sh",
+      "sha256": "1484a03024f0d005ce040849a8186345bbf000d2e9565b070327e4a53e3cf17c",
+      "source_git_blob_sha": "abb9d5316074376291674c518abd55dc10761ec7",
+      "source_git_mode": "100755",
+      "bytes": 8032
+    },
+    {
+      "source_path": ".agent-skills/plannotator/scripts/setup-opencode-plugin.sh",
+      "sha256": "4809928d7713c49d3038d6a442b40fa12414d00e4dd77a25007b5c6c494a6e5d",
+      "source_git_blob_sha": "01ffce7b0d2f712e98ee7c00f8daf6c456862b7f",
+      "source_git_mode": "100755",
+      "bytes": 10333
+    }
+  ]
+}

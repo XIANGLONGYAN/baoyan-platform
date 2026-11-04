@@ -1,0 +1,158 @@
+{
+  "id": "XiaomiMiMo/MiMo-Code@10b03cf04fe43aae89638e90570779c1e1216c5a:packages/cli/src/skill/builtin/.bundle/pdf-official/SKILL.md",
+  "repository": "XiaomiMiMo/MiMo-Code",
+  "source_url": "https://github.com/XiaomiMiMo/MiMo-Code/blob/10b03cf04fe43aae89638e90570779c1e1216c5a/packages/cli/src/skill/builtin/.bundle/pdf-official/SKILL.md",
+  "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/SKILL.md",
+  "source_commit": "10b03cf04fe43aae89638e90570779c1e1216c5a",
+  "retrieved_at": "2026-11-04T20:00:38.011152+00:00",
+  "source_git_blob_sha": "2c036bf53b50f8725cbe3b953779053f516e6508",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13748,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:academic cv:page2",
+    "skillsmp:pagination-followup:english speaking:page2",
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-official",
+  "description": "Use this skill whenever a PDF file is being produced, opened, transformed, filled, or read. That includes: extracting text or tables from an existing PDF; combining, carving, rotating, cropping, or watermarking pages; composing a fresh PDF (report, invoice, certificate); filling AcroForm fields or overlaying text onto a non-fillable scanned form; encrypting or unlocking a PDF; running OCR over a scanned document; rendering pages to PNG/JPEG for visual analysis. Trigger on mentions of 'PDF', a filename ending in .pdf, requests like 'turn this into a PDF report', or references to AcroForm / form fields.",
+  "sha256": "77288f070c6dd76f4a1632158d4b72208fc8312aee5a9583f446de7d94b901a5",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/LICENSE",
+  "declared_skill_license": "Apache-2.0 — see LICENSE for terms and third-party attributions",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/XiaomiMiMo/MiMo-Code/10b03cf04fe4/packages/cli/src/skill/builtin/.bundle/pdf-official/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/LICENSE",
+      "sha256": "c5fd8e9a928add8dc18051d18c719a330a532a26009b6192d9be692d16b60995",
+      "source_git_blob_sha": "96d134c849c282379b7fd8efff0c32f791bd5e9e",
+      "source_git_mode": "100644",
+      "bytes": 2392
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/README.md",
+      "sha256": "470789c8ff724834b07266a48e698cf29c1b876ab89fda7348383604e7a40467",
+      "source_git_blob_sha": "a67b25798e4bf207fce8e28fae182b313a425fca",
+      "source_git_mode": "100644",
+      "bytes": 4543
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/compose.md",
+      "sha256": "61df3c0763e37f8fdb14d93b4b66603647d578e474b587e8ca3ad63c1886ee48",
+      "source_git_blob_sha": "b890f45df9bd756c1821ca823a5edd99826d44e7",
+      "source_git_mode": "100644",
+      "bytes": 11980
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/extract.md",
+      "sha256": "4dc916f790b25bdba8b7dbff67df07c7c73579f6debdfd72824c0bd358e8d396",
+      "source_git_blob_sha": "1f4ad98ae0277dca44eb2c54cc9937160a552a05",
+      "source_git_mode": "100644",
+      "bytes": 6329
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/interactive.md",
+      "sha256": "e80d91ca5b1ffb7fb067464d63ac0b31e8b5bc7caab750987279d7e34fa15dcb",
+      "source_git_blob_sha": "b63438f06f93b69f030f0e6d3d0d314a066f6d8c",
+      "source_git_mode": "100644",
+      "bytes": 10015
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/scripts/apply_values.py",
+      "sha256": "cd60965114223ad9b734430636285833595517786b395bc6b8d3dca84c7057fd",
+      "source_git_blob_sha": "8dca865b323bdc22d87ede348651acb6ac3c21ea",
+      "source_git_mode": "100755",
+      "bytes": 6886
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/scripts/carve.py",
+      "sha256": "afe4b221d16b7f773dc278382a4b2aad896564bcc81849bc394a3af0028e68f9",
+      "source_git_blob_sha": "1e443347610c833336493e7e260d7462b4d6e79b",
+      "source_git_mode": "100755",
+      "bytes": 3972
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/scripts/combine.py",
+      "sha256": "f98c4b324df962acd68a1e0d2b74a43d1bcb4604e0838c9052c50e8304e53dae",
+      "source_git_blob_sha": "054c9c70b0960463091079d277142d02b3b87163",
+      "source_git_mode": "100755",
+      "bytes": 2428
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/scripts/overlay_text.py",
+      "sha256": "1331e941d3d4f7c4fc48d0d6341886037c4e546b513db86a7b9ee216337e80b5",
+      "source_git_blob_sha": "f09009bbe71b2d3718e8a4651d4f37f842aaed7b",
+      "source_git_mode": "100755",
+      "bytes": 11476
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/scripts/probe_fields.py",
+      "sha256": "7ad169de11bcb1d73e25e8b79e68d1f6dd6b6d3db6a57b5f1f8802bc0a587ef3",
+      "source_git_blob_sha": "83e122cbf1a9450c20e55bd96ea87d38f979bb0a",
+      "source_git_mode": "100755",
+      "bytes": 12235
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/scripts/recognize.py",
+      "sha256": "e5fadde0600b639d88055f9a1f09ee33e7c8eb681b0ad65fc6ffe0e2eaf03f6c",
+      "source_git_blob_sha": "4c8b7fb1095ce7b1b3e00a542b033589e30e5005",
+      "source_git_mode": "100755",
+      "bytes": 3995
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/scripts/render_pages.py",
+      "sha256": "9a521da9b174d78866978a1290ddc99c3ad9add52d4095b3938579d0cb801a6e",
+      "source_git_blob_sha": "7ca989a5e6ff57e7737bcffb4406a451cb07794b",
+      "source_git_mode": "100755",
+      "bytes": 3705
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/scripts/reorient.py",
+      "sha256": "2d0a25d7995cfc854a8ae791e64a37a1adf69e28cfd694636cad163984313e61",
+      "source_git_blob_sha": "68ff93f49ba7fa14f6d25cd4206936480a5599b6",
+      "source_git_mode": "100755",
+      "bytes": 2598
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/scripts/sanity_check.py",
+      "sha256": "83be8c5558ee2af307cba4a6b0431ef945044dc516218d43f1b0b96393be366a",
+      "source_git_blob_sha": "5c6fc622c8b72d677abc1c3801a57901fcfe8d8b",
+      "source_git_mode": "100755",
+      "bytes": 3829
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/scripts/survey.py",
+      "sha256": "50339eb3c84faaa46617f6e04244a9ffbbd9671f9e0e7518f38fde47cac502ce",
+      "source_git_blob_sha": "c09174e5077a3c18e440f771fdc101c4622c8989",
+      "source_git_mode": "100755",
+      "bytes": 2884
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/scripts/text_dump.py",
+      "sha256": "1c52d060302cb107f2f875a84ecd65c5a573c5e88f1a6b2a99348000b87922b3",
+      "source_git_blob_sha": "70504b669e16e1c2467d840dd23eb1e20827b8bc",
+      "source_git_mode": "100755",
+      "bytes": 5788
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/pdf-official/transform.md",
+      "sha256": "0833c920a18ffbc2f0c87fd467282ba2827c4ce5c427bd2c1af93a4f5a9206c0",
+      "source_git_blob_sha": "448c08f22ecb2e01e837f8621d92cc274db8d5a0",
+      "source_git_mode": "100644",
+      "bytes": 7010
+    }
+  ]
+}

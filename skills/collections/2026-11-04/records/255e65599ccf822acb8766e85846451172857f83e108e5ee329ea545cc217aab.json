@@ -1,0 +1,109 @@
+{
+  "id": "khoih-prog/skills@8ed31b437d83431543da83b5bb6643f31f347a55:skills/16miku/brightdata-research/SKILL.md",
+  "repository": "khoih-prog/skills",
+  "source_url": "https://github.com/khoih-prog/skills/blob/8ed31b437d83431543da83b5bb6643f31f347a55/skills/16miku/brightdata-research/SKILL.md",
+  "source_path": "skills/16miku/brightdata-research/SKILL.md",
+  "source_commit": "8ed31b437d83431543da83b5bb6643f31f347a55",
+  "retrieved_at": "2026-11-04T20:17:57.405996+00:00",
+  "source_git_blob_sha": "49e86a2937fe10e70e31fadb32912757a09b5838",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "brightdata-research",
+  "description": "Use when the user asks to batch-search candidates, verify public web evidence, dedupe results, and organize them into Feishu/Lark docs. Use especially for requests like \"继续搜更多并追加到飞书\", \"帮我批量找一批候选并整理到飞书\", \"搜索+抓取+汇总+落文档/落表\", \"帮我调研一批XX平台\", \"扩展候选池\", even if the user does not explicitly name this skill. Also use when the user says \"检查飞书文档里有没有重复\" or \"去重\" in the context of a research document — this skill covers dedup-and-cleanup as a sub-workflow. Do NOT use for: single-page summaries, one-off Q&A, pure code tasks, or tasks that don't involve batch research + structured output.",
+  "sha256": "f963eb7c01cf0a99f0cb6ea5294166c191c357e3fedf9fce5ddd7b421557b672",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/khoih-prog/skills/8ed31b437d83/skills/16miku/brightdata-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/16miku/brightdata-research/README.md",
+      "sha256": "3f64a39402c4c7afef46a35b57e8a39e10617d6fdd8fbf86868aa2084e15ad83",
+      "source_git_blob_sha": "866cc6618f49654fe5ab63f5a258283a766dd0d7",
+      "source_git_mode": "100644",
+      "bytes": 4829
+    },
+    {
+      "source_path": "skills/16miku/brightdata-research/_meta.json",
+      "sha256": "7235fe2cd16369b6b24a9d84076045edde14d273bf884a26f5aacb4632d457f4",
+      "source_git_blob_sha": "3e4f98e1eb5b43f28f765266ee5a9188bf64eba6",
+      "source_git_mode": "100644",
+      "bytes": 290
+    },
+    {
+      "source_path": "skills/16miku/brightdata-research/evals/evals.json",
+      "sha256": "f44d160afb1ee35d829b830b0ee88c845453587a1aa12ceb2570fc595438a3fd",
+      "source_git_blob_sha": "474ad8c37058b19801b2ba73a7855a9138cb8630",
+      "source_git_mode": "100644",
+      "bytes": 9360
+    },
+    {
+      "source_path": "skills/16miku/brightdata-research/references/brightdata-mcp-setup.md",
+      "sha256": "31123ab719bd25166ed052735bd88f3ad672505dfe0e04469cfb9ca9c4d81c72",
+      "source_git_blob_sha": "7d380fe6dcde72d150f8cb46b6b0e9b143083dcd",
+      "source_git_mode": "100644",
+      "bytes": 4912
+    },
+    {
+      "source_path": "skills/16miku/brightdata-research/references/environment-checklist.md",
+      "sha256": "bdca7cabfc43f6b905f4b36cb269a84a6e8609ade1c146154fa51d09664551c2",
+      "source_git_blob_sha": "725f25bdc7299960129e281f55c4f8ea99ad9e24",
+      "source_git_mode": "100644",
+      "bytes": 3887
+    },
+    {
+      "source_path": "skills/16miku/brightdata-research/references/feishu-setup.md",
+      "sha256": "050f2f241f59efd4bc32bf5c0af959f2b99f9fee7398ba4206ca72d09994eea2",
+      "source_git_blob_sha": "85923d6c3d0ce0b91bbf340b0d930ea4082399fa",
+      "source_git_mode": "100644",
+      "bytes": 2912
+    },
+    {
+      "source_path": "skills/16miku/brightdata-research/references/known-failures-and-fallbacks.md",
+      "sha256": "4ffa781a438c188e77a26309992e79e0cf23814bb68978fcdc75a0df452e74ff",
+      "source_git_blob_sha": "a8cd855e575894d008c309153b7a05830e3529d1",
+      "source_git_mode": "100644",
+      "bytes": 4750
+    },
+    {
+      "source_path": "skills/16miku/brightdata-research/references/lark-cli-install-and-auth.md",
+      "sha256": "ca4387db3efa3d654ee0026dd68f6e6f2f35206e938c94ef6e6ee31201383e22",
+      "source_git_blob_sha": "fc92bfbc77ab99d404f1a0f42b7c40845c183a34",
+      "source_git_mode": "100644",
+      "bytes": 2738
+    },
+    {
+      "source_path": "skills/16miku/brightdata-research/references/smoke-tests.md",
+      "sha256": "e0573a331815af1930ae834041d675f7c3e1feb1e06909254f9de6ce1838cf62",
+      "source_git_blob_sha": "af39bbe268246882a0d9df2930e1381395319787",
+      "source_git_mode": "100644",
+      "bytes": 3345
+    },
+    {
+      "source_path": "skills/16miku/brightdata-research/references/subagent-git-prerequisites.md",
+      "sha256": "88044bdca4e63a908acc66ad19d2b4e79e54870c487ec1a5c336c47e43c04c77",
+      "source_git_blob_sha": "7574c1cc6a513f004b190b837ef76627af350b61",
+      "source_git_mode": "100644",
+      "bytes": 2053
+    }
+  ]
+}

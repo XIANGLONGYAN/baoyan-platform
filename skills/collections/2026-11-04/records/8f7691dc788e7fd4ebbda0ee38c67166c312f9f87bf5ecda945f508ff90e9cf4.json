@@ -1,0 +1,143 @@
+{
+  "id": "skillhub.cn/indiv-kyle/auto-office@1.0.0@sha256:7b9a5d017938f524bf4392dacf3317342ea40ca933a5dabaea50e4ec04e32531:SKILL.md",
+  "repository": "skillhub.cn/indiv-kyle/auto-office",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:7b9a5d017938f524bf4392dacf3317342ea40ca933a5dabaea50e4ec04e32531",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/auto-office?namespace=indiv-kyle",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=auto-office&namespace=indiv-kyle&version=1.0.0",
+  "publisher": "indiv-kyle",
+  "retrieved_at": "2026-11-04T22:02:22.173798+00:00",
+  "name": "auto-office-kit",
+  "description": "本地办公文档自动化，把 Word / Excel / PPT 的日常机械操作变成一条条机制化命令，并自带窗口化操作面板。覆盖文字（Markdown 转 Word、多文档合并、按标题拆分、批量查找替换、加水印、导出 PDF）、表格（CSV↔Excel 批量互转、多表堆叠、按列拆分、SQL 查询、数据清洗、列统计、生成图表、套表头样式）、演示（Markdown 大纲生成 PPT、多份 PPT 合并、拆页、批量替换、导出备注）三大模块共 25 条命令。全程离线，用 python-docx / openpyxl / python-pptx 直接读写文件，不依赖 Office 或 WPS，不上传任何文件。触发词：办公自动化、批量处理文档、Word 批量、Excel 批量、PPT 批量、docx、xlsx、pptx、文档合并、表格合并、拆分文档、拆分表格、批量替换、查找替换、加水印、转 PDF、导出 PDF、Markdown 转 Word、Markdown 转 PPT、大纲转 PPT、CSV 转 Excel、Excel 转 CSV、表格转 PDF、SQL 查表格、表格统计、表格去重、数据清洗、生成图表、演讲者备注、office automation、batch docx、merge documents、split spreadsheet、find and replace、word to pdf。",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/auto-office/file?path=LICENSE.txt&version=1.0.0&namespace=indiv-kyle",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/indiv-kyle/auto-office/1.0.0-7b9a5d017938/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/indiv-kyle/auto-office/1.0.0-7b9a5d017938/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/indiv-kyle/auto-office/1.0.0-7b9a5d017938/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "7b9a5d017938f524bf4392dacf3317342ea40ca933a5dabaea50e4ec04e32531",
+  "sha256": "b70af6816cfc3cc4d04e0f030bb345de99ea15323d8248f9fcf02ba631700fe9",
+  "provider_sha256": "b70af6816cfc3cc4d04e0f030bb345de99ea15323d8248f9fcf02ba631700fe9",
+  "resource_files": [
+    {
+      "source_path": "icon.svg",
+      "sha256": "5d97005ea3d245d59372c60e3bd41874ed7bccd34e1a6efa8e30e883790a05b4",
+      "bytes": 1331,
+      "provider_sha256": "5d97005ea3d245d59372c60e3bd41874ed7bccd34e1a6efa8e30e883790a05b4"
+    },
+    {
+      "source_path": "run.sh",
+      "sha256": "ab1882ad16ac5550b7488ae9af3e0fba3ea54a0f50a78af5947d055b70fde397",
+      "bytes": 1734,
+      "provider_sha256": "ab1882ad16ac5550b7488ae9af3e0fba3ea54a0f50a78af5947d055b70fde397"
+    },
+    {
+      "source_path": "README.md",
+      "sha256": "c0e5ac0542c5eec96490f71825953b052f8bc0246abeaedceefdf5bb17c6bb0f",
+      "bytes": 7275,
+      "provider_sha256": "c0e5ac0542c5eec96490f71825953b052f8bc0246abeaedceefdf5bb17c6bb0f"
+    },
+    {
+      "source_path": "scripts/slide.py",
+      "sha256": "a2c06dcba58e43eb9a23206998aa94680cd65c58b164fd3846a0ee11bca75f19",
+      "bytes": 35553,
+      "provider_sha256": "a2c06dcba58e43eb9a23206998aa94680cd65c58b164fd3846a0ee11bca75f19"
+    },
+    {
+      "source_path": "scripts/ofc.py",
+      "sha256": "0d302849b6275df232463224bc260b849da4a524d137e862770289c1463db2a2",
+      "bytes": 28223,
+      "provider_sha256": "0d302849b6275df232463224bc260b849da4a524d137e862770289c1463db2a2"
+    },
+    {
+      "source_path": "scripts/convert.py",
+      "sha256": "6e25c072db138b47991484acd47aee8a08964ec1ea814954599a01d8e4ce5aa7",
+      "bytes": 15126,
+      "provider_sha256": "6e25c072db138b47991484acd47aee8a08964ec1ea814954599a01d8e4ce5aa7"
+    },
+    {
+      "source_path": "scripts/sheet.py",
+      "sha256": "0795a89b9fb8cecc7d31642828bd5fa05be9b41de059b8f12f2184fa54c63c6d",
+      "bytes": 34930,
+      "provider_sha256": "0795a89b9fb8cecc7d31642828bd5fa05be9b41de059b8f12f2184fa54c63c6d"
+    },
+    {
+      "source_path": "scripts/common.py",
+      "sha256": "1838b126a85ebb4dbdd5dccc1ee836197ad7bcfde30326ea2a9824e9800fa0bb",
+      "bytes": 7823,
+      "provider_sha256": "1838b126a85ebb4dbdd5dccc1ee836197ad7bcfde30326ea2a9824e9800fa0bb"
+    },
+    {
+      "source_path": "scripts/mdlite.py",
+      "sha256": "fff9c421f6e1498307af6466b8ee6302923b2f0c6221cebe2a4853a47b6903e8",
+      "bytes": 7150,
+      "provider_sha256": "fff9c421f6e1498307af6466b8ee6302923b2f0c6221cebe2a4853a47b6903e8"
+    },
+    {
+      "source_path": "scripts/doc.py",
+      "sha256": "65633337a874bb29d158d3ac81dd195c4887ebcc1b29d73a56021dfd36f37abc",
+      "bytes": 41875,
+      "provider_sha256": "65633337a874bb29d158d3ac81dd195c4887ebcc1b29d73a56021dfd36f37abc"
+    },
+    {
+      "source_path": "scripts/panel.py",
+      "sha256": "faf446f55d005e6955078f5c6112156d26cbd4a57350f3f550014d1bddc858a3",
+      "bytes": 14804,
+      "provider_sha256": "faf446f55d005e6955078f5c6112156d26cbd4a57350f3f550014d1bddc858a3"
+    },
+    {
+      "source_path": "scripts/doctor.py",
+      "sha256": "3c30dad085e3b2526aff27f3e7ca95898992e68115ae821d46bed58045e80145",
+      "bytes": 6259,
+      "provider_sha256": "3c30dad085e3b2526aff27f3e7ca95898992e68115ae821d46bed58045e80145"
+    },
+    {
+      "source_path": "templates/panel.js",
+      "sha256": "6201c8a5ddba9d37a5e8486b2e24670524272136ec6015ff76b071eb07d06441",
+      "bytes": 17023,
+      "provider_sha256": "6201c8a5ddba9d37a5e8486b2e24670524272136ec6015ff76b071eb07d06441"
+    },
+    {
+      "source_path": "templates/panel.html",
+      "sha256": "d71b2702ca3e3379fc1e641f31201b43d0799bd3f3d1fd0c62d37ba7f8ff6183",
+      "bytes": 2665,
+      "provider_sha256": "d71b2702ca3e3379fc1e641f31201b43d0799bd3f3d1fd0c62d37ba7f8ff6183"
+    },
+    {
+      "source_path": "templates/panel.css",
+      "sha256": "19e864400bdeee4ebe0419629575be77a9ae8a8edde965ba478371379ffb0d46",
+      "bytes": 9949,
+      "provider_sha256": "19e864400bdeee4ebe0419629575be77a9ae8a8edde965ba478371379ffb0d46"
+    },
+    {
+      "source_path": "LICENSE.txt",
+      "sha256": "9334e098085e3ae1847ab7086d924ba21837436d52af753d9b54ef8931bd83ab",
+      "bytes": 1066,
+      "provider_sha256": "9334e098085e3ae1847ab7086d924ba21837436d52af753d9b54ef8931bd83ab"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "6050b06a5b9a378c8a8b4cdc584e15ccce27e247908fdb014f74c57bde0034ca",
+      "bytes": 104,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:PPT"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

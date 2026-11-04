@@ -1,0 +1,84 @@
+{
+  "id": "monoes/monomind@f7cd4595d0f8959822163e14f9787117765c931a:packages/@monomind/cli/org-skills/inventory-planner/SKILL.md",
+  "repository": "monoes/monomind",
+  "source_url": "https://github.com/monoes/monomind/blob/f7cd4595d0f8959822163e14f9787117765c931a/packages/@monomind/cli/org-skills/inventory-planner/SKILL.md",
+  "source_path": "packages/@monomind/cli/org-skills/inventory-planner/SKILL.md",
+  "source_commit": "f7cd4595d0f8959822163e14f9787117765c931a",
+  "retrieved_at": "2026-11-04T20:01:45.126965+00:00",
+  "source_git_blob_sha": "5986e34e2f37f3bc403f2c03991756fb39a60098",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 24,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page4"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "packages/@monomind/cli/shared/voice-profile.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "inventory-planner",
+  "description": "Works out what to reorder and when, from what is actually selling: pulls sales history and stock on hand from Shopify, Square, NetSuite, or an uploaded CSV, computes 7-day and 28-day sales velocity per item, projects a conservative stockout date for each, sizes a 60-day reorder quantity, and drafts the purchase orders and vendor emails to cover it. Flags the money sitting still too — overstock, dead stock, and zero-velocity items, reported as slow movers to clear rather than things to buy more of. Seasonality is applied where the history supports it and named where it does not. Nothing is ordered and no vendor is emailed without approval. Reach for this whenever stock comes up — \\\"what do I need to reorder,\\\" \\\"am I going to run out,\\\" \\\"what should I order this month,\\\" \\\"we keep running out of filters,\\\" \\\"how much cash is sitting in the warehouse,\\\" \\\"what is not moving,\\\" or \\\"draft a PO for my supplier.\\",
+  "sha256": "4017a0a6c79042aefd6c9327ded9599ec8b0df8658cfb9d99148bb2226afcfe4",
+  "candidate_categories": [
+    "outreach",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "packages/@monomind/cli/org-skills/inventory-planner/LICENSE.txt",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/monoes/monomind/f7cd4595d0f8/packages/@monomind/cli/org-skills/inventory-planner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/@monomind/cli/org-skills/inventory-planner/LICENSE.txt",
+      "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+      "source_git_blob_sha": "f53c679acba79cbb292961fd9fb9e87ca20eab22",
+      "source_git_mode": "100644",
+      "bytes": 11607
+    },
+    {
+      "source_path": "packages/@monomind/cli/org-skills/inventory-planner/reference/data_sources.md",
+      "sha256": "fe7401b8b0dacb2033ab3b6efedb7d816a95007de1597145978dd24b94d64c1d",
+      "source_git_blob_sha": "d39cd10358089e2ea927e40a5734663e5be36426",
+      "source_git_mode": "100644",
+      "bytes": 4388
+    },
+    {
+      "source_path": "packages/@monomind/cli/org-skills/inventory-planner/reference/gotchas.md",
+      "sha256": "c9f3e2d58e1421aa94828d3bf29f0a3127ece5eeb369bd930914e3f6112a2fba",
+      "source_git_blob_sha": "abedbc390e4d79e09dc5e27ab03662345a495ae1",
+      "source_git_mode": "100644",
+      "bytes": 4550
+    },
+    {
+      "source_path": "packages/@monomind/cli/org-skills/inventory-planner/reference/po_drafting.md",
+      "sha256": "0a78e41c2f5cc8f5d8422dedfe46ab537f6ce8968d19263ef9e46b82af00248e",
+      "source_git_blob_sha": "29c05f36b8771972808670e640dcd470ea599738",
+      "source_git_mode": "100644",
+      "bytes": 3939
+    },
+    {
+      "source_path": "packages/@monomind/cli/org-skills/inventory-planner/reference/seasonality.md",
+      "sha256": "c33416efc24f0e9c0a3f7109c3429efe253770548f680509dc7f21634aaeb841",
+      "source_git_blob_sha": "b22895d76f7741fb825777f3144c11b482695065",
+      "source_git_mode": "100644",
+      "bytes": 5414
+    },
+    {
+      "source_path": "packages/@monomind/cli/org-skills/inventory-planner/reference/velocity_and_reorder.md",
+      "sha256": "a992eb66e9987b6903e02d1dcd173164948450ebbafaf85d67a84331c206e57c",
+      "source_git_blob_sha": "cc1fb60ad9eb08eb5fd21b1b06528928a2882a2c",
+      "source_git_mode": "100644",
+      "bytes": 8606
+    }
+  ]
+}

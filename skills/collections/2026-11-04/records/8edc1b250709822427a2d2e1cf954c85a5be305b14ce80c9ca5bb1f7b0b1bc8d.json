@@ -1,0 +1,668 @@
+{
+  "id": "Yuan1z0825/nature-skills@d774add241c65e89ed17a4da573b472b0972fd42:skills/nature-image2ppt/SKILL.md",
+  "repository": "Yuan1z0825/nature-skills",
+  "source_url": "https://github.com/Yuan1z0825/nature-skills/blob/d774add241c65e89ed17a4da573b472b0972fd42/skills/nature-image2ppt/SKILL.md",
+  "source_path": "skills/nature-image2ppt/SKILL.md",
+  "source_commit": "d774add241c65e89ed17a4da573b472b0972fd42",
+  "retrieved_at": "2026-11-04T20:40:22.317333+00:00",
+  "source_git_blob_sha": "ee5ad52bb31e853b260eb7d46deed8dfa723d378",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 52177,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:pdf:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "nature-image2ppt",
+  "description": "Reconstruct slide images, screenshots, scanned PDFs, or image-only PPTX files as object-level editable PowerPoint. Use for 图片转可编辑PPT、截图还原PPT and diagram reconstruction; not authoring a new deck from research notes.",
+  "sha256": "0b49331f7b97e0751248c84506cada638f29ff44bb3023686f89a9f858748e9e",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/nature-image2ppt/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Yuan1z0825/nature-skills/d774add241c6/skills/nature-image2ppt/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/nature-image2ppt/.gitignore",
+      "sha256": "29e26be3a6f99d973134bd90e60013912c46e9b0fcacf8406f76badbe6a3d6ea",
+      "source_git_blob_sha": "075d870d057a102abf01a652cfd26cd86f2b75ca",
+      "source_git_mode": "100644",
+      "bytes": 573
+    },
+    {
+      "source_path": "skills/nature-image2ppt/LICENSE",
+      "sha256": "9dcc2f222bd3717345d4a03f9c4a969779fd6f6812d527714b92a9e4810407d0",
+      "source_git_blob_sha": "1a5077014a6197aaa7ae2cd41df7225c03f64b92",
+      "source_git_mode": "100644",
+      "bytes": 1107
+    },
+    {
+      "source_path": "skills/nature-image2ppt/README.md",
+      "sha256": "b3b604403e2f636089aa06ed02e75e4bba57832852524b89dc3087da00857114",
+      "source_git_blob_sha": "9b63c918dfe9087cd5931ff90e13962ccceb6fa5",
+      "source_git_mode": "100644",
+      "bytes": 4049
+    },
+    {
+      "source_path": "skills/nature-image2ppt/README_EN.md",
+      "sha256": "b801a6c70a8e9a6d0cc263974062df9c6ff983131c250a62801c8dd28fb69002",
+      "source_git_blob_sha": "4265c08a5094b5c6391990165993e3c852bd5b24",
+      "source_git_mode": "100644",
+      "bytes": 4447
+    },
+    {
+      "source_path": "skills/nature-image2ppt/agents/openai.yaml",
+      "sha256": "f2a63fb7544c51779ce8a82631be4c1058ada1d401ce704280d265634ba04b5f",
+      "source_git_blob_sha": "99d4a496fa83959640c2ac8f5289d76ef3e02f4b",
+      "source_git_mode": "100644",
+      "bytes": 272
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/__init__.py",
+      "sha256": "2c6550c83b1689f7400a8eeacedc1bf115961ddb3513bb90f99a83f12023cb0e",
+      "source_git_blob_sha": "6849410aae0a8010e76d5f0a44ced13d750b0989",
+      "source_git_mode": "100644",
+      "bytes": 22
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/cli.py",
+      "sha256": "7fc9961f428ef2dd9145b47ae4d63a0316e533287d66de9a0bf2dc58ef401ae2",
+      "source_git_blob_sha": "5f7e6eff200972886bd96442e68f1bf9c6cacfb9",
+      "source_git_mode": "100644",
+      "bytes": 698
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/__init__.py",
+      "sha256": "966aba415b04eeeedc588cd5ec325f644e59865ddb738f3daddec3179dcb3ad3",
+      "source_git_blob_sha": "31b33fe619e17b5babe4a7a5e967243a530c9643",
+      "source_git_mode": "100644",
+      "bytes": 69
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/_input_normalization.py",
+      "sha256": "937cd01a245c9e368d3fc86c03b63fb3995445a4c9ff450e7045eefe875723a0",
+      "source_git_blob_sha": "bc79260fbe4d8b46db3dc5e5cef3cfe2329737b7",
+      "source_git_mode": "100644",
+      "bytes": 16262
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/_page_artifacts.py",
+      "sha256": "3c86c1a9adead2046a5a8cdde52d142b8a846ba1fb6b7f6d690fc178fe5ef76a",
+      "source_git_blob_sha": "95bd416bd37ec0a16d961cc230346a7fe75a0ab3",
+      "source_git_mode": "100644",
+      "bytes": 4590
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/build_pptx_from_manifest.py",
+      "sha256": "0d9c29e5ff8ffb98440d1123ac014ed6d19e36555e6ccf8ace57f86713d8b91b",
+      "source_git_blob_sha": "1334d4bc5aef7c29439cdb1d93ba1aa93ba350d9",
+      "source_git_mode": "100644",
+      "bytes": 55253
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/configure_image_backend.py",
+      "sha256": "1cde36c5d79529d081c1eedbd61fa32b7af34ade3ed8f8acb1b9db8e11d9151b",
+      "source_git_blob_sha": "ee70e7724a270360763164544369dd7c233be6dd",
+      "source_git_mode": "100644",
+      "bytes": 5909
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/deck_run_state.py",
+      "sha256": "bd6bb3da7a81d9b8ee262fc606d4e77d97946d8f3de05d247cca56dba33542e6",
+      "source_git_blob_sha": "041857b8a0c0246f9cff9bfd41a894b77c5282db",
+      "source_git_mode": "100644",
+      "bytes": 5710
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/deck_text_hints.py",
+      "sha256": "9035d3c7c8f3876261209e3036af2e2c2cb5b558b9db9d8ca2d4ff375cd51f55",
+      "source_git_blob_sha": "ec367e42600f8c4a30621b80341e0bf27cfe8290",
+      "source_git_mode": "100644",
+      "bytes": 6844
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/finalize_deck_run.py",
+      "sha256": "835fa3db0c4215c35e7cefca39c20b3879257cd07b5c93d545be230a8bc69da9",
+      "source_git_blob_sha": "830d440b02dd7637b6856c7ec8b4e0eefe1ef015",
+      "source_git_mode": "100644",
+      "bytes": 3024
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/formula_renderer.py",
+      "sha256": "0bf855c9a0089d59d451a0a1d6e245a7da15ec9a6334ec13504a9738006e5dc6",
+      "source_git_blob_sha": "2c9d47bcc613737554999e07d12d350a84717857",
+      "source_git_mode": "100644",
+      "bytes": 9871
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/image_gen.py",
+      "sha256": "303d732b9241d3fddb1ff6558fc011b5c4b055442596179cc3cd27a12fa3e067",
+      "source_git_blob_sha": "40f1578a719ca21df54002882d29baab76a24280",
+      "source_git_mode": "100644",
+      "bytes": 37829
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/main.py",
+      "sha256": "3ae5b9ab60e9617c9cf7b30144713aa1c3d68f996a23efdcca528cc52af1da05",
+      "source_git_blob_sha": "7cdb8ef552e1572739dedd7ee30c2463cf551bbc",
+      "source_git_mode": "100644",
+      "bytes": 40507
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/make_page_contact_sheet.py",
+      "sha256": "b6138a7e6f265cbf834340aea76fde518cfc794d5e328f57d9c2e1c771bfacaf",
+      "source_git_blob_sha": "063fa8ffad540fcb8816522e309a235ae52ae6e8",
+      "source_git_mode": "100644",
+      "bytes": 1110
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/paddle_text_hints.py",
+      "sha256": "fb47067dbac1c00e4ebe5168c8adad5c987287f881b09a445fa1bf11d98a2b9c",
+      "source_git_blob_sha": "6408e71be08342f0146a448777e7fc5d86ff9b14",
+      "source_git_mode": "100644",
+      "bytes": 10810
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/page_job_status.py",
+      "sha256": "01e8effade4c3ab6719341c60490cb874f6c9d780e1fdbe00088696362d8703b",
+      "source_git_blob_sha": "6c10586fcc8e1939e73a1abc8b7dc7500c644976",
+      "source_git_mode": "100644",
+      "bytes": 2147
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/page_text_metrics.py",
+      "sha256": "fa55983db83de7bac3ec232bcb18882fb206c3fee65db2895028ab95c9fc7997",
+      "source_git_blob_sha": "dcefbb96f71fd4783ad24fcf78b1a90d43f92f94",
+      "source_git_mode": "100644",
+      "bytes": 11869
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/prepare_deck_run.py",
+      "sha256": "6966613dd83b703d45267026c743ce47d8fc22fb4d2f0681970f76dcf4bea85a",
+      "source_git_blob_sha": "f31236b139371c9c3df13669a79df99187fa244f",
+      "source_git_mode": "100644",
+      "bytes": 7504
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/process_asset_sheet.py",
+      "sha256": "ad00856c914fd01be0ddf275557556291384d6f82c8547e7d0751b7d0f5d3115",
+      "source_git_blob_sha": "c5658616b10987b6ac2d250dc457da5351d0f24a",
+      "source_git_mode": "100644",
+      "bytes": 6140
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/record_imagegen_result.py",
+      "sha256": "177b497559902af851ee558eee63723f6313936fb7ee588f748a5ff642399698",
+      "source_git_blob_sha": "4a3d3a8f25890beaaac955352f7c2136cb901823",
+      "source_git_mode": "100644",
+      "bytes": 6090
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/record_page_dispatch.py",
+      "sha256": "d91b45281c0eafa10801b1344f3c423712b5aeae0aea0231d2243003176f0522",
+      "source_git_blob_sha": "4ef55f9549f42b00652d09607601808700ddd256",
+      "source_git_mode": "100644",
+      "bytes": 2862
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/record_page_result.py",
+      "sha256": "ce26f051559a50d17eec7edd73485c6c385f4371e46c98682a6c61576c67821a",
+      "source_git_blob_sha": "3b35a8735c17d4b8007ddfd4214053a54581f9bf",
+      "source_git_mode": "100644",
+      "bytes": 4574
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/remove_chroma_key.py",
+      "sha256": "a679b84f607db45b40a2554bfbd2e114f62f155a88eafac4273f5e82a7989ee4",
+      "source_git_blob_sha": "e33e9b9d2f0dcb059a1ece08a047efa4c3ca3232",
+      "source_git_mode": "100644",
+      "bytes": 13858
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/reset_page_job.py",
+      "sha256": "81181eb9e5bb42cb973608795592d1a7c1dd04e5bd4ddd339bdc0864f080f42e",
+      "source_git_blob_sha": "34f0c919dc5c61e62de69990a6520b82eca770b7",
+      "source_git_mode": "100644",
+      "bytes": 2626
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/runtime_env.py",
+      "sha256": "f0c7cb532fd3f1c749678a918f48f0f5097407c873ec43d6d8b097bc922aa2e8",
+      "source_git_blob_sha": "5382f22b9f1cec361f177f7b899e7d68370de6ba",
+      "source_git_mode": "100644",
+      "bytes": 19115
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/split_alpha_components.py",
+      "sha256": "68f0fb4e9483a99694476e46c06f17d6d47f5e4c24f62be9e41a0eab33af5ce4",
+      "source_git_blob_sha": "e3d78f6bd374e31e37ffd0f520cc296cfbb98126",
+      "source_git_mode": "100644",
+      "bytes": 9451
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/text_hints.py",
+      "sha256": "8c41aa98d03302dc0eabbc17bdbbd0c167fe0e0c2e94ba3827bdefc321b0a19e",
+      "source_git_blob_sha": "ccdcc444aaf43b02f4497ad34966b8c9fd80c95d",
+      "source_git_mode": "100644",
+      "bytes": 14291
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/image2ppt/runtime/validate_pptx.py",
+      "sha256": "f8e9f216e96ada58841120fd6bf5e8b087a306b347acf49f46c0828879b56d0a",
+      "source_git_blob_sha": "da71bf470271572993b1ba2fd6f81150dc6e5d25",
+      "source_git_mode": "100644",
+      "bytes": 39588
+    },
+    {
+      "source_path": "skills/nature-image2ppt/cli/pyproject.toml",
+      "sha256": "4562fc1509a148496f23273c360ccb2eeb47437388df28f11d0743e8146b1b26",
+      "source_git_blob_sha": "79df95eb81e29195e92a33d1d2dfb8641d2e0164",
+      "source_git_mode": "100644",
+      "bytes": 570
+    },
+    {
+      "source_path": "skills/nature-image2ppt/config.example.yaml",
+      "sha256": "1edf18f776b23db2443f06694ca28a6b6b1d04e46745f1d70572454b3e810692",
+      "source_git_blob_sha": "f32ecfc237bd8bb4552b79b6f7e5957b5f5649bb",
+      "source_git_mode": "100644",
+      "bytes": 1029
+    },
+    {
+      "source_path": "skills/nature-image2ppt/manifest.yaml",
+      "sha256": "9009de241c41ed4f7b9e653c1d05daa96cb1cbdb52749041d5e25dedb8ad7daf",
+      "source_git_blob_sha": "44dcfbf8fd747616c7d974223633e295cd7b9888",
+      "source_git_mode": "100644",
+      "bytes": 480
+    },
+    {
+      "source_path": "skills/nature-image2ppt/prompts/page-worker-base.md",
+      "sha256": "b60403e94c76205d7bd2baa9b7886d820ce178671bcb8ad3fa99d0152ccb48c7",
+      "source_git_blob_sha": "3592d3752f8da2b4fd68cb815638404ffb074252",
+      "source_git_mode": "100644",
+      "bytes": 7552
+    },
+    {
+      "source_path": "skills/nature-image2ppt/prompts/page-worker.md",
+      "sha256": "bfca72b1544c08df2093f57631408e70c2e40439339f98ba7fa1d21c02306ca8",
+      "source_git_blob_sha": "489c7f635315ac2ffe481ad3cff98167992728af",
+      "source_git_mode": "100644",
+      "bytes": 5231
+    },
+    {
+      "source_path": "skills/nature-image2ppt/references/assets-provenance-contract.md",
+      "sha256": "55f9d93626fab4878e63d00c9c7d62326250f84a2a5e6d4380407d2a56df52b3",
+      "source_git_blob_sha": "f73b23dccdc32e40df703fd2c2665e00af156839",
+      "source_git_mode": "100644",
+      "bytes": 2997
+    },
+    {
+      "source_path": "skills/nature-image2ppt/references/cli-helper.md",
+      "sha256": "77e556a7627bda9b9cf0bebeed6aaf2ba55e8d157a80d0b900d9d199d730ff68",
+      "source_git_blob_sha": "114dffb78decf1ef1a53d35d0877bb0f0d556f92",
+      "source_git_mode": "100644",
+      "bytes": 18246
+    },
+    {
+      "source_path": "skills/nature-image2ppt/references/manifest-arrow-extension.md",
+      "sha256": "9404fe20fb29b508b3d8fadfd6db2464d4748e68dee8aedbe5115c490be12bd8",
+      "source_git_blob_sha": "a21cbb724c7ed71ce8588adabe31c28df33d9013",
+      "source_git_mode": "100644",
+      "bytes": 2569
+    },
+    {
+      "source_path": "skills/nature-image2ppt/references/manifest-schema.md",
+      "sha256": "181d69cad37c8925fd14c5ac46462b51563f9ea927045cefba767375e4885851",
+      "source_git_blob_sha": "6acc3f48c83f9e1e0809293abce14531f47a4b8f",
+      "source_git_mode": "100644",
+      "bytes": 20370
+    },
+    {
+      "source_path": "skills/nature-image2ppt/references/object-routing.md",
+      "sha256": "7d91d6561a6667f317f5fdfbcca4d42b29860456aa80180fa284ff39bb2730bf",
+      "source_git_blob_sha": "d2b0248c1f25a021bfb85953c25c04419feb86d2",
+      "source_git_mode": "100644",
+      "bytes": 3530
+    },
+    {
+      "source_path": "skills/nature-image2ppt/references/ocr-text-hints-contract.md",
+      "sha256": "a496e5cac087edfed4dc5d096e97c9e1dd9a9d6716ff5391c6f6bae7171feb92",
+      "source_git_blob_sha": "8d7d5addf1bba9e0f22ec1e76fb735692b5e82d7",
+      "source_git_mode": "100644",
+      "bytes": 3107
+    },
+    {
+      "source_path": "skills/nature-image2ppt/references/page-decision-tree.md",
+      "sha256": "d05e5fb9ac106b7968e852cf6bcc3e2370903f30891428bf625660cd90f2aa20",
+      "source_git_blob_sha": "29790c3c22d76972ce4d340ced897fa09ac08327",
+      "source_git_mode": "100644",
+      "bytes": 22228
+    },
+    {
+      "source_path": "skills/nature-image2ppt/references/qa-contract.md",
+      "sha256": "ac8f6576be88e566d44c0949f5f9118ed4aee4a91ae3a0d1872358a0aa224d67",
+      "source_git_blob_sha": "31ab6b5b14044ab03899b8c3c096f8453643a457",
+      "source_git_mode": "100644",
+      "bytes": 5479
+    },
+    {
+      "source_path": "skills/nature-image2ppt/references/region-decomposition.md",
+      "sha256": "136f9bff941ceb1f88a9bffadb9afb4a2e58fd0a98d462f06db0d20364d88de4",
+      "source_git_blob_sha": "52c038cd8648ea4614c4987cb29d9d8ef8c50189",
+      "source_git_mode": "100644",
+      "bytes": 6699
+    },
+    {
+      "source_path": "skills/nature-image2ppt/references/runtime-dependencies.md",
+      "sha256": "38062fe14e55beb79a3abcd97a44b095b8628b33fd3c761f8f663e72bef3f650",
+      "source_git_blob_sha": "0fe27baba967a1180b2b28699c1618659be75b62",
+      "source_git_mode": "100644",
+      "bytes": 2551
+    },
+    {
+      "source_path": "skills/nature-image2ppt/references/workflow.md",
+      "sha256": "7a881de0364ca9e40914f9424198117af0a7508cbb4499def7060509f3af8c42",
+      "source_git_blob_sha": "b3a1c0ffc8780c6ab7ada0bf43cef88f09144016",
+      "source_git_mode": "100644",
+      "bytes": 6822
+    },
+    {
+      "source_path": "skills/nature-image2ppt/requirements.txt",
+      "sha256": "f6418d20e29d5c9f6032efb125fa31e2566e0ff673c5c1f2ef4817fe1651375f",
+      "source_git_blob_sha": "8c917a03ae931ca9cd270368c497c8fe4b7588e1",
+      "source_git_mode": "100644",
+      "bytes": 176
+    },
+    {
+      "source_path": "skills/nature-image2ppt/schemas/page-manifest-v2.schema.json",
+      "sha256": "71cb4c5e47a3a33d5d1e46f6fdea6f85d5943c54391f4e93c879501da1ebebac",
+      "source_git_blob_sha": "28659624f4a48ef18658a9c2f1d2bd4b0484af08",
+      "source_git_mode": "100644",
+      "bytes": 2966
+    },
+    {
+      "source_path": "skills/nature-image2ppt/scripts/build_page_worker_prompt.py",
+      "sha256": "de99f18a90e97c8893b590e6bc9a2be296ca1f7fc9e247c4f53014e7c14493d6",
+      "source_git_blob_sha": "dece268163038c6c6283135e93cdd24556450b89",
+      "source_git_mode": "100644",
+      "bytes": 4200
+    },
+    {
+      "source_path": "skills/nature-image2ppt/scripts/inspect_arrow_atomicity.py",
+      "sha256": "371f876d5e0964519b2df92942ad9ee2195d6c6369e4efd98d6e2bca6b54eb33",
+      "source_git_blob_sha": "568a347648937eac9d853b4745f8ef575c14be2c",
+      "source_git_mode": "100644",
+      "bytes": 7515
+    },
+    {
+      "source_path": "skills/nature-image2ppt/scripts/inspect_region_decomposition.py",
+      "sha256": "100cb1b746034a8fcd62188128e1267bf1aa2d85b759b16b101cdac4f8535391",
+      "source_git_blob_sha": "c14aa9fc71a352f63411c85a42a887924c54da44",
+      "source_git_mode": "100644",
+      "bytes": 18496
+    },
+    {
+      "source_path": "skills/nature-image2ppt/scripts/postprocess_manifest_arrows.py",
+      "sha256": "b4a14ccd8e496a032a50ff72a0d2ff00c726ccd4c3bdfb5210e7be237437909a",
+      "source_git_blob_sha": "4b106412a38f345110f0394830c101fb431a184e",
+      "source_git_mode": "100644",
+      "bytes": 18864
+    },
+    {
+      "source_path": "skills/nature-image2ppt/scripts/render_image2ppt_qa.py",
+      "sha256": "f9e09ce974b6b505bf959b0f8fb581e89f4f0a26806a8223e04781904eae42a2",
+      "source_git_blob_sha": "ef96c8da59722222fec2d2f7ab1876517f4f451c",
+      "source_git_mode": "100644",
+      "bytes": 11372
+    },
+    {
+      "source_path": "skills/nature-image2ppt/scripts/run_final_image2ppt_qa.py",
+      "sha256": "0b5e6ce0c188e012f91084619d9d8f128fbdc27678f7b696164957b45bea53bf",
+      "source_git_blob_sha": "35fe00cdb5989e99b4c1031985a132fbc0560ed7",
+      "source_git_mode": "100644",
+      "bytes": 9241
+    },
+    {
+      "source_path": "skills/nature-image2ppt/scripts/run_image2ppt_qa.py",
+      "sha256": "eaf7cb5461006038454a90fc8c6269252df0be377838dd27887a46b2fbf56473",
+      "source_git_blob_sha": "fbb0ce35ea6e314e8d1a38d0f111ec42f9b88a89",
+      "source_git_mode": "100644",
+      "bytes": 9542
+    },
+    {
+      "source_path": "skills/nature-image2ppt/scripts/runtime_paths.py",
+      "sha256": "1672b3798e02e0e0b340c12a3be18675da630ff9cd25e2dd54192f7d153bddb3",
+      "source_git_blob_sha": "07908bc2a347083c655f616b1a544f8990af4e3e",
+      "source_git_mode": "100644",
+      "bytes": 4131
+    },
+    {
+      "source_path": "skills/nature-image2ppt/scripts/visual_review_evidence.py",
+      "sha256": "8897357ee52db10087f12b3c5d3ab9fa1bd3e9789d80af79127224cf9370f56d",
+      "source_git_blob_sha": "9542d78adc35ef387c83491107b4fdd264221290",
+      "source_git_mode": "100644",
+      "bytes": 5580
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/support.py",
+      "sha256": "4624c12a2009437025ece39883da0a2707415797c72fcf08cdb1fed6478d256b",
+      "source_git_blob_sha": "81dc193d0a6f4d6f10ff89888958f105eb7fbca1",
+      "source_git_mode": "100644",
+      "bytes": 6539
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_console_portability.py",
+      "sha256": "836116baa0e2b0ca87c4ee8157130bd1b668320f42f4864ea65b67e166a470f9",
+      "source_git_blob_sha": "bb1cb0a359908a5ac0ed768df3ca04189fce5f46",
+      "source_git_mode": "100644",
+      "bytes": 1021
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_deck_slide_size.py",
+      "sha256": "45f0c72c83d963d9b88b5eac7fe8c022db0308a7676c440a61186d3d2e1275f1",
+      "source_git_blob_sha": "be0fc8e3fdbf5de1ef4b78021d21513db663d113",
+      "source_git_mode": "100644",
+      "bytes": 1153
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_dispatch_concurrency.py",
+      "sha256": "1c2d40f0fe452f8a0fe13935b08e3f8a4ef8b9bd6a1aa44466b240e91aa34f9f",
+      "source_git_blob_sha": "61b237759d27c7a7c4f2547a15692a50eff4b3f5",
+      "source_git_mode": "100644",
+      "bytes": 2919
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_formula_renderer.py",
+      "sha256": "864be784b2053486a3d6c3567c5c176ffe18ce965c0624dcb2ebc21d6c4df18b",
+      "source_git_blob_sha": "5aa72ba23e3c72c9cf15f34238c03a23eec6a1e2",
+      "source_git_mode": "100644",
+      "bytes": 4358
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_independence.py",
+      "sha256": "d288d1aac8ea35953ee7b9f3ac1e79533f11eca09a5318c9fcd83a8eb9a57e25",
+      "source_git_blob_sha": "7a5556b490fffa30a84e2e051604541c5330a344",
+      "source_git_mode": "100644",
+      "bytes": 2244
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_input_normalization_alpha.py",
+      "sha256": "e74a5a92d7d37dafefd38df8fb791d032ef220774500f7cda39dd7355b61140d",
+      "source_git_blob_sha": "6396f25e25eba3f6d4ba795da80f1edbe974581f",
+      "source_git_mode": "100644",
+      "bytes": 2371
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_input_normalization_opc_targets.py",
+      "sha256": "3713b82f7d9589c7956e4fc282d6f2219d9a4e541dec194f8905259380ad6922",
+      "source_git_blob_sha": "8b953cb7cc73588c49d254ada8f4e89be7b15dee",
+      "source_git_mode": "100644",
+      "bytes": 1978
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_isolated_lifecycle.py",
+      "sha256": "b7b342ba892c696ca94b01e22857dc114799196726aa845c4c7110be4a653a01",
+      "source_git_blob_sha": "c77a3fbac6dfa5a6d95b7f448870853101b847b2",
+      "source_git_mode": "100644",
+      "bytes": 9754
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_manifest_arrows.py",
+      "sha256": "9c657ae5b53b367977af44227be3c0ec76685a81e4f306f299cd90c4586274ff",
+      "source_git_blob_sha": "e7034b4f152d2a793bcbcba83826dfdf6448947a",
+      "source_git_mode": "100644",
+      "bytes": 8832
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_migration_parity.py",
+      "sha256": "b952380ef9668e2d1f67a0058ad7e1b9e1529834f580a65e6940642e4626e2a3",
+      "source_git_blob_sha": "a78a6a28be7204775e4f5ca8170be19cc746af4f",
+      "source_git_mode": "100644",
+      "bytes": 3293
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_multi_agent_backend.py",
+      "sha256": "b943447743fa433b62a830c4a7434b97271474dfb2df866fb16bf06672ddd446",
+      "source_git_blob_sha": "9ead61fa7724c4ff00bf7d31aa911cfb9a83676f",
+      "source_git_mode": "100644",
+      "bytes": 82755
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_ocr_http.py",
+      "sha256": "585e5a51db9d49853c90edb69ec4cf4fce3738258dd87465ee0eb5fb5c2a72cd",
+      "source_git_blob_sha": "c75a899f7eeaace544025f2dce91a66080cfb652",
+      "source_git_mode": "100644",
+      "bytes": 17065
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_paddle_result_url_safety.py",
+      "sha256": "cf97d57bc648bf51f297d37beacdd1ab49c5453588962bbbdbd5e875422e05b0",
+      "source_git_blob_sha": "8e13bf45b4842f26dc0adfee3539ca72f248e27a",
+      "source_git_mode": "100644",
+      "bytes": 3259
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_page_hints.py",
+      "sha256": "5df3fa5642d8032fa95cdd3400f74890d0810b94eda4af76ccc64833ea4ece84",
+      "source_git_blob_sha": "655d8adef83720eb727ebef14acad8baf65edcf1",
+      "source_git_mode": "100644",
+      "bytes": 10688
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_path_confinement.py",
+      "sha256": "31e4983e42d3fc8238fbbf35f06eae62e9fc349deb91a1c0a9b544ae58c9d5ac",
+      "source_git_blob_sha": "b147088e8ab4c16f81fe5880a3e86908cb5d4849",
+      "source_git_mode": "100644",
+      "bytes": 7682
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_pdf_backend.py",
+      "sha256": "06ceb914e462185cc3fe44b0894292f4d01a376123f2da4a1522e2dc5cf41005",
+      "source_git_blob_sha": "cdc9757d724e6ba9096ffd0b79c1d19aa792c106",
+      "source_git_mode": "100644",
+      "bytes": 4412
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_project_metadata.py",
+      "sha256": "ba7d893d84c0724ab1b02e4463b6a883ea6bbf48d5f40dbdbe488340f76641d9",
+      "source_git_blob_sha": "cc39519ceb095278538201517c4894cb08f11067",
+      "source_git_mode": "100644",
+      "bytes": 4778
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_quality_contracts.py",
+      "sha256": "70f80061d58dca3dc9d0dd7632c9c6e6c4b27047ca1f2f8a0f672754bf7ade70",
+      "source_git_blob_sha": "de3763b872ca00eccb094776c98355ad4c635921",
+      "source_git_mode": "100644",
+      "bytes": 9279
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_region_decomposition.py",
+      "sha256": "2984d35ac93b56cc5cce81ec044328ab1160d8aec0312abc2f8f695ce4b6fe6f",
+      "source_git_blob_sha": "6c03d06314a0e6a4a13a15bb85daa80980b006a2",
+      "source_git_mode": "100644",
+      "bytes": 6357
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_render_guard.py",
+      "sha256": "3780ef17a2b73f1d17a291fd4c77ce8d76bee4489112f351c4ad649b1e0f88fc",
+      "source_git_blob_sha": "5ada79537c96fb91b2969cacf51a9edbd9076371",
+      "source_git_mode": "100644",
+      "bytes": 2489
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_runtime_config.py",
+      "sha256": "3860eb7ebd6e2bcc12fe89aa7d5185bdbf46f176d79f81318830e39ae7b2b17c",
+      "source_git_blob_sha": "0477a5446b513783cca3b123244e4d32317d5a5f",
+      "source_git_mode": "100644",
+      "bytes": 2652
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_runtime_paths.py",
+      "sha256": "65c4fab4707bd9c19ff2dbf4eae933f16a4030d3fe430949f59d061a5860f30f",
+      "source_git_blob_sha": "523f9619aa83937d63ebba64d78bf9be82455361",
+      "source_git_mode": "100644",
+      "bytes": 2231
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_script_inventory.py",
+      "sha256": "af26f192eaead9a36377084b53003535cfc37207009edd3cfa0b1ce6a44e7b11",
+      "source_git_blob_sha": "fa9fd4dd61bea59a7efc0d5a85e80b567c4d283e",
+      "source_git_mode": "100644",
+      "bytes": 2186
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_slide_layout.py",
+      "sha256": "57b8c87454356af14ada0eec8fcfcdfb77ec133604067ea30241ba83fd74e6e4",
+      "source_git_blob_sha": "fbe6288b8da0d8a97959c6efcb2b172bce460e40",
+      "source_git_mode": "100644",
+      "bytes": 9539
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_state_e2e.py",
+      "sha256": "db76d8a754f4692018a4d7ca0ce9b9a6d081ddc1db4c0f252c78b408b7d7a249",
+      "source_git_blob_sha": "d3ae384592807416c4fff8da3719dd03171f8935",
+      "source_git_mode": "100644",
+      "bytes": 8026
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_structure_reconstruction.py",
+      "sha256": "b01ee9428fa2d099bd6d70b8ba2594cddcc73478744726005ffa47af7ca16c16",
+      "source_git_blob_sha": "e9a25388f3ac3df27ea1626cf718abb11f5087ae",
+      "source_git_mode": "100644",
+      "bytes": 12822
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_thin_profile.py",
+      "sha256": "7a221237a1365e69aa0f6d86d70ef698755f10d88d3b015fa1fd44ea5b20f4b9",
+      "source_git_blob_sha": "9be317f33303d717889e9b95aa768a8793f69084",
+      "source_git_mode": "100644",
+      "bytes": 4059
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_visual_review_evidence.py",
+      "sha256": "e47643a7c983d34893d7692d22bf505010411ac610b64b82b304513d68a1edd3",
+      "source_git_blob_sha": "ecdf0fa2374ce84be34178d30e13b75f6cd27976",
+      "source_git_mode": "100644",
+      "bytes": 2355
+    },
+    {
+      "source_path": "skills/nature-image2ppt/tests/test_visual_review_runtime.py",
+      "sha256": "255dea5b7f5bf13c2e797986694038f0c22267d25f0ffd31295313ccda836ad9",
+      "source_git_blob_sha": "68cc8b911345de6bf005d581256edb66027bdfcb",
+      "source_git_mode": "100644",
+      "bytes": 2976
+    }
+  ]
+}

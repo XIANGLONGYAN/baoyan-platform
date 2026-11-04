@@ -4,26 +4,32 @@
   "source_url": "https://github.com/wjm7614/ai-skills-library/blob/0817c0ef1ba3315cdf2a9ec7f2586f745ae56996/dsh-skills/scientific-toolkit-skill/references/scientific-skills/qutip/SKILL.md",
   "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/qutip/SKILL.md",
   "source_commit": "0817c0ef1ba3315cdf2a9ec7f2586f745ae56996",
-  "retrieved_at": "2026-11-04T16:32:12.354133+00:00",
+  "retrieved_at": "2026-11-04T20:43:54.501905+00:00",
   "source_git_blob_sha": "8c1629e1538372bc6e39b974496ae08041205b85",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 0,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
   "prior_attempts": [
     {
       "retrieved_at": "2026-11-04T15:14:41.982138+00:00",
       "status": "metadata-only",
       "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T16:32:12.354133+00:00",
+      "status": "metadata-only",
+      "error": null
     }
   ],
   "name": "scientific-toolkit-skill",
-  "description": "Quantum physics simulation library for open quantum systems. Use when studying master equations, Lindblad dynamics, decoherence",
+  "description": "Quantum physics simulation library for open quantum systems. Use when studying master equations, Lindblad dynamics, decoherence, quantum optics, or cavity QED. Best for physics research, open system dynamics, and educational simulations. NOT for circuit-based quantum computing—use qiskit, cirq, or pennylane for quantum algorithms and hardware execution.",
   "sha256": "c026f12deb98fd2453812313b01635503c674d75a4fa255070605ca74c183f24",
   "candidate_categories": [
     "information",
@@ -33,13 +39,48 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "BSD-3-Clause",
   "source_license_path": null,
   "declared_skill_license": "BSD-3-Clause license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "BSD-3-Clause",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/BSD-3-Clause.html",
+  "path": "skills/collections/2026-11-04/sources/wjm7614/ai-skills-library/0817c0ef1ba3/dsh-skills/scientific-toolkit-skill/references/scientific-skills/qutip/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/qutip/references/advanced.md",
+      "sha256": "afd329f6c754d8c287277db651e82fa7114d0c50824ce18f01e6fb0797bec2f3",
+      "source_git_blob_sha": "0fd4f74595dcb9de92406574e796be6e77c3bcdc",
+      "source_git_mode": "100644",
+      "bytes": 11628
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/qutip/references/analysis.md",
+      "sha256": "87172f2a375ca9caf9daa74f58fc046bab1d77db0baca7b6aba260fb822c20bf",
+      "source_git_blob_sha": "69f81f1f16ddb8280429a0d13ac1a6399bec1b56",
+      "source_git_mode": "100644",
+      "bytes": 9387
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/qutip/references/core_concepts.md",
+      "sha256": "313e2781add21335cb0fc00f4bde2060a4510e0c08c9a1742aeb2ac53db59c96",
+      "source_git_blob_sha": "74876ba3de8751c83e352bf1b25afe9478579e71",
+      "source_git_mode": "100644",
+      "bytes": 5595
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/qutip/references/time_evolution.md",
+      "sha256": "7c5bca95cb69a61752cc30266c1b1a6f57992a4b63b40e66926d5bf1c8a2ac52",
+      "source_git_blob_sha": "d99d3eae45b92f6201d5de6cd6f8c9ba1a6ab466",
+      "source_git_mode": "100644",
+      "bytes": 7866
+    },
+    {
+      "source_path": "dsh-skills/scientific-toolkit-skill/references/scientific-skills/qutip/references/visualization.md",
+      "sha256": "962c51c0a617be95700d251b51d140f03cc7e5d8bf1df9ee5e46580409b89564",
+      "source_git_blob_sha": "e3f0cc85be011574588a4e7b882a193dd10a7651",
+      "source_git_mode": "100644",
+      "bytes": 8288
+    }
+  ]
 }

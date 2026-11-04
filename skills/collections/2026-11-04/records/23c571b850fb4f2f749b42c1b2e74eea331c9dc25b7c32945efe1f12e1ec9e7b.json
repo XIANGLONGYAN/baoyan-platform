@@ -1,0 +1,112 @@
+{
+  "id": "andrewthomastaylor/Skills@cb7b4065bacb4b06224de86d509ccef568f68b79:everything-claude-code/skills/continuous-learning-v2/SKILL.md",
+  "repository": "andrewthomastaylor/Skills",
+  "source_url": "https://github.com/andrewthomastaylor/Skills/blob/cb7b4065bacb4b06224de86d509ccef568f68b79/everything-claude-code/skills/continuous-learning-v2/SKILL.md",
+  "source_path": "everything-claude-code/skills/continuous-learning-v2/SKILL.md",
+  "source_commit": "cb7b4065bacb4b06224de86d509ccef568f68b79",
+  "retrieved_at": "2026-11-04T20:20:07.271973+00:00",
+  "source_git_blob_sha": "5604ed2752ca651cef8ad32f31088ec8ddd65461",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "continuous-learning-v2",
+  "description": "Instinct-based learning system that observes sessions via hooks, creates atomic instincts with confidence scoring, and evolves them into skills/commands/agents. v2.1 adds project-scoped instincts to prevent cross-project contamination.",
+  "sha256": "d57eb915b0891bc3e38d9eceb074120595673f0a0825b91bfdee697ba105d3c9",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "everything-claude-code/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/andrewthomastaylor/Skills/cb7b4065bacb/everything-claude-code/skills/continuous-learning-v2/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "everything-claude-code/skills/continuous-learning-v2/agents/observer-loop.sh",
+      "sha256": "f13281f7c2293bad4bf7244b8bc2d97fa075aa77a30b622229a4bb1bcc13a2cd",
+      "source_git_blob_sha": "a899124a11dd414e6ac782bf43811b159c828393",
+      "source_git_mode": "100644",
+      "bytes": 10724
+    },
+    {
+      "source_path": "everything-claude-code/skills/continuous-learning-v2/agents/observer.md",
+      "sha256": "d1fdf1a91ca39252ca88f5dfd78737be3172cc8bf32793712d8ea5680be600f7",
+      "source_git_blob_sha": "e03845e5dae112b9bd7e3f3eedb3e1fb14945e8d",
+      "source_git_mode": "100644",
+      "bytes": 7504
+    },
+    {
+      "source_path": "everything-claude-code/skills/continuous-learning-v2/agents/session-guardian.sh",
+      "sha256": "ee6e4c0990f8d538cae1c85aa194e01e9ca2336e5d993ef68eb608b96cb0d82c",
+      "source_git_blob_sha": "39fd748525d71f6764da9b012368911f9dd04981",
+      "source_git_mode": "100644",
+      "bytes": 6392
+    },
+    {
+      "source_path": "everything-claude-code/skills/continuous-learning-v2/agents/start-observer.sh",
+      "sha256": "a5abb87621406fb717706a7d679276bee8abcc481d95e4aa3d994168bace4a24",
+      "source_git_blob_sha": "c3ada3140b8d3b0b053a42f453d02e2a75f3eb30",
+      "source_git_mode": "100644",
+      "bytes": 7690
+    },
+    {
+      "source_path": "everything-claude-code/skills/continuous-learning-v2/config.json",
+      "sha256": "6f17e7a99aafe252ecd0b9212fb5f606be50b8ce1685f5a6435e46e87ffeb970",
+      "source_git_blob_sha": "84f622095f8c5929b6f41983698268a77b506d47",
+      "source_git_mode": "100644",
+      "bytes": 135
+    },
+    {
+      "source_path": "everything-claude-code/skills/continuous-learning-v2/hooks/observe.sh",
+      "sha256": "e1f80739df63a2dd5d09c5a6739db9b69be317da0c7b983c09056c99f1d96c59",
+      "source_git_blob_sha": "145cd0f17a7abe847b398e06bb2e3acc12a8ab0a",
+      "source_git_mode": "100644",
+      "bytes": 18468
+    },
+    {
+      "source_path": "everything-claude-code/skills/continuous-learning-v2/scripts/detect-project.sh",
+      "sha256": "49a91dfed641eadbbf2f943b9babb8499bb2ff2e5ebc64e39e7624bd5374f128",
+      "source_git_blob_sha": "66e541c414fd67e13636043c10db9c1a973deff4",
+      "source_git_mode": "100644",
+      "bytes": 9494
+    },
+    {
+      "source_path": "everything-claude-code/skills/continuous-learning-v2/scripts/instinct-cli.py",
+      "sha256": "cf3b9ba8e77343574eebad8c2911894a0eeba5d2fbaabc0674d705c92ca0ff93",
+      "source_git_blob_sha": "a4ce1cdb87f71d98b69bad047d1dd2931313bd49",
+      "source_git_mode": "100644",
+      "bytes": 60319
+    },
+    {
+      "source_path": "everything-claude-code/skills/continuous-learning-v2/scripts/lib/homunculus-dir.sh",
+      "sha256": "95abe5391f9d861127fce9736c23f561f0302aa347940ed9f3598a5a8e3327c6",
+      "source_git_blob_sha": "9f1e926a7a1079de51ccfe05ceae8eab7d5e2595",
+      "source_git_mode": "100644",
+      "bytes": 1009
+    },
+    {
+      "source_path": "everything-claude-code/skills/continuous-learning-v2/scripts/migrate-homunculus.sh",
+      "sha256": "3ba4cd149afe5a7a953979e9780df0275dc164299163a50917e852de7840617e",
+      "source_git_blob_sha": "9358fc7b435f9364c6c996d35567ee71ba913c7a",
+      "source_git_mode": "100644",
+      "bytes": 1785
+    },
+    {
+      "source_path": "everything-claude-code/skills/continuous-learning-v2/scripts/test_parse_instinct.py",
+      "sha256": "9648cb4a24a6fa5b6503a27dbc2d40c3574ade0ba5b67110c12267e5debd2ae0",
+      "source_git_blob_sha": "71734a9af00953b0bff8d259998078abc0913b3d",
+      "source_git_mode": "100644",
+      "bytes": 33106
+    }
+  ]
+}

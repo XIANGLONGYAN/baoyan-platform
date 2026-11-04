@@ -1,0 +1,106 @@
+{
+  "id": "zLanqing/codex-claude-academic-skills@7ed6377f0efb6a38951b48ef03b19d996e454b1f:scientific-toolkit-skill/references/scientific-skills/scientific-visualization/SKILL.md",
+  "repository": "zLanqing/codex-claude-academic-skills",
+  "source_url": "https://github.com/zLanqing/codex-claude-academic-skills/blob/7ed6377f0efb6a38951b48ef03b19d996e454b1f/scientific-toolkit-skill/references/scientific-skills/scientific-visualization/SKILL.md",
+  "source_path": "scientific-toolkit-skill/references/scientific-skills/scientific-visualization/SKILL.md",
+  "source_commit": "7ed6377f0efb6a38951b48ef03b19d996e454b1f",
+  "retrieved_at": "2026-11-04T20:16:42.959954+00:00",
+  "source_git_blob_sha": "a0ab316a1ea71e80f9ab84c6493ca672f22e9e5d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 5653,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:论文阅读:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scientific-visualization",
+  "description": "Meta-skill for publication-ready figures. Use when creating journal submission figures requiring multi-panel layouts, significance annotations, error bars, colorblind-safe palettes, and specific journal formatting (Nature, Science, Cell). Orchestrates matplotlib/seaborn/plotly with publication styles. For quick exploration use seaborn or plotly directly.",
+  "sha256": "05258e061f758120e6318110ac8d108eadd7e583a0f8d0f5c48899efab592666",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT license",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zLanqing/codex-claude-academic-skills/7ed6377f0efb/scientific-toolkit-skill/references/scientific-skills/scientific-visualization/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-toolkit-skill/references/scientific-skills/scientific-visualization/assets/color_palettes.py",
+      "sha256": "ffea28da930406ecb11bbeaebfc530dfac40b772827a7653f449cb3b0bb35309",
+      "source_git_blob_sha": "be4f0e984b5b8cc5a23609d9dde631e9964de2f2",
+      "source_git_mode": "100644",
+      "bytes": 5754
+    },
+    {
+      "source_path": "scientific-toolkit-skill/references/scientific-skills/scientific-visualization/assets/nature.mplstyle",
+      "sha256": "05b5cab4b5286cd812ff3ceba31845c08baa083d77382df05ec100383e4ff040",
+      "source_git_blob_sha": "bd8386d560533710774644b4de032ef39ddc72f9",
+      "source_git_mode": "100644",
+      "bytes": 1449
+    },
+    {
+      "source_path": "scientific-toolkit-skill/references/scientific-skills/scientific-visualization/assets/presentation.mplstyle",
+      "sha256": "a47167d633cd0695bc428a42ed4e790a69f90d0204ed560bae6902785ba2b823",
+      "source_git_blob_sha": "d435fef765d023b098d9e407a570d9c81660bb40",
+      "source_git_mode": "100644",
+      "bytes": 1309
+    },
+    {
+      "source_path": "scientific-toolkit-skill/references/scientific-skills/scientific-visualization/assets/publication.mplstyle",
+      "sha256": "38244036fb563bdf50b6b15ac927ae62afa3a8f6acf03ec5c9b317adad9c5a14",
+      "source_git_blob_sha": "fe224c40cf66be553cd44930cee90d3259f02b66",
+      "source_git_mode": "100644",
+      "bytes": 1474
+    },
+    {
+      "source_path": "scientific-toolkit-skill/references/scientific-skills/scientific-visualization/references/color_palettes.md",
+      "sha256": "4d9ec64478dee9fc8de43fbde9983a413520c436099b0c560b21eadec572270b",
+      "source_git_blob_sha": "293270af74608a2cf06b68c64b4db98be9dd2c72",
+      "source_git_mode": "100644",
+      "bytes": 9861
+    },
+    {
+      "source_path": "scientific-toolkit-skill/references/scientific-skills/scientific-visualization/references/journal_requirements.md",
+      "sha256": "69157b820c78e9bca299ea6f7dcb49624ea778ec3ed619a98e82c3b60e6dc782",
+      "source_git_blob_sha": "2256fe14ed83dd1ae14c95039b966daddb3c0898",
+      "source_git_mode": "100644",
+      "bytes": 9533
+    },
+    {
+      "source_path": "scientific-toolkit-skill/references/scientific-skills/scientific-visualization/references/matplotlib_examples.md",
+      "sha256": "d9195bb8c1b80f235495ac8a63e86fef0462e99cc2cc7d5d244818bfe5ee08cf",
+      "source_git_blob_sha": "637cdd2373ac47d2662feeff3c12666a5d2a1a23",
+      "source_git_mode": "100644",
+      "bytes": 18103
+    },
+    {
+      "source_path": "scientific-toolkit-skill/references/scientific-skills/scientific-visualization/references/publication_guidelines.md",
+      "sha256": "c8430dfe7d374edc771c55a0d9c6e1f07ab803f16321d21941835e93944da2d1",
+      "source_git_blob_sha": "d61f59117cc45be700bb36dcbad464af5b9b7b43",
+      "source_git_mode": "100644",
+      "bytes": 8556
+    },
+    {
+      "source_path": "scientific-toolkit-skill/references/scientific-skills/scientific-visualization/scripts/figure_export.py",
+      "sha256": "542f604c2a4dc642c055b24ef26b9e9e808616a33fde0cd2154c975dc83318d0",
+      "source_git_blob_sha": "0a643ff2d221223397cd756cbad11a6da6a62dbb",
+      "source_git_mode": "100644",
+      "bytes": 10904
+    },
+    {
+      "source_path": "scientific-toolkit-skill/references/scientific-skills/scientific-visualization/scripts/style_presets.py",
+      "sha256": "3a4163c6aaaf6792665cf890ab497a2b5070c0ed0adfa524fcaee5262a3f1792",
+      "source_git_blob_sha": "f6b154657a7a868eb92d3caceadf10bbd3c9da23",
+      "source_git_mode": "100644",
+      "bytes": 12199
+    }
+  ]
+}

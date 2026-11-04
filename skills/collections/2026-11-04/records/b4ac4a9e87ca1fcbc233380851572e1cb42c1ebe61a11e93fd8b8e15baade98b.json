@@ -4,19 +4,72 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/SKILL.md",
   "source_path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:51:39.287966+00:00",
+  "retrieved_at": "2026-11-04T20:47:14.824290+00:00",
   "source_git_blob_sha": "f0b3530fcdc39ea26f2970fc63b420b26163c071",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/references/skill-authoring-best-practices.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/references/skill-craft-principles.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/references/pipeline-phases.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/references/skill-craft-principles.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/references/rubric-templates.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/references/skill-craft-principles.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/references/skill-authoring-best-practices.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/references/skill-craft-principles.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/references/skill-craft-principles.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/references/pipeline-phases.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/references/consensus-protocol.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:51:39.287966+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "create-skill-autoresearch",
-  "description": "Factory skill that creates production-grade, benchmarked, autonomously improved, and verified agent skills. Orchestrates a 5-phase",
+  "description": "Factory skill that creates production-grade, benchmarked, autonomously improved, and verified agent skills. Orchestrates a 5-phase pipeline: interview the user to discover purpose and gold standards, research domain materials with parallel subagents, draft the skill with a design-first approach, invoke autoresearch to iterate against gold-standard-driven LLM-as-judge evaluation, and verify quality through multi-agent consensus with a devil's advocate. Use when building a new skill, creating a skill from existing materials, or upgrading a skill to production quality with benchmarking and autonomous improvement.",
   "sha256": "37e90abe30b60d8f8dabe0f0c9845ed2feb974ca1756ca5ef39be9be462369aa",
   "candidate_categories": [
     "information",
@@ -31,9 +84,94 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/description_ar.txt",
+      "sha256": "278bc518dc2c4a1c681a6d28ebbc1fa0299b1c63b07b0867d47d371942e6459e",
+      "source_git_blob_sha": "a9dc4adb44e4c62f58f597ae74f81d6f126c5a47",
+      "source_git_mode": "100644",
+      "bytes": 1042
+    },
+    {
+      "source_path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/description_cn.txt",
+      "sha256": "199efaa1fefcae102b10a6ba44ace0f4bcf990f1177308ca14aff9b37171a20b",
+      "source_git_blob_sha": "042cfed36e60ac939eae8939b45526affebfc92e",
+      "source_git_mode": "100644",
+      "bytes": 530
+    },
+    {
+      "source_path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/description_de.txt",
+      "sha256": "3840a4afcaef7b4a35a1198d343c1385f34b379c8f2e8e2df87234cffbcc0a75",
+      "source_git_blob_sha": "e216cd09ea4192341287841ce0ce45cc53b53e2f",
+      "source_git_mode": "100644",
+      "bytes": 764
+    },
+    {
+      "source_path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/description_en.txt",
+      "sha256": "e5a0a0e8a6737c30c3e22cf2e608cd5ded3572abcd7ae5d0e8306644fc6b040a",
+      "source_git_blob_sha": "c4737a693c36c53399bf0ec9bd0d40de8bc6ac5a",
+      "source_git_mode": "100644",
+      "bytes": 618
+    },
+    {
+      "source_path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/description_es.txt",
+      "sha256": "c20ed317ba46676fb209db9314ff280bbff0c8d8a97795f12cf6df0823d2bd92",
+      "source_git_blob_sha": "485a0ba19227399821376742e3e1ec472159399b",
+      "source_git_mode": "100644",
+      "bytes": 774
+    },
+    {
+      "source_path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/description_fr.txt",
+      "sha256": "4bf4e466f8e82bd221641b189bc763e1efc35b051e343584bd4d8e8e50f5cbb2",
+      "source_git_blob_sha": "24a0dc4b78aaa4d9a1a453886651c182569786a1",
+      "source_git_mode": "100644",
+      "bytes": 848
+    },
+    {
+      "source_path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/description_it.txt",
+      "sha256": "d5ec20beb645ae4c4bdb40d9dff016bd33333f85a338ac8d3314070f5d25caf6",
+      "source_git_blob_sha": "96af6398c326a12702e5d9847317c04c5e80d085",
+      "source_git_mode": "100644",
+      "bytes": 789
+    },
+    {
+      "source_path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/description_ja.txt",
+      "sha256": "f80758793b190329b3e9b077acc5981a3d1fe33d7ed780a7bff4005b0466898b",
+      "source_git_blob_sha": "7bdc0986326b80304ac81cdd32497c24fed1566c",
+      "source_git_mode": "100644",
+      "bytes": 922
+    },
+    {
+      "source_path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/description_ko.txt",
+      "sha256": "963cfb1450e830336e107565c9d6a03c17c212b693140b33b691bfa159af6828",
+      "source_git_blob_sha": "2bcf2b9a91f1403996e6f7418a97a8d04bc5403f",
+      "source_git_mode": "100644",
+      "bytes": 716
+    },
+    {
+      "source_path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/description_ru.txt",
+      "sha256": "425bb0709018b2cf10aaa642084011a9fd9eda772f29bcc68d8b11b801aae76d",
+      "source_git_blob_sha": "d4859ae7ac740938a7292baddbaca3ec882b57b2",
+      "source_git_mode": "100644",
+      "bytes": 1397
+    },
+    {
+      "source_path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/description_tw.txt",
+      "sha256": "4bc6a7b622dd8a1307b2b57ece2289437bf8d59b5c59f342684c0e67ae5921ed",
+      "source_git_blob_sha": "87c46861ac24a2f749eae2e2b018059804142f8e",
+      "source_git_mode": "100644",
+      "bytes": 520
+    },
+    {
+      "source_path": "data/skills-md/a-tokyo/agent-skills/create-skill-autoresearch/stats.json",
+      "sha256": "319b7d1e31a462f37adc417a72fba8238f6d4a7c5330ca013d02d18359e5875b",
+      "source_git_blob_sha": "9deb7b0173332f7c28d2f64d5cd6688e9c8432be",
+      "source_git_mode": "100644",
+      "bytes": 69
+    }
+  ]
 }

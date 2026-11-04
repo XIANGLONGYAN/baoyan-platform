@@ -1,0 +1,125 @@
+{
+  "id": "skillhub.cn/user_cefe6276/all-courseware@1.0.0@sha256:7123b641f93bf8f54e9250d7a4c23c87277472c81b092a6151637dea53666cde:SKILL.md",
+  "repository": "skillhub.cn/user_cefe6276/all-courseware",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:7123b641f93bf8f54e9250d7a4c23c87277472c81b092a6151637dea53666cde",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/all-courseware?namespace=user_cefe6276",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=all-courseware&namespace=user_cefe6276&version=1.0.0",
+  "publisher": "user_cefe6276",
+  "retrieved_at": "2026-11-04T21:59:14.409917+00:00",
+  "name": "all-courseware",
+  "description": "GitHub 全网课件（PPT 资源）检索与取用技能。数据由 GitHub Search API 多轮关键词扫取 + Git Trees API 逐仓核验蒸馏而成，只保留真实含有 .ppt/.pptx 文件的仓库， 覆盖高校课程共享库、中小学课件、医学/工科/经管专业课、党建思政、PPT 模板等。",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/all-courseware/file?path=SKILL.md&version=1.0.0&namespace=user_cefe6276",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/user_cefe6276/all-courseware/1.0.0-7123b641f93b/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/user_cefe6276/all-courseware/1.0.0-7123b641f93b/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/user_cefe6276/all-courseware/1.0.0-7123b641f93b/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "7123b641f93bf8f54e9250d7a4c23c87277472c81b092a6151637dea53666cde",
+  "sha256": "8a0d5457e4e4e10a8721a12e5414f396274de74fa4028f20421dcda1ab617fd3",
+  "provider_sha256": "8a0d5457e4e4e10a8721a12e5414f396274de74fa4028f20421dcda1ab617fd3",
+  "resource_files": [
+    {
+      "source_path": "data/tree.json",
+      "sha256": "b45e491c76425c21d5e7b4f499d767bb97290b2689efc6eba25b0acbf55414f3",
+      "bytes": 1361,
+      "provider_sha256": "b45e491c76425c21d5e7b4f499d767bb97290b2689efc6eba25b0acbf55414f3"
+    },
+    {
+      "source_path": "data/meta.json",
+      "sha256": "c89d9c7db833b2659b32b13fa9ccf91918ed6cee87f1b39fb5522bf6541b3c0a",
+      "bytes": 405,
+      "provider_sha256": "c89d9c7db833b2659b32b13fa9ccf91918ed6cee87f1b39fb5522bf6541b3c0a"
+    },
+    {
+      "source_path": "data/catalog.json",
+      "sha256": "cca6351f1e67b8b2e36284371f8fd5b5ba666e31f91651d6ac5f59727817686b",
+      "bytes": 754356,
+      "provider_sha256": "cca6351f1e67b8b2e36284371f8fd5b5ba666e31f91651d6ac5f59727817686b"
+    },
+    {
+      "source_path": "references/distillation.md",
+      "sha256": "69f065a2efc88bea9d0aa2f9671edbb6d1dadd046ff2a78c83209cae3be59128",
+      "bytes": 8699,
+      "provider_sha256": "69f065a2efc88bea9d0aa2f9671edbb6d1dadd046ff2a78c83209cae3be59128"
+    },
+    {
+      "source_path": "references/catalog.md",
+      "sha256": "c6d6af2f1a543bd98a2e8d6069a09ee3f4e01b148c017ea72978e813290421f7",
+      "bytes": 145290,
+      "provider_sha256": "c6d6af2f1a543bd98a2e8d6069a09ee3f4e01b148c017ea72978e813290421f7"
+    },
+    {
+      "source_path": "scripts/search3.py",
+      "sha256": "ba55962179617cb451fcb40425509d8e132b1ef00ed51557954078442b5ca918",
+      "bytes": 4307,
+      "provider_sha256": "ba55962179617cb451fcb40425509d8e132b1ef00ed51557954078442b5ca918"
+    },
+    {
+      "source_path": "scripts/classify.py",
+      "sha256": "cc185546aa104478caa4c9450b23188995fdbae7579dfd9c652273ebfc6cfb4d",
+      "bytes": 13173,
+      "provider_sha256": "cc185546aa104478caa4c9450b23188995fdbae7579dfd9c652273ebfc6cfb4d"
+    },
+    {
+      "source_path": "scripts/verify.py",
+      "sha256": "a8a21c9cbb468351a58bc3ef396c097c6f9face24ec3f8a478c9e53d05611b26",
+      "bytes": 4178,
+      "provider_sha256": "a8a21c9cbb468351a58bc3ef396c097c6f9face24ec3f8a478c9e53d05611b26"
+    },
+    {
+      "source_path": "scripts/gen_refs.py",
+      "sha256": "f37f05e30692b84dbf45a39295d83b933097c5213f8f0b8a58e080dc2f1cc42c",
+      "bytes": 2499,
+      "provider_sha256": "f37f05e30692b84dbf45a39295d83b933097c5213f8f0b8a58e080dc2f1cc42c"
+    },
+    {
+      "source_path": "scripts/search2.py",
+      "sha256": "310c7164673cba39a0d42b1dadcea96e9cd39209d082a7f161c7f9d9ec814df1",
+      "bytes": 5198,
+      "provider_sha256": "310c7164673cba39a0d42b1dadcea96e9cd39209d082a7f161c7f9d9ec814df1"
+    },
+    {
+      "source_path": "scripts/build_catalog.py",
+      "sha256": "cd539b5ed07dd74f471cd8a228d7146f6a121dd352ea7ae185f9c8e33aa0db71",
+      "bytes": 5865,
+      "provider_sha256": "cd539b5ed07dd74f471cd8a228d7146f6a121dd352ea7ae185f9c8e33aa0db71"
+    },
+    {
+      "source_path": "scripts/search.py",
+      "sha256": "b8f44dd35de42584950c63c59c71db57148c566fb11824171b3891ead30935da",
+      "bytes": 4642,
+      "provider_sha256": "b8f44dd35de42584950c63c59c71db57148c566fb11824171b3891ead30935da"
+    },
+    {
+      "source_path": "scripts/ck.py",
+      "sha256": "247671fe6c2b99f1044120b5200fd30153d80806f6c62d384de6f5a5d5810b17",
+      "bytes": 25397,
+      "provider_sha256": "247671fe6c2b99f1044120b5200fd30153d80806f6c62d384de6f5a5d5810b17"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "49d1cb40f719b243664cbb25c103fc625b3c7c58b6944aa62b982b565719e3a4",
+      "bytes": 107,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:PPT"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

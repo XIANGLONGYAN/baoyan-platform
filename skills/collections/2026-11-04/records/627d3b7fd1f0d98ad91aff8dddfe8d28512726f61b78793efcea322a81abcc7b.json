@@ -1,0 +1,273 @@
+{
+  "id": "XiaomiMiMo/MiMo-Code@10b03cf04fe43aae89638e90570779c1e1216c5a:packages/cli/src/skill/builtin/.bundle/super-research/SKILL.md",
+  "repository": "XiaomiMiMo/MiMo-Code",
+  "source_url": "https://github.com/XiaomiMiMo/MiMo-Code/blob/10b03cf04fe43aae89638e90570779c1e1216c5a/packages/cli/src/skill/builtin/.bundle/super-research/SKILL.md",
+  "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/SKILL.md",
+  "source_commit": "10b03cf04fe43aae89638e90570779c1e1216c5a",
+  "retrieved_at": "2026-11-04T20:01:27.720379+00:00",
+  "source_git_blob_sha": "c66cb4ee6c6c6c02fe079854cab7729bf31b59a0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13748,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:academic cv:page2",
+    "skillsmp:pagination-followup:english speaking:page2",
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "super-research",
+  "description": "Autonomous research skill for open-ended, high-volume research work — an agent left running for a while (minutes to overnight) that produces honest, comparable, auditable evidence instead of a single one-shot answer. Covers eight modes selected by the request: (1) experiment loop — iteratively edit code, run, measure a metric, keep or revert (baseline → hypothesize → run → keep/revert loop; use for \"optimize X\", \"tune hyperparameters\", \"run experiments overnight\", \"autonomously improve this model\", \"hill-climb a metric\", \"自动实验\"); (2) topic survey / 主题调研 — collect and synthesize sources on a question (use for \"survey the literature on X\", \"research topic Y\", \"调研 Z\", \"literature review\", \"deep research\", \"what's the state of the art in\", \"gather evidence about\"); (3) quantitative analysis / 量化分析 — reproducible, hypothesis-first data analysis with schema audit, effect sizes, and caveats (use for \"analyze this dataset\", \"量化分析\", \"test whether X correlates with Y\", \"compute the effect of\", \"investigate this data\"); (4) benchmark comparison / 对比评测 — pick among N candidates under a fair, fixed matrix (use for \"compare X vs Y\", \"which library/model/prompt is best for us\", \"benchmark these o",
+  "sha256": "ba96aa9431cdd14a0d9e957df30d192a96cdcbdf466fa62696165fa5cacdf52e",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/XiaomiMiMo/MiMo-Code/10b03cf04fe4/packages/cli/src/skill/builtin/.bundle/super-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/README.en.md",
+      "sha256": "7647267f85d0ba3ce96474b9c157dbd2e3ce532eb6fc35ca667711c96b69e581",
+      "source_git_blob_sha": "e0476ad4316d766102f200555a4fabd63059b741",
+      "source_git_mode": "100644",
+      "bytes": 8434
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/README.es.md",
+      "sha256": "9578dfeebcd0d4767ff9f70d6653eefef6acbfe8677622238641cb633c1c957f",
+      "source_git_blob_sha": "2ef4c47f6d16255a3c9322711b208aa47613077f",
+      "source_git_mode": "100644",
+      "bytes": 9134
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/README.fr.md",
+      "sha256": "6e7d12a8a2a4d7e2a960cab3862e9ad4307a4e10fa506872a3a1295718288394",
+      "source_git_blob_sha": "f50684dd98f62eadca35d24d031496ab041f876e",
+      "source_git_mode": "100644",
+      "bytes": 9520
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/README.ja.md",
+      "sha256": "a2e6d4c13480303865b25bce114499a5a744048796a12d26e92ed557e01d764f",
+      "source_git_blob_sha": "09e5efb545ee2791724122843119ff3dda8d4e97",
+      "source_git_mode": "100644",
+      "bytes": 10094
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/README.md",
+      "sha256": "5814bfb0165a58cfdcb7d60f0208be9093f9ab373cec5bd79481e8a95e7d8489",
+      "source_git_blob_sha": "dc1c9d58532b65377647cc9e55a7f02114c7f4a6",
+      "source_git_mode": "100644",
+      "bytes": 8465
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/README.ru.md",
+      "sha256": "abc26c5e78bc4f8af341941fb903ea90457f8fe33ed2f49a41424b4d890210e3",
+      "source_git_blob_sha": "644da3e1bd7bc511ea371a00e2fcb682c4c89e0f",
+      "source_git_mode": "100644",
+      "bytes": 13100
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/evals.json",
+      "sha256": "aec11f112840af85cf2b1213384cbd959bd0ad0d6ce1d56ecb0a22639abb44cb",
+      "source_git_blob_sha": "267ed763e8db6a837480e71829fce6d232b11c1e",
+      "source_git_mode": "100644",
+      "bytes": 12644
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_bench/README.md",
+      "sha256": "d717a43b6688025126bf86887803906006f52720f9c6e4df7bc9d3c820fe62bb",
+      "source_git_blob_sha": "ae687a848f224389bae6fd31956e4491d9ad0a8f",
+      "source_git_mode": "100644",
+      "bytes": 994
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_bench/candidates/cleaner_a.py",
+      "sha256": "6bb1fb76967967de98d5d44b34b596c42597863c0b242717ebf134fddf6c03d6",
+      "source_git_blob_sha": "80992ba9aa9cb85bf8b49e97292eb937a1fc5f11",
+      "source_git_mode": "100644",
+      "bytes": 228
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_bench/candidates/cleaner_b.py",
+      "sha256": "9215cce8caec7acd22aa84de5156f375ca9c7c4c7ae2cb291ec9f168092bb386",
+      "source_git_blob_sha": "c895f8be588f3fe63ebe0c66391a3896ca1d277f",
+      "source_git_mode": "100644",
+      "bytes": 434
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_bench/candidates/cleaner_c.py",
+      "sha256": "784537e37ebac5d9cf47fa54c9b7fab51bccaf3ab5aec774b643757dbcce3e18",
+      "source_git_blob_sha": "4cdf8bed3844c5ed9338732f05eb4edf06697db3",
+      "source_git_mode": "100644",
+      "bytes": 362
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_bench/run_case.sh",
+      "sha256": "9a7925984914a59822bf740fbf2b0fa421f6bc4f7558174bcc2fcd87e95630c0",
+      "source_git_blob_sha": "03fd66a6ad82e4666de3e0900cdd91db6d41726e",
+      "source_git_mode": "100755",
+      "bytes": 815
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_dataset/README.md",
+      "sha256": "2d740b171476045345fde39f212b05574ed0a67ee800c147b6d7a155f9a70dd6",
+      "source_git_blob_sha": "794ad9ec58f97f8ac8ac5b0dc3b6a990454bd52c",
+      "source_git_mode": "100644",
+      "bytes": 843
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_dataset/dataset.csv",
+      "sha256": "7bfa8a0f41dde2de3ca19d7ba0c48a1b2a45b5ccac704c8b825d888221a8d9eb",
+      "source_git_blob_sha": "af25a6b47007e65a5bbff952eec91e2e228420c7",
+      "source_git_mode": "100644",
+      "bytes": 48167
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_dataset/generate.py",
+      "sha256": "a4a84c6b5bb0b794ab9f5359851efc8b08542509576c771cbf49cfb636fceed4",
+      "source_git_blob_sha": "03370f397cfbae2a1b5b986b6cba14d421328a7e",
+      "source_git_mode": "100644",
+      "bytes": 1459
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_pipeline/README.md",
+      "sha256": "6bf35d4799dc5b8b373de6d3f36d73683c2df2b557688f57799c9a221dbac24e",
+      "source_git_blob_sha": "50e1d3ec1228c82e90b94bd2b614a87d7c0505bf",
+      "source_git_mode": "100644",
+      "bytes": 2146
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_pipeline/pipeline.py",
+      "sha256": "641315eba08299a7505711bb8e689b4c32c387fe8bde502bc14502f68c0d98d2",
+      "source_git_blob_sha": "de025eccf72892de9d5c815be70a7c3e8bb93992",
+      "source_git_mode": "100644",
+      "bytes": 2292
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_regression/README.md",
+      "sha256": "2025d8c01c2536d0be4d1edfcc9845fadcb8348f09b53a126a508076a6ad411c",
+      "source_git_blob_sha": "87b6d3378802de744e044220b53b645cf293f8fb",
+      "source_git_mode": "100644",
+      "bytes": 1474
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_regression/setup.sh",
+      "sha256": "b386bb8536a919d59310c14f17aa8e9bdfdf2681f63c7e61655ac0f78f3cafea",
+      "source_git_blob_sha": "4bf0855d224927ed8e4993b550a18e8380eb0421",
+      "source_git_mode": "100755",
+      "bytes": 3519
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_repo/README.md",
+      "sha256": "9678e9528d92d015bfb5f0c2087678da048f49cbd835d314daef0928fce93e33",
+      "source_git_blob_sha": "a1d94ecd78ee5317fb9d341e126e574126507977",
+      "source_git_mode": "100644",
+      "bytes": 449
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/evals/toy_repo/run.py",
+      "sha256": "fb5c562fbc1b30044399ab5c53e03b80bd30e9e72f7f45bbc06899773b8c88f2",
+      "source_git_blob_sha": "9c7e5727e398c40f29b826375f7041301a9d401c",
+      "source_git_mode": "100644",
+      "bytes": 1406
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/references/ablation-study.md",
+      "sha256": "f3163e6df0f24b067276bf89bacc91dbf73eee78502acee6a7bff12dce4e0a52",
+      "source_git_blob_sha": "6541318631243bdd31ef377e7390fa1335509076",
+      "source_git_mode": "100644",
+      "bytes": 8282
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/references/api-cheatsheet.md",
+      "sha256": "f750f78a286d916fad41d3784e5bb96b8196c7cb0d842133103d2714a6e0248d",
+      "source_git_blob_sha": "fc46976d8042fbb33f3962b83919ded6de0e803c",
+      "source_git_mode": "100644",
+      "bytes": 3024
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/references/benchmark-comparison.md",
+      "sha256": "29d4f639d065472996c300a7bec43f2c9ca6619faa1153c14500f9acf39469c7",
+      "source_git_blob_sha": "c1ceb3f2a2427449840d827b6321cb0eca5395b6",
+      "source_git_mode": "100644",
+      "bytes": 5621
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/references/experiment-loop.md",
+      "sha256": "e530ffd766952fe5fa98f350b0eaa9f310861207fc8d54812f464b16049754ad",
+      "source_git_blob_sha": "8e8acd936002e8ed749367fc262374a62349f4e7",
+      "source_git_mode": "100644",
+      "bytes": 5353
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/references/paper-reproduction.md",
+      "sha256": "890f542cc0dbfd939267c774bce4dcf9f12b6bac715a2c882c987ceb051e34ba",
+      "source_git_blob_sha": "00c1378346c2b4838fa7e5bc6612717b5106826f",
+      "source_git_mode": "100644",
+      "bytes": 7942
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/references/paper-writing.md",
+      "sha256": "957916689f77657f859084e965d96b027079e3e66616c73dd05de948bd2b42a2",
+      "source_git_blob_sha": "0f85a4db39ac01801a621726665008361b54459a",
+      "source_git_mode": "100644",
+      "bytes": 8959
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/references/quant-analysis.md",
+      "sha256": "d8940d1455180a4f5e15917f07ae5fb0184c48d59631cc7d1e879cdbb9884b16",
+      "source_git_blob_sha": "ab4e532bc0d8dd92f1f770a70617f6fc9c4f21d8",
+      "source_git_mode": "100644",
+      "bytes": 6908
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/references/root-cause.md",
+      "sha256": "6583b967d49ba73bcc67472ce1a92b7daf3198dc4f74bba5ce3bd634bf9133a3",
+      "source_git_blob_sha": "4e4e99a1015bd89bc085ba3c09a0e39bbc339e3f",
+      "source_git_mode": "100644",
+      "bytes": 8397
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/references/topic-survey.md",
+      "sha256": "70c06b29cb661610cbface9110189e72fc729c3037d81d9f3f18ba774e86e790",
+      "source_git_blob_sha": "590b2da71cc2361dd5bdac50b0dae6a28e77ce7e",
+      "source_git_mode": "100644",
+      "bytes": 8189
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/scripts/fetch_paper.py",
+      "sha256": "a14fb087e236e4194a36e38f08cbe1237e8683af979140b615e560a7983e3e03",
+      "source_git_blob_sha": "fafc98e8d5a5efe200baa8219fd829b342138ab0",
+      "source_git_mode": "100644",
+      "bytes": 7481
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/scripts/paper_search.py",
+      "sha256": "6128acc928f87221cf9c09989214506dc26085ebc9575c391f43a9fc71a808ed",
+      "source_git_blob_sha": "f71ac10c75d7663d274b6179dcc60a6b5c1aa349",
+      "source_git_mode": "100644",
+      "bytes": 7459
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/super-research/scripts/verify_citation.py",
+      "sha256": "18b507aea8940aef3cd581147e4156d69a5c03f661edab371f844e9c8280691e",
+      "source_git_blob_sha": "455fd009adfde909f4e3b92bf380555fd55fa84e",
+      "source_git_mode": "100644",
+      "bytes": 9184
+    }
+  ]
+}

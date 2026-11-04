@@ -1,0 +1,961 @@
+{
+  "id": "bahayonghang/my-ai-cli-toolkit@a298e922d4e1d96b4fde3483c8411cbf137624bc:skills/academic-research-tools/academic-figure/SKILL.md",
+  "repository": "bahayonghang/my-ai-cli-toolkit",
+  "source_url": "https://github.com/bahayonghang/my-ai-cli-toolkit/blob/a298e922d4e1d96b4fde3483c8411cbf137624bc/skills/academic-research-tools/academic-figure/SKILL.md",
+  "source_path": "skills/academic-research-tools/academic-figure/SKILL.md",
+  "source_commit": "a298e922d4e1d96b4fde3483c8411cbf137624bc",
+  "retrieved_at": "2026-11-04T19:55:56.196769+00:00",
+  "source_git_blob_sha": "2f52a993a2faf4ed15dfe7733bc04900acfc2b2b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 17,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "academic-figure",
+  "description": "Create, advise on, or audit academic figures in four modes. advise profiles the data and recommends a chart type when none is fixed. journal-spec creates or reviews publication-ready figures for journal submission specs using matplotlib, seaborn, plotly, industrytslib, or the optional pubfig backend. from-data fills a named paper-style catalog with user data, including a display branch for poster, slide, and README figures. from-image reproduces an uploaded paper figure as a matplotlib script and 300 dpi PNG. Use for 论文配图, 期刊图, 科研绘图, 审阅投稿图, 用某论文风格画数据, 复现这张图, a named catalog style, figures4papers 风格, 海报图 / 幻灯片配图, 不知道用什么图 / 选图 / 怎么展示这份实验数据, what chart should I use, 投稿前审计图的字号 DPI 与导出合规, pre-submission figure audit, or 参考图筛选 with AgentFigureGallery. An explicit journal target takes precedence over a style or reference image. Exploratory data checks with no publication goal, paper reading, and multi-paper synthesis route to their dedicated skills.",
+  "sha256": "5f2caff572bae9f03fa61c33327a4c014fafa0a5e2f15511332ea5ff6dc0530a",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/bahayonghang/my-ai-cli-toolkit/a298e922d4e1/skills/academic-research-tools/academic-figure/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/README.md",
+      "sha256": "d32cf29f146927fd2dc078ac3676be349bd74a7d4fb16f6d019e9605c09448ad",
+      "source_git_blob_sha": "282e8bcc2611705cd17e87b51dc9c8e611a46ace",
+      "source_git_mode": "100644",
+      "bytes": 5633
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/agents/interface.yaml",
+      "sha256": "b23d43d0ae9e9fb1400a50b28cbd9161915928ef834d624dc3c0339e86ed4171",
+      "source_git_blob_sha": "9fd49df1fdd04be67e8ba8e310f0fb509d09dfc6",
+      "source_git_mode": "100644",
+      "bytes": 1825
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/bar_memevolve.png",
+      "sha256": "58e2af76fc717128ac839a309fc1e6494ed1479da5b4d4c956265244b52dee2c",
+      "source_git_blob_sha": "5f0cd39a20b89b7683fda535e45f5478d12818a9",
+      "source_git_mode": "100644",
+      "bytes": 57026
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/bar_spice.png",
+      "sha256": "1d257a9d285bf0b73364e58ef448581ba74655f2fc6699e4859151c72c39c0a9",
+      "source_git_blob_sha": "67397ef8d1c98978e716514a4e9af491d5ade9ce",
+      "source_git_mode": "100644",
+      "bytes": 311681
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/classwise_iou.png",
+      "sha256": "80c5114e3f8474b2b0649d8927e988c7f01794b7d9f2ce4492c3ac0a7337b8dc",
+      "source_git_blob_sha": "f9ba79ff76de90d77d823fe3b571680f9851372a",
+      "source_git_mode": "100644",
+      "bytes": 66444
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_Brainteaser/brute_force.png",
+      "sha256": "94339a02b30817b7ef370ba2711abeda92cc8d0fcf43e9c1bd75ac80d24c617c",
+      "source_git_blob_sha": "0b3e17367f626aa54b51b6abcff8d02a105ee131",
+      "source_git_mode": "100644",
+      "bytes": 334790
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_Brainteaser/correctness_by_category.png",
+      "sha256": "43bf6d5b61629b79c628b2cc868b95c66a0f9b177480931404ffd3de07a21322",
+      "source_git_blob_sha": "f3ee408038e82015ae751ce8f2f8a81b065867c6",
+      "source_git_mode": "100644",
+      "bytes": 163262
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_Brainteaser/correctness_by_subcategory.png",
+      "sha256": "070d1bb08ace6df1b2505670d80801fcd39c727c093f4a922f8be966c6e66288",
+      "source_git_blob_sha": "e42d293c83daf721383cbf0516260f691a60a0dc",
+      "source_git_mode": "100644",
+      "bytes": 103388
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_Brainteaser/rewriting.png",
+      "sha256": "efdb8f8f0b47593e062a440d4d82d8542d93ee6d738260ef3a8013d66ec84742",
+      "source_git_blob_sha": "68491aaa09cf9b67a0cef17bebc9bb031968c7ab",
+      "source_git_mode": "100644",
+      "bytes": 137578
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_Brainteaser/selfcorrection_math.png",
+      "sha256": "c3af8b4907ad4ba5cec97e0f955fce42c453bc1450e9345e36316b1b76f421fe",
+      "source_git_blob_sha": "300cae8ca8ee6eeb13ea819d723f57448bb05c2c",
+      "source_git_mode": "100644",
+      "bytes": 158014
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_CellSpliceNet/ablation.png",
+      "sha256": "b99acc6fc783ac234406c4acc1a06884c9f07171bb3fd838d1f899228f8bce94",
+      "source_git_blob_sha": "8c42380cbf852613a7ee27519ed69e3e7f034cb6",
+      "source_git_mode": "100644",
+      "bytes": 236913
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_CellSpliceNet/comparison_human.png",
+      "sha256": "a49235228c12f03ec4bd1858002d40c4ecc823db730835a25222158382a0ef7a",
+      "source_git_blob_sha": "fbc12ddb2b6fc1e0f8044f20a5ed2ee4806b69e1",
+      "source_git_mode": "100644",
+      "bytes": 173329
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_CellSpliceNet/comparison_worm.png",
+      "sha256": "bf790953a58941d237791c5d2c9d4904a8401d422db5db84e760d8cedfc646f9",
+      "source_git_blob_sha": "9da4fbb891ff54a85ff474fb0bc0d87a292393a0",
+      "source_git_mode": "100644",
+      "bytes": 174661
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_Cflows/diffusion_swiss_roll.png",
+      "sha256": "1e913a31622d958e77c9855bf8060553c0cc677aa2504bd111843308ed851ecb",
+      "source_git_blob_sha": "e25dfb124bfd0806b3b3b3307155ef7da101c8d6",
+      "source_git_mode": "100644",
+      "bytes": 440763
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_Cflows/fig2_comparison_GeneRegulatory.png",
+      "sha256": "d4d633fd4c4b7371e7827049e609ce9401409f053321e5710389f72869ce97cb",
+      "source_git_blob_sha": "5d84230b09521daffe675c21f332e25b5c2280b0",
+      "source_git_mode": "100644",
+      "bytes": 81409
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_Cflows/fig2_comparison_Trajectory.png",
+      "sha256": "e451d8c2e07dfc84f342735b4b3f7d6e2eb40c9e3bae18f3153141a857ada9cf",
+      "source_git_blob_sha": "6f080f643f639d6c4aff44d01f93245a05f75656",
+      "source_git_mode": "100644",
+      "bytes": 85089
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_Cflows/figX_comparison_Ablation.png",
+      "sha256": "c0742e44e6a2ecca6e98da4a6c4872201e745d3697b99a8432bfbff5281dab4c",
+      "source_git_blob_sha": "9d112b7336193b7eeb1b2ce1f191bad2da5f4a66",
+      "source_git_mode": "100644",
+      "bytes": 75487
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_Dispersion/idea.png",
+      "sha256": "cf86cba258b580fb50a19922f53e9e321f5f7dcc4c8ce29146bec4f898bf69af",
+      "source_git_blob_sha": "35223e918a403b964f8d123cbbd54b2a137f1f51",
+      "source_git_mode": "100644",
+      "bytes": 106882
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_Dispersion/illustration.png",
+      "sha256": "d7c7a017a64d8f9288558c8c077b7533f86a03469560a9b53ceb2231ded9aa1a",
+      "source_git_blob_sha": "a263362ccf1dd9ffd55f7672a30b2756d81bd94a",
+      "source_git_mode": "100644",
+      "bytes": 232620
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_ImmunoStruct/bars_ablation_Cancer.png",
+      "sha256": "9b423217cfaac534725a17cc9c5915e24abee5602d9e1f469cd0a565c2adbd78",
+      "source_git_blob_sha": "51e0256d200d2d99905d19e62873d32c5e71a721",
+      "source_git_mode": "100644",
+      "bytes": 87809
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_ImmunoStruct/bars_ablation_IEDB.png",
+      "sha256": "7861745c9ff35780fb2b7f8397916f89abb5e32dd1ff84585ef27025648d5b7d",
+      "source_git_blob_sha": "d84b177285a1974c17ecc5acfe3fe364e796e76e",
+      "source_git_mode": "100644",
+      "bytes": 190279
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_ImmunoStruct/bars_comparison_Cancer.png",
+      "sha256": "d35310f03d916f52eca51dae1d5aeaad83c7c3d88ef6b043416fcd9b9a5f0a8e",
+      "source_git_blob_sha": "1db7625c69c00217fc9caf639eef110f69bb5e8c",
+      "source_git_mode": "100644",
+      "bytes": 98028
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_ImmunoStruct/bars_comparison_IEDB.png",
+      "sha256": "aa9d5a319b24e4dbafd9e46c0dcba3366ea2bbf4321df5efe74de45de5c289c3",
+      "source_git_blob_sha": "1bb924cc93c1d188fe7dbf30281bc426c9785006",
+      "source_git_mode": "100644",
+      "bytes": 91991
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_RNAGenScape/manifold.png",
+      "sha256": "3ab7c1fef5592dcd111fefcdb3e283efcca948b13708ccbaa5d32f75e7886dba",
+      "source_git_blob_sha": "b9dd25abd2e85dcfc536238f1ab905b2b7b142a5",
+      "source_git_mode": "100644",
+      "bytes": 104584
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_RNAGenScape/manifold_holes.png",
+      "sha256": "5b98ed80322874363ff471ad8f98909dd7ded4f4e32c5503e9d6410b9ef2d475",
+      "source_git_blob_sha": "ae71fdf40b4872e63b4182d298bddb32075aef2d",
+      "source_git_mode": "100644",
+      "bytes": 359107
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_RNAGenScape/results_comparison_optimization.png",
+      "sha256": "493db8f817261772e39a1168323403ac72d893acdc3e42d9b584fdf29036efcd",
+      "source_git_blob_sha": "b566d5f44f656c9d999244741ac724e70e66d751",
+      "source_git_mode": "100644",
+      "bytes": 457315
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_RNAGenScape/results_comparison_speed.png",
+      "sha256": "e0174029dc2d5cd3c7397ae90e943b7324a6cb995b545cfac704c308e0ddfb7a",
+      "source_git_blob_sha": "f97433527ad25c924d0668ef1c65ce8aa875ae21",
+      "source_git_mode": "100644",
+      "bytes": 124719
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_RNAGenScape/results_sweep.png",
+      "sha256": "f053ec6f8ee3ca2729553ad2a1b09b433444365667d9d773519cbf2e10ad4268",
+      "source_git_blob_sha": "e7f6a74e7504f0f6640c563650e62657cc177b1a",
+      "source_git_mode": "100644",
+      "bytes": 175350
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_VIGIL/ablation_curves.png",
+      "sha256": "d7f21bb5c0cf62176a47133cdad2a54977cda4bb8fe0dfc8326d3a7c5bfab719",
+      "source_git_blob_sha": "af281e5e99784e9f883dcbb79ad385421c8421ae",
+      "source_git_mode": "100644",
+      "bytes": 194258
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_VIGIL/comparison_posttraining.png",
+      "sha256": "ac8cfafe0b0844ae67728a1485a458014b450ff6b4afe8128b6b2b1c9cf8b4ba",
+      "source_git_blob_sha": "7bd9fa29d2ebb569356dde6365094f4cdf04b146",
+      "source_git_mode": "100644",
+      "bytes": 244093
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_VIGIL/comparison_radar.png",
+      "sha256": "50ec8f3c8e63f0a7d904e4138400a480cc85decd55c3a3b2c411abd3c5d9f5d3",
+      "source_git_blob_sha": "e3a437de01c8f287f6dc97c1bc2d89272336fae1",
+      "source_git_mode": "100644",
+      "bytes": 551222
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_VIGIL/concept.png",
+      "sha256": "9238396f975aa0ef6107dee4c2488f21d04bfefa2f7fe05765aecc7e179596e9",
+      "source_git_blob_sha": "3843e4c3a2df742909b9f15e3e287455c4acd8d6",
+      "source_git_mode": "100644",
+      "bytes": 294605
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_ophthal_review/composition_heatmap.png",
+      "sha256": "e696aa3b0c8ed441c0954452e6a71e9e71cd4bcc22bf000439b2c369fb16e498",
+      "source_git_blob_sha": "772312f102092fab179eb4574e3dcdf01bdbd5d6",
+      "source_git_mode": "100644",
+      "bytes": 289824
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/figures4papers/figure_ophthal_review/trend_by_month.png",
+      "sha256": "2ea323e09502e3a67b7796710916ad27a28794dd9e68e49aa9988c06b3b1f58c",
+      "source_git_blob_sha": "d2d6a5f811519510ec9d50aaaeede548b8db0608",
+      "source_git_mode": "100644",
+      "bytes": 377527
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/line_aime.png",
+      "sha256": "e36d1663617d0481875a2e822ecd76747fdf7b9655ea42fdba00723266a40a69",
+      "source_git_blob_sha": "23579e0f744acc8679cef1e6f4e9c1d3a0cf9bcc",
+      "source_git_mode": "100644",
+      "bytes": 60943
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/line_loss_inset.png",
+      "sha256": "7f86fe57650351f8f4c90c3637bef0aebee138db7b04f0fc8e8c52b84bf87985",
+      "source_git_blob_sha": "b7e417c10dead82fecd4b6da9a0e025abfa34245",
+      "source_git_mode": "100644",
+      "bytes": 63616
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/line_selfdistill_scale.png",
+      "sha256": "5bf924c1add6e92dcbedc089b4d17d0ff3b6c8041e58c8b43ab0934543267ce3",
+      "source_git_blob_sha": "a5c94feaf11177ce2fbf5f7d3c09edef84c0c965",
+      "source_git_mode": "100644",
+      "bytes": 67680
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/line_selfdistill_train.png",
+      "sha256": "22902df95f92fd133bf108116ac74b2dc5113dbf8ea665887a0c1f5bc2a7a15c",
+      "source_git_blob_sha": "71dca19ed3b059205f5e3eccce11440fc0c87b14",
+      "source_git_mode": "100644",
+      "bytes": 60193
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/radar_dora.png",
+      "sha256": "3eb3ab30204608a35fe9f2a5d52899dcbfbc52bcb7f9de86a3a1b2f93b4782a3",
+      "source_git_blob_sha": "0b9f1df96bdc43f03d8f7fcf03c0ff559a89eb29",
+      "source_git_mode": "100644",
+      "bytes": 314180
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/scatter_break.png",
+      "sha256": "68ad8811daa8971dce58d0d2ca7ee55e925f258012752ad0b73ff8491fb266d2",
+      "source_git_blob_sha": "864e682227f928b412adb2b960fa76acb6ab4794",
+      "source_git_mode": "100644",
+      "bytes": 73092
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/assets/originals/scatter_tsne.png",
+      "sha256": "ccabcf05a8daf4d504051436ca9e67f2fdb5ffbcc95956dca0145a600e726efe",
+      "source_git_blob_sha": "3132ffc0518f163f0620f9a3d0a430a4e5c75ea9",
+      "source_git_mode": "100644",
+      "bytes": 326486
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/evals/evals.json",
+      "sha256": "bfe6bd2d4108f46ef1fa7528bfb6986648155f2129e7782599f5a3b39ad41424",
+      "source_git_blob_sha": "05290e4fae91ef71093e5c41a33388c9ccb0b858",
+      "source_git_mode": "100644",
+      "bytes": 27592
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/evals/trigger_cases.json",
+      "sha256": "4d310a2f2c1e0a999c9a5936d02abf0d8a4fc7c40e8371be8dd4f352e12c7b8b",
+      "source_git_blob_sha": "223de51c7bbe437c1c721248be10c656d5338cb3",
+      "source_git_mode": "100644",
+      "bytes": 3938
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/agent-figure-gallery-integration.md",
+      "sha256": "43de15d5142f4a452b280ea4810fe6291f6d56ad03539924608de2e158d39b4a",
+      "source_git_blob_sha": "d3d335705c4a7fa83e6071f34872e440bb52911a",
+      "source_git_mode": "100644",
+      "bytes": 5995
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/attribution.md",
+      "sha256": "b257e625db9ec219af2151069b6049fae57b9291a76a981c16df6eca241bb932",
+      "source_git_blob_sha": "ba5c805e8bb57e1f03c3f1b6bcf38dbacbbe9795",
+      "source_git_mode": "100644",
+      "bytes": 26724
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/chart-recipes.md",
+      "sha256": "ccfe5264e6bd62f1d923e17b267bfe852da0155e788bdb87e3b8d013c24f4496",
+      "source_git_blob_sha": "b97396671c6b7576eeb3023d70d189f2565dc5ae",
+      "source_git_mode": "100644",
+      "bytes": 54777
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/chart-selection.md",
+      "sha256": "3fd4ed1d56e9b1390ff3c4ebdf956eca4f1ddda3812d68e172e289139a1296da",
+      "source_git_blob_sha": "ddfe1638b86e3ffd02b9c54597e1d4437efa5a73",
+      "source_git_mode": "100644",
+      "bytes": 7667
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/design-theory.md",
+      "sha256": "5d4ac52271df1c0d8f7f15d62a540b41e5ebaf3908d6324898b1d9a9043cbd7b",
+      "source_git_blob_sha": "7c4659d8edba11366d8bc09d733ca16eddc72f9b",
+      "source_git_mode": "100644",
+      "bytes": 7078
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/figure-contract.md",
+      "sha256": "8740bde045cd6a5357ad66606e3f2b94ffb058978b45a4b1ecba510befd0c810",
+      "source_git_blob_sha": "ed866585d642b92db78a67d6fa149cf759de7147",
+      "source_git_mode": "100644",
+      "bytes": 6200
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/figure-legend-conventions.md",
+      "sha256": "67c34965b65be71bd80ce472020ac54aba1ea4856c7b6f95823e4bdaea3b1073",
+      "source_git_blob_sha": "6f355b2741ae7d1f7b787b62c40bb05f3b8ab010",
+      "source_git_mode": "100644",
+      "bytes": 4168
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/industrytslib-integration.md",
+      "sha256": "4762152778fa42b6901f6408b757d74e884419cc43a411bc7db4c809c12de630",
+      "source_git_blob_sha": "7364b8d57c7d1a2c218e4e5fb2c600d427ad31ec",
+      "source_git_mode": "100644",
+      "bytes": 15646
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/journal-specs.md",
+      "sha256": "2e0221c619c3e0f79c6a6d850776c2deb51e5bf35457a397dfa578448e0229ec",
+      "source_git_blob_sha": "e54b170c989dc3ffe9fced2bd3ed9baa0e53df3e",
+      "source_git_mode": "100644",
+      "bytes": 24666
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/layout-defaults.md",
+      "sha256": "caed76c2ccdb6318d45bc4787c6e837e2c2ee9f964beb5a38fa83ecd2ce0b184",
+      "source_git_blob_sha": "51f5b016502c0479209a1f281bccd8de172a241a",
+      "source_git_mode": "100644",
+      "bytes": 4875
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/matplotlib-recipes.md",
+      "sha256": "44962c3da0ee956651709da797feb0405d6e19545f5893fe246a62e951f9e318",
+      "source_git_blob_sha": "defb9cbfe839ec9249a478e3c457011d9a1dd0e3",
+      "source_git_mode": "100644",
+      "bytes": 17926
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/modes/advise.md",
+      "sha256": "fcd94f5e78bc5e2e515521f981559c56cc798476873fb6bca521fe3c76d0d7b2",
+      "source_git_blob_sha": "0bbcc716aed820f0512d16a836f42b3cf74ec497",
+      "source_git_mode": "100644",
+      "bytes": 3334
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/modes/from-data.md",
+      "sha256": "a21c5aa16f39e0713d4464452a5eef18de31dc21e52493f66b6b5fdae98c5dd8",
+      "source_git_blob_sha": "1e5fc7b53106aa1dd9ede6ac8810a13176472c8b",
+      "source_git_mode": "100644",
+      "bytes": 18081
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/modes/from-image.md",
+      "sha256": "f3083b48687faa72fdcc61db777bd00494de1042c449b25175b8d37c285f74a0",
+      "source_git_blob_sha": "eaaf2b4d6c1ebc8969ebe0274f9e55c29900caf8",
+      "source_git_mode": "100644",
+      "bytes": 6537
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/modes/journal-spec.md",
+      "sha256": "a0b05c537899cb182455cc6026578a2598994a423edd65513e39009db3ec04c7",
+      "source_git_blob_sha": "c8200fba13a38dac924c97affd462532868d3544",
+      "source_git_mode": "100644",
+      "bytes": 3896
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/panel-layout-patterns.md",
+      "sha256": "4616140beacc18feb0cfc8d31e89df207cbd60f53846319e0833d1232486ebb8",
+      "source_git_blob_sha": "9d71a0a46b0a6856303f53b09277c0c45d329e74",
+      "source_git_mode": "100644",
+      "bytes": 6898
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/plotly-recipes.md",
+      "sha256": "bccaefba2b709cf19b38f8fc995e0a1d1fd4214ab626edea3b059ad940af4810",
+      "source_git_blob_sha": "eeccc8b205bb280a3639beea955d9b7153dc65cc",
+      "source_git_mode": "100644",
+      "bytes": 10563
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/pubfig-integration.md",
+      "sha256": "d68f00f257173ef24bd5f0368861ef80539cd73d13eec254212a89a61fb41eee",
+      "source_git_blob_sha": "8a3a5873fa30664b66796de281336b2d6bd5f333",
+      "source_git_mode": "100644",
+      "bytes": 6700
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/qa-checklist.md",
+      "sha256": "5d8f36f0887c1ef876fcc3541f53fb32f8339cc294c86662e862ff5618f803bf",
+      "source_git_blob_sha": "5116f86ab57f9d95b2322c5fe370ee3999f0c8da",
+      "source_git_mode": "100644",
+      "bytes": 12184
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/reproduction_guide.md",
+      "sha256": "7979f71614e947a09272228b4077c8230eb3a61c6d3aa6ae3727273f67dfd373",
+      "source_git_blob_sha": "0f5f4fb817572b00a31988ff2d5a707a2774e4fa",
+      "source_git_mode": "100644",
+      "bytes": 4215
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/bar_grouped_hatch.md",
+      "sha256": "416cb1ba953585a662e4b9eb0b678860dc12a52b00b27cd418bfe9fb2dbf9ada",
+      "source_git_blob_sha": "ab7d13aaa9abf4c799b37648ed0a8a34f2f28d25",
+      "source_git_mode": "100644",
+      "bytes": 4491
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/bar_paired_delta.md",
+      "sha256": "9d53fcfbfa8712818bdd6ff97646006d3d987d9fe4b7d4875ce52b33247c476e",
+      "source_git_blob_sha": "85ecad9b042b912efcf331e7402978c3ea52db0e",
+      "source_git_mode": "100644",
+      "bytes": 2949
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_bar_ablation.md",
+      "sha256": "7cb009566ab199ed3cca58498c15cf76839f5788753fe8166a73a91bcfbef8cd",
+      "source_git_blob_sha": "eb2972f1f5f25d26851303ba371fc4ccde1bc535",
+      "source_git_mode": "100644",
+      "bytes": 4687
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_bar_grouped_datasets.md",
+      "sha256": "d5425f1a6d68a13cd250b62957573f566d821a62c76a2636ac26ab5f286a6998",
+      "source_git_blob_sha": "17c33cdf8d0fa251522797200cf2ec09106b5e7f",
+      "source_git_mode": "100644",
+      "bytes": 2909
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_bar_mean_std.md",
+      "sha256": "8bb19733744186578aa4325ea9e468f34a76dbebfe10ad397dbd69972f22d200",
+      "source_git_blob_sha": "2a09bf325fca08df9f3f68c34fca75fff7565b70",
+      "source_git_mode": "100644",
+      "bytes": 6146
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_bar_panel_legend.md",
+      "sha256": "6dc41cf3edb26c4748ea05550bcedd9949e76394bec8fce589bdbb07db910de0",
+      "source_git_blob_sha": "f6bcc565c8d49b022a7389feb805db9adad3fbb7",
+      "source_git_mode": "100644",
+      "bytes": 4080
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_bar_stacked_composition.md",
+      "sha256": "fdd2e0ab1d3779fdaee2262ce6853f5dc9b58c28a7184fdb883d07a1f868ff6d",
+      "source_git_blob_sha": "291483db6949112611ce281d09236a7dbbf774ec",
+      "source_git_mode": "100644",
+      "bytes": 4418
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_concept_density.md",
+      "sha256": "f189c05958842cefbad727ee25dee0020cdfeae0a361d0841884e584fa3bf034",
+      "source_git_blob_sha": "9ca7e4d2c7456457b52537f53d7ff1be228fe8b1",
+      "source_git_mode": "100644",
+      "bytes": 3271
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_graph_diffusion.md",
+      "sha256": "b8dd2dc842c46a156791456e584d0275a2e5f00fbb16ac8482edf179b67e705a",
+      "source_git_blob_sha": "e773627cb22d8ca1223b016bd1fd806e5891e606",
+      "source_git_mode": "100644",
+      "bytes": 3005
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_heatmap_annotated.md",
+      "sha256": "55fc6f051c3fbafbe8e6eb6ba03911a0c95cc471f609605d59e7dcf1b5de5d33",
+      "source_git_blob_sha": "b9d41af17e956e984d4b7ed2d82cb5dc9ac36466",
+      "source_git_mode": "100644",
+      "bytes": 5371
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_line_alpha_graded.md",
+      "sha256": "309ce9dbfcb8b4bfef9425694521b2e1e41d9ba23cece0559f302d33a8232235",
+      "source_git_blob_sha": "1e888b2ab99813eea902dd0ecca314a9625aded7",
+      "source_git_mode": "100644",
+      "bytes": 2665
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_line_sweep.md",
+      "sha256": "5ac944d073cbc51d927e4d89a7f258ed448848afe34b0dd5d1da55e5616f7c3d",
+      "source_git_blob_sha": "033d15d00017adfd6cc1cfd85c751471e8feb952",
+      "source_git_mode": "100644",
+      "bytes": 4489
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_radar_multirange.md",
+      "sha256": "80a9105ba7d1a37038b7baaf84142a1123e27c31ca1bba99bebb47551014eca9",
+      "source_git_blob_sha": "a3cdc13af47453f011a234e363378893007c9e4b",
+      "source_git_mode": "100644",
+      "bytes": 3456
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_sphere_illustration.md",
+      "sha256": "980fe159f3e2ffd6d8c65f940543dfc259e93244ad50f2f03691ad44b3310fad",
+      "source_git_blob_sha": "e9956521c318456b2655a0be592e244d7c642f03",
+      "source_git_mode": "100644",
+      "bytes": 4207
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_surface_landscape.md",
+      "sha256": "4851611e6cd1f3258eac5b7f902aacbb8945616a21aaee018bb7b383ca480c7d",
+      "source_git_blob_sha": "c62e5f252da33a96518aa5cd9efdaeda126c2aaa",
+      "source_git_mode": "100644",
+      "bytes": 3620
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/f4p_trend_month_events.md",
+      "sha256": "5a39886b84c466608fc5a71773a32d8c6e1ad1d192a2de9d88db332956930e28",
+      "source_git_blob_sha": "1c98e7af88b996a5b190868e0019dbb0ad40ba8c",
+      "source_git_mode": "100644",
+      "bytes": 3792
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/line_confidence_band.md",
+      "sha256": "0584bd3aab3e9adc74d1f235454cb79435dec9797cfbce4359ef9bdab49e0763",
+      "source_git_blob_sha": "eb54ebe6f31d2974d1bf4791082964b823eec68c",
+      "source_git_mode": "100644",
+      "bytes": 2811
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/line_loss_with_inset.md",
+      "sha256": "eabcb5bb935e30765abae1aeff47dba5fe2a87c2de1360cd44cba554efbf5c27",
+      "source_git_blob_sha": "63bc6bce00dfbcda933a098ecf01279fe79560d0",
+      "source_git_mode": "100644",
+      "bytes": 2310
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/line_training_curve.md",
+      "sha256": "56b921cceb0db5dbb69ec2957f92d78ad549375f39ca7569b89cf33d7233e173",
+      "source_git_blob_sha": "c148f85efd698a38c35c42822334281474275761",
+      "source_git_mode": "100644",
+      "bytes": 1202
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/radar_dual_series.md",
+      "sha256": "25f149f2ba84e649b83ad1ebf03cb134a802ba296fd86e806eb6a35d4af92a8e",
+      "source_git_blob_sha": "0518befa93f003fb818f315e5e675e770c82184a",
+      "source_git_mode": "100644",
+      "bytes": 2285
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/scatter_broken_axis.md",
+      "sha256": "80486f7e1a69dd9a38166840d82de75afb617ea5c4585feb8ecf79ce7dcb97ef",
+      "source_git_blob_sha": "339372b6b6ad7fc5289aabbe589e0f7a340dcb48",
+      "source_git_mode": "100644",
+      "bytes": 2195
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/styles/scatter_tsne_cluster.md",
+      "sha256": "06fe5d439bbe8799a20c820a5829b5a5a8109e4da62a08fa9116e00002e238a3",
+      "source_git_blob_sha": "93f70415c43f9b0ad81d912128758cc7a6efb68a",
+      "source_git_mode": "100644",
+      "bytes": 2280
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/visual-review.md",
+      "sha256": "fed777c915c63e4387fe8aea460a660206d0f4bbb975d33b9b6a2de7cb45c673",
+      "source_git_blob_sha": "b27fb252295af04666ac3074103b4cbcc252d295",
+      "source_git_mode": "100644",
+      "bytes": 6100
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/references/viz-pitfalls.md",
+      "sha256": "52b2ea0499f91e59e514a80552c9609d76e4cd893c589e7dc09fcd2e5941fa85",
+      "source_git_blob_sha": "4cb54ee337157e22d7c6d712025d8ec15f260853",
+      "source_git_mode": "100644",
+      "bytes": 10136
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/academic_figure_pref.py",
+      "sha256": "c6c705c89958f56725d5f4c844913794c260155ed2a18ca861e9dc78ae8ef758",
+      "source_git_blob_sha": "8e5f417f7c8c81ce13b0fd78eb87eb1ed2f81a6c",
+      "source_git_mode": "100644",
+      "bytes": 3171
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/audit_pdf_text.py",
+      "sha256": "1e9dc5a5a840ca4848970c4e27bb7be015904e0b51e31f1ec25c6f824e3862cb",
+      "source_git_blob_sha": "4dd4cb8640cdea14990ee5435d5c1e7acccf3429",
+      "source_git_mode": "100644",
+      "bytes": 6865
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/bar_memevolve.py",
+      "sha256": "d92b8c9a82d113a99e00c3fa5eeef1373822060befd446eeaa7e047f4b0b28cc",
+      "source_git_blob_sha": "ab085d6fb75ce547ca2f54a39412ba9ff11feca2",
+      "source_git_mode": "100644",
+      "bytes": 5241
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/bar_spice.py",
+      "sha256": "75f0f703b692be32eb4bd85fe3a1e7814934efde3c68bb129032e16fd49b572c",
+      "source_git_blob_sha": "5fd97ed9cb8809829ce7cac23ef84b3bd19f9f1e",
+      "source_git_mode": "100644",
+      "bytes": 7235
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/classwise_iou_table.py",
+      "sha256": "2d7e82a807fabb0c1e9fac6fb950f7e20a82edf34e89f6d107f5bb1f129b5da6",
+      "source_git_blob_sha": "b9f9225813956aca0511fe5073f105999c32314c",
+      "source_git_mode": "100644",
+      "bytes": 4668
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figstyle.py",
+      "sha256": "003b19efa3ac13af79eb537a8adbc04921458de28db4f0816baca0cb86a68990",
+      "source_git_blob_sha": "54c751e330202b07491e3168ab94f26ffbb30fdd",
+      "source_git_mode": "100644",
+      "bytes": 19758
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_Brainteaser/plot_brute_force.py",
+      "sha256": "92eb2f496b1285456cb8075d523ec3a41d16d6febfaa6c0b9be68454280ed5f1",
+      "source_git_blob_sha": "d34ff0c609e0da96b8fd8ea6f65ab1666239b368",
+      "source_git_mode": "100644",
+      "bytes": 10751
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_Brainteaser/plot_correctness_by_category.py",
+      "sha256": "0083f39db36110b9e0bf8fe5217b07d4594c2a603102caf97292007798a2f542",
+      "source_git_blob_sha": "4ccbd19822835ed4526fef458be6a99e6a1c44a3",
+      "source_git_mode": "100644",
+      "bytes": 6997
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_Brainteaser/plot_correctness_by_subcategory.py",
+      "sha256": "38ba63725e8e17a1f941cd8fe89466ca32d48e4edad9e81d633dc351f984a1fc",
+      "source_git_blob_sha": "e730435f93aaa73f73031d258f7fe50aea2ef0da",
+      "source_git_mode": "100644",
+      "bytes": 7105
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_Brainteaser/plot_rewriting.py",
+      "sha256": "f141f996abb6370539518a7e0346aa0abb754a6340cc1a5ba5756f380399c832",
+      "source_git_blob_sha": "e823cb8e010bd41d719314580579ed6c6072cbef",
+      "source_git_mode": "100644",
+      "bytes": 4260
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_Brainteaser/plot_selfcorrection_math.py",
+      "sha256": "52c177cbd7971ec28661eb36688db7ec4bf8411b75f64604ee1dcd16c4f7707a",
+      "source_git_blob_sha": "0276349e1cbe1cd2fe30aed6e9834a5ce509e89e",
+      "source_git_mode": "100644",
+      "bytes": 4601
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_CellSpliceNet/plot_ablation.py",
+      "sha256": "491d6b08fccf7e08c6601d71cefbbfa4bcfb0a095cdac58d7dd4db3835447017",
+      "source_git_blob_sha": "79f848acec2bbef91e62400749f53f2e13974aab",
+      "source_git_mode": "100644",
+      "bytes": 3530
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_CellSpliceNet/plot_comparison.py",
+      "sha256": "11e9d2cf3ac0d23bf1b8b90d1e0689afa1135697f26b78385b35c1c268364ace",
+      "source_git_blob_sha": "ce894afccf008f06aa7db30d9b380e0515986bae",
+      "source_git_mode": "100644",
+      "bytes": 7199
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_Cflows/diffusion_swiss_roll.py",
+      "sha256": "c3533dbc50135bf471624e3d262317f731c6899d051461e80aa02df3ceaa0308",
+      "source_git_blob_sha": "fe150f45fe7e30040fee63b3e4c14b9b1b00160a",
+      "source_git_mode": "100644",
+      "bytes": 4194
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_Cflows/plot_comparison_Ablation.py",
+      "sha256": "3945fc60f7ae1fd0340c699c3c9f9c09479fd5d11dbbf7f075c8b372a7478496",
+      "source_git_blob_sha": "8246492c1d65af2d81514f7d162729add9321611",
+      "source_git_mode": "100644",
+      "bytes": 3197
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_Cflows/plot_comparison_GeneRegulatory.py",
+      "sha256": "7919b365159fb2c9e81833cfc8dac8738ac5c0267a940802581ce5b302434024",
+      "source_git_blob_sha": "69ff247c34732d756b40d2c3fe8b744e4eda39ea",
+      "source_git_mode": "100644",
+      "bytes": 3731
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_Cflows/plot_comparison_Trajectory.py",
+      "sha256": "b60e6a9d466ee7dc1a701badf09637dc6cc5ea2deca494833add65b2cd132ed9",
+      "source_git_blob_sha": "092d042e3571c423cb286e8684d42292fe729f6f",
+      "source_git_mode": "100644",
+      "bytes": 3638
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_Dispersion/plot_idea.py",
+      "sha256": "607c2cac81aa9ccc48a53fcc02ed61c58cdc24007372b5d976b608df55def9e0",
+      "source_git_blob_sha": "3ef4c975eb1f61d2fd45d54a92de01e4a2ffc74e",
+      "source_git_mode": "100644",
+      "bytes": 3309
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_Dispersion/plot_illustration.py",
+      "sha256": "9e62fd7fdca2c9cc01e2a39a1be12b838ffe891090860d6936cb764116a7d4b6",
+      "source_git_blob_sha": "e4ede4244d10433700ef357d6c91aebf1ef95557",
+      "source_git_mode": "100644",
+      "bytes": 16357
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_ImmunoStruct/plot_bars.py",
+      "sha256": "e933463ba53fdf65a2d825bc4fa6a6a42ed65a31045825d99fbea37db20cf265",
+      "source_git_blob_sha": "6196923ba8b2d4bd072f963c539401f1956b2c61",
+      "source_git_mode": "100644",
+      "bytes": 8746
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_ImmunoStruct/raw_data.py",
+      "sha256": "1d932f752f8d4bf08667df5e13537960569ab45d55f520940f73c23f1a398f06",
+      "source_git_blob_sha": "aed5f6972b102bba93293781861f3e88de091cd0",
+      "source_git_mode": "100644",
+      "bytes": 4589
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_RNAGenScape/plot_comparison.py",
+      "sha256": "a1c0252925fdf91353307a07954239d9bb330b1fb5df645ee82438b804400d3d",
+      "source_git_blob_sha": "7bc025dd9db07ddcc0eb4dd9150e58e8694afae9",
+      "source_git_mode": "100644",
+      "bytes": 12894
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_RNAGenScape/plot_hole_manifold.py",
+      "sha256": "f185dc5357c28647a174ad9b21d4a8878930132ecf4d56e3f0baa7f42fc807c5",
+      "source_git_blob_sha": "a07bf6d7a6fb57459cb2730fed39f13e54590385",
+      "source_git_mode": "100644",
+      "bytes": 3018
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_RNAGenScape/plot_manifold.py",
+      "sha256": "551a723a0760990522d5c16d806b64b33a9b508bf749aa178b1354932bff4b42",
+      "source_git_blob_sha": "7e44e075362b9c221b7d28a39b028423b85ee8bf",
+      "source_git_mode": "100644",
+      "bytes": 2343
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_RNAGenScape/plot_sweep.py",
+      "sha256": "e8fff5d8544452a418a342543ee6450f728ed5a17b63060a21cb7f302801a219",
+      "source_git_blob_sha": "f5b005183e543e13fd23914d2339e644556c0a61",
+      "source_git_mode": "100644",
+      "bytes": 3801
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_VIGIL/plot_ablation.py",
+      "sha256": "7583ae9b390d31c97bbc5f445daa8d845f17372fad8152a2b63015536e1e827b",
+      "source_git_blob_sha": "1cc76e5d94e2d454e9117cae45529a961d137472",
+      "source_git_mode": "100644",
+      "bytes": 6759
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_VIGIL/plot_comparison_radar.py",
+      "sha256": "5ed620656b0584117edc28064d53d0201852a671e12d2405f58a3456e452174a",
+      "source_git_blob_sha": "e4be0c87f1430ccf2cc5d43c23873ad416b5a3ae",
+      "source_git_mode": "100644",
+      "bytes": 7971
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_VIGIL/plot_concept.py",
+      "sha256": "2fc758cce7f8883c16c6aee72b953d9c40cb79f67f82edbf7d281ae298667374",
+      "source_git_blob_sha": "8e0c17dec478bde3325e2e246d737c39945f7243",
+      "source_git_mode": "100644",
+      "bytes": 9762
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_VIGIL/plot_posttraining.py",
+      "sha256": "76ebb883166056da980bb7933f91d5a8e1b81931d7891b09aa99583c9e09a59c",
+      "source_git_blob_sha": "f83b659f455ad0b2108bd7c0574550b75721201b",
+      "source_git_mode": "100644",
+      "bytes": 3527
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_ophthal_review/plot_composition.py",
+      "sha256": "dd9d44ffba6d9f5410690f9296e05f4b628160177363b0b82d05276c4f40b633",
+      "source_git_blob_sha": "98e1e69d19fc898ac145a4034b9697551e51e398",
+      "source_git_mode": "100644",
+      "bytes": 3921
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/figures4papers/figure_ophthal_review/plot_trend.py",
+      "sha256": "6cdb6443c8422ffa199555767459c96022e5c76acc2f1e952ee9543ff6e78cfa",
+      "source_git_blob_sha": "2ba3310dfc9f0e9d0cd7ab39372ad9230022830e",
+      "source_git_mode": "100644",
+      "bytes": 6647
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/line_aime.py",
+      "sha256": "7ebd2d60fcbf34ef3fe6a0433d727a9d5742c03ff83e8fe39e1df20ac4bf4418",
+      "source_git_blob_sha": "55a71d312c9288285fde3e820de03b05653996dd",
+      "source_git_mode": "100644",
+      "bytes": 3092
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/line_loss_inset.py",
+      "sha256": "e1f49be9242136d683c3da453118412ce7f9ddb4d0b4402395a2670d896d9426",
+      "source_git_blob_sha": "dd9d34a15656675448544ed29d4ed923a78a81cb",
+      "source_git_mode": "100644",
+      "bytes": 6428
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/line_selfdistill.py",
+      "sha256": "70bf8d6954d519c4f92694902f326c259471a40947173f6e9dd2e853fdf4d97e",
+      "source_git_blob_sha": "73bf9bb543e6ca000fac322e76fd87a93a1b9daf",
+      "source_git_mode": "100644",
+      "bytes": 8589
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/radar_dora.py",
+      "sha256": "52c617f26bf5f2795fdd2b2871d5fbfa178ddcaf5a659869a62bddd188b05ee8",
+      "source_git_blob_sha": "c91a9ee24d980f4672e39a136af0248968c3467d",
+      "source_git_mode": "100644",
+      "bytes": 4869
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/scatter_break.py",
+      "sha256": "2ff40fadfe1aab51d9a37c57aaf5b1ec72ec9e695f42529df7a31aa55accfa3e",
+      "source_git_blob_sha": "aa0a1b31a5c44fbb01240e9f1a8489e8c186f6b2",
+      "source_git_mode": "100644",
+      "bytes": 6340
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/scatter_tsne.py",
+      "sha256": "02d67d7fb7cf6e1f090af95ceb615f7de45de92619d5da6fe9873af5284ef66b",
+      "source_git_blob_sha": "51b7393b51c7b82aac30c651323044a97af52874",
+      "source_git_mode": "100644",
+      "bytes": 5883
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/scripts/visual_qa.py",
+      "sha256": "c9a8bcdd2b78d4ca7811858fa88e6950d0960fef3176ff38feecb81ac8b2ed69",
+      "source_git_blob_sha": "2ef3e9a22abd032180b1f6c668a77fc8aa77466d",
+      "source_git_mode": "100644",
+      "bytes": 17128
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/tests/audit-pdf-text.test.mjs",
+      "sha256": "87d1329f38ef34dfbe69a17666979c3e2b5d33d990c12bc179cf496ccffedf39",
+      "source_git_blob_sha": "4ca9b3cd53eba54569e303c511ece15a2683bd47",
+      "source_git_mode": "100644",
+      "bytes": 4100
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/tests/f4p-scripts.test.mjs",
+      "sha256": "8d45610ad171fec393b67cb18f4c20d7ccee80a8078bd64745b03cde9fe6dca5",
+      "source_git_blob_sha": "4c5c8ad6329debe2a334151bdb055cce09cfb20c",
+      "source_git_mode": "100644",
+      "bytes": 6103
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/tests/figstyle.test.mjs",
+      "sha256": "ac2f5edce47f9564b7edd6fc4e7e614fa916ca260d30fcc48c4adfef87ee0c25",
+      "source_git_blob_sha": "1f4ab4b41957f9e358b3be499c9bc76aac103317",
+      "source_git_mode": "100644",
+      "bytes": 8362
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/tests/pref-script.test.mjs",
+      "sha256": "b77a4ef4012bc6dacc7b3efed286c01df3db96c4c58d7be80c71567f12e5a47d",
+      "source_git_blob_sha": "1219ad74f9a3a40b976a898826d06607923696d5",
+      "source_git_mode": "100644",
+      "bytes": 3066
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/tests/reference-paths.test.mjs",
+      "sha256": "2e362f2257dd8c86fa6dcfbf1025ae18f5e845ec6afc9872212e0b13f68c5c24",
+      "source_git_blob_sha": "3a7bbe553001ba76498bc0f9458202f1bfcdf4a2",
+      "source_git_mode": "100644",
+      "bytes": 2170
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/tests/style-scripts.test.mjs",
+      "sha256": "c5343a29de7396772515e3530d40702a0f5855d4a2c374007545860a6f466d36",
+      "source_git_blob_sha": "db4a93ad275d2c73f709355179010fe830514070",
+      "source_git_mode": "100644",
+      "bytes": 3136
+    },
+    {
+      "source_path": "skills/academic-research-tools/academic-figure/tests/visual-qa.test.mjs",
+      "sha256": "4503efaae22efd3571b5938245bc913145c5233684d3c3de12deddbc03e7d8cc",
+      "source_git_blob_sha": "d0b738dbaa814f1cdc9d63326ec2b2a584ebf2f9",
+      "source_git_mode": "100644",
+      "bytes": 5593
+    }
+  ]
+}

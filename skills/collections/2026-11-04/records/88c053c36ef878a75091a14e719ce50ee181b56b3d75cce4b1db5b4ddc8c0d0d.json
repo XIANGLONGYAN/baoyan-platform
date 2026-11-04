@@ -1,0 +1,93 @@
+{
+  "id": "agentscope-ai/QwenPaw@f56c672c0aaa0bc1cc43934e79c1f01a4c18541e:src/qwenpaw/agents/skills/make-skill-zh/SKILL.md",
+  "repository": "agentscope-ai/QwenPaw",
+  "source_url": "https://github.com/agentscope-ai/QwenPaw/blob/f56c672c0aaa0bc1cc43934e79c1f01a4c18541e/src/qwenpaw/agents/skills/make-skill-zh/SKILL.md",
+  "source_path": "src/qwenpaw/agents/skills/make-skill-zh/SKILL.md",
+  "source_commit": "f56c672c0aaa0bc1cc43934e79c1f01a4c18541e",
+  "retrieved_at": "2026-11-04T20:43:56.677759+00:00",
+  "source_git_blob_sha": "fb1037c34615343d628982a75c4ebcc007a3411d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 37346,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "make-skill",
+  "description": "将当前对话中可复用的决策、知识、模板或工作流创建为聚焦的 workspace Skill。适用于带 focus 参数的 /make-skill，以及“保存这个流程”“把它做成 skill”等请求；不适用于一次性总结或普通文件创建。",
+  "sha256": "1fe5d4d6ff4942cb6a0402b770e32238e244c3cb1e18b729931373899a3886a7",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "src/qwenpaw/agents/skills/make-skill-zh/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/agentscope-ai/QwenPaw/f56c672c0aaa/src/qwenpaw/agents/skills/make-skill-zh/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/qwenpaw/agents/skills/make-skill-zh/references/behavior-testing.md",
+      "sha256": "60713cc9659d83313920761042cba49f851837d6aa4d40c8528f6855cb123888",
+      "source_git_blob_sha": "9d475f211b0f26eebc9623c8ea2e6d3116aa6199",
+      "source_git_mode": "100644",
+      "bytes": 2222
+    },
+    {
+      "source_path": "src/qwenpaw/agents/skills/make-skill-zh/references/run-batch.md",
+      "sha256": "3a4b6cf873f46ee49b96ed8c8f7a385897dfbc4f3d97405d13d200dddd2b36f5",
+      "source_git_blob_sha": "5eff51077deb50673903f7f6a2b9bed74052cb7e",
+      "source_git_mode": "100644",
+      "bytes": 5453
+    },
+    {
+      "source_path": "src/qwenpaw/agents/skills/make-skill-zh/references/type-and-package.md",
+      "sha256": "f6344e5a7685a3d9f0f228411b83bd7699e4bf326ae44184c81b0495db63a0a4",
+      "source_git_blob_sha": "b87c042eed32ab620dcebc0327b8ef28a7fda723",
+      "source_git_mode": "100644",
+      "bytes": 1719
+    },
+    {
+      "source_path": "src/qwenpaw/agents/skills/make-skill-zh/scripts/create_plan.py",
+      "sha256": "689dcbc798c922d604ea5115f356c2274e6cedbdf00d097c04de25a4ea454553",
+      "source_git_blob_sha": "49ff33d6016a3681bdf5487728cc8a589ab2b496",
+      "source_git_mode": "100644",
+      "bytes": 17590
+    },
+    {
+      "source_path": "src/qwenpaw/agents/skills/make-skill-zh/scripts/init_draft.py",
+      "sha256": "7ca8ef106d615ebcefcc1d567e556aca256d18b2cc2a85729c8de4634a9fea2a",
+      "source_git_blob_sha": "60942cd4c6e13873e2a1b13d323348332652a1c3",
+      "source_git_mode": "100644",
+      "bytes": 2943
+    },
+    {
+      "source_path": "src/qwenpaw/agents/skills/make-skill-zh/scripts/native_cli.py",
+      "sha256": "713253a17f60aabd6127a8dc3e36c1ebca45ab080f4458f89c5ff89894f14a25",
+      "source_git_blob_sha": "b4cd3336ae12b6f8f7c4a5616b18cb2684a7756b",
+      "source_git_mode": "100644",
+      "bytes": 1145
+    },
+    {
+      "source_path": "src/qwenpaw/agents/skills/make-skill-zh/scripts/publish_skill.py",
+      "sha256": "707ae125fdf1a5e8dfd276916f417aa03af7701829697f544d5b99f423940786",
+      "source_git_blob_sha": "47d7b7fdde5a4107499135fbe396efd99812d20a",
+      "source_git_mode": "100644",
+      "bytes": 5869
+    },
+    {
+      "source_path": "src/qwenpaw/agents/skills/make-skill-zh/scripts/validate_skill.py",
+      "sha256": "f0694db45df3417407047534431561b76c4697952f24bf5381e1a342353b9ba1",
+      "source_git_blob_sha": "0f06c5d336a99d0c0e50fc2a64efb649c1365db9",
+      "source_git_mode": "100644",
+      "bytes": 18069
+    }
+  ]
+}

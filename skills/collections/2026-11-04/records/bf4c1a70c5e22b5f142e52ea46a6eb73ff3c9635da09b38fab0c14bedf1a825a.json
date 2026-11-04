@@ -4,22 +4,29 @@
   "source_url": "https://github.com/jwynia/agent-skills/blob/e02ec7e226a6e4f8419fd3b88a1d8e472d421b32/skills/creative/fiction/application/list-builder/SKILL.md",
   "source_path": "skills/creative/fiction/application/list-builder/SKILL.md",
   "source_commit": "e02ec7e226a6e4f8419fd3b88a1d8e472d421b32",
-  "retrieved_at": "2026-11-04T16:18:43.889061+00:00",
+  "retrieved_at": "2026-11-04T21:05:20.315746+00:00",
   "source_git_blob_sha": "d8cb53c91244dd6bf26ae28b7884bacbcffb8c35",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 180,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
     "skills.sh:initial:information:web research",
     "skills.sh:initial:language:translation"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:18:43.889061+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "list-builder",
-  "description": "Build comprehensive randomization lists for creative entropy. Use when you need to create or expand lists",
+  "description": "Build comprehensive randomization lists for creative entropy. Use when you need to create or expand lists of story elements (professions, locations, objects, names, etc.) for use with entropy tools. Leverages research sources like Kiwix/Wikipedia to build lists with good variety and size.",
   "sha256": "244e6eab5d3fc49ac1724e76ae4dad11997137edcf11565764370f167d3ea4fd",
   "candidate_categories": [
     "information",
@@ -31,9 +38,24 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/jwynia/agent-skills/e02ec7e226a6/skills/creative/fiction/application/list-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/creative/fiction/application/list-builder/references/dataset-quality-criteria.md",
+      "sha256": "075ecff2715b774a70c73d3a3f0625ee6e5845285321282b07318662904a085f",
+      "source_git_blob_sha": "086e140409f7da27ac5a2c6fc38ac0dddf06d6b5",
+      "source_git_mode": "100644",
+      "bytes": 7531
+    },
+    {
+      "source_path": "skills/creative/fiction/application/list-builder/scripts/validate-list.ts",
+      "sha256": "3fcd257a95af6d4256e407d529a0e99075ad5614414d7fbe2ad920541b54a2b7",
+      "source_git_blob_sha": "4eb2c8e4bc0ed3628c408c673b665badb728c947",
+      "source_git_mode": "100644",
+      "bytes": 8943
+    }
+  ]
 }

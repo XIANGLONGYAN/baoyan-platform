@@ -4,22 +4,29 @@
   "source_url": "https://github.com/jwynia/agent-skills/blob/e02ec7e226a6e4f8419fd3b88a1d8e472d421b32/skills/general/document-processing/pdf/pdf-generator/SKILL.md",
   "source_path": "skills/general/document-processing/pdf/pdf-generator/SKILL.md",
   "source_commit": "e02ec7e226a6e4f8419fd3b88a1d8e472d421b32",
-  "retrieved_at": "2026-11-04T16:19:08.384482+00:00",
+  "retrieved_at": "2026-11-04T21:57:29.548537+00:00",
   "source_git_blob_sha": "9f7fcba3fc69de19949145a3af975c2676326ec4",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 180,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
     "skills.sh:initial:information:web research",
     "skills.sh:initial:language:translation"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:19:08.384482+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "pdf-generator",
-  "description": "Create and manipulate PDF files programmatically. Use when the user needs to generate PDFs, fill PDF",
+  "description": "Create and manipulate PDF files programmatically. Use when the user needs to generate PDFs, fill PDF forms, extract PDF content, add watermarks/overlays, or merge documents. Supports both template-based generation (form filling, overlays) and from-scratch creation. Keywords: PDF, document, form, fillable, merge, watermark, extract, text, report.",
   "sha256": "6548f4690937889b1aa084aa5b2790fa37cfce1a3354fb2324a6f873fd005dbb",
   "candidate_categories": [
     "profile",
@@ -31,9 +38,31 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/jwynia/agent-skills/e02ec7e226a6/skills/general/document-processing/pdf/pdf-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/general/document-processing/pdf/pdf-generator/scripts/analyze-template.ts",
+      "sha256": "0a4d055876e978157f7429b474b0b74c0df6754b8cd54db63b3974d46fb80d7c",
+      "source_git_blob_sha": "ce77a2c5646bbc1f311ca4a561f968c7ce304cd7",
+      "source_git_mode": "100644",
+      "bytes": 10341
+    },
+    {
+      "source_path": "skills/general/document-processing/pdf/pdf-generator/scripts/generate-from-template.ts",
+      "sha256": "890561067d6c698b05bf63d6b13f314eddf7ad4034f7d4a88730182975c9a102",
+      "source_git_blob_sha": "e16e10643fcba840dd849e296bae4a980f320887",
+      "source_git_mode": "100644",
+      "bytes": 14216
+    },
+    {
+      "source_path": "skills/general/document-processing/pdf/pdf-generator/scripts/generate-scratch.ts",
+      "sha256": "f338eff0811757ace6cce454edb07536b7ed60dbd02b5d22ba420b53261a4403",
+      "source_git_blob_sha": "928ffdfad2f5f758dad7444e9b094ca2e12b8774",
+      "source_git_mode": "100644",
+      "bytes": 13758
+    }
+  ]
 }

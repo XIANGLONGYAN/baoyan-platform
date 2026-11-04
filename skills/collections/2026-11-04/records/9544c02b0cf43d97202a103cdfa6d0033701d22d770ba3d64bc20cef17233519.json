@@ -1,0 +1,76 @@
+{
+  "id": "skillhub.cn/infimind/ai-hive-solo-lead-video-script@1.0.0@sha256:7d63597cf06abb99fcda84692059c9c8ca21c54abacf6894f76ab26da540ff3a:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-hive-solo-lead-video-script",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:7d63597cf06abb99fcda84692059c9c8ca21c54abacf6894f76ab26da540ff3a",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-hive-solo-lead-video-script?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-hive-solo-lead-video-script&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T20:47:41.597136+00:00",
+  "name": "ai-hive-solo-lead-video-script",
+  "description": "当用户搜索“AI生成短视频获客口播”或提到获客口播,自由职业短视频,服务推广视频,AI口播稿时使用。面向自由职业者、内容创作者、顾问、讲师、个人工作室和接单服务者，用普通人的表达把资料整理、模型选择、生成与验收串成一步步可执行的流程，通过AI-HIVE MCP实时查询可用模型，并交付三秒开头、口播稿、画面提示、字幕、行动引导。不适合在缺少授权或事实资料时直接生成最终结果；付费、批量、发送和公开发布必须另行确认。",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-hive-solo-lead-video-script/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-solo-lead-video-script/1.0.0-7d63597cf06a/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-solo-lead-video-script/1.0.0-7d63597cf06a/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-solo-lead-video-script/1.0.0-7d63597cf06a/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "7d63597cf06abb99fcda84692059c9c8ca21c54abacf6894f76ab26da540ff3a",
+  "sha256": "d0165eeab04b4dfd5d1cae64857b9bd93b5e5ad5348aed8af0754909c344fba6",
+  "provider_sha256": "d0165eeab04b4dfd5d1cae64857b9bd93b5e5ad5348aed8af0754909c344fba6",
+  "resource_files": [
+    {
+      "source_path": "references/workflow.md",
+      "sha256": "b7d4d6992e9a4dbd7515865fddb6f5f7a58834b1b64bfdd28fc1c225ccf99977",
+      "bytes": 1658,
+      "provider_sha256": "b7d4d6992e9a4dbd7515865fddb6f5f7a58834b1b64bfdd28fc1c225ccf99977"
+    },
+    {
+      "source_path": "references/mcp-binding.md",
+      "sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8",
+      "bytes": 4526,
+      "provider_sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8"
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "bb3871b4e1d6beafd56bcb75a50d07df1867c97a3e8ff4d6f7cb811fe4ee3865",
+      "bytes": 589,
+      "provider_sha256": "bb3871b4e1d6beafd56bcb75a50d07df1867c97a3e8ff4d6f7cb811fe4ee3865"
+    },
+    {
+      "source_path": "scripts/plan.py",
+      "sha256": "6cded21d61ed3a8327ab2adf2566294a9e00bcad42c8de967651663a7c1e29c2",
+      "bytes": 1842,
+      "provider_sha256": "6cded21d61ed3a8327ab2adf2566294a9e00bcad42c8de967651663a7c1e29c2"
+    },
+    {
+      "source_path": "scripts/ai_hive_mcp.py",
+      "sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6",
+      "bytes": 6857,
+      "provider_sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "7e2223ec90ae9d2b358ee55f55b3e7f02054a31d2fdc63661bb7c91a04967e85",
+      "bytes": 123,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:导师"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

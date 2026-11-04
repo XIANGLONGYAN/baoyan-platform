@@ -1,0 +1,110 @@
+{
+  "id": "CSlawyer1985/legal-skillhub@0228abc54e52e52e41fc56bc5f2fd761938b3d8c:skills/smart-calendar/SKILL.md",
+  "repository": "CSlawyer1985/legal-skillhub",
+  "source_url": "https://github.com/CSlawyer1985/legal-skillhub/blob/0228abc54e52e52e41fc56bc5f2fd761938b3d8c/skills/smart-calendar/SKILL.md",
+  "source_path": "skills/smart-calendar/SKILL.md",
+  "source_commit": "0228abc54e52e52e41fc56bc5f2fd761938b3d8c",
+  "retrieved_at": "2026-11-04T20:03:55.379615+00:00",
+  "source_git_blob_sha": "dd376cec2eb01bd51f078e0e17deb8652ab4f649",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page9",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "smart-calendar",
+  "description": "基于 macOS / iOS 苹果生态的智能日程与待办事项管理 skill。将非结构化输入（口语描述、聊天截图、邮件截图）自动解析为结构化任务，经用户确认后写入 Apple 日历 / 提醒事项，支持标签管理（工作 / 生活 / 自定义）、时间冲突检测、后续更新删除，以及按项目制自动生成工作周报（项目 - 进展 - 待办三级结构）。语言风格定位为专业正式书面语，也适用于其他需要专业书面表达的知识工作场景。单机版：每台 Mac 独立运行，数据本地存储，不做多端同步。",
+  "sha256": "753c4d11a563937f84c0ab3cb3da7db49e43aa4dd0c51374350c493f88862543",
+  "candidate_categories": [
+    "outreach",
+    "language",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/smart-calendar/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/CSlawyer1985/legal-skillhub/0228abc54e52/skills/smart-calendar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/smart-calendar/LICENSE",
+      "sha256": "1069761e1bfad8334a1f32020a09111b51e9aa0e7a3d12654fe64899c2c3478c",
+      "source_git_blob_sha": "f339be60a31a6ae5f7bbc7213fc03d8862266f15",
+      "source_git_mode": "100644",
+      "bytes": 1065
+    },
+    {
+      "source_path": "skills/smart-calendar/README.md",
+      "sha256": "47cf20aca4bb4f2438af21275932f299a6bc14bb001a0e69d996405ab59282c7",
+      "source_git_blob_sha": "e74d4664d294c87fab0488ddcaf32f2fe530fcfa",
+      "source_git_mode": "100644",
+      "bytes": 8920
+    },
+    {
+      "source_path": "skills/smart-calendar/README.zh-CN.md",
+      "sha256": "e0397a30cc374a173e6031274e37fcea8b8450eb29868e8b2e68fc3a774bc4e4",
+      "source_git_blob_sha": "80b3e22e94ccffa1e4288d0c2f46fd7ef5d33fe7",
+      "source_git_mode": "100644",
+      "bytes": 6988
+    },
+    {
+      "source_path": "skills/smart-calendar/references/applescript_api.md",
+      "sha256": "303af3676f165a1da06264a70058a4bde115c65da8006b7263e7e61f1ad685f1",
+      "source_git_blob_sha": "368b48d5b576b0b7953147f68245c7f130c09590",
+      "source_git_mode": "100644",
+      "bytes": 5560
+    },
+    {
+      "source_path": "skills/smart-calendar/scripts/smoke_test.py",
+      "sha256": "c9b7b1f5bb18b316a4abb08bba976fdc9ac7470d657100418a855d7f8084a899",
+      "source_git_blob_sha": "303c4f8526cea75def0b5301182366c43ba2af4f",
+      "source_git_mode": "100644",
+      "bytes": 25515
+    },
+    {
+      "source_path": "skills/smart-calendar/scripts/task_manager.py",
+      "sha256": "f17cab4faa74766d030fbfc04e3f9937be07c89954faab1e0a5e466bc95b38ea",
+      "source_git_blob_sha": "08dc587ca6097fdda41287107dfee32885038804",
+      "source_git_mode": "100644",
+      "bytes": 69818
+    },
+    {
+      "source_path": "skills/smart-calendar/templates/com.smartcalendar.daily.plist.template",
+      "sha256": "3677318eed04834932b6c71574afefed0f4377ddf715f2fb225f6856f6618ced",
+      "source_git_blob_sha": "1c673eb0e10476cfab88cdb25404dda463a7269b",
+      "source_git_mode": "100644",
+      "bytes": 1704
+    },
+    {
+      "source_path": "skills/smart-calendar/templates/com.smartcalendar.weekly.plist.template",
+      "sha256": "67e179f9bd04b8b0b5f887c9622558b9e233cb9edaa1ebc90b298ab3b88bbaee",
+      "source_git_blob_sha": "b91eb61b4c4950de9399959851eaf47763b27ee8",
+      "source_git_mode": "100644",
+      "bytes": 1650
+    },
+    {
+      "source_path": "skills/smart-calendar/templates/weekly_report.md",
+      "sha256": "fa8627e31dbd33b51d243800c49297966b5220f5849ce926e1a763cdc6a18297",
+      "source_git_blob_sha": "cf82c84a6f5f622b49f20e256ab002b036e3ba23",
+      "source_git_mode": "100644",
+      "bytes": 490
+    }
+  ]
+}

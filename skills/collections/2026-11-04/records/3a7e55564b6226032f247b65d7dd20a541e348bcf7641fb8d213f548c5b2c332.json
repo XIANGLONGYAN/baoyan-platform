@@ -4,20 +4,28 @@
   "source_url": "https://github.com/davepoon/buildwithclaude/blob/82ce2112b080810c6b72939201d6a53876116e12/plugins/all-skills/skills/pdf/SKILL.md",
   "source_path": "plugins/all-skills/skills/pdf/SKILL.md",
   "source_commit": "82ce2112b080810c6b72939201d6a53876116e12",
-  "retrieved_at": "2026-11-04T16:00:41.306270+00:00",
+  "retrieved_at": "2026-11-04T20:16:54.573596+00:00",
   "source_git_blob_sha": "0773a0432656fddebc7aaa4b2c1d615df1f57968",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 3720,
   "discovery_origins": [
     "skills.sh:initial:documents:DOCX",
     "skills.sh:initial:documents:文字识别",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:offer comparison:page2",
+    "skillsmp:pagination-followup:论文阅读:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:00:41.306270+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "pdf",
   "description": "Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and",
   "sha256": "902419535460487bf8814a5565db78cc22991b06c14b549241983c6cac8838cd",
@@ -31,9 +39,7 @@
   "license": "custom-review-required",
   "source_license_path": "plugins/all-skills/skills/pdf/LICENSE.txt",
   "declared_skill_license": "Proprietary. LICENSE.txt has complete terms",
+  "license_evidence": "bundled-source-license",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

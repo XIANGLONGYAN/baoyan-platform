@@ -1,0 +1,219 @@
+{
+  "id": "ZJU-REAL/HugAgentOS@00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c:src/backend/extensions/skills/default/pdf-editing/SKILL.md",
+  "repository": "ZJU-REAL/HugAgentOS",
+  "source_url": "https://github.com/ZJU-REAL/HugAgentOS/blob/00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c/src/backend/extensions/skills/default/pdf-editing/SKILL.md",
+  "source_path": "src/backend/extensions/skills/default/pdf-editing/SKILL.md",
+  "source_commit": "00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c",
+  "retrieved_at": "2026-11-04T20:08:17.861715+00:00",
+  "source_git_blob_sha": "bfdc74f51e1e3255537f1f88cb0599db1a4576b0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 628,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:幻灯片:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-editing",
+  "description": "**生成、合并、拆分、抽取页、填表单、读取或重排 .pdf PDF 文档 / 报告 / 表单 / 印刷品 / 标书 / 白皮书** 时使用。既覆盖从零生成印刷级 PDF（含封面·图表）、把 markdown/docx/txt 重排成正式 PDF，也覆盖对已有 PDF 的操作：多份按序合并 / 按页范围或章节拆分 / 抽取指定页 / 填 AcroForm 表单字段 / 提取全文文本或目录。仅当用户要 .pdf 产物、或改/读既有 PDF（含读取大段 PDF 文本）时触发；查阅网页正文、总结文章观点、解释 PDF 概念、修打印机、推荐阅读器、压缩图片 时不要触发。",
+  "sha256": "0b6f5a86b505089d2c0e13e116102ffe62c0b123ee426be6c49fadaf42148581",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/HugAgentOS/00cac9a9e87b/src/backend/extensions/skills/default/pdf-editing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/references/cli-commands.md",
+      "sha256": "5303ffcd4b30fa7378d614c50e1435530d753e931dd09633561cf9831bdf5adf",
+      "source_git_blob_sha": "196a81f00066e74d96dc2214cce469109e73e8e5",
+      "source_git_mode": "100644",
+      "bytes": 7734
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/references/form-fields.md",
+      "sha256": "6e3dde7c06ede13082ea5d3df009badb00af6a50f5e6fe5cbcb349aa2e8cd8d6",
+      "source_git_blob_sha": "a2c50d9851d5b02a6a8f1c753cb5cefaf82323fe",
+      "source_git_mode": "100644",
+      "bytes": 3982
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/references/pitfalls.md",
+      "sha256": "f8ae7793171abb543acb80da61c35d112f8c0212b15531c8c941b87eefdbad5b",
+      "source_git_blob_sha": "0bd8479753e703e7104d140a93e8551b4f712793",
+      "source_git_mode": "100644",
+      "bytes": 4482
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/references/workflows.md",
+      "sha256": "83d4d6c5f63797c01736b4d2c8725a1cb132e6d140704c72e2093aaadf4a15dc",
+      "source_git_blob_sha": "1bbc956389c696dc294d044526fa0a251b50da39",
+      "source_git_mode": "100644",
+      "bytes": 6308
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/_common.py",
+      "sha256": "cd0b83eccbe39bf1ab07ceffe495ddb00b711ba1d06ec93f5bea11e19de2e9be",
+      "source_git_blob_sha": "049fd3f5f223bf59e7092ba44b32b13d7e420b6d",
+      "source_git_mode": "100644",
+      "bytes": 7830
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/cli.py",
+      "sha256": "60e44940b238c12c8963555a212c03e89cc8700dc88fa5cd797264cad05df00b",
+      "source_git_blob_sha": "125f4ff7116225a38cf83b3f47dc8f538a1d0ba6",
+      "source_git_mode": "100644",
+      "bytes": 2359
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/create.py",
+      "sha256": "1c2eff922f0a928c696422745c139c9639b1c829d23f4d96a9b40e666b07e7e7",
+      "source_git_blob_sha": "bb1ad9ff4df25c7c1b513a90e200390e805ee9d6",
+      "source_git_mode": "100644",
+      "bytes": 4969
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/engine/__init__.py",
+      "sha256": "0938da425b484b207e2705fa5a5d8e8af3cae8b42580335484f5bbb935eb1cf1",
+      "source_git_blob_sha": "41a6f15f6175bf01de2a4f949ae08e341702edde",
+      "source_git_mode": "100644",
+      "bytes": 594
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/engine/_body.py",
+      "sha256": "981de43a283021d0c1cf6d70d680df8704721ff6a51f57834987f96d06bbaeb2",
+      "source_git_blob_sha": "c84147b67ed0290a5eee109c76d28801da1eee88",
+      "source_git_mode": "100644",
+      "bytes": 45877
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/engine/_cover_html.py",
+      "sha256": "333c041a25e627f1b7c3a2649f2f66f4866fc1de52619b2b2fbcc6bfc5c6e74f",
+      "source_git_blob_sha": "b9676f6b77a7e03a84389f0b6fb50ad20a8e7a59",
+      "source_git_mode": "100644",
+      "bytes": 48448
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/engine/_handle.py",
+      "sha256": "4d436f5630bced60a61336b9558cc83d0705684b359e98e753be0b9560ad48e6",
+      "source_git_blob_sha": "a14a78b1bd92ffdae96f1f934a1ca249ebff7c31",
+      "source_git_mode": "100644",
+      "bytes": 2708
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/engine/_merge.py",
+      "sha256": "ed4a5dadfeac4f7035877aef202a2f5da120497bd1034c3062c0078aefa2b1b9",
+      "source_git_blob_sha": "9a7c3225bfa826796f7a3ad236225fe41d40083a",
+      "source_git_mode": "100644",
+      "bytes": 3683
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/engine/_palette.py",
+      "sha256": "f3e08df140d243e70299f7124a91bb13b1c5c8f26870cb97d16c2cb9fa747f8a",
+      "source_git_blob_sha": "0c4b84d94aebff5bd507e63668a2f6a8eb687870",
+      "source_git_mode": "100644",
+      "bytes": 20930
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/engine/_reformat.py",
+      "sha256": "1baed4d0c87a5f5472f78f34ba980b75c3e390f0e7462747dd5c68074f03ae9e",
+      "source_git_blob_sha": "cb38f02371bd0735831c2e4cbd455f7f72473677",
+      "source_git_mode": "100644",
+      "bytes": 17697
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/engine/creator.py",
+      "sha256": "75a962b23a2be76d17b81842a547f4ae636041ab9b52139a7971da46ac4e39dc",
+      "source_git_blob_sha": "f97bac5440b40eafa1c91936fc2cdb5a06e48389",
+      "source_git_mode": "100644",
+      "bytes": 9822
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/engine/form.py",
+      "sha256": "fb5eceb045fd7cd0b6dadd754b45537e7c7a2e0804ab61c781ca44fc87804d2c",
+      "source_git_blob_sha": "fc9b503184dfb0ac2dbc07af714cb73f032ad6ba",
+      "source_git_mode": "100644",
+      "bytes": 10375
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/engine/merger.py",
+      "sha256": "f628bde5eead363fc77f69a2b0226f0a6403fab594efe902019d3360afc4d539",
+      "source_git_blob_sha": "951b16c032667d833eff72bf4ebb743c8fdfe93f",
+      "source_git_mode": "100644",
+      "bytes": 1694
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/engine/node_scripts/render_cover.js",
+      "sha256": "8fd0b01d053a76b9b984548c956fbd95dc0249a34bf6a8fa388793d4e348ea10",
+      "source_git_blob_sha": "39d4500b06a9928dd820f0b77671f196de0d0946",
+      "source_git_mode": "100644",
+      "bytes": 4151
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/engine/reader.py",
+      "sha256": "606969f5124fdbaa69d28ac52847aab3120dd36ea1a68e239a511301ed1da9fc",
+      "source_git_blob_sha": "9bbbe462a53b27e63eb54edab9ece7c2ed7fae55",
+      "source_git_mode": "100644",
+      "bytes": 3597
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/engine/splitter.py",
+      "sha256": "fe60b84a227497f264fecbdd1ad13ef673103715f3b8ef1fa94545e4fc3512c8",
+      "source_git_blob_sha": "ed5b0f2281f1b01d2a93eb71d025e66bc7eedd69",
+      "source_git_mode": "100644",
+      "bytes": 2737
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/fill_form.py",
+      "sha256": "38bc482509d443c0c199b4973e19117f5579e5bb5194e6f36b3b458b392f10ad",
+      "source_git_blob_sha": "4ec0f8e0abe85c6760bcb1d0de9255e6ec75edb8",
+      "source_git_mode": "100644",
+      "bytes": 2356
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/merge.py",
+      "sha256": "760d1b36af2637552a85b001654c03a81a8d18cb6dcd4491804a6374dbff9789",
+      "source_git_blob_sha": "e6d7ed120ddfbb4199a73edd9211aa2e6b82e5e7",
+      "source_git_mode": "100644",
+      "bytes": 2430
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/pdf-cli",
+      "sha256": "a65407e0180aca683d61e73a3695aeed2177b85980293d5d974ea07cb15f6c89",
+      "source_git_blob_sha": "4b41692f4f1c11bc8da20621b339a75fad503c4d",
+      "source_git_mode": "100755",
+      "bytes": 768
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/read.py",
+      "sha256": "d0b52b17e214bcb3ff47a29c852ea08fae1f1e6a549e6ae5e82be9eb3b45f0e3",
+      "source_git_blob_sha": "77764951347ae82777fd35833c9d93e33f32ec69",
+      "source_git_mode": "100644",
+      "bytes": 4143
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/reformat.py",
+      "sha256": "309bcf3d29e57a1a28843aa298f9ea1a8055f75e6c3f1be86a66b38032c7648c",
+      "source_git_blob_sha": "eb92b30c544359becc217f3a73527619527d09eb",
+      "source_git_mode": "100644",
+      "bytes": 3124
+    },
+    {
+      "source_path": "src/backend/extensions/skills/default/pdf-editing/scripts/split.py",
+      "sha256": "bcaafe95a149aa8994a95c074f827b4e31359418a82296667d72e22d32123468",
+      "source_git_blob_sha": "91b8bbd6b60ad05d6aedf093624ae67bea0cdf1e",
+      "source_git_mode": "100644",
+      "bytes": 3037
+    }
+  ]
+}

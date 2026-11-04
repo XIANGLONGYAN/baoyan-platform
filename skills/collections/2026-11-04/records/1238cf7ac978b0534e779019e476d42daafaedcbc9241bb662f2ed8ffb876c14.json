@@ -4,12 +4,17 @@
   "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/insurance-agent/gap-advisor/SKILL.md",
   "source_path": "DianJin-SKILLS/insurance-agent/gap-advisor/SKILL.md",
   "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
-  "retrieved_at": "2026-11-04T16:36:17.396065+00:00",
+  "retrieved_at": "2026-11-04T20:38:41.653988+00:00",
   "source_git_blob_sha": "df79c6e00ee3aaf10e4a660de166ab7f4252792a",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 636,
   "discovery_origins": [
-    "skills.sh:expansion-1:profile:材料解析"
+    "skills.sh:expansion-1:profile:材料解析",
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2",
+    "skillsmp:pagination-followup:模拟面试:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -19,7 +24,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:36:17.396065+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "insurance-agent-gap-advisor",
   "description": "保险保障缺口分析与配置建议专家。基于用户画像、家庭责任、财务状况、健康信息及现有保单持仓，识别医疗、重疾、寿险、意外等保障缺口，判断配置重复与错配，生成带有完整计算过程和推理依据的可解释性保险配置建议报告（DOCX/PDF）。当用户提及保障缺口、保险分析、保单诊断、保险配置建议、保障规划时触发。 触发词：保障缺口、加什么保、缺口扫描。",
   "sha256": "d1e5f8fcbece64294c68b048efd21f7f5f4eabbff751dd65a1e709328f3032bf",
@@ -34,6 +45,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/insurance-agent/gap-advisor/SKILL.md",
   "resource_files": [
     {
@@ -92,8 +104,5 @@
       "source_git_mode": "100755",
       "bytes": 1897
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

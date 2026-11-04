@@ -4,23 +4,25 @@
   "source_url": "https://github.com/ConardLi/garden-skills/blob/2b9a89340b70f632d31c0f1c69fce94a7912423e/skills/web-video-presentation/SKILL.md",
   "source_path": "skills/web-video-presentation/SKILL.md",
   "source_commit": "2b9a89340b70f632d31c0f1c69fce94a7912423e",
-  "retrieved_at": "2026-11-04T18:12:47.542591+00:00",
+  "retrieved_at": "2026-11-04T20:32:42.345875+00:00",
   "source_git_blob_sha": "d4e0beca1b145fc2fc52efb49657296af0b22eca",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 13798,
   "discovery_origins": [
-    "skillsmp:initial:resume:学术简历"
+    "skillsmp:initial:resume:学术简历",
+    "skillsmp:pagination-followup:advisor selection:page2"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "skills/web-video-presentation/references/EXAMPLES/hook-chapter/README.md",
-      "reason": "source_curl_exit_28"
+      "retrieved_at": "2026-11-04T18:12:47.542591+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "web-video-presentation",
   "description": "把一篇文章或口播稿，做成\"看起来像视频\"的点击驱动 16:9 网页演示，可选合成口播音频。流程：原始文章 → **一次产出**口播稿 + outline 开发计划 → 用户**一次对齐** 5 件事（稿子 / outline / 主题 / 素材 / 开发模式）→ 网页开发（逐章 / 顺序 / 并行）→ 可选音频合成（provider-agnostic：内置 MiniMax mmx-cli + OpenAI TTS，可换 ElevenLabs / edge-tts / Azure / 自带 TTS）。**outline 只规划节奏与信息密度，不规划动画** —— 动画由章节开发时按 PRINCIPLES + ANTI-AI 法则即时设计。每次点击推进口播稿的一个节拍，每一步独占整屏，进度条平时隐藏只在悬浮时出现。适用场景：用网页做视频（动态 PPT 但不像 PPT）、把口播稿 / 文章变成可交互的解说、为 B 站 / YouTube / 视频号录屏教程、做有电影感的产品 / talk demo。本 Skill 沉淀的是设计方法论 + 协作流程 —— 不绑定任何特定样式 / 字体 / 颜色 —— 因此能复用到任意主题与美学。",
   "sha256": "0197b0dcbaad0a018ed645cb6ea241dda54c509d920a1b49ba3d516cc0f57f34",
@@ -34,6 +36,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/ConardLi/garden-skills/2b9a89340b70/skills/web-video-presentation/SKILL.md",
   "resource_files": [
     {
@@ -91,6 +94,13 @@
       "source_git_blob_sha": "e947b13dbdf153b68f8c5aa5e836fad178f88ede",
       "source_git_mode": "100644",
       "bytes": 6516
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/EXAMPLES/hook-chapter/README.md",
+      "sha256": "d7e06d181ff298a4a14d23709ccaee08caadbebdc878bcf4aa1de62dfd7698d9",
+      "source_git_blob_sha": "bb8bcb811b10462f94124444e0dfd074a1adebfd",
+      "source_git_mode": "100644",
+      "bytes": 3863
     },
     {
       "source_path": "skills/web-video-presentation/references/EXAMPLES/hook-chapter/chapter.css",
@@ -687,8 +697,5 @@
       "source_git_mode": "100644",
       "bytes": 2849
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

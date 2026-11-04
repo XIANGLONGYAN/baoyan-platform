@@ -4,22 +4,29 @@
   "source_url": "https://github.com/jwynia/agent-skills/blob/e02ec7e226a6e4f8419fd3b88a1d8e472d421b32/skills/general/document-processing/word/docx-generator/SKILL.md",
   "source_path": "skills/general/document-processing/word/docx-generator/SKILL.md",
   "source_commit": "e02ec7e226a6e4f8419fd3b88a1d8e472d421b32",
-  "retrieved_at": "2026-11-04T16:19:15.708704+00:00",
+  "retrieved_at": "2026-11-04T21:40:06.490266+00:00",
   "source_git_blob_sha": "c85917062b11080630751a1e87dd10d89693e126",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 180,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
     "skills.sh:initial:information:web research",
     "skills.sh:initial:language:translation"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:19:15.708704+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "docx-generator",
-  "description": "Create and manipulate Word DOCX files programmatically. Use when the user needs to generate documents, modify",
+  "description": "Create and manipulate Word DOCX files programmatically. Use when the user needs to generate documents, modify DOCX templates, extract document content, or automate Word document workflows. Supports both template-based generation (for branding compliance) and from-scratch creation. Keywords: Word, DOCX, document, report, template, contract, letter, corporate, branding.",
   "sha256": "4350c94b37e3219000184927490fe5b2d32a8257dc1837394b06a0d4e3bb692c",
   "candidate_categories": [
     "profile",
@@ -31,9 +38,31 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/jwynia/agent-skills/e02ec7e226a6/skills/general/document-processing/word/docx-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/general/document-processing/word/docx-generator/scripts/analyze-template.ts",
+      "sha256": "fabca0a00b8d4bcf2184a16441a77b925fe9f35e4e8fa1f92155feef845b4e67",
+      "source_git_blob_sha": "9d5d76f7387781c478a85bec3a470a826325978c",
+      "source_git_mode": "100644",
+      "bytes": 12744
+    },
+    {
+      "source_path": "skills/general/document-processing/word/docx-generator/scripts/generate-from-template.ts",
+      "sha256": "d910fed6fca060f8d9a30887b7f4b697de3167428156fd64eca9ada681a8f6b6",
+      "source_git_blob_sha": "5ba80666f0d5b2dc05a60ef4e44d15d3f8a77ccf",
+      "source_git_mode": "100644",
+      "bytes": 11600
+    },
+    {
+      "source_path": "skills/general/document-processing/word/docx-generator/scripts/generate-scratch.ts",
+      "sha256": "ad90b47aceedbfb39ed16d31c665c00b6ef8d13f7cd372748aefd3d318440d99",
+      "source_git_blob_sha": "1081485fdf8eb3636faeff3ab0c03bc6f3ac5036",
+      "source_git_mode": "100644",
+      "bytes": 12880
+    }
+  ]
 }

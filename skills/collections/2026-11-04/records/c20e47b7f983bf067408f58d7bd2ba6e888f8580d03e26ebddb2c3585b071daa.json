@@ -1,0 +1,50 @@
+{
+  "id": "browser-act/skills@593316aa0f8ccd88bdf745c92b24a50641701973:solutions/social-listening/xiaohongshu-search-full/SKILL.md",
+  "repository": "browser-act/skills",
+  "source_url": "https://github.com/browser-act/skills/blob/593316aa0f8ccd88bdf745c92b24a50641701973/solutions/social-listening/xiaohongshu-search-full/SKILL.md",
+  "source_path": "solutions/social-listening/xiaohongshu-search-full/SKILL.md",
+  "source_commit": "593316aa0f8ccd88bdf745c92b24a50641701973",
+  "retrieved_at": "2026-11-04T20:30:38.491436+00:00",
+  "source_git_blob_sha": "b6eb3b1d983c42eff1f405f02bf1230777c3ed15",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 6318,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "xiaohongshu-search-full",
+  "description": "Search Xiaohongshu (XHS / RedNote) notes by keyword with full field extraction including body text, topics/tags, image list URLs, video stream URL, publish timestamp, and all engagement stats (likes, collects, comments, shares). Supports all page filter options: sort order (general, latest, most liked, most commented, most collected), note type (image-text, video), publish time range (within 1 day, 1 week, 6 months), search scope (seen, unseen, followed), and location distance (same city, nearby). Use when user mentions search xiaohongshu notes, xhs keyword search, rednote note search, search xiaohongshu posts, scrape xhs search results, xiaohongshu note discovery, rednote content search, collect xhs notes by keyword, xiaohongshu topic search, xhs note body text, xiaohongshu video notes, xiaohongshu image notes, rednote post filter, xhs search with filters, xiaohongshu full note data, xhs note details from search, extract rednote posts, xiaohongshu content monitoring, xhs search scrape.",
+  "sha256": "98f79bfa69de691b339fcb757d3ef6ad97eefe95686b9a4a5097f0c55c8f6005",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/browser-act/skills/593316aa0f8c/solutions/social-listening/xiaohongshu-search-full/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "solutions/social-listening/xiaohongshu-search-full/scripts/extract-note-detail.py",
+      "sha256": "ee6fbfe1ec4525de01caf3a81206e809e60a45f9596865e387158179f78f9402",
+      "source_git_blob_sha": "07ddc2a51d93ad65c3378ffe49c482abc9d9a4a3",
+      "source_git_mode": "100644",
+      "bytes": 3059
+    },
+    {
+      "source_path": "solutions/social-listening/xiaohongshu-search-full/scripts/extract-search-feeds.py",
+      "sha256": "b1759b6c920e8c91626ee1f42f0b1fc2c400172bfdf1d9ea644fa3e9b50b376b",
+      "source_git_blob_sha": "d743bb62c6906b430bb805cb23d759c6e1b65a55",
+      "source_git_mode": "100644",
+      "bytes": 5503
+    }
+  ]
+}

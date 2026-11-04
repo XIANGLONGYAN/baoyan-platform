@@ -1,0 +1,68 @@
+{
+  "id": "huytran1120/vie-agentic-skills@82ab22bd228a654a7eaa218686ba3da87d277db3:skills/alphafold-database-fetch-and-analyze/SKILL.md",
+  "repository": "huytran1120/vie-agentic-skills",
+  "source_url": "https://github.com/huytran1120/vie-agentic-skills/blob/82ab22bd228a654a7eaa218686ba3da87d277db3/skills/alphafold-database-fetch-and-analyze/SKILL.md",
+  "source_path": "skills/alphafold-database-fetch-and-analyze/SKILL.md",
+  "source_commit": "82ab22bd228a654a7eaa218686ba3da87d277db3",
+  "retrieved_at": "2026-11-04T20:44:28.886577+00:00",
+  "source_git_blob_sha": "788a97773a2d9c1ea0f8bad23e19de22290fd128",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 50,
+  "discovery_origins": [
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..4607:page1",
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..6143:page1",
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:12288..24575:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page2",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..24575:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alphafold-database-fetch-and-analyze",
+  "description": "Retrieve and analyze AlphaFold predicted structures for a protein. Use when the user provides a specific UniProt Accession ID and wants structural confidence metrics (pLDDT), domain boundary analysis, or disorder assessment. Do not use if the user only has a protein name, gene name, or amino acid sequence — ask for a UniProt ID first.",
+  "sha256": "04a999b55d21b2c31e4f35d74f5212c9a269d6be61a0b828b571ed58921c8a7f",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/huytran1120/vie-agentic-skills/82ab22bd228a/skills/alphafold-database-fetch-and-analyze/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/alphafold-database-fetch-and-analyze/references/citation.bib",
+      "sha256": "e0e4f017707aba727125538fb71ae192adcf6d4aa0781d5ec96049116d8818dc",
+      "source_git_blob_sha": "caa1cef08500e7cf3ddee13298174bd8f0c44dba",
+      "source_git_mode": "100644",
+      "bytes": 10493
+    },
+    {
+      "source_path": "skills/alphafold-database-fetch-and-analyze/scripts/analyze_pae.py",
+      "sha256": "d2626f03a13568b06611780013bfabdec11018d2ba4426bf834e7e30fcd2408b",
+      "source_git_blob_sha": "6c51afe8b08bc56197ca6f57ecfd2f52bfe5149c",
+      "source_git_mode": "100755",
+      "bytes": 6223
+    },
+    {
+      "source_path": "skills/alphafold-database-fetch-and-analyze/scripts/analyze_plddt.py",
+      "sha256": "3d2331a25ce9fe0f66f542aba3b22d42ba15787c4a91e21c5835060eff1b6172",
+      "source_git_blob_sha": "d3baaabb56b6597ea198f262d383a7994e9eee12",
+      "source_git_mode": "100755",
+      "bytes": 3940
+    },
+    {
+      "source_path": "skills/alphafold-database-fetch-and-analyze/scripts/fetch_structure.py",
+      "sha256": "b1114ac1eb40a0fa4778a6ff21523e62121b9e0c89ebd741eeff194bf9b403b7",
+      "source_git_blob_sha": "f23b5844f3501c5ca7bfbaf1d4b25e4f950bf799",
+      "source_git_mode": "100755",
+      "bytes": 5018
+    }
+  ]
+}

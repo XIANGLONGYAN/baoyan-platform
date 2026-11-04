@@ -1,0 +1,112 @@
+{
+  "id": "Rcguen/photobooth@b669036bd7d7791988fdac0e9d9391bbd543b6e1:.ecc_system/skills/continuous-learning-v2/SKILL.md",
+  "repository": "Rcguen/photobooth",
+  "source_url": "https://github.com/Rcguen/photobooth/blob/b669036bd7d7791988fdac0e9d9391bbd543b6e1/.ecc_system/skills/continuous-learning-v2/SKILL.md",
+  "source_path": ".ecc_system/skills/continuous-learning-v2/SKILL.md",
+  "source_commit": "b669036bd7d7791988fdac0e9d9391bbd543b6e1",
+  "retrieved_at": "2026-11-04T20:13:54.549985+00:00",
+  "source_git_blob_sha": "397b3d334dd1fdf5d7648dd619b6a744cd4734a5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "continuous-learning-v2",
+  "description": "Instinct-based learning system that observes sessions via hooks, creates atomic instincts with confidence scoring, and evolves them into skills/commands/agents. v2.1 adds project-scoped instincts to prevent cross-project contamination. Use when capturing lessons from a session, managing instincts, or promoting them into skills, commands, or agents.",
+  "sha256": "ddad12451a0d582c6ef1b197b7be193bef613cbc74eba4117fcb74fc7a4ecd00",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": ".ecc_system/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Rcguen/photobooth/b669036bd7d7/.ecc_system/skills/continuous-learning-v2/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".ecc_system/skills/continuous-learning-v2/agents/observer-loop.sh",
+      "sha256": "a6d119252c8ff2eda7aa7b345c2254fd6bdaf14056f6b5bf54835a2738ff310d",
+      "source_git_blob_sha": "bce0d2d7cecd1bce128706991badbb22af861bb0",
+      "source_git_mode": "100644",
+      "bytes": 19899
+    },
+    {
+      "source_path": ".ecc_system/skills/continuous-learning-v2/agents/observer.md",
+      "sha256": "320d50ff2965efeabd6f07c2be134e11da160293e958c1bc27c309d613839ad2",
+      "source_git_blob_sha": "57c09b7341399625d60705b501e4e1a8579b2a5f",
+      "source_git_mode": "100644",
+      "bytes": 6892
+    },
+    {
+      "source_path": ".ecc_system/skills/continuous-learning-v2/agents/session-guardian.sh",
+      "sha256": "ee6e4c0990f8d538cae1c85aa194e01e9ca2336e5d993ef68eb608b96cb0d82c",
+      "source_git_blob_sha": "39fd748525d71f6764da9b012368911f9dd04981",
+      "source_git_mode": "100644",
+      "bytes": 6392
+    },
+    {
+      "source_path": ".ecc_system/skills/continuous-learning-v2/agents/start-observer.sh",
+      "sha256": "6f5beed1e96f685c09ffa7f614f9673ba68f1466a60830252b8b9138efe05e84",
+      "source_git_blob_sha": "d00ffcf06bdaa10350a775fbf52b28b44af9498f",
+      "source_git_mode": "100644",
+      "bytes": 8643
+    },
+    {
+      "source_path": ".ecc_system/skills/continuous-learning-v2/config.json",
+      "sha256": "6f17e7a99aafe252ecd0b9212fb5f606be50b8ce1685f5a6435e46e87ffeb970",
+      "source_git_blob_sha": "84f622095f8c5929b6f41983698268a77b506d47",
+      "source_git_mode": "100644",
+      "bytes": 135
+    },
+    {
+      "source_path": ".ecc_system/skills/continuous-learning-v2/hooks/observe.sh",
+      "sha256": "c254d1411dfd2a191c380c605fedfe8c5b37daf8f5c4bec55844b06c22403624",
+      "source_git_blob_sha": "bf800e7724fd93014b8a773207a19cc9794820ba",
+      "source_git_mode": "100644",
+      "bytes": 28114
+    },
+    {
+      "source_path": ".ecc_system/skills/continuous-learning-v2/scripts/detect-project.sh",
+      "sha256": "43215ad15ce0c6585c13b1c45cbba6bf8df0dc459b663ddca77c0b86c459c283",
+      "source_git_blob_sha": "ddf8f41500f0fc15e376c9e859fc78698ee5e696",
+      "source_git_mode": "100644",
+      "bytes": 11036
+    },
+    {
+      "source_path": ".ecc_system/skills/continuous-learning-v2/scripts/instinct-cli.py",
+      "sha256": "a2e90e34ee589827592248dbc801bee90f1d5db6d2330e2d5004e4694b8e06f9",
+      "source_git_blob_sha": "f7f35abbb52a232e5171f03c02cae484bb553d34",
+      "source_git_mode": "100644",
+      "bytes": 91144
+    },
+    {
+      "source_path": ".ecc_system/skills/continuous-learning-v2/scripts/lib/homunculus-dir.sh",
+      "sha256": "99dfa99ae0f7c6e2e15ed5b5bf3c46e91a5f089f4060ba93d5da5e85e04fd308",
+      "source_git_blob_sha": "27f9adb84258fdebbab6302e1d98207f0644816c",
+      "source_git_mode": "100644",
+      "bytes": 1010
+    },
+    {
+      "source_path": ".ecc_system/skills/continuous-learning-v2/scripts/migrate-homunculus.sh",
+      "sha256": "34f121c143a676d330f06209618aae8cb08f8155298cb5fa70c893314bf9b303",
+      "source_git_blob_sha": "3453b92948d5fc067b48e3f8e7c4026936f8e3cd",
+      "source_git_mode": "100644",
+      "bytes": 2256
+    },
+    {
+      "source_path": ".ecc_system/skills/continuous-learning-v2/scripts/test_parse_instinct.py",
+      "sha256": "acf556e8a8023347b35988bb490927a4e9f65f2579b03f26cad610687656605b",
+      "source_git_blob_sha": "f58c58853b3874265fd405380423253b10d895cf",
+      "source_git_mode": "100644",
+      "bytes": 51338
+    }
+  ]
+}

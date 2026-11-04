@@ -4,20 +4,27 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/torch_geometric/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/torch_geometric/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:39:19.757629+00:00",
+  "retrieved_at": "2026-11-04T21:58:59.790631+00:00",
   "source_git_blob_sha": "d2cb6698a5d8fd9714dacbb4a82d6e001ecb68ab",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:39:19.757629+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "torch-geometric",
-  "description": "Graph Neural Networks (PyG). Node/graph classification, link prediction, GCN, GAT, GraphSAGE, heterogeneous graphs, molecular property",
+  "description": "Graph Neural Networks (PyG). Node/graph classification, link prediction, GCN, GAT, GraphSAGE, heterogeneous graphs, molecular property prediction, for geometric deep learning.",
   "sha256": "b21771f5abbc3fe146423b53668333094c8c44beae9e5f251a00d0107aff2147",
   "candidate_categories": [
     "planning"
@@ -25,13 +32,55 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/torch_geometric/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/torch_geometric/references/datasets_reference.md",
+      "sha256": "f1491da895880081aa9e422ea4c4d188053c963bb2faeaf0de90587c5a64e9b9",
+      "source_git_blob_sha": "344cc9b0e077553c79d75a2e159be9bcb1e474fc",
+      "source_git_mode": "100755",
+      "bytes": 15940
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/torch_geometric/references/layers_reference.md",
+      "sha256": "f8a262986e610b1ad9494c47beb551154bb3225e6b8c6032269d1c1c9c2146b4",
+      "source_git_blob_sha": "e4658945e98e82cae872ab930f099af73f47d634",
+      "source_git_mode": "100755",
+      "bytes": 17121
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/torch_geometric/references/transforms_reference.md",
+      "sha256": "44b55a1e041238798a742c8e2c68e1c263b3c2a2e1ae6a9a2bb5df216b7e871d",
+      "source_git_blob_sha": "5149e120cbf9e025ac4af8b0afe05785aed77da7",
+      "source_git_mode": "100755",
+      "bytes": 17950
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/torch_geometric/scripts/benchmark_model.py",
+      "sha256": "e324660196dfbe237de62d8fd1de0d0c74a8cd7f4d9016ed43dbc004838f5eef",
+      "source_git_blob_sha": "cddf5651423f3438d5313ab1047f8f04e8a4dd33",
+      "source_git_mode": "100755",
+      "bytes": 10028
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/torch_geometric/scripts/create_gnn_template.py",
+      "sha256": "4d53f5496c30db6589a8f574944c214850e707a7ad3e67b76ea8b835d09c0d7a",
+      "source_git_blob_sha": "3882b4dfab7ecfca6fa29c53052dd40d9ccfbef2",
+      "source_git_mode": "100755",
+      "bytes": 15342
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/torch_geometric/scripts/visualize_graph.py",
+      "sha256": "d9a1c8757addfaaecceeda413e791f0da862a8ec451e8ad862d2015785d99bd7",
+      "source_git_blob_sha": "58b87836bb8a8bbf59de6c6264314ae13a3cb7e7",
+      "source_git_mode": "100755",
+      "bytes": 10267
+    }
+  ]
 }

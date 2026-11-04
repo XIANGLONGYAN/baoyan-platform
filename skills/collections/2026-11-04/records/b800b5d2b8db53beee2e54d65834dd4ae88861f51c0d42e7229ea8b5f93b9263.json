@@ -4,21 +4,30 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/antibrow/browser-mcp-agent/SKILL.md",
   "source_path": "skills/antibrow/browser-mcp-agent/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:32:17.319863+00:00",
+  "retrieved_at": "2026-11-04T21:58:36.219382+00:00",
   "source_git_blob_sha": "02c3e2d7ac61b203086a7579fe9751fed49b604f",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:17.319863+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "browser-mcp-agent",
-  "description": "Give an AI agent its own real browser over MCP tool calls - launch, navigate, click, fill",
+  "description": "Give an AI agent its own real browser over MCP tool calls - launch, navigate, click, fill, screenshot, extract text, run JS - with a kernel-level real-device fingerprint and a persistent profile, so the session stays logged in between runs and pages see one coherent device instead of a headless build. No Playwright or SDK code to write. Use when an agent should operate a site itself, when a computer-use / browser-use setup needs a captured real fingerprint rather than a synthetic one, when agent sessions keep losing their login, or when comparing hosted agent-browser services. Also for 'MCP browser', 'browser MCP server', 'let my agent browse the web', 'agent browser control', 'browser-use MCP', 'computer use browser', 'Browserbase alternative', 'Steel browser alternative', 'headless browser detected'. Node (npx) or Python; Windows x64, macOS Intel + Apple Silicon, Linux x64 / arm64. SDK and REST reference is anti-detect-browser; account isolation is multi-account-isolation.",
   "sha256": "9191f83a622e14d228ae097b81365553022e3790a2e413877c723a260c7cc138",
   "candidate_categories": [
     "information",
@@ -30,9 +39,17 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/antibrow/browser-mcp-agent/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/antibrow/browser-mcp-agent/skill-report.json",
+      "sha256": "dc6525170462b8caa48d5ca6e1bb443b241b5d41ea81632970cb814122075e27",
+      "source_git_blob_sha": "4e7cba18a37a7829f145433983991acaa10cf879",
+      "source_git_mode": "100644",
+      "bytes": 60822
+    }
+  ]
 }

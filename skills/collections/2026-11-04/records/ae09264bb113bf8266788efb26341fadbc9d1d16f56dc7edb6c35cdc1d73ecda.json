@@ -1,0 +1,43 @@
+{
+  "id": "maziyarpanahi/openmed@29ffa70050cc7729a0051be419a1b090699a5ed1:skills/extract-clinical-entities-to-fhir/SKILL.md",
+  "repository": "maziyarpanahi/openmed",
+  "source_url": "https://github.com/maziyarpanahi/openmed/blob/29ffa70050cc7729a0051be419a1b090699a5ed1/skills/extract-clinical-entities-to-fhir/SKILL.md",
+  "source_path": "skills/extract-clinical-entities-to-fhir/SKILL.md",
+  "source_commit": "29ffa70050cc7729a0051be419a1b090699a5ed1",
+  "retrieved_at": "2026-11-04T20:12:52.196974+00:00",
+  "source_git_blob_sha": "8ba5832fdad2ac67eefab3278c3e1a9a68ea5e96",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 5777,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:study plan:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "extract-clinical-entities-to-fhir",
+  "description": "Extract clinical entities from synthetic or already de-identified text with OpenMed and map them into deterministic FHIR R4 resources and a Bundle. Use when an agent must turn local clinical NER output into Conditions, MedicationStatements, Observations, or other FHIR resources without inventing terminology codes.",
+  "sha256": "4fbaf956da64b6e9ee67339f2a6ea30afa1b36b98633867821cd4518fd7a0563",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/maziyarpanahi/openmed/29ffa70050cc/skills/extract-clinical-entities-to-fhir/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "examples/first_five_minutes_redact_extract_fhir.py",
+      "sha256": "1f82d39cd93974fcb9f34edd37dafead56de54300222fcb1feb241a602aa1765",
+      "source_git_blob_sha": "2ceb3e2ebb65baf882ab0ccb5c771aff4f14a510",
+      "source_git_mode": "100644",
+      "bytes": 4763
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "khoih-prog/skills@8ed31b437d83431543da83b5bb6643f31f347a55:skills/abeltennyson/abel-agent-task-manager/SKILL.md",
+  "repository": "khoih-prog/skills",
+  "source_url": "https://github.com/khoih-prog/skills/blob/8ed31b437d83431543da83b5bb6643f31f347a55/skills/abeltennyson/abel-agent-task-manager/SKILL.md",
+  "source_path": "skills/abeltennyson/abel-agent-task-manager/SKILL.md",
+  "source_commit": "8ed31b437d83431543da83b5bb6643f31f347a55",
+  "retrieved_at": "2026-11-04T20:32:30.508403+00:00",
+  "source_git_blob_sha": "8e6ca1167212318743f2da30884a64820060af4f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agent-task-manager",
+  "description": "Manages and orchestrates multi-step, stateful agent workflows; handles task dependencies, persistent state, error recovery, and external rate-limiting. Use for creating new multi-agent systems, improving sequential workflows, or managing time-bound actions.",
+  "sha256": "26e0542a7cd079df7548568f45fb3f94e07257ace2dd7935c7b4dbc2ca33411c",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/khoih-prog/skills/8ed31b437d83/skills/abeltennyson/abel-agent-task-manager/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/abeltennyson/abel-agent-task-manager/_meta.json",
+      "sha256": "5384c05e1d062eb17ee37883a3510d6044ff478e43c7cdf01aff7ab5697542da",
+      "source_git_blob_sha": "5696bd9ce4e4c6b27e65604826c4de4cb62c7ac8",
+      "source_git_mode": "100644",
+      "bytes": 299
+    },
+    {
+      "source_path": "skills/abeltennyson/abel-agent-task-manager/references/task_schema.md",
+      "sha256": "ecec3a32bcba1509baf18b669eafa16641788aee1357895fa45da19ee71cbaaa",
+      "source_git_blob_sha": "720bb734b34de536ae1bb25d2565367257381c1d",
+      "source_git_mode": "100644",
+      "bytes": 2265
+    },
+    {
+      "source_path": "skills/abeltennyson/abel-agent-task-manager/scripts/cooldown.sh",
+      "sha256": "bcd8db906ddb387398244f6529783bac48a4f34eb43ae386f3dac26f96e2fee6",
+      "source_git_blob_sha": "98b91ee0d8f0476e04501554dcbe672ae7786f9f",
+      "source_git_mode": "100644",
+      "bytes": 1210
+    },
+    {
+      "source_path": "skills/abeltennyson/abel-agent-task-manager/scripts/molt_task.py",
+      "sha256": "05dbda6d5ba43ce8c25a41fdb7e59358448bc81f697bbcbdc885277472909b05",
+      "source_git_blob_sha": "9eae5db192632167f6a4b5e57a0a9d70296071fd",
+      "source_git_mode": "100644",
+      "bytes": 2468
+    },
+    {
+      "source_path": "skills/abeltennyson/abel-agent-task-manager/scripts/orchestrator.py",
+      "sha256": "e368e314bd5520250878a880e8456443721799c3bfca52b3a133cbd1e17dc527",
+      "source_git_blob_sha": "654ef326766698fbb51150fd7ea8a79aa5b90360",
+      "source_git_mode": "100644",
+      "bytes": 4469
+    },
+    {
+      "source_path": "skills/abeltennyson/abel-agent-task-manager/scripts/run_task_from_human.py",
+      "sha256": "8265b154afaea1675954a75e100671375afa03efd3142a99d659050b9876c97b",
+      "source_git_blob_sha": "26e14ed06a02c5d0400194327428d6397d1f896c",
+      "source_git_mode": "100644",
+      "bytes": 1092
+    },
+    {
+      "source_path": "skills/abeltennyson/abel-agent-task-manager/scripts/task_parser.py",
+      "sha256": "805cd9b871ce62a77e4e0cacd1bf106b103afc0730500e68232de9b38a1bad8b",
+      "source_git_blob_sha": "7cd03b491d9077c4d13c3a78c56f5c4841aebbb0",
+      "source_git_mode": "100644",
+      "bytes": 3261
+    }
+  ]
+}

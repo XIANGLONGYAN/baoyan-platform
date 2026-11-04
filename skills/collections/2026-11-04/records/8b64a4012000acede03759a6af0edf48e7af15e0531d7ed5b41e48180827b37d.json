@@ -1,0 +1,50 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/memory-sync/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/memory-sync/SKILL.md",
+  "source_path": "data/memory-sync/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:31:31.218232+00:00",
+  "source_git_blob_sha": "5df626d88034ef41804b8c04a929eeceaa5d9754",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "memory-sync",
+  "description": "Scrape and analyze OpenClaw JSONL session logs to reconstruct and backfill agent memory files. Use when: (1) Memory appears incomplete after model switches, (2) Verifying memory coverage, (3) Reconstructing lost memory, (4) Automated daily memory sync via cron/heartbeat. Supports simple extraction and LLM-based narrative summaries with automatic secret sanitization.",
+  "sha256": "0780c1fb3c67717fdb5b887fba241244262e1c7e76855da25acead1f5230ef37",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/memory-sync/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/memory-sync/SECRET_PATTERNS.md",
+      "sha256": "614f9d823b2d16fe22abe72992e939891da2372f04bfb6f69ef9fbfab514bbe9",
+      "source_git_blob_sha": "2612d943606be3073cd77d33f39f20b408cbf2a9",
+      "source_git_mode": "100755",
+      "bytes": 7552
+    },
+    {
+      "source_path": "data/memory-sync/memory_sync.py",
+      "sha256": "d0291912926376546181c432aef56c95b54a74b889f08155754177de44e803e4",
+      "source_git_blob_sha": "22abfd0dc1a5772210bb1de8a7611de298067d2d",
+      "source_git_mode": "100755",
+      "bytes": 92520
+    }
+  ]
+}

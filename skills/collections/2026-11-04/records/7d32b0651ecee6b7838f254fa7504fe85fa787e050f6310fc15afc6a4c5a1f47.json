@@ -1,0 +1,68 @@
+{
+  "id": "OualidGuennif/aeion-autonomous-forum@63bdece8056136209e0e3d2e68dbf0879005fec9:skills/knowledge-work-plugins--small-business-skills-build-connector/SKILL.md",
+  "repository": "OualidGuennif/aeion-autonomous-forum",
+  "source_url": "https://github.com/OualidGuennif/aeion-autonomous-forum/blob/63bdece8056136209e0e3d2e68dbf0879005fec9/skills/knowledge-work-plugins--small-business-skills-build-connector/SKILL.md",
+  "source_path": "skills/knowledge-work-plugins--small-business-skills-build-connector/SKILL.md",
+  "source_commit": "63bdece8056136209e0e3d2e68dbf0879005fec9",
+  "retrieved_at": "2026-11-04T20:08:23.773864+00:00",
+  "source_git_blob_sha": "d0c21fd909c409e842b753c183f0e5c3f89dbb11",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "shared/connector-neutrality.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "build-connector",
+  "description": "Gets Claude talking to a tool nobody built an official connector for. Works out what the system is, checks the Claude connector directory for an existing connector first, and when there isn't one connects the tool through Zapier — never by hand-building against a raw API — with credentials handled safely and approval gates on anything that writes. This is what turns \"my ERP isn't supported\" into an afternoon. Use this whenever the owner names a tool that isn't connected — including phrasings like \"can you connect to my,\" \"make my tools talk to each other,\" \"there's no API for this,\" \"pull data out of my field service software,\" \"I use ServiceTrade and it's not on the list,\" or \"is there any way to get at this data.\" Reach for it whenever an unsupported system is blocking something else.",
+  "sha256": "b5d9f0848e12d1bc65f20c2379fbc5a1576a35013da284b82969f257ef32ac82",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/OualidGuennif/aeion-autonomous-forum/63bdece80561/skills/knowledge-work-plugins--small-business-skills-build-connector/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/knowledge-work-plugins--small-business-skills-build-connector/reference/discovery.md",
+      "sha256": "9e27ab65b91a4dd9a0eca8df29094aed192a67e027681cfcc806d923c98d1158",
+      "source_git_blob_sha": "0ec7a1a9ec07e4be0b15b3d8309d118d5d6943f5",
+      "source_git_mode": "100644",
+      "bytes": 7483
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--small-business-skills-build-connector/reference/gotchas.md",
+      "sha256": "5c11e754a9ff76097797e19608b2b95c61a6b3bfb47a48884ad1c2f963740f74",
+      "source_git_blob_sha": "b9b64abf3b95a83707a334308f5f8be5e9b38772",
+      "source_git_mode": "100644",
+      "bytes": 6708
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--small-business-skills-build-connector/reference/paths.md",
+      "sha256": "6827b273a269e48b28970674b6dc2c1472f124afffca26727db4e6e907c93eb4",
+      "source_git_blob_sha": "dcb77ff9cc60bbe96431b6c79e169463e552fa85",
+      "source_git_mode": "100644",
+      "bytes": 4219
+    },
+    {
+      "source_path": "skills/knowledge-work-plugins--small-business-skills-build-connector/reference/use-zapier.md",
+      "sha256": "e7f1e5a64df3a286796cca1deddd288a6d4f410dc317b4884008b5cd3547f685",
+      "source_git_blob_sha": "033e7a8771bff9a7dec9bb41bff5a60c4dea0e4d",
+      "source_git_mode": "100644",
+      "bytes": 10668
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "NomaDamas/k-skill@1dc4e68a552a01a24e4cc18eb9367a13de8e0422:korean-bond-search/SKILL.md",
+  "repository": "NomaDamas/k-skill",
+  "source_url": "https://github.com/NomaDamas/k-skill/blob/1dc4e68a552a01a24e4cc18eb9367a13de8e0422/korean-bond-search/SKILL.md",
+  "source_path": "korean-bond-search/SKILL.md",
+  "source_commit": "1dc4e68a552a01a24e4cc18eb9367a13de8e0422",
+  "retrieved_at": "2026-11-04T20:02:56.936108+00:00",
+  "source_git_blob_sha": "e149c15d4cc2d7099001d49c69dcf9fe2768c166",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8266,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:academic cv:page2",
+    "skillsmp:pagination-followup:english speaking:page2",
+    "skillsmp:pagination-followup:study plan:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "korean-bond-search",
+  "description": "GS Quant의 Instrument/Data 구조화 방식에서 영감을 받아 한국 채권을 표준 Bond Instrument 필드로 정리하고, 종목명·발행사·ISIN으로 발행조건·잔액·CALL/PUT·CB/EB/BW를 출처와 함께 검색·비교한다. Use for Korean bond lookup or comparison. Not for live quotes, YTM, credit opinions, or investment advice.",
+  "sha256": "acf93a8c9bee8794c1315c209168d21cde9f431ee1ef0957cfbd04bdba1abfb2",
+  "candidate_categories": [
+    "information",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/NomaDamas/k-skill/1dc4e68a552a/korean-bond-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "korean-bond-search/instruction.md",
+      "sha256": "3070cea7e325ddd4f9b5e7234a59e1b47d4b1cb8c4b63404ebb7987c5646d264",
+      "source_git_blob_sha": "7bec7f34acd5a0a40f751559c475bee6613e01c4",
+      "source_git_mode": "100644",
+      "bytes": 11067
+    },
+    {
+      "source_path": "korean-bond-search/references/fields.md",
+      "sha256": "c68d8578b26eda9502813015c851ed73b918e0423043ef4e2f12e71c59cd90d8",
+      "source_git_blob_sha": "2b4cba721c970d068111b75982e901fdacfe8541",
+      "source_git_mode": "100644",
+      "bytes": 3156
+    },
+    {
+      "source_path": "korean-bond-search/references/source-notes.md",
+      "sha256": "d0decf9ff13c2f6a6e9bbaa734a662f1884fd50545264fa485f6974c2aff0f77",
+      "source_git_blob_sha": "5ca6b044f18a2ac2dddd4c45e6a2a2b56eefac73",
+      "source_git_mode": "100644",
+      "bytes": 2487
+    },
+    {
+      "source_path": "korean-bond-search/scripts/bond_search.py",
+      "sha256": "79279b1d2a95c516f879bf84a6ae3c5649fe17a1e0176176b62e676461272143",
+      "source_git_blob_sha": "ac4562cf638b3de2386b961bb123eeac2dd060f3",
+      "source_git_mode": "100644",
+      "bytes": 42547
+    },
+    {
+      "source_path": "korean-bond-search/skill.json",
+      "sha256": "40d1e2d166d1c40c25d9364f30215e7f5779a5163822cb1a2289888f2e860510",
+      "source_git_blob_sha": "921b3de218b7e91dc4ebc345f0389a35c630f2ed",
+      "source_git_mode": "100644",
+      "bytes": 949
+    },
+    {
+      "source_path": "korean-bond-search/tests/fixtures/bonds.json",
+      "sha256": "2b18d9efe0007fef37bb49df7d193101d66d0cbd5cdf775c0df2f2c7d2e12e8c",
+      "source_git_blob_sha": "b2c2d0a5e166b581389537da16dfceba57457fc7",
+      "source_git_mode": "100644",
+      "bytes": 1371
+    },
+    {
+      "source_path": "korean-bond-search/tests/test_bond_search.py",
+      "sha256": "ab04f8ac7e11bca5df35a09af65e56025762ab6825eeabffe5d25b41d7e30c26",
+      "source_git_blob_sha": "3b9c16770b0f1cea88b153db06277fd73256abba",
+      "source_git_mode": "100644",
+      "bytes": 20124
+    }
+  ]
+}

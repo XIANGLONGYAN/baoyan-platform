@@ -1,0 +1,87 @@
+{
+  "id": "daymade/claude-code-skills@2fee8ded56cf322fc5182d77208cfd7aaf58370a:wps-doc-scraper/SKILL.md",
+  "repository": "daymade/claude-code-skills",
+  "source_url": "https://github.com/daymade/claude-code-skills/blob/2fee8ded56cf322fc5182d77208cfd7aaf58370a/wps-doc-scraper/SKILL.md",
+  "source_path": "wps-doc-scraper/SKILL.md",
+  "source_commit": "2fee8ded56cf322fc5182d77208cfd7aaf58370a",
+  "retrieved_at": "2026-11-04T20:46:07.159487+00:00",
+  "source_git_blob_sha": "5bbbdbdefe9d87ce0f941c2a4cd31f0ad2d88632",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1514,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:professor outreach:page2",
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "wps-doc-scraper",
+  "description": "Faithfully archive public WPS/KDocs/金山文档 links, especially embedded ProcessOn .pof mind maps and canvases, as raw source data, original SVG/PNG, and Markdown. Use when a user gives a kdocs.cn or wps.processon.com link and asks to scrape, save, download, 扒下来, 归档, or 转 Markdown without logging in or saving the document to an account.",
+  "sha256": "e958a3f41e4413dab2f175639fa45b17987ee7c81e88a0364f9f9e5193f44d1a",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/daymade/claude-code-skills/2fee8ded56cf/wps-doc-scraper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "wps-doc-scraper/agents/openai.yaml",
+      "sha256": "c75213e714cb73b98a256275656be0c93036ae78d6f86df60f39370b9f5550d2",
+      "source_git_blob_sha": "ae3ca56c10293969ccc379f287c0049d916c3358",
+      "source_git_mode": "100644",
+      "bytes": 228
+    },
+    {
+      "source_path": "wps-doc-scraper/references/capture-manifest.md",
+      "sha256": "f2fe917d3ce3ec20649ad8c2f68125992f5ecd1bc900d761754045673f84b673",
+      "source_git_blob_sha": "010d6779f9a4807c7c8a118b0fcea5906384766f",
+      "source_git_mode": "100644",
+      "bytes": 1220
+    },
+    {
+      "source_path": "wps-doc-scraper/references/permission-and-failure-boundaries.md",
+      "sha256": "296f5500f8f9846f62a2f9f1fb02d2e4ef5367227a46d8d99db32cb60bac1d2f",
+      "source_git_blob_sha": "9a0ebfd06b2b3ab3b6ddf5d3e290df28e4cde17c",
+      "source_git_mode": "100644",
+      "bytes": 1253
+    },
+    {
+      "source_path": "wps-doc-scraper/references/processon-mindmap-api.md",
+      "sha256": "def63c104e3c05b742092f3cb3641a5de0270451a1d40b850f7c4cdf3001206d",
+      "source_git_blob_sha": "8e17a2413f0071f9948687b261afb303f75364cc",
+      "source_git_mode": "100644",
+      "bytes": 2096
+    },
+    {
+      "source_path": "wps-doc-scraper/references/rendered-svg-capture.md",
+      "sha256": "e2041922aac6918de256ad30f0711193b47e08f65315942da1483e3d030764a5",
+      "source_git_blob_sha": "1ccf576135b4e8d16f920a4aed7b5b73da62a7c4",
+      "source_git_mode": "100644",
+      "bytes": 1853
+    },
+    {
+      "source_path": "wps-doc-scraper/scripts/render_svg_tiles.py",
+      "sha256": "fd2de15e48d7b8d49e3af059bd55a3716e199a5d11202f964e8c83d22cba71f5",
+      "source_git_blob_sha": "cfc6c64b04898c72449d1174d48d56d5240bf5a3",
+      "source_git_mode": "100755",
+      "bytes": 6918
+    },
+    {
+      "source_path": "wps-doc-scraper/scripts/wps_processon_extract.py",
+      "sha256": "1f78ebbabbbd9cd08329f72c4526117399290c0ab88e74ac9ff25cb3469fd7c8",
+      "source_git_blob_sha": "0ea216d6684c46863656a3bf00c9b77632e1ba51",
+      "source_git_mode": "100755",
+      "bytes": 21327
+    }
+  ]
+}

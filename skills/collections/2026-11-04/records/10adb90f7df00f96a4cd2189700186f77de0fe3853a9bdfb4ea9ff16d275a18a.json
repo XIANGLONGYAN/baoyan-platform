@@ -1,0 +1,260 @@
+{
+  "id": "agentara/skills@950e1bfb11e1df67b46df19804ed85ada9012c33:skills/entertainment/world-cup-predictor/SKILL.md",
+  "repository": "agentara/skills",
+  "source_url": "https://github.com/agentara/skills/blob/950e1bfb11e1df67b46df19804ed85ada9012c33/skills/entertainment/world-cup-predictor/SKILL.md",
+  "source_path": "skills/entertainment/world-cup-predictor/SKILL.md",
+  "source_commit": "950e1bfb11e1df67b46df19804ed85ada9012c33",
+  "retrieved_at": "2026-11-04T20:28:29.774379+00:00",
+  "source_git_blob_sha": "ac46be97b494db2d7d9d2d9527853f58c45ecc0a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 623,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "world-cup-predictor",
+  "description": "Predict FIFA World Cup matches, full tournament paths, and champion probabilities through Codex-native subagents that analyze live news, weather, injuries, markets, Polymarket, tactics, and tournament context while updating a real-time web dashboard. Use when asked to forecast World Cup games, predict the full World Cup outlook, compare match forecasts, or show prediction progress live in a browser.",
+  "sha256": "4c145d07cf3260b22be9262dbb5db9b9a3004b81e1b9964d85d308a80686e5bd",
+  "candidate_categories": [
+    "decision",
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/agentara/skills/950e1bfb11e1/skills/entertainment/world-cup-predictor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/agents/openai.yaml",
+      "sha256": "5aa618b67dfd4c690429cf43d18992734ee11fbbfb4da6006d8559ec7650bb6d",
+      "source_git_blob_sha": "50c04854b14ba247fb1f7d51ce11a42662cc506b",
+      "source_git_mode": "100644",
+      "bytes": 263
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/app.js",
+      "sha256": "f78cf5df6e665fb81cf4830092d1e722b5d824ceae9990c5b87df8f37d49837a",
+      "source_git_blob_sha": "304640e6941d83c0024f7271b73f8eb7eab88f85",
+      "source_git_mode": "100644",
+      "bytes": 27045
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/data/FWC2026_regulations_EN.pdf",
+      "sha256": "bad4ea83cf1f51055598b0c12c3dab280a78777e08a623b9e9098508b4ecc8d9",
+      "source_git_blob_sha": "5d23b9139e2fc5432eadeac356bc3ddef8b52d39",
+      "source_git_mode": "100644",
+      "bytes": 958636
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/data/final-subagent-dashboard.json",
+      "sha256": "fa4024ed97e8e4415c787d8f9307b51b6765267fb5888723baadeaa6aad0f8ae",
+      "source_git_blob_sha": "45dcd07fad04c4796d77948e99c74c194b6b3446",
+      "source_git_mode": "100644",
+      "bytes": 328082
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/data/groups.json",
+      "sha256": "3afe75cf4c39b14886739799bdf95debcc8b649949c871d81b2f70851466b672",
+      "source_git_blob_sha": "bd3e3bea54a7c2c2fff064cc64d4f9e20c03bf24",
+      "source_git_mode": "100644",
+      "bytes": 1414
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/data/live-state.json",
+      "sha256": "b840b0eddd657a1269759e26825871bfdfdf048cd7b725a8ec2b606067127cbf",
+      "source_git_blob_sha": "10722afcce0a9e911cfa887adaa15044e854e2c9",
+      "source_git_mode": "100644",
+      "bytes": 278
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/data/locked-results.json",
+      "sha256": "d68c8a20dbfe71d1cb610f76570d3a59e1e8b996c0bd88268f896ba923b7fea6",
+      "source_git_blob_sha": "9d1ec7cfa5f31a497cef9d2ebd6bd24f9ec3b860",
+      "source_git_mode": "100644",
+      "bytes": 4750
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/data/partial-subagent-dashboard.json",
+      "sha256": "f1b0af30705484a0b607866435df6cf9f7cde5063ccaa6d5ec67391a5e7a1eca",
+      "source_git_blob_sha": "3023d29249b9d3ca870fe694c73bb19e9fc67532",
+      "source_git_mode": "100644",
+      "bytes": 296747
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/data/predictions.json",
+      "sha256": "1dfaecf483de29097452026bce8130ef70221f987a7a18ad1c10a642f7808182",
+      "source_git_blob_sha": "a227c387c9796187b30f055207ba8529cea835f0",
+      "source_git_mode": "100644",
+      "bytes": 341288
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/data/replay.json",
+      "sha256": "190c6f854934563f21048973194915fab11386d69496f1dc50092ca3b285d701",
+      "source_git_blob_sha": "24049c0d0c8b7ebc8c7535e6012ddd26d17f56db",
+      "source_git_mode": "100644",
+      "bytes": 786863
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/data/signals.json",
+      "sha256": "241093b87dab0596b14544012642411335778464b485b161c47bbf438df23e4f",
+      "source_git_blob_sha": "f192d45066abe26acb1fcf595bb97f6313de8177",
+      "source_git_mode": "100644",
+      "bytes": 18889
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/data/source-log.json",
+      "sha256": "86e941c555d0cc7f934b67988432794735b2b6595579e702e73976f0d3f8fea2",
+      "source_git_blob_sha": "fe9557fa10d0907f4587784ff9e69cf5d5001480",
+      "source_git_mode": "100644",
+      "bytes": 666
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/data/third-place-annex-c.json",
+      "sha256": "58d6ce022102c6350d333b66f94f04dbfac0788969b17b42610ea32f0e35a019",
+      "source_git_blob_sha": "9a2e865ea663c8a06e0914619332fbfecbd93b84",
+      "source_git_mode": "100644",
+      "bytes": 168352
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/index.html",
+      "sha256": "51fd15a93512f3074eb785fde9095c523362d71f1bdf5964a21a7af0bb191d11",
+      "source_git_blob_sha": "94045df5d7836f0c4bb73510f91a8a1e8b668efa",
+      "source_git_mode": "100644",
+      "bytes": 3738
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/assets/dashboard/styles.css",
+      "sha256": "3e1ab6f113a9f813dda3d4a5ec81c37953b68aa7aad6fc8a4c9a6eaf241f5e36",
+      "source_git_blob_sha": "2df85096d94f55475bc3a1a6191cdea7dc90200d",
+      "source_git_mode": "100644",
+      "bytes": 24013
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/references/agent-native-workflow.md",
+      "sha256": "966f04b24809bae9b57247d5d2b37b7f9b8dac498004f1cb7160380ef1dc5bd4",
+      "source_git_blob_sha": "e3563a4a1020de8df60651e2cf4343f3a906713f",
+      "source_git_mode": "100644",
+      "bytes": 6087
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/references/dashboard-data-contract.json",
+      "sha256": "3bd258f7c4676cb90384d46367881133812548e730005df09b816d1ec33bd7c8",
+      "source_git_blob_sha": "59fb0353440bd048392401c8142c4353dbac65c8",
+      "source_git_mode": "100644",
+      "bytes": 1942
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/references/prediction-schema.json",
+      "sha256": "66c5404f248d01bf71af07344af82f421f7747cebb51577e2dbd624d88979999",
+      "source_git_blob_sha": "1ddbe578ba97fd64539e9f3cae5f80f8564e0fc5",
+      "source_git_mode": "100644",
+      "bytes": 4612
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/references/research-protocol.md",
+      "sha256": "c38aa601d8325c5f420acb39222eb45acd64874cef21c675283db974a85b79fc",
+      "source_git_blob_sha": "5a996e41eda1a16eee103cf0f75b7bf5e46258ff",
+      "source_git_mode": "100644",
+      "bytes": 3419
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/references/subagents.md",
+      "sha256": "8abffb8398d2f397d80787c88674674d3135c3c5f3bde44e3a7f9972c446fdf6",
+      "source_git_blob_sha": "7afa765a65d6a8294fb4d5a261308a1510cc9de6",
+      "source_git_mode": "100644",
+      "bytes": 4252
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/references/worldcup-2026-groups.json",
+      "sha256": "3afe75cf4c39b14886739799bdf95debcc8b649949c871d81b2f70851466b672",
+      "source_git_blob_sha": "bd3e3bea54a7c2c2fff064cc64d4f9e20c03bf24",
+      "source_git_mode": "100644",
+      "bytes": 1414
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/scripts/bootstrap_worldcup.py",
+      "sha256": "7bf4782075a69b2c14f030fb100a0ee9083743150c9b193af3c54352d9475a36",
+      "source_git_blob_sha": "1ef3e25c917a202df2fc135b04c62e29486d6a80",
+      "source_git_mode": "100755",
+      "bytes": 1915
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/scripts/build_final_forecast.py",
+      "sha256": "ecd77c74fb44334eb8ee1a6f149d26bc17b74f736a0897fa55b7cfaab7aebbce",
+      "source_git_blob_sha": "79fa3f8fb73f075ebe40d1a87c720c09264ca951",
+      "source_git_mode": "100644",
+      "bytes": 13862
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/scripts/collect_signals.py",
+      "sha256": "da814fc7e27e1794e11430cbf66146c9a2152a8e758dd3a95c686da37b86349c",
+      "source_git_blob_sha": "b9c4048533996ac6ccf408eb708042dc2f10074f",
+      "source_git_mode": "100755",
+      "bytes": 7702
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/scripts/merge_predictions.py",
+      "sha256": "0491d27a0dc2486a5345b344ce4846c2ab773af9551d9c2f45c2df816aeb6e91",
+      "source_git_blob_sha": "d78cf143870390c2d5e54a4f863501c20246e188",
+      "source_git_mode": "100755",
+      "bytes": 5310
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/scripts/publish_dashboard.py",
+      "sha256": "3ec03c5999b2ac79371b316968abda44e61c869ac08c5612744662941ab6ae8b",
+      "source_git_blob_sha": "164fb2e4ed8d493605c941d40988a462d4b3b768",
+      "source_git_mode": "100755",
+      "bytes": 5238
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/scripts/replay_history.py",
+      "sha256": "8e553fab53958fc71702f9caa4d7493e34fdb8ea8ac25999fc0456f74f396ddf",
+      "source_git_blob_sha": "e30299343c1c4f398ce71181b0fd8c6ab807343c",
+      "source_git_mode": "100644",
+      "bytes": 2478
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/scripts/set_live_state.py",
+      "sha256": "e1fb0aed256f0e381e953b7333ff0a2a5f15089c15b6700edcdb4066d54337a1",
+      "source_git_blob_sha": "8eb5ffae56d5c22a25e36118d7e6b12f6d4a0610",
+      "source_git_mode": "100755",
+      "bytes": 1857
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/scripts/start_dashboard.py",
+      "sha256": "d196412c60f6ad11b2183375a788dcd8135a6c806a33c25d822637642bdbf454",
+      "source_git_blob_sha": "e5d6dfedc57e6e90c7507d2864b7eb578d2e1227",
+      "source_git_mode": "100644",
+      "bytes": 1763
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/scripts/sync_locked_results.py",
+      "sha256": "7f59d6fc7185f67b87a8468ab69b1ceeb250f52e733bbb72affaf4f92d0e4b1d",
+      "source_git_blob_sha": "2feec384b6004dc6227960436f50eef7f209a4ae",
+      "source_git_mode": "100755",
+      "bytes": 2597
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/scripts/validate_skill.sh",
+      "sha256": "c03949d41a057cdca5d6123e122a88eb1136b60a9175541db62f19bf97c197b2",
+      "source_git_blob_sha": "445b465978c28da134c3e87ec9b7cc360233617d",
+      "source_git_mode": "100755",
+      "bytes": 372
+    },
+    {
+      "source_path": "skills/entertainment/world-cup-predictor/tests/test_skill_regressions.py",
+      "sha256": "24ab32015f796187ff47b8863846b9f2c1f7b2265bc06626d36a8addf77a4678",
+      "source_git_blob_sha": "f308cb3cea4aac7a60aa89a8dc9214852c70461a",
+      "source_git_mode": "100644",
+      "bytes": 9623
+    }
+  ]
+}

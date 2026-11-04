@@ -1,0 +1,112 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/backtesting-trading-strategies/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/backtesting-trading-strategies/SKILL.md",
+  "source_path": "skills/backtesting-trading-strategies/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T20:27:37.582061+00:00",
+  "source_git_blob_sha": "2d31f6b3efa74e9d868a1b16ddf8469eac6e1bbd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "backtesting-trading-strategies",
+  "description": "Backtest crypto and traditional trading strategies against historical data. Calculates performance metrics (Sharpe, Sortino, max drawdown), generates equity curves, and optimizes strategy parameters. Use when user wants to test a trading strategy, validate signals, or compare approaches. Trigger with phrases like \"backtest strategy\", \"test trading strategy\", \"historical performance\", \"simulate trades\", \"optimize parameters\", or \"validate signals\".",
+  "sha256": "310cc7635df0fe6fc11e614154b3e749c51259c26fd6900bb4f624effbae4bfc",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/backtesting-trading-strategies/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/backtesting-trading-strategies/config/settings.yaml",
+      "sha256": "2a4ccc20ec811b31cac5c7da54ed16ceb766b4a66a072810988823873ea6cd54",
+      "source_git_blob_sha": "907efb70793ffac22bcb7c9b24745a2202ac5155",
+      "source_git_mode": "100644",
+      "bytes": 1427
+    },
+    {
+      "source_path": "skills/backtesting-trading-strategies/data/BTC_USD_1d.csv",
+      "sha256": "39967a2045c1b41ec6f53bca70c2a79623b7fdcf866ba136d1e110911127cdfb",
+      "source_git_blob_sha": "c6add6094021356176a2ae283c3ed86c6ddc375c",
+      "source_git_mode": "100644",
+      "bytes": 31170
+    },
+    {
+      "source_path": "skills/backtesting-trading-strategies/data/ETH_USD_1d.csv",
+      "sha256": "265bad172ce0d23d1f78ac6f81b197ce84f627369b727795e860d136420e6a73",
+      "source_git_blob_sha": "f49438a4d3c96ab475e8c8a718a5edbd1a4420c5",
+      "source_git_mode": "100644",
+      "bytes": 36131
+    },
+    {
+      "source_path": "skills/backtesting-trading-strategies/references/errors.md",
+      "sha256": "3841e6da8898ca4b1642a54833488b2aced1d9f5043664329c959d33772bc865",
+      "source_git_blob_sha": "1011ba3e06aaac5c1b45e041444494bac2488a76",
+      "source_git_mode": "100644",
+      "bytes": 3815
+    },
+    {
+      "source_path": "skills/backtesting-trading-strategies/references/examples.md",
+      "sha256": "599b81f60026cc4e66706cb6a343c2aa30d6a960634559777638bf398fbec3dd",
+      "source_git_blob_sha": "feb9297ad4c6fab82fb95663281b51b879cdaea2",
+      "source_git_mode": "100644",
+      "bytes": 4908
+    },
+    {
+      "source_path": "skills/backtesting-trading-strategies/references/implementation.md",
+      "sha256": "214070bb8083fbe43086cb5cc3be143be8325532e5da38e439e963aabb78c07a",
+      "source_git_blob_sha": "75e56d0993e2409233b88b6ae56e52ea0540623a",
+      "source_git_mode": "100644",
+      "bytes": 4582
+    },
+    {
+      "source_path": "skills/backtesting-trading-strategies/scripts/backtest.py",
+      "sha256": "d2503f9bdd995d79f503ab413a3fc5e62c1e57f97bf501a8a96533eea8f3220a",
+      "source_git_blob_sha": "208a682555607ca97f1f53403c4df4da90bf93fb",
+      "source_git_mode": "100755",
+      "bytes": 11451
+    },
+    {
+      "source_path": "skills/backtesting-trading-strategies/scripts/fetch_data.py",
+      "sha256": "a8f13474d3f9841b5ef1cf6c339d112bdaa1bc8a5b235d84e6e0d70c5a40ce87",
+      "source_git_blob_sha": "150fc9bc2e28e1807a4698a1970d207c22d5bac3",
+      "source_git_mode": "100755",
+      "bytes": 4848
+    },
+    {
+      "source_path": "skills/backtesting-trading-strategies/scripts/metrics.py",
+      "sha256": "26d0511acd3b9e2457f3e229e77a9042312475178de924546f3d870ea7fab17d",
+      "source_git_blob_sha": "294d15690c9b033ffec728f09d8f94744f618707",
+      "source_git_mode": "100644",
+      "bytes": 12724
+    },
+    {
+      "source_path": "skills/backtesting-trading-strategies/scripts/optimize.py",
+      "sha256": "823a425dd21bc4f1aaa27378b2931f2b9fe47d71a05eafd4266c6bda406a51f3",
+      "source_git_blob_sha": "97911b3d16297b31cb475526a5648a7b8da4b343",
+      "source_git_mode": "100755",
+      "bytes": 6356
+    },
+    {
+      "source_path": "skills/backtesting-trading-strategies/scripts/strategies.py",
+      "sha256": "8a38910e4e8039e65c32dc035bd8a654d3cfba0ed0d0bc362eb423f93ee6155b",
+      "source_git_blob_sha": "805538028ed069c6bd6c0809f6aa5969a495be07",
+      "source_git_mode": "100644",
+      "bytes": 10790
+    }
+  ]
+}

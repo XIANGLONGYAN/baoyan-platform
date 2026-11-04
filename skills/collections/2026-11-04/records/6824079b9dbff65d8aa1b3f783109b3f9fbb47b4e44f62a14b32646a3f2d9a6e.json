@@ -1,0 +1,43 @@
+{
+  "id": "udecode/plate@88a43c5da3bb4c706635ffc7f595a800a7977d6c:.agents/skills/markdown-round-trip/SKILL.md",
+  "repository": "udecode/plate",
+  "source_url": "https://github.com/udecode/plate/blob/88a43c5da3bb4c706635ffc7f595a800a7977d6c/.agents/skills/markdown-round-trip/SKILL.md",
+  "source_path": ".agents/skills/markdown-round-trip/SKILL.md",
+  "source_commit": "88a43c5da3bb4c706635ffc7f595a800a7977d6c",
+  "retrieved_at": "2026-11-04T20:27:31.615944+00:00",
+  "source_git_blob_sha": "ee61bd2d7e07e5be6d5845482e28af3251358306",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 16689,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".agents/skills/markdown-round-trip/b",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": ".agents/skills/markdown-round-trip/b",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "markdown-round-trip",
+  "description": "Check that every small Markdown source parses, serializes and parses again to the same document, and that a streamed parse that continues its previous result equals a fresh parse at every chunking, over the plugins of the Markdown test editor. Use before and after changing packages/platejs/src/markdown/lib or another file in its coverage record, when the markdown-round-trip step of pnpm check fails, or when fixing a Markdown or streaming bug a seed or a tester found.",
+  "sha256": "f5a9959fb2aed9a805a61fe558df248e3b703a7fe6147a41fed892e58b17a2ba",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/udecode/plate/88a43c5da3bb/.agents/skills/markdown-round-trip/SKILL.md",
+  "resource_files": []
+}

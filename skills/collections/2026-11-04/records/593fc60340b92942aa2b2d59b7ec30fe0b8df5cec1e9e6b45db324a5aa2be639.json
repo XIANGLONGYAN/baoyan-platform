@@ -1,0 +1,515 @@
+{
+  "id": "ZJU-REAL/HugAgentOS@00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c:src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/SKILL.md",
+  "repository": "ZJU-REAL/HugAgentOS",
+  "source_url": "https://github.com/ZJU-REAL/HugAgentOS/blob/00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c/src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/SKILL.md",
+  "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/SKILL.md",
+  "source_commit": "00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c",
+  "retrieved_at": "2026-11-04T20:05:44.136877+00:00",
+  "source_git_blob_sha": "3adc795ecd459401ccb3292b31059a1eec6af5cf",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 628,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:幻灯片:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lark-slides",
+  "description": "飞书幻灯片：创建和编辑幻灯片，接口通过 XML 协议通信。创建演示文稿、读取幻灯片内容、管理幻灯片页面（创建、删除、读取、局部替换）。当用户需要创建或编辑幻灯片、读取或修改单个页面时使用。",
+  "sha256": "e27525f0439216baeda6018104ce5267c3ac2987571e899d0fbef784677912df",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-shared/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/HugAgentOS/00cac9a9e87b/src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/administration--all_hands_meeting.xml",
+      "sha256": "da2097b75003b64b58b43915a76ae830a71d97adeac29addb74c5e62c2a8cc06",
+      "source_git_blob_sha": "f46dba2b41f6aa6d227ac889f85d78d5ad7676d4",
+      "source_git_mode": "100644",
+      "bytes": 106439
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/administration--annual_gala.xml",
+      "sha256": "f8e379f5d0f51e7f07ad7238c8600d661bcf080019c387fc860ab4bb8ff9f243",
+      "source_git_blob_sha": "3f1591bd1d131143dc351e1b9c4fdbc34bb8d908",
+      "source_git_mode": "100644",
+      "bytes": 63786
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/administration--company_intro.xml",
+      "sha256": "6dbeffcf5eec4c126fdec266d1272bdd58ccf4629cc4e3092d200dfc324237ce",
+      "source_git_blob_sha": "d1bbed98983f945974ffa0d07087ca7ba6e6b52c",
+      "source_git_mode": "100644",
+      "bytes": 67200
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/administration--corporate_culture.xml",
+      "sha256": "bfd97f8fa63d59db63bf745452e62e54bda5dd655847c43303c393910970a428",
+      "source_git_blob_sha": "1be428090cc2693980342b303f9d6cee8f17e6ce",
+      "source_git_mode": "100644",
+      "bytes": 86391
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/hr--employee_training.xml",
+      "sha256": "704eb2bcc35e307ebe9d2b99f41a0c2db49cc166bb21e25b0bbeba89e60ba536",
+      "source_git_blob_sha": "f57b8908377b1aa747421386e32f2ab350c37f70",
+      "source_git_mode": "100644",
+      "bytes": 52920
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/hr--employee_training_workshop.xml",
+      "sha256": "18880d746884b8b2dd82398a747876f9f4d0d1429b9a5d9a5cd6dab3b8168b88",
+      "source_git_blob_sha": "071add73756d82e45b03dc0e3f45d8fa124f5a4b",
+      "source_git_mode": "100644",
+      "bytes": 71315
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/hr--onboarding.xml",
+      "sha256": "a23a12505ed3f803b160757427a95939900d3eefdd1afb08f695d074337d331c",
+      "source_git_blob_sha": "52b05770bc305c2a85c02040a7a02106569f3bbe",
+      "source_git_mode": "100644",
+      "bytes": 43081
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/marketing--brand_communication.xml",
+      "sha256": "1b4956197dabc8e3d9ed6df4daeaffd05b88c7768dde663efeb0f778bdcc41b2",
+      "source_git_blob_sha": "4f1d6cdc2043d4d42e37bba1d80314de91ae0461",
+      "source_git_mode": "100644",
+      "bytes": 69922
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/marketing--brand_logo_design.xml",
+      "sha256": "8510b2c63f821f73b70057d71c5be1978efe66723fd39e65500684b6614e56fe",
+      "source_git_blob_sha": "a34b705c5ffde41d2bccbe90f8ed661435649771",
+      "source_git_mode": "100644",
+      "bytes": 69810
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/marketing--brand_operations_plan.xml",
+      "sha256": "1b2a512c8c7eb4483461a224db2e0db0ee76bd3a7336830cc36af32e33fe3bda",
+      "source_git_blob_sha": "57e8cf3e190d735044ba613da375f654e502f1fa",
+      "source_git_mode": "100644",
+      "bytes": 64181
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/marketing--business_plan.xml",
+      "sha256": "951bee6fcfa23eca451444192f47a9decc53faefe6c4b01d286752718aad2ee7",
+      "source_git_blob_sha": "aa3ed710b55bd1401dcb09718ac23c657f86b46c",
+      "source_git_mode": "100644",
+      "bytes": 82399
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/marketing--marketing_plan.xml",
+      "sha256": "600bbc157ecfc493a6d0c05ee27a82bc6eca5ec9be87d03aef054e2425530301",
+      "source_git_blob_sha": "91258c121e56bafdb1ab4d6d2f8a113fa28784f4",
+      "source_git_mode": "100644",
+      "bytes": 73595
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/marketing--marketing_strategy.xml",
+      "sha256": "fa2d0d80d5076610c0b99d20acaeefb627c17a2ad202efa0ad0eb2f9db69c234",
+      "source_git_blob_sha": "25191cd883e732791c974dfd4d80642ff9ebbff6",
+      "source_git_mode": "100644",
+      "bytes": 73786
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/marketing--product_whitepaper.xml",
+      "sha256": "b09f9fbb73d8434e4206bf237a1447c597db786e851c214bffdb982eb4f09366",
+      "source_git_blob_sha": "6ba3fa6d904781591162cad9f42927228b338fab",
+      "source_git_mode": "100644",
+      "bytes": 75560
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/marketing--roadshow_business_plan.xml",
+      "sha256": "f8299013a1ff1a0420333f8f0d7d4a9bd653a5a2e313aad628617dce2043f41b",
+      "source_git_blob_sha": "9d23ca952bd11d8d66600da3923a26ba8b9b02a7",
+      "source_git_mode": "100644",
+      "bytes": 76526
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/misc--book_sharing.xml",
+      "sha256": "cc6a910379fafaeee07464fe97f795fc442afbf84b2524c2102fd54aaba74e14",
+      "source_git_blob_sha": "8276c3655b504d81311982c65bc79aa73d863b04",
+      "source_git_mode": "100644",
+      "bytes": 71212
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/misc--club_event_plan.xml",
+      "sha256": "91251a12beeaefcb290e19adc41e0cb6435e95237ac886cad6d38071b2f1b8b2",
+      "source_git_blob_sha": "036b5c24283d18416f96b248d2cd702d7babbf3a",
+      "source_git_mode": "100644",
+      "bytes": 209311
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/misc--student_career_plan.xml",
+      "sha256": "15a8d986bc5ca0ad621c6157f6744b3b708a1e56cb3e2a298157b2f936eaf112",
+      "source_git_blob_sha": "3632d723749ba8afedd8028a61ef3f015046632f",
+      "source_git_mode": "100644",
+      "bytes": 84535
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/office--dark_general.xml",
+      "sha256": "f6f70cc77e0101811b521b32f38c4331cdc9a56bb91ec987614591a1350bf5bb",
+      "source_git_blob_sha": "9f4ed91ceb6cae0c9e5dd485856a951cbc42a39c",
+      "source_git_mode": "100644",
+      "bytes": 203134
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/office--dept_annual_report.xml",
+      "sha256": "805a48f14e44d867ef8e21b4299275b9019c184fb46ab2772930bed369d21b48",
+      "source_git_blob_sha": "96ed90409dd36bfa9d84d3cb3b83bc14cf28af39",
+      "source_git_mode": "100644",
+      "bytes": 64530
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/office--light_general.xml",
+      "sha256": "ca3eb82001238023d3d9ccc30f1c776a00ae3908849dc01d02eae28d4535ac19",
+      "source_git_blob_sha": "87c126f068a9aad8bd4ab491efa617b88ca335bd",
+      "source_git_mode": "100644",
+      "bytes": 187635
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/office--project_kickoff.xml",
+      "sha256": "618219c4c1d1423db8f1b29bfbfca65d57fbeac935f778e7ac5dc7f96d15ce8c",
+      "source_git_blob_sha": "870d537f108bf20bb83185a201b29536e7cd4d79",
+      "source_git_mode": "100644",
+      "bytes": 151634
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/office--quarterly_review.xml",
+      "sha256": "101b445ceda65fa088c62a8e8edf74526c463f32628b6992f76fccfef111f766",
+      "source_git_blob_sha": "a55f30ae08887583cc52f2cd352aee9370bf54bb",
+      "source_git_mode": "100644",
+      "bytes": 59125
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/office--work_report.xml",
+      "sha256": "08eb23c24478315b838f907dbbf3ea3edbcb5dce1c5b91a64f46f28ab079829e",
+      "source_git_blob_sha": "5cc37de116dd71d531b9b5e4deb8928eccfdd8d8",
+      "source_git_mode": "100644",
+      "bytes": 55132
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/office--work_summary.xml",
+      "sha256": "e2aff31c704f810f5e3fc0e4caa4cf5047a936f7ff2bde41532d99a07053796c",
+      "source_git_blob_sha": "a700d1959a5bfde3fcb619835aa1be25a550dc25",
+      "source_git_mode": "100644",
+      "bytes": 219825
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/office--work_summary_report.xml",
+      "sha256": "232e54b627d896cbc888a51766ba75884be3f4a473d89c2a31a8e1493e7bc523",
+      "source_git_blob_sha": "0042f9872b3a38d4264bc2a0cf89c3001a005de6",
+      "source_git_mode": "100644",
+      "bytes": 72191
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/operations--brand_logo_design.xml",
+      "sha256": "8510b2c63f821f73b70057d71c5be1978efe66723fd39e65500684b6614e56fe",
+      "source_git_blob_sha": "a34b705c5ffde41d2bccbe90f8ed661435649771",
+      "source_git_mode": "100644",
+      "bytes": 69810
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/operations--brand_operations_plan.xml",
+      "sha256": "1b2a512c8c7eb4483461a224db2e0db0ee76bd3a7336830cc36af32e33fe3bda",
+      "source_git_blob_sha": "57e8cf3e190d735044ba613da375f654e502f1fa",
+      "source_git_mode": "100644",
+      "bytes": 64181
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/operations--marketing_plan.xml",
+      "sha256": "600bbc157ecfc493a6d0c05ee27a82bc6eca5ec9be87d03aef054e2425530301",
+      "source_git_blob_sha": "91258c121e56bafdb1ab4d6d2f8a113fa28784f4",
+      "source_git_mode": "100644",
+      "bytes": 73595
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/operations--product_promotion.xml",
+      "sha256": "6bcf07b048f72cf425a0eb68688bc24e699fdc4d2d7237c9e6c7872f91cf5191",
+      "source_git_blob_sha": "4f82d9cf9719763eca6a1df34cd38d91d2eb0047",
+      "source_git_mode": "100644",
+      "bytes": 32160
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/personal--experience_sharing.xml",
+      "sha256": "bc2dd06c505d3b03c4a157c6af6e7f6318cc1278440f5b65950b4c7b7621779a",
+      "source_git_blob_sha": "5fef15165ef26d0ff21d3c35b7a8b95b4bcc367a",
+      "source_git_mode": "100644",
+      "bytes": 113056
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/personal--personal_resume.xml",
+      "sha256": "eb407262940be201cc63882ec241501c84533ebe2e96dcf2b2fbf79e455de84d",
+      "source_git_blob_sha": "ede96da706eddbac7462c2cf3c0e9ebe3c95369e",
+      "source_git_mode": "100644",
+      "bytes": 99603
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/personal--promotion_defense.xml",
+      "sha256": "77bc6ce1b863085297d5223f1a86a7bc5e88ce72f428740c2c8cd08dfc49166e",
+      "source_git_blob_sha": "2b7e1df99ee6ea8edc264c3b9e268a50a9a3805b",
+      "source_git_mode": "100644",
+      "bytes": 54086
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/personal--promotion_report.xml",
+      "sha256": "35e81547a8568280d548567bcf38c965defef256748a2b14bbb652524be73236",
+      "source_git_blob_sha": "fd70d236d583441e78c37d79218e5b50fcb2556b",
+      "source_git_mode": "100644",
+      "bytes": 53433
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/personal--self_intro.xml",
+      "sha256": "f8c1b89ceaabd29b45d45ad8d20454724e6ae295e1a880cdea412d630bcbaea8",
+      "source_git_blob_sha": "afeca6e4ea208c5d0f621acb9386f811f271595c",
+      "source_git_mode": "100644",
+      "bytes": 32467
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/personal--teaching_sharing.xml",
+      "sha256": "1b98c2bd93d364a47c0d4445f5418b5954d899968be5032b77110b1f73b7e741",
+      "source_git_blob_sha": "0e526cca44cbaa950434cd9ca2f22af3d0f4b3b1",
+      "source_git_mode": "100644",
+      "bytes": 155918
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/product--business_case_analysis.xml",
+      "sha256": "6a1ee314548e84efb4ff8b36a1ded03e8203ae35b3b6c752e2625f06c5091830",
+      "source_git_blob_sha": "df531dbdb01bc737cd107fa00cbd3d71180c4794",
+      "source_git_mode": "100644",
+      "bytes": 67670
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/product--market_analysis.xml",
+      "sha256": "287867189b8a1606cfd72eb9b0cc3035be895edfe7cc68968397b50d2451f12f",
+      "source_git_blob_sha": "af93affe13dd921f006fb123477300614d4aeb6e",
+      "source_git_mode": "100644",
+      "bytes": 42690
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/product--product_analysis.xml",
+      "sha256": "05a62b00f456e9498bd1a5c8e01ee61c02f38b1b2a6f66b89ce4af3c79d811c3",
+      "source_git_blob_sha": "5f0abecf98e8279179ff5f0a34b8bbee5976b870",
+      "source_git_mode": "100644",
+      "bytes": 76859
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/product--product_intro.xml",
+      "sha256": "319cf60656a68eaa2b0d64fb8ddc7afe26611fea2bae80275d66e0d1c5f2ad4c",
+      "source_git_blob_sha": "f419a520279d62dcad0bab848a7e3d74fbfb2759",
+      "source_git_mode": "100644",
+      "bytes": 149220
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/product--product_promotion.xml",
+      "sha256": "6bcf07b048f72cf425a0eb68688bc24e699fdc4d2d7237c9e6c7872f91cf5191",
+      "source_git_blob_sha": "4f82d9cf9719763eca6a1df34cd38d91d2eb0047",
+      "source_git_mode": "100644",
+      "bytes": 32160
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/assets/templates/product--product_promotion_2.xml",
+      "sha256": "6bcf07b048f72cf425a0eb68688bc24e699fdc4d2d7237c9e6c7872f91cf5191",
+      "source_git_blob_sha": "4f82d9cf9719763eca6a1df34cd38d91d2eb0047",
+      "source_git_mode": "100644",
+      "bytes": 32160
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/asset-planning.md",
+      "sha256": "0b7149b3e91f9f86e4488593db547f15ff322cdda5611d4de50316b2f3f33bcb",
+      "source_git_blob_sha": "d5af78ece57bb559f9ef11e59bb0f4a9f2d38226",
+      "source_git_mode": "100644",
+      "bytes": 6139
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/examples.md",
+      "sha256": "3e465212249d8f7ec45460e009d3008aa3995824a82cc0840d81f37c9b333ff3",
+      "source_git_blob_sha": "5a0c2d0d4e114aeac8684d27fb8417f5de2783fb",
+      "source_git_mode": "100644",
+      "bytes": 8657
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/lark-slides-create.md",
+      "sha256": "6c28e8afb6e58e1ace2ebe63afb1943865953a04e9749a51c521a3ab36438045",
+      "source_git_blob_sha": "ed8ea4ccb4da8a6ee92d5d7e2648effb1d68eed7",
+      "source_git_mode": "100644",
+      "bytes": 7120
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/lark-slides-edit-workflows.md",
+      "sha256": "45e597b23a5925a40ffd37212bdf898f5b61630e5a3b3104083bfcc2cae9f439",
+      "source_git_blob_sha": "4b7fa3c7504fd0cb9b57030eaf4d255ae10cf637",
+      "source_git_mode": "100644",
+      "bytes": 7257
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/lark-slides-media-upload.md",
+      "sha256": "f99aa38dcf61c99e06161b462c2ab76df71ee7629667404a4f175901a06606b8",
+      "source_git_blob_sha": "82336ff486cbcb3636142ec21e1bf23ea35a38de",
+      "source_git_mode": "100644",
+      "bytes": 5652
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/lark-slides-replace-slide.md",
+      "sha256": "4ee3ddd488512d77279c60b13157ac7a23c885a02d9a0e42d4e710fb896ce8a3",
+      "source_git_blob_sha": "c5220e7e7d1a850e8c9961209eea304a02a5cb86",
+      "source_git_mode": "100644",
+      "bytes": 11756
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/lark-slides-xml-presentation-slide-create.md",
+      "sha256": "51ab2d0d925242fa43c6f3ac0c8a8c920fceab126bd449c96fabbe20936f0513",
+      "source_git_blob_sha": "f0033ffb56cd8b52fc1816a79b986f49c4c67f48",
+      "source_git_mode": "100644",
+      "bytes": 8525
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/lark-slides-xml-presentation-slide-delete.md",
+      "sha256": "c403f1727e0c5ae0b290d73af604a658e29680396e17a5fe83d4d74991639e7f",
+      "source_git_blob_sha": "da2e7f3e381c4ff06ed534340b0f4fc57d8654e5",
+      "source_git_mode": "100644",
+      "bytes": 3934
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/lark-slides-xml-presentation-slide-get.md",
+      "sha256": "dd6c557f4043aadf678a49e93af19adf0669e50eba9aa78fe63c30995c235525",
+      "source_git_blob_sha": "3a75ff471ec47b411e3ce4194607a6fc257b8ffb",
+      "source_git_mode": "100644",
+      "bytes": 3422
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/lark-slides-xml-presentation-slide-replace.md",
+      "sha256": "7235ac05f4acc8f8aa5a0230df6ca2edc88169d31dea1025de18f8ec35b69ef5",
+      "source_git_blob_sha": "d455d53aa67ef2e94ccb500a125f006c45754264",
+      "source_git_mode": "100644",
+      "bytes": 7069
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/lark-slides-xml-presentations-get.md",
+      "sha256": "a2cbf1fe3d88b21ef56e7b98b35c4c6300f7a9bdaed1d5865b5c792cc907d622",
+      "source_git_blob_sha": "0b5ec5bf165a33a237cfaaaf1d9aa3480ac673ff",
+      "source_git_mode": "100644",
+      "bytes": 2895
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/planning-layer.md",
+      "sha256": "4b5998424d4b59b77b9028e455cec2ca8159b07fdef4dff5121b36bbd98147d0",
+      "source_git_blob_sha": "699f5a5c1b59f4090e9896552c068f43297ebc7c",
+      "source_git_mode": "100644",
+      "bytes": 13058
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/slide-templates.md",
+      "sha256": "8d6e820db415985296c14d87c6ec08cfe154cf4e4e431bb433b1f460b1e374e2",
+      "source_git_blob_sha": "8df008b759f32346acefc7107da2d8e50a0b8d5f",
+      "source_git_mode": "100644",
+      "bytes": 9333
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/slides_demo.xml",
+      "sha256": "331ab7a90fb19a4d27b57a6bf1335dfb73081299d23346ba2888f7b6efd74859",
+      "source_git_blob_sha": "1c291c5c9b7443b90199e5d2f3efe3f86fee2e5a",
+      "source_git_mode": "100644",
+      "bytes": 12167
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/slides_xml_schema_definition.xml",
+      "sha256": "e457748005c83d1f636fc421982e8a142e3348c5d851b6472a8d6b4493073b83",
+      "source_git_blob_sha": "3340c4438aa3c36711d3c4c4a2aa965e51f8c982",
+      "source_git_mode": "100644",
+      "bytes": 170136
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/template-catalog.md",
+      "sha256": "1aa8c0db6788d97ab537f77e415f5befa9d895967e9b8df74a50a9409f3b291f",
+      "source_git_blob_sha": "e5ce6bc14d36848ac5adfcd289a371e989db2292",
+      "source_git_mode": "100644",
+      "bytes": 27259
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/template-index.json",
+      "sha256": "f473026e75283f6f9d61ba715ea0d5c76871393a8390d34cf47c25dba16a3274",
+      "source_git_blob_sha": "5d3af9fdcda03a5ec5f6dd5c76692bbfbe3f7098",
+      "source_git_mode": "100644",
+      "bytes": 51774
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/troubleshooting.md",
+      "sha256": "ece5b2a10c52bcc383a1b8d047bb07d76437e894be2512d92ac39d62b18524ec",
+      "source_git_blob_sha": "9fbfd6932140ad394ea1ba725dba7e6c511eefd2",
+      "source_git_mode": "100644",
+      "bytes": 5619
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/validation-checklist.md",
+      "sha256": "1e87eb73a6bc70c2fc5ce2d1eb6a92cda2c1a0ba55011bdc36b186453a11ca6b",
+      "source_git_blob_sha": "390cca156dc4b94eb9689a2222af4c1bc4178bb0",
+      "source_git_mode": "100644",
+      "bytes": 4977
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/visual-planning.md",
+      "sha256": "7942ba4f297b25868554f39791f2d87382d2c02e505d2c6bf6d977fa8d546e53",
+      "source_git_blob_sha": "84ffcbd6df57d171f916d964d9921ae8548fd058",
+      "source_git_mode": "100644",
+      "bytes": 13721
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/xml-format-guide.md",
+      "sha256": "ad31703280fa4c51c341dd2970eacefc971fe5301f2012dd984473d40614e59d",
+      "source_git_blob_sha": "7e5c31f5f60182fb57d80d0f9b8b790da2497a4f",
+      "source_git_mode": "100644",
+      "bytes": 9097
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/references/xml-schema-quick-ref.md",
+      "sha256": "24ed1e837fafe121c90260dd55a0ecea96f3517cf42d974ac736afd7af90599e",
+      "source_git_blob_sha": "d7fab4fbd0bd9428b347c6a16d2efd1caf69cae6",
+      "source_git_mode": "100644",
+      "bytes": 5991
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/scripts/template_tool.py",
+      "sha256": "02132b415153ed259811727a5a077b84c2d5960e280b1add3c00c8a0db952956",
+      "source_git_blob_sha": "48c7ea6dde1adc1d60bb3d94d21cf53d2a5fe228",
+      "source_git_mode": "100644",
+      "bytes": 37124
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/scripts/template_tool_test.py",
+      "sha256": "a43a5454b4cd9219fa9723f33edb5a0f7055ec36f585965fee315bf0d5255a7c",
+      "source_git_blob_sha": "def3b5ae3f1ebe5cb24f268899946bca0582be86",
+      "source_git_mode": "100644",
+      "bytes": 7604
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/scripts/xml_text_overlap_lint.py",
+      "sha256": "431567c190b9f3cfb4bcbcc8dd69dcc6d09ce26240dcdaba0f70f878f267884e",
+      "source_git_blob_sha": "d87ec87e6ab9798836b7f7c36bebd931f8ea0c08",
+      "source_git_mode": "100644",
+      "bytes": 13552
+    },
+    {
+      "source_path": "src/backend/extensions/plugins/marketplace/feishu-cli/skills/lark-slides/scripts/xml_text_overlap_lint_test.py",
+      "sha256": "1f65bf904b1ea432323d8daae3559fe8c4c303d181bcbcda15c95c3511a7607f",
+      "source_git_blob_sha": "6911434731d458758b8e2c05c0b581807811c745",
+      "source_git_mode": "100644",
+      "bytes": 11413
+    }
+  ]
+}

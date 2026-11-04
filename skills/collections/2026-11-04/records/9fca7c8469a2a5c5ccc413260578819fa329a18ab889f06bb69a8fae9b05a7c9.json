@@ -1,0 +1,96 @@
+{
+  "id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/sandbox/skills/language-environment-config/SKILL.md",
+  "repository": "aaronbassett/agent-foundry",
+  "source_url": "https://github.com/aaronbassett/agent-foundry/blob/1a7df0c93e548847e0942113013abe6b363ffd54/plugins/sandbox/skills/language-environment-config/SKILL.md",
+  "source_path": "plugins/sandbox/skills/language-environment-config/SKILL.md",
+  "source_commit": "1a7df0c93e548847e0942113013abe6b363ffd54",
+  "retrieved_at": "2026-11-04T20:27:38.753487+00:00",
+  "source_git_blob_sha": "4fcf0c1fa0b06505d2a5ce1ebff91eab81138bf9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "plugins/sandbox/skills/language-environment-config/$style",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/sandbox/skills/language-environment-config/$style",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/sandbox/skills/language-environment-config/bold",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/sandbox/skills/language-environment-config/bold",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/sandbox/skills/language-environment-config/$style",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/sandbox/skills/language-environment-config/$style",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/sandbox/skills/language-environment-config/$style",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/sandbox/skills/language-environment-config/$style",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "sandbox:language-environment-config",
+  "description": "This skill should be used when detecting programming languages in projects, determining language versions from config files, installing development environments (Rust, Python, Node.js), setting up LSP servers, installing CLI development tools, or configuring shell environments (oh-my-zsh, starship). Provides knowledge for language detection and environment setup in sandboxes.",
+  "sha256": "4558f43fb0e3c57430c0d0072a4dd6870671b7c59a199935f2febe5b76e70ca5",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aaronbassett/agent-foundry/1a7df0c93e54/plugins/sandbox/skills/language-environment-config/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/sandbox/skills/language-environment-config/examples/.zshrc",
+      "sha256": "8a7f809d0069d43283a5372ae69d1ad8dcfdc72c19911e3d02e337ff83d57b95",
+      "source_git_blob_sha": "e678f7094686b09e4475e9db3e732114491a6a63",
+      "source_git_mode": "100644",
+      "bytes": 1502
+    },
+    {
+      "source_path": "plugins/sandbox/skills/language-environment-config/examples/starship.toml",
+      "sha256": "900e1fc380d834efbedcd3baa96ee102b73b79873207de557a644b9d20478314",
+      "source_git_blob_sha": "6e04350c42537d11950c794c43d4d8c4a63fe04a",
+      "source_git_mode": "100644",
+      "bytes": 1675
+    },
+    {
+      "source_path": "plugins/sandbox/skills/language-environment-config/scripts/detect_languages.py",
+      "sha256": "e1df8ac02b94fb033b011a0fef0272fa684b2a864654b47f4af60867581af8ba",
+      "source_git_blob_sha": "3347b5763ef00750eb1645da6d68550336fe0600",
+      "source_git_mode": "100755",
+      "bytes": 4351
+    },
+    {
+      "source_path": "plugins/sandbox/skills/language-environment-config/scripts/parse_versions.py",
+      "sha256": "1cb1166187311a3063ff813f2fe59a03cfb6df089c1ff24f7f3e729f4ea702e3",
+      "source_git_blob_sha": "6b1c80ce476fb83d5acf3ce1ce98e93659083673",
+      "source_git_mode": "100755",
+      "bytes": 5883
+    }
+  ]
+}

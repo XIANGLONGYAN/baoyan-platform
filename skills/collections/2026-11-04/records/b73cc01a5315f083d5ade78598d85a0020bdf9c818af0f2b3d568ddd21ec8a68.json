@@ -4,10 +4,10 @@
   "source_url": "https://github.com/nexu-io/open-design/blob/e7a18df64d0e5e1161903e93bb5a302229dbeb96/plugins/_official/examples/kami-deck/SKILL.md",
   "source_path": "plugins/_official/examples/kami-deck/SKILL.md",
   "source_commit": "e7a18df64d0e5e1161903e93bb5a302229dbeb96",
-  "retrieved_at": "2026-11-04T15:27:34.299255+00:00",
+  "retrieved_at": "2026-11-04T20:09:07.766724+00:00",
   "source_git_blob_sha": "06f6cec8c27eb78be0a7476458687ef42c994ac7",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 105870,
   "discovery_origins": [
     "skillsmp:initial:application_writing:research proposal",
@@ -20,7 +20,8 @@
     "skillsmp:initial:outreach:professor outreach",
     "skillsmp:initial:planning:study plan",
     "skillsmp:initial:profile:resume extraction",
-    "skillsmp:initial:resume:academic cv"
+    "skillsmp:initial:resume:academic cv",
+    "skillsmp:pagination-followup:research proposal:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -33,6 +34,11 @@
   "prior_attempts": [
     {
       "retrieved_at": "2026-11-04T15:17:49.243087+00:00",
+      "status": "partial",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T15:27:34.299255+00:00",
       "status": "partial",
       "error": null
     }
@@ -51,6 +57,7 @@
   "license": "Apache-2.0",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/nexu-io/open-design/e7a18df64d0e/plugins/_official/examples/kami-deck/SKILL.md",
   "resource_files": [
     {
@@ -74,8 +81,5 @@
       "source_git_mode": "100644",
       "bytes": 4414
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

@@ -1,0 +1,72 @@
+{
+  "id": "monoes/monomind@f7cd4595d0f8959822163e14f9787117765c931a:packages/@monomind/cli/org-skills/data-context-extractor/SKILL.md",
+  "repository": "monoes/monomind",
+  "source_url": "https://github.com/monoes/monomind/blob/f7cd4595d0f8959822163e14f9787117765c931a/packages/@monomind/cli/org-skills/data-context-extractor/SKILL.md",
+  "source_path": "packages/@monomind/cli/org-skills/data-context-extractor/SKILL.md",
+  "source_commit": "f7cd4595d0f8959822163e14f9787117765c931a",
+  "retrieved_at": "2026-11-04T20:01:17.043269+00:00",
+  "source_git_blob_sha": "eac12e7aa827ad7ef1cc1e4e0f804be8f646aec7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 24,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page4"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "data-context-extractor",
+  "description": "Generate or improve a company-specific data analysis skill by extracting tribal knowledge from analysts. BOOTSTRAP MODE - Triggers: \\\"Create a data context skill\\\", \\\"Set up data analysis for our warehouse\\\", \\\"Help me create a skill for our database\\\", \\\"Generate a data skill for [company]\\\" → Discovers schemas, asks key questions, generates initial skill with reference files ITERATION MODE - Triggers: \\\"Add context about [domain]\\\", \\\"The skill needs more info about [topic]\\\", \\\"Update the data skill with [metrics/tables/terminology]\\\", \\\"Improve the [domain] reference\\\" → Loads existing skill, asks targeted questions, appends/updates reference files Use when data analysts want Claude to understand their company's specific data warehouse, terminology, metrics definitions, and common query patterns.",
+  "sha256": "5f27e37488b30484fd41b31f071460cd454e92b897e22f5d02460135e2dc0959",
+  "candidate_categories": [
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "packages/@monomind/cli/org-skills/data-context-extractor/LICENSE.txt",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/monoes/monomind/f7cd4595d0f8/packages/@monomind/cli/org-skills/data-context-extractor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/@monomind/cli/org-skills/data-context-extractor/LICENSE.txt",
+      "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+      "source_git_blob_sha": "f53c679acba79cbb292961fd9fb9e87ca20eab22",
+      "source_git_mode": "100644",
+      "bytes": 11607
+    },
+    {
+      "source_path": "packages/@monomind/cli/org-skills/data-context-extractor/references/domain-template.md",
+      "sha256": "ad5658dba15bf15faae05ade116cdb9bc5c7cac2057a3dbd56a52556bf25faba",
+      "source_git_blob_sha": "3aa83f589e38ba53be5931bf810211c86a1eefe6",
+      "source_git_mode": "100644",
+      "bytes": 3490
+    },
+    {
+      "source_path": "packages/@monomind/cli/org-skills/data-context-extractor/references/example-output.md",
+      "sha256": "b19e188ed03d9417ff1136187944a6f9125c7da40b6ecb22abe096edd985932e",
+      "source_git_blob_sha": "5ed24bafa4f71cd48dccf03cd4a9431f5283331c",
+      "source_git_mode": "100644",
+      "bytes": 6247
+    },
+    {
+      "source_path": "packages/@monomind/cli/org-skills/data-context-extractor/references/skill-template.md",
+      "sha256": "0ceedd25de9a1e278832fc84e6124334af1bc6eaf7e4d3a29f31c23451cb3a71",
+      "source_git_blob_sha": "58449883cf191e5703b29be3404d37959544d4fb",
+      "source_git_mode": "100644",
+      "bytes": 3820
+    },
+    {
+      "source_path": "packages/@monomind/cli/org-skills/data-context-extractor/references/sql-dialects.md",
+      "sha256": "a62f61bf64699f7919f4360cce7255794522406c36689069c78c95796fce0ba0",
+      "source_git_blob_sha": "8b513a6ca3944e7427c598010ddede7490059591",
+      "source_git_mode": "100644",
+      "bytes": 4557
+    }
+  ]
+}

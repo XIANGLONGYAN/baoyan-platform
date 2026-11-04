@@ -1,0 +1,49 @@
+{
+  "id": "agentscope-ai/agentscope-java@f9d717ec56201404067d26b55f4308c3ef69ef16:agentscope-core/src/test/resources/e2e-skills/data-transform/SKILL.md",
+  "repository": "agentscope-ai/agentscope-java",
+  "source_url": "https://github.com/agentscope-ai/agentscope-java/blob/f9d717ec56201404067d26b55f4308c3ef69ef16/agentscope-core/src/test/resources/e2e-skills/data-transform/SKILL.md",
+  "source_path": "agentscope-core/src/test/resources/e2e-skills/data-transform/SKILL.md",
+  "source_commit": "f9d717ec56201404067d26b55f4308c3ef69ef16",
+  "retrieved_at": "2026-11-04T20:42:28.335568+00:00",
+  "source_git_blob_sha": "d8cfbd730028a5bdf3e486a05ef783bb3dc4ff7c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 6249,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "data-transform",
+  "description": "Use this skill when the task involves converting or reformatting structured data between file formats such as CSV, JSON, XML, or YAML. Suitable for tasks like \"convert this CSV to JSON\", \"reformat my data file\", or \"change the file format of this dataset\". Do NOT use for statistical analysis, aggregation, or report generation.",
+  "sha256": "201af23d79deec2d7cc1c379e8e516cf72732b8abf118f1946c952214b54c05f",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/agentscope-ai/agentscope-java/f9d717ec5620/agentscope-core/src/test/resources/e2e-skills/data-transform/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agentscope-core/src/test/resources/e2e-skills/data-transform/scripts/csv_to_json.py",
+      "sha256": "f78ec10cb6294967979defc339fb6de45e39d23d986f6d54411027dd06b11fa2",
+      "source_git_blob_sha": "c626288a35662fe6194bb2fbbe3c7e0ad2575690",
+      "source_git_mode": "100644",
+      "bytes": 1456
+    },
+    {
+      "source_path": "agentscope-core/src/test/resources/e2e-skills/data-transform/scripts/json_to_csv.py",
+      "sha256": "931266f4be1adbf4b3bb848a6a7d86a82ae718327c288aa7cc611889943cd7e8",
+      "source_git_blob_sha": "a568e316d7ddaf8b8fe887fc19759441167e1978",
+      "source_git_mode": "100644",
+      "bytes": 1679
+    }
+  ]
+}

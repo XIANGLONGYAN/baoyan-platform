@@ -1,0 +1,70 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/long-task-monitor/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/long-task-monitor/SKILL.md",
+  "source_path": "data/long-task-monitor/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:26:07.473233+00:00",
+  "source_git_blob_sha": "624ec7c78df45903802272942378d137204c4805",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "long-task-monitor",
+  "description": "长任务监控方案 V2。实现 Worker-Monitor 架构，Monitor 通过 hook-logger 日志监控 Worker 状态，每轮 10 分钟通过 Announce 汇报。采用主会话轮询机制（因子代理 sessions_send 限制）。推荐 OpenClaw 2.21+。触发词：长任务、监控任务、任务监控。",
+  "sha256": "c516d0f1fa6ffa72e1c2b191af2040c0c2814e1f4906402f645cdf27ee372f01",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/long-task-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/long-task-monitor/CHANGELOG.md",
+      "sha256": "145cec8bbee1c26ffca92f606f1563b23f7b18c9bbabab600120b09aa59c1a4b",
+      "source_git_blob_sha": "bf7bc7e7c774841203679b25e5089a468fe8a17d",
+      "source_git_mode": "100755",
+      "bytes": 1600
+    },
+    {
+      "source_path": "data/long-task-monitor/long-task-monitor-plan.md",
+      "sha256": "090300af7c763aa3f00ef85689be3517557d24dda53225f38e45333a2ba489e2",
+      "source_git_blob_sha": "fef967d38b4433a809f30fbde5263f3af4eca6c2",
+      "source_git_mode": "100755",
+      "bytes": 12833
+    },
+    {
+      "source_path": "data/long-task-monitor/long-task.js",
+      "sha256": "8fbb16345a5bca9e3b9e533e1dca904e78298117a107bb79b971844277623bfe",
+      "source_git_blob_sha": "9464c190593f2af42f52a8d56431bb7e147761e2",
+      "source_git_mode": "100755",
+      "bytes": 11869
+    },
+    {
+      "source_path": "data/long-task-monitor/monitor-prompt.txt",
+      "sha256": "4d38a99345a3097c2982543f3160fc4b9598ba3015fbd42628252e687ec04013",
+      "source_git_blob_sha": "7c6978dcd2f9ce5241c5046b0d9f20a4a6757b2c",
+      "source_git_mode": "100755",
+      "bytes": 2788
+    },
+    {
+      "source_path": "data/long-task-monitor/task-manager.js",
+      "sha256": "8142284e373a46afb772e55492840dd0dd48b5ab6196fb242d1431440c188563",
+      "source_git_blob_sha": "c9e190180764242ba2e2271406ad5ed75c8f2f4a",
+      "source_git_mode": "100755",
+      "bytes": 7010
+    }
+  ]
+}

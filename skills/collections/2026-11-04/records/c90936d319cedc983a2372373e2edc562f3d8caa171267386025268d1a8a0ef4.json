@@ -1,0 +1,88 @@
+{
+  "id": "skillhub.cn/infimind/ai-hive-cinema-025-8a89911@1.0.0@sha256:a212e9d72aa6d59066fef0eaac82f4756cb03af3ae46394a56db455858899c93:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-hive-cinema-025-8a89911",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:a212e9d72aa6d59066fef0eaac82f4756cb03af3ae46394a56db455858899c93",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-hive-cinema-025-8a89911?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-hive-cinema-025-8a89911&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T20:27:38.877363+00:00",
+  "name": "ai-hive-cinema-025-8a89911",
+  "description": "当用户明确想做“低机位冷蓝与橙色火光科幻影像”，或搜索雷德利·斯科特风格短片、大师美学、AI图片、AI视频、短视频制作时使用。面向导演、摄影师、广告创意、品牌视觉团队和内容创作者，通过AI-HIVE MCP先查询实时模型与价格，再完成把抽象审美拆成构图、色彩、光线、镜头运动与叙事节奏，形成原创视觉语言。交付计划、小样、任务记录与验收清单；付费生成、批量、发送和公开发布必须单独确认。",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-hive-cinema-025-8a89911/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-cinema-025-8a89911/1.0.0-a212e9d72aa6/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-cinema-025-8a89911/1.0.0-a212e9d72aa6/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-cinema-025-8a89911/1.0.0-a212e9d72aa6/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "a212e9d72aa6d59066fef0eaac82f4756cb03af3ae46394a56db455858899c93",
+  "sha256": "cafbe462875696eaa0f20617638fe66c0b1fe1a5cab80e7165f498ce37a22ff5",
+  "provider_sha256": "cafbe462875696eaa0f20617638fe66c0b1fe1a5cab80e7165f498ce37a22ff5",
+  "resource_files": [
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "7063c7d77d5cfe6840718b5520d7b44c4ad0d7d641ae77fccb885612eb758af2",
+      "bytes": 727,
+      "provider_sha256": "7063c7d77d5cfe6840718b5520d7b44c4ad0d7d641ae77fccb885612eb758af2"
+    },
+    {
+      "source_path": "references/mcp-binding.md",
+      "sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8",
+      "bytes": 4526,
+      "provider_sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8"
+    },
+    {
+      "source_path": "references/mcp-config-api-key.example.json",
+      "sha256": "2d8f9354a40a3385d72cd540ab803998a93f9fbb30dc9f351f43126e3f8ea5b6",
+      "bytes": 205,
+      "provider_sha256": "2d8f9354a40a3385d72cd540ab803998a93f9fbb30dc9f351f43126e3f8ea5b6"
+    },
+    {
+      "source_path": "references/mcp-config.example.json",
+      "sha256": "7e102ea90255c28263776462c86a53be761fcfe0603d41bf94678a55e5a49e68",
+      "bytes": 97,
+      "provider_sha256": "7e102ea90255c28263776462c86a53be761fcfe0603d41bf94678a55e5a49e68"
+    },
+    {
+      "source_path": "references/original-workflow.md",
+      "sha256": "ea8dcfe6a99aaa90bbf24f3ddd271f52ec1e96e3fde7e2715f67acdf9846ac4e",
+      "bytes": 3283,
+      "provider_sha256": "ea8dcfe6a99aaa90bbf24f3ddd271f52ec1e96e3fde7e2715f67acdf9846ac4e"
+    },
+    {
+      "source_path": "scripts/ai_hive_mcp.py",
+      "sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6",
+      "bytes": 6857,
+      "provider_sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6"
+    },
+    {
+      "source_path": "scripts/plan.py",
+      "sha256": "934556089becbd748f02f3b8363dc16292be0e343372a4646522a2c6c851069e",
+      "bytes": 1358,
+      "provider_sha256": "934556089becbd748f02f3b8363dc16292be0e343372a4646522a2c6c851069e"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "631d3c156c875e03131c3c1d5df6b96f2ba9e588b7ba96d7e7e9be9d7b95cbf0",
+      "bytes": 119,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:导师"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

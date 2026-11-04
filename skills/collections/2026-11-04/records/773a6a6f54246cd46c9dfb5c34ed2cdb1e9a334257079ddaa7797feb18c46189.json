@@ -1,0 +1,64 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/living-room-air-monitor/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/living-room-air-monitor/SKILL.md",
+  "source_path": "data/living-room-air-monitor/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:25:48.850480+00:00",
+  "source_git_blob_sha": "924626eca19b9d843927b8bc1b9cab3cc83d40ea",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "living-room-air-monitor",
+  "description": "Monitor and report on living room air quality data. Collects temperature, humidity, PM2.5, and CO2 readings every hour from the Dirigera-connected air sensor, stores in SQLite database, and provides querying, averaging, charting, and reporting functions. Use when the user wants to (1) set up automated air quality data collection, (2) query historical air quality data, (3) generate charts for specific time periods, (4) get averages for days or months, or (5) send air quality reports via email or WhatsApp.",
+  "sha256": "078569707eaf13fea32635ccf2ce66244ab02707def9cba20e5e8bd1a6f0ca29",
+  "candidate_categories": [
+    "information",
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/living-room-air-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/living-room-air-monitor/scripts/collect_air_data.py",
+      "sha256": "c9b3430c52c5f4196a2a28d3c4740af0add89edecaecae3b0d1e297586b78724",
+      "source_git_blob_sha": "ced5d134a2059ae5b942d0c49705e59488ae9434",
+      "source_git_mode": "100755",
+      "bytes": 5448
+    },
+    {
+      "source_path": "data/living-room-air-monitor/scripts/generate_chart.py",
+      "sha256": "f318f68e7b649e218f749bc8829ebb1ebaff731f642adbc927667b0574a77e51",
+      "source_git_blob_sha": "9a383f732c00cfe26c582da073d11f98dac279de",
+      "source_git_mode": "100755",
+      "bytes": 9273
+    },
+    {
+      "source_path": "data/living-room-air-monitor/scripts/query_data.py",
+      "sha256": "2dde4f6b84e7969cbafcef0fd8fd24b0c890577179e22a2c2636d5d4a370cb7c",
+      "source_git_blob_sha": "3d0148af4421c4455dbc2a2d0e2b47f4e0e8afdb",
+      "source_git_mode": "100755",
+      "bytes": 8656
+    },
+    {
+      "source_path": "data/living-room-air-monitor/scripts/send_report.py",
+      "sha256": "d0d41632d951b8971e7988dcefcfdd911d691d824246a25daaf242229890fddc",
+      "source_git_blob_sha": "5ee4ec3f5f8a43511add483f528bd64291b0931e",
+      "source_git_mode": "100755",
+      "bytes": 10651
+    }
+  ]
+}

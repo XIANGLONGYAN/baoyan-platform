@@ -4,10 +4,10 @@
   "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/OpenAI/dots/skills/email/SKILL.md",
   "source_path": "OpenAI/dots/skills/email/SKILL.md",
   "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
-  "retrieved_at": "2026-11-04T15:35:07.282681+00:00",
+  "retrieved_at": "2026-11-04T20:10:27.587792+00:00",
   "source_git_blob_sha": "5f9cbd7cfc5eac7a9d4a52edea33c8d3a8a2cf66",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 70752,
   "discovery_origins": [
     "skillsmp:initial:decision:offer comparison",
@@ -16,7 +16,9 @@
     "skillsmp:initial:interview:mock interview",
     "skillsmp:initial:profile:resume extraction",
     "skillsmp:initial:research:literature review",
-    "skillsmp:initial:resume:academic cv"
+    "skillsmp:initial:resume:academic cv",
+    "skillsmp:pagination-followup:research proposal:page2",
+    "skillsmp:pagination-followup:website monitor:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -30,7 +32,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:35:07.282681+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "email",
   "description": "Read or triage email, clean up an inbox, draft or send messages, and check delivery. Use for the user's connected mailbox or your own email, including questions about its availability; choose the correct sender and follow the confirmation policy.",
   "sha256": "7c77ecb765aaabad02487f7bc1257713bd2a339ecc7037be46df569f66ed4c2b",
@@ -43,9 +51,7 @@
   "license": "CC0-1.0",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/asgeirtj/system_prompts_leaks/79447393f497/OpenAI/dots/skills/email/SKILL.md",
-  "resource_files": [],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "resource_files": []
 }

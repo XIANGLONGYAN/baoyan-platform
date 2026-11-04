@@ -4,22 +4,29 @@
   "source_url": "https://github.com/jwynia/agent-skills/blob/e02ec7e226a6e4f8419fd3b88a1d8e472d421b32/skills/general/research/tools/web-search-tavily/SKILL.md",
   "source_path": "skills/general/research/tools/web-search-tavily/SKILL.md",
   "source_commit": "e02ec7e226a6e4f8419fd3b88a1d8e472d421b32",
-  "retrieved_at": "2026-11-04T16:19:27.827739+00:00",
+  "retrieved_at": "2026-11-04T21:39:32.059395+00:00",
   "source_git_blob_sha": "cedc3730b12a3297fdc095cb6000aab711f74c0c",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 180,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
     "skills.sh:initial:information:web research",
     "skills.sh:initial:language:translation"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:19:27.827739+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "web-search-tavily",
-  "description": "Search the web using Tavily API for high-quality, AI-optimized results with advanced filtering options. Use when",
+  "description": "Search the web using Tavily API for high-quality, AI-optimized results with advanced filtering options. Use when you need structured search results, domain filtering, relevance scores, or AI-generated answer summaries. Requires TAVILY_API_KEY. Keywords: tavily, advanced search, filtered search, domain filtering, relevance scoring.",
   "sha256": "8762cdddf0e375d712d0ea5a1d1890d431d1e4ed61e00c91d5cdcb39384f50c2",
   "candidate_categories": [
     "information"
@@ -30,9 +37,17 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/jwynia/agent-skills/e02ec7e226a6/skills/general/research/tools/web-search-tavily/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/general/research/tools/web-search-tavily/scripts/search.ts",
+      "sha256": "be1c2d3631f2b952a1cdeeed1e15c4cea711d50b630fa3907b4db2fd004486ce",
+      "source_git_blob_sha": "c7c8ad8daa81be3e60802850fe2a37f5664c2170",
+      "source_git_mode": "100644",
+      "bytes": 7624
+    }
+  ]
 }

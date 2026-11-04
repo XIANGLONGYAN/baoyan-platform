@@ -1,0 +1,43 @@
+{
+  "id": "volcengine/OpenViking@3e0c9dcc47cffec3de07e82e238d11a6c21e8915:examples/codex-memory-plugin/skills/ov-memory-doctor/SKILL.md",
+  "repository": "volcengine/OpenViking",
+  "source_url": "https://github.com/volcengine/OpenViking/blob/3e0c9dcc47cffec3de07e82e238d11a6c21e8915/examples/codex-memory-plugin/skills/ov-memory-doctor/SKILL.md",
+  "source_path": "examples/codex-memory-plugin/skills/ov-memory-doctor/SKILL.md",
+  "source_commit": "3e0c9dcc47cffec3de07e82e238d11a6c21e8915",
+  "retrieved_at": "2026-11-04T20:42:39.860284+00:00",
+  "source_git_blob_sha": "1db885b75eb6cbd7cb73866ccdfc2697fd8b1bae",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 41525,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:pdf:page2",
+    "skillsmp:pagination-followup:resume extraction:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ov-memory-doctor",
+  "description": "Diagnose and fix the OpenViking memory plugin for Codex on this machine: the plugin install (enablement, hooks, MCP server), the client configuration (ovcli.conf / ov.conf / OPENVIKING_* env) and the connection to the OpenViking server (reachability, 401/403, /mcp). Use whenever memory \"isn't working\": no <openviking-context> block, empty recall, captures not landing, missing or failing MCP memory tools, 401/403, an offline statusline, right after installing/updating the plugin or switching servers/keys, or when the user asks for the plugin's status. Triggers: \"memory not working\", \"check OpenViking\", \"plugin status\", \"记忆没生效\", \"插件状态\", \"连不上 OpenViking\", \"recall 为空\", \"401\".",
+  "sha256": "0a85e1529f237be2e38caf81e6a3ced70f8217abcd23315c0891b8170d5433bf",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "examples/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/volcengine/OpenViking/3e0c9dcc47cf/examples/codex-memory-plugin/skills/ov-memory-doctor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "examples/codex-memory-plugin/skills/ov-memory-doctor/reference.md",
+      "sha256": "09feee5285b57a9b353ae64af8e6e9e939e3e113dd4aa68887013f2a4c160907",
+      "source_git_blob_sha": "f2f9e45ffdec3332506f796132e7f228128b7868",
+      "source_git_mode": "100644",
+      "bytes": 21301
+    }
+  ]
+}

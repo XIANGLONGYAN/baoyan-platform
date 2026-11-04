@@ -1,0 +1,93 @@
+{
+  "id": "akillness/jeo-skills@3f9fea12e63928cc960a068cea741b14d0538c62:.agent-skills/open-code-review/SKILL.md",
+  "repository": "akillness/jeo-skills",
+  "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/open-code-review/SKILL.md",
+  "source_path": ".agent-skills/open-code-review/SKILL.md",
+  "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
+  "retrieved_at": "2026-11-04T22:01:33.680089+00:00",
+  "source_git_blob_sha": "1b51c839eae68c090920e64588afd37ac0a134a2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 52,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "open-code-review",
+  "description": "Run AI-powered code review through Alibaba's open-code-review (`ocr`) CLI instead of hand-reviewing diffs. Use when the user asks to review code, review a PR/MR, review staged/unstaged/untracked changes, review a single commit, compare two branches, or scan whole files for bugs, security issues, performance problems, and quality concerns. Picks the lightest invocation (workspace review, branch range, single commit, or full-file scan), passes business context via `--background`, classifies findings by priority, and optionally applies fixes. Triggers on: open code review, ocr review, ocr scan, alibaba code review, ai code review cli, review my changes, review this pr, review this commit, review this branch, scan repository for issues.",
+  "sha256": "907c93182e8c49f94ec2b46f9de099c0e5bddd7fb230216ab69b608455ce2c52",
+  "candidate_categories": [
+    "decision",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": null,
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/open-code-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/open-code-review/SKILL.toon",
+      "sha256": "0b06845b41206d95855b63e1d9b2cb28274c01022841340b3af586097d27201b",
+      "source_git_blob_sha": "ed7b7eaad22ed154c502aef1b04ddf65af795396",
+      "source_git_mode": "100644",
+      "bytes": 2635
+    },
+    {
+      "source_path": ".agent-skills/open-code-review/evals/evals.json",
+      "sha256": "43c12f16ca17565077b1fc269d79b3fc14e96ecc44d2378fdec08c5e2a10defa",
+      "source_git_blob_sha": "5448f93612136b831d9cd856b9b3b4d17bb5cf59",
+      "source_git_mode": "100644",
+      "bytes": 3104
+    },
+    {
+      "source_path": ".agent-skills/open-code-review/references/cicd-and-plugins.md",
+      "sha256": "ba62d2a561173d1a05c5a4f93ca20f3c628aaa422460a7d1a65471f0efe400c4",
+      "source_git_blob_sha": "e190160944c68fe46809040143a292717992d068",
+      "source_git_mode": "100644",
+      "bytes": 2843
+    },
+    {
+      "source_path": ".agent-skills/open-code-review/references/configuration-and-rules.md",
+      "sha256": "00d1ff35c41b7ea659a607f76e4213fbeacaff9ff689bdc2612df9264d05b7a4",
+      "source_git_blob_sha": "928c4a0396983858848a7cb8c640b4d75754b036",
+      "source_git_mode": "100644",
+      "bytes": 3942
+    },
+    {
+      "source_path": ".agent-skills/open-code-review/references/intake-and-modes.md",
+      "sha256": "286c861046dfcafc3d3a47c1682e9f9d6cf3d945e89e6ad8216c7ea912d0e33d",
+      "source_git_blob_sha": "c929123f581cc77331e6c514411b2401b18e5120",
+      "source_git_mode": "100644",
+      "bytes": 3703
+    },
+    {
+      "source_path": ".agent-skills/open-code-review/scripts/install.sh",
+      "sha256": "a7e1ad0b5d6899477b52237f459dab8da932fcad1e288f25b42363a7cf2741c4",
+      "source_git_blob_sha": "d7d872912fd42fca695990ab4163562a5de6079c",
+      "source_git_mode": "100755",
+      "bytes": 2559
+    },
+    {
+      "source_path": ".agent-skills/open-code-review/scripts/run-review.sh",
+      "sha256": "6ea358f1846373c3e5fde522701d7f7aae42798a21103e4d32b62a43c8d75be4",
+      "source_git_blob_sha": "3af672e07a1b8b555dc6bfe433adcddd1c56837d",
+      "source_git_mode": "100755",
+      "bytes": 775
+    },
+    {
+      "source_path": ".agent-skills/open-code-review/scripts/run-scan.sh",
+      "sha256": "9cd8a38984a99c3ba48c424c215e3ec058fbe63a7ba0b5dfe6f2dcdec0192d47",
+      "source_git_blob_sha": "6971039a53ec647e978d97c5b7e7f95728e3cd9c",
+      "source_git_mode": "100755",
+      "bytes": 625
+    }
+  ]
+}

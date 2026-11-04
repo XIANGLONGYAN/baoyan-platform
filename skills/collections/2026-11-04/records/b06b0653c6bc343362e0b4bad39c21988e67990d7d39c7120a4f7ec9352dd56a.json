@@ -1,0 +1,93 @@
+{
+  "id": "daymade/claude-code-skills@2fee8ded56cf322fc5182d77208cfd7aaf58370a:daymade-docs/docx-creator/SKILL.md",
+  "repository": "daymade/claude-code-skills",
+  "source_url": "https://github.com/daymade/claude-code-skills/blob/2fee8ded56cf322fc5182d77208cfd7aaf58370a/daymade-docs/docx-creator/SKILL.md",
+  "source_path": "daymade-docs/docx-creator/SKILL.md",
+  "source_commit": "2fee8ded56cf322fc5182d77208cfd7aaf58370a",
+  "retrieved_at": "2026-11-04T20:44:09.254143+00:00",
+  "source_git_blob_sha": "a6565b32261cf249cbc3316a5cd2f9fc318a9cbc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1514,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:professor outreach:page2",
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "docx-creator",
+  "description": "Produces Word (.docx) and exports existing Word/WPS manuscripts to PDF, preserving revisions, tables and images, especially Chinese formal documents via a verified OpenXML generator with mandatory visual verification. Use for 生成 Word 文档 / 写合同 docx / 把 markdown 转成 Word / 中文排版. Not for Markdown → PDF (use daymade-docs:pdf-creator).",
+  "sha256": "b68118d58787d6bd98ebd3a7cd08ff120852a754185e6d09b9c0f063bdaa1eac",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/daymade/claude-code-skills/2fee8ded56cf/daymade-docs/docx-creator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "daymade-docs/docx-creator/references/known_issues.md",
+      "sha256": "ccfab23c5076ac40d8ebe21d2b575f51be9a4599a87dae675d6b0e7b6cf83e54",
+      "source_git_blob_sha": "a538c803ca1a573802ae6d9c6bb82ba1c8a3618d",
+      "source_git_mode": "100644",
+      "bytes": 27292
+    },
+    {
+      "source_path": "daymade-docs/docx-creator/references/verification_protocol.md",
+      "sha256": "5b570b59fcd1d23201161d4c252a20446b0cf614e2027eaa601cf769be7c5b12",
+      "source_git_blob_sha": "da144480bb343fce15c77d242f8b5195ddee2a55",
+      "source_git_mode": "100644",
+      "bytes": 17112
+    },
+    {
+      "source_path": "daymade-docs/docx-creator/references/word-to-pdf.md",
+      "sha256": "d72432d2e8904b49f7b5ca3295acd332ea33b5320e978e1b177f619da2c26785",
+      "source_git_blob_sha": "d1a75466d409f67661bf1d21942370ef6ac69d99",
+      "source_git_mode": "100644",
+      "bytes": 11029
+    },
+    {
+      "source_path": "daymade-docs/docx-creator/scripts/.gitignore",
+      "sha256": "6c5082c7e6de3e350189c67a1aacf757485ecc26e0a3cf96683528565f3e5f12",
+      "source_git_blob_sha": "cd42ee34e873b4ddf17cdeeed2e6c0d4e094c62b",
+      "source_git_mode": "100644",
+      "bytes": 10
+    },
+    {
+      "source_path": "daymade-docs/docx-creator/scripts/Program.cs",
+      "sha256": "beda29141d6e73a8871829ee46fc100a998505f8a2e3e1357cb07ebd939e8e31",
+      "source_git_blob_sha": "9b0b45f73a9b804faf98778819c80345aa5e7095",
+      "source_git_mode": "100644",
+      "bytes": 15505
+    },
+    {
+      "source_path": "daymade-docs/docx-creator/scripts/README.md",
+      "sha256": "eecf75f021591c1cdb8c7b9309937644d02d36a3e291c274186367afb614a1be",
+      "source_git_blob_sha": "92481b1b539d05216d20384a9f9983e4cfd33d5d",
+      "source_git_mode": "100644",
+      "bytes": 5450
+    },
+    {
+      "source_path": "daymade-docs/docx-creator/scripts/mmdocx-gen.csproj",
+      "sha256": "a3161251b24153b9355f2ffb9c2f51a94106aacf6dfb63b9cd303993d804fb05",
+      "source_git_blob_sha": "5dff2e38853733f21a483ca8952b8cf96c72f6b1",
+      "source_git_mode": "100644",
+      "bytes": 452
+    },
+    {
+      "source_path": "daymade-docs/docx-creator/scripts/word_export_pdf.applescript",
+      "sha256": "0921ef5375bb6b8d9b690d9e96c5b587a0fdbe08f8909a0058457c0509cd4a1f",
+      "source_git_blob_sha": "d9347883033daa638e58fefc81c4a20475dd6d4e",
+      "source_git_mode": "100644",
+      "bytes": 13182
+    }
+  ]
+}

@@ -4,19 +4,27 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/aaaaqwq/agi-super-skills/email-manager/SKILL.md",
   "source_path": "data/skills-md/aaaaqwq/agi-super-skills/email-manager/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:51:53.579013+00:00",
+  "retrieved_at": "2026-11-04T20:43:58.774506+00:00",
   "source_git_blob_sha": "fed64c1a4360154120796ffc4b384905135e0b7f",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:51:53.579013+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "email-manager",
-  "description": "多邮箱统一管理与智能助手。支持 Gmail、QQ邮箱等",
+  "description": "多邮箱统一管理与智能助手。支持 Gmail、QQ邮箱等 IMAP 邮箱，定时查看邮件，AI 生成摘要和回复草稿，发送前需用户确认。",
   "sha256": "fea2f05bf13b74e0dd574d9b0ad9290ad68110a71c90294fba455918f39cf1bf",
   "candidate_categories": [
     "outreach"
@@ -27,9 +35,94 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/aaaaqwq/agi-super-skills/email-manager/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/aaaaqwq/agi-super-skills/email-manager/description_ar.txt",
+      "sha256": "482149ffc2efc45c668b7892d0a445833182165f7fcd906471da62eb7186fe7a",
+      "source_git_blob_sha": "7691733dfcd47ab6aa769e3f8d09f6fcf2423a68",
+      "source_git_mode": "100644",
+      "bytes": 411
+    },
+    {
+      "source_path": "data/skills-md/aaaaqwq/agi-super-skills/email-manager/description_cn.txt",
+      "sha256": "f8134c0b370002b94db349928fb889e7b8ac7a06f9c9a25c2fb04e80fd295e17",
+      "source_git_blob_sha": "614acb0e0ef10176abd1407a19a95ec5a8336cec",
+      "source_git_mode": "100644",
+      "bytes": 164
+    },
+    {
+      "source_path": "data/skills-md/aaaaqwq/agi-super-skills/email-manager/description_de.txt",
+      "sha256": "8925e5d5335bc1379621ef615fb05855f000acbc11786fb36607e40a9f598f43",
+      "source_git_blob_sha": "eb80910041aa374abea5d17ebf3c7a0df538891b",
+      "source_git_mode": "100644",
+      "bytes": 289
+    },
+    {
+      "source_path": "data/skills-md/aaaaqwq/agi-super-skills/email-manager/description_en.txt",
+      "sha256": "66890628fd5d51b5de9d86fd3a2e4c131da93ca55057a7df63fbc3cef009a6f2",
+      "source_git_blob_sha": "8d423229ea1927bd3b668c8b8d7fa578e4da0a61",
+      "source_git_mode": "100644",
+      "bytes": 162
+    },
+    {
+      "source_path": "data/skills-md/aaaaqwq/agi-super-skills/email-manager/description_es.txt",
+      "sha256": "17ae9f186ec0ad773d96166a24b023a413970f6a253038a8ab5fd5731a9cbf90",
+      "source_git_blob_sha": "bb04e8120c5b323c72fd08248e7b937a9928818b",
+      "source_git_mode": "100644",
+      "bytes": 292
+    },
+    {
+      "source_path": "data/skills-md/aaaaqwq/agi-super-skills/email-manager/description_fr.txt",
+      "sha256": "02d33a390cf098fa48b586d1ec0b9198f46b21193afc3e5718add954efbaa2e8",
+      "source_git_blob_sha": "407d0960faaa1990a1f207d8cbac2f0df289e40f",
+      "source_git_mode": "100644",
+      "bytes": 312
+    },
+    {
+      "source_path": "data/skills-md/aaaaqwq/agi-super-skills/email-manager/description_it.txt",
+      "sha256": "fb092917fa21579ff35d4199d49d490434771e2a876447fdb82c98ec8e8c540d",
+      "source_git_blob_sha": "78f6a44fb4d347b532a70e40813e0f51c7700748",
+      "source_git_mode": "100644",
+      "bytes": 303
+    },
+    {
+      "source_path": "data/skills-md/aaaaqwq/agi-super-skills/email-manager/description_ja.txt",
+      "sha256": "7cc393af956f9de8898f4413ad87de079d9fdc89a397527d5db583cebc68b55e",
+      "source_git_blob_sha": "87a8c0d5007459accd65ec7c897a8374e41797d9",
+      "source_git_mode": "100644",
+      "bytes": 337
+    },
+    {
+      "source_path": "data/skills-md/aaaaqwq/agi-super-skills/email-manager/description_ko.txt",
+      "sha256": "28f1729f3c85f32f5fec3be15b259e6f35419811bd01a896609dbc1d66399b5d",
+      "source_git_blob_sha": "2f3521a372fff580b0d44743bd2e054d2f8d64c5",
+      "source_git_mode": "100644",
+      "bytes": 251
+    },
+    {
+      "source_path": "data/skills-md/aaaaqwq/agi-super-skills/email-manager/description_ru.txt",
+      "sha256": "a0ff0ba5a254bee8618dcb8729f99461113a64734105f61de80bde74d25ae30c",
+      "source_git_blob_sha": "c029682af6d49f5745b88a815d60fd8dde8ab64e",
+      "source_git_mode": "100644",
+      "bytes": 567
+    },
+    {
+      "source_path": "data/skills-md/aaaaqwq/agi-super-skills/email-manager/description_tw.txt",
+      "sha256": "0b33ed5cf6e1db227780d468721e41c2df6e8d54f4fb0e60f1c5ead62d8c315d",
+      "source_git_blob_sha": "c30c0e9cb547873d0b9401c3fe9b068f9401ff1d",
+      "source_git_mode": "100644",
+      "bytes": 164
+    },
+    {
+      "source_path": "data/skills-md/aaaaqwq/agi-super-skills/email-manager/stats.json",
+      "sha256": "6aa016cd543999442f7705d35ff55c1a31834bb8b649410a200ac80ead67ab6d",
+      "source_git_blob_sha": "1b9295965510eb75aff44b3bac04da1aef27718d",
+      "source_git_mode": "100644",
+      "bytes": 65
+    }
+  ]
 }

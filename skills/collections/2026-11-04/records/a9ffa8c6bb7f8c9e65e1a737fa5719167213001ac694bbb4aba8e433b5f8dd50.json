@@ -4,22 +4,29 @@
   "source_url": "https://github.com/jwynia/agent-skills/blob/e02ec7e226a6e4f8419fd3b88a1d8e472d421b32/skills/tech/development/tooling/scraper-builder/SKILL.md",
   "source_path": "skills/tech/development/tooling/scraper-builder/SKILL.md",
   "source_commit": "e02ec7e226a6e4f8419fd3b88a1d8e472d421b32",
-  "retrieved_at": "2026-11-04T16:19:54.786096+00:00",
+  "retrieved_at": "2026-11-04T20:47:41.543672+00:00",
   "source_git_blob_sha": "7d122b2b132ca28a3ffc7cda73aa220e1e6dddb8",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 180,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
     "skills.sh:initial:information:web research",
     "skills.sh:initial:language:translation"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:19:54.786096+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "scraper-builder",
-  "description": "Guide AI agents to generate complete PageObject pattern web scraper projects using Playwright and TypeScript with",
+  "description": "Guide AI agents to generate complete PageObject pattern web scraper projects using Playwright and TypeScript with Docker deployment. Supports agent-browser site analysis for automated selector discovery. Keywords: scraper, playwright, pageobject, web scraping, docker, typescript, data extraction, automation.",
   "sha256": "9e8ea5bbb6a3946c3e05955f2c2e41b831b9d1e492b34e75d7ba5fb12488b07b",
   "candidate_categories": [
     "information",
@@ -31,9 +38,157 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/jwynia/agent-skills/e02ec7e226a6/skills/tech/development/tooling/scraper-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/assets/configs/docker-compose.yml.md",
+      "sha256": "1f204a1232b66ed3a7541cbf4966afb4dc2e32d4e998a30d0d80ab355051fd59",
+      "source_git_blob_sha": "4d092e948fcd0ceb2a78a8a155cdc32d9b139f14",
+      "source_git_mode": "100644",
+      "bytes": 1769
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/assets/configs/dockerfile.md",
+      "sha256": "73c5bd0c0697963686f7e0460ceeadb46ce9609a8ed0dc7fbd7948c108ead27a",
+      "source_git_blob_sha": "e010b904ad696cce21e14be3748f85a996dfd97f",
+      "source_git_mode": "100644",
+      "bytes": 1944
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/assets/configs/package.json.md",
+      "sha256": "7cf855e267e221882c742c8594d305ef0f3a72b2de26dc711bfea1903dc52248",
+      "source_git_blob_sha": "6b6c8cfb5363842ad1a916a7acca6bf69b9826af",
+      "source_git_mode": "100644",
+      "bytes": 1594
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/assets/configs/playwright.config.ts.md",
+      "sha256": "cdce8bc56891c2dcc3a182363f0fd00edd655804a732be7061981a8c7ace8b93",
+      "source_git_blob_sha": "0ee54043d0f802517ff359d6aad661072c730319",
+      "source_git_mode": "100644",
+      "bytes": 2951
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/assets/configs/tsconfig.json.md",
+      "sha256": "9894bfa383c35ed145faaf03e474daf30f30a832cda3268fe18e65f7aab01276",
+      "source_git_blob_sha": "3b327d6a89ac3e237485cb16a3a762b4fb083973",
+      "source_git_mode": "100644",
+      "bytes": 1122
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/assets/examples/ecommerce-scraper.md",
+      "sha256": "643b83e87b33075420b69d40459b57fa651f0013a1c5bddde44c9794f92a95fd",
+      "source_git_blob_sha": "40e9aaea3d9afe835946d2bb3d678515b7eff491",
+      "source_git_mode": "100644",
+      "bytes": 6348
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/assets/examples/multi-page-pagination.md",
+      "sha256": "c0355ebd7a0a4bf1765e0529fd3887edb48ae008bd322a3175a568d0cb4bb865",
+      "source_git_blob_sha": "271a09645299b35a4882e084a4c435e35d3d8598",
+      "source_git_mode": "100644",
+      "bytes": 8886
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/assets/templates/base-page.ts.md",
+      "sha256": "195bcf39a3feb0ce05fefe90c3815ef34b23e06d81069fb0841f505abb1801bf",
+      "source_git_blob_sha": "39c17009769522fa1e59ac1e65ac172bf261ac11",
+      "source_git_mode": "100644",
+      "bytes": 2607
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/assets/templates/component.ts.md",
+      "sha256": "79d1c465b14349f7559fb67d2c3c7f291dfaba5abaf5e06ca7badd46078506ab",
+      "source_git_blob_sha": "c2360bfc53814b58281262b5d390888d06924ab6",
+      "source_git_mode": "100644",
+      "bytes": 4789
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/assets/templates/data-schema.ts.md",
+      "sha256": "88a35c509acd68fe30e8bec6e67f34b34cc7c3487cda777264fb06e1ae7b101b",
+      "source_git_blob_sha": "b55a6b825dfc4c001e8d9b74600cd23ad33ab3c4",
+      "source_git_mode": "100644",
+      "bytes": 3925
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/assets/templates/page-object.ts.md",
+      "sha256": "d94aa3384794bf611fd318c2a402cf14e24cceff5cedf8512f976b59662aba92",
+      "source_git_blob_sha": "3a24985305439f1d85046b02cc1ad5ea87a11acb",
+      "source_git_mode": "100644",
+      "bytes": 4074
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/assets/templates/scraper-runner.ts.md",
+      "sha256": "41f2b74054e713fb1180a0b84b198df7d7f4e4842cec47c09d4fb8c8c9068cc9",
+      "source_git_blob_sha": "020ed3d4eb67c6a71f1422fcdef2bd34dfc6f9f5",
+      "source_git_mode": "100644",
+      "bytes": 5852
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/data/selector-patterns.json",
+      "sha256": "57fa81cb777a63d6d0ce915250c4da8127db62b5b2aab0de004e2f7bf9029c2e",
+      "source_git_blob_sha": "8acb602231bcd3c5fa0f27f2e24b883e1efc7fdf",
+      "source_git_mode": "100644",
+      "bytes": 4772
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/data/site-archetypes.json",
+      "sha256": "1a042e7581e475e6ec87d19394836523d8260b24b7b933cbcd30c968a4d1cd4c",
+      "source_git_blob_sha": "df4d22f7a6cdb215925cc42db4c7bc3790919946",
+      "source_git_mode": "100644",
+      "bytes": 4239
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/references/agent-browser-workflow.md",
+      "sha256": "8b6dc2e9db317e7c7de131ef48409ff6e497edb378546c5622005ac400597f7e",
+      "source_git_blob_sha": "a60818300c0c5ceceda398613e164c57cf674369",
+      "source_git_mode": "100644",
+      "bytes": 7616
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/references/anti-patterns.md",
+      "sha256": "999717129dfa5ea7a6855c4ca72384b597ebab8619a48c94f732540ce7a132d2",
+      "source_git_blob_sha": "bd079ef75c0bb36a36a56d33202170144f8368e9",
+      "source_git_mode": "100644",
+      "bytes": 7935
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/references/docker-setup.md",
+      "sha256": "428c2c19618ccc899209e3ee19234d212979a7e3a5f22473be8c6c39e4c2162c",
+      "source_git_blob_sha": "96849b19735a30be9e77a9805f423cab5d3eec8b",
+      "source_git_mode": "100644",
+      "bytes": 5317
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/references/pageobject-pattern.md",
+      "sha256": "40f4eb913c35768175005193fa644907cf535fd7173aaffef4f57c8f266097ac",
+      "source_git_blob_sha": "43c7f23939fe863e509b1ec870d9402eb84de2ae",
+      "source_git_mode": "100644",
+      "bytes": 7135
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/references/playwright-selectors.md",
+      "sha256": "f0a41ca7e19d8fe951bb0f3b38765922b8de6857f9d294eac2ecdd831c5983d4",
+      "source_git_blob_sha": "a2de3aea019b3ad6f8542c3a8930cee733911c9e",
+      "source_git_mode": "100644",
+      "bytes": 5738
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/scripts/generate-page-object.ts",
+      "sha256": "c1d0bade17896e84a880c5dd02872b49bf4ed542e48be1e9c46a03365c979ae8",
+      "source_git_blob_sha": "61ef582548fd1f37493091bff69d9249e52b211d",
+      "source_git_mode": "100755",
+      "bytes": 8827
+    },
+    {
+      "source_path": "skills/tech/development/tooling/scraper-builder/scripts/scaffold-scraper-project.ts",
+      "sha256": "d4a3f87eca56b5f12db175b3974f25c9d0f5b28984f51a1d513b1ab9ef7b0698",
+      "source_git_blob_sha": "302e58be5a3660782735f72a815984e6a97af742",
+      "source_git_mode": "100644",
+      "bytes": 17758
+    }
+  ]
 }

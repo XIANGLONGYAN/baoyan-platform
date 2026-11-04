@@ -4,7 +4,7 @@
   "source_url": "https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills/blob/b1f9b6e3306f8d870e23b2023057bf730090036f/skills/scientific-slides/SKILL.md",
   "source_path": "skills/scientific-slides/SKILL.md",
   "source_commit": "b1f9b6e3306f8d870e23b2023057bf730090036f",
-  "retrieved_at": "2026-11-04T16:10:31.608444+00:00",
+  "retrieved_at": "2026-11-04T21:58:30.891320+00:00",
   "source_git_blob_sha": "2339cf2e1c588da4325eff36b9274918d30d8399",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
@@ -16,14 +16,21 @@
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page4",
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page5",
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page6",
-    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page7"
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page7",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:10:31.608444+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "scientific-slides",
-  "description": "Build slide decks and presentations for research talks. Use this for making PowerPoint slides, conference presentations",
+  "description": "Build slide decks and presentations for research talks. Use this for making PowerPoint slides, conference presentations, seminar talks, research presentations, thesis defense slides, or any scientific talk. Provides slide structure, design templates, timing guidance, and visual validation. Works with PowerPoint and LaTeX Beamer.",
   "sha256": "7bedc6693755fa4feb952258bde71e059176c6608e4152549cffb3c4c4875ebd",
   "candidate_categories": [
     "information",
@@ -33,13 +40,125 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/FreedomIntelligence/OpenClaw-Medical-Skills/b1f9b6e3306f/skills/scientific-slides/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/scientific-slides/assets/beamer_template_conference.tex",
+      "sha256": "e4049409c316a50c73da7c87c2818a7a2d62878d0bcebef316abe95d86ab132c",
+      "source_git_blob_sha": "831373d3934b9e4b6a94fd65dbb487292507c11b",
+      "source_git_mode": "100644",
+      "bytes": 9983
+    },
+    {
+      "source_path": "skills/scientific-slides/assets/beamer_template_defense.tex",
+      "sha256": "ce44a4933a70a9267514eb1950bfd64b6c18299c7a96cf5955b78778ce9a7d3e",
+      "source_git_blob_sha": "8f6c14fb53cc9c1afdeefd00843b298875d3d845",
+      "source_git_mode": "100644",
+      "bytes": 26503
+    },
+    {
+      "source_path": "skills/scientific-slides/assets/beamer_template_seminar.tex",
+      "sha256": "94f19ea1919edb822c57c699e1611f87e00650caab7aee53edcf94d776ab5cf7",
+      "source_git_blob_sha": "1464a5ba36e21655b5569ddc4afa52121b4fff47",
+      "source_git_mode": "100644",
+      "bytes": 23247
+    },
+    {
+      "source_path": "skills/scientific-slides/assets/powerpoint_design_guide.md",
+      "sha256": "cc02bbaee20f194abee2c84b5a942efcad47c93ffa7fb55070c16715480c2d48",
+      "source_git_blob_sha": "ae1d43ecad4163e7c81dc4cfd2d4523673ae7abb",
+      "source_git_mode": "100644",
+      "bytes": 18989
+    },
+    {
+      "source_path": "skills/scientific-slides/assets/timing_guidelines.md",
+      "sha256": "0e85b73c1997000ed0c0efa0807536d3d9cf024bf043068d6564d44351e0ba83",
+      "source_git_blob_sha": "cf9fdaba9edaf5b101dacffb2817bfc5dc40c393",
+      "source_git_mode": "100644",
+      "bytes": 14723
+    },
+    {
+      "source_path": "skills/scientific-slides/references/beamer_guide.md",
+      "sha256": "cb8a3c500ab9a3841c0e8559ad5894a4dad80fa3193589f28f5ca91e46d1c97b",
+      "source_git_blob_sha": "8ce9387bce818cee2282585fc45117878cfc40e3",
+      "source_git_mode": "100644",
+      "bytes": 19321
+    },
+    {
+      "source_path": "skills/scientific-slides/references/data_visualization_slides.md",
+      "sha256": "c79d5d9552d2f132dd3be1beb230c5c0da4f3f27f1ac04f7f6e571204bbab9ba",
+      "source_git_blob_sha": "9090989c1eb4d4cf84459a233e8d6658911640e1",
+      "source_git_mode": "100644",
+      "bytes": 17863
+    },
+    {
+      "source_path": "skills/scientific-slides/references/presentation_structure.md",
+      "sha256": "deafc171b8951a43c9a8ae081158cab72fdb8dc4abc1334257ad594f454665f2",
+      "source_git_blob_sha": "56c89d778f6cc65497b95d3e16cef41417d05cd7",
+      "source_git_mode": "100644",
+      "bytes": 22220
+    },
+    {
+      "source_path": "skills/scientific-slides/references/slide_design_principles.md",
+      "sha256": "ee2d8f1b3ae0a849ee49e3e4d334c64ee3a1a79aee5ca28dbf43bbec822d98fa",
+      "source_git_blob_sha": "3e36ea20558766eec3fbc9979e7858309e751cde",
+      "source_git_mode": "100644",
+      "bytes": 23878
+    },
+    {
+      "source_path": "skills/scientific-slides/references/talk_types_guide.md",
+      "sha256": "60f374e4e8d361e36a4c738c1e9e56b80470927e28f59e5c9f715343d7da6f6d",
+      "source_git_blob_sha": "a5b58808d427693df69a2cc3da763d85f0ae2f40",
+      "source_git_mode": "100644",
+      "bytes": 20146
+    },
+    {
+      "source_path": "skills/scientific-slides/references/visual_review_workflow.md",
+      "sha256": "463c43391f781ce60236632d88238f15976255d20fb4f3dbad9c09138fe24a28",
+      "source_git_blob_sha": "76de8847d90f4ebba7709498c3a862f2e417e38d",
+      "source_git_mode": "100644",
+      "bytes": 20170
+    },
+    {
+      "source_path": "skills/scientific-slides/scripts/generate_slide_image.py",
+      "sha256": "40091785042af0591d8de3c188cf07a6467b897fa6f0e9a1afa1f6da9aee8f61",
+      "source_git_blob_sha": "d946a79d11983a9b2d1d0432230293c628c3045c",
+      "source_git_mode": "100644",
+      "bytes": 5309
+    },
+    {
+      "source_path": "skills/scientific-slides/scripts/generate_slide_image_ai.py",
+      "sha256": "ea3483be27224e2e8d5338b3a34a5bf8a23624df2390f1a373ab25d881c4c5c6",
+      "source_git_blob_sha": "2a7780b473c2942698b3cda9e8051cf4c2e8e340",
+      "source_git_mode": "100644",
+      "bytes": 29060
+    },
+    {
+      "source_path": "skills/scientific-slides/scripts/pdf_to_images.py",
+      "sha256": "18f4b0326d92800313cea05bb3af153e9e7241ebe43dade30d0fbe418eac4f3b",
+      "source_git_blob_sha": "0bc3234a575dea27fb6a2594bea8eb83373f8553",
+      "source_git_mode": "100644",
+      "bytes": 6644
+    },
+    {
+      "source_path": "skills/scientific-slides/scripts/slides_to_pdf.py",
+      "sha256": "329a45ee889428f8918c2d110718eafc73ba7a338d4d8ee555c870ac86859079",
+      "source_git_blob_sha": "550a828adca6f86f012002eea4b66ddd1874a9c5",
+      "source_git_mode": "100644",
+      "bytes": 7423
+    },
+    {
+      "source_path": "skills/scientific-slides/scripts/validate_presentation.py",
+      "sha256": "9e72a4e86c26bfe0954c5a2c1d0a2933a6d5d2976c34c768c4546d8fe3cc99e7",
+      "source_git_blob_sha": "4142ca1be95740eff56c6a909ad12f21b0f3c339",
+      "source_git_mode": "100644",
+      "bytes": 13115
+    }
+  ]
 }

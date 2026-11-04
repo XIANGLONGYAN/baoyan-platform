@@ -1,0 +1,364 @@
+{
+  "id": "XiaomiMiMo/MiMo-Code@10b03cf04fe43aae89638e90570779c1e1216c5a:packages/cli/src/skill/builtin/.bundle/data-analytics/SKILL.md",
+  "repository": "XiaomiMiMo/MiMo-Code",
+  "source_url": "https://github.com/XiaomiMiMo/MiMo-Code/blob/10b03cf04fe43aae89638e90570779c1e1216c5a/packages/cli/src/skill/builtin/.bundle/data-analytics/SKILL.md",
+  "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/SKILL.md",
+  "source_commit": "10b03cf04fe43aae89638e90570779c1e1216c5a",
+  "retrieved_at": "2026-11-04T19:59:49.715153+00:00",
+  "source_git_blob_sha": "ff1f895675b5765021c40a12451ab6d462a8f199",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13748,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:academic cv:page2",
+    "skillsmp:pagination-followup:english speaking:page2",
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "data-analytics",
+  "description": "Use this skill for quantitative product or business analysis: data quality checks, metric diagnostics, KPI design and reporting, dashboards, analytical reports, charts, notebooks, market sizing, semantic layers, and evidence-backed recommendations. Also use it whenever Data Analytics is explicitly invoked.",
+  "sha256": "3ea1e52d23ea63c8b007948e735cdc20e73129aa4df3e0bed3f4a6082477a1f2",
+  "candidate_categories": [
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "packages/cli/src/skill/builtin/.bundle/data-analytics/SKILL.md",
+    "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/index/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/XiaomiMiMo/MiMo-Code/10b03cf04fe4/packages/cli/src/skill/builtin/.bundle/data-analytics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/assets/demo-product-growth.csv",
+      "sha256": "7a417139cf77ba194f8d328db17ca08355edab76f1aef3bd8ef0e75863a6c0f5",
+      "source_git_blob_sha": "5a877a1e814f28e172099c6d658d34bc066c07b2",
+      "source_git_mode": "100644",
+      "bytes": 1389
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/analyze-data-quality/agents/openai.yaml",
+      "sha256": "89c5f2e2f7631cb5ee989f63bb39739b832aafd3748ca3ce651f6bbb8a7907cd",
+      "source_git_blob_sha": "aa8ec29b94c16a0a3424e04b2ae3220b211cdb06",
+      "source_git_mode": "100644",
+      "bytes": 284
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-dashboard/agents/openai.yaml",
+      "sha256": "f3ce92b699725374f7a2a88af884802c77c147076441933c9ac7b5f2cd965a2d",
+      "source_git_blob_sha": "b305c456e6e049b22c1e4e445557912e622c0188",
+      "source_git_mode": "100644",
+      "bytes": 348
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-dashboard/specifications/bi-platform-dashboard.md",
+      "sha256": "822e8472db2870e5cee4d2b0597f1fb6439f0c51734bc48889de0c6d37b828d5",
+      "source_git_blob_sha": "dfca7c90552a78eb99c0eddca76e99f0dc4cd211",
+      "source_git_mode": "100644",
+      "bytes": 1662
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-dashboard/specifications/html-dashboard.md",
+      "sha256": "e05480a2e1a2b7f41eed5f41d7a1176011e1f0f9b2612ba30e3fc64a56460e87",
+      "source_git_blob_sha": "cc85bccd10f4936a58317c7394d73926162868af",
+      "source_git_mode": "100644",
+      "bytes": 1061
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-dashboard/specifications/streamlit-dashboard.md",
+      "sha256": "e90a94d0750cf0d06c8553a59b51e90a2612783087e3c72f7b22618a34463d88",
+      "source_git_blob_sha": "4365c7630b20819f922f842504200de002c71dc7",
+      "source_git_mode": "100644",
+      "bytes": 4466
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/agents/openai.yaml",
+      "sha256": "c13b1c8fdf0b6439b17355ca2492d32823fdb00737c445f1e077b18741106ea5",
+      "source_git_blob_sha": "bcb8b6236ac92c0e35dfa968e310dfe8b9f9c43e",
+      "source_git_mode": "100644",
+      "bytes": 305
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-doc/agents/openai.yaml",
+      "sha256": "2016869eed6efd28f4f1e6980695b9c5c4dcb34afff77cf867ec828eac8f6e84",
+      "source_git_blob_sha": "4231d4fbe64885ca66f2337f6a52f23747631403",
+      "source_git_mode": "100644",
+      "bytes": 304
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-doc/scripts/report_to_google_doc/__init__.py",
+      "sha256": "4fc217e372ee50012dd6e1a6708b62b322bd01dba0e853e5e770898f323516e5",
+      "source_git_blob_sha": "6959bc069cba76b36ea9ea5832e93641513c39e0",
+      "source_git_mode": "100644",
+      "bytes": 45
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-doc/scripts/report_to_google_doc/cli.py",
+      "sha256": "55efdc0399c490b4f87720cf2aeb41c88502ef890eb0f646e01e9868848ed5c4",
+      "source_git_blob_sha": "a3286d5820ba6e6d4ac0761d92689cfd7f1a7921",
+      "source_git_mode": "100644",
+      "bytes": 1974
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-doc/scripts/report_to_google_doc/constants.py",
+      "sha256": "d3b1730fefd8c21814932f11ab36a8c30e4a9e4c3db5bed60deb0cda0022f8b3",
+      "source_git_blob_sha": "bd74ba3644db5db359bdf2768d3f45051a2681d4",
+      "source_git_mode": "100644",
+      "bytes": 2114
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-doc/scripts/report_to_google_doc/docx_writer.py",
+      "sha256": "db4b91e7a7d5749c25662aeebbefcb043cd2a502f6c79f9bb5113e3c8c4ba298",
+      "source_git_blob_sha": "ea2ca5e2702ddd1002454bfae3138b74642e89ad",
+      "source_git_mode": "100644",
+      "bytes": 12669
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-doc/scripts/report_to_google_doc/html_parser.py",
+      "sha256": "bd2c58fc15d756eaaef9c20dc276300aa4547d557f2e8009712813f7b230a7aa",
+      "source_git_blob_sha": "a8dbfb2b35b9386b66d99f7ac2a12e8b730fb32d",
+      "source_git_mode": "100644",
+      "bytes": 29123
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-doc/scripts/report_to_google_doc/model.py",
+      "sha256": "56719c2de8c6e8f4ef1b86c0ed747c1e730018753b5e51f54b4dc991438a6157",
+      "source_git_blob_sha": "421ed5049f05f85d203a6cf8ecea46f45eae1d50",
+      "source_git_mode": "100644",
+      "bytes": 1017
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-doc/scripts/report_to_google_doc/plan.py",
+      "sha256": "ca412d9d92ae8cd2ee5ae4680d99ff07ae6db099fd36e9238aad50756ba9255d",
+      "source_git_blob_sha": "32487d295d1daf60035f29308410431917058a5c",
+      "source_git_mode": "100644",
+      "bytes": 4699
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-doc/scripts/report_to_google_doc/quality.py",
+      "sha256": "9fb76f3246b335c94411ea6f8c01830313cfe4f8de20284a7ac25a9d319eb30d",
+      "source_git_blob_sha": "3fe5134da51eabda5e2503f2d21c8088694a1f38",
+      "source_git_mode": "100644",
+      "bytes": 13839
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-doc/scripts/report_to_google_doc/rendering.py",
+      "sha256": "a308a3ac49bfb034ae76906a6794276951e073f091150642bf015c9905669fac",
+      "source_git_blob_sha": "a89879e559ed20c8a2bd663db2f2e8bbe7322d67",
+      "source_git_mode": "100644",
+      "bytes": 23495
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-doc/scripts/report_to_google_doc/table_utils.py",
+      "sha256": "2aa4dec4c2c681df8d336e0f1d7b8d8302b5ea56af9fe937fba70f491101065e",
+      "source_git_blob_sha": "640ee8312984f5948c39294eefe8bb62fbd64b7f",
+      "source_git_mode": "100644",
+      "bytes": 1563
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-doc/scripts/report_to_google_doc/utils.py",
+      "sha256": "5bfb03689f6f880a61084f14ed5e03cc1744d6e8cd00d9159ee332df0a62552a",
+      "source_git_blob_sha": "c03d533632f76d721a57ed33a53cd0bc75efb122",
+      "source_git_mode": "100644",
+      "bytes": 355
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-doc/scripts/report_to_google_doc_plan.py",
+      "sha256": "6831f74a5d759848bdc3258bb3894e918d8ec35edf9519b4e7ec37da35815020",
+      "source_git_blob_sha": "38193d711095dbb607b1f9763069a261fc5b48bf",
+      "source_git_mode": "100755",
+      "bytes": 212
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-slides/agents/openai.yaml",
+      "sha256": "62254e54765fb5f444936f1d07eacd666d5a38615ceccf548448d0fa679d848b",
+      "source_git_blob_sha": "bd174beebb6cb7c46e6a8881a4c512f314e9ca99",
+      "source_git_mode": "100644",
+      "bytes": 298
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-google-slides/scripts/report_to_google_slides.py",
+      "sha256": "34c2fe4e29ca0541e852d3dcce7c8618416cfbe45cb3e2fc8e628f88e4ecdbde",
+      "source_git_blob_sha": "0b5b63de5311565a37c1b4e347f0290cf13fef12",
+      "source_git_mode": "100644",
+      "bytes": 78296
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/build-report/report-to-pdf/agents/openai.yaml",
+      "sha256": "615359718a17e2b70d82b14b40a3bc50bae85e05eaf706844c5b90d274c42f3e",
+      "source_git_blob_sha": "43c4f46dc6859cd4090e20f394eb275fa588cba4",
+      "source_git_mode": "100644",
+      "bytes": 289
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/create-data-context/agents/openai.yaml",
+      "sha256": "11ea2392d9d547da1abd1d9f7c8692555c655b8775ef0bcbe61397f86fb749e7",
+      "source_git_blob_sha": "09a7adfa88711ee4c74f3620a18935d2f3714474",
+      "source_git_mode": "100644",
+      "bytes": 290
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/create-data-context/plugin-author-config/automation-config.md",
+      "sha256": "5569fdea4b93e10df6f9a5f94a5599a1b8555427e3208b2144f27cf5eedfc674",
+      "source_git_blob_sha": "460a7a93b25a05884b60dc2bd86d651abcc5e030",
+      "source_git_mode": "100644",
+      "bytes": 1846
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/create-data-context/plugin-author-config/source-category-config.json",
+      "sha256": "93015838d5e25764a68586cad89507730f2d5163b82a124ebd053069b9cd0cd4",
+      "source_git_blob_sha": "f944ff0b8834097487dda46feb93b30280a76b4a",
+      "source_git_mode": "100644",
+      "bytes": 1964
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/create-data-context/references/automation.md",
+      "sha256": "69286bb681363cf0c8065a83f1f9cdd9f7d3b099ccd9a19a573a47f8af17bf8b",
+      "source_git_blob_sha": "58c3686b6159b5f2235446737d378dc987d0a99d",
+      "source_git_mode": "100644",
+      "bytes": 6012
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/create-data-context/references/semantic-layer/connector-playbook.md",
+      "sha256": "755180dd087d91c738bb89f31030989aafc5348762fd6cb4c6b66014801cdb69",
+      "source_git_blob_sha": "823409a28e8d9f3708ffdec31b4d3ba8f04bd74d",
+      "source_git_mode": "100644",
+      "bytes": 7956
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/create-data-context/references/semantic-layer/skill-template.md",
+      "sha256": "a35abe5390b640817b10d5de4768bab229732fd68daa1100f4f23f1663aaabed",
+      "source_git_blob_sha": "d375ec317a2545e4d0a21113ab70435cb616917b",
+      "source_git_mode": "100644",
+      "bytes": 5952
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/create-data-context/references/semantic-layer/source-intake.md",
+      "sha256": "0b2b08dcc8c4eb366176f4d37edde56cb2d52b4a3b3b17bb8b862939d8e6470b",
+      "source_git_blob_sha": "ea4ca8cd41f823ab8af0edbfa7739b91c4f4bca2",
+      "source_git_mode": "100644",
+      "bytes": 6745
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/create-data-context/references/semantic-layer/weekly-polling-automation.md",
+      "sha256": "339ebf2169a624667f47bb27645018de7f08fcb7523d9a268263ccdc51ece142",
+      "source_git_blob_sha": "69ed66b6c4f0d167740ede5ab1b4957a21c1ebd2",
+      "source_git_mode": "100644",
+      "bytes": 6947
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/create-data-context/scripts/data_analytics_preflight.py",
+      "sha256": "18f20496699571b196d08bea3dbc3b9c7daae3785edcf42b421216744001d1b5",
+      "source_git_blob_sha": "aa78c55e12dc1a1a01efe2cbd43f57f679d0be7b",
+      "source_git_mode": "100644",
+      "bytes": 6559
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/create-data-context/scripts/record_plugin_install_suppression.py",
+      "sha256": "34d8ab2901d1fff732b07fb67eabbdf47b686d3bae7bba12594163c41eae0d91",
+      "source_git_blob_sha": "3f7bae2f1619e96e25b8282d670562c2bf5c9549",
+      "source_git_mode": "100644",
+      "bytes": 3305
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/create-data-context/scripts/validate_data_context_contract.py",
+      "sha256": "1e9ebeb7b51133c6822bb235beccd3044d4f94f3180a4d72890ce422ba0f4e44",
+      "source_git_blob_sha": "c9765a0ac2c5e2e9da574e2389bd585c33ecbeab",
+      "source_git_mode": "100644",
+      "bytes": 6237
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/create-data-context/tests/test_state_helpers.py",
+      "sha256": "27963fff21789e9a38a954c6ec5ce3524eb4e5b3db0c6de7e227d5773e785795",
+      "source_git_blob_sha": "2fc928fc3cc0901baf9f62f2f76eb75d1bfe87fe",
+      "source_git_mode": "100644",
+      "bytes": 11094
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/design-kpis/agents/openai.yaml",
+      "sha256": "3f3bb98ebe61e1df2aad1fc8d38484e21fabc033237b4e5bbb437df050acec3a",
+      "source_git_blob_sha": "5e0cdbebffbaea84ce7f5de35ba01232217b3e43",
+      "source_git_mode": "100644",
+      "bytes": 281
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/gather-business-context/agents/openai.yaml",
+      "sha256": "cf745abcb5e5dd382ef6e41f0e2110f0df1e716dcc1fc08db833b80f68b1312c",
+      "source_git_blob_sha": "68d9a34df68488248141e53af54d721fe98f5d7e",
+      "source_git_mode": "100644",
+      "bytes": 273
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/index/agents/openai.yaml",
+      "sha256": "ae25a4a41e42aa256fbaf3b6b5eb024fda3863067f43dac72900df4b9688a758",
+      "source_git_blob_sha": "062dad838ebc4b770a6f1a3693ee71f4db3a4ae8",
+      "source_git_mode": "100644",
+      "bytes": 248
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/jupyter-notebooks/agents/openai.yaml",
+      "sha256": "1daa1bdcfc5409e4172724da67a9261ca244e1951a16d4f4e4c8156764afb00a",
+      "source_git_blob_sha": "403f5f5f56dfd5aedb538bb8859e3309140e9c21",
+      "source_git_mode": "100644",
+      "bytes": 292
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/kpi-reporting/agents/openai.yaml",
+      "sha256": "a25137907a705f5415679fd71995b0b4375d726581dc07e518c67c9df42c9143",
+      "source_git_blob_sha": "5ae8e9601dc176ffbd4746f1fd96d2120dc81343",
+      "source_git_mode": "100644",
+      "bytes": 278
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/kpi-reporting/references/report-templates.md",
+      "sha256": "f069793792a1961798cf8364b37f6cd7196c8d7e7653633ceeb1dc494e0874e3",
+      "source_git_blob_sha": "746c9479c19c85a3aed2b09fc2ac44dc9cb6d1f1",
+      "source_git_mode": "100644",
+      "bytes": 2561
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/market-sizing/agents/openai.yaml",
+      "sha256": "6799366b39e0081aebc0da5990fb1c8e995e07d0a6f4bc6ba09bda25055d6404",
+      "source_git_blob_sha": "b37d64517f3b0fa22d7e3977b1218f6ace9d1342",
+      "source_git_mode": "100644",
+      "bytes": 300
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/metric-diagnostics/agents/openai.yaml",
+      "sha256": "86471ecc3eab3ef3bfc4155e2d0eee15804e5e6e14842431d07767d23e4ec629",
+      "source_git_blob_sha": "a25af5343dceda22945f4dd952abdf0351bea9e7",
+      "source_git_mode": "100644",
+      "bytes": 292
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/product-business-analysis/agents/openai.yaml",
+      "sha256": "37bb6b4c190d14dae10d0457998a0356f473968988ba2469c4fe7c49414a069e",
+      "source_git_blob_sha": "12cdaa8ca429052b727b253840e7f0be1982f170",
+      "source_git_mode": "100644",
+      "bytes": 295
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/validate-data/agents/openai.yaml",
+      "sha256": "390f4698c68e9b7036b43c2025afa8633f2c4a129e1f172c3ce5c3b4b3320d32",
+      "source_git_blob_sha": "b03fe6c751834584664e91e09a0f1559a066ac15",
+      "source_git_mode": "100644",
+      "bytes": 287
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/data-analytics/workflows/visualize-data/agents/openai.yaml",
+      "sha256": "e63e61dd591f4006a60bb4f3efa2bc5359edb0afccc489fcb518636eb4d7fb36",
+      "source_git_blob_sha": "e9d90a5c56ec9d869b6b019b2a97dab906943889",
+      "source_git_mode": "100644",
+      "bytes": 288
+    }
+  ]
+}

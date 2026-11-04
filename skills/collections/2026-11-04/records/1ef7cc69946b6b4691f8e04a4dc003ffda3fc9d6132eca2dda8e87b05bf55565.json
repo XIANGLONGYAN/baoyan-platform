@@ -1,0 +1,73 @@
+{
+  "id": "eightmm/codex-science@79a408e0987dbad2e54e14469b74a84c95a42fa8:vendor/gdm-science-skills/skills/literature_search_arxiv/SKILL.md",
+  "repository": "eightmm/codex-science",
+  "source_url": "https://github.com/eightmm/codex-science/blob/79a408e0987dbad2e54e14469b74a84c95a42fa8/vendor/gdm-science-skills/skills/literature_search_arxiv/SKILL.md",
+  "source_path": "vendor/gdm-science-skills/skills/literature_search_arxiv/SKILL.md",
+  "source_commit": "79a408e0987dbad2e54e14469b74a84c95a42fa8",
+  "retrieved_at": "2026-11-04T20:25:22.967366+00:00",
+  "source_git_blob_sha": "6fa96fcf1fbc6b5de225a5788578f8461b025ef2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-search-arxiv",
+  "description": "Search for scientific papers, preprints, and publications on arXiv. Extract metadata, abstracts, and download full-text PDFs or HTML versions of papers. Use when the user asks to find research papers, literature, or specific arXiv IDs.",
+  "sha256": "b71daf2b4f847b5ca31d74c10b2e565aaeec90ed9f8c727465f89cae03fcbd49",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "vendor/gdm-science-skills/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/eightmm/codex-science/79a408e0987d/vendor/gdm-science-skills/skills/literature_search_arxiv/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "vendor/gdm-science-skills/skills/literature_search_arxiv/references/citation.bib",
+      "sha256": "3f3ae780a0aa2cfb0c3fa008eecfb89d9bf68640944a6debd802df3e6222d7ea",
+      "source_git_blob_sha": "96d954c34e5c324505a8e7bf71c50a53ad15ef1d",
+      "source_git_mode": "100644",
+      "bytes": 366
+    },
+    {
+      "source_path": "vendor/gdm-science-skills/skills/literature_search_arxiv/references/query_syntax.md",
+      "sha256": "648ad68a3fa7e32f8e1b7ef1762c932b80a7b447fee86f32616cad3a446a674d",
+      "source_git_blob_sha": "713d27261c8e3c91ccb686d83a163d10df974ce5",
+      "source_git_mode": "100644",
+      "bytes": 997
+    },
+    {
+      "source_path": "vendor/gdm-science-skills/skills/literature_search_arxiv/scripts/download_paper.py",
+      "sha256": "dc980dc135b9e5d00e7b1853c55c00ba41833d758149ba8e8dec31249da4139e",
+      "source_git_blob_sha": "efcb2742924394dcadcfd7aac8b163c7d4c979db",
+      "source_git_mode": "100644",
+      "bytes": 3455
+    },
+    {
+      "source_path": "vendor/gdm-science-skills/skills/literature_search_arxiv/scripts/download_paper_source.py",
+      "sha256": "d672a83af5d3c1f34bf11cd2a86b88ebe59c94bc6c19bd2bfb764c0992801c80",
+      "source_git_blob_sha": "38798147539395dc5102a90f19382828c4fbaa7e",
+      "source_git_mode": "100644",
+      "bytes": 2881
+    },
+    {
+      "source_path": "vendor/gdm-science-skills/skills/literature_search_arxiv/scripts/search_arxiv.py",
+      "sha256": "34b8ea10bfe3e133a624339fcce260b47e8386fcfad50f81cd439b274cbafdf9",
+      "source_git_blob_sha": "b8ffa55803637e0f0ebcdd5dc675472a4d47598c",
+      "source_git_mode": "100644",
+      "bytes": 5118
+    }
+  ]
+}

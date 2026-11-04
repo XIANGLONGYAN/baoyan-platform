@@ -1,0 +1,52 @@
+{
+  "id": "skillhub.cn/indiv-zhangwei/ai-doc-reviewer@1.0.0@sha256:eef1a9193947a4ca44421e43c4bbf2f4d3b069d8f69daa795e3eb4dc670522f3:SKILL.md",
+  "repository": "skillhub.cn/indiv-zhangwei/ai-doc-reviewer",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:eef1a9193947a4ca44421e43c4bbf2f4d3b069d8f69daa795e3eb4dc670522f3",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-doc-reviewer?namespace=indiv-zhangwei",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-doc-reviewer&namespace=indiv-zhangwei&version=1.0.0",
+  "publisher": "indiv-zhangwei",
+  "retrieved_at": "2026-11-04T20:26:38.342452+00:00",
+  "name": "ai-doc-reviewer",
+  "description": "一条命令给 PPT/Word/PDF 做全面体检：错别字、标点、语病、逻辑漏洞、知识性错误、学段适配度一次揪出，产出四段式可执行审查报告。触发词：审查课件、检查PPT、找错别字、文档审查、课件体检、审稿、校对、review document、proofread。支持 pptx/docx/pdf/md/txt，15MB 以内。",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-doc-reviewer/file?path=SKILL.md&version=1.0.0&namespace=indiv-zhangwei",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/indiv-zhangwei/ai-doc-reviewer/1.0.0-eef1a9193947/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/indiv-zhangwei/ai-doc-reviewer/1.0.0-eef1a9193947/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/indiv-zhangwei/ai-doc-reviewer/1.0.0-eef1a9193947/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "eef1a9193947a4ca44421e43c4bbf2f4d3b069d8f69daa795e3eb4dc670522f3",
+  "sha256": "adb6ca0db18bb6530bdd55239b6c8ef04640e454719694551c86d6b195df6dd9",
+  "provider_sha256": "adb6ca0db18bb6530bdd55239b6c8ef04640e454719694551c86d6b195df6dd9",
+  "resource_files": [
+    {
+      "source_path": "scripts/review.py",
+      "sha256": "a4a348bb0954f8d43f6ee0bc8d05e587c324fa807548da993f5a3651136db3d9",
+      "bytes": 8669,
+      "provider_sha256": "a4a348bb0954f8d43f6ee0bc8d05e587c324fa807548da993f5a3651136db3d9"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "0d93d30cc77bef095189a1fd9865cf694ba173e74f88d7e5a41701c004bb7fb6",
+      "bytes": 108,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:PPT"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

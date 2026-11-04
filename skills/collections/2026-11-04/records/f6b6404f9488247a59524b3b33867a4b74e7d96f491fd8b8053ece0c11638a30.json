@@ -1,0 +1,121 @@
+{
+  "id": "ahmet-cetinkaya/dotfiles@b02647b5cbbf2cd9c2cb84345d8d05c1d413f836:agent-ctrl/profiles/godot/skills/godot-genre-puzzle/SKILL.md",
+  "repository": "ahmet-cetinkaya/dotfiles",
+  "source_url": "https://github.com/ahmet-cetinkaya/dotfiles/blob/b02647b5cbbf2cd9c2cb84345d8d05c1d413f836/agent-ctrl/profiles/godot/skills/godot-genre-puzzle/SKILL.md",
+  "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-puzzle/SKILL.md",
+  "source_commit": "b02647b5cbbf2cd9c2cb84345d8d05c1d413f836",
+  "retrieved_at": "2026-11-04T21:05:28.504700+00:00",
+  "source_git_blob_sha": "48af548dc08e7314db26d5d76941c6d73624b4b6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "godot-genre-puzzle",
+  "description": "Expert blueprint for puzzle games including undo systems (Command pattern for state reversal), grid-based logic (Sokoban-style mechanics), non-verbal tutorials (teach through level design), win condition checking, state management, and visual feedback (instant confirmation of valid moves). Use for logic puzzles, physics puzzles, or match-3 games. Trigger keywords: puzzle_game, undo_system, command_pattern, grid_logic, non_verbal_tutorial, state_management.",
+  "sha256": "a37310b0975b493bb6184f7dd73422a3b785345d96fb27bd32c1fa572fcc9248",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "agent-ctrl/profiles/godot/skills/godot-master/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ahmet-cetinkaya/dotfiles/b02647b5cbbf/agent-ctrl/profiles/godot/skills/godot-genre-puzzle/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-puzzle/scripts/command_undo_redo.gd",
+      "sha256": "5623ac7128560dd7ab0d8be72e67a1df425c4008a0d73a292c82b56aeec9228a",
+      "source_git_blob_sha": "0420b1525b412c519214e34b31e98547040a90ca",
+      "source_git_mode": "100644",
+      "bytes": 1477
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-puzzle/scripts/grid_input_manager.gd",
+      "sha256": "dae81f62eb9e9e39eee59016f4bcc53d739ba6bbf1414c290972c1888ad11514",
+      "source_git_blob_sha": "a14d6df688ad88421a58f5d34b9cd69622af0b0f",
+      "source_git_mode": "100644",
+      "bytes": 616
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-puzzle/scripts/grid_manager.gd",
+      "sha256": "de030b947d22e945a7159ee6a0e3e276447b1d90ff81c9a077e444b21b1b1567",
+      "source_git_blob_sha": "21b160d82019bf29d85598718985e82b95751c4b",
+      "source_git_mode": "100644",
+      "bytes": 1789
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-puzzle/scripts/match_three_logic.gd",
+      "sha256": "a029a9d90e29d9bea18f3dd080a66f37fbb77c19c1626f62bc24beaf8c946f4d",
+      "source_git_blob_sha": "d6871cc09b368ebbafea23d3ebe88d1c3b50bfac",
+      "source_git_mode": "100644",
+      "bytes": 575
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-puzzle/scripts/perspective_overlay.gd",
+      "sha256": "bc086af28e107868eff9db212348cc33f8a79d14e81473c5d9b247b6a7aeb3b6",
+      "source_git_blob_sha": "f654939f881601dfb1aff68afc811646bc01da19",
+      "source_git_mode": "100644",
+      "bytes": 619
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-puzzle/scripts/puzzle_history.gd",
+      "sha256": "414199ec73f2c0dd4505d0973a0c6db0712ad2d40ecc9cad05e94829cf2b2c84",
+      "source_git_blob_sha": "f67cd2966105b889da4b71f8b5aa76d6dd41af30",
+      "source_git_mode": "100644",
+      "bytes": 732
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-puzzle/scripts/puzzle_pathfinder.gd",
+      "sha256": "6e373f7fcfc9db6fea286df0269890f8d8d7cb94a526f1af737c31867e5ff286",
+      "source_git_blob_sha": "3a55840c36682c59f89e7ce02b58bdff20cfdcab",
+      "source_git_mode": "100644",
+      "bytes": 640
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-puzzle/scripts/puzzle_saver.gd",
+      "sha256": "71ab11f4fafcdc606953f1604caefb977893cdc79feb67ea0ae63b8deda8671c",
+      "source_git_blob_sha": "218d2e9ad1965e9c04f8bfed751feb108017c621",
+      "source_git_mode": "100644",
+      "bytes": 776
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-puzzle/scripts/puzzle_validator.gd",
+      "sha256": "d39f0dcb200cce4f6b154f73234580984676a468e7a6c54478aaa2f2a4a6d6c8",
+      "source_git_blob_sha": "f43e69cd6a38ce90564ad0daa8622b3aac01e16f",
+      "source_git_mode": "100644",
+      "bytes": 479
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-puzzle/scripts/shuffle_bag.gd",
+      "sha256": "21d6d8ea832784bd5c56c1a090405a27eb580a552ae250de8ca110287b3084e0",
+      "source_git_blob_sha": "aecb365b3cd893522c69429de7abb59fb94cc1d4",
+      "source_git_mode": "100644",
+      "bytes": 641
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-puzzle/scripts/sleepy_block.gd",
+      "sha256": "96a55433717588b00aec1cd0b591522e73a792341b0752281c595e3eddfd2e05",
+      "source_git_blob_sha": "b6c0ccaa4c8bdbf2d669184c6c1acb570ac04db6",
+      "source_git_mode": "100644",
+      "bytes": 439
+    },
+    {
+      "source_path": "agent-ctrl/profiles/godot/skills/godot-genre-puzzle/scripts/tile_animator.gd",
+      "sha256": "9cb7633995548230c7f761dc64cb6b932a79d408727962dbec5cbc54bf21ed5c",
+      "source_git_blob_sha": "d9d8c502165949b9ea3b2d870ddc2687725653c1",
+      "source_git_mode": "100644",
+      "bytes": 570
+    }
+  ]
+}

@@ -4,32 +4,90 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/datamol/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/datamol/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:37:14.830387+00:00",
+  "retrieved_at": "2026-11-04T21:05:26.945079+00:00",
   "source_git_blob_sha": "df04cf6776555b9d8ffd10f06f8bc2d225a64e33",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "workbuddy/official_experts/external_plugins/scientific-skills/datamol/=[O:2]",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "workbuddy/official_experts/external_plugins/scientific-skills/datamol/=[O:2]",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:37:14.830387+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "datamol",
-  "description": "Pythonic wrapper around RDKit with simplified interface and sensible defaults. Preferred for standard drug discovery including",
+  "description": "Pythonic wrapper around RDKit with simplified interface and sensible defaults. Preferred for standard drug discovery including SMILES parsing, standardization, descriptors, fingerprints, clustering, 3D conformers, parallel processing. Returns native rdkit.Chem.Mol objects. For advanced control or custom parameters, use rdkit directly.",
   "sha256": "b35cc495880977ce0ac169056f6685c4e21f1ac3990637cab1497cbe8d6c37da",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/datamol/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/datamol/references/conformers_module.md",
+      "sha256": "3735cad8894e1c8a592571d87230f8d39dea60d5e5d99383e7f556abffd4bea1",
+      "source_git_blob_sha": "06fa2e0bcd04cfddcd0db1ccef5d6118f0e3fb9a",
+      "source_git_mode": "100755",
+      "bytes": 5022
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/datamol/references/core_api.md",
+      "sha256": "e86a137b465bc0f3d3cab8843694e0cbafd16e213498a2bd9dc2885e1872b681",
+      "source_git_blob_sha": "12f4627f6eddb6cf5ce7ad175128718a512afbb0",
+      "source_git_mode": "100755",
+      "bytes": 4242
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/datamol/references/descriptors_viz.md",
+      "sha256": "e15a98657fe5b83c64b0de65d26aec840393be987045a854d8c582cdbf6424db",
+      "source_git_blob_sha": "87b60d3fffd0dd48bcb3a8fdeb4e5120175b55c6",
+      "source_git_mode": "100755",
+      "bytes": 7366
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/datamol/references/fragments_scaffolds.md",
+      "sha256": "9e9c9e2db781792f117fb72d1d819d71b7ab476ca2d5572e7732f5f59a28828b",
+      "source_git_blob_sha": "77dc19faf73a4a04dac673d060ea7c8a33f71098",
+      "source_git_mode": "100755",
+      "bytes": 5808
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/datamol/references/io_module.md",
+      "sha256": "ec98806ab88eea50f6a97bb43b1795c218f29b17d3390804ef8f5b70c18bc148",
+      "source_git_blob_sha": "71e50270d50a8fc9938d95d9b9895e6aa59f0131",
+      "source_git_mode": "100755",
+      "bytes": 4315
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/datamol/references/reactions_data.md",
+      "sha256": "f08fcfb0ff1b8205d898397f55e7646bd8abff855adff9824dbd627b212d8bfb",
+      "source_git_blob_sha": "e351d2fd0041a8602d11219823b08e1e6671ed33",
+      "source_git_mode": "100755",
+      "bytes": 6656
+    }
+  ]
 }

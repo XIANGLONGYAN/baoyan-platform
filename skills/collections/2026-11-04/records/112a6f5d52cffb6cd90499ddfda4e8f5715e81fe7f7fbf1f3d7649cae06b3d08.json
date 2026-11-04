@@ -1,0 +1,119 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/searxng-search-skill/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/searxng-search-skill/SKILL.md",
+  "source_path": "data/searxng-search-skill/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T22:02:37.537413+00:00",
+  "source_git_blob_sha": "a0e1ced80a891475d54eb5a6f1fec4550da15cc6",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "SearXNG Advanced Search Skill",
+  "description": "cat > .env << EOF SEARXNGURL=http://localhost:8080",
+  "sha256": "874cce8b8c90b8647cec2cd600c575434b669948ae4e114afdd37bef130d4a1b",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/searxng-search-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/searxng-search-skill/README.md",
+      "sha256": "9e992f2230cf8313142d4a8071d5922d6d0232f021df308c93bc64a11bf12310",
+      "source_git_blob_sha": "a2869aedf43df14e4c8e5da41ba7df7fa8a45786",
+      "source_git_mode": "100755",
+      "bytes": 1377
+    },
+    {
+      "source_path": "data/searxng-search-skill/pyproject.toml",
+      "sha256": "2cc1bdab1ea80bcb98ed0186858c76cfe96988727ae083614a7e0f81c4467914",
+      "source_git_blob_sha": "57ed66ced6854e77ac54fcb69a479a1ce0f57d0e",
+      "source_git_mode": "100755",
+      "bytes": 1298
+    },
+    {
+      "source_path": "data/searxng-search-skill/requirements.txt",
+      "sha256": "4a809630b328866c566fe56a05e2434c8224ed5ae53f326a908349e49cbdbfb5",
+      "source_git_blob_sha": "ab6c42125a67ae59df54dc1b8b1a033cd2fa6dd2",
+      "source_git_mode": "100755",
+      "bytes": 56
+    },
+    {
+      "source_path": "data/searxng-search-skill/searxng_skill/__init__.py",
+      "sha256": "4061fd5333837cc3f1b7e93dc534a667153543dc5613c040838e1fdcfcd001cd",
+      "source_git_blob_sha": "cb209a874dd9db3609431f721cf4188a863b6197",
+      "source_git_mode": "100755",
+      "bytes": 691
+    },
+    {
+      "source_path": "data/searxng-search-skill/searxng_skill/config.py",
+      "sha256": "70c8b25ee6efe19a74dac9f4451578a2209c882278cd0050eb24af57e19e743f",
+      "source_git_blob_sha": "e1bc4ddc88e9993cf81e8f69ae24a40c660d1d97",
+      "source_git_mode": "100755",
+      "bytes": 2426
+    },
+    {
+      "source_path": "data/searxng-search-skill/searxng_skill/core.py",
+      "sha256": "f806e6f682d9528ad179bb92fed4c5e8b971c43d4493dd93f83dae88b660de8d",
+      "source_git_blob_sha": "27bd09a2c9badab3209b19cae6d41fa9424e8b39",
+      "source_git_mode": "100755",
+      "bytes": 11034
+    },
+    {
+      "source_path": "data/searxng-search-skill/searxng_skill/enums.py",
+      "sha256": "f659df181cac7f2203f2db501e8aac8c80bfa872ee5b2cf1a59278bfdf9108cb",
+      "source_git_blob_sha": "201eaec6430f5df6abbea3262db526ed242e34e0",
+      "source_git_mode": "100755",
+      "bytes": 942
+    },
+    {
+      "source_path": "data/searxng-search-skill/searxng_skill/exceptions.py",
+      "sha256": "2cade65eb24ed1ae0851e4d4e43c4e9c3588797d6c306a671af0a34b3af1a60a",
+      "source_git_blob_sha": "2d05b065a6163c825ef2d0f4665ab099b464e4b6",
+      "source_git_mode": "100755",
+      "bytes": 810
+    },
+    {
+      "source_path": "data/searxng-search-skill/searxng_skill/models.py",
+      "sha256": "048ee42d86ccc6506be33caca0d9a533312909d0afefc85a80fff25bbe60b8e7",
+      "source_git_blob_sha": "328a9597504480959eb4a3dce62269acc37dea64",
+      "source_git_mode": "100755",
+      "bytes": 2801
+    },
+    {
+      "source_path": "data/searxng-search-skill/searxng_skill/retry.py",
+      "sha256": "6d6147d4b6e764f111786809cb08d073d0a1d84bed7a296eb8dc07776d0af496",
+      "source_git_blob_sha": "f48d7e149e095e200716dce831a4cb287950b2ad",
+      "source_git_mode": "100755",
+      "bytes": 3513
+    },
+    {
+      "source_path": "data/searxng-search-skill/searxng_skill/utils.py",
+      "sha256": "2d067db74b7d1cadf43f6bc88a537a89187be28c199dee3f8d626742dd9a9366",
+      "source_git_blob_sha": "2d73cc7f834bbfc57992f9e0640293c12457fa66",
+      "source_git_mode": "100755",
+      "bytes": 3825
+    },
+    {
+      "source_path": "data/searxng-search-skill/setup.py",
+      "sha256": "e3ea4b2333db076c670de7ef77ce82fc6e26ebb054b73852035cc61d3beeeb0c",
+      "source_git_blob_sha": "9366fd97199d92bfb58f982868156af454d7802d",
+      "source_git_mode": "100755",
+      "bytes": 1692
+    }
+  ]
+}

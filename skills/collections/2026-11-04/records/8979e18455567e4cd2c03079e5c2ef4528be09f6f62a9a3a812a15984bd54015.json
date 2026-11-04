@@ -4,21 +4,28 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/browser-harness/SKILL.md",
   "source_path": ".agent-skills/browser-harness/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:30:32.476455+00:00",
+  "retrieved_at": "2026-11-04T21:39:32.605240+00:00",
   "source_git_blob_sha": "5a9051f1710118e4fb50168bcdb4e2876f84a445",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:32.476455+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "browser-harness",
-  "description": "Automates and verifies multi-step browser tasks through a clean Chrome CDP session; use when repeatable autonomous",
+  "description": "Automates and verifies multi-step browser tasks through a clean Chrome CDP session; use when repeatable autonomous browser control is needed, not an already-open authenticated profile.",
   "sha256": "d2a7508827af18df50c4f455d37b3eafd564b6a9a0a474a2c9fbd7eb25743a64",
   "candidate_categories": [
     "information",
@@ -34,9 +41,9 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/browser-harness/SKILL.md",
+  "resource_files": []
 }

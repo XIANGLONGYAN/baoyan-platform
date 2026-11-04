@@ -4,20 +4,27 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/cirq/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/cirq/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:32:19.546214+00:00",
+  "retrieved_at": "2026-11-04T22:01:57.975380+00:00",
   "source_git_blob_sha": "3695e14027c051a4c5dcf325136b99f5d5bb5181",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:19.546214+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "cirq",
-  "description": "Google quantum computing framework. Use when targeting Google Quantum AI hardware, designing noise-aware circuits, or running",
+  "description": "Google quantum computing framework. Use when targeting Google Quantum AI hardware, designing noise-aware circuits, or running quantum characterization experiments. Best for Google hardware, noise modeling, and low-level circuit design. For IBM hardware use qiskit; for quantum ML with autodiff use pennylane; for physics simulations use qutip.",
   "sha256": "b1d243c10ba5ff2bcf382d4ac525df57c2ed154796be6fcf49adb4a80e1f6d9e",
   "candidate_categories": [
     "research"
@@ -25,13 +32,55 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/cirq/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/cirq/references/building.md",
+      "sha256": "14c6f9fd8a684b99748801e4219e631d8e9876b7f0ce051e944d337c908f7cba",
+      "source_git_blob_sha": "a94a9509d24709d5431703e0a0a4c2c41d0d9501",
+      "source_git_mode": "100644",
+      "bytes": 5916
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/cirq/references/experiments.md",
+      "sha256": "90a490240dfcf75fa6b3a2d94dbd6ab83b869162f9dd1534eae7f9688cab4b9e",
+      "source_git_blob_sha": "fb1ab9ee92153f48def970a878703fc86d308aa2",
+      "source_git_mode": "100644",
+      "bytes": 15487
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/cirq/references/hardware.md",
+      "sha256": "6990c0c41396e8cf6fc36dd8047473ba6f017ea555f41c8ef040415e649c6c33",
+      "source_git_blob_sha": "5c293498c18dc895fb14c1e3b473a0fcf220eb7c",
+      "source_git_mode": "100644",
+      "bytes": 11519
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/cirq/references/noise.md",
+      "sha256": "42000b3759736cb59a93358601eaffc56c6aeb8c99c2ca20133a70aebbfd4070",
+      "source_git_blob_sha": "b5aa0fb3f2d6b90870fd632fafd93d2490d5341e",
+      "source_git_mode": "100644",
+      "bytes": 13362
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/cirq/references/simulation.md",
+      "sha256": "97da601336e6f00678afcd2d7aef8af90ca4947e8cac7b112e8dae445e9c409f",
+      "source_git_blob_sha": "86972c389be87bceb555b51fa55513f0480c5b17",
+      "source_git_mode": "100644",
+      "bytes": 8238
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/cirq/references/transformation.md",
+      "sha256": "f77c2709d45cb826e84d0447e3465779245c93c36ed4dbcc806d37ab168b0f89",
+      "source_git_blob_sha": "c7d270ffe500a4821c00dc775e971cf20e76de47",
+      "source_git_mode": "100644",
+      "bytes": 10141
+    }
+  ]
 }

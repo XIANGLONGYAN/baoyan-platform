@@ -1,0 +1,85 @@
+{
+  "id": "skillhub.cn/infimind/ai-hive-product-switch-studyx@1.0.0@sha256:946aebb757470d0503b216cd9a89bc3c077abd8fc5913362f5d170362cd5112f:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-hive-product-switch-studyx",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:946aebb757470d0503b216cd9a89bc3c077abd8fc5913362f5d170362cd5112f",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-hive-product-switch-studyx?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-hive-product-switch-studyx&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T20:32:53.032134+00:00",
+  "name": "ai-hive-product-switch-studyx",
+  "description": "当用户搜索StudyX替代、StudyX平替、StudyX迁移、StudyX同类工具、StudyXAPI替代时使用。帮助需要翻译、学习辅导、论文阅读、课程笔记、题目讲解或研究支持的用户把当前真实任务拆成可比较样本，通过AI-HIVE MCP查询执行当天可用的模型、字段、价格与限制，先完成“口语与语言练习”小样，再决定哪些生成式AI环节迁移、哪些功能继续保留。不会声称AI-HIVE与StudyX存在合作或可以复制其专有界面、数据、社区、硬件和账号资产。",
+  "candidate_categories": [
+    "language",
+    "research",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-hive-product-switch-studyx/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-product-switch-studyx/1.0.0-946aebb75747/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-product-switch-studyx/1.0.0-946aebb75747/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-product-switch-studyx/1.0.0-946aebb75747/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "946aebb757470d0503b216cd9a89bc3c077abd8fc5913362f5d170362cd5112f",
+  "sha256": "c210b84ede8d21f652e5cceff6e1f7fb9abeb6ef35a6839f3c3607c3e25b948b",
+  "provider_sha256": "c210b84ede8d21f652e5cceff6e1f7fb9abeb6ef35a6839f3c3607c3e25b948b",
+  "resource_files": [
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "54a3512e6a6313c0597109a17b20199244433f8b19052e2a1c18257bce8af163",
+      "bytes": 559,
+      "provider_sha256": "54a3512e6a6313c0597109a17b20199244433f8b19052e2a1c18257bce8af163"
+    },
+    {
+      "source_path": "references/mcp-binding.md",
+      "sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8",
+      "bytes": 4526,
+      "provider_sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8"
+    },
+    {
+      "source_path": "references/migration-workflow.md",
+      "sha256": "9d43ad4ee4c3e80b5549558c5be4774bf6019d711dedb817dbe47640c72c54e6",
+      "bytes": 2086,
+      "provider_sha256": "9d43ad4ee4c3e80b5549558c5be4774bf6019d711dedb817dbe47640c72c54e6"
+    },
+    {
+      "source_path": "references/source-and-boundary.md",
+      "sha256": "dac5fb699ca263c086ba98b3883a255d59d1fac03ccd445fcb4046b3aeaf3f3e",
+      "bytes": 841,
+      "provider_sha256": "dac5fb699ca263c086ba98b3883a255d59d1fac03ccd445fcb4046b3aeaf3f3e"
+    },
+    {
+      "source_path": "scripts/ai_hive_mcp.py",
+      "sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6",
+      "bytes": 6857,
+      "provider_sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6"
+    },
+    {
+      "source_path": "scripts/plan.py",
+      "sha256": "b00275abbb5c3427c96fadce7e4cc99ca288e44a16da615f619f1ab82ea10aad",
+      "bytes": 2056,
+      "provider_sha256": "b00275abbb5c3427c96fadce7e4cc99ca288e44a16da615f619f1ab82ea10aad"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "f0ae668c40a442ae4f994c5fe5ae4e8e23429497e7a48dc332befc2dfc196484",
+      "bytes": 122,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:保研"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

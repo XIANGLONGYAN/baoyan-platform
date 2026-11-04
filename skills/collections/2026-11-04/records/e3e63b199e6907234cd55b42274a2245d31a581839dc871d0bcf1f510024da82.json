@@ -4,14 +4,16 @@
   "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/.agents/skills/writing-kea-logics/SKILL.md",
   "source_path": ".agents/skills/writing-kea-logics/SKILL.md",
   "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
-  "retrieved_at": "2026-11-04T17:21:47.867919+00:00",
+  "retrieved_at": "2026-11-04T22:09:45.748618+00:00",
   "source_git_blob_sha": "06fe7ca4bd29cd94a76e999cd259f4c35a76a38c",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 40631,
   "discovery_origins": [
     "skills.sh:expansion-1:interview:interview feedback",
     "skillsmp:initial:decision:offer comparison",
-    "skillsmp:initial:language:english speaking"
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:pagination-followup:resume extraction:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -24,6 +26,11 @@
   "prior_attempts": [
     {
       "retrieved_at": "2026-11-04T16:27:27.479158+00:00",
+      "status": "partial",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T17:21:47.867919+00:00",
       "status": "partial",
       "error": null
     }
@@ -42,6 +49,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/.agents/skills/writing-kea-logics/SKILL.md",
   "resource_files": [
     {
@@ -121,8 +129,5 @@
       "source_git_mode": "100644",
       "bytes": 6459
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

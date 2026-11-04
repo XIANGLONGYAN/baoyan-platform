@@ -1,0 +1,86 @@
+{
+  "id": "little3tar/paper-anti-aigc@22c268fc3e94717dcfcf4ff8ea73f7047c3ffc2d:skills/academic-format-cleaner/SKILL.md",
+  "repository": "little3tar/paper-anti-aigc",
+  "source_url": "https://github.com/little3tar/paper-anti-aigc/blob/22c268fc3e94717dcfcf4ff8ea73f7047c3ffc2d/skills/academic-format-cleaner/SKILL.md",
+  "source_path": "skills/academic-format-cleaner/SKILL.md",
+  "source_commit": "22c268fc3e94717dcfcf4ff8ea73f7047c3ffc2d",
+  "retrieved_at": "2026-11-04T19:55:33.326183+00:00",
+  "source_git_blob_sha": "68646c6a097df034d21c13051d75bd6688b2eab0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 20,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "academic-format-cleaner",
+  "description": "用于学术文档的格式层清理。用户要求清理/检查/修复格式、修一下格式、整理格式、 查格式问题、检查以下文本格式（粘贴文本）、论文格式检查、LaTeX 报错/命令断行/百分号转义、citation placement、 BibTeX/LaTeX 引用格式、列表格式、代码块或数学环境保护时使用。 适用于 LaTeX、Markdown 和纯文本草稿的格式收尾；不处理正文润色或去 AI 味，这些交给 engineering-paper-humanizer。 用户在消息中直接粘贴待检查文本时，自动进入独立模式，跳过工作流门控。",
+  "sha256": "24e7184d8b75cc6911a0023e9d497c87e95d0b4fdd65edd6f2b926b450f80569",
+  "candidate_categories": [
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/little3tar/paper-anti-aigc/22c268fc3e94/skills/academic-format-cleaner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/academic-format-cleaner/agents/openai.yaml",
+      "sha256": "f1ff66c830d77b3c430411bb4e04515405985cd4bb252933f78691924b16f0fc",
+      "source_git_blob_sha": "baa7088b6d6410161f9fcc672fa96d83db9445d4",
+      "source_git_mode": "100644",
+      "bytes": 240
+    },
+    {
+      "source_path": "skills/academic-format-cleaner/references/format-guide.md",
+      "sha256": "9ec3dcac2f662b50e26a5303ab84cc729d0481d70af116412ff21bc9d660e9fd",
+      "source_git_blob_sha": "ca06c4320ac7a7f90ae43f220d526b207d6c04b6",
+      "source_git_mode": "100644",
+      "bytes": 3215
+    },
+    {
+      "source_path": "skills/academic-format-cleaner/scripts/_shared.py",
+      "sha256": "262c55a3a69589a35ea5bbd3a30b91ad71dea35e7a091795168487a293f32a2b",
+      "source_git_blob_sha": "f02ef1eebb9dc6f38b51c9c648f6565bf6b979b3",
+      "source_git_mode": "100644",
+      "bytes": 14955
+    },
+    {
+      "source_path": "skills/academic-format-cleaner/scripts/check_format.py",
+      "sha256": "5f7acdb591b467260bd1435a4e3a916176283b70e739537ea4016c9267f0f4ae",
+      "source_git_blob_sha": "8d611a485f0461e8645f55b55d3be0424a049b12",
+      "source_git_mode": "100644",
+      "bytes": 26183
+    },
+    {
+      "source_path": "skills/academic-format-cleaner/scripts/format_rules.json",
+      "sha256": "f2419ade7ade7e8d594ee3e0b3591aaee22215ba32c20e79b6370ce3bdc99894",
+      "source_git_blob_sha": "e2b69116a0b37a4256933085412f1526791b7897",
+      "source_git_mode": "100644",
+      "bytes": 13548
+    },
+    {
+      "source_path": "skills/academic-format-cleaner/scripts/generate_format_dict.py",
+      "sha256": "55399fc0c12abdfdefb64578ec6c09cc70e8dcd283b04ef3ef6608b8e8cde681",
+      "source_git_blob_sha": "a98ec793edf0a0f5f7df607063d9323a2cbd9680",
+      "source_git_mode": "100644",
+      "bytes": 1798
+    },
+    {
+      "source_path": "skills/academic-format-cleaner/scripts/git_snapshot.py",
+      "sha256": "295f69e08a7afcfb0397d52ebf3a971723c6a7fd6994071df0a04898f4125e28",
+      "source_git_blob_sha": "126fa24a2b3f7d3de37cb933d1f6142bec71bf0b",
+      "source_git_mode": "100644",
+      "bytes": 14683
+    }
+  ]
+}

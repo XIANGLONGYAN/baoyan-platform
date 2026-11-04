@@ -1,0 +1,486 @@
+{
+  "id": "aliyun/alibabacloud-aiops-skills@210bdcc0a0fcc6a6eebbdc18650798aeb4418edd:skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/SKILL.md",
+  "repository": "aliyun/alibabacloud-aiops-skills",
+  "source_url": "https://github.com/aliyun/alibabacloud-aiops-skills/blob/210bdcc0a0fcc6a6eebbdc18650798aeb4418edd/skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/SKILL.md",
+  "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/SKILL.md",
+  "source_commit": "210bdcc0a0fcc6a6eebbdc18650798aeb4418edd",
+  "retrieved_at": "2026-11-04T21:59:09.513231+00:00",
+  "source_git_blob_sha": "e57fc9519ad46daf1a86e496aff4a2ad80a7bc48",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 285,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alibabacloud-elasticsearch-log-config-generator",
+  "description": "Use when the user needs to generate a log collection configuration file (OpenTelemetry Collector or Elastic Beats / Filebeat) that writes logs to Alibaba Cloud Elasticsearch or self-managed Elasticsearch. Covers file logs, log API ingestion (OTLP / HTTP webhook), and Kafka log topics. Also matches natural requests such as: write a filebeat.yml, generate an otelcol config, send logs to ES, collect nginx or Java application logs to Elasticsearch, or sync Kafka logs to ES. Always output one configuration file targeting Elasticsearch; never mix technology stacks or emit non-ES outputs.",
+  "sha256": "54194ac4a2b8a1a1173031ae8592156226d90cd05632ba3aa13a85cdb825ac0d",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": null,
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/aliyun/alibabacloud-aiops-skills/210bdcc0a0fc/skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/assets/templates/filebeat-filestream-to-es.yaml",
+      "sha256": "ca081a342d5098f8280148481df63802004d7a5a3a005706b6a3000bca03e5ca",
+      "source_git_blob_sha": "526ab3743f39893d593872b68e59927dbdf380f1",
+      "source_git_mode": "100644",
+      "bytes": 1431
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/assets/templates/filebeat-http_endpoint-to-es.yaml",
+      "sha256": "086840545952783fc44c17bf7f282fe520478e4738a21ef352487ba42a517c65",
+      "source_git_blob_sha": "4e3ff032f218e573fedde0ea92af1d9b13b449cd",
+      "source_git_mode": "100644",
+      "bytes": 1016
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/assets/templates/filebeat-kafka-to-es.yaml",
+      "sha256": "f79a8556828dfb359897f56317cd43359d9eb676aa93eb0283b9b1d1fe7985f2",
+      "source_git_blob_sha": "89774bdf833d6255e5933b3e157e283679aca58d",
+      "source_git_mode": "100644",
+      "bytes": 961
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/assets/templates/otel-filelog-to-es.yaml",
+      "sha256": "6f3fe684fb4630b27e45c1e46193e57a7439d8da9fcad2a2cb28cb927a1bc139",
+      "source_git_blob_sha": "64dde7b76f6b5660c480cd3aaaa0103ea6fe938c",
+      "source_git_mode": "100644",
+      "bytes": 1509
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/assets/templates/otel-kafka-to-es.yaml",
+      "sha256": "56411c42b241492d64afb9cac69cc821a12cbb8c7817e9aa36c061a9193a979f",
+      "source_git_blob_sha": "75a66c5030d2166f2f6b9d66407a67e770ef474c",
+      "source_git_mode": "100644",
+      "bytes": 1057
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/assets/templates/otel-otlp-to-es.yaml",
+      "sha256": "56ac622a38f038860cee7cde799485bf1437724d5c81ac960fd3be8607aa7160",
+      "source_git_blob_sha": "fd73be25e0042dbddc7caa7d615d0080972619f8",
+      "source_git_mode": "100644",
+      "bytes": 815
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/01-filebeat-configuration-overview.md",
+      "sha256": "ccca5686bbfbf2a61b6bfc8ecc97624126411e43ee3281e389863c4719109254",
+      "source_git_blob_sha": "084fdb62ec2671cc7793fcfecd9c50d25534f59e",
+      "source_git_mode": "100644",
+      "bytes": 2081
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/02-input-filestream.md",
+      "sha256": "2932d8d0b13ec151347c2da31f3d5c9e4d14f2e2884ba61c7fcf24e90919940f",
+      "source_git_blob_sha": "e4f90236e29ab899b1e0ed26fb3a6fbb9ba22420",
+      "source_git_mode": "100644",
+      "bytes": 4446
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/03-input-kafka.md",
+      "sha256": "9b79a8009e46b64fb17a2a9d4fe404799768cdd05599182392b36f52d78b7cba",
+      "source_git_blob_sha": "c84bf8596a813069a4406e5018245d5f28353008",
+      "source_git_mode": "100644",
+      "bytes": 1614
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/04-input-http_endpoint.md",
+      "sha256": "03d1882f68a0580f24db613318353c47186426ff215fc6f9fc52872dde5a78ae",
+      "source_git_blob_sha": "d9accbc587156261a530787ca2bc9bbdb7e1e14b",
+      "source_git_mode": "100644",
+      "bytes": 2371
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/05-output-elasticsearch.md",
+      "sha256": "e9437c671c29938b8dbd680cf6591938ce51adb7dfeafe74e3d6b39ca8631f51",
+      "source_git_blob_sha": "8e181ff3d5c822ea8ce97ff4cf5c42778c95af3c",
+      "source_git_mode": "100644",
+      "bytes": 5714
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/06-processors.md",
+      "sha256": "dfeda16876abebd629256773636f31fdc4bea8ba48809e9d9f1f3152bd0b67fe",
+      "source_git_blob_sha": "98981cc4eabd63c5b63d3b14557aa6da71547804",
+      "source_git_mode": "100644",
+      "bytes": 2744
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/07-ssl.md",
+      "sha256": "b7abee208da720a142a33a0c3b9a30ad4780eb701e8c09b785a25aaf7d2c2123",
+      "source_git_blob_sha": "60d18355e57e0fae3564cd029e3687613fffe24b",
+      "source_git_mode": "100644",
+      "bytes": 1976
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/08-ilm.md",
+      "sha256": "3e81afe94da7d01c9a3e11128021f540d263afeb8b7a8ce41ed04a0c9106b339",
+      "source_git_blob_sha": "0e64db15e578682f46c395897853cf68292ceb7b",
+      "source_git_mode": "100644",
+      "bytes": 1479
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/09-template.md",
+      "sha256": "dd1b331bbd3270b06a2d4abc227849e92d6d65405c300ce8556cdd812216fce9",
+      "source_git_blob_sha": "41496e4fc8c1ef940de6fbe3d5713eecdbcc2d64",
+      "source_git_mode": "100644",
+      "bytes": 1412
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/10-input-syslog.md",
+      "sha256": "4173953ff08e9d0687f4c30c0c84e7e9d3c2fc617fdc7bc728df5d2ceff75538",
+      "source_git_blob_sha": "07a7bd81e1772ecbeea21a130659e1ad90dc0a17",
+      "source_git_mode": "100644",
+      "bytes": 1988
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/11-conditions.md",
+      "sha256": "3befc960ad0afbeeea2a814d015bf383971862f5369ba8a84db98df5f480ebcd",
+      "source_git_blob_sha": "0bd774ab9bb9434d6645129271e71affb28d786d",
+      "source_git_mode": "100644",
+      "bytes": 2825
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/12-internal-queue.md",
+      "sha256": "573615112303c82fb9dc1c95a9ca474ba9566e6706a73031f03dcdcb1985f4b7",
+      "source_git_blob_sha": "4bd1fa4ccc70b9075a08281d2e0bae97b970211a",
+      "source_git_mode": "100644",
+      "bytes": 1787
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/13-filebeat-processors-detail.md",
+      "sha256": "8125e65f5c43bf63f3e7105364b71cf538d236276abf179a138e13fc259f80d1",
+      "source_git_blob_sha": "2b9bc13043e07f257adc0f4f14e59d257a62c352",
+      "source_git_mode": "100644",
+      "bytes": 13783
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/14-filebeat-general-settings.md",
+      "sha256": "1b83d9de4128cfa8b92a4235dc94d6f770ae3f296f1f439bd207433ad314f15d",
+      "source_git_blob_sha": "4dfa12bf71448e742c6c3b173d42a7ad02f341a4",
+      "source_git_mode": "100644",
+      "bytes": 2353
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/15-filebeat-processors-extra.md",
+      "sha256": "418b8b85218722f8a1511429ba858c1ef92c9819e988ab7913aa99125d00eb53",
+      "source_git_blob_sha": "1df719482a33de6c837840ee67d89e597fd63809",
+      "source_git_mode": "100644",
+      "bytes": 5809
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/16-filestream-parsers.md",
+      "sha256": "46976ea5ee1a99b9852058fdd0606d44c308a6ef073303307bfdfa06b4b57840",
+      "source_git_blob_sha": "ddbc4fd0c22a9052d39cc243bf2af083336179b3",
+      "source_git_mode": "100644",
+      "bytes": 3969
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/beats/17-setup-and-monitoring.md",
+      "sha256": "31fb9a3f1f8c602acb4d4407577ecaf6a6ce82774dc4a0494a7b45184f79c20e",
+      "source_git_blob_sha": "d62d2740c8f4c06ed45defeb9b0d1da5f3fd9bd1",
+      "source_git_mode": "100644",
+      "bytes": 4743
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/01-configuration-basics.md",
+      "sha256": "fa7efb962531544d02644a5e13424d7b91c4879fc539a5941327089804f65b79",
+      "source_git_blob_sha": "e567ab3701477312b33b3f25df659ffeafcb4d19",
+      "source_git_mode": "100644",
+      "bytes": 7922
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/02-filelogreceiver.md",
+      "sha256": "04aca59488bfb34956e41545681586bb25375a2d338685935359f2084484219d",
+      "source_git_blob_sha": "da296ea598d1709a333efabede19c3ead20f3c0b",
+      "source_git_mode": "100644",
+      "bytes": 8460
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/03-elasticsearchexporter.md",
+      "sha256": "0e3268c4708e1c18eafcc5499dfbe1d822da73ca73b10320e5672c5ddfc98100",
+      "source_git_blob_sha": "315b9758619b88db12a4e2eb3228c65df2cf8382",
+      "source_git_mode": "100644",
+      "bytes": 8048
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/04-kafkareceiver.md",
+      "sha256": "9d12b1414c3c549651358e830488b744570071cf3b5da1ee152e7bf83f7ae410",
+      "source_git_blob_sha": "dac3312494c56636a2b7575d3b2ca5689548fd51",
+      "source_git_mode": "100644",
+      "bytes": 4160
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/05-otlpreceiver.md",
+      "sha256": "445e0eb0924eb46a697750dba8ecc997016b5d11c078fdb739d751e70aece94e",
+      "source_git_blob_sha": "2a41992d932bd4a70b971a4f88c08e21233dfdba",
+      "source_git_mode": "100644",
+      "bytes": 2805
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/06-batchprocessor.md",
+      "sha256": "d962e874955389d3c7e79d74b8599fa5f26048b5c19f6e00daf25f9ce21cb857",
+      "source_git_blob_sha": "03989b97ebb091dd1ad6fc8a9f24dd19db535e12",
+      "source_git_mode": "100644",
+      "bytes": 1456
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/07-attributesprocessor.md",
+      "sha256": "0b49c10cc09f50c1abdbe3abd2b95979bcd24b29dad50d64dbfbe9a16711508e",
+      "source_git_blob_sha": "416ba3042dc7c2914ff4ff2ce8fcb10bb590e6b9",
+      "source_git_mode": "100644",
+      "bytes": 2684
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/08-resourcedetectionprocessor.md",
+      "sha256": "013c224ebfe902846848f89880561b182bb616d345b5b4bef944d6da1a6130ee",
+      "source_git_blob_sha": "16f1a89d7e7b55675effab6fb16b94c5125e816e",
+      "source_git_mode": "100644",
+      "bytes": 1654
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/09-transformprocessor.md",
+      "sha256": "61ce3ad6f2494983acf9746c56a747c5fdb781fa22641a173c9672580ee66c47",
+      "source_git_blob_sha": "b1c545f788799711a57963af7dbd0934b6d54f38",
+      "source_git_mode": "100644",
+      "bytes": 2010
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/10-syslogreceiver.md",
+      "sha256": "535b76d84a7588dea04eaf6d4baf81c2e1cb63dac66aa3d4594c1714fa80bc9e",
+      "source_git_blob_sha": "6d833eeefe5c2f41afad983815e2120977f02056",
+      "source_git_mode": "100644",
+      "bytes": 2341
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/11-fluentforwardreceiver.md",
+      "sha256": "816564071527069f862a1d0b6e63fab63934d884d4adf7e72e123b8f342712e9",
+      "source_git_blob_sha": "5f467fa17359f211e89c0deb7fe55c3671d478ee",
+      "source_git_mode": "100644",
+      "bytes": 976
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/12-filestorage-extension.md",
+      "sha256": "4d1009ebc0fc1afc6a977daa637eb0cad474d78e53c30b0ecf3d01ca8fb89408",
+      "source_git_blob_sha": "e4bb214cab3d91c39b866bc903d2006e82e858f5",
+      "source_git_mode": "100644",
+      "bytes": 1576
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/13-confighttp.md",
+      "sha256": "8c4c6bfc2dad60ef2d42b761fdcefc7639ac370f437c5fdbbb0757edd95eb78f",
+      "source_git_blob_sha": "b844b311302c7be5532cff4bce78f04cfecf4f5a",
+      "source_git_mode": "100644",
+      "bytes": 6639
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/14-configtls.md",
+      "sha256": "91dc46605e5fd809689f61ae37db996a70571151d46fd2fb2cb5c173a95afc86",
+      "source_git_blob_sha": "6a4254b6163520d11156bb7c0c7a37410777afae",
+      "source_git_mode": "100644",
+      "bytes": 4021
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/15-configauth.md",
+      "sha256": "74c4be5f8d03a3d9efa9f7e4060c0b8658b4f232820121eefc64d254537eb5fc",
+      "source_git_blob_sha": "bb01e944edbc37eb47eea2fc974f52a426f53d57",
+      "source_git_mode": "100644",
+      "bytes": 2222
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/16-configgrpc.md",
+      "sha256": "566a8c6614e72a2fc2bcf7bafa21b9d18ce127da412856a38361250024330b2c",
+      "source_git_blob_sha": "075cd491cee7fe9a1e9dd30a36026f7f2d42193a",
+      "source_git_mode": "100644",
+      "bytes": 3372
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/17-exporterhelper.md",
+      "sha256": "39c6f431f5e98d6cf8b390c909f3c354791656a391d17133a0315cfa92006e08",
+      "source_git_blob_sha": "162b64b4e3522a96091ee6c45bd88fd69dfe75da",
+      "source_git_mode": "100644",
+      "bytes": 4106
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/18-ottl-overview.md",
+      "sha256": "facc291b97672280d2f48258c435dce87a4a5e46aa4dd30498760dba190a0fdb",
+      "source_git_blob_sha": "4c89e07461070e9b4c1856ba8371a9ce24f50f47",
+      "source_git_mode": "100644",
+      "bytes": 2834
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/19-ottl-functions.md",
+      "sha256": "e9258037b7b9a9138f004f60b0192133ca72ec13e7de4adfadbecfe5e09c76d4",
+      "source_git_blob_sha": "07280020f539f228c821a5191f52162ba598d7e5",
+      "source_git_mode": "100644",
+      "bytes": 6936
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/20-ottl-log-paths.md",
+      "sha256": "6b325c1b12f05d4d85c6ec7a325ae3177961ec60d00b68c013adf1b8907afe97",
+      "source_git_blob_sha": "e020b3e67a7b3d3296f419a9fa82d80755f3134c",
+      "source_git_mode": "100644",
+      "bytes": 3112
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/21-stanza-operators-overview.md",
+      "sha256": "dff2164d0e6d6ffb1dd49ccf44125942263810fb7ff47303e8b259da08a19282",
+      "source_git_blob_sha": "f8789935fb0ed7ad8d74c54c5edb1b950bed0722",
+      "source_git_mode": "100644",
+      "bytes": 2811
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/22-stanza-json_parser.md",
+      "sha256": "da8e15598e1e02ec91309a4846f1d49f274422c622dd6bfab8008d66679bbb60",
+      "source_git_blob_sha": "7ae73daac3c44e4c190e229cf584236fd1c785c3",
+      "source_git_mode": "100644",
+      "bytes": 1290
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/23-stanza-regex_parser.md",
+      "sha256": "339291e357fa2768c9b445d9d977bd35aa56675532b111e2ab08634fb9474136",
+      "source_git_blob_sha": "4839b52b787252eb9363872b67bc6ef1a34d3c81",
+      "source_git_mode": "100644",
+      "bytes": 1409
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/24-stanza-recombine.md",
+      "sha256": "03cfc6323d42b7d7c1bc6cbf6796ff7993ee0f58583fbd276c69d41e3357f1fe",
+      "source_git_blob_sha": "df032d3ba8726bd8de1ac762930efdf932ce94b2",
+      "source_git_mode": "100644",
+      "bytes": 1952
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/25-stanza-timestamp.md",
+      "sha256": "c8205ef3123453cbd9ade2b907900877342a4fe46472139140b539042a816dd1",
+      "source_git_blob_sha": "286bb5e3e4a58c99a4342b32e7479e0b30e855c8",
+      "source_git_mode": "100644",
+      "bytes": 3373
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/26-stanza-severity.md",
+      "sha256": "ac013efa51e55c9643666775af80c5fb770cb9d346142a9d7332e5a091884b87",
+      "source_git_blob_sha": "ceb1e9db21b546281fb8a49a021c4ef7638dc998",
+      "source_git_mode": "100644",
+      "bytes": 1973
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/27-memorylimiterprocessor.md",
+      "sha256": "7287c54b5aae4cb9631e78235996f0fe21d1169049bb8ea04703aa191c8ce8ef",
+      "source_git_blob_sha": "ef48e3f7cde02af5b1aa4caa6945a0ff4e960c1b",
+      "source_git_mode": "100644",
+      "bytes": 2344
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/28-filterprocessor.md",
+      "sha256": "b64ae6678a1f93d554a29eb7959dad45fb946228e08db1e146d770746fb33529",
+      "source_git_blob_sha": "0719c5f3945340370214d60220e9c4a7e8373b4b",
+      "source_git_mode": "100644",
+      "bytes": 2781
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/29-k8sattributesprocessor.md",
+      "sha256": "1659bb11c3f6db65ffb2d9718da7bc54b2e749075b30467f6c82bdf26962eefe",
+      "source_git_blob_sha": "13e99f0e62988a092ca14b23aaf048d12bd9d00a",
+      "source_git_mode": "100644",
+      "bytes": 4061
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/30-redactionprocessor.md",
+      "sha256": "2b39cde90b8eded58b134d09849798b5bc5bbef44d883b6e8827c20e2a3d276b",
+      "source_git_blob_sha": "482f77ae23650ec813979e8fe97482b4a584cbd5",
+      "source_git_mode": "100644",
+      "bytes": 2129
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/31-resourceprocessor.md",
+      "sha256": "0f27e377ed952e81c5cf1d15d134ecafc6c7e569aaa77a1b0831790811e745d5",
+      "source_git_blob_sha": "88da2ce53368d18f30c1ebb5aea10631e878aa3b",
+      "source_git_mode": "100644",
+      "bytes": 2269
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/32-groupbyattrsprocessor.md",
+      "sha256": "d7aaa330bc0e7242b11298c1b2fbd4c6f6712c7c6cc06688e0cfdf33322a8fd8",
+      "source_git_blob_sha": "76ca8d9455fbd77db9a8698833a1c17cfdfa0e77",
+      "source_git_mode": "100644",
+      "bytes": 1826
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/33-logdedupprocessor.md",
+      "sha256": "09748cd5677bdbb094c6f79b51794ab3a4e395ccd90ac96d9f9950c80db79773",
+      "source_git_blob_sha": "ed5980b39be3f2cb4430b1cd9bcf31fe21ac864d",
+      "source_git_mode": "100644",
+      "bytes": 2292
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/34-routingconnector.md",
+      "sha256": "8c06f16266d20194d8880e569ab1604929ef16ea4ec64718631b0a481d9c61fd",
+      "source_git_blob_sha": "7e43bf740042addd5e4f6cd80b128db30e5c9222",
+      "source_git_mode": "100644",
+      "bytes": 3931
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/35-stanza-syslog_parser.md",
+      "sha256": "aab586b16d52f9b9d47e51f65ca0a8a908019e190d8a082c13ee28a50f722d9a",
+      "source_git_blob_sha": "a795e689e225d55f4fa17bd97e3e6ba5b38ea1a7",
+      "source_git_mode": "100644",
+      "bytes": 1885
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/36-stanza-key_value_parser.md",
+      "sha256": "b858cf9294a5ff73649988d6b4efdc804e829cafcef25e9a4758e8e6c2320241",
+      "source_git_blob_sha": "f1f2a1ee5bf46f2c516dabaca7e04954d5f6517a",
+      "source_git_mode": "100644",
+      "bytes": 1441
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/37-stanza-csv_parser.md",
+      "sha256": "42c0d2081a79a973693780361658549ffc7866dde9106746a4573bd473e907ed",
+      "source_git_blob_sha": "c3bb1fdde0e13cda8de2f682cb098c7571e943ab",
+      "source_git_mode": "100644",
+      "bytes": 1452
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/38-stanza-container.md",
+      "sha256": "3fe5a8fc25609497842bed493bb20ffa620881b0f3240c811355d7ee5d4c4dfd",
+      "source_git_blob_sha": "c26c34d8eb573e5cd2eb3041d1014d907c6ba82a",
+      "source_git_mode": "100644",
+      "bytes": 1876
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/39-resourcedetection-detectors.md",
+      "sha256": "47bc858c98ff16a6b4bbc574ccb2790d97324a49f62d508223469034e9afcccc",
+      "source_git_blob_sha": "c89ba28343c89a7ba4450dfc418662e31aa4a11b",
+      "source_git_mode": "100644",
+      "bytes": 4555
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/opentelemetry/40-auth-extensions.md",
+      "sha256": "6c8dd0e4218d80d4fe2e03505951d0b80ae43041a8631f8fdd0607326223f0a4",
+      "source_git_blob_sha": "6a5634107128cc9567b10526d4136a43491f4550",
+      "source_git_mode": "100644",
+      "bytes": 4649
+    },
+    {
+      "source_path": "skills/analyticscomputing/elasticsearch/alibabacloud-elasticsearch-log-config-generator/references/ram-policies.md",
+      "sha256": "51e7d44c996f41d1043833e2639fdf16abcde11517d4e756de4dee6bdcde21bf",
+      "source_git_blob_sha": "7aa7e58f919b6100d9503a92aa50cb8d0dd1ba00",
+      "source_git_mode": "100644",
+      "bytes": 600
+    }
+  ]
+}

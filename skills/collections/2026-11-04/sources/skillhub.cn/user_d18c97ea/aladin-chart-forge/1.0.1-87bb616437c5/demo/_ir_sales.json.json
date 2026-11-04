@@ -1,0 +1,77 @@
+{
+  "columns": [
+    {
+      "dtype": "str",
+      "missing": 0,
+      "name": "渠道",
+      "role": "category"
+    },
+    {
+      "dtype": "num",
+      "missing": 0,
+      "name": "1月",
+      "role": "measure"
+    },
+    {
+      "dtype": "num",
+      "missing": 1,
+      "name": "2月",
+      "role": "measure"
+    },
+    {
+      "dtype": "num",
+      "missing": 0,
+      "name": "3月",
+      "role": "measure"
+    }
+  ],
+  "meta": {
+    "deterministic": true
+  },
+  "rows": [
+    {
+      "1月": 120,
+      "2月": 135,
+      "3月": 150,
+      "渠道": "线上商城"
+    },
+    {
+      "1月": 98,
+      "2月": 102,
+      "3月": 110,
+      "渠道": "线下门店"
+    },
+    {
+      "1月": 60,
+      "2月": "",
+      "3月": 72,
+      "渠道": "分销代理"
+    },
+    {
+      "1月": 45,
+      "2月": 88,
+      "3月": 210,
+      "渠道": "直播带货"
+    },
+    {
+      "1月": 33,
+      "2月": 40,
+      "3月": 52,
+      "渠道": "社区团购"
+    },
+    {
+      "1月": 20,
+      "2月": 25,
+      "3月": 31,
+      "渠道": "海外站点"
+    }
+  ],
+  "schema": "aladin.chart/v1",
+  "source": {
+    "col_count": 4,
+    "encoding": "utf-8-sig",
+    "path": "C:\\Users\\adam\\skillhub\\aladin-chart-forge\\demo\\demo_sales.json",
+    "row_count": 6,
+    "type": "json"
+  }
+}

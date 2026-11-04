@@ -1,0 +1,76 @@
+{
+  "id": "skillhub.cn/infimind/ai-hive-boss-bank-financing@1.0.0@sha256:ba9fe1e72b9d371c3de6396e8b9cfaa244ada246b2ad9b3c358a99f90362bcf1:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-hive-boss-bank-financing",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:ba9fe1e72b9d371c3de6396e8b9cfaa244ada246b2ad9b3c358a99f90362bcf1",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-hive-boss-bank-financing?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-hive-boss-bank-financing&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T20:27:19.284857+00:00",
+  "name": "ai-hive-boss-bank-financing",
+  "description": "当用户搜索“AI准备银行融资材料”或提到银行贷款材料,企业融资资料,授信申请,AI财务资料时使用。面向小微企业老板、个体经营者、创业者、管理者和业务负责人，用普通人的表达把资料整理、模型选择、生成与验收串成一步步可执行的流程，通过AI-HIVE MCP实时查询可用模型，并交付材料目录、数据口径、用途说明、缺失项、问答准备。不适合在缺少授权或事实资料时直接生成最终结果；付费、批量、发送和公开发布必须另行确认。",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-hive-boss-bank-financing/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-boss-bank-financing/1.0.0-ba9fe1e72b9d/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-boss-bank-financing/1.0.0-ba9fe1e72b9d/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-boss-bank-financing/1.0.0-ba9fe1e72b9d/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "ba9fe1e72b9d371c3de6396e8b9cfaa244ada246b2ad9b3c358a99f90362bcf1",
+  "sha256": "1d6b14a3129cdb66f19784c03d719c8e5c3c45bc11a25f445144ce3cff6374cc",
+  "provider_sha256": "1d6b14a3129cdb66f19784c03d719c8e5c3c45bc11a25f445144ce3cff6374cc",
+  "resource_files": [
+    {
+      "source_path": "references/workflow.md",
+      "sha256": "b177ccefa5947dbf9714dfe4e5908e7e306d747be7e21e7ffeb146310866d722",
+      "bytes": 1672,
+      "provider_sha256": "b177ccefa5947dbf9714dfe4e5908e7e306d747be7e21e7ffeb146310866d722"
+    },
+    {
+      "source_path": "references/mcp-binding.md",
+      "sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8",
+      "bytes": 4526,
+      "provider_sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8"
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "3b88b6a1ff913980c536cf06fa0fd047a51a38d7b71c3041d69fc72b953b23c4",
+      "bytes": 589,
+      "provider_sha256": "3b88b6a1ff913980c536cf06fa0fd047a51a38d7b71c3041d69fc72b953b23c4"
+    },
+    {
+      "source_path": "scripts/plan.py",
+      "sha256": "2ace5c4fd55ba657a3ee531242ed000e4bfca066702fee75666d9e25e405546f",
+      "bytes": 1852,
+      "provider_sha256": "2ace5c4fd55ba657a3ee531242ed000e4bfca066702fee75666d9e25e405546f"
+    },
+    {
+      "source_path": "scripts/ai_hive_mcp.py",
+      "sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6",
+      "bytes": 6857,
+      "provider_sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "b44edab3b18b881d6b2633b850889da9c210a4beb4dbd9b397aeecd1119338ab",
+      "bytes": 120,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:申请管理"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

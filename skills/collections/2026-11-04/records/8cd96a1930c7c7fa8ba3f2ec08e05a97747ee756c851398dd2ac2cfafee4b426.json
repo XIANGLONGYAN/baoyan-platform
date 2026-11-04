@@ -1,0 +1,801 @@
+{
+  "id": "ahang1598/doubao-workbuddy-qwenwork-skills@1427bcba23a8d16b6ee04e8b176f8eede45a131b:qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/SKILL.md",
+  "repository": "ahang1598/doubao-workbuddy-qwenwork-skills",
+  "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/SKILL.md",
+  "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/SKILL.md",
+  "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
+  "retrieved_at": "2026-11-04T22:01:43.147615+00:00",
+  "source_git_blob_sha": "044e470a645d79a0c13f2d7304d234eb098e1806",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 92,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dingtalk-misc",
+  "description": "长尾产品集合技能，覆盖低频钉钉产品：OA审批查询与处理/考勤/直播/DING紧急消息/开放平台应用管理/Agoal目标管理/日志日报周报/电子表格/开放平台文档搜索与OpenAPI逃生舱/文档内嵌白板/钉钉招聘/DWS技能市场安装/组织大脑Hrbrain/原生Markdown/PAT行为授权/多组织profile。Use when 用户提到上述任一产品，或查待审批/同意拒绝转交撤销审批/打卡/排班/OKR/日报周报/单元格读写/白板节点读写/招聘职位/JD/创建职位/搜索安装技能/开发者后台应用/未封装OpenAPI/llms.txt/dws api/人才池/员工档案/职业历程/绩效/原生.md文件/PAT授权/切换组织/跨组织/profile 等相关操作。未来审批任务或实例变化的实时监听不属于本 skill，应使用 dingtalk-event。命中后由本 skill 的「产品索引表」定位具体子产品和命令前缀，再按对应子产品说明执行。",
+  "sha256": "c07870765d09c38ffcf540cb0ee5e3092237d6c7478f2a136cde95ec2573e131",
+  "candidate_categories": [
+    "documents",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/skill.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/05-reporting.md",
+      "sha256": "d87b96c57fc45d09ade8bb91774e1cdbc0b31789deaa2faaaf74098434ceeef8",
+      "source_git_blob_sha": "8be17bbea916fb1c1f7c7db7b8e5952d4cae256d",
+      "source_git_mode": "100755",
+      "bytes": 7240
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/agoal.md",
+      "sha256": "2b4f52eab3669484fa6311e004f94674969dc6c005fbc6c92022ea5524f4c199",
+      "source_git_blob_sha": "00cede104fdbb5d47d0c30e80ae643ac4734bda6",
+      "source_git_mode": "100755",
+      "bytes": 14021
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/attendance-intent-guide.md",
+      "sha256": "d06b7777b43a683850b13250910cf599f862c4b82f2f2fda4d4f61f4cc3b6042",
+      "source_git_blob_sha": "7a6bc6b8f252a5d00bdd8b5951ab66aa0de21fdb",
+      "source_git_mode": "100755",
+      "bytes": 462
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/attendance-report.md",
+      "sha256": "288567761a9978842dab8903cfcc60de7014587f2a101a1e28458c00b8084540",
+      "source_git_blob_sha": "7acbc610d95653c1cdec7836bf0e511468a05dd2",
+      "source_git_mode": "100755",
+      "bytes": 29003
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/attendance-schedule.md",
+      "sha256": "bfb9c092dfdafb48d3b36220db012d197d9d40abee57af77dbb281f94d544c48",
+      "source_git_blob_sha": "86c19ad0f8ca8666f5e9de5604250a37bb800a3f",
+      "source_git_mode": "100755",
+      "bytes": 27927
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/attendance-vacation.md",
+      "sha256": "3bad8530a91872272620dd597b465038278c5b00960fb52583ffb483ce464de2",
+      "source_git_blob_sha": "c20c2b588fd6e25065131e9808727c6911421c26",
+      "source_git_mode": "100755",
+      "bytes": 9605
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/attendance.md",
+      "sha256": "8b6c003ee5e5f9475f133b73987075b57c3ea742e29e7d0fe428ec2b6b02bdad",
+      "source_git_blob_sha": "994a6c4a6e54ce35b2905697af80992908fdeed0",
+      "source_git_mode": "100755",
+      "bytes": 101026
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/dev/app.md",
+      "sha256": "f553c089310bdfeb725752f978a528edda05acdcc432768e005a72ee827c3e77",
+      "source_git_blob_sha": "f79c93f7dd59be1c4b90ae827ddcf2fb78a82d6d",
+      "source_git_mode": "100755",
+      "bytes": 2055
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/dev/connect.md",
+      "sha256": "1528e423c5b69f7451798a6f6acd1dfa2d97cfab8ade98439d0ab7ffa88f6b34",
+      "source_git_blob_sha": "1a8f89c03aa3fdb9a9d882e741ba069c200f3f9a",
+      "source_git_mode": "100755",
+      "bytes": 8549
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/dev/credentials.md",
+      "sha256": "f7631031cf239addd56555162cc249298ae97707d6b0bae78d0b9911319c8403",
+      "source_git_blob_sha": "06e6fce170b5b4888e9527c7a7043ed5746127df",
+      "source_git_mode": "100755",
+      "bytes": 1013
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/dev/dev-index.md",
+      "sha256": "b5d098c84a31e1dd3dea59794d1f66fe697d88f97aa5620da70b421526c178be",
+      "source_git_blob_sha": "af24e42c16336dbbfe7b23d528d95afaa4c94ebf",
+      "source_git_mode": "100755",
+      "bytes": 430
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/dev/event.md",
+      "sha256": "1c3d95ff20e1f03811093f84855d9a7a7bcd734f5bf1d25fbddb3635e1a37f85",
+      "source_git_blob_sha": "de31687f4b763d2c5aafb541990c7379ccb36627",
+      "source_git_mode": "100755",
+      "bytes": 4256
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/dev/member.md",
+      "sha256": "faae05277e27d421f86389f97e009aa85d9ac8a27e31e1e29d4eec94ef3203b5",
+      "source_git_blob_sha": "bb0c5033ca92efe168a869677b853592e8c7a167",
+      "source_git_mode": "100755",
+      "bytes": 680
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/dev/permission.md",
+      "sha256": "6465f18e16b0b25ec718d7f494e079d7c9a33964ac773a7589abcdee38c7bd62",
+      "source_git_blob_sha": "043205afe22c73bf0c30741cbbe5022ab7c86c88",
+      "source_git_mode": "100755",
+      "bytes": 2764
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/dev/recipes.md",
+      "sha256": "f387ec96855be06069ed0d10967bde923b258482ab7f82f9161a4310bf2ecee6",
+      "source_git_blob_sha": "f4a03e0af0101182d4084293947eabc4e3992b87",
+      "source_git_mode": "100755",
+      "bytes": 4240
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/dev/robot.md",
+      "sha256": "91ff47ba7e438f830dea329d06bb9138986a83bf370fd63f80c5446d1c08931f",
+      "source_git_blob_sha": "f51371d651fb5fd84d4d5d215e80101e94b6ff41",
+      "source_git_mode": "100755",
+      "bytes": 5766
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/dev/security.md",
+      "sha256": "6471b613c55ca88dba6d924898105477b218f93fd1431d54eb63ccf7c6696f1c",
+      "source_git_blob_sha": "f544d26526b4534534c3300691ce9e60b39af928",
+      "source_git_mode": "100755",
+      "bytes": 842
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/dev/version.md",
+      "sha256": "3f46ece6d84c87dd0ef45fd5fbee63a83abd7261d6b73f1203ed8863cc4faa07",
+      "source_git_blob_sha": "1900b80da69b372218fa2bdf74b9e4e7c8ec268e",
+      "source_git_mode": "100755",
+      "bytes": 5768
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/dev/webapp.md",
+      "sha256": "4807bbaebd5530fe7852ca4a8c68496b6e3db7d2139280dffbf065aed2ec5877",
+      "source_git_blob_sha": "e10d418575f79e112bb95ec4ec1240c729c73453",
+      "source_git_mode": "100755",
+      "bytes": 890
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/devapp.md",
+      "sha256": "74862d21aa329de75b6d08277f0556e0a2f9f8218ad2318a5846d0c1d4acf9a1",
+      "source_git_blob_sha": "3d9d503236f33411ef56b5dd847fe9803ba97ca7",
+      "source_git_mode": "100755",
+      "bytes": 14119
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/devdoc-intent-guide.md",
+      "sha256": "a9302795167065a3d229a97bd806b3d4093d540c0c94d60037e6a544b08bb189",
+      "source_git_blob_sha": "36b1d57bedb673af970dffedb2434485a0322a3c",
+      "source_git_mode": "100755",
+      "bytes": 370
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/devdoc.md",
+      "sha256": "7a7e0ce0ca06b43cbc767cb00112070fa8b80b39a070e52bbe43aac1425afe1e",
+      "source_git_blob_sha": "a47c872b8fa77994c552b824a1ec833738eba9bb",
+      "source_git_mode": "100755",
+      "bytes": 1180
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/ding-intent-guide.md",
+      "sha256": "ffae6fe00153cb3bf9d23a4996940955e7053956c196270ac08e886fb09b4e64",
+      "source_git_blob_sha": "23e0da9a75a5fd05252b83dc6fdab8a9844553e5",
+      "source_git_mode": "100755",
+      "bytes": 1710
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/ding-lite-recipes.md",
+      "sha256": "4fc36d2826d98232e342975aa4c99704769c7fdcfeb96a03312c73a9602891ec",
+      "source_git_blob_sha": "9f71da04aa8181ced2862f485b164f3163f5b693",
+      "source_git_mode": "100755",
+      "bytes": 295
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/ding.md",
+      "sha256": "8c802cf422e60b1a54b0f398fa25e79234a0dbbeaac504669ffe1f8fa903ae05",
+      "source_git_blob_sha": "d2485596363d5a70c11e091412a4e7b3d8258766",
+      "source_git_mode": "100755",
+      "bytes": 9428
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/hrbrain.md",
+      "sha256": "3bf7206d6f3caf1896f84ec58fbe7c06fcec01b4e73fb9e40440e652a084f270",
+      "source_git_blob_sha": "152a3bdaa4a79488b02594e4c5822fab9b6efe2f",
+      "source_git_mode": "100755",
+      "bytes": 3406
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/live.md",
+      "sha256": "41d3531ef9cae83b888aff4447b0de47f77b79c02a835c6693963a48f7604ed2",
+      "source_git_blob_sha": "91e91c6bf3cada85dcc9848887a3d0affdcdbd55",
+      "source_git_mode": "100755",
+      "bytes": 391
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/markdown.md",
+      "sha256": "a2fe59181151f3a43ed080f209988ce3b9537d7d35d11910edaa4e22d1d6fbed",
+      "source_git_blob_sha": "ae7cd107f4e249e490793978985f6e047c452aff",
+      "source_git_mode": "100755",
+      "bytes": 7281
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/oa.md",
+      "sha256": "4bfa3f4d288706edbcce6f17b7af256abc4ad93cacae0019a8e70506ea35d26a",
+      "source_git_blob_sha": "4433beaaeed9572b01e9a713e3afa6313cccebe2",
+      "source_git_mode": "100755",
+      "bytes": 65543
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/oa/oa-form-components.md",
+      "sha256": "31a758e211f9bcf7ff38c34dac5317b27ab8a4a97490e8b9f0d306aeb0d2336e",
+      "source_git_blob_sha": "ab985fd988c710cec2866944ec47c4bb676dd565",
+      "source_git_mode": "100755",
+      "bytes": 11621
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/oa/oa-process-nodes.md",
+      "sha256": "b66c0c7e4ccb9c3aedfb42d9059f91c20ff169f0e019d78c57fc7a8d6c1a67c0",
+      "source_git_blob_sha": "c7fe52645be5c15d2c2727c309cf1c0bc74f2f4b",
+      "source_git_mode": "100755",
+      "bytes": 10810
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/openapi-explorer.md",
+      "sha256": "e4ad98eaa2ab44b3e421529a5aa73858091db58ab946ed52b2fc162236bae723",
+      "source_git_blob_sha": "e96c39b94fa55b73d25f1590b3da28bdff9db091",
+      "source_git_mode": "100755",
+      "bytes": 3946
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/pat.md",
+      "sha256": "c615f2ef6e7cb15dd4b9e1e8638a336cc93d8ed250b396568315ca4090267f2a",
+      "source_git_blob_sha": "a4d4ec238037c1c71ea168be289f1ba9913f3f91",
+      "source_git_mode": "100755",
+      "bytes": 3080
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/profile.md",
+      "sha256": "f67b2e3fac866d87731e299e498a8721d748c3dec4637145415655e876d693ae",
+      "source_git_blob_sha": "02e774f4252ac6ee61afddded1515a723de42105",
+      "source_git_mode": "100755",
+      "bytes": 3660
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/recruit.md",
+      "sha256": "22c6aa02ab899c41e0d9fb3bda618de2c88bcc69610e587f1c07245003fe410b",
+      "source_git_blob_sha": "2ed44b965015a2163c481b3ca16700035c84b7fe",
+      "source_git_mode": "100755",
+      "bytes": 3685
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/report-conventions.md",
+      "sha256": "ba3b7d98cf729b486831558e0bd6e281b6a72f062b3799828ad2180d1d13dc33",
+      "source_git_blob_sha": "803212b81c73e418d99773df2c14aaef47b94a80",
+      "source_git_mode": "100755",
+      "bytes": 3438
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/report-intent-guide.md",
+      "sha256": "54f74b1fdcc292695e44350c73a1843e54719b584c338deff93d8bd3e9c3d777",
+      "source_git_blob_sha": "4f19e0c66424f3afa375034be7572e95b45fb347",
+      "source_git_mode": "100755",
+      "bytes": 1139
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/report-lite-recipes.md",
+      "sha256": "8328dce0db44f74a298d68ce5dc752d8398d4953406c6973ae4d4696341854ba",
+      "source_git_blob_sha": "ff0cb8649de4878c7a4fcd188317eb08561b30f6",
+      "source_git_mode": "100755",
+      "bytes": 2551
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/report.md",
+      "sha256": "2ff5fd52a84f63d367f3e9967f072f9ff25d49d10d9ef9f8030b458316bc9593",
+      "source_git_blob_sha": "2604524947af5fc633b85ad88f4057208bca4373",
+      "source_git_mode": "100755",
+      "bytes": 11251
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet-conventions.md",
+      "sha256": "ba3b7d98cf729b486831558e0bd6e281b6a72f062b3799828ad2180d1d13dc33",
+      "source_git_blob_sha": "803212b81c73e418d99773df2c14aaef47b94a80",
+      "source_git_mode": "100755",
+      "bytes": 3438
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet-intent-guide.md",
+      "sha256": "70d099b63b2092096d171fac42bee4dd1226fba0a13561c4079389c31b2c3e8a",
+      "source_git_blob_sha": "3f157c5f8c48b5225adce6f608c4a5c07163fda2",
+      "source_git_mode": "100755",
+      "bytes": 1408
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet.md",
+      "sha256": "c4ef61137ef0fc794eb6989d1768e7ad6e8d0fc3631ea8b4a7db7f5eb2773944",
+      "source_git_blob_sha": "007ddf7a5a5eca099956f837493a2d4b4a39309e",
+      "source_git_mode": "100755",
+      "bytes": 15384
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-batch-operations.md",
+      "sha256": "b46ceb549b010c03bfc52e95101a56c80a62a97f4168047fd2d3ec06bb3df73e",
+      "source_git_blob_sha": "7f16798e71b042dd25a0e865b2b4333dccfd5593",
+      "source_git_mode": "100755",
+      "bytes": 4018
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-chart.md",
+      "sha256": "9c0933d84893549c63e70a7c3bdf9d4ceac60683058112fa006ba2a1c51c2e9a",
+      "source_git_blob_sha": "6b2e055b2ee787dab859312da880c5b82ef46a1b",
+      "source_git_mode": "100755",
+      "bytes": 4027
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-comment.md",
+      "sha256": "0b7bded5f86dc2f9151f75b793e4c1ec55ba4f963c501889060f82e70fcf3bfe",
+      "source_git_blob_sha": "b8d5828079a90e08a47f648a548dcf3d2fe1108e",
+      "source_git_mode": "100755",
+      "bytes": 8090
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-conditional-format.md",
+      "sha256": "d86ab2a79151ca7eebb1b113873aae128b1e66f020aff9264423706d31c5e013",
+      "source_git_blob_sha": "af9130bb50eb8e2b4fa654365cabdec9a7175042",
+      "source_git_mode": "100755",
+      "bytes": 4625
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-dimension-operations.md",
+      "sha256": "45ece08ad12dc0e0bbeb8a08da47708a3d3948907470b8ec55ff416f39126c5f",
+      "source_git_blob_sha": "73c2403e214bfb10891c9b67c645c308ddb60d02",
+      "source_git_mode": "100755",
+      "bytes": 3766
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-dropdown.md",
+      "sha256": "9082212d377c4c657487b004e91e317a5f9ddc4e483505932e81f5a3a82cd6eb",
+      "source_git_blob_sha": "07c32d659bbfe48599453140cda4b64b306b7ba6",
+      "source_git_mode": "100755",
+      "bytes": 6875
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-export.md",
+      "sha256": "379fde038b582e7a0a88518ea80574c1193f8945290ef3d7c44373bcec35fee2",
+      "source_git_blob_sha": "8c067affcc6b2a12f9c4690930ec345c5ee0941a",
+      "source_git_mode": "100755",
+      "bytes": 8798
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-filter-view.md",
+      "sha256": "4f3b796d065761ce5a4860e6932733fadc104d6a3630774bd483601d72afb259",
+      "source_git_blob_sha": "9f35e67a6012c4484ab9bfd1f318797dada18d4f",
+      "source_git_mode": "100755",
+      "bytes": 3813
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-filter.md",
+      "sha256": "96f2f163b2a5d27c412d7e7eef6f03cc59298fa0b15640996fdecab83a6b178d",
+      "source_git_blob_sha": "90bfe695cbe6f3737aef4073239c65082bb0ad62",
+      "source_git_mode": "100755",
+      "bytes": 10262
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-formula.md",
+      "sha256": "710202a8d014cd4cc9705482bdf4657c41294eb891bea0f26750eda3d7de760d",
+      "source_git_blob_sha": "cf63e322e010653427f0d2617d7e84c06f81113a",
+      "source_git_mode": "100755",
+      "bytes": 9968
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-import.md",
+      "sha256": "a8d028671052390b3693f69703cf5624aa05b58191b939656384647d0b192df1",
+      "source_git_blob_sha": "b301e4bfb2034dfcd917afc6320beb350cfea74c",
+      "source_git_mode": "100755",
+      "bytes": 2620
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-media-image.md",
+      "sha256": "f5397cf9bdfc563d22dffe7d43c24c1fea62931d7dfbe54f18d0df698ecde1ba",
+      "source_git_blob_sha": "aeee5e65ac9c6aca19c7b6e582057ef7207baf50",
+      "source_git_mode": "100755",
+      "bytes": 14116
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-pivot-table.md",
+      "sha256": "4e085b6cb328332e10585d2cecb04028dfd5484cef3cfb844423f45746c1c00c",
+      "source_git_blob_sha": "2e451972850526dbac84b9236952d24b48cb8584",
+      "source_git_mode": "100755",
+      "bytes": 12933
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-range-operations.md",
+      "sha256": "6274c151291e69b4227255fb7c6b536ad66386f689711f5fb42f6f9ff565271f",
+      "source_git_blob_sha": "54bc630e3e51b5928d077c9394d64e7165b99a94",
+      "source_git_mode": "100755",
+      "bytes": 8877
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-read-data.md",
+      "sha256": "00d93c5acf5d439dd4648b800cd7697153eecb128629f8c0f8fa2869bd56b24b",
+      "source_git_blob_sha": "5f2739121aea3e51c1e33615cd2606a2c08e4897",
+      "source_git_mode": "100755",
+      "bytes": 4050
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-revision-changeset.md",
+      "sha256": "c22a3cfc8c2bb8eafbd44e5a8a761fb6836fb22280455cfcd0d2831f2cc875b3",
+      "source_git_blob_sha": "3458f6f75df4781c4a0679f7422fb50ef572898a",
+      "source_git_mode": "100755",
+      "bytes": 3247
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-search-replace.md",
+      "sha256": "ef6c448884d4c411a8bdfa43a67511d43684f5fed4dcf224585494bc5d7653a7",
+      "source_git_blob_sha": "9e04f3f457bba0a30dab4c8db6a1c582c0057e0d",
+      "source_git_mode": "100755",
+      "bytes": 6400
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-style-format.md",
+      "sha256": "d630933546b377604e51daeb0500b2c2dcbbf8f903f666912d7c9f5d9b623aee",
+      "source_git_blob_sha": "5c7db579075e607317da364aaf8c5f8aadf656a5",
+      "source_git_mode": "100755",
+      "bytes": 4559
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-version.md",
+      "sha256": "ab577438793150505a08751c734d553f97744bbcd62e6e90dd17cfe00171fcf0",
+      "source_git_blob_sha": "928e9ad4a1d8bc6417520b93c10d5354acece41d",
+      "source_git_mode": "100755",
+      "bytes": 5117
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-workbook.md",
+      "sha256": "6c24fbbf3393f2c1e949ff01498e90ffe0dfdd10ab078ce6e969ddd28a234ca3",
+      "source_git_blob_sha": "904a83cf06296ca7dd091ce15888f4cfa1bee93f",
+      "source_git_mode": "100755",
+      "bytes": 4429
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/sheet/sheet-write-data.md",
+      "sha256": "fca6a5375c007d48aba6b77834e3b1b38be6c2681126e1a8fb4608fca3ac1ca6",
+      "source_git_blob_sha": "61bbf33651c2027de2827195951a893dfacdbdf3",
+      "source_git_mode": "100755",
+      "bytes": 6908
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/unsupported-scripts.md",
+      "sha256": "68dda42997abcc5c86869773e903218d8b11ad9d8c19878a97f1312b5186b452",
+      "source_git_blob_sha": "acf7e66d9e509674cf9a1a8b942bf4bafdc56737",
+      "source_git_mode": "100755",
+      "bytes": 2279
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/url-patterns.md",
+      "sha256": "bc5e120d565a1c6d221146e515676ed98906a87606ecd8d38f9381f154a9e8a2",
+      "source_git_blob_sha": "6a2b702ef3f14ea2767c31bcda500140936abf39",
+      "source_git_mode": "100755",
+      "bytes": 9231
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/whiteboard.md",
+      "sha256": "a130ee9721e5da5c8059350f34387dc6f688f001816c576a088851399658ef04",
+      "source_git_blob_sha": "057b6995791ceb79ff51dbff03ab4d053d56f53d",
+      "source_git_mode": "100755",
+      "bytes": 4598
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/whiteboard/open-nodes-v1.md",
+      "sha256": "ca999f80e868843bbdc441002cd4386ab5a1b8eb29d1b63e5641691a8330b6e6",
+      "source_git_blob_sha": "322822d256469e10be5307dde0ec40daa4548552",
+      "source_git_mode": "100755",
+      "bytes": 2764
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/01-overview.md",
+      "sha256": "353b17da62f0c0490e6f4cae7f6b7ab99b3b00e50beb08aef2bff9848e931105",
+      "source_git_blob_sha": "a93f6ab6fc69d6892ad9e163f450469829149c94",
+      "source_git_mode": "100755",
+      "bytes": 2535
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/02-query.md",
+      "sha256": "1c0321dc561ed760e54a9a3c61138a5e98e675227c592d1fd7a0008d296b4561",
+      "source_git_blob_sha": "8754fa7a7090f95fefcec69534ec284796e22b23",
+      "source_git_mode": "100755",
+      "bytes": 6939
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/03-update.md",
+      "sha256": "9f7df107b8677cf2bcf139283a3fb9718258dc80fc97d76376d10034ed4e0d97",
+      "source_git_blob_sha": "3f028cc21c64611b9a30e8a5a6c7d62a0dd7a561",
+      "source_git_mode": "100755",
+      "bytes": 7860
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/04-text-style.md",
+      "sha256": "eb8de13b372c8bbc98696293b3b4bbb5df8a2852ebf4a79baed0b20cda760c57",
+      "source_git_blob_sha": "37eb5cf4c0c90972e2d9d11889cc4f46a58f860a",
+      "source_git_mode": "100755",
+      "bytes": 11617
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/05-shape-frame-group-connector.md",
+      "sha256": "8ec0d9c81f21406ac9dcb2d01ec83b037603bad11f128d1aaf7330717f7f096d",
+      "source_git_blob_sha": "f687200b38bbbfc4036926ce0e8a5de53aff3019",
+      "source_git_mode": "100755",
+      "bytes": 4945
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/06-vector-icon-path.md",
+      "sha256": "8a5e08820bf0e1b52164f1bb00dd3a8c27c400ff576585f53154db61954e9d65",
+      "source_git_blob_sha": "f48b559fe63e8b6583618e55c1f48e409f3b53b3",
+      "source_git_mode": "100755",
+      "bytes": 9587
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/07-examples-errors-write-support.md",
+      "sha256": "1c30165c4ad27a4c34542a28cf761209cc119ae2f526baa460f997fd1bb1221a",
+      "source_git_blob_sha": "1212068dc99d0da8e8054b5f3b02484cae3bc6f2",
+      "source_git_mode": "100755",
+      "bytes": 9049
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/08-catalogs.md",
+      "sha256": "c5e6afb853296b070582d95e0361557c4a1e22eb804020db2704ebd518c5d24c",
+      "source_git_blob_sha": "cd8b20637c57530edddcbb3894b7dffa0d2662f7",
+      "source_git_mode": "100755",
+      "bytes": 3850
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/references/whiteboard/recipes.md",
+      "sha256": "10068f672432ff616420ab9a8921881e4d43506b402e9c97cc6f736fa7266a4c",
+      "source_git_blob_sha": "8f8d6a12813e436c60abb84c0f961a74ec958189",
+      "source_git_mode": "100755",
+      "bytes": 6906
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/aiapp_create_and_poll.py",
+      "sha256": "8318e67b851aa9bfd9981e0e08a859a118e469235d617dab8389db3f6ce72098",
+      "source_git_blob_sha": "663184a6a436e4d034df151d4e1a43cbb1669e11",
+      "source_git_mode": "100755",
+      "bytes": 3891
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/attendance_my_record.py",
+      "sha256": "de23144ada2bd293388b60d05a56e724fff52d6eb5c66185ce8ae89f094cffe2",
+      "source_git_blob_sha": "89898507da1329cef9d61dc00aade0f59b3732c2",
+      "source_git_mode": "100755",
+      "bytes": 2537
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/attendance_report_checkin.py",
+      "sha256": "7d95d41d120770d795020112a122942a5815fbbcae38ee76b4c90297a91361ef",
+      "source_git_blob_sha": "4b5f86be6b2a68f531cca44a6f304751632458b6",
+      "source_git_mode": "100755",
+      "bytes": 17581
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/attendance_report_common.py",
+      "sha256": "822acccb3de1e7d45dc7f10ef90d6ff50ac0b0b533b34d64e4ed7b9f6d839eed",
+      "source_git_blob_sha": "da292ad434f78fc8313937c7d47d3a297d460999",
+      "source_git_mode": "100755",
+      "bytes": 70666
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/attendance_report_daily.py",
+      "sha256": "ee528d2b26a9ab3698435738d40316fbd42ece96d62485f4aebe8fb7a7345c05",
+      "source_git_blob_sha": "fc07e49e5df117d773d109022a435f2a5bd464a7",
+      "source_git_mode": "100755",
+      "bytes": 22380
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/attendance_report_detail.py",
+      "sha256": "3114429f18ab73b1327a90eb719f0d8a8604227738cf5c285edaa88b15ad2626",
+      "source_git_blob_sha": "e6a94cfbcc7ec5e16c5ee2a88ef1482399f2936f",
+      "source_git_mode": "100755",
+      "bytes": 33832
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/attendance_report_monthly.py",
+      "sha256": "1a0eca8b4ed89f2f868215d576488d8ad9df17aed47336cb2efbcc2541fe3273",
+      "source_git_blob_sha": "61fdb68428083549a580dba312ae4a5a63f535eb",
+      "source_git_mode": "100755",
+      "bytes": 31877
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/attendance_report_record.py",
+      "sha256": "5e542d1115511c45b5b4cd8b7d7f5cd7c10a6087201684aec932d25ae349c202",
+      "source_git_blob_sha": "84c576472605b70c2f0f72b69014f44604fbf4e1",
+      "source_git_mode": "100755",
+      "bytes": 37983
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/attendance_schedule_export.py",
+      "sha256": "011b25e1de31de5200256b932d87974c20bfb892883472f037d9ad16a10eb68b",
+      "source_git_blob_sha": "db2cac0214bd0450ad0144e6c4810017fe11573b",
+      "source_git_mode": "100755",
+      "bytes": 13209
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/attendance_schedule_import.py",
+      "sha256": "49f839880a49fbd8d1b4b21921088c40bc3f6e2b2980df1302d9077eb75aa9d3",
+      "source_git_blob_sha": "2ca4532263b8ea2eac69cfd72ecaa8f18b752a79",
+      "source_git_mode": "100755",
+      "bytes": 20511
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/attendance_team_shift.py",
+      "sha256": "23309b6d0e69216cde257fa86eb456e39a7f461f94da880c43901e6d4418fa32",
+      "source_git_blob_sha": "bf91ad3de61ed931f74b7534f86c9989b1754c8e",
+      "source_git_mode": "100755",
+      "bytes": 2507
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/attendance_vacation_balance.py",
+      "sha256": "3453e1b2a56a60fdecd0011134f3bf3331fe095e524e22f380de94f686e43081",
+      "source_git_blob_sha": "dcb1f1c0919a5839437616066a791a6d51545355",
+      "source_git_mode": "100755",
+      "bytes": 22725
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/finance_daily_cashflow.py",
+      "sha256": "bf4dc292c1ab3ed33f5c589bcca40a85084e9f4c37f4360de42b0f27d7d6140b",
+      "source_git_blob_sha": "1628982bc6dbf0d0af674ce98e422fb7adaa0849",
+      "source_git_mode": "100755",
+      "bytes": 1773
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/finance_expense_flow.py",
+      "sha256": "fdef9d02af5fe8b2282e606a432b19ac566c40f66053e6d58622fcca5197aa38",
+      "source_git_blob_sha": "eff505f3757fa86076537ab3ace7bb07cde9d984",
+      "source_git_mode": "100755",
+      "bytes": 4256
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/oa_batch_approve.py",
+      "sha256": "f973eed1027645eab9607479951dbdf788f4e65f6e5bd2a0608e4119e2e95e1c",
+      "source_git_blob_sha": "88b5eef7e22bc0367310bffcbffd876e89a459fd",
+      "source_git_mode": "100755",
+      "bytes": 5165
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/oa_pending_review.py",
+      "sha256": "7dd05bf80505e3a93c0ccb113f8453ef8e60b72345d2166dd8c2546778d4cbde",
+      "source_git_blob_sha": "440f83c88c436bf641682e51fb6909d7b54f6fcf",
+      "source_git_mode": "100755",
+      "bytes": 3919
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/report_received_today.py",
+      "sha256": "b1cfaa4fa480e01066c3551a841dbf55a2976cfaeae3e30e7aa1cb5f6d4ffd70",
+      "source_git_blob_sha": "ead48492285e7f062643998867140b471e9ee7f2",
+      "source_git_mode": "100755",
+      "bytes": 11301
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_custom_page_update.py",
+      "sha256": "125ef6949aca5e60c6affac79c858915397037ccd4f07be1766da7ab6c2ea672",
+      "source_git_blob_sha": "1113a0805126806928536a300a4c987fbf51fcc6",
+      "source_git_mode": "100755",
+      "bytes": 17284
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_form_builder.py",
+      "sha256": "2ed4fcecbf8160ade6e34cdf5826c543ee4df99c17d4777bb645ec993f8319e4",
+      "source_git_blob_sha": "4641f5990ba3421bcf74ec4aca7ce811e5aa060f",
+      "source_git_mode": "100755",
+      "bytes": 20451
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_form_fields.py",
+      "sha256": "c65c3785bc0d89a4b50916d28922b3ea1996b3aa866434cd9b2311903087c921",
+      "source_git_blob_sha": "bffa306357902b5f4ac100a0e3c53983cb11969f",
+      "source_git_mode": "100755",
+      "bytes": 9874
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_form_inspector.py",
+      "sha256": "a90c9bbc2cbda1b41aa2467c81d108c2a432ece84a2cde0e70ddb35d2576b04a",
+      "source_git_blob_sha": "4ab65be4f28719d2439cde216d3a2e4e4a8907f2",
+      "source_git_mode": "100755",
+      "bytes": 10830
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_form_update.py",
+      "sha256": "b4c75f05fcd2f5e5b9de201e65f2e5f0c1ce175a2e0712689c9f801686c74cf6",
+      "source_git_blob_sha": "879c0ce8abac82dd91641648b8f5839d9b23a84f",
+      "source_git_mode": "100755",
+      "bytes": 8196
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_jsx_pipeline.py",
+      "sha256": "cba0f269ae24462fc2dcebfc19d79bf66af3fe761aed752c3ea58708bc901c61",
+      "source_git_blob_sha": "da620a8da6b32106b4690857eca334f0970ec186",
+      "source_git_mode": "100755",
+      "bytes": 62172
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_page_compiler.py",
+      "sha256": "6793df2baa9fbfc920da68b907bda1546acfd645ce08878ce1e0c50e3fa485b6",
+      "source_git_blob_sha": "e8698c4a618093500311165c30f8200b6f89a336",
+      "source_git_mode": "100755",
+      "bytes": 47638
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_page_generate.py",
+      "sha256": "6096f1f0f341ddbd12240a76c13bb60001dece54141ced71d41531ad51192866",
+      "source_git_blob_sha": "dd80335423a3e732219c7edaee3f7049e7b29992",
+      "source_git_mode": "100755",
+      "bytes": 19755
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_page_schema.py",
+      "sha256": "455966a6e8193372aeafbe5d83b204143d32f3802a230710598fef280201dcb3",
+      "source_git_blob_sha": "f5b0e144608dcf9b7c892d606635c1b4988812b2",
+      "source_git_mode": "100755",
+      "bytes": 20317
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_page_self_check.py",
+      "sha256": "9a1b077b1b00cee673ff2a348d426a372e3b500e239837ef56cffd61ec002de5",
+      "source_git_blob_sha": "30781cb5d02e50a9224600468fcc70fd25b6c445",
+      "source_git_mode": "100755",
+      "bytes": 15790
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_process_flow.py",
+      "sha256": "fd4e1057b0b4d251201a545d4d42aecb51a7f531495c1161769479e310858afb",
+      "source_git_blob_sha": "04f83ae2cac2441836a39a0d82affaddf171b7a5",
+      "source_git_mode": "100755",
+      "bytes": 60662
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_process_update.py",
+      "sha256": "774c2c7f0a46a1359db861a1a98746846e396eaa994c7a743bdea5bab8e4285a",
+      "source_git_blob_sha": "60f19f08b4a53556bd008d3d70898c4353ab58e4",
+      "source_git_mode": "100755",
+      "bytes": 21961
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_report_builder.py",
+      "sha256": "3f2803356a4a68137980583f50607e4957b477b98345e5025b1bd6d6a34bd773",
+      "source_git_blob_sha": "1c696da50c4d26967353b12b47ad68e3ffc92d27",
+      "source_git_mode": "100755",
+      "bytes": 17943
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_report_charts.py",
+      "sha256": "2f0e272f4c310593970e8eaf9420b6a352abbc13362238fdf21d42301ff87c17",
+      "source_git_blob_sha": "749ceecf6a11685ee54d4985e403cb4cfe0bde2b",
+      "source_git_mode": "100755",
+      "bytes": 54880
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_report_update.py",
+      "sha256": "45d8f940cf46fbdbae0cd53a7ba982ec236d850c7f39ce782a76e91e16c60c09",
+      "source_git_blob_sha": "8065e76ac30c9f79f4c4d8602dfa87013943efcc",
+      "source_git_mode": "100755",
+      "bytes": 9788
+    },
+    {
+      "source_path": "qwenwork/archive/deleted/2026-09-13-180003/skills/dws/multi/dingtalk-misc/scripts/yida_schema_common.py",
+      "sha256": "ff0bb7286831ede63904053a6b25d5da5061654476093c36915b4ccbe737baf9",
+      "source_git_blob_sha": "3be35eae571f79ff2a4d7a20a59d464db20e7355",
+      "source_git_mode": "100755",
+      "bytes": 11296
+    }
+  ]
+}

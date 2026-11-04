@@ -1,0 +1,119 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/discord-project-manager/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/discord-project-manager/SKILL.md",
+  "source_path": "data/discord-project-manager/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:04:25.131119+00:00",
+  "source_git_blob_sha": "dc10f2fa662f60d1e4bf8edfb0b4989a25ab6d7b",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "discord-project-manager",
+  "description": "Discord project collaboration infrastructure for OpenClaw agents. Manage Forum Channels, threads, participant permissions, and mention mode. Supports 3-tier architecture (Forum Channel → Thread → Default Channel) for multi-agent project coordination.",
+  "sha256": "c91ce5561f77555437e4657859407e3d8159a256e2efbf08ec55d9ef6045ca70",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/discord-project-manager/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/discord-project-manager/lib/__init__.py",
+      "sha256": "a71247faf7bdbc945f0ac51484931c3ba3e2bdca7f52d3b8322dfb668d089c89",
+      "source_git_blob_sha": "f41ed32bea374060c08cccf11efecf913cee8b70",
+      "source_git_mode": "100755",
+      "bytes": 462
+    },
+    {
+      "source_path": "data/discord-project-manager/lib/config.py",
+      "sha256": "36ccc6db03b2d5cde7215e96d5302a6118112e02d791d40d2cd1f4a3a5f7ecb9",
+      "source_git_blob_sha": "8f1c55c4eb02d0d838b871cfcaeea897aa937700",
+      "source_git_mode": "100755",
+      "bytes": 11998
+    },
+    {
+      "source_path": "data/discord-project-manager/lib/discord_api.py",
+      "sha256": "e6825efe04049c6e57baa943dba49cf432a43c565a127dab78f0fdf14f148083",
+      "source_git_blob_sha": "be91f2ad593c88c5afe4c2531b5cabe23711e117",
+      "source_git_mode": "100755",
+      "bytes": 7175
+    },
+    {
+      "source_path": "data/discord-project-manager/lib/forum.py",
+      "sha256": "49284078a0443132bb8cb43053e3b6f417871f91eafde19fef2bf40a04e4cb2e",
+      "source_git_blob_sha": "4e4348adbdbc09890f5e7db55db631a964c60277",
+      "source_git_mode": "100755",
+      "bytes": 10540
+    },
+    {
+      "source_path": "data/discord-project-manager/lib/permissions.py",
+      "sha256": "43ac4178e7a1f54e98e4297e5fe1944595296ecd54b422f4f0f34c226cefabfb",
+      "source_git_blob_sha": "dc87b04840fb350f553cc8e9a3875355f2368b5e",
+      "source_git_mode": "100755",
+      "bytes": 18595
+    },
+    {
+      "source_path": "data/discord-project-manager/lib/projects.py",
+      "sha256": "99970916f7669ba15c434640a49fdb65e20b72c231c499542441614bf82acf8a",
+      "source_git_blob_sha": "af93d4dd4e4ae0c8b7e6c699cae91b919c5d6aee",
+      "source_git_mode": "100755",
+      "bytes": 4075
+    },
+    {
+      "source_path": "data/discord-project-manager/lib/registry.py",
+      "sha256": "515a8ceb275dabe49cddf93b04769df4ccca2c5745d657b9281acd615c441791",
+      "source_git_blob_sha": "67a79b848f3b0f212a78870435a988c6fcd34a49",
+      "source_git_mode": "100755",
+      "bytes": 9779
+    },
+    {
+      "source_path": "data/discord-project-manager/lib/skill_config.py",
+      "sha256": "31bcd38a3740d02ac949dd5b7eacf6d15a07b8bdccb18640e0ebd17c11820592",
+      "source_git_blob_sha": "a69057c47c0dc62380eb8aea94d9bf0a0000f21d",
+      "source_git_mode": "100755",
+      "bytes": 5593
+    },
+    {
+      "source_path": "data/discord-project-manager/lib/thread.py",
+      "sha256": "ac8a74751c613b925d75ddcbd900604b54a43ce9bfcd8d41810101a282f8e4d3",
+      "source_git_blob_sha": "fa430e1497c836d95db53a243dce0be52b1578ff",
+      "source_git_mode": "100755",
+      "bytes": 11920
+    },
+    {
+      "source_path": "data/discord-project-manager/lib/validators.py",
+      "sha256": "bd7d687de1e3ae94d6cf067f49439dc8f3001ae48cf8bbc46fdcaaf5ec3d3172",
+      "source_git_blob_sha": "a10112ebd6b118f5cd293b22b13d2762ad69764e",
+      "source_git_mode": "100755",
+      "bytes": 1199
+    },
+    {
+      "source_path": "data/discord-project-manager/scripts/cli.sh",
+      "sha256": "9c5c24f45ab8e10ceef8a3a0bcea7a8494c381558f472fcdb4f2d61362d35813",
+      "source_git_blob_sha": "8d6e949e25963e47ec6c20f2342cd66c2a804330",
+      "source_git_mode": "100755",
+      "bytes": 428
+    },
+    {
+      "source_path": "data/discord-project-manager/scripts/discord-pm.py",
+      "sha256": "c9fcf73eb556b9ea6d2ced055822a4be0b849e71d3200c9d4492713129e1d0ef",
+      "source_git_blob_sha": "3e8ac346386524d91868eae5902a1cf9f1276d7d",
+      "source_git_mode": "100755",
+      "bytes": 9537
+    }
+  ]
+}

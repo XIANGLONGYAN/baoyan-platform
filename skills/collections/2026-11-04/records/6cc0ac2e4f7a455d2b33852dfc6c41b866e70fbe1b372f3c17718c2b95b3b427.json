@@ -1,0 +1,51 @@
+{
+  "id": "eightmm/codex-science@79a408e0987dbad2e54e14469b74a84c95a42fa8:catalog/codex-skills/kdense-research-lookup/SKILL.md",
+  "repository": "eightmm/codex-science",
+  "source_url": "https://github.com/eightmm/codex-science/blob/79a408e0987dbad2e54e14469b74a84c95a42fa8/catalog/codex-skills/kdense-research-lookup/SKILL.md",
+  "source_path": "catalog/codex-skills/kdense-research-lookup/SKILL.md",
+  "source_commit": "79a408e0987dbad2e54e14469b74a84c95a42fa8",
+  "retrieved_at": "2026-11-04T20:25:04.038266+00:00",
+  "source_git_blob_sha": "9c09772864a5f183691384915e20286606aa15ee",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "kdense-research-lookup",
+  "description": "Look up current research and scientific information across three backends: fast web search via parallel-cli (default), the Parallel Chat API for deep multi-source synthesis, and Perplexity sonar-pro-search for scholarly paper searches. Automatically routes each query to the best backend and saves every result to sources/ for reproducible citation. Use this whenever you need to find papers, gather statistics or market data, verify a scientific claim, collect citations, or research any topic for scientific/technical writing — even if the user does not say \\\"research\\\" explicitly. Note: query text is sent to api.parallel.ai (PARALLEL_API_KEY) and, for academic searches, to openrouter.ai (OPENROUTER_API_KEY).",
+  "sha256": "bc5bd5c3b6e609a66f86d50e3a699cb3c1d0d41b45442840469101dba7a47e2d",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/eightmm/codex-science/79a408e0987d/catalog/codex-skills/kdense-research-lookup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "catalog/codex-skills/kdense-research-lookup/agents/openai.yaml",
+      "sha256": "7e87d9161dee6d0ef62c3b56e1524b3200690017a1a07bc63e26443267105e82",
+      "source_git_blob_sha": "101e17ca7374d430258961aade3588edd7bbee57",
+      "source_git_mode": "100644",
+      "bytes": 275
+    },
+    {
+      "source_path": "catalog/inventory.json",
+      "sha256": "b062cd2da862deba8f51d125c6f47c629b17e1a7db7cf157a70d71dce368db03",
+      "source_git_blob_sha": "a534ab2ed4b67748ada320c231addff9e804ec73",
+      "source_git_mode": "100644",
+      "bytes": 227782
+    }
+  ]
+}

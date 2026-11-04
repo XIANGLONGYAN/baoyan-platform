@@ -1,0 +1,172 @@
+{
+  "id": "synthetic-sciences/openscience@a08e0ad0ad3d6448123039ee4659163eb2e35d99:backend/cli/skills/biology/clinical-decision-support/SKILL.md",
+  "repository": "synthetic-sciences/openscience",
+  "source_url": "https://github.com/synthetic-sciences/openscience/blob/a08e0ad0ad3d6448123039ee4659163eb2e35d99/backend/cli/skills/biology/clinical-decision-support/SKILL.md",
+  "source_path": "backend/cli/skills/biology/clinical-decision-support/SKILL.md",
+  "source_commit": "a08e0ad0ad3d6448123039ee4659163eb2e35d99",
+  "retrieved_at": "2026-11-04T20:31:15.299293+00:00",
+  "source_git_blob_sha": "9dc25ee4e026eaeb5a71b8a76c6f16f912f1c9ab",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4336,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "clinical-decision-support",
+  "description": "Generate professional clinical decision support (CDS) documents for pharmaceutical and clinical research settings, including patient cohort analyses (biomarker-stratified with outcomes) and treatment recommendation reports (evidence-based guidelines with decision algorithms). Supports GRADE evidence grading, statistical analysis (hazard ratios, survival curves, waterfall plots), biomarker integration, and regulatory compliance. Outputs publication-ready LaTeX/PDF format optimized for drug development, clinical research, and evidence synthesis.",
+  "sha256": "f658ed3146c814aa7b2ad6e3c71900a3301dc2a2e8d435ff03cbc7c73e1939c5",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/synthetic-sciences/openscience/a08e0ad0ad3d/backend/cli/skills/biology/clinical-decision-support/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/README.md",
+      "sha256": "217ce0755db19a6a3cca9571ec17e0ef6aeb759dc1010a0377b7495efd501a83",
+      "source_git_blob_sha": "c96faf77f96d6cf75388f1d981a5a1c1665c1641",
+      "source_git_mode": "100644",
+      "bytes": 5021
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/assets/biomarker_report_template.tex",
+      "sha256": "e242af744490d21788e4a54a0e9949a0984f4aeeeee30d262bbb1662ed87e529",
+      "source_git_blob_sha": "f66b492245ab03287dd408886e40ea897ece9694",
+      "source_git_mode": "100644",
+      "bytes": 13326
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/assets/clinical_pathway_template.tex",
+      "sha256": "1f63cd5c7d46270a51663e2f83092874ae854dbbab29c86948b033989508f05b",
+      "source_git_blob_sha": "2726a63cb07341f1054553d545f17158d44c4728",
+      "source_git_mode": "100644",
+      "bytes": 8325
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/assets/cohort_analysis_template.tex",
+      "sha256": "cbaf9ac874e5539b0f3014813ef8bd6e20f60e2004d5c57f1794a66016fea553",
+      "source_git_blob_sha": "1dc98104d5c823f6d3978f4a817fef38df5c3391",
+      "source_git_mode": "100644",
+      "bytes": 12601
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/assets/color_schemes.tex",
+      "sha256": "093cc07409904e7b53140e6ac63342c7650b392debc28d97e944f4a3fa816265",
+      "source_git_blob_sha": "6da4611b8f56b3fa45cca436ef682d4d583b2a9e",
+      "source_git_mode": "100644",
+      "bytes": 7029
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/assets/example_gbm_cohort.md",
+      "sha256": "55c16db7f75aa557c48f861800558914de4c8abdd39bcc439ddc6c6063e52b93",
+      "source_git_blob_sha": "aeec9957cc545fb5318c456c8d5df1b2a30b57b7",
+      "source_git_mode": "100644",
+      "bytes": 9316
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/assets/recommendation_strength_guide.md",
+      "sha256": "dbf49e98ffbaf6c6a24485df97922fbab9873983f495ea7a5302cf69aa4f38e1",
+      "source_git_blob_sha": "8f0637fab88381cd9e1e7e55d71c198c8882ab5f",
+      "source_git_mode": "100644",
+      "bytes": 11322
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/assets/treatment_recommendation_template.tex",
+      "sha256": "cb96221c9988fcbef9457fa3e6a92ec6f1854cb438adbc047f914f3702a23c17",
+      "source_git_blob_sha": "bd8b71aa25acc868b84184e90f58a172a9060597",
+      "source_git_mode": "100644",
+      "bytes": 18843
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/references/biomarker_classification.md",
+      "sha256": "bfdebe2728eaec4f65975e3ed9a6ee029df7119d0db79f766631fd3b0b06dc25",
+      "source_git_blob_sha": "64ec0e6b801b63279bc389f2234dc5ea00f994e9",
+      "source_git_mode": "100644",
+      "bytes": 29270
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/references/clinical_decision_algorithms.md",
+      "sha256": "cba5880be41e4cf66a6ca470b976c47e4446986d7c35dc425bc97881adea8e07",
+      "source_git_blob_sha": "643b6a4069415688dddf8225fb22f38b33846b84",
+      "source_git_mode": "100644",
+      "bytes": 21393
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/references/evidence_synthesis.md",
+      "sha256": "55340bc51e39c0b2d20cfc5143cd1b9f91952b5c87650eeb213598ef5fe349d3",
+      "source_git_blob_sha": "6d42d0d8e82611e15f2b2a606c953a3afba5439b",
+      "source_git_mode": "100644",
+      "bytes": 33342
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/references/outcome_analysis.md",
+      "sha256": "d3d3f56cb598b549eac5f1a6825ba32344eaf7a0140740f45e6f05198a999738",
+      "source_git_blob_sha": "21a746b5ee8d834367819be2b7b89d73cc11037a",
+      "source_git_mode": "100644",
+      "bytes": 24628
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/references/patient_cohort_analysis.md",
+      "sha256": "989f15347a52d285d36196682bed037b54ea2a97fe314d5dbabad4e3e86909bb",
+      "source_git_blob_sha": "67ad89391f760b6f447bb9335b90cfe2df071a1a",
+      "source_git_mode": "100644",
+      "bytes": 16551
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/references/treatment_recommendations.md",
+      "sha256": "19c403ec66334818fa3f01dc1f515af9d905ad6c9e16661aafef5a1815713625",
+      "source_git_blob_sha": "7404cda317a77a3726ec7dbfd402de83c1e7e6b8",
+      "source_git_mode": "100644",
+      "bytes": 19647
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/scripts/biomarker_classifier.py",
+      "sha256": "47b96ff59a4f60e9eff52c674f910c2eebbcb1e367440ee4f32f62a51dd202f4",
+      "source_git_blob_sha": "3248cae99bd8a8c4c013e7191dc18305e5cacef0",
+      "source_git_mode": "100755",
+      "bytes": 12810
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/scripts/build_decision_tree.py",
+      "sha256": "a8f8cd38c2e6fec105bbef0d3b008eb09b37afd930e3e3477f5709a29638f986",
+      "source_git_blob_sha": "21872f4511c2f39b0fe98d035e37da9386c34b34",
+      "source_git_mode": "100755",
+      "bytes": 14942
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/scripts/create_cohort_tables.py",
+      "sha256": "a6044e57107a00d7892793cb6bde8a2e3321a69236a6f882f6eaef952492e70e",
+      "source_git_blob_sha": "d536552a114d0a4bd11db4fe804af2121fb367ca",
+      "source_git_mode": "100755",
+      "bytes": 17402
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/scripts/generate_survival_analysis.py",
+      "sha256": "e7ecf6ecab90a025ff3c87570a1511081e43a1cd51dcfbdcc3d583e58c80c6a5",
+      "source_git_blob_sha": "2c22cb1494cf67db43f49c19c7330e671a8ad6b8",
+      "source_git_mode": "100755",
+      "bytes": 14915
+    },
+    {
+      "source_path": "backend/cli/skills/biology/clinical-decision-support/scripts/validate_cds_document.py",
+      "sha256": "5d539248b850ec8ce3c8d26b410fd009d5bccbdfc3c1f035e7a9ba687b838def",
+      "source_git_blob_sha": "1cf3faeb511916be148a59eb7ae8fc602ef52ee9",
+      "source_git_mode": "100755",
+      "bytes": 12139
+    }
+  ]
+}

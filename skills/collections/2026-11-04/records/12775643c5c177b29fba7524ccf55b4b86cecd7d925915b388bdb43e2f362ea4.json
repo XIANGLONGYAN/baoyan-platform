@@ -1,0 +1,120 @@
+{
+  "id": "aliyun/alibabacloud-aiops-skills@210bdcc0a0fcc6a6eebbdc18650798aeb4418edd:skills/analyticscomputing/odps/alibabacloud-odps-information-schema/SKILL.md",
+  "repository": "aliyun/alibabacloud-aiops-skills",
+  "source_url": "https://github.com/aliyun/alibabacloud-aiops-skills/blob/210bdcc0a0fcc6a6eebbdc18650798aeb4418edd/skills/analyticscomputing/odps/alibabacloud-odps-information-schema/SKILL.md",
+  "source_path": "skills/analyticscomputing/odps/alibabacloud-odps-information-schema/SKILL.md",
+  "source_commit": "210bdcc0a0fcc6a6eebbdc18650798aeb4418edd",
+  "retrieved_at": "2026-11-04T21:59:51.606083+00:00",
+  "source_git_blob_sha": "8e3c01f132563e155f3f358f33018cbc076076d1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 285,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alibabacloud-odps-information-schema",
+  "description": "Query MaxCompute (ODPS) Information Schema metadata views. Tenant-level (SYSTEM_CATALOG.INFORMATION_SCHEMA.*, recommended) or project-level (Information_Schema.*, deprecated). NL→SQL for IS views: tables, columns, partitions, tasks_history, tunnels_history, table_privileges, users, user_roles, quota_usage, etc. NOT for: DDL/DML, listing tables via MCP, running ad-hoc SQL, general MaxCompute questions.",
+  "sha256": "5f85d3578fdf20040edde3de64ce6b4cefae996ffaf915c31b34b8bbbdf2f554",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": null,
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/aliyun/alibabacloud-aiops-skills/210bdcc0a0fc/skills/analyticscomputing/odps/alibabacloud-odps-information-schema/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/analyticscomputing/odps/alibabacloud-odps-information-schema/references/TROUBLESHOOTING.md",
+      "sha256": "e9ac5913bf39bcccb0df65b4372c22be61cca6b4c8294f7461f1db9ccae6dd41",
+      "source_git_blob_sha": "48443f8a09cd0486b0095203dad1794c0d651956",
+      "source_git_mode": "100644",
+      "bytes": 5400
+    },
+    {
+      "source_path": "skills/analyticscomputing/odps/alibabacloud-odps-information-schema/references/causal-templates.md",
+      "sha256": "f27eb692f05ddf5779d49488acb7337213e2ee3af72c50f7dbe76309ee7edc3a",
+      "source_git_blob_sha": "c3bf4311c61dd6f7af7da697c4d54769e9bf7b04",
+      "source_git_mode": "100644",
+      "bytes": 7472
+    },
+    {
+      "source_path": "skills/analyticscomputing/odps/alibabacloud-odps-information-schema/references/entities.md",
+      "sha256": "aec0eedcffef907bffe8ff7f6bccca50841b6b898067cc157ef0444785df4f2b",
+      "source_git_blob_sha": "9b1db9c309241163125077f0a2456a8f8cfcf720",
+      "source_git_mode": "100644",
+      "bytes": 4209
+    },
+    {
+      "source_path": "skills/analyticscomputing/odps/alibabacloud-odps-information-schema/references/joins.md",
+      "sha256": "78a460ab836191744f357e28a965ee9933d5cacf7539f2b29e01ba0e4f23ad06",
+      "source_git_blob_sha": "8b626a495044ffd5523114d1cd3eab8432374189",
+      "source_git_mode": "100644",
+      "bytes": 6586
+    },
+    {
+      "source_path": "skills/analyticscomputing/odps/alibabacloud-odps-information-schema/references/mcp-tools-reference.md",
+      "sha256": "aa6a1446de54f63d39da0601d034703226f6cd30317a1152ba03476dd7574315",
+      "source_git_blob_sha": "0850dbdc17e8237afb68e357e272c500db5d6000",
+      "source_git_mode": "100644",
+      "bytes": 12896
+    },
+    {
+      "source_path": "skills/analyticscomputing/odps/alibabacloud-odps-information-schema/references/metrics.md",
+      "sha256": "5b64603d3e9d7abba5a19c70a4529e7c6c2c0ab39f79ba1629315f8d6620fa53",
+      "source_git_blob_sha": "46888a7b56e4a72281251b78573abd2be242f9cd",
+      "source_git_mode": "100644",
+      "bytes": 8024
+    },
+    {
+      "source_path": "skills/analyticscomputing/odps/alibabacloud-odps-information-schema/references/playbooks.md",
+      "sha256": "e8acb518eb0a84a8b996d8418adcafe4b72d35c1d3ccd736200a5222631f49cc",
+      "source_git_blob_sha": "28982522c5fe43d4e89f5b0098b3e96213623689",
+      "source_git_mode": "100644",
+      "bytes": 16736
+    },
+    {
+      "source_path": "skills/analyticscomputing/odps/alibabacloud-odps-information-schema/references/ram-policies.md",
+      "sha256": "fac580e56c14287441bc9337b13fde6724ad42a68dc688cf00e00c39c2cc232d",
+      "source_git_blob_sha": "6fb4a5252f3e563b7868728abd52b92d1885a78c",
+      "source_git_mode": "100644",
+      "bytes": 1732
+    },
+    {
+      "source_path": "skills/analyticscomputing/odps/alibabacloud-odps-information-schema/references/terminology.md",
+      "sha256": "5e222eb9af624f1350ce4684850dc4fa71637dff4e27b9273310be0004df217d",
+      "source_git_blob_sha": "60d3b549995b226f916c479366343427cfd3c380",
+      "source_git_mode": "100644",
+      "bytes": 8433
+    },
+    {
+      "source_path": "skills/analyticscomputing/odps/alibabacloud-odps-information-schema/references/verified-queries.md",
+      "sha256": "1016ab3ed4c5c3e46d839a198161be4bdd1f85bf092ca230009f44a38bab0bfe",
+      "source_git_blob_sha": "db1b5a35afd045a4276a78c29fd66967eec21395",
+      "source_git_mode": "100644",
+      "bytes": 21096
+    },
+    {
+      "source_path": "skills/analyticscomputing/odps/alibabacloud-odps-information-schema/references/views-reference.md",
+      "sha256": "ecaea5b1be0e06efedb8f56bf89c72fa0d357889731083e4bc64f22aeb1451a2",
+      "source_git_blob_sha": "4715db84da6c65ce7f721226ad7753d2dc7fbe2a",
+      "source_git_mode": "100644",
+      "bytes": 26015
+    },
+    {
+      "source_path": "skills/analyticscomputing/odps/alibabacloud-odps-information-schema/scripts/odps_is_query.sh",
+      "sha256": "8c1621b5452119eb43558d9c127f76d4b9a7f881fef386a8127179fc854b4cbf",
+      "source_git_blob_sha": "1e76d7a4a33aa499f5dcd14e7b54a5cf4033bd61",
+      "source_git_mode": "100644",
+      "bytes": 10234
+    }
+  ]
+}

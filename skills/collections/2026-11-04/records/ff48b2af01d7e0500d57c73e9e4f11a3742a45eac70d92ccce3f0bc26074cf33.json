@@ -1,0 +1,112 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/ghost-scan-code/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/ghost-scan-code/SKILL.md",
+  "source_path": "skills/ghost-scan-code/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T20:33:40.522418+00:00",
+  "source_git_blob_sha": "7558a501b3e42c13fd9e6b318e0b6c98344d5806",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ghost-scan-code",
+  "description": "Ghost Security - SAST code scanner. Finds security vulnerabilities in source code by planning and executing targeted scans for issues like SQL injection, XSS, BOLA, BFLA, SSRF, and other OWASP categories. Supports applications (backend, frontend, mobile) and libraries (prototype pollution, unsafe deserialization, ReDoS, path traversal, zip slip). Use when the user asks for a code security audit, SAST scan, vulnerability scan of source code, or wants to find security flaws in a codebase or library.",
+  "sha256": "8f6f2212ff4e60d20a04824eb3c40da4c2e8b18c34664848fec9d2521ba1b2b6",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/ghost-scan-code/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ghost-scan-code/criteria/backend.yaml",
+      "sha256": "67fce8209ea2b343123e180894d6140c371da2399a5708c260c0dca0395864b6",
+      "source_git_blob_sha": "dddd95b2c8fd2e0172d7e5e73a55506afb66262a",
+      "source_git_mode": "100644",
+      "bytes": 41982
+    },
+    {
+      "source_path": "skills/ghost-scan-code/criteria/frontend.yaml",
+      "sha256": "77aba49eccf04840d457c35384b037393c6fdaece72a90da01fbbc51a12f0140",
+      "source_git_blob_sha": "d24e936f389f609ab49d598f601119cffbf0166e",
+      "source_git_mode": "100644",
+      "bytes": 15614
+    },
+    {
+      "source_path": "skills/ghost-scan-code/criteria/index.yaml",
+      "sha256": "6cf26984c018c2d67cf2a78bd1f8a2a943d285cbcc8318bd80cafbe6b1da5852",
+      "source_git_blob_sha": "313ead3cde3800732ccc4f421fb3e143cea0e297",
+      "source_git_mode": "100644",
+      "bytes": 3029
+    },
+    {
+      "source_path": "skills/ghost-scan-code/criteria/library.yaml",
+      "sha256": "053408c8187d8bd78b1b35b81e91864e848b000cadadce726c654b85e45abc1f",
+      "source_git_blob_sha": "b6b7bc66c2559d3dcc6cf205d73cfd01bfeea70a",
+      "source_git_mode": "100644",
+      "bytes": 14894
+    },
+    {
+      "source_path": "skills/ghost-scan-code/criteria/mobile.yaml",
+      "sha256": "4c0f76edc9e5aafd6b13ad29cdb3725122a5ea7dc6d2f215c3dc66313df62496",
+      "source_git_blob_sha": "da349583676073c824d07fb315c6085c9e39faf4",
+      "source_git_mode": "100644",
+      "bytes": 27798
+    },
+    {
+      "source_path": "skills/ghost-scan-code/prompts/analyzer.md",
+      "sha256": "9048ab484355a41920c626e5f80d69b69fa1c95808ce2bb933648b4501128f30",
+      "source_git_blob_sha": "27cc80877e8df78d87e9c0b1f901c3b7d9925b1e",
+      "source_git_mode": "100644",
+      "bytes": 6983
+    },
+    {
+      "source_path": "skills/ghost-scan-code/prompts/nominator.md",
+      "sha256": "0d8c589efa30dd744585e19daeb4cb991bad08673c3ef46d6b7dc6a2a4278d39",
+      "source_git_blob_sha": "f76f3f7bf569f002298f75b9e2dfabc7c4e478f0",
+      "source_git_mode": "100644",
+      "bytes": 4814
+    },
+    {
+      "source_path": "skills/ghost-scan-code/prompts/planner.md",
+      "sha256": "95d0103211e2a2ad6d668adcefc470a584cb0ab330dab000ddd39cb46d289e2c",
+      "source_git_blob_sha": "21ddc479703b539ce7a27954df689fe49ff1262d",
+      "source_git_mode": "100644",
+      "bytes": 5222
+    },
+    {
+      "source_path": "skills/ghost-scan-code/prompts/template-finding.md",
+      "sha256": "ddebe478e50b6fba42ffe10d3a57a868fbf72495c8f1a6d18ac2e4d3a10dfd5a",
+      "source_git_blob_sha": "18b8b3d72c4b2e5b9541242e5f77fea0e9a0ccbc",
+      "source_git_mode": "100644",
+      "bytes": 1003
+    },
+    {
+      "source_path": "skills/ghost-scan-code/prompts/verifier.md",
+      "sha256": "075f9b3f02df8a9d07bff523f1b6f27af837a949f74d3fe77ad09cb6d49a6cfb",
+      "source_git_blob_sha": "f35def7fa0f5407ceae102402e3d1433654ac80a",
+      "source_git_mode": "100644",
+      "bytes": 4581
+    },
+    {
+      "source_path": "skills/ghost-scan-code/scripts/loop.sh",
+      "sha256": "f29627335266cc061922caf34147cda2fcce970d1c50641ea6890c2714750ad6",
+      "source_git_blob_sha": "667fdd2a2f68636c34a1c5c4da1de90a94c4065d",
+      "source_git_mode": "100755",
+      "bytes": 2012
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "qshanx/docs-governance@985068da551bec8b3f776f30376dbbc0e242fe96:skills/engineering/contract-first/SKILL.md",
+  "repository": "qshanx/docs-governance",
+  "source_url": "https://github.com/qshanx/docs-governance/blob/985068da551bec8b3f776f30376dbbc0e242fe96/skills/engineering/contract-first/SKILL.md",
+  "source_path": "skills/engineering/contract-first/SKILL.md",
+  "source_commit": "985068da551bec8b3f776f30376dbbc0e242fe96",
+  "retrieved_at": "2026-11-04T22:00:19.548574+00:00",
+  "source_git_blob_sha": "de51b4a00ad21145bce4e40a6e2cace445f1f4ce",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 325,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "contract-first",
+  "description": "也适用于同一进程内存在明确消费者、提供者和公共接口且有漂移风险的业务模块；按实际边界验证公开签名与行为，无网络边界时不要求序列化证据。 分前端/后端（或多个服务）多端开发的项目，用 CONTRACT.md 指向的唯一机器契约，各端只照它各做各的，防止字段漂移导致集成时白屏。支持单会话多 agent 和多终端各自跑两种模式。只要项目有前后端/多服务、接口字段老对不上、各端联调卡住、某端改了字段忘了通知别人、或前端为渲染一个页面要调一堆接口拼数据，就用这个 skill，哪怕用户没明说\"契约\"。这套方法论的学名是消费者驱动契约（Consumer-Driven Contracts, CDC）/ 契约测试。中文触发：契约式开发、接口契约、前后端协作、多终端协作、防字段漂移、接口对不上、联调、API 契约、字段命名不一致、集成白屏、唯一真相源、契约测试、CDC。English triggers: contract-first development, consumer-driven contracts, contract testing, API contract, frontend backend collaboration, multi-terminal, prevent field drift, provider verification.",
+  "sha256": "67d74b6b5766f3890f433923873d21298fa8216d6e0b3397e7089742bbc9e329",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/qshanx/docs-governance/985068da551b/skills/engineering/contract-first/SKILL.md",
+  "resource_files": []
+}

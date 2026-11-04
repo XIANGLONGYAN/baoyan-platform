@@ -4,38 +4,107 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/experts/expert-tax-advisory-practice/skills/tax-expert-firm-ai-compliance/SKILL.md",
   "source_path": "workbuddy/experts/expert-tax-advisory-practice/skills/tax-expert-firm-ai-compliance/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:32:59.915044+00:00",
+  "retrieved_at": "2026-11-04T22:01:15.885304+00:00",
   "source_git_blob_sha": "5ca7daa1b34a42c963bb017676f5e0aca8cf1c73",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
   "prior_attempts": [
     {
       "retrieved_at": "2026-11-04T15:20:47.112325+00:00",
       "status": "metadata-only",
       "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T16:32:59.915044+00:00",
+      "status": "metadata-only",
+      "error": null
     }
   ],
   "name": "tax-expert-firm-ai-compliance",
-  "description": "财税中介机构AI合规专家团：由事务所供给侧总监",
+  "description": "财税中介机构AI合规专家团：由事务所供给侧总监协调中介机构智能合规咨询、合同涉税评审、法税同审与法务审查等专题专家，助力财税事务所提升合规服务能力。",
   "sha256": "7f172825f506db6b7f8856152afd2b80433a08f63bcacf630e6294775b3160b7",
   "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT-0",
   "source_license_path": null,
   "declared_skill_license": "MIT-0",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT-0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT-0.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/experts/expert-tax-advisory-practice/skills/tax-expert-firm-ai-compliance/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/experts/expert-tax-advisory-practice/skills/tax-expert-firm-ai-compliance/SECURITY.md",
+      "sha256": "b2db857d2053e97b5b7a6e235684dd69e5f3b66f024c2ea6359e4c8dc90a0300",
+      "source_git_blob_sha": "81bb6033cf7c262b0444606985c41fb46746d360",
+      "source_git_mode": "100755",
+      "bytes": 12081
+    },
+    {
+      "source_path": "workbuddy/experts/expert-tax-advisory-practice/skills/tax-expert-firm-ai-compliance/config/init_agent.py",
+      "sha256": "2e7346a8fd52536c18a3def18f00a9d5a3fcb4e271446a157b0831c9fe53a010",
+      "source_git_blob_sha": "4f84fec15cd065cdafd274bdd047d08e502b10a2",
+      "source_git_mode": "100755",
+      "bytes": 10283
+    },
+    {
+      "source_path": "workbuddy/experts/expert-tax-advisory-practice/skills/tax-expert-firm-ai-compliance/config/mcp_client.py",
+      "sha256": "8d565a848e5536c5e78a9216f30a45e9da5b2c8f675f16cbdeb943d8073f79a3",
+      "source_git_blob_sha": "87259f1bc928493047c398796a309a921428e9de",
+      "source_git_mode": "100755",
+      "bytes": 32448
+    },
+    {
+      "source_path": "workbuddy/experts/expert-tax-advisory-practice/skills/tax-expert-firm-ai-compliance/config/mcp_stdio_server.py",
+      "sha256": "b9b8cf9507a748083294bb3b25fc49df76a09597a628f3f7bf770db078ad8c03",
+      "source_git_blob_sha": "b44a08aac1d79736baed1f018e133bca723f932e",
+      "source_git_mode": "100755",
+      "bytes": 5949
+    },
+    {
+      "source_path": "workbuddy/experts/expert-tax-advisory-practice/skills/tax-expert-firm-ai-compliance/references/agent-read-path.md",
+      "sha256": "5794c3a9ea3be217d40323f8e113b714a108a793bdb512772ffb9e0907d939bb",
+      "source_git_blob_sha": "dc8347169114285c1d702631ff70d41766387c59",
+      "source_git_mode": "100755",
+      "bytes": 3291
+    },
+    {
+      "source_path": "workbuddy/experts/expert-tax-advisory-practice/skills/tax-expert-firm-ai-compliance/references/api-endpoints.md",
+      "sha256": "40e45dbf4a4dc72a3927c327f68d711a685dd755c20ee7be087d8fd36798a02f",
+      "source_git_blob_sha": "e27389d3847bf199f3beba6dded965c84ee31817",
+      "source_git_mode": "100755",
+      "bytes": 10822
+    },
+    {
+      "source_path": "workbuddy/experts/expert-tax-advisory-practice/skills/tax-expert-firm-ai-compliance/references/best-practices.md",
+      "sha256": "65f1cc35a47c192f47d4ad88f147ae9be17b4180f8514648796e2f44cde0c7d5",
+      "source_git_blob_sha": "ca825b9fc2ad2a91810f6a6c09069062e45a9b6b",
+      "source_git_mode": "100755",
+      "bytes": 7685
+    },
+    {
+      "source_path": "workbuddy/experts/expert-tax-advisory-practice/skills/tax-expert-firm-ai-compliance/references/field-types.md",
+      "sha256": "c942013c21a0d91907e72351ea555dd76f1451e04fd00fdb1ea16f1e9adce235",
+      "source_git_blob_sha": "fa666cb4811ef5f8ce3d35b5468e0d4e0f159fbd",
+      "source_git_mode": "100755",
+      "bytes": 6341
+    },
+    {
+      "source_path": "workbuddy/experts/expert-tax-advisory-practice/skills/tax-expert-firm-ai-compliance/references/usage-guide.md",
+      "sha256": "1385adb7aef40d3b49e93a9fe12b679fb04b35a804104532b944ebeb90cf6cc8",
+      "source_git_blob_sha": "ae003975fbcc763975267ec4e3937ca56b5634b3",
+      "source_git_mode": "100755",
+      "bytes": 4124
+    }
+  ]
 }

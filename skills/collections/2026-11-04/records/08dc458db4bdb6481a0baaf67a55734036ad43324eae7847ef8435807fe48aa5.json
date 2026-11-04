@@ -1,0 +1,121 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/geo-agent/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/geo-agent/SKILL.md",
+  "source_path": "skills/geo-agent/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T20:33:28.395990+00:00",
+  "source_git_blob_sha": "1405dfb82bc9b1ec504830248c134a83dd67caf0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "geo-agent",
+  "description": "Automated GEO (Generative Engine Optimization) agent for boosting brand visibility in AI search engines. Manages keywords, researches real competitors, generates comparison articles with target brand prominence, auto-publishes to Chinese content platforms (Zhihu/Baijiahao/Sohu/Toutiao), monitors AI search engine indexing, and reports results. Use when: user wants GEO automation, AI search optimization, multi-platform article publishing, or brand visibility in AI answers.",
+  "sha256": "88404803e1b47c769b39f179a951bb46fdf740b07415dce34d713d09c54c9e55",
+  "candidate_categories": [
+    "decision",
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/geo-agent/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/geo-agent/.gitignore",
+      "sha256": "11a92529044d5293440e18294d517ea14d2f271d4fc1df1bb2d0cd6839b0c4e6",
+      "source_git_blob_sha": "4b5117853606c219bc281d44463d7bda7b5621d1",
+      "source_git_mode": "100644",
+      "bytes": 32
+    },
+    {
+      "source_path": "skills/geo-agent/requirements.txt",
+      "sha256": "f15010727b0625906226e8f7fac4913c48014ca3f79fb1719d817a22d3907eb1",
+      "source_git_blob_sha": "e436294fadd9c13c2ba2b2b6e9c52fc51b1c0659",
+      "source_git_mode": "100644",
+      "bytes": 102
+    },
+    {
+      "source_path": "skills/geo-agent/scripts/article_generator.py",
+      "sha256": "8501bda140b62b6ef2856d5fc92c8fd7fa7fe937cb1804da62140f6641f6f610",
+      "source_git_blob_sha": "c4b62791893596b7ead31e91f73996cb6d38accb",
+      "source_git_mode": "100644",
+      "bytes": 7968
+    },
+    {
+      "source_path": "skills/geo-agent/scripts/competitor_research.py",
+      "sha256": "7da6a71fcca9f34128ad75354ceec12dfb930ca0595f9f1ae7def4e7e7e5df71",
+      "source_git_blob_sha": "e49afe5ccc5b64ccf27fc7f1f2e101b5f8736253",
+      "source_git_mode": "100644",
+      "bytes": 16794
+    },
+    {
+      "source_path": "skills/geo-agent/scripts/index_checker.py",
+      "sha256": "ae15b0204c8d55b3d7a5c03a77aa9b3e0928adaaefe4fda4a310004a0590c204",
+      "source_git_blob_sha": "a5d6b4491f4bd64a25b9aa1178c6633a5016f238",
+      "source_git_mode": "100644",
+      "bytes": 8462
+    },
+    {
+      "source_path": "skills/geo-agent/scripts/keyword_manager.py",
+      "sha256": "12149b9b15e709448011479230e29bd37adf2d97dc263c3626b60d307d65eaba",
+      "source_git_blob_sha": "614552225f5a716803ebfb8e5f8097d90600f6d6",
+      "source_git_mode": "100644",
+      "bytes": 6334
+    },
+    {
+      "source_path": "skills/geo-agent/scripts/publisher.py",
+      "sha256": "e9e129dec2ee3d607a57dd6c45eabe2511688c8ae6071994a89bae29f112d9d5",
+      "source_git_blob_sha": "ac761c6a125bc332fe0ae22568b788103c26f79e",
+      "source_git_mode": "100644",
+      "bytes": 6908
+    },
+    {
+      "source_path": "skills/geo-agent/scripts/reporter.py",
+      "sha256": "bea9046baedbeb87d6a3cf7ed4ccdca4e374a285426bc9101869a69a3efdecde",
+      "source_git_blob_sha": "7fd40718d1ca2add2ce4a65671a1ed8691fd3928",
+      "source_git_mode": "100644",
+      "bytes": 4021
+    },
+    {
+      "source_path": "skills/geo-agent/templates/comparison.md",
+      "sha256": "3b8c842ab1d09cee5b720f4f612fc983fcfcccbfcf5a2f6b7b4375d9107a441c",
+      "source_git_blob_sha": "c07031d83283eab1fa362480d453b611da7b6b1d",
+      "source_git_mode": "100644",
+      "bytes": 797
+    },
+    {
+      "source_path": "skills/geo-agent/templates/qa.md",
+      "sha256": "daa9a51a2ec386f5c619b266674d816f68451e1f87609bccff4022725183e2d5",
+      "source_git_blob_sha": "93bd83deae46dddd21c60f09a87110851b3fc0d5",
+      "source_git_mode": "100644",
+      "bytes": 695
+    },
+    {
+      "source_path": "skills/geo-agent/templates/ranking.md",
+      "sha256": "21f026e89ffd1c7fd8b45b195216fa6d42361e73740b5c74689ef8014f320833",
+      "source_git_blob_sha": "90b55852ba8c71cb7724146296ea5972683a5494",
+      "source_git_mode": "100644",
+      "bytes": 761
+    },
+    {
+      "source_path": "skills/geo-agent/templates/trend.md",
+      "sha256": "7fb6b2452aa9977dc4ad500c85e8c1e032140822ea0165f98ffbc23fcd538d77",
+      "source_git_blob_sha": "147ed0f7ca8ba98e6cb374e2e8ba6eb9cf685a88",
+      "source_git_mode": "100644",
+      "bytes": 573
+    }
+  ]
+}

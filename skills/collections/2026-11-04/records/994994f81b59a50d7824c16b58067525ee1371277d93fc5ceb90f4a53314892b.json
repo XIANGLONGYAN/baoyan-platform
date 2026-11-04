@@ -4,20 +4,27 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/transformers/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/transformers/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:39:21.897991+00:00",
+  "retrieved_at": "2026-11-04T21:39:40.718855+00:00",
   "source_git_blob_sha": "22ac7b4ec94daa986c8224b06049b13c37dac77c",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:39:21.897991+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "transformers",
-  "description": "This skill should be used when working with pre-trained transformer models for natural language processing, computer",
+  "description": "This skill should be used when working with pre-trained transformer models for natural language processing, computer vision, audio, or multimodal tasks. Use for text generation, classification, question answering, translation, summarization, image classification, object detection, speech recognition, and fine-tuning models on custom datasets.",
   "sha256": "4a69b27ff2c125982c0334e74d93db755fdbabfa024759a9f7febe4daf20e552",
   "candidate_categories": [
     "language"
@@ -25,13 +32,48 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/transformers/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/transformers/references/generation.md",
+      "sha256": "b7a47679366c07d0dac25f2624e60de9f5a6ce2439e030c3d58f4df761f0ec3e",
+      "source_git_blob_sha": "fb718d19749f87913b2bda4937df7f2d34e64080",
+      "source_git_mode": "100755",
+      "bytes": 9340
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/transformers/references/models.md",
+      "sha256": "5ef9e576c2f02bec181a26a644510b7793bed71316047fe053ae459b987f8b1e",
+      "source_git_blob_sha": "5598a3eeac77a1a9575ee00544aa81f7d165b614",
+      "source_git_mode": "100755",
+      "bytes": 8648
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/transformers/references/pipelines.md",
+      "sha256": "a59bbc4b4a58b1e94dbcaa162a4141ab4187a70bb0c74f5d3fbedd7389c5fad6",
+      "source_git_blob_sha": "7134642edb221c254a8d5a649553a397a639a6bd",
+      "source_git_mode": "100755",
+      "bytes": 8940
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/transformers/references/tokenizers.md",
+      "sha256": "cb33dfe12db114afaa0cb2cf66e7621bf3521fc4a01da945d825e70aee42ac1c",
+      "source_git_blob_sha": "7585f22d93f6ec863f16fb3e7355b4b882008c5c",
+      "source_git_mode": "100755",
+      "bytes": 9904
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/transformers/references/training.md",
+      "sha256": "1c83cd69221275f648dfdb376aad6ad294145b2d6d33154d65d52ac04135c5bc",
+      "source_git_blob_sha": "5fd2433eed8a59abe691ee2570a256bc4e57075c",
+      "source_git_mode": "100755",
+      "bytes": 10365
+    }
+  ]
 }

@@ -4,20 +4,27 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/denario/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/denario/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:32:30.246258+00:00",
+  "retrieved_at": "2026-11-04T22:01:46.939943+00:00",
   "source_git_blob_sha": "3005cd32cd06e93748470cd8d68ade103662c748",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:30.246258+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "denario",
-  "description": "Multiagent AI system for scientific research assistance that automates research workflows from data analysis to publication",
+  "description": "Multiagent AI system for scientific research assistance that automates research workflows from data analysis to publication. This skill should be used when generating research ideas from datasets, developing research methodologies, executing computational experiments, performing literature searches, or generating publication-ready papers in LaTeX format. Supports end-to-end research pipelines with customizable agent orchestration.",
   "sha256": "91124468b207f1ed14e3a943c4f90652ed4bd044db47074cbf1251b5983f5a27",
   "candidate_categories": [
     "information",
@@ -27,13 +34,41 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "GPL-3.0",
   "source_license_path": null,
   "declared_skill_license": "GPL-3.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "GPL-3.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/GPL-3.0.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/denario/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/denario/references/examples.md",
+      "sha256": "92a6b755d725ec6ec4f1e68fed813c62a818b102074e1d6c9641879331c37359",
+      "source_git_blob_sha": "e990f469dd36f80f01846fa7e9248446aa6355db",
+      "source_git_mode": "100644",
+      "bytes": 12754
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/denario/references/installation.md",
+      "sha256": "3a41b0ddca95c1af55e6aed7303a95c48706a87042dc8e9d54bc4073be1d74d9",
+      "source_git_blob_sha": "a1be99a0f1f7620b179b85aa74b71dd0892c3533",
+      "source_git_mode": "100644",
+      "bytes": 3942
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/denario/references/llm_configuration.md",
+      "sha256": "90442291a3c5d48a1f0c4f0f4e2269cbc4f062dfffed6be26840cbd4e7562521",
+      "source_git_blob_sha": "a7159308b90d266e9accb98d29750ab52b27009e",
+      "source_git_mode": "100644",
+      "bytes": 6716
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/denario/references/research_pipeline.md",
+      "sha256": "5e0d02bebc5c4fb91c6df80d15a4bed3e62b8ef78afff08aec15a488e33eee10",
+      "source_git_blob_sha": "e68036e6994aba685f28d4eec76a97a76bf80230",
+      "source_git_mode": "100644",
+      "bytes": 11884
+    }
+  ]
 }

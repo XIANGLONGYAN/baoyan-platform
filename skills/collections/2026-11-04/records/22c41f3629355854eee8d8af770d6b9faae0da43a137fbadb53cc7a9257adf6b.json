@@ -1,0 +1,564 @@
+{
+  "id": "khoih-prog/skills@8ed31b437d83431543da83b5bb6643f31f347a55:skills/5rbdmak7f-alt/memory-guardian-agent/SKILL.md",
+  "repository": "khoih-prog/skills",
+  "source_url": "https://github.com/khoih-prog/skills/blob/8ed31b437d83431543da83b5bb6643f31f347a55/skills/5rbdmak7f-alt/memory-guardian-agent/SKILL.md",
+  "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/SKILL.md",
+  "source_commit": "8ed31b437d83431543da83b5bb6643f31f347a55",
+  "retrieved_at": "2026-11-04T20:27:00.792305+00:00",
+  "source_git_blob_sha": "12db78419873b55ae720f12c81a9611e1ca3cbcb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "memory-guardian",
+  "description": "Agent workspace memory lifecycle management via 10 MCP tools + batch maintenance. Manages MEMORY.md, memory/ directory, meta.json, quality gate, Bayesian decay, case lifecycle, and compaction. Use when: (1) Installing or configuring memory-guardian, (2) Running scheduled or on-demand memory maintenance, (3) Diagnosing memory bloat, quality anomalies, or case invalidation, (4) Writing, querying, or archiving memories, (5) Reviewing or retiring judgment cases, (6) Checking quality gate state or L3 confirmations. Triggers on: memory_status, memory_decay, memory_ingest, memory_compact, quality_check, case_query, case_review, run_batch, memory_sync, meta.json, MEMORY.md, memory-guardian.",
+  "sha256": "e936536a49660cd01c7a4d52a0e0e7d8ced71be85cf2f0f635a09340c20f676a",
+  "candidate_categories": [
+    "profile",
+    "application_writing",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/khoih-prog/skills/8ed31b437d83/skills/5rbdmak7f-alt/memory-guardian-agent/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/.gitignore",
+      "sha256": "2466998e154e8cb79bf4435d76e868e29a37243b3e23bb1a92236db32f2d42db",
+      "source_git_blob_sha": "051a0d8a5df478a35ea1fdf046fb586bec1ebc6f",
+      "source_git_mode": "100644",
+      "bytes": 530
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/CHANGELOG.md",
+      "sha256": "396d543b9d7607817dc71db20f3a782ea92ef916b4be3f5a9a5451d0bea69fd5",
+      "source_git_blob_sha": "3bb29ca5a048cd3de040c50a74e4b7f662225353",
+      "source_git_mode": "100644",
+      "bytes": 10935
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/README.md",
+      "sha256": "51d0cb81cb00d7485c57b31113a6c09df1e03b7c3c74bb3fb435425883e3aa71",
+      "source_git_blob_sha": "2f073f42f8de697d2782e3997e242bf7959d2a41",
+      "source_git_mode": "100644",
+      "bytes": 11604
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/_meta.json",
+      "sha256": "f2848526e6a988cbb274d71efb4523a9c51512f25dbdd1b4558b2152af11add4",
+      "source_git_blob_sha": "5f3c668145add6e88401ea9994da1d91c123dfc9",
+      "source_git_mode": "100644",
+      "bytes": 301
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/docs/design-proposal.md",
+      "sha256": "6aef77aa364e6be0df8b792aa699e3f7d255d7fa4f9e556e2e74dd5a9c2ec312",
+      "source_git_blob_sha": "60cb1ddc2c9e723fecc2722a200c7d38af9aa807",
+      "source_git_mode": "100644",
+      "bytes": 33971
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/mcp_server.py",
+      "sha256": "846ebf28a38bbe345d3d6b0088e9ec8aeb4bfb77b715eb8c64751138468239f1",
+      "source_git_blob_sha": "f0d4f260da786982e828a75723a0a9e3295b50e9",
+      "source_git_mode": "100644",
+      "bytes": 64347
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/references/advanced-tools.md",
+      "sha256": "bff3e1894dcaa081dee285d55ea8aa4e09f4bd6f45d2b362f3080ffb5fe7f04a",
+      "source_git_blob_sha": "d4bc21197812c46fa5e5c239f4057d0a116f5e68",
+      "source_git_mode": "100644",
+      "bytes": 5561
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/references/case-management.md",
+      "sha256": "844384ed39947d15d7d238a36b92268e9e22298b8e1372ec036cd02fcca720d6",
+      "source_git_blob_sha": "48f03f7542cc0b874cda677517199751c9d74f2c",
+      "source_git_mode": "100644",
+      "bytes": 5051
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/references/compaction.md",
+      "sha256": "134260b776da4df53b4b9ebb0ca3f830bdaf18fec4717299ba640af6c409677b",
+      "source_git_blob_sha": "0f87fb2c4eab670d5e7785dde24a7a724b75b787",
+      "source_git_mode": "100644",
+      "bytes": 3803
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/references/error_recovery.md",
+      "sha256": "d93de1d1913a8dfea7ddd3b829bad0b8512f53ab4ebb33d3d62f043cd769cb9a",
+      "source_git_blob_sha": "48fea58a75bc37caec8e9272926732c6d98f6cca",
+      "source_git_mode": "100644",
+      "bytes": 4773
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/references/parameters.md",
+      "sha256": "e6f755de688620963cbd472dd3ae2a2e3665af8cfcb40c9ae1494e1f802f9bc4",
+      "source_git_blob_sha": "e3751c38bafe3b6eff4f40d7e6a2c1d5f29a912c",
+      "source_git_mode": "100644",
+      "bytes": 4489
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/references/signal-loop.md",
+      "sha256": "46a3f5fd7d58efb7527669267588120b83688c9ae0b38d9f43e4b2be5e333c44",
+      "source_git_blob_sha": "74273f572483900afe90b5aab3a096719d5e8c1b",
+      "source_git_mode": "100644",
+      "bytes": 4253
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/references/triggers.md",
+      "sha256": "a664b4e1acb7897f5ab66c10fbbd748728f7d9def298550c0e3ea8036f5d3e6f",
+      "source_git_blob_sha": "0305402c77f1d3f30ab666f033d931efdb184d2e",
+      "source_git_mode": "100644",
+      "bytes": 4039
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/case_invalidate.py",
+      "sha256": "c5113b23f70c0c1cd88969c2cbdc06a2d6f2dcab6b3b9f06262563174089b614",
+      "source_git_blob_sha": "43a08148138e7619aafea403e849ce47da57b3ee",
+      "source_git_mode": "100644",
+      "bytes": 12759
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/dataflow_report.py",
+      "sha256": "ab3283d8cad4e866e3151995d1b4530d7766717739d6a56e0920b9cc306a4980",
+      "source_git_blob_sha": "19abc7679b201691d3e773c81497497882e6ea4e",
+      "source_git_mode": "100644",
+      "bytes": 1142
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/l3_confirm.py",
+      "sha256": "a2745c1c4dae3c5b3cd3878572eea89f1e2d0edc5b6bbd6da09048c95db94d56",
+      "source_git_blob_sha": "1569993342e755389a2b30c2a5f7fefc16e8905f",
+      "source_git_mode": "100644",
+      "bytes": 18339
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/memory_case_grow.py",
+      "sha256": "91d1e6705ea62b0b07e01653724c3a26d3db9b9d557627f12dd3e75da213ede3",
+      "source_git_blob_sha": "db22f816a4cffa7810cb36aac07fc2c6cadcd936",
+      "source_git_mode": "100644",
+      "bytes": 45417
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/memory_case_rollback.py",
+      "sha256": "d474ae10963931cad02c0c18e04d2012407f9381266296248d14fc09b1e4a5bf",
+      "source_git_blob_sha": "230e1ad80aff6f915354210ac8c226463eaba3f3",
+      "source_git_mode": "100644",
+      "bytes": 18906
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/memory_compact.py",
+      "sha256": "ab31b0e211fa7e0ee589b638f7fae7b8ab16ce89d89742ec099599d37c31aa0b",
+      "source_git_blob_sha": "073e648c193659b568ed8e7110dd492c7ce12892",
+      "source_git_mode": "100644",
+      "bytes": 15804
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/memory_decay.py",
+      "sha256": "93ceb37b552dc00c9ba254096f1380b37c30f4e6d4ed9b8eba7a9bfec1161d10",
+      "source_git_blob_sha": "63205996e48bf69f8103b6f5607f6fcfbc897195",
+      "source_git_mode": "100644",
+      "bytes": 25638
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/memory_dedup.py",
+      "sha256": "8de061566e76458799c324e85461cb68f383278715ad10bedbabce0f1a20cf8e",
+      "source_git_blob_sha": "d908991d480dbbb8b7adea972e212324a1f8bf13",
+      "source_git_mode": "100644",
+      "bytes": 10443
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/memory_diff.py",
+      "sha256": "49458b8941a8afcecbbe2565c023094f3fca09f61b591eb535487dac6df26522",
+      "source_git_blob_sha": "3205e37339ae0bf39a4cc879e9815b39ade7dd1e",
+      "source_git_mode": "100644",
+      "bytes": 5590
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/memory_guardian.py",
+      "sha256": "4e850b6a3954a441e8264f307c013a85d6a182be050712e9b3b875665fac2c1c",
+      "source_git_blob_sha": "63bd26b76e6d5df8b44575d7b6fad93b703e5290",
+      "source_git_mode": "100644",
+      "bytes": 40031
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/memory_ingest.py",
+      "sha256": "76976e4ce38aec04aba3a9c742c73d4c8ad236a11eb36e81f586efb71f7a6150",
+      "source_git_blob_sha": "33fb0a3b9a748b225b91e8d19a9a176dc8e9553c",
+      "source_git_mode": "100644",
+      "bytes": 35497
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/memory_router.py",
+      "sha256": "cc835710e0970c8cebf427c84262c3687b94bb20dac5c99d0f0c2769ec5c581f",
+      "source_git_blob_sha": "ab0cb0887d1d06074446f889f4ef2f6ff4d0df77",
+      "source_git_mode": "100644",
+      "bytes": 14765
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/memory_sync.py",
+      "sha256": "053d18820f31430945c7462a7fc9fedbe075673040d14d4208f422520a1bd7ab",
+      "source_git_blob_sha": "257f7d23a21bb80fb2ef56328f2eb0f0b75b4dc2",
+      "source_git_mode": "100644",
+      "bytes": 21303
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/memory_violations.py",
+      "sha256": "992799e2a7e188585806ccd323d6cc4d7b9c3cb1b1454dfdab5524d47fe8eb58",
+      "source_git_blob_sha": "0d2e2811bfef6f37f4e6943aa9bd69f1536ec6b5",
+      "source_git_mode": "100644",
+      "bytes": 11332
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/mg_app/__init__.py",
+      "sha256": "815d61a17c2689486b021a48966ee0984cc7c0f8fb2e3e042611a5f3506bc880",
+      "source_git_blob_sha": "4fde3735561d9d75324cedf47d91099a8620a33d",
+      "source_git_mode": "100644",
+      "bytes": 120
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/mg_app/ingest_service.py",
+      "sha256": "c3ba9a0e19f8e55eee6eb9b3b6ce432fcede1e805dde82b21b4aafa55034ba6b",
+      "source_git_blob_sha": "75fb2772f1731d4201752428c644e8bdc7d7009e",
+      "source_git_mode": "100644",
+      "bytes": 11285
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/mg_events/__init__.py",
+      "sha256": "106e021c4936a3dfb27ae1a924bd5acf5af8ae2f41b0cc88df4feb5c34c36fa2",
+      "source_git_blob_sha": "7f1740dc704a044cd57003a796999fb01a784efa",
+      "source_git_mode": "100644",
+      "bytes": 190
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/mg_events/telemetry.py",
+      "sha256": "ba4aee4a1596e260ca6f7cb5afa79cde33a629c5a751d911d2e69d8e8fd4dc5c",
+      "source_git_blob_sha": "0910987a363fb49cc96b1f9932624ef976d91dce",
+      "source_git_mode": "100644",
+      "bytes": 4295
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/mg_repo/__init__.py",
+      "sha256": "189fab06e415fa792e4209c023c2fcd66fe38657b4214e51064215863db691ae",
+      "source_git_blob_sha": "3fddbae166f366cb1d6be75311f704f0a5facf9b",
+      "source_git_mode": "100644",
+      "bytes": 134
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/mg_repo/meta_json_repository.py",
+      "sha256": "95b0156bc263f8235b57be23140640a87c8051f19ad15043e3be2ac249bf01f3",
+      "source_git_blob_sha": "0e4dc8507717c51858da42f1efb32067f6ddd282",
+      "source_git_mode": "100644",
+      "bytes": 2911
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/mg_schema/__init__.py",
+      "sha256": "e881c4e99ed54fe83d4ed7122055399121e54ba8c3ddee56f3e509776aa45951",
+      "source_git_blob_sha": "5ca6f7ef8122286802d9a661c88a54a76ece1010",
+      "source_git_mode": "100644",
+      "bytes": 4216
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/mg_schema/meta_defaults.py",
+      "sha256": "033af9a4efd5c6b3304d421925dd116afbd16a4da2a2658a60ee4ad046f4afc2",
+      "source_git_blob_sha": "16ce7d9ba1155ddc42efdcc10c1dea5ea8e09276",
+      "source_git_mode": "100644",
+      "bytes": 2127
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/mg_state/__init__.py",
+      "sha256": "0050a23b03c03bd417cdc07f5fcb987167af1ee81a04e2e552553bb37071d0af",
+      "source_git_blob_sha": "4a805cade4dc4eb9233fc21c06a77878d69fef48",
+      "source_git_mode": "100644",
+      "bytes": 271
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/mg_state/quality_gate_rules.py",
+      "sha256": "947d17e44c04960ae2762e92bebe037e6720243aa935d22630a6d1a899e02112",
+      "source_git_blob_sha": "d9bd82ee7fc5e452e9b58096aa6100528dd81d04",
+      "source_git_mode": "100644",
+      "bytes": 2526
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/mg_state/transition_engine.py",
+      "sha256": "025ea494d05de03970ef4fa489353f573c74d0ed4b32c15690e4668f0460b74c",
+      "source_git_blob_sha": "de8a43a6a2dc487a8cc04cbecf9c98d1ae4f40e7",
+      "source_git_mode": "100644",
+      "bytes": 3864
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/mg_utils.py",
+      "sha256": "2c6996cbf116baa1a20f3952cfbed185d40d7d017cd6391a62a4e8e9a7f65045",
+      "source_git_blob_sha": "291887de8f128d25d78dac4a59612b68423f4e8e",
+      "source_git_mode": "100644",
+      "bytes": 24458
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/migrate.py",
+      "sha256": "1755ff76cd801b529f85d92dd2ba39e8e846ffe90d942d1fb2131ea0e4759593",
+      "source_git_blob_sha": "3bf177da905f078e6897ef392067c1601e632358",
+      "source_git_mode": "100644",
+      "bytes": 13808
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/migrate_bootstrap_to_case.py",
+      "sha256": "8bf568c25b550b2f157644e76502e5e7fe7465d270fc7c2d43126c4d121357a6",
+      "source_git_blob_sha": "e8a9e8c3c330ab6f19a64e5f951ff36a013d7432",
+      "source_git_mode": "100644",
+      "bytes": 7128
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/migrate_retag.py",
+      "sha256": "df4ff34664a0e041b8c6fabca8885e8295f08b484fe7a0683228a3cada1479c8",
+      "source_git_blob_sha": "9d8a38c280cc805aceff676f58b68b793ddacccf",
+      "source_git_mode": "100644",
+      "bytes": 12278
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/migrate_to_v042.py",
+      "sha256": "1ceb153fe75c60fc006a7a584d1ebfdde081a4d6830ee7f78064e952071cba73",
+      "source_git_blob_sha": "e4d1c72b49a79969ad91665fdcf6e1f24a05109f",
+      "source_git_mode": "100644",
+      "bytes": 19038
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/migrate_v03_to_v04.py",
+      "sha256": "e3ab966aacdd62e40766e3e95ed0a7f4eb112e6647c3da3c93db433cfc560f9b",
+      "source_git_blob_sha": "6d53691d18aff6dbe84e2b2d28d0611dc08348e5",
+      "source_git_mode": "100644",
+      "bytes": 6120
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/pid_adaptive.py",
+      "sha256": "d99ce2f2629a0fb081b1385ffc447e7d0924b673bc97d27056a37a6f11ea3fd6",
+      "source_git_blob_sha": "ebb45f5dda2e1366d5dcab07c57e21fb2d6517b7",
+      "source_git_mode": "100644",
+      "bytes": 17551
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/quality_gate.py",
+      "sha256": "33575ae5c19325c11fe29250f7724a4911bef614125ab43ad6496fc41bd5a52a",
+      "source_git_blob_sha": "431b7ef38ae574d96231291f9faa488afba30f77",
+      "source_git_mode": "100644",
+      "bytes": 62583
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/security_layer.py",
+      "sha256": "e255ab3db076c84bdcb25809e212159a2b250ebecf3980289cd4eb0dd6443a11",
+      "source_git_blob_sha": "721e169e6375a111a0c7fd361468c8a06b458cff",
+      "source_git_mode": "100644",
+      "bytes": 18683
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/scripts/signal_loop.py",
+      "sha256": "c86ebf62f002f9f485faee5930c9c8c00fff440e4836ef656232b9e4146521b6",
+      "source_git_blob_sha": "462e0ef82304d2376f9c9c00483cb4a920df7a13",
+      "source_git_mode": "100644",
+      "bytes": 19064
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/conftest.py",
+      "sha256": "f6d18dc76d6929cdd49f499e668788ad18eff87974b6ab8b5b8622efc56e665f",
+      "source_git_blob_sha": "799dedf5d0585562517330d14a1e717ece8a89c8",
+      "source_git_mode": "100644",
+      "bytes": 352
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_case_invalidate.py",
+      "sha256": "77c5b20a130e53a442a808032e90774de91145c9999eb7f6fe940a38b32e6568",
+      "source_git_blob_sha": "11c37cf4cc0935fb6ef88fd0a5da5fca0cf6e03a",
+      "source_git_mode": "100644",
+      "bytes": 1985
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_dataflow_report.py",
+      "sha256": "95f539db093678702299a02a62169962cf37ae0d6a8ca0906cd9585d5415140d",
+      "source_git_blob_sha": "59349e982cba82555a1abd7c2f0af7c008ec4aae",
+      "source_git_mode": "100644",
+      "bytes": 287
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_ingest_service.py",
+      "sha256": "d2fe51c5797e345172b9a3feea9d7c05bc39d905c205eea2402b7714467fc658",
+      "source_git_blob_sha": "fd5cc158904c7b04148594288c7f8f036858895d",
+      "source_git_mode": "100644",
+      "bytes": 6207
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_l3_confirm.py",
+      "sha256": "7fd48384e31a658488f426fdccdb9dc396fd9b4f6ed2816a4b088f7a9c5d7802",
+      "source_git_blob_sha": "e3bfe583fa53f9a8264475e9c60f45dfe2b148c7",
+      "source_git_mode": "100644",
+      "bytes": 2063
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_mcp_server.py",
+      "sha256": "5ef01670f4ea464ffa6c2b1b25048bafa09dcc561e2230319961a2b285e5019b",
+      "source_git_blob_sha": "f5878dfed9c0b831c7f255de8c6296bb15df61dc",
+      "source_git_mode": "100644",
+      "bytes": 569
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_memory_case_grow.py",
+      "sha256": "a72d7385e3e7c2a98cb78baabad300ffa04e9167e3d71b3723d9300e8d568d25",
+      "source_git_blob_sha": "7fa02da1fc9af9a12168717782709a4275d1b87c",
+      "source_git_mode": "100644",
+      "bytes": 11739
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_memory_case_rollback.py",
+      "sha256": "313ea9d14b6ab8b16bf7b0a9bd62f309df9d048b4e15b31d68c578151ea5d273",
+      "source_git_blob_sha": "7be76f7e3fc9321804fe0a533b75153c9ab8bf75",
+      "source_git_mode": "100644",
+      "bytes": 6053
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_memory_compact.py",
+      "sha256": "bdbe8a1172ef60704fb5e13a09d9484839eeb88522664e323ef9697f0ed5943d",
+      "source_git_blob_sha": "ec65b6c8108c090540edae5ff7443503f2becc50",
+      "source_git_mode": "100644",
+      "bytes": 3456
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_memory_decay.py",
+      "sha256": "44c755a18ff734630d2bac08cb53f78d952c069c6119ccb846d829f121738297",
+      "source_git_blob_sha": "53433337f526a9762e5bc4cb6dca88362f6887ee",
+      "source_git_mode": "100644",
+      "bytes": 13288
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_memory_dedup.py",
+      "sha256": "47a7c22255b584414a1f22067e2b492f37dfbbfb1d9ea1cd12a95cbd4152e061",
+      "source_git_blob_sha": "1f211895fd3c648262b380105ea6b57701e634fb",
+      "source_git_mode": "100644",
+      "bytes": 1308
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_memory_diff.py",
+      "sha256": "de1e90db8f56a7ee53690312d5d0420d4f14e9cc056d54929fa5c9afec4c59e1",
+      "source_git_blob_sha": "f178e57d700a3e433fe98a24ea60e4316a94260c",
+      "source_git_mode": "100644",
+      "bytes": 1664
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_memory_ingest.py",
+      "sha256": "b6d7a87a7f3377a7e73b4e7863a24769c39dc561f62d21a878a55e02399eb9d7",
+      "source_git_blob_sha": "33f0711d0e3bb76ab353e94316773da79ba1ff87",
+      "source_git_mode": "100644",
+      "bytes": 9050
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_memory_router.py",
+      "sha256": "fe4af7e11996fa0500a4e23b624c41abd26f855a5c925b4cd520d4db21ac3531",
+      "source_git_blob_sha": "d34bad0cbdb40cbd962a73ef279cf31daf56c12c",
+      "source_git_mode": "100644",
+      "bytes": 5074
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_memory_sync.py",
+      "sha256": "f60465eb6c155e08581f1316244b2ea38960a078d6a02ad332fc7e1b38ad32ff",
+      "source_git_blob_sha": "111a230b383a1331d917769990b94b4195487d6d",
+      "source_git_mode": "100644",
+      "bytes": 4594
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_memory_violations.py",
+      "sha256": "13b792dc0c9982ba0b8e0e5df4e6fcc5e0a1e6c356648787d06dabc2a841f9b8",
+      "source_git_blob_sha": "6d8153de9e7439e18cb25e1a32a823294a5066ea",
+      "source_git_mode": "100644",
+      "bytes": 2878
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_meta_defaults.py",
+      "sha256": "d17efc4b61df5227f71b811283ef4a58afb394473c04d45f2d931921dce49fa6",
+      "source_git_blob_sha": "4e8f2860526159f92a041e147169250726e9207a",
+      "source_git_mode": "100644",
+      "bytes": 1696
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_meta_json_repository.py",
+      "sha256": "8c24d04066c3ea9347bdcc7a5869e2d7366f80ce06fc438560d7b2a27ff75b4c",
+      "source_git_blob_sha": "fcd42364f949ca396c017aa05623636fba275dfa",
+      "source_git_mode": "100644",
+      "bytes": 4772
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_mg_utils.py",
+      "sha256": "574dea0067b61c406d00a3d740a26ae38f31cc0286174c5111f8d7e20254dffd",
+      "source_git_blob_sha": "2a7260e40e637371400e3bcde9dd82c38f8481fd",
+      "source_git_mode": "100644",
+      "bytes": 18253
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_migrations.py",
+      "sha256": "c8cea32c8a2f14cd2f540e90d8621e37814fc79c4cf2f35e523ba5d33b2e4c5e",
+      "source_git_blob_sha": "54bbd39454e2221a99e7e8f112bc479fc42f7fb5",
+      "source_git_mode": "100644",
+      "bytes": 7625
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_pid_adaptive.py",
+      "sha256": "0b0151f4b117c939d4527526a69a258e2979176410a87acbc052becd5fdb5279",
+      "source_git_blob_sha": "d84dfa26b2b9c35e62bcdbdfaa4c74b2c5ea17a9",
+      "source_git_mode": "100644",
+      "bytes": 5763
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_quality_gate.py",
+      "sha256": "923ba1cac55f2d13e201329c2c21ad8fa9100aa27ac8d93af3c01194d2fe0d21",
+      "source_git_blob_sha": "e91c27bf3f4a4975b9d04bd4ecb14aec7bee3f40",
+      "source_git_mode": "100644",
+      "bytes": 30247
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_quality_gate_rules.py",
+      "sha256": "2034ecd01bbd1f3d455c0df76cb6886767842cd1d5b1b19c91f90908d695396d",
+      "source_git_blob_sha": "64250a06a763e4e4126471a5e06e71acf18f17b1",
+      "source_git_mode": "100644",
+      "bytes": 3253
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_security_layer.py",
+      "sha256": "3962034e3ee5b85e7bbee5111658b8ba77c30f51174a0e68863539ef8530b0a2",
+      "source_git_blob_sha": "b5d90fb07c5f517385ee579b3370b46e4a0af272",
+      "source_git_mode": "100644",
+      "bytes": 13962
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_signal_loop.py",
+      "sha256": "98d71fbad93f5cdd55855783ee2dcff9beadb1e86a52ad5012cda6b5ab5cdc56",
+      "source_git_blob_sha": "3f0875c7e6205ad266b09f257ba345c6bc44af7f",
+      "source_git_mode": "100644",
+      "bytes": 13946
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_telemetry.py",
+      "sha256": "a88661cbc1684b401815d20653a55256f2f5fc0a7aa14487983398cffc06a0a0",
+      "source_git_blob_sha": "ad41e90151b99e5b207c95d301ed1e3a071b57fd",
+      "source_git_mode": "100644",
+      "bytes": 4937
+    },
+    {
+      "source_path": "skills/5rbdmak7f-alt/memory-guardian-agent/tests/test_transition_engine.py",
+      "sha256": "72c0035d7b509cac799f58cff3abcc884b5d90a63e991e2bf4a850bee661f397",
+      "source_git_blob_sha": "188434ffea46160c6e0eea2f91e394a82b8fd81f",
+      "source_git_mode": "100644",
+      "bytes": 5769
+    }
+  ]
+}

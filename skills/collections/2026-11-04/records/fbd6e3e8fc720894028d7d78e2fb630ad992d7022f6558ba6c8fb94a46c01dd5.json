@@ -1,0 +1,42 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/pptx-pdf-font-fix/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/pptx-pdf-font-fix/SKILL.md",
+  "source_path": "data/pptx-pdf-font-fix/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:46:58.176483+00:00",
+  "source_git_blob_sha": "cf4fd6eb6cb12c4cff9da9cf9834a577d0500a37",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pptx-pdf-font-fix",
+  "description": "Fix PowerPoint font embedding issues in PDF export by patching text transparency in PPTX files. Use when a user has a PPTX file where exported PDFs show wrong/default fonts instead of the intended downloaded/custom fonts, even with font embedding enabled. Works by applying minimal (1%) transparency to fully-opaque text runs, which forces PowerPoint to properly embed fonts during PDF export.",
+  "sha256": "a489b34ada37a2c10e14a387a94f743e519e7a175f81bc93bc09ae00d5e36b39",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/pptx-pdf-font-fix/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/pptx-pdf-font-fix/scripts/fix_font_transparency.py",
+      "sha256": "a398679e0e972862f318eac13d59cde320f18b661643eb3c43766d2756a08f89",
+      "source_git_blob_sha": "9aedc86f10fb37aa2054af449000bcc209b15548",
+      "source_git_mode": "100755",
+      "bytes": 6590
+    }
+  ]
+}

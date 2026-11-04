@@ -1,0 +1,224 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/feishu-calendar-manager/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/feishu-calendar-manager/SKILL.md",
+  "source_path": "data/feishu-calendar-manager/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:11:34.928079+00:00",
+  "source_git_blob_sha": "01f2f1667ed73f275eb3edbebe025fd75ab2dc89",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "feishu-calendar-manager",
+  "description": "飞书日历管理器 - 零配置，自动获取凭证和日历ID，支持创建、删除、查询日程",
+  "sha256": "daaa99c04d3e9b61346fca8795494acc3aa0ce5d72719bdb9e55808e740dc11d",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/feishu-calendar-manager/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/feishu-calendar-manager/CHANGELOG.md",
+      "sha256": "81ca9c9d4525039cbfa79c9e60fd35c3c3b128821bec2ba60f54587a89cea7d2",
+      "source_git_blob_sha": "ac34a6f234572eef1b9428e1c7e8345c6dd07a90",
+      "source_git_mode": "100755",
+      "bytes": 1029
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/README.md",
+      "sha256": "3c433586e4c9faca63a87bb52859c6b1752729fa73b2f85491dc383b9dd262c2",
+      "source_git_blob_sha": "c27ae85179adf9901e839e0704785b79cab5a9b0",
+      "source_git_mode": "100755",
+      "bytes": 4263
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/auto-setup.sh",
+      "sha256": "0c3c6a5bad341eda42064115f0963ffe61d4ab11304aab9f407696a2691adf2e",
+      "source_git_blob_sha": "f6d557a91126f4df50ae7a9b1c2889fc478b818d",
+      "source_git_mode": "100755",
+      "bytes": 3904
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/create-event.mjs",
+      "sha256": "2ce18a8e75ea401502bcd9de7adf59c4bbea5d608b2226ab8392d8907684cded",
+      "source_git_blob_sha": "cabc73454ee8d2e54fadc9a7cc7415509963f4b7",
+      "source_git_mode": "100755",
+      "bytes": 4186
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/create-event.sh",
+      "sha256": "1215c343367e320735b0798e9f67a6e33056df857b674d9f2f79289f6557a728",
+      "source_git_blob_sha": "6909a64cf11b346a3cb36992f7ed38d4bdf70631",
+      "source_git_mode": "100755",
+      "bytes": 2916
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/create-task.mjs",
+      "sha256": "3fc70221105b59e0420facf1801f21965919f7b5693496586c77884632d590eb",
+      "source_git_blob_sha": "77bd6222d0d8c56af6950eeda5b7310968d5bda0",
+      "source_git_mode": "100755",
+      "bytes": 3328
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/delete-event.mjs",
+      "sha256": "790320ee8b8e1acbd5646f35cd50d7fed73f4731709a754d08fb9baab780f8f1",
+      "source_git_blob_sha": "7ea3a595b1a034c6cda0ba055d0c3902d1ed4638",
+      "source_git_mode": "100755",
+      "bytes": 1489
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/delete-event.sh",
+      "sha256": "b4a94b2044c9c098f190e84be1a3107374b4add0eea8872785ea17bc88245f21",
+      "source_git_blob_sha": "b029bd5f9488a13e59bd181c1bf8e369f72f22a9",
+      "source_git_mode": "100755",
+      "bytes": 1271
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/delete-task.mjs",
+      "sha256": "8e6819c7c7b1c1802984a0e4f012015c4d3195f176ce8131a17ac326f387e148",
+      "source_git_blob_sha": "f8286d216c93889ab82e0b7129407cd1ed03ab24",
+      "source_git_mode": "100755",
+      "bytes": 1182
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/get-user-info.mjs",
+      "sha256": "4d69d3c6928425922e689800071449e95f92512a1431530e0a02f81b9a30856f",
+      "source_git_blob_sha": "1435c7a5fd206b24806981b28de782463048fd2c",
+      "source_git_mode": "100755",
+      "bytes": 5035
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/list-events.mjs",
+      "sha256": "33e16c3db685c9ce8bf9b938f47c3a6fc2fe8f2cdece3026cc74effa75f3e9c4",
+      "source_git_blob_sha": "dc91988d18c3566174a7c985cd28a6f6fe22ea4a",
+      "source_git_mode": "100755",
+      "bytes": 2698
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/list-events.sh",
+      "sha256": "cc4a9153e32a996ba0ae0df782dc067f40cf4c4bc56160b67338f8f06a02038d",
+      "source_git_blob_sha": "4db848c79c5239938b30717f424e2c55f71da9f8",
+      "source_git_mode": "100755",
+      "bytes": 2221
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/manage-attendees.mjs",
+      "sha256": "454107a0769d84fadf3fc4f097a8e642e7e4d28e3c2343e40c1f1c6c828af609",
+      "source_git_blob_sha": "4df8a0ae22ad23203da597f3fc592aa75156b4e8",
+      "source_git_mode": "100755",
+      "bytes": 3471
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/manage-task-members.mjs",
+      "sha256": "c0f78fd7164512e270be9fbce8ab0cf1b3d70a76e1ce3259023b38ffed55b2e9",
+      "source_git_blob_sha": "0da08d8c99a13721ec2661984aa644b62e1332e6",
+      "source_git_mode": "100755",
+      "bytes": 3130
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/setup.sh",
+      "sha256": "3b11910d1cee3f42c982cb90244909413593d424bddf99a15e8f6b79d628f987",
+      "source_git_blob_sha": "2f4948513e9dc525887bd5b71ed20bbfe7c1d7c2",
+      "source_git_mode": "100755",
+      "bytes": 2069
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/test-auto-discovery.mjs",
+      "sha256": "c4dc23e3380760ed0cce106d0f3950c3c094bc80d625449a0f36cc0c351e56a3",
+      "source_git_blob_sha": "b8ba33fafdb772dccb5800adca6fac687725f7ad",
+      "source_git_mode": "100755",
+      "bytes": 1568
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/test-credentials.mjs",
+      "sha256": "a4d220d96016bdb2b16cfcf63cbf82b4316af0829db9f6a05ac9adebf81e2e7c",
+      "source_git_blob_sha": "a7d84ce565fa75371e2ca2b2cf3d0e2dd56ad284",
+      "source_git_mode": "100755",
+      "bytes": 755
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/update-event.mjs",
+      "sha256": "88134161d22b3d2a3fa5065794f3d21a3a84da38309fc8f6b65984803d59fc24",
+      "source_git_blob_sha": "85f4c6da1324ed0df2b4ba32749acd153d26f4c4",
+      "source_git_mode": "100755",
+      "bytes": 2377
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/bin/update-task.mjs",
+      "sha256": "fd0e64b58289aed73b1f90d265b4b48781124e80915c527df06495527952d65d",
+      "source_git_blob_sha": "edbf81238dd800a6eb7bcca7e79677af4e2470f1",
+      "source_git_mode": "100755",
+      "bytes": 1953
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/feishu-config.example.json",
+      "sha256": "ce1c6089e2897a6181bef95b33e2cad30779f0308d31457b9449d4de763e1117",
+      "source_git_blob_sha": "3a5a9e3e56f4600eeb4359bb4d54a941bb1ee727",
+      "source_git_mode": "100755",
+      "bytes": 170
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/lib/calendar.mjs",
+      "sha256": "9a394604e8b3cce2c7d11816cc13d15f35c2f1e0406cd157d851e53fac83da1b",
+      "source_git_blob_sha": "3b8b88b9e1cc0ebd5694ace0e7f511b18ee0ecc0",
+      "source_git_mode": "100755",
+      "bytes": 11821
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/lib/config.mjs",
+      "sha256": "973f944046d3f40abc88d420ff3c4b84e285d022a155734549f88490e08778d9",
+      "source_git_blob_sha": "f5e6fd618b86431f8893c581fe2528e6fc83aafe",
+      "source_git_mode": "100755",
+      "bytes": 4338
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/lib/employees.mjs",
+      "sha256": "c7422a2b544f57f5b2bd08f505b0454ef66f546dcc1e9ad6e350e7cab222e3f2",
+      "source_git_blob_sha": "ec5c0659f96b97143449e74d0e569942451f1559",
+      "source_git_mode": "100755",
+      "bytes": 6299
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/lib/lark-api.mjs",
+      "sha256": "be6e86498d60b65e08a138375141568750b2cf2ad99af2833a5bf6cc5a051d68",
+      "source_git_blob_sha": "55da2dc1673b92026a0db099cbf3c075dc3d1c02",
+      "source_git_mode": "100755",
+      "bytes": 7833
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/lib/task.mjs",
+      "sha256": "7d76a9937461815da83a178450537d16facff09599ae5175bee23d0a9f61ead1",
+      "source_git_blob_sha": "77811a60bfa0f02639800ad2737b47fa415fd4ac",
+      "source_git_mode": "100755",
+      "bytes": 4916
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/package-lock.json",
+      "sha256": "4f3453d2aa57f7013f3886bc3845e758401da1f637f8066cdd70014ab752b57d",
+      "source_git_blob_sha": "8a49d88c868bdde4db08b3e294fb0d78822097e9",
+      "source_git_mode": "100755",
+      "bytes": 914
+    },
+    {
+      "source_path": "data/feishu-calendar-manager/package.json",
+      "sha256": "f23fd3f5fade02adf25e8129f719fd00e3ea5ecdfceacb78330844d3bd48409f",
+      "source_git_blob_sha": "d875d9f5995497d8e58f8b715792ede8736c27e4",
+      "source_git_mode": "100755",
+      "bytes": 948
+    }
+  ]
+}

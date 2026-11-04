@@ -4,20 +4,72 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:33:08.326740+00:00",
+  "retrieved_at": "2026-11-04T21:57:56.970122+00:00",
   "source_git_blob_sha": "8447f39bd4c49fff5939d393105cb94e3ef5a6e0",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/reference/plotly-express.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/reference/graph-objects.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/reference/chart-types.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/reference/layouts-styling.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/reference/export-interactivity.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/reference/export-interactivity.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/reference/plotly-express.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/reference/graph-objects.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/reference/chart-types.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/reference/layouts-styling.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/reference/export-interactivity.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:33:08.326740+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "plotly",
-  "description": "Interactive visualization library. Use when you need hover info, zoom, pan, or web-embeddable charts. Best for",
+  "description": "Interactive visualization library. Use when you need hover info, zoom, pan, or web-embeddable charts. Best for dashboards, exploratory analysis, and presentations. For static publication figures use matplotlib or scientific-visualization.",
   "sha256": "6c678eddd4d6ad0a543b93fee7ba32abc4e0c7253cc95236385fcb6571667ba2",
   "candidate_categories": [
     "research",
@@ -26,13 +78,48 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/references/chart-types.md",
+      "sha256": "608d843592e1a70b21a9918f378d3ae31859b41735534faf999bf4bf0a347287",
+      "source_git_blob_sha": "f4cdc252a6001c423f795552cac37ec8abc16ae1",
+      "source_git_mode": "100644",
+      "bytes": 8763
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/references/export-interactivity.md",
+      "sha256": "4f4f717c919c59f31574b145050ee8cea8b2f61e614f8b8c221efeef410c436c",
+      "source_git_blob_sha": "27bbfd62cf80bc43dfa6ee23c469ea8669c3da1b",
+      "source_git_mode": "100644",
+      "bytes": 9204
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/references/graph-objects.md",
+      "sha256": "3cb5cbe5dbb7721dd1d68c091eae4169066c1edac75848eaf1b2aa40b506c671",
+      "source_git_blob_sha": "5f2cbd9023382a5c37a3bbd198b5942ba11c0c14",
+      "source_git_mode": "100644",
+      "bytes": 5986
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/references/layouts-styling.md",
+      "sha256": "2caf97f2926602ae70766c69a6002fbe1e3fa19b3e17adc3b6c5c1ac7f8876ea",
+      "source_git_blob_sha": "9c03b25efaa913a67c05c1821e757bb3f431722b",
+      "source_git_mode": "100644",
+      "bytes": 9128
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/plotly/references/plotly-express.md",
+      "sha256": "0f34b1a9dccf824b05092550c137089a1f06cd1e04d701d2cbd19ea6e1fe251f",
+      "source_git_blob_sha": "bc7001963a7717f2cf7751662bb62f037a1f9c29",
+      "source_git_mode": "100644",
+      "bytes": 4893
+    }
+  ]
 }

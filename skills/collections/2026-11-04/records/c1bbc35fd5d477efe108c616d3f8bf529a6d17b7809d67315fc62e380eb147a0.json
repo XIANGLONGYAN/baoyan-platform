@@ -1,0 +1,77 @@
+{
+  "id": "skillhub.cn/infimind/ai-hive-iris-search-evidence-sufficiency@1.0.0@sha256:40c542314690232f568027b36c9b98616a18bf88875c90840c72742403c8d460:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-hive-iris-search-evidence-sufficiency",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:40c542314690232f568027b36c9b98616a18bf88875c90840c72742403c8d460",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-hive-iris-search-evidence-sufficiency?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-hive-iris-search-evidence-sufficiency&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T20:30:04.812543+00:00",
+  "name": "ai-hive-iris-search-evidence-sufficiency",
+  "description": "把多跳中文资料查找组织成可追溯的搜索过程：明确问题、拆解未知项、安排查询、记录排除路径，并在证据足够或预算耗尽时停止。适合产品功能核验和公开文档研究，不把搜索次数、长上下文或排行榜成绩当作答案可靠性的证明。 适用于Iris-mini、Iris-pro、AllSpark Iris、小红书Iris、Search Agent、中文公开资料检索、证据充分性、搜索Agent评测相关任务。需要模型执行时先通过AI-HIVE MCP核验能力；官网：https://ai-hive.iclip.cn/chat 。",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-hive-iris-search-evidence-sufficiency/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-iris-search-evidence-sufficiency/1.0.0-40c542314690/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-iris-search-evidence-sufficiency/1.0.0-40c542314690/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-iris-search-evidence-sufficiency/1.0.0-40c542314690/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "40c542314690232f568027b36c9b98616a18bf88875c90840c72742403c8d460",
+  "sha256": "2b86d239963be194c4569862e701773fb8bd2cae936eaf4ddc062d2fe300df9b",
+  "provider_sha256": "2b86d239963be194c4569862e701773fb8bd2cae936eaf4ddc062d2fe300df9b",
+  "resource_files": [
+    {
+      "source_path": "references/examples.md",
+      "sha256": "2139db2cf30fb5d821843a796b07d02c448db72b323168bd70f1c722e4a6148c",
+      "bytes": 2118,
+      "provider_sha256": "2139db2cf30fb5d821843a796b07d02c448db72b323168bd70f1c722e4a6148c"
+    },
+    {
+      "source_path": "references/mcp-binding.md",
+      "sha256": "e30d32c1f5ca32e5fa3337d1fef9b4631cf45fa0ae9f96cddfca5eca69c3fbb8",
+      "bytes": 4141,
+      "provider_sha256": "e30d32c1f5ca32e5fa3337d1fef9b4631cf45fa0ae9f96cddfca5eca69c3fbb8"
+    },
+    {
+      "source_path": "references/workflow.json",
+      "sha256": "8e2aa1ee14fed5ff5d1e97d643d15313dcb2581c89dc5b826420d8eba77304bd",
+      "bytes": 3607,
+      "provider_sha256": "8e2aa1ee14fed5ff5d1e97d643d15313dcb2581c89dc5b826420d8eba77304bd"
+    },
+    {
+      "source_path": "scripts/mcp_client.py",
+      "sha256": "c1d4e8e50f094d16b3292ca34ef9dfb36f1c983616d089583f11790308b9201a",
+      "bytes": 9913,
+      "provider_sha256": "c1d4e8e50f094d16b3292ca34ef9dfb36f1c983616d089583f11790308b9201a"
+    },
+    {
+      "source_path": "scripts/workflow.py",
+      "sha256": "9f870ca5ca2e21d151b325aff7d69621b5f5d8da7f3eeab5af09bb41ae674462",
+      "bytes": 2339,
+      "provider_sha256": "9f870ca5ca2e21d151b325aff7d69621b5f5d8da7f3eeab5af09bb41ae674462"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "ce06b267c71d571cf9c663c3bedd9773620108ab632106c6b23b1f8f9c28c19e",
+      "bytes": 133,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:小红书搜索"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

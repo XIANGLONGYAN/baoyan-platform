@@ -1,0 +1,115 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/reddit-search-but-free/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/reddit-search-but-free/SKILL.md",
+  "source_path": "data/reddit-search-but-free/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T21:39:42.850405+00:00",
+  "source_git_blob_sha": "b1d14935b413ee420b103e01cf8949a5ba8c21ac",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/reddit-search-but-free/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/reddit-search-but-free/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "reddit-research",
+  "description": "Reddit research skill — zero auth, zero dependencies, three data providers. Search posts, read threads with comments, monitor subreddits, analyze users, track cross-posts, search comments, and run watchlists. Default provider uses old.reddit.com JSON endpoints. PullPush and Arctic Shift available for historical/deleted content. Use when asked to search Reddit, check what people are saying, find solutions to problems, or research any topic with real community opinions.",
+  "sha256": "b1fb13db9161f62d08a3b403075b2929e8c895405acc565054ae5aed50c46ea9",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/reddit-search-but-free/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/reddit-search-but-free/README.md",
+      "sha256": "112582ef85c83a439f339d15aa8ce569cfcc6402a13f0f5a1f79a586664eeaaa",
+      "source_git_blob_sha": "34f021e8220e206d74b78d3c4ad67886397be8d9",
+      "source_git_mode": "100755",
+      "bytes": 8642
+    },
+    {
+      "source_path": "data/reddit-search-but-free/assets/banner.svg",
+      "sha256": "9f45866ec8031b1368004b1bcae2f0bb8ab7993556dd32e62554dc118d4bd9be",
+      "source_git_blob_sha": "611a1e1048dd8c54471274fc6c9da35ee7cbb7e5",
+      "source_git_mode": "100755",
+      "bytes": 768
+    },
+    {
+      "source_path": "data/reddit-search-but-free/data/search-test-2026-03-02.md",
+      "sha256": "8be8f1589ed35014ec581ddd09c43360eb98ed3ea85acc9e9e18ff48d06b13bd",
+      "source_git_blob_sha": "65764dbe7c622500bd18cb706ab888486a6289c6",
+      "source_git_mode": "100755",
+      "bytes": 925
+    },
+    {
+      "source_path": "data/reddit-search-but-free/data/watchlist.json",
+      "sha256": "a0cc91adc91a85911d636018fa33ef88bf2d2442790e619796364ffd0187f16a",
+      "source_git_blob_sha": "44df27d9cd7d1e4022ad5d2e893678d10ea10d1c",
+      "source_git_mode": "100755",
+      "bytes": 24
+    },
+    {
+      "source_path": "data/reddit-search-but-free/package.json",
+      "sha256": "720ae5a59415974e575ba12579fb6114d5e86c25c0712f97fc69ea843f443a7f",
+      "source_git_blob_sha": "e0dd290a547131d18f62b72f641dc3e4d37bff54",
+      "source_git_mode": "100755",
+      "bytes": 188
+    },
+    {
+      "source_path": "data/reddit-search-but-free/references/reddit-json-api.md",
+      "sha256": "c6ceb8e60b9c7377462baad52f7a317fc38139daa841de26d56d5b971d7003a8",
+      "source_git_blob_sha": "c5a5963e8f9f57e2474ebece3b00fd1e14a67af8",
+      "source_git_mode": "100755",
+      "bytes": 2042
+    },
+    {
+      "source_path": "data/reddit-search-but-free/scripts/lib/api.ts",
+      "sha256": "2c65e3e6424a12858f4d2914e2c4ea6d488accce5bc778268696723ca40d5b95",
+      "source_git_blob_sha": "10be3912bd9376e3aa5cad81ef4efb3cb959d6dc",
+      "source_git_mode": "100755",
+      "bytes": 18654
+    },
+    {
+      "source_path": "data/reddit-search-but-free/scripts/lib/cache.ts",
+      "sha256": "13598ad918cbe8ac8c03c0fbbfc6bc7f43e0579a97cfb71a710a28a69c693aef",
+      "source_git_blob_sha": "43b867ea01d19d824d1e11421ca3a7eaeabcaef6",
+      "source_git_mode": "100755",
+      "bytes": 1740
+    },
+    {
+      "source_path": "data/reddit-search-but-free/scripts/lib/format.ts",
+      "sha256": "ae48c25f56b369e85b9a920c0302f009fb4817a062393c61b780299749cddb26",
+      "source_git_blob_sha": "c75706bf7d7fbc698eab25741c2c81d780f7125f",
+      "source_git_mode": "100755",
+      "bytes": 5585
+    },
+    {
+      "source_path": "data/reddit-search-but-free/scripts/reddit.ts",
+      "sha256": "dbe2264bcb88c768128564bfa49da89bb295de573f6eca3dc0ddbdf55d529dde",
+      "source_git_blob_sha": "27bce3cf75fc7bda5120ab7afdebb98f12d5a0d5",
+      "source_git_mode": "100755",
+      "bytes": 17573
+    }
+  ]
+}

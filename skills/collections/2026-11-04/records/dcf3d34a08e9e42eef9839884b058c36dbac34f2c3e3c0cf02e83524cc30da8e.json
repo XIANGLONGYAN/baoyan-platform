@@ -1,0 +1,918 @@
+{
+  "id": "David-Li0406/meta-skill-evloving@ca3a335628981df10c36e00cb9850df2c247ab9a:skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/SKILL.md",
+  "repository": "David-Li0406/meta-skill-evloving",
+  "source_url": "https://github.com/David-Li0406/meta-skill-evloving/blob/ca3a335628981df10c36e00cb9850df2c247ab9a/skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/SKILL.md",
+  "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/SKILL.md",
+  "source_commit": "ca3a335628981df10c36e00cb9850df2c247ab9a",
+  "retrieved_at": "2026-11-04T19:03:48.315205+00:00",
+  "source_git_blob_sha": "41baed7575314a39bf290cc031b06feeedf02af8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"personal statement\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:application_writing:\"personal statement\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page9",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:language:英语口语 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page9",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page9",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "knowledge-management",
+  "description": "4-layer knowledge capture system for development sessions. Use when user says /mem (quick capture), /distill (extract patterns), /td (post-task retrospective with Before/After context), /improve (work on pending items), or /commit (atomic commits via TDG). Manages docs/learnings/, docs/knowledge-base/, and docs/retrospective/ directories.",
+  "sha256": "92e236a80395449ee54f7dd10494a1d7afe2c4eae74e93bd198a5c78d597d5fc",
+  "candidate_categories": [
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/David-Li0406/meta-skill-evloving/ca3a33562898/skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/agents/README.md",
+      "sha256": "8826cc71a63364adba067c80ad19e6a862686b5a2d8da6013f63ed83b9f5f0fd",
+      "source_git_blob_sha": "9d6bf05147b333cc8454dcede487220875f67b41",
+      "source_git_mode": "100644",
+      "bytes": 6153
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/agents/build-validator.md",
+      "sha256": "306b0e8ab5ea489b6892adc9e40fedcaf501a5851783bcda5e0d7bdf3d9c9ccc",
+      "source_git_blob_sha": "ea294f87e4bae0e91029b6684e4c4de5ebed6b28",
+      "source_git_mode": "100644",
+      "bytes": 4486
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/agents/code-reviewer.md",
+      "sha256": "4b337557009c2040dbf81bc0371e3cea7ef44399f79ed1b3d263dca2bd1823d4",
+      "source_git_blob_sha": "cec99fb89e2d939456fd8cfbd0860b300ea06a21",
+      "source_git_mode": "100644",
+      "bytes": 2806
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/agents/code-simplifier.md",
+      "sha256": "66179a79650536bbc2d195bd0eab734dae6ef366e3899faed078223a43b575c7",
+      "source_git_blob_sha": "cbce5c4af55978d28ed169a5952ad5ac8b226929",
+      "source_git_mode": "100644",
+      "bytes": 3606
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/agents/knowledge-curator.md",
+      "sha256": "5fed47ef12cdee378c004d605f66c79cb47594ccc4dcc6d466c9c5a894712754",
+      "source_git_blob_sha": "d6dad4a7ad73864b5cc5a34a3b24306b21263657",
+      "source_git_mode": "100644",
+      "bytes": 3848
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/agents/security-auditor.md",
+      "sha256": "6e43de9de6f75b8eeeb93e0659d8c41c8dae962fc031aad575f9508ac35cd717",
+      "source_git_blob_sha": "aaadcbe6001bb33d43962d25efaa2a32df6451b0",
+      "source_git_mode": "100644",
+      "bytes": 4581
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/agents/session-analyzer.md",
+      "sha256": "4b508c311550d668623c00907bd862c7bb4de24d660fe8d216cf9397d6c3875b",
+      "source_git_blob_sha": "0412b9be11e0568a5c7e8469c0a25d8ddf27a3d7",
+      "source_git_mode": "100644",
+      "bytes": 4349
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/cleanup.md",
+      "sha256": "0e63019689f04a8ed842c38fb37dda71105ffe6e15b58697bab315d10557bc08",
+      "source_git_blob_sha": "768f0105cc772d755806c21c79715dcb8915a42b",
+      "source_git_mode": "100644",
+      "bytes": 3257
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/commit.md",
+      "sha256": "6e070f9ab0ebc420abf86a102c9eba8127a184bf83cc39d0244f9ac3fffbd282",
+      "source_git_blob_sha": "5551fc0cf6fd52e510f78294da2e350e35f80a86",
+      "source_git_mode": "100644",
+      "bytes": 1388
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/consolidate.md",
+      "sha256": "2e5c9cb263457c57434dc3734ffb1402e966e1cfaf48e0b57a8276bd1f39619d",
+      "source_git_blob_sha": "50772ab2134e32f82d2182d53c688946f9d3bf5d",
+      "source_git_mode": "100644",
+      "bytes": 3806
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/distill.md",
+      "sha256": "96cd9c741dbd048dcb529ea88124ba5cb221fcb4362fd3f8f35cc9f0c2b7b884",
+      "source_git_blob_sha": "20b98c55f231e83c2910e20765b4c75ccda95681",
+      "source_git_mode": "100644",
+      "bytes": 2266
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/focus.md",
+      "sha256": "00877baaa1c04b0bc4785f00af3493efa473a5ec32b5514f35b556048f10d4ac",
+      "source_git_blob_sha": "45ba424bf1a3061f897b3c8ac28c89252d38700a",
+      "source_git_mode": "100644",
+      "bytes": 11384
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/improve.md",
+      "sha256": "7b7dad5fdd64b7f4d2d75e58b1c25f1619f86ae52bcc4d5eac1f6070b270c0b7",
+      "source_git_blob_sha": "2c2e20a2a0a319a097fc8b745c4f8cd053642a26",
+      "source_git_mode": "100644",
+      "bytes": 2007
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/jira.md",
+      "sha256": "4743a7489d37d9714c4f6eb970d073d552c460bd097f856bfa0a03a31bbdc3bf",
+      "source_git_blob_sha": "7f78ed0e10b511426aeb98d53bab617baca49d02",
+      "source_git_mode": "100644",
+      "bytes": 7639
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/mem.md",
+      "sha256": "6da03cbb948ad7b7db212ed4cb3b60a7af11f6af3dd12886da688b234ce5d044",
+      "source_git_blob_sha": "4e0bfb91997a3eec71dac843b4e712e621fab740",
+      "source_git_mode": "100644",
+      "bytes": 1211
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/permission.md",
+      "sha256": "6ef6bf39c5f09d7bb7a54d7736293fa9bcad51415cccba8683e56ec0b6a9bc92",
+      "source_git_blob_sha": "92fa369c33c41c377ba6165b5628b34c052f8fc7",
+      "source_git_mode": "100644",
+      "bytes": 8778
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/pr-poll.md",
+      "sha256": "78bed768d622d78ba24ca9f0a3ed360aacd5bd985bf205b94e387697113fc225",
+      "source_git_blob_sha": "40ed8e1b58ef078edf10de36cf35c757e4742032",
+      "source_git_mode": "100644",
+      "bytes": 4885
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/pr-review.md",
+      "sha256": "96741ac4ea6e9e5075e7e40f99a572aef51b9595fbfbe678637c646a695a6c4f",
+      "source_git_blob_sha": "008d076379c9b7b1090a32c5d5c752dedbf87069",
+      "source_git_mode": "100644",
+      "bytes": 21037
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/pr.md",
+      "sha256": "d17c409911d8efa14e5a5e79e9994b3dc3271bcd1f5453a67ee49186056afa78",
+      "source_git_blob_sha": "5a56804391c9a05b41977e00a598ef0b6d54a5b2",
+      "source_git_mode": "100644",
+      "bytes": 15394
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/recap.md",
+      "sha256": "6b6ee8bf17a401506efcde75f755a6a75adeab40abfd483868680c28b40a127a",
+      "source_git_blob_sha": "00b82af0b49feb66e9031784ef0e9df268489c31",
+      "source_git_mode": "100644",
+      "bytes": 4935
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/review.md",
+      "sha256": "af005b05cbd899ef8d69d94fdebdd7bb09d5af1c263a0afe58d3985ecc93b7fa",
+      "source_git_blob_sha": "2b9a19b02cf6906e53143bbcf6f7bba941186c3a",
+      "source_git_mode": "100644",
+      "bytes": 4065
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/commands/td.md",
+      "sha256": "946849d2fd5724fe1273e068feee12f778543c2c098de83879d7631d81b79662",
+      "source_git_blob_sha": "1ee03af479e9b5642e6251202e3350f49066ec5c",
+      "source_git_mode": "100644",
+      "bytes": 14293
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/hooks.example.json",
+      "sha256": "38f71d4e23368b1d075eba8fc1ace5f5697fc607cbd9c480bb3f2d425d09ee28",
+      "source_git_blob_sha": "37a7dd84820cbecd81eb1292d205bd3d7e574c53",
+      "source_git_mode": "100644",
+      "bytes": 1095
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/scripts/notify.sh",
+      "sha256": "6a760a912d4268de901ee961c044451825d1e0a770836a3083d4d9b284c15002",
+      "source_git_blob_sha": "1bd68f210f2c9ddac51de5d575769520df82f70b",
+      "source_git_mode": "100644",
+      "bytes": 2616
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.claude/setting.json",
+      "sha256": "38f71d4e23368b1d075eba8fc1ace5f5697fc607cbd9c480bb3f2d425d09ee28",
+      "source_git_blob_sha": "37a7dd84820cbecd81eb1292d205bd3d7e574c53",
+      "source_git_mode": "100644",
+      "bytes": 1095
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.github/workflows/auto-pr-review.yml",
+      "sha256": "38b590e3aa059c842424be047ec5c7590c957c9ffb14e1ca623c218fac69cdef",
+      "source_git_blob_sha": "89d0c6a4a6f75fcbcd6e906a41de83ca774ffbbd",
+      "source_git_mode": "100644",
+      "bytes": 6192
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.github/workflows/release.yml",
+      "sha256": "c1260c42690c3e13d5dffe1204115c4852ac871de5542287f8d4b2d0b64352b2",
+      "source_git_blob_sha": "6c5903d550a55b71f0fc549e3a3d2b01faf36b2f",
+      "source_git_mode": "100644",
+      "bytes": 4683
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/.gitignore",
+      "sha256": "9459c6d34ada4f39c0536f98fd68610b0f408f7abab6910941cb1dbd8d719ed3",
+      "source_git_blob_sha": "15c1d540816dde64bda9ad3bacf9b896fb2ce9be",
+      "source_git_mode": "100644",
+      "bytes": 144
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/AUTO-CAPTURE.md",
+      "sha256": "d2277e3117910cccf47a2f5393bf8b9ea846dd4021f118af32fec5956d9e5666",
+      "source_git_blob_sha": "df0eb083bf82fc55e3a119110559213e5228fb29",
+      "source_git_mode": "100644",
+      "bytes": 7282
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/LICENSE",
+      "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241",
+      "source_git_blob_sha": "b77bf2ab726c6e7cb5a81a9d3b7dc38266ebfd3d",
+      "source_git_mode": "100644",
+      "bytes": 1056
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/README.md",
+      "sha256": "9720412853b0428a44643b2f120930da22a0321bed3bc5e341f85a49d4d0cd12",
+      "source_git_blob_sha": "d79399f99a02f59c1d2959426d64e7a3c0cb5593",
+      "source_git_mode": "100644",
+      "bytes": 27958
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/ROADMAP.md",
+      "sha256": "77af82a811f8ca27cdca506d92e873ca8b74fc538d4049ab7cc3258c41221447",
+      "source_git_blob_sha": "c530042dfb041327c8a29969b4a606e98f618020",
+      "source_git_mode": "100644",
+      "bytes": 6845
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/SETUP.md",
+      "sha256": "16dd548b437328b03bd20765b4cfbb784b5d76c0e8fa34c1b674e180f2ad21fc",
+      "source_git_blob_sha": "4d59cc9825e1651779545f0b6b8be3df5354e159",
+      "source_git_mode": "100644",
+      "bytes": 3184
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/USAGE.md",
+      "sha256": "2504a7d4cf7e87c9fd002d95af2aef589f3099e0bcb255551970649a0b0c4745",
+      "source_git_blob_sha": "b1c1553db422a6343f4bc8c24ffebff5864a73f0",
+      "source_git_mode": "100644",
+      "bytes": 13119
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/agents/README.md",
+      "sha256": "8826cc71a63364adba067c80ad19e6a862686b5a2d8da6013f63ed83b9f5f0fd",
+      "source_git_blob_sha": "9d6bf05147b333cc8454dcede487220875f67b41",
+      "source_git_mode": "100644",
+      "bytes": 6153
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/agents/build-validator.md",
+      "sha256": "306b0e8ab5ea489b6892adc9e40fedcaf501a5851783bcda5e0d7bdf3d9c9ccc",
+      "source_git_blob_sha": "ea294f87e4bae0e91029b6684e4c4de5ebed6b28",
+      "source_git_mode": "100644",
+      "bytes": 4486
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/agents/code-reviewer.md",
+      "sha256": "4b337557009c2040dbf81bc0371e3cea7ef44399f79ed1b3d263dca2bd1823d4",
+      "source_git_blob_sha": "cec99fb89e2d939456fd8cfbd0860b300ea06a21",
+      "source_git_mode": "100644",
+      "bytes": 2806
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/agents/code-simplifier.md",
+      "sha256": "66179a79650536bbc2d195bd0eab734dae6ef366e3899faed078223a43b575c7",
+      "source_git_blob_sha": "cbce5c4af55978d28ed169a5952ad5ac8b226929",
+      "source_git_mode": "100644",
+      "bytes": 3606
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/agents/knowledge-curator.md",
+      "sha256": "5fed47ef12cdee378c004d605f66c79cb47594ccc4dcc6d466c9c5a894712754",
+      "source_git_blob_sha": "d6dad4a7ad73864b5cc5a34a3b24306b21263657",
+      "source_git_mode": "100644",
+      "bytes": 3848
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/agents/security-auditor.md",
+      "sha256": "6e43de9de6f75b8eeeb93e0659d8c41c8dae962fc031aad575f9508ac35cd717",
+      "source_git_blob_sha": "aaadcbe6001bb33d43962d25efaa2a32df6451b0",
+      "source_git_mode": "100644",
+      "bytes": 4581
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/agents/session-analyzer.md",
+      "sha256": "4b508c311550d668623c00907bd862c7bb4de24d660fe8d216cf9397d6c3875b",
+      "source_git_blob_sha": "0412b9be11e0568a5c7e8469c0a25d8ddf27a3d7",
+      "source_git_mode": "100644",
+      "bytes": 4349
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/README.md",
+      "sha256": "d4b147e807660331701c1f31cf7b2262e3ca3dfe9a09d7d61820b62bea582012",
+      "source_git_blob_sha": "ae8a684e9d8757731176ca759e0aafa8f3672c5c",
+      "source_git_mode": "100644",
+      "bytes": 22753
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/cleanup.md",
+      "sha256": "0e63019689f04a8ed842c38fb37dda71105ffe6e15b58697bab315d10557bc08",
+      "source_git_blob_sha": "768f0105cc772d755806c21c79715dcb8915a42b",
+      "source_git_mode": "100644",
+      "bytes": 3257
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/commit.md",
+      "sha256": "6e070f9ab0ebc420abf86a102c9eba8127a184bf83cc39d0244f9ac3fffbd282",
+      "source_git_blob_sha": "5551fc0cf6fd52e510f78294da2e350e35f80a86",
+      "source_git_mode": "100644",
+      "bytes": 1388
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/distill.md",
+      "sha256": "96cd9c741dbd048dcb529ea88124ba5cb221fcb4362fd3f8f35cc9f0c2b7b884",
+      "source_git_blob_sha": "20b98c55f231e83c2910e20765b4c75ccda95681",
+      "source_git_mode": "100644",
+      "bytes": 2266
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/example.md",
+      "sha256": "fe124393d19f9d42b9118589aa0bf6debabe1e0b7ad183478d9f6da5b865649b",
+      "source_git_blob_sha": "8082ec31e9e83eb0c85151eb9e9052df8de684c0",
+      "source_git_mode": "100644",
+      "bytes": 2375
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/flow.md",
+      "sha256": "210ec3fae13d3cb3fe166ae8ee5beb0dcedb199b8bdd67537152965c90113ffa",
+      "source_git_blob_sha": "6589c43851f18d1a9e646cdbb22f955518a00984",
+      "source_git_mode": "100644",
+      "bytes": 1858
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/focus.md",
+      "sha256": "00877baaa1c04b0bc4785f00af3493efa473a5ec32b5514f35b556048f10d4ac",
+      "source_git_blob_sha": "45ba424bf1a3061f897b3c8ac28c89252d38700a",
+      "source_git_mode": "100644",
+      "bytes": 11384
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/improve.md",
+      "sha256": "7b7dad5fdd64b7f4d2d75e58b1c25f1619f86ae52bcc4d5eac1f6070b270c0b7",
+      "source_git_blob_sha": "2c2e20a2a0a319a097fc8b745c4f8cd053642a26",
+      "source_git_mode": "100644",
+      "bytes": 2007
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/jira.md",
+      "sha256": "4743a7489d37d9714c4f6eb970d073d552c460bd097f856bfa0a03a31bbdc3bf",
+      "source_git_blob_sha": "7f78ed0e10b511426aeb98d53bab617baca49d02",
+      "source_git_mode": "100644",
+      "bytes": 7639
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/mem.md",
+      "sha256": "6da03cbb948ad7b7db212ed4cb3b60a7af11f6af3dd12886da688b234ce5d044",
+      "source_git_blob_sha": "4e0bfb91997a3eec71dac843b4e712e621fab740",
+      "source_git_mode": "100644",
+      "bytes": 1211
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/pattern.md",
+      "sha256": "d2804b68dd6630d096ceeab73d844a58c62ad5d7c32039ec63118ef63eb8732b",
+      "source_git_blob_sha": "e6f340d3e3e01efcd91ae5a3475daee2019cb0a2",
+      "source_git_mode": "100644",
+      "bytes": 1678
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/permission.md",
+      "sha256": "6ef6bf39c5f09d7bb7a54d7736293fa9bcad51415cccba8683e56ec0b6a9bc92",
+      "source_git_blob_sha": "92fa369c33c41c377ba6165b5628b34c052f8fc7",
+      "source_git_mode": "100644",
+      "bytes": 8778
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/pr-poll.md",
+      "sha256": "78bed768d622d78ba24ca9f0a3ed360aacd5bd985bf205b94e387697113fc225",
+      "source_git_blob_sha": "40ed8e1b58ef078edf10de36cf35c757e4742032",
+      "source_git_mode": "100644",
+      "bytes": 4885
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/pr-review.md",
+      "sha256": "2d4a4b55f7ef421902772e28397c6d156851241ed8c9f601a80cd16e6b07edb2",
+      "source_git_blob_sha": "f0ad57faf32850de24506ce242ec0b716adf514d",
+      "source_git_mode": "100644",
+      "bytes": 13579
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/pr.md",
+      "sha256": "d17c409911d8efa14e5a5e79e9994b3dc3271bcd1f5453a67ee49186056afa78",
+      "source_git_blob_sha": "5a56804391c9a05b41977e00a598ef0b6d54a5b2",
+      "source_git_mode": "100644",
+      "bytes": 15394
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/recap.md",
+      "sha256": "6b6ee8bf17a401506efcde75f755a6a75adeab40abfd483868680c28b40a127a",
+      "source_git_blob_sha": "00b82af0b49feb66e9031784ef0e9df268489c31",
+      "source_git_mode": "100644",
+      "bytes": 4935
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/review.md",
+      "sha256": "af005b05cbd899ef8d69d94fdebdd7bb09d5af1c263a0afe58d3985ecc93b7fa",
+      "source_git_blob_sha": "2b9a19b02cf6906e53143bbcf6f7bba941186c3a",
+      "source_git_mode": "100644",
+      "bytes": 4065
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/search.md",
+      "sha256": "7c5f017067e6fe71cd0c307c699f5ec58a89071dc12fcdfc7ffc343504d242cf",
+      "source_git_blob_sha": "b03e15f7183b773f76d8482e351beeb01913749e",
+      "source_git_mode": "100644",
+      "bytes": 2050
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/share.md",
+      "sha256": "4afdaffbbf9f55c9e98a5765d7bee0edc11cf349deb7325a10c036bc2bb4bff4",
+      "source_git_blob_sha": "c940a0d539f363d5db5dbba3d8c011a22ca74f05",
+      "source_git_mode": "100644",
+      "bytes": 1347
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/summary.md",
+      "sha256": "6a452329a54757e94edffd140c944b46ebb9cdb64a494e4fab9b7a5099edac26",
+      "source_git_blob_sha": "8e66f413ec1ab76c65400cf831c455fd059afc78",
+      "source_git_mode": "100644",
+      "bytes": 3519
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/assets/commands/td.md",
+      "sha256": "946849d2fd5724fe1273e068feee12f778543c2c098de83879d7631d81b79662",
+      "source_git_blob_sha": "1ee03af479e9b5642e6251202e3350f49066ec5c",
+      "source_git_mode": "100644",
+      "bytes": 14293
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/auto-captured/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/current.md",
+      "sha256": "d77b7ee5aa1250a35a250730c0bd502159cce66757460adb5f5b801c1481c90a",
+      "source_git_blob_sha": "e48a158bd8fad9cc09e962d0d7c7a556538b38c5",
+      "source_git_mode": "100644",
+      "bytes": 100
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/examples/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/flows/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/knowledge-base/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/knowledge-base/git-workflow-patterns.md",
+      "sha256": "2d62c94a5796e5a05585fbcf10d7fc78a5cbc94a3e112af4054667c54c155cad",
+      "source_git_blob_sha": "0b4b97d85f664788ecca898383f91b4a906f199c",
+      "source_git_mode": "100644",
+      "bytes": 4210
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/knowledge-base/github-api-patterns.md",
+      "sha256": "d1e563259e39337afbe9a3e993218c27ce1c8d38be86b80b9f3679bc9589ab30",
+      "source_git_blob_sha": "afb1e2d76adeaa1ae30ff069937804c9278ae824",
+      "source_git_mode": "100644",
+      "bytes": 4737
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/knowledge-base/heredoc-quoting.md",
+      "sha256": "fe1b3acb4b92352be47c2fa8ce6976846b0d0fd5bac195429c4b3019acc6401b",
+      "source_git_blob_sha": "d239ddd8250dc35e4ee53678390649e1ce17efeb",
+      "source_git_mode": "100644",
+      "bytes": 3809
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/learnings/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/learnings/2025-12/23/17.23_no-footer-in-github-issues.md",
+      "sha256": "bbd96aacb98ad72c6f873fd2e846ba05c025681e587d4188c329483be1e7f0fb",
+      "source_git_blob_sha": "88494c0013dddae2676430afd8c6216de3af4ff2",
+      "source_git_mode": "100644",
+      "bytes": 985
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/logs/activity.log",
+      "sha256": "d80f3bbc08e13a4326b4a5505726182023bf0ef6f477ff2b173b04ef0e8755d5",
+      "source_git_blob_sha": "0ac5b88bdb648801364329127376c201688b591a",
+      "source_git_mode": "100644",
+      "bytes": 3350
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/patterns/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/12/retrospective_2026-01-12_114152.md",
+      "sha256": "5e98778cc82d128cb1e613e61bef5aa25aa11f88bf5357d1eabd1577d44b05e8",
+      "source_git_blob_sha": "a7f2faf19a613e5d9442a974e57673e7fb3ab1be",
+      "source_git_mode": "100644",
+      "bytes": 4096
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-09_182730.md",
+      "sha256": "a8c20e4ae31f52c60c15dd001a8d5db5bab7d5acc2f34c6775198507aa3f391a",
+      "source_git_blob_sha": "783b47ded43f4315b7ce68e4b709f94daa350e7a",
+      "source_git_mode": "100644",
+      "bytes": 3828
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-09_193400.md",
+      "sha256": "82972ee882a4aaa8561bd81e8f0eebb6b90695b77f6d2bfb08b63f3fd846967f",
+      "source_git_blob_sha": "e53bfd1eaf5878b4b68a12ee8cf0e624becfea99",
+      "source_git_mode": "100644",
+      "bytes": 3817
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-09_203700.md",
+      "sha256": "bbe8da21f00cf5f9559ffc173ecf267c6014501c86d13c3ab373b0707e5d9d15",
+      "source_git_blob_sha": "40f2c57a7f6e851167fcf2b7c3a69c01b673927f",
+      "source_git_mode": "100644",
+      "bytes": 3766
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-09_211600.md",
+      "sha256": "d9a69a5c81c8a43b87f855f9a3db2385a03c8155afdc2b5f81d71625ce204922",
+      "source_git_blob_sha": "424dfc2866ff2d56fa50830302ace1b8257e6cfa",
+      "source_git_mode": "100644",
+      "bytes": 3715
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-10_092500.md",
+      "sha256": "bcd8e8ce3f19281b3ab2a40591970bcc8fec3842e8c211682c195ccc858b0bcf",
+      "source_git_blob_sha": "0a87e133dc61bf917c3d275aee77a18871e41da9",
+      "source_git_mode": "100644",
+      "bytes": 5268
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-10_111725.md",
+      "sha256": "22b4ac962e53bc52724d91ad57021fb191a10606f6aa6219bdb50baaa2fea95c",
+      "source_git_blob_sha": "494e8130cb6893eeacb7e49c24e0221af257a736",
+      "source_git_mode": "100644",
+      "bytes": 3974
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-14_022800.md",
+      "sha256": "9dd824a40e634d3e945c200dfe20faecd53bee40fd517ede9e29c45ee116b1a5",
+      "source_git_blob_sha": "2db77abe5a65e2f4fa6a081ad03dc9d4524ea058",
+      "source_git_mode": "100644",
+      "bytes": 3553
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-14_032400.md",
+      "sha256": "d4ce49cabf620b41b6c7f7652fd194b9161254778a431df1102fcbf39cceca0c",
+      "source_git_blob_sha": "037b88c3d05ada2ae50eb4eb22666a3e7cab2892",
+      "source_git_mode": "100644",
+      "bytes": 4226
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-14_225435.md",
+      "sha256": "c76917f8160ccd8aa875b7fa035cd9938e458a76bd92bd8fdbfc36ef25d0afce",
+      "source_git_blob_sha": "dd63a1a477c43548d2840f257b16de09c385e543",
+      "source_git_mode": "100644",
+      "bytes": 4404
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-14_230857.md",
+      "sha256": "c6eb5e33d99a2b7fdf5354fae99e029750a2932f20635f7acd44dfcc04ab5022",
+      "source_git_blob_sha": "97607db3c2253422e7281fa6659b17d5893a0801",
+      "source_git_mode": "100644",
+      "bytes": 3141
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-15_000912.md",
+      "sha256": "8d1a3fbec50e4b03271f59ba16bf213c20ca7f12a62c88553f79a3fa28bfe604",
+      "source_git_blob_sha": "61e57fae981928a1b39d5758dfb79a9ddfdbb258",
+      "source_git_mode": "100644",
+      "bytes": 3746
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-15_003021.md",
+      "sha256": "3f188f9ced44a5d17808fe9e35a5e68c02cb086f48868369cc9a16622a9fa375",
+      "source_git_blob_sha": "e342dac54862b220031409346f2ca062c2ef164f",
+      "source_git_mode": "100644",
+      "bytes": 3926
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-15_004629.md",
+      "sha256": "2f20f54231bf51d5e2bc93d4638cf152c92f87f9fa09da8e26ad816f23257133",
+      "source_git_blob_sha": "366698bb719e9b716f20d4578191b0e3bac09535",
+      "source_git_mode": "100644",
+      "bytes": 4859
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-15_010945.md",
+      "sha256": "c3fffd3c41148856940401669ce4b84540afba706e66d19bf5d6581d03099bc9",
+      "source_git_blob_sha": "34f48ffb5740fe933df162eb6e8423137a662971",
+      "source_git_mode": "100644",
+      "bytes": 4793
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-15_192930.md",
+      "sha256": "29233de258d2afbaf6f8004fd79f472020f27df1845de1f35c472a56252ff2a0",
+      "source_git_blob_sha": "5bb05086e826e62a6a81a51c295bd928ba60f7e4",
+      "source_git_mode": "100644",
+      "bytes": 4638
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-15_200134.md",
+      "sha256": "aec3d7b66bcd63a236bc1a803b75fcaf0c8e41d866d6980e3c9fc42d065cff8a",
+      "source_git_blob_sha": "541c36895943c0df9d64dc431715d73d76b94893",
+      "source_git_mode": "100644",
+      "bytes": 3591
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-15_223200.md",
+      "sha256": "79e63c60f3d5503b5dcebef76e8c1c66952398aba5d535106d33b17541ebb71d",
+      "source_git_blob_sha": "fd3cafd37adb276e856810a5cd5f47f295afc069",
+      "source_git_mode": "100644",
+      "bytes": 5102
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-15_231500.md",
+      "sha256": "cfef27edb907c1aa0be350554288830331dc7de7caf7ed77c44a981582585ada",
+      "source_git_blob_sha": "10b40c2067afd41df7048a66583a4836e3af5590",
+      "source_git_mode": "100644",
+      "bytes": 4883
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-15_234500.md",
+      "sha256": "019404627789c94a13e234f3590cd6c8d4a8aa56ec1ea5f1ee9cca0c823cae9c",
+      "source_git_blob_sha": "22bf766d43d91cb8469f5d785a3c78a40e530b74",
+      "source_git_mode": "100644",
+      "bytes": 3689
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-22_232800.md",
+      "sha256": "a86671e89fdb4dfb86d520dacef50d373ad7689917a8ff53dc3f54b6f42b4777",
+      "source_git_blob_sha": "e260458c7f6a399b6def20383ee8f28f0ffe9d51",
+      "source_git_mode": "100644",
+      "bytes": 4294
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-23_152435.md",
+      "sha256": "51c6391a86c7be1a9eb406f58c63c4890648bae4c83d43cae2cb49d8cccb0f68",
+      "source_git_blob_sha": "be33baba0b54bc9297d4c85ec957ae4df0ea3f06",
+      "source_git_mode": "100644",
+      "bytes": 3705
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/retrospective/2026-01/retrospective_2026-01-23_165317.md",
+      "sha256": "93dee214a306082d8bd881aeb95c35b0615f148d48d1d5f9a414c4fd0c555859",
+      "source_git_blob_sha": "cb5cd89edf152e6c863248e373ef77d92f922a99",
+      "source_git_mode": "100644",
+      "bytes": 5700
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/shared-knowledge/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/docs/summaries/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/hooks.json",
+      "sha256": "38f71d4e23368b1d075eba8fc1ace5f5697fc607cbd9c480bb3f2d425d09ee28",
+      "source_git_blob_sha": "37a7dd84820cbecd81eb1292d205bd3d7e574c53",
+      "source_git_mode": "100644",
+      "bytes": 1095
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/references/distill-template.md",
+      "sha256": "c2c9a56c66b58a9d1e77e5a41fd2da84704e090de4824b5a696ac1e2463071c4",
+      "source_git_blob_sha": "a36202fdcc9fad16b3e4cf233799ddcbd1c8dff2",
+      "source_git_mode": "100644",
+      "bytes": 2936
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/references/improve-workflow.md",
+      "sha256": "fe16758a1e09a2fb447f491c8f0221bdf6a05feeaf758c63937e3fe5bc735ef8",
+      "source_git_blob_sha": "6e27c25424436196e8bc8f8fa0c582fc605c8533",
+      "source_git_mode": "100644",
+      "bytes": 2866
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/references/jira-integration.md",
+      "sha256": "1cfe55b330a349f942767a74b810b71470e4e72a12928d690dd42849e3386a06",
+      "source_git_blob_sha": "5d6945eaa9d4e8ce988ce989e8c6bf6fdbe0110b",
+      "source_git_mode": "100644",
+      "bytes": 11234
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/references/mem-template.md",
+      "sha256": "d2c16ffe534f39bf809f138a94a1d12ec2b99c0e74e8f50c4b698afaa7ef559a",
+      "source_git_blob_sha": "a9993efa4c3e74b53ef1a8e783032c7d7b1ead09",
+      "source_git_mode": "100644",
+      "bytes": 1128
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/references/td-template.md",
+      "sha256": "5317c388c781a4b6046f371fa5a316bf13f0638ad67b4422a066d77efb1e471e",
+      "source_git_blob_sha": "e1eeb7b19cb8e7919f0bcf8e30a656560dbca22f",
+      "source_git_mode": "100644",
+      "bytes": 4808
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/scripts/ai-capture.sh",
+      "sha256": "35d8db371847c0ddb05549bc3bb84dc7e01d89886cdf7be6977a690ead6f7ee2",
+      "source_git_blob_sha": "b025be07ec3b301e3d8d5f7cceecf1eab041d780",
+      "source_git_mode": "100644",
+      "bytes": 7041
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/scripts/auto-capture.sh",
+      "sha256": "37d2963481d0303454005fa1d3d99aa7e465681cc2fd79bb03f4653c624a0ceb",
+      "source_git_blob_sha": "82293da22e7ab0ae9987896047cd24fe61a92b84",
+      "source_git_mode": "100644",
+      "bytes": 4426
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/scripts/build-index.sh",
+      "sha256": "20da00bdb1b419eead2dfa5333728a8d894f10b4dd9ffbfacd859f85296176e9",
+      "source_git_blob_sha": "e7b76d2a03074b03cbe4b78c3340422ebfcab38f",
+      "source_git_mode": "100644",
+      "bytes": 5366
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/scripts/claude-wrap.sh",
+      "sha256": "e24aa2021e161682b67581318d56c328a657d078c4b00b304ab34fbd9421c8a3",
+      "source_git_blob_sha": "3b59818293fc216344108722dfc24dc3c80742da",
+      "source_git_mode": "100644",
+      "bytes": 4510
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/scripts/cleanup.sh",
+      "sha256": "7fc5b495b51040b442b60e460593dc48de70922ae250fdd6d41bf69e67693d4d",
+      "source_git_blob_sha": "ad074f6969f25ce57be59619dcbddcee20a76bcc",
+      "source_git_mode": "100644",
+      "bytes": 11952
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/scripts/consolidate.sh",
+      "sha256": "b33fd0830b18f1e4f2a9a2ba94606e44aa60e04c00a864c7ba773f648ba65af5",
+      "source_git_blob_sha": "d121ca1e1e4993af0ff1119017182b4fceb3cf4c",
+      "source_git_mode": "100644",
+      "bytes": 18433
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/scripts/init.sh",
+      "sha256": "f2fdeba0e5750b6f51d57cb63b3a0ea8c228e7be482060682bef6fc7219faadc",
+      "source_git_blob_sha": "f2a43664472d71bf6b81bf8aa1c66c65c0cd0252",
+      "source_git_mode": "100644",
+      "bytes": 4560
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/scripts/jira-client.sh",
+      "sha256": "47775de4e8ac292a28156953fe8c42ddb9daa7a5e5e74e6562189ac9254d9839",
+      "source_git_blob_sha": "764ca4bd9752d0a2f5caa449fb6cefdb0248595e",
+      "source_git_mode": "100644",
+      "bytes": 41505
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/scripts/notify.sh",
+      "sha256": "0703f2b6c364df893d853e09e0823d00ecd7141797d06fd0cee921e108a313da",
+      "source_git_blob_sha": "423011ae977d825a30e6458c0f026ecb5f8a8921",
+      "source_git_mode": "100644",
+      "bytes": 3645
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/scripts/pr-review-poll-start.sh",
+      "sha256": "bc459dd42b8879f7102f1064027aa1d6150ee4d4721d4e0e08db2b840238e7da",
+      "source_git_blob_sha": "dd602e44d81a56fa782983385400db6fdac26569",
+      "source_git_mode": "100644",
+      "bytes": 2668
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/scripts/pr-review-poll-status.sh",
+      "sha256": "c46ec4bd309415acdad92827c74e8e70b9f03006f35fba892806f80701e797ee",
+      "source_git_blob_sha": "e32cdd82a0c1b57bb93eaf809cb6724f1ea3db22",
+      "source_git_mode": "100644",
+      "bytes": 2364
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/scripts/pr-review-poll-stop.sh",
+      "sha256": "ad141b830929eccb112a733df9ebea0f608e439c4bda23baa6928e62771d7f5f",
+      "source_git_blob_sha": "2e47b58236d3461c6fa0fd66df33f4e6861fe51c",
+      "source_git_mode": "100644",
+      "bytes": 1035
+    },
+    {
+      "source_path": "skill-flow/data/skills-refined-36k/skillsmp/knowledge-management/scripts/pr-review-poll.sh",
+      "sha256": "d496bda11cf3a136d8d0f6f7985c20cc8955f3089f8e4f78dab7b4375f045e89",
+      "source_git_blob_sha": "217696a8cc91b0f559edbc4d87040f936e7f87ab",
+      "source_git_mode": "100644",
+      "bytes": 19202
+    }
+  ]
+}

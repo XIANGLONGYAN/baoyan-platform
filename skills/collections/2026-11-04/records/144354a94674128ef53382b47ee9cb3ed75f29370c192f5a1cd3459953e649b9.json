@@ -4,14 +4,15 @@
   "source_url": "https://github.com/garrytan/gbrain/blob/79dc93ee3311ade04c47866c54ab96e130ec7982/plugin/skills/academic-verify/SKILL.md",
   "source_path": "plugin/skills/academic-verify/SKILL.md",
   "source_commit": "79dc93ee3311ade04c47866c54ab96e130ec7982",
-  "retrieved_at": "2026-11-04T16:36:02.782092+00:00",
+  "retrieved_at": "2026-11-04T19:58:59.162022+00:00",
   "source_git_blob_sha": "2bb1cbd3b99c200f724dc6901b6f0c589be459e5",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 31519,
   "discovery_origins": [
     "skillsmp:initial:mentor:advisor selection",
-    "skillsmp:initial:planning:study plan"
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:pagination-followup:academic cv:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -25,7 +26,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:36:02.782092+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "academic-verify",
   "description": "Verify a research claim or academic citation by tracing it through publication → methodology → raw data → independent replication. Routes through perplexity-research for the actual web lookup, then formats results as a citation-checked brain page. Use when a book/article/conversation cites a study and you want to confirm the claim is real, replicated, and accurately characterized.",
   "sha256": "0a73923e788143098c488ce869c50b1cc9d5b8a2e99ec654039a3ef6d9099d23",
@@ -42,6 +49,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/garrytan/gbrain/79dc93ee3311/plugin/skills/academic-verify/SKILL.md",
   "resource_files": [
     {
@@ -72,8 +80,5 @@
       "source_git_mode": "100644",
       "bytes": 1423
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

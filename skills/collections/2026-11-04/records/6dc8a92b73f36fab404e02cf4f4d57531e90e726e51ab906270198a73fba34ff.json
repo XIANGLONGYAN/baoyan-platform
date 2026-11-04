@@ -4,7 +4,7 @@
   "source_url": "https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills/blob/b1f9b6e3306f8d870e23b2023057bf730090036f/skills/pptx-posters/SKILL.md",
   "source_path": "skills/pptx-posters/SKILL.md",
   "source_commit": "b1f9b6e3306f8d870e23b2023057bf730090036f",
-  "retrieved_at": "2026-11-04T16:09:56.183082+00:00",
+  "retrieved_at": "2026-11-04T21:59:19.259077+00:00",
   "source_git_blob_sha": "a7d896883f9180749c54ba61b17f4ebd46f03e60",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
@@ -16,14 +16,21 @@
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page4",
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page5",
     "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page6",
-    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page7"
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page7",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:09:56.183082+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "pptx-posters",
-  "description": "Create research posters using HTML/CSS that can be exported to PDF or PPTX. Use this",
+  "description": "Create research posters using HTML/CSS that can be exported to PDF or PPTX. Use this skill ONLY when the user explicitly requests PowerPoint/PPTX poster format. For standard research posters, use latex-posters instead. This skill provides modern web-based poster design with responsive layouts and easy visual integration.",
   "sha256": "e3b348f69ff8dc37cb93577f495d76bf5cba52f2bb15c7b3d1e9629f9689d53a",
   "candidate_categories": [
     "information",
@@ -33,13 +40,48 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/FreedomIntelligence/OpenClaw-Medical-Skills/b1f9b6e3306f/skills/pptx-posters/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pptx-posters/assets/poster_html_template.html",
+      "sha256": "4b58e0efd555e95a7f6377d2e22109b3ede9cbf827909442c662586bacc7b8ed",
+      "source_git_blob_sha": "dfe151b6a7fe883eabddb78960e77106f9cfabb4",
+      "source_git_mode": "100644",
+      "bytes": 5643
+    },
+    {
+      "source_path": "skills/pptx-posters/assets/poster_quality_checklist.md",
+      "sha256": "1f2d89a68410b197f8d656cc29c3b798a7de83328ebf4c9dc042df4d71e67275",
+      "source_git_blob_sha": "9338688b0ef14a10c9114871ebd595b951fa256b",
+      "source_git_mode": "100644",
+      "bytes": 11172
+    },
+    {
+      "source_path": "skills/pptx-posters/references/poster_content_guide.md",
+      "sha256": "2af1cbfa45878041de15459ccbac49f85f810d045ed5231a011bee5f54641b26",
+      "source_git_blob_sha": "dd97de4ed589f77d71ef0ac7868edfd9a690cfcf",
+      "source_git_mode": "100644",
+      "bytes": 20361
+    },
+    {
+      "source_path": "skills/pptx-posters/references/poster_design_principles.md",
+      "sha256": "6c3618133764687a19f30f563805bbf13996f818ba267cfbd5bbc908b9f7102b",
+      "source_git_blob_sha": "2454bff07be64dc4360b55b46b08342190f9d0bd",
+      "source_git_mode": "100644",
+      "bytes": 22916
+    },
+    {
+      "source_path": "skills/pptx-posters/references/poster_layout_design.md",
+      "sha256": "f674c0fe352321b9bc0eb2be09d95379714a6b77624689ba100da4898c4f20df",
+      "source_git_blob_sha": "b00a58428a110748988fecc41e503ceef947cf8a",
+      "source_git_mode": "100644",
+      "bytes": 22327
+    }
+  ]
 }

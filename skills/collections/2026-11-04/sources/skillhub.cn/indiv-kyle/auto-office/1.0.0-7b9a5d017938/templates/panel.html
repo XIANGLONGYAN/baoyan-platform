@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>办公指令台</title>
+<link rel="stylesheet" href="/static/panel.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <path d="M3 9h18M9 9v12"></path>
+        </svg>
+      </span>
+      <div class="brand-txt">
+        <h1>办公指令台</h1>
+        <p>文字 · 表格 · 演示，三套机制化命令</p>
+      </div>
+    </div>
+    <div class="status" id="status" title="环境状态"></div>
+    <div class="top-actions">
+      <button class="btn ghost" id="btn-outdir">输出目录</button>
+      <button class="btn ghost" id="btn-doctor">环境体检</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="sidebar">
+      <nav class="tabs" id="tabs"></nav>
+      <div class="cmdlist" id="cmdlist"></div>
+      <div class="sidebar-foot">
+        <span id="cmd-count"></span>
+      </div>
+    </aside>
+
+    <section class="work">
+      <div class="panel formwrap">
+        <div class="formhead">
+          <h2 id="form-title">选一条命令</h2>
+          <p id="form-desc">左侧点一条命令，这里会按它的参数自动生成表单。</p>
+          <code class="usage" id="form-usage" hidden></code>
+        </div>
+        <div class="form" id="form"></div>
+        <div class="formactions">
+          <button class="btn primary" id="btn-run" disabled>运行</button>
+          <button class="btn ghost" id="btn-clear" disabled>清空</button>
+          <button class="btn ghost" id="btn-help" disabled title="显示这条命令的完整选项">命令行用法</button>
+          <span class="hint" id="run-hint"></span>
+        </div>
+      </div>
+
+      <div class="panel console">
+        <div class="conhead">
+          <span class="dot" id="job-dot"></span>
+          <b id="job-title">日志</b>
+          <span class="spacer"></span>
+          <span class="state" id="job-state">空闲</span>
+          <button class="btn ghost small" id="btn-cancel" disabled>取消</button>
+        </div>
+        <pre class="log" id="log">准备就绪。左侧选一条命令，填好参数，点「运行」。</pre>
+        <div class="results" id="results"></div>
+      </div>
+    </section>
+  </main>
+
+</div>
+<script src="/static/panel.js"></script>
+</body>
+</html>

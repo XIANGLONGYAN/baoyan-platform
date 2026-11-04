@@ -1,0 +1,192 @@
+{
+  "id": "Light0305/Light-skills@6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9:skills/light-research-ethics/SKILL.md",
+  "repository": "Light0305/Light-skills",
+  "source_url": "https://github.com/Light0305/Light-skills/blob/6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9/skills/light-research-ethics/SKILL.md",
+  "source_path": "skills/light-research-ethics/SKILL.md",
+  "source_commit": "6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9",
+  "retrieved_at": "2026-11-04T20:04:03.977090+00:00",
+  "source_git_blob_sha": "152b92ac6a93f06e4e475348b8a76b98399659b8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 855,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:推免:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "light-research-ethics",
+  "description": "Light 科研诚信与伦理全生命周期常驻红线门:在研究分诊、审批、采集、变更、分析、投稿、发布与出版后检查 学术不端/数据造假/统计自洽/结论夸大/幻觉与撤稿 引用/自我抄袭/隐私/版权/署名与 AI 披露/软著专利权属/论文工厂洗稿等风险,把\"别造假别夸大\"从口头建议 落成**可机检、可阻断、可被总控 run_checkpoint 聚合的机读门**(产 light.findings.v1,Critical fail → exit 1)。 何时用:投稿/camera-ready 前、数据或代码发布前、软著提交前、涉人或涉动物实验设计时——这些是硬闸门; 以及任意写作/分析/引用任务的后台诚信扫描。触发词:伦理 / 诚信 / 学术不端 / 造假 / p-hacking / 夸大 / SOTA / 撤稿 / 查重 / 抄袭 / 隐私 / IRB / 知情同意 / 署名 / AI 披露 / 论文工厂 / 软著权属。核心纪律:**信号≠定罪**, AI 不能自评 → 一律\"机读门 + 人工复核\";查不到写\"待核查/UNRESOLVED\",绝不编造;全程在线核实、零本地知识库、零付费 key。",
+  "sha256": "b791566e9b04b321be636bccc2a84042a496e6ac3e7a4b09b5f6f69a66855474",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Light0305/Light-skills/6b44f57d1274/skills/light-research-ethics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "_shared/README.md",
+      "sha256": "4d43530a0dfecdbce2d33f26b8be04a792e164f0beb0a5bb50877624ab86ac6f",
+      "source_git_blob_sha": "58d26af4c383f7c5b0b8b97a86f5bbae71f6546f",
+      "source_git_mode": "100644",
+      "bytes": 6564
+    },
+    {
+      "source_path": "docs/competitors/research-ethics.md",
+      "sha256": "30c78496e6a5200755c2d38788b446d328bdef767648c54f06122b9195f7a7f5",
+      "source_git_blob_sha": "8521f9b68a9849a88076ab653d6c48c640ce85ca",
+      "source_git_mode": "100644",
+      "bytes": 16393
+    },
+    {
+      "source_path": "skills/light-orchestrator/scripts/run_checkpoint.py",
+      "sha256": "2fa96875b88fa8d3fbb9193fae4a3597eda7f2af22dec1fbb5bc52140ead9a74",
+      "source_git_blob_sha": "30c036129a6f5b340eba7d9e752882fd1a829747",
+      "source_git_mode": "100644",
+      "bytes": 26067
+    },
+    {
+      "source_path": "skills/light-research-ethics/assets/authority-packet.example.json",
+      "sha256": "4461e8ea25c1508850b47b632e7166f587ac6cd7f64e9da42e37a688c2ce37dd",
+      "source_git_blob_sha": "dfd73335dcb76ddcf7ee3f87f5f516e90e620ea3",
+      "source_git_mode": "100644",
+      "bytes": 1117
+    },
+    {
+      "source_path": "skills/light-research-ethics/assets/consent-scope-packet.example.json",
+      "sha256": "702a712ef293f63f3d29917ebee4f55d7f3140e9bdc42bda3d756738b1035f0a",
+      "source_git_blob_sha": "43fa3d396e156e4f82bec94367728d0932d3ed77",
+      "source_git_mode": "100644",
+      "bytes": 1729
+    },
+    {
+      "source_path": "skills/light-research-ethics/assets/ethics-evidence-packet.example.json",
+      "sha256": "5f2bd0b7246b5369bcbf8903455962bcc53613476a8944cdb5006a02fe12c1db",
+      "source_git_blob_sha": "15ad03449d9d77424bd538911e8724195ff2cfb1",
+      "source_git_mode": "100644",
+      "bytes": 3575
+    },
+    {
+      "source_path": "skills/light-research-ethics/assets/ethics_review_template.md",
+      "sha256": "a473736d33e4920d0c27955be980bdf583e49b4714c7b60211b67bfc799e6b4c",
+      "source_git_blob_sha": "bdc320ac2e9f72fc5d18bdde9a62d8b6a876780e",
+      "source_git_mode": "100644",
+      "bytes": 4924
+    },
+    {
+      "source_path": "skills/light-research-ethics/assets/risk_checklist.md",
+      "sha256": "6a2dca009f23bcc204136d78491116c10b519ec6399fcb5be505bb8859d19d79",
+      "source_git_blob_sha": "f65ebf140e09bdd0213091f58d96b621866d089a",
+      "source_git_mode": "100644",
+      "bytes": 8022
+    },
+    {
+      "source_path": "skills/light-research-ethics/references/cn_compliance.md",
+      "sha256": "03ded49a36ec1267abf8980dcbb335525d96d2c48ea539696b185ce5fc1277a8",
+      "source_git_blob_sha": "0017a2b1e36b008976453321a18abd120171d6e7",
+      "source_git_mode": "100644",
+      "bytes": 7266
+    },
+    {
+      "source_path": "skills/light-research-ethics/references/decision_trees.md",
+      "sha256": "6f3d4ed2c3527673430c46bf0861122c02fd4bd95907aa9c3ef3b0bd34c02173",
+      "source_git_blob_sha": "fb4332edcd7a5af96611ea0789c515296ffd2a20",
+      "source_git_mode": "100644",
+      "bytes": 9729
+    },
+    {
+      "source_path": "skills/light-research-ethics/references/ethics-resource-map.md",
+      "sha256": "32524a69ffeb60fc8bb8c694cb29247d6ad0f5791e48b473112cf22eb2217bcb",
+      "source_git_blob_sha": "e6944cec47075c023b37cd0dae59db90683b70c7",
+      "source_git_mode": "100644",
+      "bytes": 12727
+    },
+    {
+      "source_path": "skills/light-research-ethics/references/retraction_flag_types.json",
+      "sha256": "d68e330ae0a6724ba3f8cdbed7487b6da8105d46746220e8b38a8dd4dbc42fab",
+      "source_git_blob_sha": "9645a3f9d1a286332b4da50283182907a2bbaa90",
+      "source_git_mode": "100644",
+      "bytes": 872
+    },
+    {
+      "source_path": "skills/light-research-ethics/references/tortured_phrases.json",
+      "sha256": "f7916f02e1f223b6e7d7d4f2915468f5f0e8ec84595737fc498b0a1256a35528",
+      "source_git_blob_sha": "1c75da07878534c7d8777e393d6c55579b3480e6",
+      "source_git_mode": "100644",
+      "bytes": 3915
+    },
+    {
+      "source_path": "skills/light-research-ethics/scripts/authority_lifecycle_gate.py",
+      "sha256": "f4037310aa78e76706832e5ee3db4a39e20f6b1c7d4bad8a954d18ef7105b32f",
+      "source_git_blob_sha": "13803d2c48dcd583512976f8fe845c5d3d38cee4",
+      "source_git_mode": "100644",
+      "bytes": 21210
+    },
+    {
+      "source_path": "skills/light-research-ethics/scripts/check_retractions.py",
+      "sha256": "613bba6b54e37ffa6ed1ab54f407deeb4705be71485d2eb9b7ae7abda833eb63",
+      "source_git_blob_sha": "a78886c5dfe77626e9cfde018c369d1c798b4398",
+      "source_git_mode": "100644",
+      "bytes": 9226
+    },
+    {
+      "source_path": "skills/light-research-ethics/scripts/claim_evidence_bind.py",
+      "sha256": "eed096bbb4861c361e5384a7dd3d6c1020dd4074af44e21b68486b2e2c7a2cc8",
+      "source_git_blob_sha": "e613267257a186a4a290018430e56dcbfa7e509e",
+      "source_git_mode": "100644",
+      "bytes": 18056
+    },
+    {
+      "source_path": "skills/light-research-ethics/scripts/consent_scope_gate.py",
+      "sha256": "5e750d25c330587bd172d3122974d193588a92ac109f0a3e4790d6881fe87ffd",
+      "source_git_blob_sha": "85b420eaa7ff8ff387a62daca69b74a8699ed587",
+      "source_git_mode": "100644",
+      "bytes": 26374
+    },
+    {
+      "source_path": "skills/light-research-ethics/scripts/ethics_evidence_gate.py",
+      "sha256": "c31569d622f14cdad2bae143396f1ea00dff426442a6ceb55cf62ecaa2740920",
+      "source_git_blob_sha": "6608573a7025aec44710ed1c988a55c5f8727c5d",
+      "source_git_mode": "100644",
+      "bytes": 31359
+    },
+    {
+      "source_path": "skills/light-research-ethics/scripts/extract_stats.py",
+      "sha256": "6f3e66b4293f3d22691dae1201aa5e644917df7f57aa5df73b9914f0aa29d524",
+      "source_git_blob_sha": "8377d95bee6f47bf5e2efc986fc6296e95e05af2",
+      "source_git_mode": "100644",
+      "bytes": 11299
+    },
+    {
+      "source_path": "skills/light-research-ethics/scripts/stat_consistency.py",
+      "sha256": "0494d7ddb67bcc1dad27dea92bbe92425d2143e300d1f564027bb0edede3e452",
+      "source_git_blob_sha": "6aacbfacfb04d13f4eb6249ca59724ede8700ac8",
+      "source_git_mode": "100644",
+      "bytes": 20915
+    },
+    {
+      "source_path": "skills/light-research-ethics/scripts/text_overlap.py",
+      "sha256": "2d007a204d6b2dffcbe82fd54f65f39c9a8093df880f877b7864166fcd8409be",
+      "source_git_blob_sha": "abe6908612e6afda7a876ed258ff07de21d5c811",
+      "source_git_mode": "100644",
+      "bytes": 9861
+    },
+    {
+      "source_path": "skills/light-research-ethics/scripts/tortured_phrase_scan.py",
+      "sha256": "1dad67ef8aba3d49587e8cae0162199377e9fd147fe18ad14a80f00d32abbe06",
+      "source_git_blob_sha": "89ad1eb762f6440c0c9d287c4da60313aee05096",
+      "source_git_mode": "100644",
+      "bytes": 7893
+    }
+  ]
+}

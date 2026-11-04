@@ -1,0 +1,57 @@
+{
+  "id": "eightmm/codex-science@79a408e0987dbad2e54e14469b74a84c95a42fa8:vendor/gdm-science-skills/skills/literature_search_biorxiv/SKILL.md",
+  "repository": "eightmm/codex-science",
+  "source_url": "https://github.com/eightmm/codex-science/blob/79a408e0987dbad2e54e14469b74a84c95a42fa8/vendor/gdm-science-skills/skills/literature_search_biorxiv/SKILL.md",
+  "source_path": "vendor/gdm-science-skills/skills/literature_search_biorxiv/SKILL.md",
+  "source_commit": "79a408e0987dbad2e54e14469b74a84c95a42fa8",
+  "retrieved_at": "2026-11-04T20:25:26.412785+00:00",
+  "source_git_blob_sha": "e42498627409416545ed227e61fba6dae00299fc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-search-biorxiv",
+  "description": "Browse, filter, and download life sciences, biology, and medical preprints from bioRxiv and medRxiv. Supports fetching paper metadata by DOI, and browsing by date range with category and keyword filters. Keyword filtering is local, so date ranges MUST be narrow (1-4 weeks) with a category to prevent timeouts.",
+  "sha256": "bb9477b5a0b8a5c34bbad8d27c54fa60d896f94bc828aaf244911a931de26978",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "vendor/gdm-science-skills/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/eightmm/codex-science/79a408e0987d/vendor/gdm-science-skills/skills/literature_search_biorxiv/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "vendor/gdm-science-skills/skills/literature_search_biorxiv/references/citation.bib",
+      "sha256": "95aeed57163bafc13c924cb8abc4bcfcf705d706186751e7c820fb5fc31ebefd",
+      "source_git_blob_sha": "4f5d5effe1ba45b2418a72d34b3996c1627b3c86",
+      "source_git_mode": "100644",
+      "bytes": 3018
+    },
+    {
+      "source_path": "vendor/gdm-science-skills/skills/literature_search_biorxiv/scripts/search_by_dates.py",
+      "sha256": "c23f61fb466e800a28528a72ab867929cbd85cff69c5a58695e3ac3a502a033d",
+      "source_git_blob_sha": "7658da4cbcc3088451fc6639742269a95c695252",
+      "source_git_mode": "100755",
+      "bytes": 8611
+    },
+    {
+      "source_path": "vendor/gdm-science-skills/skills/literature_search_biorxiv/scripts/search_by_doi.py",
+      "sha256": "84a17b2a3b4632a980888d7dfd5b0a114050fd195f5c3f2d760b58de35542f57",
+      "source_git_blob_sha": "b7294afc8fabb919ab131a084bbe0f6e08590de5",
+      "source_git_mode": "100755",
+      "bytes": 2101
+    }
+  ]
+}

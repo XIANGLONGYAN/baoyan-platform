@@ -1,0 +1,191 @@
+{
+  "id": "khoih-prog/skills@8ed31b437d83431543da83b5bb6643f31f347a55:skills/529279917/memory-persistence/SKILL.md",
+  "repository": "khoih-prog/skills",
+  "source_url": "https://github.com/khoih-prog/skills/blob/8ed31b437d83431543da83b5bb6643f31f347a55/skills/529279917/memory-persistence/SKILL.md",
+  "source_path": "skills/529279917/memory-persistence/SKILL.md",
+  "source_commit": "8ed31b437d83431543da83b5bb6643f31f347a55",
+  "retrieved_at": "2026-11-04T20:23:40.261633+00:00",
+  "source_git_blob_sha": "a724128ff52ec54b0bcf41bd0b93fe3b2a3e8079",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "memory-persistence",
+  "description": "Multi-backend memory system with optional embedding, private/shared memories, conversation summarization, and maintenance tools. For AI agents to store and retrieve persistent memories.",
+  "sha256": "ba6108d5858bb8045da0e4bacbfee21d5b0f4b6e151cc5f5919e3e7c3c4059ee",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/529279917/memory-persistence/LICENSE.md",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/khoih-prog/skills/8ed31b437d83/skills/529279917/memory-persistence/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/529279917/memory-persistence/.gitignore",
+      "sha256": "fe6a2287325f2aa93d2de49c1aa95b03a7a98cfceaac251196f03f18a3d1c310",
+      "source_git_blob_sha": "f96e3826aca97e0abe4349f6b7e4f70b42c9c003",
+      "source_git_mode": "100644",
+      "bytes": 146
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/LICENSE.md",
+      "sha256": "115ba4091df77efce1a8aaac51e4c701a2aa41444619fd4573d59c5a659d6a4c",
+      "source_git_blob_sha": "600a62fdfe737bd2c46bb3fb00cedbf79792c286",
+      "source_git_mode": "100644",
+      "bytes": 1070
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/README.md",
+      "sha256": "8a85448c22586c916de583ea8c917d1d83293d198c28d07cb676dc4ff94d15a4",
+      "source_git_blob_sha": "603d36dff70bd5bd647d10a746b139cc5f4c8ba1",
+      "source_git_mode": "100644",
+      "bytes": 13511
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/__init__.py",
+      "sha256": "5a7e334447fca21209b26ed6ee71ff7659f041acb526ad9eddad0956499c2ea6",
+      "source_git_blob_sha": "858dfaee919138f582e7f850d9007848da96eae8",
+      "source_git_mode": "100644",
+      "bytes": 2004
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/_meta.json",
+      "sha256": "809a69980a634947999358ae973388a49da4480cd7e5c389b2f5920afbd999ae",
+      "source_git_blob_sha": "208f8ed088014ea7dbe725e1beb56291148e38c8",
+      "source_git_mode": "100644",
+      "bytes": 291
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/cli.py",
+      "sha256": "9f3a61926300da45e18650fde9d816f699fde8c82fa50fc9648ff7bb423583b8",
+      "source_git_blob_sha": "2a1a4667f84d4bd04c91c49f51d1dd27af2b8143",
+      "source_git_mode": "100644",
+      "bytes": 35601
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/config.py",
+      "sha256": "48b319a2d8bc3f4ea1c5d94612d2f12e8bf5b6d40ab9e13b1ed3d724dcd2d275",
+      "source_git_blob_sha": "b738e74e19f006823d3ca7b481419a8a2502e7f5",
+      "source_git_mode": "100644",
+      "bytes": 2454
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/config.yaml",
+      "sha256": "a5b31d140f8364103d176958f60aee582176182f0c2ce91a4f380c4f8e9bf30a",
+      "source_git_blob_sha": "3231c2eb21c56fab437f98a0a53f3583ec96ab3e",
+      "source_git_mode": "100644",
+      "bytes": 1225
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/embedding.py",
+      "sha256": "04f6172cd0d7e4ae0c15e178888f4ce39c93b997c7024addbd3ab8689be4f6a8",
+      "source_git_blob_sha": "b5999db8681db57b006bfe3ad8e6cc231a7867a9",
+      "source_git_mode": "100644",
+      "bytes": 5665
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/exceptions.py",
+      "sha256": "802a344434b834e2c781803224b2b6beed571cc06f0f98452575d2aaf162bee8",
+      "source_git_blob_sha": "ade882aa060abaf4fbde4626049a2d1cca8aae14",
+      "source_git_mode": "100644",
+      "bytes": 1583
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/maintenance.py",
+      "sha256": "3c7759474284006dd57e23aa419679ad6312ce664c44c0ffffabba64b430df52",
+      "source_git_blob_sha": "4bf0d612940e3622243fdaff7c7ac5bd1ac8a043",
+      "source_git_mode": "100644",
+      "bytes": 21156
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/memory_cli.py",
+      "sha256": "13125b90c8c549a6d942acd249985ba7fa082c6cf82e6b42915f6cc164eaa282",
+      "source_git_blob_sha": "3ab288febd2059f41b87ac72efe0561c542aaa91",
+      "source_git_mode": "100644",
+      "bytes": 373
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/memory_manager.py",
+      "sha256": "df00d9a8ef2acb79a4961788de35ffbb63a27506efafe71ef3bb5a7b12525156",
+      "source_git_blob_sha": "686a0e56f2b6da00837c26b1cd34b105a9e5fba0",
+      "source_git_mode": "100644",
+      "bytes": 17392
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/shared_memory.py",
+      "sha256": "9b5095b6b4f522cbc374fa5f5eb867a802ff50b76622db7272bf248ff785ea24",
+      "source_git_blob_sha": "8d62b2b57b637b35b877cf811ac7d4bc2ea9278e",
+      "source_git_mode": "100644",
+      "bytes": 4602
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/storage/__init__.py",
+      "sha256": "c75ab4ef34b8d14201b552ff9a70c882c8e486750b7a2c37a9ec72ac6814f4c7",
+      "source_git_blob_sha": "3dcbfaab4f1b4ef928281dc9ad299b2ee0fd6324",
+      "source_git_mode": "100644",
+      "bytes": 885
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/storage/base.py",
+      "sha256": "b32ef044dcd8cf369ac338b48a8255c2ca4780fb2ab6d57ac60661da4bf984ee",
+      "source_git_blob_sha": "0fbc0d4130414a6de68a8a55a274932f16b26c0e",
+      "source_git_mode": "100644",
+      "bytes": 2108
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/storage/gitee.py",
+      "sha256": "66e4deb1a3f44922eba16274495264d87497f2feedb7960f31de7c67a1925edc",
+      "source_git_blob_sha": "9b29bff45c5f39daa32a3c86d15dcf19a8546a38",
+      "source_git_mode": "100644",
+      "bytes": 6209
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/storage/github.py",
+      "sha256": "2af4912c566c41f05103e8c92f0fb8a5b02182e15bf2df0832e60cc126d7b094",
+      "source_git_blob_sha": "447f76e1c0052805f0d966a7788ed1dc2d48dcaa",
+      "source_git_mode": "100644",
+      "bytes": 6061
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/storage/local.py",
+      "sha256": "8941f9919490d5918eace01ecf9e771d46d7664589ad244d3e5b72215261c58a",
+      "source_git_blob_sha": "29e48aa16379813e00a76933d1ad88a6687f22e7",
+      "source_git_mode": "100644",
+      "bytes": 2793
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/storage/sqlite.py",
+      "sha256": "acd085a28d00796aa58d65e90cf9462cbbce05b2c452172c3b66dc403debf5c5",
+      "source_git_blob_sha": "9276393271f32bcb22be44dfe40a4fae2bb7be4e",
+      "source_git_mode": "100644",
+      "bytes": 5834
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/summarizer.py",
+      "sha256": "ad5400f26eba1a01f9b2c411a9e15eafac813241dc938ea5967a0f007ff95e24",
+      "source_git_blob_sha": "8f0739b896f221e5ea5b47b91661a84f91e12dcb",
+      "source_git_mode": "100644",
+      "bytes": 11914
+    },
+    {
+      "source_path": "skills/529279917/memory-persistence/templates.py",
+      "sha256": "230f2a77bc51b54cf14bb886b21f0b4818480afc8d2ca517500cba75798883ce",
+      "source_git_blob_sha": "b070adf62ac89ba634bf1a50a3137e3d7324897f",
+      "source_git_mode": "100644",
+      "bytes": 8202
+    }
+  ]
+}

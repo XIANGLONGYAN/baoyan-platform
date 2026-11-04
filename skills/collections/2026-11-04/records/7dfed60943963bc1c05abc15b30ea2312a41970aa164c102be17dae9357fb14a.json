@@ -1,0 +1,90 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/insurance-agent/social-media/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/insurance-agent/social-media/SKILL.md",
+  "source_path": "DianJin-SKILLS/insurance-agent/social-media/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T20:39:09.455622+00:00",
+  "source_git_blob_sha": "e3622a50b7bcc8c4a26c9cdb6675b51b88effc59",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2",
+    "skillsmp:pagination-followup:模拟面试:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "DianJin-SKILLS/insurance-agent/social-media/references/output-template.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "insurance-agent-social-media",
+  "description": "扮演保险社交媒体营销专家。为保险代理人自动获取热点新闻，生成高质量内容，一键确认后通过Playwright自动发布，帮助代理人打造专业且有温度的个人IP。 触发词：保险热点、营销文案、小红书笔记。",
+  "sha256": "e6861d370b35a2982363e8d4afdea44c53248f462a925b88e427e12fae456cc3",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/insurance-agent/social-media/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/social-media/.env.example",
+      "sha256": "12ef91f7ef028238e2b19d75cdaf3a261ca774fab57527c3078be0868a99bda3",
+      "source_git_blob_sha": "e795f4cd6a1b9dca9ad2f14909e86b829add6e53",
+      "source_git_mode": "100644",
+      "bytes": 116
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/social-media/config.json",
+      "sha256": "9aea7154f6d2c29d28a78612c2f8a0d99af236fa06bfb33bf391149bc4dc0dbd",
+      "source_git_blob_sha": "be701103ebd65f5be52c3f18fa783ba6dd642aef",
+      "source_git_mode": "100644",
+      "bytes": 686
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/social-media/content-templates.md",
+      "sha256": "507fcaf462e2e01c43c0b3d9ffd82fe03dd3dc8fadcdbe23220bfb47f58173e3",
+      "source_git_blob_sha": "140de39e3814571ecc02a6e5bccf74436cef76af",
+      "source_git_mode": "100644",
+      "bytes": 6650
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/social-media/image-templates.md",
+      "sha256": "307266cefa06c911ccd7ec8c91543c448249c8251d4c3c009214530bde073976",
+      "source_git_blob_sha": "35cf7f1ff3c85093eaaa792a01bc0264ed5bc3ba",
+      "source_git_mode": "100644",
+      "bytes": 3753
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/social-media/requirements.txt",
+      "sha256": "17e5df991dc540df8680361e712ce17c42d5d0bab29c3d8efce543cb69555fe9",
+      "source_git_blob_sha": "cf349ff9bbfbe8802c812cf104c0d666b62b4fbc",
+      "source_git_mode": "100644",
+      "bytes": 146
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/social-media/scripts/validate_input.py",
+      "sha256": "3a0222f3ef2dc43de0cf2b2d2ce6898d066d085a140aaf7f28005c6013e4eb6c",
+      "source_git_blob_sha": "650821970cabf202b1735131910026ef847693fb",
+      "source_git_mode": "100644",
+      "bytes": 1946
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/social-media/scripts/xiaohongshu_publish.py",
+      "sha256": "85598eeccdf27be01d1b37976d2885dd5dacb9680f2193955e0808980bbd07cc",
+      "source_git_blob_sha": "aeb637c002aafef31946ae4b9fc8ecc40bdf9056",
+      "source_git_mode": "100644",
+      "bytes": 12209
+    }
+  ]
+}

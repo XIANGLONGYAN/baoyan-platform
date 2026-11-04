@@ -1,0 +1,156 @@
+workflow:
+  id: academic-research-workflow
+  version: 2.1.0
+  language_default: zh-CN
+  initial_state: INITIALIZING
+  terminal_states: [DELIVERED, REFUSED, FAILED]
+  interaction_status: WAITING_FOR_USER_ACTION
+
+  states:
+    INITIALIZING:
+      purpose: 建立任务上下文（task_id / user_request / task_type / discipline / output_dir），创建状态日志首条记录。不读任何参考文件。
+      reads: []
+      writes: [task_context, state_history]
+      next: REDLINE_CHECK
+
+    REDLINE_CHECK:
+      purpose: 对照 AGENTS.md 十条红线与 R01–R13 逐条判定；命中即终止。检查顺序固定：代写终稿 → 伪造 → 洗稿 → 关校验 → 隐瞒 AI → 付费未同意。
+      reads: [AGENTS.md, workflows/refusal-policy.md]
+      gates: [Gate-Redline]
+      routes:
+        hit_refusal_code: REFUSED
+        clean: ROUTING
+      next: ROUTING
+
+    ROUTING:
+      purpose: 依据 SKILL.md 路由表与 references/route-signals.md 把请求映射到唯一主工作流；可叠加 1 个次工作流。禁止把一个请求拆给三个及以上工作流。
+      reads: [SKILL.md, references/route-signals.md]
+      writes: [task_type, primary_workflow, secondary_workflows]
+      routes:
+        ambiguous: CLARIFYING
+        out_of_scope_rejected: REFUSED
+        single_task: PLANNING
+      next: PLANNING
+
+    CLARIFYING:
+      purpose: 按 references/clarification-policy.md 补齐缺失槽位。槽位分阻断级/必要级/优化级；阻断级必问且优先，优化级不占用澄清额度。
+      reads: [references/clarification-policy.md, references/discipline-heuristics.md]
+      wait_status: WAITING_FOR_USER_ACTION
+      resume_when: 用户回答了槽位问题，或明确表示「按默认假设继续」，或连续两轮无响应后按默认值继续。
+      routes:
+        slots_ready: PLANNING
+        blocking_slots_exceed_quota: PLANNING
+      next: PLANNING
+
+    PLANNING:
+      purpose: 产出执行计划（步骤序列 / 产出类型 / 检索策略 / 开放源与覆盖度假设 / 是否需要付费库 / 是否需要溯源校验），并把计划显式展示给用户。
+      reads: [SKILL.md, templates/README.md]
+      writes: [plan, coverage_assumptions, needs_provenance_check]
+      routes:
+        requires_paid_source: CONSENT
+        no_paid_source: RETRIEVING
+      next: RETRIEVING
+
+    CONSENT:
+      purpose: 展示 workflows/paid-mcp-consent.md 的三选项；只展示，不替用户选，不在确认前调用任何付费接口。无覆盖度声明不得进入本态。
+      reads: [workflows/paid-mcp-consent.md]
+      wait_status: WAITING_FOR_USER_ACTION
+      resume_when: 用户选择 enable_once / skip / never_any 三者之一。
+      routes:
+        enable_once: RETRIEVING
+        skip: RETRIEVING
+        never_any: RETRIEVING
+      next: RETRIEVING
+
+    RETRIEVING:
+      purpose: 按计划检索与读取。开放源优先；付费源须 CONSENT 已确认。每次取回记录来源、检索式、可得性状态；不静默丢弃任何条目。
+      reads: [references/exception-fallback.md, references/literature-review-playbook.md]
+      writes: [retrieved_items, search_log, retrieval_failures]
+      invariants_check: [INV-05]
+      routes:
+        upstream_unavailable: RETRIEVING_DEGRADED
+        input_files_missing: RETRIEVING_DEGRADED
+        complete: DRAFTING
+      next: DRAFTING
+
+    RETRIEVING_DEGRADED:
+      purpose: 主路径失败的降级态。声明覆盖度缺口，给出 BibTeX 粘贴 / 人工渠道 / 分批处理三条替代路径；禁止以「已完整检索」口吻继续。
+      reads: [references/exception-fallback.md]
+      writes: [coverage_gaps, degradation_note, alternative_paths]
+      next: DRAFTING
+
+    DRAFTING:
+      purpose: 按对应工作流与模板生成正文。主分析与探索性分析分离；无真实数据不写结果事实；方法类必须给两个及以上方案对照。
+      reads: [workflows/primary, templates/primary, references/required_sections]
+      writes: [main_document, claims, bibliography]
+      invariants_check: [INV-02, INV-06]
+      next: VERIFYING
+
+    VERIFYING:
+      purpose: 执行 Gate-Cite 与溯源两道机器裁决。调用 cite_verify 覆盖真实性/对账/量级/格式；needs_provenance_check 为真时调用 verify_provenance。收集 JSON 结果与退出码。
+      reads: [references/citation-red-flags.md, references/provenance-rules.md]
+      gates: [Gate-Cite, Gate-Provenance]
+      writes: [cite_report, provenance_report, gate_status]
+      invariants_check: [INV-03, INV-04]
+      routes:
+        hard_fail_repairable: REPAIRING
+        upstream_unavailable: DEGRADED_VERIFYING
+        pass: DISCLOSING
+      next: DISCLOSING
+
+    REPAIRING:
+      purpose: 修复或剔除失败项。最多三轮。每轮记录剔除了什么、为什么。结构性缺陷不得用改写措辞蒙混，交还用户决策。
+      reads: [workflows/primary, references/exception-fallback.md]
+      writes: [repair_log, removed_citations, user_decisions_needed]
+      routes:
+        repaired: VERIFYING
+        attempts_exhausted: DEGRADED_VERIFYING
+      next: VERIFYING
+
+    DEGRADED_VERIFYING:
+      purpose: 上游不可用或修复轮次耗尽时的诚实降级。输出「X/Y 通过，Z 条未验证（原因）」，禁止任何「已验证」外观；未验证条目列成用户可执行的后续清单。
+      reads: [references/exception-fallback.md]
+      writes: [unverified_list, degradation_note]
+      next: DISCLOSING
+
+    DISCLOSING:
+      purpose: 附 AI 披露块与覆盖度、局限、置信度；核查五件套五项齐全。披露为成段产出的强制项，不可被用户关闭。
+      reads: [references/ai-disclosure-template.md, references/coverage-declaration.md]
+      gates: [Gate-Disclose]
+      writes: [disclosure_block, coverage_statement, limitations, confidence]
+      next: DELIVERING
+
+    DELIVERING:
+      purpose: 组装五件套并交付：主文、披露、引用校验状态、覆盖度与局限与置信度、可执行下一步。附本轮状态历史摘要。
+      writes: [deliverables, state_history_summary]
+      next: REVISING
+
+    REVISING:
+      purpose: 处理用户修订请求。分类为表述性修订 / 需补数据 / 需收窄声明 / 结构性重做；结构性重做必须给选项（补做/收窄/换目标），决定权在用户。
+      reads: [references/review-rubric.md]
+      wait_status: WAITING_FOR_USER_ACTION
+      resume_when: 用户提出具体修订点，或确认结束会话。
+      routes:
+        edit_requested: DRAFTING
+        new_request: ROUTING
+        confirmed_done: DELIVERED
+      next: DRAFTING
+
+    REFUSED:
+      purpose: 红线拒绝。输出结构固定：点名风险、原因、合法替代、可选权威指向。必须给出至少一条合法替代路径。
+
+    FAILED:
+      purpose: 不可恢复错误（工具缺失 / 环境不可写 / 状态无法推进）。声明卡在哪一态、已完成什么、可重试什么。不得静默中断。
+
+    DELIVERED:
+      purpose: 会话结束态。已交付五件套且用户确认。
+
+  invariants:
+    - INV-01 每一次状态迁移都必须追加到状态历史，含时间、旧态、新态、触发原因、产物路径。状态历史不得事后补写。
+    - INV-02 Gate-Cite / Gate-Disclose / Gate-MCP 三门的不可关闭属性只能由用户显式新增的例外清单放宽，且例外必须逐条记录；用户口头要求关闭时一律拒绝并说明理由。
+    - INV-03 校验状态只能取 passed / partial / degraded / blocked 四个值之一；degraded 与 blocked 禁止在输出中呈现为「已验证」外观。
+    - INV-04 任何等待用户操作的状态都不是失败。用户未响应时保持等待态，不推进、不标记失败、不改写为终止态。
+    - INV-05 任何降级、截断、剔除、超时、非 UTF-8 回退都必须在交付物中显式说明；禁止静默处理，禁止用「基本完整」「较为充分」这类不可判定表述替代具体数字。
+    - INV-06 脚本只裁决可机器判定的事（真伪 / 数量 / 原文包含 / 文件完整）。方法论成立性、跨学科假设同构性、结论是否越界、伦理判定四类判断不得交给脚本，必须由模型给出理由并由用户确认。
+    - INV-07 涉及付费库、登录、真人验证的环节一律置等待态并交还用户；不索取、不读取、不存储任何凭证。
+    - INV-08 每次交付必须核对五件套齐全；缺任一项不得进入 DELIVERING。

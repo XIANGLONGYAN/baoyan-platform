@@ -4,14 +4,15 @@
   "source_url": "https://github.com/garrytan/gbrain/blob/79dc93ee3311ade04c47866c54ab96e130ec7982/plugin/skills/concept-synthesis/SKILL.md",
   "source_path": "plugin/skills/concept-synthesis/SKILL.md",
   "source_commit": "79dc93ee3311ade04c47866c54ab96e130ec7982",
-  "retrieved_at": "2026-11-04T16:37:22.659451+00:00",
+  "retrieved_at": "2026-11-04T19:58:59.196395+00:00",
   "source_git_blob_sha": "d0c2855105424336d8ef71bdd99a0084ba9a045c",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 31519,
   "discovery_origins": [
     "skillsmp:initial:mentor:advisor selection",
-    "skillsmp:initial:planning:study plan"
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:pagination-followup:academic cv:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -37,7 +38,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:37:22.659451+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "concept-synthesis",
   "description": "Deduplicate and synthesize raw concept stubs into a tiered intellectual map (T1 Canon to T4 Riff), tracing idea evolution across sources over time. Transforms thousands of raw concept pages into a curated intellectual fingerprint. Includes a reversible curation cull pass (Phase 5) with hard keep/delete/merge verdicts, substance gates, grounding labels, cluster budgets, and merge-with-backlinks salience promotion.",
   "sha256": "d668a6d17ac260ed39bc2ce99ee195da55c720832091d0840695fad0a0991eb2",
@@ -48,6 +55,7 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/garrytan/gbrain/79dc93ee3311/plugin/skills/concept-synthesis/SKILL.md",
   "resource_files": [
     {
@@ -85,8 +93,5 @@
       "source_git_mode": "100644",
       "bytes": 6073
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

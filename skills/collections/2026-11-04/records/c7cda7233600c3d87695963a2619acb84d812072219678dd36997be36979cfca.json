@@ -4,21 +4,68 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/aaron-he-zhu/offer-claims-registry/SKILL.md",
   "source_path": "skills/aaron-he-zhu/offer-claims-registry/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:31:05.701635+00:00",
+  "retrieved_at": "2026-11-04T21:59:06.211288+00:00",
   "source_git_blob_sha": "11a62c5be9e1c94f0fd42a9cb976379152a6180c",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/references/registry-event-protocol.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/references/runtime-invocation.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/references/registry-event-protocol.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/references/measurement-protocol.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ad/activate/ad-account-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/influencer/activate/creator-content-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/narrative/land/proof-point-packager/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:31:05.701635+00:00",
+      "status": "metadata-only",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T20:47:57.395003+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "offer-claims-registry",
-  "description": "Use when the user asks to \"register this claim\", \"log our current offers\", or \"where is",
+  "description": "Use when the user asks to \"register this claim\", \"log our current offers\", or \"where is the proof for this figure\"; curates claim wording, evidence, disclosures, terms, review dates, and live offers through the append-only claims event stream. Not for scoring claim vetoes — use the relevant auditor; not for writing ad copy — use ad-creative-builder. 广告声明台账/优惠信息登记/证据溯源",
   "sha256": "18a3f3546e23663f0568f7fab262d386fb71acb96db9001f6571e851e917c6c3",
   "candidate_categories": [
     "application_writing",
@@ -32,9 +79,23 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/aaron-he-zhu/offer-claims-registry/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/aaron-he-zhu/offer-claims-registry/references/claims-ledger-schema.md",
+      "sha256": "e3255615d15a3b6138075b30bc55afd5fa0e945fec397a50a4cf6246a18665a2",
+      "source_git_blob_sha": "5a9f4a594d79345ec5bb4b38d09611227de28056",
+      "source_git_mode": "100644",
+      "bytes": 3247
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/offer-claims-registry/skill-report.json",
+      "sha256": "a80cbd22a25cddbd279515df969679dcf4f67f47c958bc21468ca0fd97f930c3",
+      "source_git_blob_sha": "f79cf83456e61749f6b9530a0224a118631f6693",
+      "source_git_mode": "100644",
+      "bytes": 36059
+    }
+  ]
 }

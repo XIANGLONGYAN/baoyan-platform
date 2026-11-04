@@ -4,21 +4,28 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/task-estimation/SKILL.md",
   "source_path": ".agent-skills/task-estimation/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:30:54.226087+00:00",
+  "retrieved_at": "2026-11-04T22:01:12.662840+00:00",
   "source_git_blob_sha": "5068b7798094a255de0764e2ae28f90bf05721df",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:54.226087+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "task-estimation",
-  "description": "Turn fuzzy work into one honest estimate packet by choosing the right sizing horizon, naming confidence",
+  "description": "Turn fuzzy work into one honest estimate packet by choosing the right sizing horizon, naming confidence and uncertainty, and separating discovery from delivery before anyone treats the number like a promise. Use when the user needs story points, t-shirt sizing, planning-poker prep, forecast-safe language, split-or-spike guidance, or cross-functional sizing across developer workflow, web/fullstack, product/ops, marketing/GTM, or game work. Route decomposition to `task-planning`, daily coordination to `standup-meeting`, and retrospective process learning to `sprint-retrospective`.",
   "sha256": "dbac0f6905684f8a4c2accfab138e8f623e83fb0117cdf812c2bf39e2242374b",
   "candidate_categories": [
     "planning"
@@ -29,9 +36,45 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/task-estimation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/task-estimation/SKILL.toon",
+      "sha256": "bb75eb644b1340d20b8a9332529902c80fe1df61194f25f2a28261dbcd700695",
+      "source_git_blob_sha": "d0adcb8e32e64dfa6051cfe7dea5ebe0c76e7595",
+      "source_git_mode": "100644",
+      "bytes": 1034
+    },
+    {
+      "source_path": ".agent-skills/task-estimation/evals/evals.json",
+      "sha256": "526f93829e56041ae46530efac815374445796ff8340ba636baaff5136ca353e",
+      "source_git_blob_sha": "f4a683bc9de95af6d0670c9fae076edb46ef6b31",
+      "source_git_mode": "100644",
+      "bytes": 3160
+    },
+    {
+      "source_path": ".agent-skills/task-estimation/references/boundary-guide.md",
+      "sha256": "1a19c63e3f7f4275281266b5a77a315bae3acdbd63497f6f5f0f6de7ebe29ead",
+      "source_git_blob_sha": "5b93154084b2324a854cedd6013bf25d183d7f8e",
+      "source_git_mode": "100644",
+      "bytes": 1306
+    },
+    {
+      "source_path": ".agent-skills/task-estimation/references/estimation-modes.md",
+      "sha256": "9635209bfac79f4b152803347f64c118203103300c9e9a744dfd67b6a886bae5",
+      "source_git_blob_sha": "b2cf9d7e10e41a0f1c053001b3e365d0e68f108f",
+      "source_git_mode": "100644",
+      "bytes": 1473
+    },
+    {
+      "source_path": ".agent-skills/task-estimation/references/intake-packets-and-route-outs.md",
+      "sha256": "4d7fd0424dd154531889e95616c1d5a7626b5a4ca95040dc34d11a5ddfd47dfd",
+      "source_git_blob_sha": "663bb7c5e4e7a137b630600b80342276fe6c44ba",
+      "source_git_mode": "100644",
+      "bytes": 2554
+    }
+  ]
 }

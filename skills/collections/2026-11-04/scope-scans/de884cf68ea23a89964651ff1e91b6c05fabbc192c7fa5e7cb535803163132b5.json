@@ -1,0 +1,701 @@
+{
+  "repository": "aaronbassett/agent-foundry",
+  "commit": "1a7df0c93e548847e0942113013abe6b363ffd54",
+  "items": [
+    {
+      "source_path": "plugins/constitution/skills/amend/SKILL.md",
+      "name": "constitution:amend",
+      "candidate_categories": [],
+      "description_excerpt": "Amend project constitution with semantic versioning and changelog management. Use when user asks to \"amend constitution",
+      "sha256": "b92eb52a7ee98ef6926a991846b33b9fcb75821337881640743eaab9be941d7f",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/constitution/skills/checklist-generator/SKILL.md",
+      "name": "constitution:checklist-generator",
+      "candidate_categories": [],
+      "description_excerpt": "Distill CONSTITUTION.md into 6-12 actionable checklist items with semantic deduplication. Use when user asks",
+      "sha256": "9569ef453db6ae85e53d8097f387cc75ed1f644930df1538368b6faec0eb18be",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/constitution/skills/writer/SKILL.md",
+      "name": "constitution:writer",
+      "candidate_categories": [
+        "profile"
+      ],
+      "description_excerpt": "Add a tailored constitution to your project. Use when starting a new project, bootstrapping governance, or",
+      "sha256": "5a3de8e15f94618170e5b9cd9de9c628e00f535ae3af59b82557150d7828da1d",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/constitution/skills/writer/SKILL.md"
+    },
+    {
+      "source_path": "plugins/design-systems/skills/create/SKILL.md",
+      "name": "design-systems:create",
+      "candidate_categories": [],
+      "description_excerpt": "Create an opinionated design system as a DESIGN.md file. Triggers on: \"create a design system",
+      "sha256": "e08d3bae0998b99111e4e321bdc5b2c3d3dd8cd7fb1939556e0c53417cb38043",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/design-systems/skills/implement/SKILL.md",
+      "name": "design-systems:implement",
+      "candidate_categories": [],
+      "description_excerpt": "Apply a DESIGN.md design system to the project's existing CSS/style files. Triggers on: \"implement",
+      "sha256": "41627927b6d9363b5676fdd2ea98f6e0db39cf92312b78abffca0bc066c4666f",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/design-systems/skills/review/SKILL.md",
+      "name": "design-systems:review",
+      "candidate_categories": [],
+      "description_excerpt": "Audit UI code for design system compliance and AI slop markers. Triggers on: \"review design system",
+      "sha256": "65d773871e87e81007b6a8112f87afabcacfbf48bb4682d2384287f0d0bc3cb7",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/design-systems/skills/specimen/SKILL.md",
+      "name": "design-systems:specimen",
+      "candidate_categories": [],
+      "description_excerpt": "Generate a self-contained HTML specimen page that renders the design system live. Triggers on: \"generate specimen",
+      "sha256": "c66e6057b365e2c0fb36d3ca87f753b658293fb3d47bcf580e3f024bd3935a56",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/fly-deploy/SKILL.md",
+      "name": "dev-specialisms:fly-deploy",
+      "candidate_categories": [],
+      "description_excerpt": "Quick MVP deployment to fly.io for JavaScript (Next.js, RedwoodSDK, Express), Rust (Axum, Rocket), Python",
+      "sha256": "8f331b820bfaa76d1130da7b92af1df85b814f8e22209b3ea051c6a609f9dfb8",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/frontend-vibes/SKILL.md",
+      "name": "dev-specialisms:frontend-vibes",
+      "candidate_categories": [],
+      "description_excerpt": "Create distinctive frontend interfaces with faux-ASCII aesthetic, warm dark palettes, and expressive motion. Use when user",
+      "sha256": "bb119e9b7d8853ffdc48dee9b2c19fb0e9950a23af77ddc561764dcb5aebe19a",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/hashbrown-core/SKILL.md",
+      "name": "dev-specialisms:hashbrown-core",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Building LLM-powered React applications with the Hashbrown library. Use when the user asks to (1) Build",
+      "sha256": "de87a14e384193f13f589914634fcc018b9db2de29693764a65cd0f519adfb8d",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/dev-specialisms/skills/hashbrown-core/SKILL.md"
+    },
+    {
+      "source_path": "plugins/dev-specialisms/skills/init-local-tooling/SKILL.md",
+      "name": "dev-specialisms:init-local-tooling",
+      "candidate_categories": [],
+      "description_excerpt": "Initialize and configure local development tooling for TypeScript, Rust, and Python projects including monorepos. Use when",
+      "sha256": "cba41f2c80c6d843d67969a142bf98c4623c2b8222025e0ef255cb10aa1c384b",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/devs/skills/code-review/SKILL.md",
+      "name": "devs:code-review",
+      "candidate_categories": [],
+      "description_excerpt": "Use when reviewing code changes — a diff, branch, PR, or named files. Carries the review method",
+      "sha256": "b39d0dddc8ee37a265e952b67553d742e09ec6b4219703d9089f34ea0dcab218",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/devs/skills/deps-core/SKILL.md",
+      "name": "devs:deps-core",
+      "candidate_categories": [],
+      "description_excerpt": "Use when auditing, inspecting, or changing project dependencies in TypeScript/JavaScript (npm, pnpm, yarn, bun), Rust",
+      "sha256": "b408ddd3ed38e020aae4b1d439d5254b509449edd7dba45c58c99a7ea922ac4c",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/devs/skills/python-core/SKILL.md",
+      "name": "devs:python-core",
+      "candidate_categories": [
+        "application_writing"
+      ],
+      "description_excerpt": "Use when writing, debugging, reviewing, or architecting Python code — tracebacks, typing and mypy errors, async/asyncio",
+      "sha256": "d47ceb4e370c1154aba2e8ac8dfaf60161e8feea1ca275d3315970aedbc922d6",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/devs/skills/python-core/SKILL.md"
+    },
+    {
+      "source_path": "plugins/devs/skills/react-components/SKILL.md",
+      "name": "devs:react-components",
+      "candidate_categories": [
+        "profile"
+      ],
+      "description_excerpt": "Use when creating or reviewing React components to the house style — container/presenter structure, the four-canonical-states",
+      "sha256": "9c1553921c039a92a816f440ac001980f97c791535903467c5401bbb721b3aae",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/devs/skills/react-components/SKILL.md"
+    },
+    {
+      "source_path": "plugins/devs/skills/react-core/SKILL.md",
+      "name": "devs:react-core",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Use when building or debugging React applications — component and hook idioms, rendering and re-render performance, state",
+      "sha256": "c6ab90cdd3f74d7c1f3d0a9da100372f275fea21f9f1cde24793f536f523970d",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/devs/skills/react-core/SKILL.md"
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/SKILL.md",
+      "name": "devs:rust-core",
+      "candidate_categories": [
+        "application_writing"
+      ],
+      "description_excerpt": "Use when writing, debugging, reviewing, or architecting Rust code — compiler or borrow-checker errors, async/tokio work",
+      "sha256": "cdd26c48be3461261ca9031e967d99c6b0bca1e1963110a75553282e829b754d",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/devs/skills/rust-core/SKILL.md"
+    },
+    {
+      "source_path": "plugins/devs/skills/security-core/SKILL.md",
+      "name": "devs:security-core",
+      "candidate_categories": [
+        "information",
+        "decision"
+      ],
+      "description_excerpt": "Use when designing or reviewing authentication, authorization, secrets handling, rate limiting, or server-side HTTP hardening — and",
+      "sha256": "aa30de1fd7f361940293bc0ff0e278e99a29758a73a3b15b0c5d15f943093e15",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/devs/skills/security-core/SKILL.md"
+    },
+    {
+      "source_path": "plugins/devs/skills/typescript-core/SKILL.md",
+      "name": "devs:typescript-core",
+      "candidate_categories": [
+        "application_writing"
+      ],
+      "description_excerpt": "Use when writing, debugging, reviewing, or configuring TypeScript — type errors, tsconfig and strictness setup, ESLint findings",
+      "sha256": "f2fc626c40b4f3651a87a8d5d947ab2835250aa8eec05efe8cfbb5d10ace2be5",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/devs/skills/typescript-core/SKILL.md"
+    },
+    {
+      "source_path": "plugins/flutter-core/skills/flutter-animations/SKILL.md",
+      "name": "flutter-core:flutter-animations",
+      "candidate_categories": [],
+      "description_excerpt": "Master Flutter's animation system with implicit and explicit animations, hero transitions, physics-based motion, and custom transitions",
+      "sha256": "b63352748e8731b355687e72c139883aa8f525849478067bafea301a5e8b59fd",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/flutter-core/skills/flutter-architecture/SKILL.md",
+      "name": "flutter-core:flutter-architecture",
+      "candidate_categories": [],
+      "description_excerpt": "Master Flutter app architecture patterns including MVVM, Clean Architecture, dependency injection, and design patterns for building",
+      "sha256": "ffd41012af1169b146bd7b8e336b625fa0c66c70a6f72b7aff266dec61e4f531",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/flutter-core/skills/flutter-data-networking/SKILL.md",
+      "name": "flutter-core:flutter-data-networking",
+      "candidate_categories": [],
+      "description_excerpt": "Master HTTP clients, REST APIs, GraphQL integration, WebSockets, and JSON serialization in Flutter applications. Use when",
+      "sha256": "b3c13a48acdc7f985b54f13d9d54554876a689a7d54976f92eb3341f86381569",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/flutter-core/skills/flutter-deployment/SKILL.md",
+      "name": "flutter-core:flutter-deployment",
+      "candidate_categories": [],
+      "description_excerpt": "Comprehensive guide for deploying Flutter applications to all platforms including Android, iOS, web, and desktop. Covers",
+      "sha256": "4e788f84834069f6ba00bcec82beedf03447c143ff550ec42fa7a2fae4177d1d",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/flutter-core/skills/flutter-forms-input/SKILL.md",
+      "name": "flutter-core:flutter-forms-input",
+      "candidate_categories": [],
+      "description_excerpt": "Comprehensive guide to Flutter forms, validation, gestures, and input handling",
+      "sha256": "f13f2890f55f4c8c73403ae0a5711a956cd3028575d3535aac63b22da15e4197",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/flutter-core/skills/flutter-navigation-routing/SKILL.md",
+      "name": "flutter-core:flutter-navigation-routing",
+      "candidate_categories": [],
+      "description_excerpt": "Expert guidance on implementing navigation and routing in Flutter applications with declarative routing patterns, GoRouter integration",
+      "sha256": "64bd956711d488fe6546d84f2b0a3b80eec4428fc2211052933495ca822daee0",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/flutter-core/skills/flutter-performance/SKILL.md",
+      "name": "flutter-core:flutter-performance",
+      "candidate_categories": [
+        "information",
+        "profile"
+      ],
+      "description_excerpt": "Comprehensive Flutter performance optimization covering build optimization, rendering performance, memory management, profiling tools, isolates/concurrency, and",
+      "sha256": "6c518cf11cb534f3f3f77c0b508fe11104d90e10481d8e8605f863fa4bd75a53",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/flutter-core/skills/flutter-performance/SKILL.md"
+    },
+    {
+      "source_path": "plugins/flutter-core/skills/flutter-persistence/SKILL.md",
+      "name": "flutter-core:flutter-persistence",
+      "candidate_categories": [],
+      "description_excerpt": "Comprehensive guide to local data persistence in Flutter covering SharedPreferences, SQLite, Hive, Drift, and file storage",
+      "sha256": "08956e3f43d9cd25883a2a9163682c3f052177961a07a339573c62a6e8e85bd9",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/flutter-core/skills/flutter-platform-integration/SKILL.md",
+      "name": "flutter-core:flutter-platform-integration",
+      "candidate_categories": [],
+      "description_excerpt": "Comprehensive guidance on Flutter platform integration including platform channels, native code integration, plugin development, and platform",
+      "sha256": "6f05f5d3b1faa06e3163f6a0084153c3705776a1685e25cf00c938f662bca416",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/flutter-core/skills/flutter-serverpod/SKILL.md",
+      "name": "flutter-core:flutter-serverpod",
+      "candidate_categories": [],
+      "description_excerpt": "Comprehensive Serverpod backend framework expertise for full-stack Dart/Flutter development. Use when building server-side applications with",
+      "sha256": "229ef5010b1200c4c03ea23dcab8ce361a1d29d4a46a0f42e41ae41268ee1717",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/flutter-core/skills/flutter-state-management/SKILL.md",
+      "name": "flutter-core:flutter-state-management",
+      "candidate_categories": [],
+      "description_excerpt": "Comprehensive Flutter state management guidance covering built-in solutions, Provider, BLoC, and Riverpod. Use when working with",
+      "sha256": "f162b679fc9718d0db12d4ac3eb794cbec508f37b69aeee03613fcd91d03ac5f",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/flutter-core/skills/flutter-testing-quality/SKILL.md",
+      "name": "flutter-core:flutter-testing-quality",
+      "candidate_categories": [
+        "application_writing"
+      ],
+      "description_excerpt": "Comprehensive Flutter testing and quality assurance guidance covering unit testing, widget testing, integration testing, golden tests",
+      "sha256": "571ca19739d547c181fcd812416ffe13b83667ba3b23b141618bc2aa4ae81fee",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/flutter-core/skills/flutter-testing-quality/SKILL.md"
+    },
+    {
+      "source_path": "plugins/flutter-core/skills/flutter-ui-widgets/SKILL.md",
+      "name": "flutter-core:flutter-ui-widgets",
+      "candidate_categories": [],
+      "description_excerpt": "Comprehensive guidance for building Flutter user interfaces with widgets, including Material Design 3 components, Cupertino iOS-style",
+      "sha256": "de38c39bcd298f41bb5a835e3bc9d4fe7ea767052a29e99fd781331c4f26e2f3",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/git-lovely/skills/gh-cli/SKILL.md",
+      "name": "git-lovely:gh-cli",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user asks to \"use GitHub CLI\", \"use gh command",
+      "sha256": "57ea3b37039f38fd9e62388dc3a7866ee3266e2c2da052e2f7fe68cb951083e3",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/git-lovely/skills/useful-commits/SKILL.md",
+      "name": "git-lovely:useful-commits",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user asks to \"review this commit message\", \"validate my",
+      "sha256": "b73b146a11f32d0dd3670f86cb139476cf51b5ea6f64054fa6cfe717e10a1bf4",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/ideas/skills/ideation/SKILL.md",
+      "name": "ideas:ideation",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user wants to explore a new project idea, feature",
+      "sha256": "bf39e02d3bba5b5cc7984df9436c4dae16d2b4be5d3fdd5621761bd51bc75adb",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/ideas/skills/refine/SKILL.md",
+      "name": "ideas:refine",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user wants to sharpen, distill, or pressure-test an existing",
+      "sha256": "56c87ac85929791caae80996c5b5aac702bcdd32b2abfaec2702478f6b582a7d",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/ideas/skills/riff/SKILL.md",
+      "name": "ideas:riff",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user wants sustained divergent exploration of a theme — riffing",
+      "sha256": "e4ea03dd31a6918ba06574a5c173044124a20d542f89a67fd6d85a1f6a1c02d4",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/SKILL.md",
+      "name": "image-compression",
+      "candidate_categories": [
+        "decision"
+      ],
+      "description_excerpt": "This skill should be used when the user asks to \"compress an image\", \"optimize images\", \"reduce",
+      "sha256": "fb179eeecb4a1a510188ffed05ef9f915f95faffb2d67eb19f8a03e6dc0bc3be",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/image-gen/skills/image-compression/SKILL.md"
+    },
+    {
+      "source_path": "plugins/image-gen/skills/nanobanana/SKILL.md",
+      "name": "nanobanana",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user asks to \"generate an image\", \"create an image",
+      "sha256": "dc20008665c3d1bca22c522c95bf96a6c8a3ef7d0c062fd9c9078c513085077c",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/lexisim/skills/design/SKILL.md",
+      "name": "lexisim:design",
+      "candidate_categories": [
+        "application_writing"
+      ],
+      "description_excerpt": "Design a writing voice through guided questioning — either from scratch or by emulating references — then generate",
+      "sha256": "9f9d0cecab2229d05cc5dca4c54186a346742f1f55011282dd45a619a898b934",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/lexisim/skills/design/SKILL.md"
+    },
+    {
+      "source_path": "plugins/pr-tools/skills/address-review/SKILL.md",
+      "name": "pr-tools:address-review",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "This skill should be used when the user asks to \"address the review\", \"discuss PR feedback",
+      "sha256": "0d391e436772c335af47922155f9c7909ee90f7e6f270dab88ece0aa5728c041",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/pr-tools/skills/address-review/SKILL.md"
+    },
+    {
+      "source_path": "plugins/pr-tools/skills/review-pr/SKILL.md",
+      "name": "pr-tools:review-pr",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user asks to \"review this PR\", \"check the pull",
+      "sha256": "553421b4a7107c0d0dd45f6a14445534aec25cb1ae8220c523b75a7b9c834796",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/prompt-rewriter/skills/generate-midnight-network-dapp-spec/SKILL.md",
+      "name": "prompt-rewriter:generate-midnight-network-dapp-spec",
+      "candidate_categories": [
+        "planning"
+      ],
+      "description_excerpt": "Use this skill to generate a Midnight Network DApp spec brief through an adaptive Q&A",
+      "sha256": "311827d06229951a040deee8a3de4de9708d12d06f9396f5b92871fa1a7c8630",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/prompt-rewriter/skills/generate-midnight-network-dapp-spec/SKILL.md"
+    },
+    {
+      "source_path": "plugins/readme-and-co/skills/documentation-standards/SKILL.md",
+      "name": "readme-and-co:documentation-standards",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when creating README files, CONTRIBUTING guides, SUPPORT documentation, or any core",
+      "sha256": "354c1160cd9e417bc4935c0e485e4f65457c2a8e259ef180ea1df83c5cf1f13f",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/readme-and-co/skills/github-templates/SKILL.md",
+      "name": "readme-and-co:github-templates",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when creating GitHub issue templates, pull request templates, CODEOWNERS files, or",
+      "sha256": "0e8ea81c4a171656b7f9716e7f030e90c3b2f2ed4e71a8a685ed613e027783e6",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/readme-and-co/skills/license-selection/SKILL.md",
+      "name": "readme-and-co:license-selection",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when selecting software licenses, choosing Creative Commons licenses, discussing multi-licensing strategies",
+      "sha256": "8c962cf03c7523544bf5d59f8512493370fc5dbecf56b6045a02f183fc8eb52b",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/readme-and-co/skills/using-local-config/SKILL.md",
+      "name": "readme-and-co:using-local-config",
+      "candidate_categories": [],
+      "description_excerpt": "Configure readme-and-co plugin with project-specific defaults using .claude/readme-and-co.local.md",
+      "sha256": "2339070dd1b671cccc4ff0c51e4e683aacd8651b88882844e5bb78f798183761",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/sandbox/skills/docker-sandbox-setup/SKILL.md",
+      "name": "sandbox:docker-sandbox-setup",
+      "candidate_categories": [
+        "profile"
+      ],
+      "description_excerpt": "This skill should be used when creating Docker containers for Claude Code sandboxing, configuring isolated development",
+      "sha256": "bd9f52134e5198929d417df5407f853ec36359eef2e06d7aa2aa720692bf1527",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/sandbox/skills/docker-sandbox-setup/SKILL.md"
+    },
+    {
+      "source_path": "plugins/sandbox/skills/language-environment-config/SKILL.md",
+      "name": "sandbox:language-environment-config",
+      "candidate_categories": [
+        "profile"
+      ],
+      "description_excerpt": "This skill should be used when detecting programming languages in projects, determining language versions from config",
+      "sha256": "4558f43fb0e3c57430c0d0072a4dd6870671b7c59a199935f2febe5b76e70ca5",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "partial",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/sandbox/skills/language-environment-config/SKILL.md"
+    },
+    {
+      "source_path": "plugins/sandbox/skills/sandbox-config-management/SKILL.md",
+      "name": "sandbox:sandbox-config-management",
+      "candidate_categories": [
+        "profile",
+        "application_writing"
+      ],
+      "description_excerpt": "This skill should be used when reading or writing Sandbox.toml configuration files, cloning sandbox configurations",
+      "sha256": "31c6e9d1dc4507e1d4fc524cc5f89cf040af9d4b9966374d9de29c95a99a62bb",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/sandbox/skills/sandbox-config-management/SKILL.md"
+    },
+    {
+      "source_path": "plugins/sdd/skills/code-mapping/SKILL.md",
+      "name": "sdd:code-mapping",
+      "candidate_categories": [],
+      "description_excerpt": "Provides templates and analysis guidance for mapping codebases into specialized documentation. Used by the sdd:code-mapper",
+      "sha256": "89c2a57d720d8583e1fc1304f82c6b8013530135c390c3ae994c69b25bf07936",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/sdd/skills/sdd-infrastructure/SKILL.md",
+      "name": "sdd:sdd-infrastructure",
+      "candidate_categories": [],
+      "description_excerpt": "Core infrastructure for Specification-Driven Development workflow. Contains templates for specs/plans/tasks, bash scripts for feature",
+      "sha256": "7cd9339e42ac315cd55b8f9e1863398b66c761f672795faffa7044486dc728ea",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/settings-presets/skills/configure-attribution/SKILL.md",
+      "name": "settings-presets:configure-attribution",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user asks to \"change the commit attribution\", \"remove the",
+      "sha256": "691f0a428e132dc59c6610aff8c8c9ef1d221c09c9e6e8777254a450336e3d95",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/settings-presets/skills/configure-powerline/SKILL.md",
+      "name": "settings-presets:configure-powerline",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user asks to \"configure powerline\", \"set up status line",
+      "sha256": "0464afe52c82fe53a482d9430bbef90a1cb7380c4772157eb6c3c5908490c88e",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/share-transcript/skills/share/SKILL.md",
+      "name": "share-transcript:share",
+      "candidate_categories": [
+        "documents"
+      ],
+      "description_excerpt": "This skill should be used when the user asks to \"share a transcript\", \"export a session",
+      "sha256": "a50eb83146ae7ff6bb0c2fc36c8d4e93e3eb71fd1e3fd05cbfb93470ed1bc031",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/share-transcript/skills/share/SKILL.md"
+    },
+    {
+      "source_path": "plugins/spec-writer/skills/specs-workflow/SKILL.md",
+      "name": "spec-writer:specs-workflow",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user asks to \"create a spec\", \"write a specification",
+      "sha256": "9238f21e4f816830c01eff09fca85f27de64d578f8c8fa9caceb27beca4b4b5a",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/supply-chain-defence/skills/audit/SKILL.md",
+      "name": "supply-chain-defence:audit",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user asks to \"audit dependencies\", \"run security audit\", \"check",
+      "sha256": "2610da260c697f26fdab0d693ecab4742b3f9b791134a396e8111e938ac51381",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/supply-chain-defence/skills/harden/SKILL.md",
+      "name": "supply-chain-defence:harden",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user asks to \"harden npm config\", \"create .npmrc\", \"secure",
+      "sha256": "8df03b3b96f66af98c2e6b5e4482d0c63380125d2de6f9249e73f4e37052ebc3",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/supply-chain-defence/skills/setup/SKILL.md",
+      "name": "supply-chain-defence:setup",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user asks to \"set up supply chain protection\", \"install",
+      "sha256": "c4656490e261944d9a12497c2924168d993fde1f9b1199ada82c1d450bfeca7c",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/utils/skills/dependency-checker/SKILL.md",
+      "name": "utils:dependency-checker",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user asks to \"check dependencies\", \"verify plugin requirements\", \"what",
+      "sha256": "39986fce6f0138e9c58f7634c4146082f292b7c6331c19333bc4783cfe405247",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/utils/skills/dependency-scanner/SKILL.md",
+      "name": "utils:dependency-scanner",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user asks to \"scan for dependencies\", \"find plugin dependencies",
+      "sha256": "eeda14aee047821449dad24fea6a32f571d1022315d042f429c3c5b1e509e319",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/utils/skills/find-claude-plugin-root/SKILL.md",
+      "name": "utils:find-claude-plugin-root",
+      "candidate_categories": [
+        "documents"
+      ],
+      "description_excerpt": "This skill should be used when the user needs to locate a plugin's installation path, when",
+      "sha256": "04c97ba62a32b070ed4ec22bb6beda704bf9b98ad3e6dddbebeaedb853e09110",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/utils/skills/find-claude-plugin-root/SKILL.md"
+    },
+    {
+      "source_path": "plugins/utils/skills/share-file/SKILL.md",
+      "name": "utils:share-file",
+      "candidate_categories": [
+        "documents"
+      ],
+      "description_excerpt": "This skill should be used when the user asks to \"share a file\", \"upload to agentbin",
+      "sha256": "b3d1c9f9fa556726078c266161829640b488f165876942c765fb61e676306e18",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/utils/skills/share-file/SKILL.md"
+    },
+    {
+      "source_path": "plugins/utils/skills/tokf-filter/SKILL.md",
+      "name": "utils:tokf-filter",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when the user asks to \"create a filter\", \"write a tokf",
+      "sha256": "6f7422a3434f5702c96bb810f998ecf396301fe0d566b8b004b5f7b4c34e0bdd",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/worktrees/skills/concepts/SKILL.md",
+      "name": "worktrees:concepts",
+      "candidate_categories": [],
+      "description_excerpt": "Comprehensive reference for git worktrees. Covers concepts, commands, conflict resolution, and best practices. Invoke with \"/worktrees",
+      "sha256": "feeb6f0b4ff70fea134390217b72f7cb78881b65bea842f80e54656383ee43aa",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/worktrees/skills/finish/SKILL.md",
+      "name": "worktrees:finish",
+      "candidate_categories": [],
+      "description_excerpt": "Use when completing work in a worktree. Handles PR creation or direct merge, worktree removal, and",
+      "sha256": "ffc3dc729b57a80768b18d5de78e3cd67511e6ba08e74e912d99fae629b81810",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/worktrees/skills/new/SKILL.md",
+      "name": "worktrees:new",
+      "candidate_categories": [],
+      "description_excerpt": "Use when creating a new git worktree. Handles gitignore setup, worktree creation, and provides guidance. Invoke",
+      "sha256": "9520b6708f748fc1c2ebfce8d4e725ffcf1de77424360caf02447e21bd50c804",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/worktrees/skills/orchestrator/SKILL.md",
+      "name": "worktrees:orchestrator",
+      "candidate_categories": [],
+      "description_excerpt": "Use for multi-subagent parallel development. A main Claude instance manages multiple concurrent subagents, each working in",
+      "sha256": "38752bb08e7c6c83d29f2a11fa317030c1ff9c3aab85d5301d45605531bff741",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/worktrees/skills/peer/SKILL.md",
+      "name": "worktrees:peer",
+      "candidate_categories": [],
+      "description_excerpt": "Use for independent development with PR-based integration. Multiple Claude instances work autonomously, each creating PRs to",
+      "sha256": "52ef729410fc874de13ccefeec2bb50b7de5fcf80edf96bf5ffad00882c9e705",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "plugins/worktrees/skills/status/SKILL.md",
+      "name": "worktrees:status",
+      "candidate_categories": [],
+      "description_excerpt": "Display comprehensive worktree status including active worktrees, stale references, and uncommitted changes. Invoke with \"/worktrees:status",
+      "sha256": "a847e064d2ae638a6c88085ba186b3b4055fe68c7d000e6f39b157e96bd1d391",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    }
+  ],
+  "scope_mapping_version": "v2",
+  "updated_at": "2026-11-04T20:28:14.749750+00:00"
+}

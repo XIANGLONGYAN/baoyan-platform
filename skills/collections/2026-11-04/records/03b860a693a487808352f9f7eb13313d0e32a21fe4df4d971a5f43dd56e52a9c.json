@@ -1,0 +1,205 @@
+{
+  "id": "Light0305/Light-skills@6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9:skills/light-literature-search/SKILL.md",
+  "repository": "Light0305/Light-skills",
+  "source_url": "https://github.com/Light0305/Light-skills/blob/6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9/skills/light-literature-search/SKILL.md",
+  "source_path": "skills/light-literature-search/SKILL.md",
+  "source_commit": "6b44f57d1274eb38a6c79dc29c2d21e5e0a225a9",
+  "retrieved_at": "2026-11-04T20:03:17.188701+00:00",
+  "source_git_blob_sha": "b12227db08e22dcb13bc86050a3c31d4ffc088c1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 855,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:推免:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "light-literature-search",
+  "description": "Light 科研主线第 1 步·文献调研:在线多源检索(OpenAlex/arXiv/Crossref/Europe PMC/DOAJ,全程免 key)→ 产出**不是论文列表,是可直接喂 idea 的\"领域地图\"**:近三年前沿 + 经典奠基 + 跨领域方法移植**三层分别 检索分别排序**,合成研究脉络 + 方法谱系 + 未解问题地图,揪出**最像你设想的那一篇**→喂 idea-critique 撞车预警,诚实标检索覆盖度。何时用:调研某方向 / 找综述 / 了解某领域有哪些工作 / 提 idea 前摸清前作 / 收集中英文论文·专利·标准·数据集·开源·竞赛方案·行业报告。触发词:文献调研 / 文献综述 / 调研方向 / 领域地图 / 研究现状 / 有哪些工作 / 相关工作 / related work / literature review / survey / 前沿 / 综述 / 找论文 / 撞车 / 新颖性摸底 / 跨领域 / 检索式。核心纪律:不臆造 DOI/被引(查不到写 unknown);三层分别排序 不一锅 relevance;撞车只产**信号**不下 novel 判决(归 idea-critique);覆盖度按真实 HTTP 码诚实标。",
+  "sha256": "b7793a77641053444dff972f3d0ee04c116ffebad38cbdc51bcba9110fc9c6c4",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Light0305/Light-skills/6b44f57d1274/skills/light-literature-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "_shared/README.md",
+      "sha256": "4d43530a0dfecdbce2d33f26b8be04a792e164f0beb0a5bb50877624ab86ac6f",
+      "source_git_blob_sha": "58d26af4c383f7c5b0b8b97a86f5bbae71f6546f",
+      "source_git_mode": "100644",
+      "bytes": 6564
+    },
+    {
+      "source_path": "docs/competitors/literature-search.md",
+      "sha256": "ca12200330026bb78e4032d60ae697fd947a3dedc624892fea72e24a1dd9bc3c",
+      "source_git_blob_sha": "fcd102df0791c682e63fee67d973ba37af2b8915",
+      "source_git_mode": "100644",
+      "bytes": 25091
+    },
+    {
+      "source_path": "skills/light-literature-search/assets/cn_core_issn.csv",
+      "sha256": "e2530922250eb764ec835d4b95c6ea084044ad6720d8ce6c53933d63e65fbfd8",
+      "source_git_blob_sha": "3738f03be3262cadeb70531044f3b1db08bb330b",
+      "source_git_mode": "100644",
+      "bytes": 1017
+    },
+    {
+      "source_path": "skills/light-literature-search/assets/litreview_template.md",
+      "sha256": "54a6224df29cfff6bcecdc22f7f843a15cd0cf799c77a315194efd12412775e2",
+      "source_git_blob_sha": "cc507689200b918024e4d9832d827ee9967e74ca",
+      "source_git_mode": "100644",
+      "bytes": 2226
+    },
+    {
+      "source_path": "skills/light-literature-search/assets/method_card.md",
+      "sha256": "b639f7a4b34d916346a19659d32364455027ccc35cdc3e27c8eb25a70d83add3",
+      "source_git_blob_sha": "fefcabfa97910024effe5f60f9c6290a9c54201a",
+      "source_git_mode": "100644",
+      "bytes": 1570
+    },
+    {
+      "source_path": "skills/light-literature-search/examples/goat_littable.md",
+      "sha256": "92aafe3140d6de62d20a64151a077e70fe8aedd29e7457f4c778402288da1525",
+      "source_git_blob_sha": "2988fccb5e335d30462dc5b7a6b2501629a15a8f",
+      "source_git_mode": "100644",
+      "bytes": 2969
+    },
+    {
+      "source_path": "skills/light-literature-search/examples/goat_search.json",
+      "sha256": "df3dbaf1cc1121ae635d9d46e524198e3c0c81ca73af0e1dfc86b4638ce34c17",
+      "source_git_blob_sha": "47d5c9527dfab55c7f64f728c68a72ec3ffcbee7",
+      "source_git_mode": "100644",
+      "bytes": 21263
+    },
+    {
+      "source_path": "skills/light-literature-search/examples/worked_example_dairy_goat.md",
+      "sha256": "3ebdfa6c37ce967287d38394f5955bb7b486e744aac0d207a52c55f96112af80",
+      "source_git_blob_sha": "9ad287d29de4b6ee16cb7d14840e80706010456b",
+      "source_git_mode": "100644",
+      "bytes": 3303
+    },
+    {
+      "source_path": "skills/light-literature-search/references.md",
+      "sha256": "e3b42083985ae4ab1665fdf64e138f778d3f2a5ce5fa92ff7ee8648e36966845",
+      "source_git_blob_sha": "593134984a6df12ba30b93de19432fae2261f421",
+      "source_git_mode": "100644",
+      "bytes": 52088
+    },
+    {
+      "source_path": "skills/light-literature-search/scripts/arxiv_search.py",
+      "sha256": "f02119c8da592c8ca71d34ab3584dda41b4f9bc0b931ede6f7931cb72cdaf4bf",
+      "source_git_blob_sha": "f68e400836ffd97d9eff6bf9522f34eb348f08be",
+      "source_git_mode": "100644",
+      "bytes": 17742
+    },
+    {
+      "source_path": "skills/light-literature-search/scripts/biomedical_search.py",
+      "sha256": "415064821dbbba18cd9a7135a7a381a60b8d9f99ec8ac6083a4efca2ef774c03",
+      "source_git_blob_sha": "4f675702349321e37df130155abbd56f6b8fefa8",
+      "source_git_mode": "100644",
+      "bytes": 18348
+    },
+    {
+      "source_path": "skills/light-literature-search/scripts/cn_journal_probe.py",
+      "sha256": "493c203ef52cd0250048e2546fee1075bafed515e205cff481506988947cd29b",
+      "source_git_blob_sha": "d194f538feb8204ff1397e148af9f038e6fd0878",
+      "source_git_mode": "100644",
+      "bytes": 8006
+    },
+    {
+      "source_path": "skills/light-literature-search/scripts/cross_domain_search.py",
+      "sha256": "78168ec25cb44b396c81dc062b7fcb3bb109d132906d840305f592780693a898",
+      "source_git_blob_sha": "8699d20742c767a2f01c8e9c779d4c2d4bdfcc3d",
+      "source_git_mode": "100644",
+      "bytes": 8593
+    },
+    {
+      "source_path": "skills/light-literature-search/scripts/domain_map.py",
+      "sha256": "023e9412a66b9bea6e792e0c853b2284aa653d0829035b365ecd1d62beaa394f",
+      "source_git_blob_sha": "eea25175180eba41f3eb4db9dbf5c598266de453",
+      "source_git_mode": "100644",
+      "bytes": 36710
+    },
+    {
+      "source_path": "skills/light-literature-search/scripts/pipeline.py",
+      "sha256": "ca82fd05a353738f0bc63a2a8417a5db651216a41571c2361de4204399a0c147",
+      "source_git_blob_sha": "1fb851d3d406abfa5c87b362db7f1a760e98c800",
+      "source_git_mode": "100644",
+      "bytes": 9391
+    },
+    {
+      "source_path": "skills/light-literature-search/scripts/prisma_flow.py",
+      "sha256": "d2846eb8731593376dc3aa2c83f8d4d28ac634b358347db4d00d2e930cc69835",
+      "source_git_blob_sha": "fdd1e8616587f39f8b6c2c647964a6937f279687",
+      "source_git_mode": "100644",
+      "bytes": 6479
+    },
+    {
+      "source_path": "skills/light-literature-search/scripts/search_normalize.py",
+      "sha256": "d8067872ab3603c7acf44b957f947ef276754a4a9b53463db4886a1dfbabe440",
+      "source_git_blob_sha": "346a9c27f767b0ae31233f6958138056e4d3a910",
+      "source_git_mode": "100644",
+      "bytes": 46622
+    },
+    {
+      "source_path": "skills/light-literature-search/scripts/search_protocol_gate.py",
+      "sha256": "46b494fea7fc25fa404dbe6d0382c7d88eec776d3b3666c0f54eaaaa8c6a9ec4",
+      "source_git_blob_sha": "382dd3f060fe817c0b6ce155c11559af3ccc4d8f",
+      "source_git_mode": "100644",
+      "bytes": 32823
+    },
+    {
+      "source_path": "skills/light-literature-search/scripts/snowball.py",
+      "sha256": "bd289e9997ec907f7ed222d1a0a9f0a2ec5fc1da0eb7d9c39fe46dceb1f40825",
+      "source_git_blob_sha": "e308f8ab7eec597627466378613312de03d2cb81",
+      "source_git_mode": "100644",
+      "bytes": 23608
+    },
+    {
+      "source_path": "skills/light-literature-search/scripts/tracker.py",
+      "sha256": "525ffd6cbe29b796f4bcab7c0e3e6d6477226abd58986fc6476d1fe2f7aa4923",
+      "source_git_blob_sha": "018db614b33ce6446e83bb6dedb36b15f94f25b8",
+      "source_git_mode": "100644",
+      "bytes": 9127
+    },
+    {
+      "source_path": "skills/light-literature-search/scripts/verify_citations.py",
+      "sha256": "1cbb10e76c43f3f08b9cd4120d1521f91dcce9d3074db507a2103b13c1554acc",
+      "source_git_blob_sha": "f4b105254057f9ad67c9052e79edadc4de5cf685",
+      "source_git_mode": "100644",
+      "bytes": 17253
+    },
+    {
+      "source_path": "skills/light-literature-search/search-resource-map.md",
+      "sha256": "e1702012b71f91be5dd4a815361f55f74dfdc0bd7a62ee5ab94778074060a909",
+      "source_git_blob_sha": "e7fe5297137d16b843887dbabbe16e7cde5c696e",
+      "source_git_mode": "100644",
+      "bytes": 11994
+    },
+    {
+      "source_path": "skills/light-literature-search/templates/search-protocol.example.json",
+      "sha256": "40a089043e2a123c5930f35f8021fafe978cc6c20d8b54feaaec85de648bab34",
+      "source_git_blob_sha": "71673c9edb006d256d9da5ac4acd2a00476cc698",
+      "source_git_mode": "100644",
+      "bytes": 2852
+    },
+    {
+      "source_path": "skills/light-orchestrator/scripts/run_checkpoint.py",
+      "sha256": "2fa96875b88fa8d3fbb9193fae4a3597eda7f2af22dec1fbb5bc52140ead9a74",
+      "source_git_blob_sha": "30c036129a6f5b340eba7d9e752882fd1a829747",
+      "source_git_mode": "100644",
+      "bytes": 26067
+    }
+  ]
+}

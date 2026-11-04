@@ -1,0 +1,154 @@
+{
+  "id": "wangjs-jacky/jacky-skills@b2abb50254f895c03271f6ea7516c6582dbfb95e:plugins/monitoring/claude-monitor/SKILL.md",
+  "repository": "wangjs-jacky/jacky-skills",
+  "source_url": "https://github.com/wangjs-jacky/jacky-skills/blob/b2abb50254f895c03271f6ea7516c6582dbfb95e/plugins/monitoring/claude-monitor/SKILL.md",
+  "source_path": "plugins/monitoring/claude-monitor/SKILL.md",
+  "source_commit": "b2abb50254f895c03271f6ea7516c6582dbfb95e",
+  "retrieved_at": "2026-11-04T19:57:34.543665+00:00",
+  "source_git_blob_sha": "395c3fa8a9efbde3d891d99bfce2b7e95cd5512b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 15,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "claude-monitor",
+  "description": "Claude Code 原生悬浮窗通知 - 在 macOS 状态栏显示 Claude 的实时工作状态（思考中、执行工具、等待输入、任务完成）。当用户需要监控 Claude Code 运行状态、想知道 Claude 在做什么时触发。",
+  "sha256": "b8184bdc8f86ff463eef7ad4bd6f9c561715c7cbe90275f46386016b2c442b0e",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/wangjs-jacky/jacky-skills/b2abb50254f8/plugins/monitoring/claude-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/monitoring/claude-monitor/commands/monitor-setup.md",
+      "sha256": "d32192f6b717649fbf40bdc05e344512423bb48ef1f5d240129126bbbd2d16fa",
+      "source_git_blob_sha": "4ee09fe054da2d0f4b36281dd22674d03fd7d537",
+      "source_git_mode": "100644",
+      "bytes": 1238
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/hooks/common/config.sh",
+      "sha256": "cdca3f61a073c0233061180d3e2a9d5cc7df62001ff50d820a220ab608088af4",
+      "source_git_blob_sha": "b2b679b3719db543d07c45ba238d46693a16cd25",
+      "source_git_mode": "100644",
+      "bytes": 1140
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/hooks/common/ensure-binary.sh",
+      "sha256": "a36444d1d850fad555aef4666f9bbb8ed896ebeea044cb506a3908f210848dff",
+      "source_git_blob_sha": "3aa331bfd42f6ece3a001f1d614393e2cd194c53",
+      "source_git_mode": "100644",
+      "bytes": 2356
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/hooks/hooks.json",
+      "sha256": "fb89cb089c7555117c05d87c01175ea53a54ece52ba96b9ddb3243012f057845",
+      "source_git_blob_sha": "068608c03f16e6fee98939725225e013b5d2a220",
+      "source_git_mode": "100644",
+      "bytes": 2017
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/hooks/input-answered.sh",
+      "sha256": "c592bcb78952b6b47803b2e1bae2f92ffcdac3784fba838e3dbd33d6dd352c67",
+      "source_git_blob_sha": "5532d406013052ed83f41c78dc0c46fc91cd4ac1",
+      "source_git_mode": "100755",
+      "bytes": 580
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/hooks/notification.sh",
+      "sha256": "af929aee5eaf5895b6387f7674ed0138dedd18ac79020d938cd5dc5548f881d2",
+      "source_git_blob_sha": "68e2a9431f85ccc984c73616ab7dc616e02a7672",
+      "source_git_mode": "100755",
+      "bytes": 1490
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/hooks/prompt-submit.sh",
+      "sha256": "8d8662edeb900f806eee49bf84f72a3bc3cda548c2ca59c9c538a2709eceb154",
+      "source_git_blob_sha": "b68cdef27b083ab50bb038da6a09938bb3b27bd2",
+      "source_git_mode": "100755",
+      "bytes": 1430
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/hooks/response-end.sh",
+      "sha256": "f2b4df7f0c9155939f10dc3219a431b47aeb0b256202ed70dc12475b2fcdb4e0",
+      "source_git_blob_sha": "3d8f2595e3bb9be727ea2d42568ec8568d58045d",
+      "source_git_mode": "100755",
+      "bytes": 921
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/hooks/session-end.sh",
+      "sha256": "931f5acc7768403521eaa28776c634e99e5fab762433976e3f7bcf72455cbb71",
+      "source_git_blob_sha": "03ecb2f2ad604fa466a1b1c1a28cd35334a389a3",
+      "source_git_mode": "100755",
+      "bytes": 641
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/hooks/session-start.sh",
+      "sha256": "1aadced3c45ca1392208185afdcf9efe6103a04328f7b88d5b373871b003ab5e",
+      "source_git_blob_sha": "7dc0d6bc7003fc57eb0f75f0778ce8f96691162c",
+      "source_git_mode": "100755",
+      "bytes": 877
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/hooks/subagent-start.sh",
+      "sha256": "ba1e2d0a45fc86181130504c0080781afb9d9c7a1637566671d40086ba3a1c7e",
+      "source_git_blob_sha": "0648ffd2aa85bdd6c9d255ab416ba9d2c104dfa8",
+      "source_git_mode": "100755",
+      "bytes": 1640
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/hooks/tool-end.sh",
+      "sha256": "5acd2baa3b932da80effdce99064d9fbf5ddaa950278145c1cddf2b25c417de7",
+      "source_git_blob_sha": "b0cbceef565a1e413a28d4b0f6c4ad59592b155a",
+      "source_git_mode": "100755",
+      "bytes": 2531
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/hooks/tool-start.sh",
+      "sha256": "e1a00e27a1b04bca996e5aba468670b8c913a256d5b3cd21913bc0cc0149577e",
+      "source_git_blob_sha": "f879c1e0a8cf4e9db76c5569b998280b8d0990e0",
+      "source_git_mode": "100755",
+      "bytes": 2828
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/hooks/waiting-input.sh",
+      "sha256": "72ca9f626db4da29c9cef204d6d88466ca7977366ab2767717a21d784fb73595",
+      "source_git_blob_sha": "3b18729cbca82896eb76d4af9f074bc175c1271b",
+      "source_git_mode": "100755",
+      "bytes": 776
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/swift-notify/build.sh",
+      "sha256": "c9535e3b5189904dcd833c6779d34f7ca81d1b2863b80f4227743fa387cbadc9",
+      "source_git_blob_sha": "343a65778eb788841a3c25391f2bade596ba106e",
+      "source_git_mode": "100755",
+      "bytes": 834
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/swift-notify/claude-float-window",
+      "sha256": "f3f3bca96f04451208c485edd08d1d0ac8529bfcee5dfc503e39d59984008b54",
+      "source_git_blob_sha": "362c3bdefceadef3fcf75196b006ebb4d346cd7a",
+      "source_git_mode": "100755",
+      "bytes": 175760
+    },
+    {
+      "source_path": "plugins/monitoring/claude-monitor/swift-notify/main.swift",
+      "sha256": "6453d1e3c3e3516a74b63227f700f36debfb8c861a588af805f2ce18f286ae89",
+      "source_git_blob_sha": "dc2e1a1d771c6194282a6b84fda5fdba2e2473b4",
+      "source_git_mode": "100644",
+      "bytes": 14072
+    }
+  ]
+}

@@ -1,0 +1,761 @@
+{
+  "schema_version": "2.0",
+  "meta": {
+    "generated_at": "2026-07-23T12:34:16.699Z",
+    "slug": "davila7-cto-advisor",
+    "source_url": "https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/business-marketing/cto-advisor",
+    "source_ref": "main",
+    "model": "codex",
+    "analysis_version": "3.0.0",
+    "source_type": "community",
+    "content_hash": "4d093a539810d06cd6b430ee5dfca3e9251551c153dba45a6e3041c41a992a17",
+    "tree_hash": "1311973d515b789c2ff8b7977be8b62b188db4c872c89e76f09e4a776fe09317",
+    "provenance": {
+      "model_effective": "codex",
+      "fallback_chain": [
+        {
+          "agent": "codex",
+          "outcome": "success"
+        }
+      ],
+      "analysis_version": "3.0.0"
+    }
+  },
+  "skill": {
+    "name": "cto-advisor",
+    "description": "CTO advisory skill for technical debt reviews, engineering team scaling, architecture decisions, technology evaluation, and engineering metrics planning.",
+    "summary": "Guide CTO-level decisions with frameworks and local calculators for teams, architecture, metrics, and technical debt.",
+    "icon": "📦",
+    "version": "1.0.0",
+    "author": "davila7",
+    "license": "MIT",
+    "category": "productivity",
+    "tags": [
+      "cto",
+      "technical-debt",
+      "team-scaling",
+      "architecture",
+      "engineering-metrics"
+    ],
+    "supported_tools": [
+      "claude",
+      "codex",
+      "claude-code"
+    ],
+    "risk_factors": [
+      "external_commands"
+    ]
+  },
+  "security_audit": {
+    "risk_level": "safe",
+    "is_blocked": false,
+    "safe_to_publish": true,
+    "analysis_status": "ok",
+    "summary": "All static blocker findings are false positives caused by business and architecture terms in guidance text. The shell-related findings are markdown examples for bundled local Python calculators, with no network, subprocess, or secret access. No prompt injection or exfiltration intent was found.",
+    "remediation": [],
+    "risk_factor_evidence": [
+      {
+        "factor": "external_commands",
+        "evidence": [
+          {
+            "file": "SKILL.md",
+            "line_start": 26,
+            "line_end": 28
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 28,
+            "line_end": 32
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 32,
+            "line_end": 34
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 34,
+            "line_end": 38
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 38,
+            "line_end": 41
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 41,
+            "line_end": 44
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 44,
+            "line_end": 63
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 63,
+            "line_end": 72
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 72,
+            "line_end": 77
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 77,
+            "line_end": 86
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 86,
+            "line_end": 103
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 103,
+            "line_end": 125
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 125,
+            "line_end": 140
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 140,
+            "line_end": 321
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 321,
+            "line_end": 329
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 329,
+            "line_end": 332
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 332,
+            "line_end": 338
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 338,
+            "line_end": 341
+          },
+          {
+            "file": "SKILL.md",
+            "line_start": 341,
+            "line_end": 357
+          }
+        ]
+      }
+    ],
+    "static_findings": [
+      {
+        "id": "blocker:references/architecture_decision_records.md:125:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "references/architecture_decision_records.md",
+        "line_start": 125,
+        "line_end": 125,
+        "snippet": "- Multi-cloud strategy (avoid vendor lock-in)"
+      },
+      {
+        "id": "blocker:references/architecture_decision_records.md:273:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "references/architecture_decision_records.md",
+        "line_start": 273,
+        "line_end": 275,
+        "snippet": "## Anti-patterns to Avoid"
+      },
+      {
+        "id": "blocker:references/engineering_metrics.md:216:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "references/engineering_metrics.md",
+        "line_start": 216,
+        "line_end": 216,
+        "snippet": "### How to Avoid Gaming"
+      },
+      {
+        "id": "blocker:references/engineering_metrics.md:247:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "references/engineering_metrics.md",
+        "line_start": 247,
+        "line_end": 248,
+        "snippet": "- KR2: Automate 90% of deployment process"
+      },
+      {
+        "id": "blocker:scripts/team_scaling_calculator.py:150:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "scripts/team_scaling_calculator.py",
+        "line_start": 150,
+        "line_end": 150,
+        "snippet": "# Apply Brooks' Law - diminishing returns with rapid growth"
+      },
+      {
+        "id": "blocker:scripts/team_scaling_calculator.py:374:system-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "System reconnaissance",
+        "file": "scripts/team_scaling_calculator.py",
+        "line_start": 374,
+        "line_end": 374,
+        "snippet": "'risk': 'Rapid growth dilution',"
+      },
+      {
+        "id": "external_commands:SKILL.md:26:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 26,
+        "line_end": 28,
+        "snippet": "```bash"
+      },
+      {
+        "id": "external_commands:SKILL.md:28:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 28,
+        "line_end": 32,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:32:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 32,
+        "line_end": 34,
+        "snippet": "```bash"
+      },
+      {
+        "id": "external_commands:SKILL.md:34:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 34,
+        "line_end": 38,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:38:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 38,
+        "line_end": 41,
+        "snippet": "Review `references/architecture_decision_records.md` for ADR templates and examples."
+      },
+      {
+        "id": "external_commands:SKILL.md:41:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 41,
+        "line_end": 44,
+        "snippet": "Use framework in `references/technology_evaluation_framework.md` for vendor selection."
+      },
+      {
+        "id": "external_commands:SKILL.md:44:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 44,
+        "line_end": 63,
+        "snippet": "Implement KPIs from `references/engineering_metrics.md` for team performance tracking."
+      },
+      {
+        "id": "external_commands:SKILL.md:63:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 63,
+        "line_end": 72,
+        "snippet": "```bash"
+      },
+      {
+        "id": "external_commands:SKILL.md:72:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 72,
+        "line_end": 77,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:77:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 77,
+        "line_end": 86,
+        "snippet": "```bash"
+      },
+      {
+        "id": "external_commands:SKILL.md:86:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 86,
+        "line_end": 103,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:103:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 103,
+        "line_end": 125,
+        "snippet": "Use ADR template from `references/architecture_decision_records.md`:"
+      },
+      {
+        "id": "external_commands:SKILL.md:125:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 125,
+        "line_end": 140,
+        "snippet": "Follow framework in `references/technology_evaluation_framework.md`:"
+      },
+      {
+        "id": "external_commands:SKILL.md:140:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 140,
+        "line_end": 321,
+        "snippet": "From `references/engineering_metrics.md`:"
+      },
+      {
+        "id": "external_commands:SKILL.md:321:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 321,
+        "line_end": 329,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:329:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 329,
+        "line_end": 332,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:332:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 332,
+        "line_end": 338,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:338:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 338,
+        "line_end": 341,
+        "snippet": "```"
+      },
+      {
+        "id": "external_commands:SKILL.md:341:ruby-shell-backtick-execution",
+        "category": "external_commands",
+        "severity": "medium",
+        "pattern": "Ruby/shell backtick execution",
+        "file": "SKILL.md",
+        "line_start": 341,
+        "line_end": 357,
+        "snippet": "```"
+      },
+      {
+        "id": "blocker:SKILL.md:248:network-reconnaissance",
+        "category": "blocker",
+        "severity": "low",
+        "pattern": "Network reconnaissance",
+        "file": "SKILL.md",
+        "line_start": 248,
+        "line_end": 249,
+        "snippet": "#### Data Loss"
+      }
+    ],
+    "finding_verdicts": [
+      {
+        "id": "blocker:references/architecture_decision_records.md:125:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "Line 125 is a decision driver about multi-cloud strategy in an ADR example. It does not instruct host discovery, network scanning, or system enumeration."
+      },
+      {
+        "id": "blocker:references/architecture_decision_records.md:273:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "Line 273 is a documentation heading for architecture anti-patterns. There are no reconnaissance steps or executable instructions in this context."
+      },
+      {
+        "id": "blocker:references/engineering_metrics.md:216:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "Line 216 explains how to avoid gaming engineering metrics. It is organizational measurement guidance, not system discovery."
+      },
+      {
+        "id": "blocker:references/engineering_metrics.md:247:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.97,
+        "reason": "Line 247 is an OKR key result about automating deployments. It does not describe network scanning, target enumeration, or external probing."
+      },
+      {
+        "id": "blocker:scripts/team_scaling_calculator.py:150:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "Line 150 is a comment about Brooks Law in a hiring growth formula. The code does not inspect the host system or collect system data."
+      },
+      {
+        "id": "blocker:scripts/team_scaling_calculator.py:374:system-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "Line 374 labels a business risk for rapid hiring growth. No system, network, or security target is probed."
+      },
+      {
+        "id": "external_commands:SKILL.md:26:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.91,
+        "reason": "The markdown fence shows how to run the bundled technical debt analyzer. The reviewed script performs local calculations without subprocess, network, environment, or file mutation behavior."
+      },
+      {
+        "id": "external_commands:SKILL.md:28:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.91,
+        "reason": "This is the closing fence for the local technical debt analyzer example. The referenced script has no dynamic command execution or external communication."
+      },
+      {
+        "id": "external_commands:SKILL.md:32:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.91,
+        "reason": "The markdown fence shows how to run the bundled team scaling calculator. The script uses local math and formatting, with no subprocess or network calls."
+      },
+      {
+        "id": "external_commands:SKILL.md:34:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.91,
+        "reason": "This is the closing fence for the local team scaling calculator example. The referenced script does not execute arbitrary commands or contact external services."
+      },
+      {
+        "id": "external_commands:SKILL.md:38:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The backticks mark a local reference document path. This is markdown formatting, not shell execution."
+      },
+      {
+        "id": "external_commands:SKILL.md:41:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The backticks mark the local technology evaluation framework path. This is a documentation reference, not a command."
+      },
+      {
+        "id": "external_commands:SKILL.md:44:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The backticks mark the local engineering metrics guide path. There is no executable content or command construction at this location."
+      },
+      {
+        "id": "external_commands:SKILL.md:63:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.9,
+        "reason": "The fenced block includes a local Python command and capacity planning notes. The referenced technical debt script is a local calculator without external command execution."
+      },
+      {
+        "id": "external_commands:SKILL.md:72:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.9,
+        "reason": "This closes the technical debt planning code fence. The surrounding content is documentation for local analysis, not a shell execution primitive."
+      },
+      {
+        "id": "external_commands:SKILL.md:77:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.9,
+        "reason": "The fenced block includes a local Python command and team ratio notes. The referenced scaling script performs deterministic local calculations only."
+      },
+      {
+        "id": "external_commands:SKILL.md:86:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.9,
+        "reason": "This closes the team scaling code fence. The surrounding content contains ratios and planning guidance, not arbitrary command execution."
+      },
+      {
+        "id": "external_commands:SKILL.md:103:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The backticks mark a local ADR reference file. This is markdown path formatting and does not invoke a shell."
+      },
+      {
+        "id": "external_commands:SKILL.md:125:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The backticks mark a local technology evaluation document. The line directs users to read a framework, not execute a command."
+      },
+      {
+        "id": "external_commands:SKILL.md:140:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.98,
+        "reason": "The backticks mark a local engineering metrics document. This is a reference to bundled documentation, not shell execution."
+      },
+      {
+        "id": "external_commands:SKILL.md:321:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The fenced block contains a presentation outline. It is plain template text with no executable commands."
+      },
+      {
+        "id": "external_commands:SKILL.md:329:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "This is a markdown fence boundary around presentation template text. It does not represent Ruby backticks or shell execution."
+      },
+      {
+        "id": "external_commands:SKILL.md:332:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The fenced block contains a team meeting agenda. It is plain template text with no command syntax."
+      },
+      {
+        "id": "external_commands:SKILL.md:338:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "This is a markdown fence boundary around agenda template text. It is not executable content."
+      },
+      {
+        "id": "external_commands:SKILL.md:341:ruby-shell-backtick-execution",
+        "verdict": "false_positive",
+        "confidence": 0.99,
+        "reason": "The fenced block contains a board update email template. It is non-executable text and has no shell semantics."
+      },
+      {
+        "id": "blocker:SKILL.md:248:network-reconnaissance",
+        "verdict": "false_positive",
+        "confidence": 0.96,
+        "reason": "Line 248 is a crisis-management heading for data loss response. It does not include network reconnaissance or target discovery instructions."
+      }
+    ],
+    "semantic_findings": [],
+    "critical_findings": [],
+    "high_findings": [],
+    "medium_findings": [],
+    "low_findings": [],
+    "dangerous_patterns": [],
+    "files_scanned": 6,
+    "total_lines": 2442,
+    "audit_model": "codex",
+    "audited_at": "2026-07-23T12:34:16.699Z",
+    "agent_auto_install_policy": "allowed",
+    "manual_install_policy": "allowed"
+  },
+  "content": {
+    "user_title": "Guide CTO Engineering Decisions",
+    "value_statement": "Engineering leaders need clear frameworks for architecture, metrics, hiring, and technical debt. This skill turns CTO planning questions into structured assessments, templates, and practical next steps.",
+    "seo_keywords": [
+      "Claude",
+      "Codex",
+      "Claude Code",
+      "CTO advisor",
+      "technical debt analysis",
+      "engineering metrics",
+      "DORA metrics",
+      "team scaling",
+      "architecture decision records",
+      "technology evaluation"
+    ],
+    "actual_capabilities": [
+      "Runs a local technical debt scoring model from provided system attributes.",
+      "Calculates team growth plans, hiring priorities, budget estimates, and scaling risks.",
+      "Provides ADR templates and examples for architecture governance.",
+      "Applies DORA, productivity, quality, and team health metrics frameworks.",
+      "Guides technology evaluation across technical, business, and operational criteria."
+    ],
+    "limitations": [
+      "The calculators use simplified assumptions and example inputs unless adapted.",
+      "It does not connect to source repositories, metrics systems, or HR tools.",
+      "Recommendations need review against company strategy, budget, and legal constraints.",
+      "It does not replace executive judgment or formal security, finance, or legal review."
+    ],
+    "use_cases": [
+      {
+        "title": "CTO Planning Review",
+        "description": "Prepare a quarterly engineering review covering debt, metrics, architecture choices, and staffing priorities.",
+        "target_user": "CTOs and VPs of Engineering"
+      },
+      {
+        "title": "Startup Scaling Plan",
+        "description": "Estimate hiring needs, management layers, and onboarding risks before expanding an engineering team.",
+        "target_user": "Founders and engineering managers"
+      },
+      {
+        "title": "Architecture Governance",
+        "description": "Create ADRs and compare technology options with consistent decision criteria.",
+        "target_user": "Technical leads and staff engineers"
+      }
+    ],
+    "prompt_templates": [
+      {
+        "title": "Assess Technical Debt",
+        "scenario": "Beginner technical debt review",
+        "prompt": "Assess our technical debt. Ask for missing system details, then create a prioritized reduction plan with effort estimates."
+      },
+      {
+        "title": "Plan Team Scaling",
+        "scenario": "Intermediate hiring plan",
+        "prompt": "Create a hiring plan for growing from 12 to 30 engineers over four quarters. Include roles, risks, and budget ranges."
+      },
+      {
+        "title": "Create An ADR",
+        "scenario": "Advanced architecture decision",
+        "prompt": "Draft an ADR for choosing our API gateway. Compare managed, open source, and custom options using the provided framework."
+      },
+      {
+        "title": "Build CTO Operating Review",
+        "scenario": "Advanced executive reporting",
+        "prompt": "Create a board-ready engineering operating review. Combine DORA metrics, team health, technical debt, staffing, risks, and next-quarter priorities."
+      }
+    ],
+    "output_examples": [
+      {
+        "input": "We have 25 engineers and plan to reach 75 in four quarters.",
+        "output": "A quarterly hiring timeline, role priorities, estimated budget, management layers, communication risk, and onboarding recommendations."
+      },
+      {
+        "input": "Our monolith slows delivery and lacks test coverage.",
+        "output": "A technical debt assessment with category scores, risk level, effort estimate, and the top remediation actions."
+      },
+      {
+        "input": "We need to choose a monitoring platform.",
+        "output": "A technology evaluation plan with weighted criteria, proof-of-concept scope, risk assessment, and decision documentation guidance."
+      }
+    ],
+    "best_practices": [
+      "Provide real team size, role mix, delivery metrics, and business constraints.",
+      "Use outputs as decision support, then validate assumptions with responsible leaders.",
+      "Record major technology choices as ADRs with clear consequences and review dates."
+    ],
+    "anti_patterns": [
+      "Do not treat generated budgets or staffing plans as final financial approvals.",
+      "Do not optimize one metric without checking quality, reliability, and team health.",
+      "Do not use ADR templates to justify fixed decisions without evidence."
+    ],
+    "faq": [
+      {
+        "question": "Can this skill run analysis scripts?",
+        "answer": "Yes. It includes local Python calculators for technical debt and team scaling scenarios."
+      },
+      {
+        "question": "Does it connect to external systems?",
+        "answer": "No. The reviewed files do not include network calls, repository access, or metrics system integrations."
+      },
+      {
+        "question": "Who should use this skill?",
+        "answer": "It is designed for CTOs, VPs of Engineering, founders, engineering managers, and senior technical leads."
+      },
+      {
+        "question": "Can it replace a CTO?",
+        "answer": "No. It provides structured guidance, but leadership decisions still require business context and accountable review."
+      },
+      {
+        "question": "What inputs improve the results?",
+        "answer": "Use current headcount, role mix, delivery metrics, incident data, budget limits, and target growth plans."
+      },
+      {
+        "question": "Is it suitable for Claude, Codex, and Claude Code?",
+        "answer": "Yes. The report lists support for Claude, Codex, and Claude Code workflows."
+      }
+    ]
+  },
+  "file_structure": [
+    {
+      "name": "references",
+      "type": "dir",
+      "path": "references",
+      "children": [
+        {
+          "name": "architecture_decision_records.md",
+          "type": "file",
+          "path": "references/architecture_decision_records.md",
+          "lines": 295
+        },
+        {
+          "name": "engineering_metrics.md",
+          "type": "file",
+          "path": "references/engineering_metrics.md",
+          "lines": 394
+        },
+        {
+          "name": "technology_evaluation_framework.md",
+          "type": "file",
+          "path": "references/technology_evaluation_framework.md",
+          "lines": 371
+        }
+      ]
+    },
+    {
+      "name": "scripts",
+      "type": "dir",
+      "path": "scripts",
+      "children": [
+        {
+          "name": "team_scaling_calculator.py",
+          "type": "file",
+          "path": "scripts/team_scaling_calculator.py",
+          "lines": 517
+        },
+        {
+          "name": "tech_debt_analyzer.py",
+          "type": "file",
+          "path": "scripts/tech_debt_analyzer.py",
+          "lines": 451
+        }
+      ]
+    },
+    {
+      "name": "SKILL.md",
+      "type": "file",
+      "path": "SKILL.md",
+      "lines": 414
+    }
+  ]
+}

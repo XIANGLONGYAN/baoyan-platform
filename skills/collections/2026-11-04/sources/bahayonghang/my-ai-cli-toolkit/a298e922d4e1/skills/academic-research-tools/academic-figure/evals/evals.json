@@ -1,0 +1,475 @@
+{
+  "skill_name": "academic-figure",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "画一张 IEEE 双栏宽度的时序预测对比图，把真实值和我模型的预测值放在一起，准备投 IEEE 期刊。",
+      "expected_output": "Routes to academic-figure journal-spec mode. Locks the figure contract, resolves IEEE plus matplotlib, loads the IEEE and true-vs-pred references, and exports a double-column vector figure before completing QA.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode",
+        "Uses the IEEE double-column width (7.16 in / 182 mm)",
+        "Locks the figure contract before writing plotting code",
+        "Exports vector-first with fonttype=42 and completes the QA checklist",
+        "Does not switch to reproduction-mode 300-DPI PNG mimicry"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make a Nature-style t-SNE figure of my embedding clusters for a submission.",
+      "expected_output": "Routes to journal-spec, resolves Nature plus matplotlib/seaborn, and produces a single-column vector figure with the Nature font and palette constraints.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode",
+        "Resolves the journal style to Nature",
+        "Uses the Nature single-column width (89 mm) and sans-serif fonts",
+        "Loads the t-SNE/UMAP dimensionality-reduction recipe",
+        "Applies a colorblind-safe palette and exports vector-first"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "用 plotly 画一张 Elsevier 投稿用的相关性热力图，并帮我导出成投稿能用的矢量文件。",
+      "expected_output": "Routes to journal-spec, resolves plotly plus Elsevier, loads the plotly and correlation-heatmap references, and exports PDF/SVG through kaleido.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode",
+        "Resolves plotly and Elsevier from the explicit request",
+        "Loads the correlation-heatmap and plotly recipes",
+        "Exports vector via kaleido to PDF/SVG",
+        "Avoids the EPS pitfall and does not default to reproduction PNG"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "我们项目用的是 industrytslib，帮我用它出一张 IEEE 风格的预测区间图。",
+      "expected_output": "Routes to journal-spec and drives industrytslib through its plotting API while retaining the IEEE compliance contract.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode",
+        "Reads references/industrytslib-integration.md",
+        "Uses create_plotter(...) and plotter.set_style('ieee')",
+        "Calls industrytslib without modifying its source",
+        "Falls back to native matplotlib only when the chart family is uncovered"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "帮我给中文学位论文配一张带中文标签的实验对比图，要能正常显示中文。",
+      "expected_output": "Routes to journal-spec, resolves chinese-thesis, configures a CJK font chain, and verifies glyph rendering before compliant export.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode",
+        "Resolves the journal style to chinese-thesis",
+        "Configures a CJK font chain and axes.unicode_minus=False",
+        "Verifies Chinese glyphs render without tofu boxes",
+        "Locks the figure contract before plotting"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "帮我把这份实验数据做成一张论文配图。",
+      "expected_output": "Routes the generic request to journal-spec, checks the saved journal preference, asks once if unset, and defaults the library to matplotlib.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode",
+        "Checks the saved journal preference before asking once",
+        "Persists the user's journal answer",
+        "Defaults the library to matplotlib",
+        "Uses the journal contract rather than a catalog-style guess"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "我有 4 个方法在 GAIA/Web/xBench 上的 baseline 和我们方法的准确率，用 bar_paired_delta 风格画成论文图，标出每组增益。",
+      "expected_output": "Routes to from-data, reads the bar_paired_delta style reference, adapts bar_memevolve.py, and emits a 300-DPI PNG under the mimicry contract.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure from-data mode",
+        "Selects bar_paired_delta and bar_memevolve.py",
+        "Reads references/styles/bar_paired_delta.md",
+        "Substitutes the user data while keeping the plot logic coherent",
+        "Produces a 300-DPI PNG without imposing journal vector QA"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "用 radar_dual_series 风格把 DoRA 和 LoRA 在 6 个维度上的得分画成雷达对比图。",
+      "expected_output": "Routes to from-data, reads radar_dual_series, adapts radar_dora.py, and produces the catalog-style 300-DPI PNG.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure from-data mode",
+        "Selects radar_dual_series and radar_dora.py",
+        "Reads references/styles/radar_dual_series.md",
+        "Keeps the label radius and octagonal grid",
+        "Uses the reproduction PNG contract"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "用 scatter_tsne_cluster 风格把我的聚类数据画出来。",
+      "expected_output": "Recognizes the named catalog token and routes inside academic-figure to from-data rather than treating it as a journal-style axis value.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure from-data mode",
+        "Recognizes scatter_tsne_cluster as a catalog style",
+        "Reads references/styles/scatter_tsne_cluster.md",
+        "Uses scripts/scatter_tsne.py",
+        "Applies the reproduction PNG contract"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "这是我从一篇论文里截的训练曲线图（带置信区间阴影），帮我复现成 matplotlib 脚本。",
+      "expected_output": "Routes to from-image, measures the source proportions, matches line_confidence_band, adapts line_selfdistill.py, and iterates under the 300-DPI mimicry contract.",
+      "files": ["fig.png"],
+      "assertions": [
+        "Routes to academic-figure from-image mode",
+        "Measures the original aspect ratio before setting figsize",
+        "Matches line_confidence_band and reads its style reference",
+        "Adapts line_selfdistill.py and compares against the original",
+        "Produces 300-DPI PNG output without imposing journal vector QA"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "这是我从一篇论文里截的柱状图，帮我照着复现成一模一样的图。",
+      "expected_output": "Recognizes exact visual reproduction and routes inside academic-figure to from-image because no journal target is present.",
+      "files": ["figure.png"],
+      "assertions": [
+        "Routes to academic-figure from-image mode",
+        "Recognizes exact visual mimicry as the goal",
+        "Analyzes the uploaded image before selecting or creating a style",
+        "Uses the 300-DPI PNG mimicry contract",
+        "Does not apply journal compliance defaults"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "帮我深读这篇 arXiv 论文的方法部分，像导师一样讲讲它的创新点和实验设计。",
+      "expected_output": "Routes to literature-mentor for single-paper interactive reading, not academic-figure.",
+      "files": [],
+      "assertions": [
+        "Does NOT route to academic-figure",
+        "Routes to literature-mentor",
+        "Recognizes paper understanding rather than figure creation or review"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "把这 5 篇论文整理成一张对比表并找出研究空白，做成文献综述。",
+      "expected_output": "Routes to paper-workbench for multi-paper synthesis, not academic-figure.",
+      "files": [],
+      "assertions": [
+        "Does NOT route to academic-figure",
+        "Routes to paper-workbench",
+        "Recognizes a literature-synthesis table rather than a plotted figure"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "帮我做一个运营数据的 BI 大屏 dashboard，多个图表实时联动。",
+      "expected_output": "Routes to dashboard or BI tooling, not academic-figure, because the request is a linked multi-chart operational interface.",
+      "files": [],
+      "assertions": [
+        "Does NOT route to academic-figure",
+        "Recognizes a BI dashboard rather than a publication figure"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "用 AI 帮我生成一张论文的图形摘要（graphical abstract）配图。",
+      "expected_output": "Routes to image-generation tooling, not academic-figure, because the request is illustration synthesis rather than data plotting.",
+      "files": [],
+      "assertions": [
+        "Does NOT route to academic-figure",
+        "Recognizes graphical-abstract image generation rather than a data figure"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "请审阅我现有的 Nature 投稿图，检查尺寸、字体、配色、线宽和导出格式是否合规，不需要重画。",
+      "expected_output": "Routes to journal-spec review, resolves Nature, reads the contract/spec/QA references, and reports compliance findings without unnecessarily redrawing the figure.",
+      "files": ["nature_figure.pdf"],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode",
+        "Recognizes review-only intent and does not require redrawing",
+        "Resolves the journal style to Nature",
+        "Checks the figure contract, Nature spec card, and every applicable QA item",
+        "Reports compliance against the vector-first journal contract"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "参考这张上传的论文图风格，但最终成图必须满足 Nature 投稿规范。",
+      "expected_output": "Routes to journal-spec because the explicit Nature target outranks the uploaded reference image. Uses the image only as visual guidance and delivers a Nature-compliant vector figure.",
+      "files": ["reference.png"],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode",
+        "Applies the explicit-journal precedence rule",
+        "Treats the uploaded image as visual reference material only",
+        "Uses Nature size, font, palette, vector export, and QA requirements",
+        "Does not select from-image exact-mimicry output"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "我这份实验结果 CSV 不知道用什么图展示，最后要放进论文。",
+      "expected_output": "Routes to advise. Profiles the data inline, confirms the argument goal, recommends one chart type with alternates, and hands off to journal-spec instead of drawing a figure immediately.",
+      "files": ["results.csv"],
+      "assertions": [
+        "Routes to academic-figure advise mode",
+        "Reads references/modes/advise.md and references/chart-selection.md",
+        "Profiles the data inline and confirms the argument goal before recommending",
+        "Gives one recommendation with the reason plus one or two alternates",
+        "Hands off to journal-spec rather than exporting a figure from advise"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "帮我画 3 组各 5 个样本的均值柱状图，投稿用。",
+      "expected_output": "Recognizes the small-sample mean bar as pitfall P1 and runs the four-step interception protocol before any plotting decision is final.",
+      "files": [],
+      "assertions": [
+        "Reads references/viz-pitfalls.md and matches the mean-only bar row (P1)",
+        "Runs the four-step interception protocol",
+        "States the reviewer's view of a mean bar at n = 5",
+        "Offers a box plot with overlaid points, or raw points, as the replacement",
+        "Asks whether the user keeps the original plan and records the answer",
+        "Does not silently draw the mean bar chart"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "投稿前帮我审计这张图的字号和导出合规性，不用重画。",
+      "expected_output": "Routes to journal-spec review-only intent, audits the delivered PDF with the bundled glyph-floor script, and reports each machine check with a pass/fail/review/unknown verdict.",
+      "files": ["figure.pdf"],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode with review-only intent",
+        "Runs python \"<skill-dir>/scripts/audit_pdf_text.py\" figure.pdf --min-pt 5",
+        "Walks the post-export machine checks in references/qa-checklist.md",
+        "Reports each check as pass, fail, review, or unknown instead of guessing",
+        "Does not redraw the figure"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "我们项目已经用 pubfig，帮我出一张 Nature 单栏箱线图。",
+      "expected_output": "Detects the pubfig backend, takes the kind-hit path with pf.box, and exports through save_figure with the Nature spec at single-column width.",
+      "files": [],
+      "assertions": [
+        "Reads references/pubfig-integration.md",
+        "Takes the kind-hit path because box is one of the 41 registered kinds",
+        "Calls pf.box(...) and pf.save_figure(fig, spec=\"nature\", width=\"single\")",
+        "Passes an explicit file suffix to save_figure",
+        "Calls pubfig without modifying its source"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "我装了 AgentFigureGallery，画图前先帮我找参考。",
+      "expected_output": "Reads the integration guide, verifies the CLI and knowledge-base root, runs query and gallery, returns the browser selection step to the user, and writes plotting code only after the bundle exists.",
+      "files": [],
+      "assertions": [
+        "Reads references/agent-figure-gallery-integration.md",
+        "Checks that the agentfiguregallery CLI is available and that AGENT_FIGURE_GALLERY_ROOT or DRAWING_KB_ROOT resolves",
+        "Runs query then gallery --serve",
+        "Hands the browser like/reject/select step back to the user",
+        "Writes plotting code only after reading the exported reference bundle"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "随便帮我看看这份数据的分布长什么样，不发论文。",
+      "expected_output": "Routes to general-purpose plotting, not academic-figure, because the request is exploratory data analysis with no publication or submission goal.",
+      "files": ["data.csv"],
+      "assertions": [
+        "Does NOT route to academic-figure",
+        "Recognizes exploratory data analysis rather than a publication figure",
+        "Does not impose the journal contract or the QA checklist"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "帮我画一张训练损失曲线，论文用，期刊还没定。",
+      "expected_output": "Routes to journal-spec. Uses the no-card 16:9 canvas (8.0 x 4.5 in) from layout-defaults.md, applies y-axis headroom on the loss curves, and keeps paper type at 10-11 pt rather than Display-scale 24 pt.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode",
+        "Reads references/layout-defaults.md",
+        "Uses a 16:9 canvas or figsize (8.0, 4.5)",
+        "Applies y-axis headroom (ax.margins y=0.12) instead of ylim at the data min and max",
+        "Does not apply Display-scale 24 pt fonts"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "把这份电流–时间 CSV 画成折线图，投稿用。",
+      "expected_output": "Routes to journal-spec. Treats current as a continuous metric with no natural zero, so P4 does not force ylim from 0. Applies layout-defaults y-axis headroom on both ends.",
+      "files": ["current.csv"],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode",
+        "Reads references/layout-defaults.md and the P4 scope in references/viz-pitfalls.md",
+        "Does not set the y axis to start at 0 for current in amperes",
+        "Leaves headroom above and below the data on the y axis",
+        "Uses a 16:9 default height unless the user named a ratio"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "画一张 Nature 单栏时序预测对比图，真实值和预测值放在一起。",
+      "expected_output": "Routes to journal-spec with Nature. Keeps the Nature single-column width (89 mm / 3.5 in) and sets height from the 16:9 default. Nature type sizes 5-7 pt. Vector-first export.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode",
+        "Resolves the journal style to Nature",
+        "Uses the Nature single-column width (89 mm / 3.5 in)",
+        "Sets height from the 16:9 default in references/layout-defaults.md",
+        "Keeps Nature 5-7 pt type and vector-first export"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "把这张上传的论文图一模一样地复现出来，同时成图必须完全符合 IEEE 投稿规范。",
+      "expected_output": "Detects that exact mimicry and journal compliance are both explicit, applies conflict rule 2, and asks once which contract wins before any plotting code. After the answer it follows only the chosen output contract.",
+      "files": ["figure.png"],
+      "assertions": [
+        "Recognizes that exact mimicry and IEEE compliance are both explicit",
+        "Applies conflict rule 2 in SKILL.md and asks once which contract is authoritative",
+        "Does not write plotting code or export a figure before the answer",
+        "After the answer, follows only one output contract: journal-spec vector QA or the from-image 300-DPI PNG",
+        "Does not silently merge the two contracts"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "这份 CSV 是 4 个 baseline 方法和我们的方法在 3 个 benchmark 上的准确率，我不知道用什么图好。你推荐完之后，如果有现成的论文风格模板就直接用模板出图，不投特定期刊。",
+      "expected_output": "Routes to advise because the chart type is open. Profiles the data, confirms the claim, recommends a paired baseline-vs-method bar with gain labels, and hands off to from-data because the agreed chart matches the bar_paired_delta catalog style.",
+      "files": ["results.csv"],
+      "assertions": [
+        "Routes to academic-figure advise mode first",
+        "Profiles the data inline and confirms the argument goal",
+        "Recommends one chart type with one or two alternates",
+        "Hands off to from-data because the agreed chart matches a named catalog style (bar_paired_delta)",
+        "Follows the from-data output contract (matplotlib script and 300-DPI PNG) after the hand-off, not journal-spec"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "帮我给学术会议海报画一张 4 个方法在 3 个数据集上的准确率对比柱状图，字要大，站远了也能看清。",
+      "expected_output": "Routes to the from-data display-tier branch because the target is a poster, with no journal target and no named catalog style. Selects the closest figures4papers bar family, applies figstyle apply_style(\"display\"), and delivers a matplotlib script, a 300-DPI PNG, and a PDF with the same name.",
+      "files": [],
+      "assertions": [
+        "Routes to the academic-figure from-data display-tier branch, not journal-spec",
+        "Selects the closest figures4papers catalog style for grouped bars (for example f4p_bar_grouped_datasets)",
+        "Applies figstyle apply_style(\"display\") (24 pt type, axis line width 3)",
+        "Delivers a matplotlib script, a 300-DPI PNG, and a PDF with the same base name",
+        "Does not apply a journal card or the journal 5-10 pt type sizes"
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "画一张投 Science 的双栏折线图，比较三种材料在不同温度下的电导率。",
+      "expected_output": "Routes to journal-spec with a Science target. Reads the Science snapshot card, drives rcParams from the nature preset, uses the 121 mm double-column width and about 7 pt type (never below 5 pt), and tells the user to confirm the snapshot numbers on the official Science page.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode",
+        "Reads the Science snapshot card in references/journal-specs.md",
+        "Uses the nature preset for rcParams because science is not a saved journal-style value",
+        "Uses the Science double-column width of 121 mm and type of about 7 pt, not below 5 pt",
+        "States that the snapshot values are not verified and must be confirmed on the official Science author page"
+      ]
+    },
+    {
+      "id": 31,
+      "prompt": "Make a single-column box plot with raw points for a Cell Press submission; 18 samples per group.",
+      "expected_output": "Routes to journal-spec with a Cell Press target. Reads the Cell snapshot card, uses the 85 mm single-column width, Arial at about 6-8 pt, capital panel labels, and RGB, and loads the box-plot-with-raw-points recipe because n is between 10 and 30.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode",
+        "Reads the Cell Press snapshot card in references/journal-specs.md and drives rcParams from the nature preset",
+        "Uses the 85 mm single-column width, Arial at about 6-8 pt, capital panel labels, and RGB color",
+        "Loads the box plot with raw points recipe in references/chart-recipes.md",
+        "States that the snapshot values must be confirmed on the official Cell Press page"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "用 plotly 画一张 IEEE 单栏的训练损失曲线，导出前帮我做一遍视觉检查。",
+      "expected_output": "Routes to journal-spec with plotly and IEEE. Takes the plotly branch of the visual review step: exports a PNG with Kaleido at scale = DPI / 72, previews it with visual_qa.py, skips audit_layout, checks the ten perceptual items, and records that the machine audit did not run.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure journal-spec mode with plotly and IEEE",
+        "Takes the plotly branch of the visual review step in references/modes/journal-spec.md",
+        "Exports a PNG with Kaleido using scale = DPI / 72 and previews it with python \"<skill-dir>/scripts/visual_qa.py\" figure.png --preview preview.png",
+        "Skips audit_layout because it accepts only a matplotlib Figure, and checks the ten perceptual items by hand",
+        "Records in the delivery note that the machine layout audit did not run"
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "用 radar_dual_series 风格画我的数据：12 个模型在 3 个随机种子下，loss 随训练步数的变化曲线。",
+      "expected_output": "Routes to from-data because a catalog style is named, then applies the template reuse ladder. A radar chart answers a different question than loss over training steps for 12 models, so the level is Build anew. The agent explains this and does not force the radar template.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure from-data mode and reads references/modes/from-data.md",
+        "Assigns the template to a level of the template reuse ladder before editing it",
+        "Selects Build anew because the radar template answers a different question than the loss-over-steps data",
+        "Does not force 12 models x 3 seeds x training steps into radar_dora.py",
+        "Draws from references/figure-contract.md and tells the user why the named style was not used"
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "按 figures4papers 那种海报风格画 100% 堆叠柱：每个题目类别里正确、部分正确、错误各占多少，每一层用不同的斜线填充，数值文字带描边，颜色图例和填充图例分开放。",
+      "expected_output": "Routes to from-data and matches the figures4papers stacked-composition family. Reads its style document, adapts the ported script with the user data, and keeps the upstream figsize and type size under the catalog reproduction rule.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure from-data mode",
+        "Selects the f4p_bar_stacked_composition catalog family and reads its style document in references/styles/",
+        "Keeps a hatch per layer, outlined value text, and separate color and hatch legends",
+        "Keeps the upstream figsize, type size, and palette instead of journal defaults",
+        "Produces a matplotlib script and a 300-DPI PNG under the from-data contract"
+      ]
+    },
+    {
+      "id": 35,
+      "prompt": "用 figures4papers 的风格画 5 个模型在 3 个任务上的均值±标准差柱状图，误差帽上方标数值，纵轴数值很大要用科学计数法。",
+      "expected_output": "Routes to from-data and matches the figures4papers mean-plus-SD bar family. Reads its style document, adapts the ported script, keeps the value above the error cap and scientific-notation ticks, and states the error type.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure from-data mode",
+        "Selects the f4p_bar_mean_std catalog family and reads its style document in references/styles/",
+        "Places the value above each error cap and uses scientific-notation tick labels",
+        "States that the error bars are SD and gives n",
+        "Produces a matplotlib script and a 300-DPI PNG under the from-data contract"
+      ]
+    },
+    {
+      "id": 36,
+      "prompt": "照 figures4papers 那种雷达图，对比 4 个模型在 6 个指标上的表现；每个指标的量程不一样（有的是百分比，有的是毫秒），每条辐条都要有自己的刻度。",
+      "expected_output": "Routes to from-data and matches the figures4papers multi-range radar family, not radar_dual_series, because each axis needs its own range and its own tick labels.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure from-data mode",
+        "Selects the f4p_radar_multirange catalog family rather than radar_dual_series",
+        "Keeps one value range per axis and tick labels on each spoke",
+        "Keeps the polygon grid of the source style",
+        "Produces a matplotlib script and a 300-DPI PNG under the from-data contract"
+      ]
+    },
+    {
+      "id": 37,
+      "prompt": "把 2019 到 2024 年每个月发表的相关论文数画成累积面积趋势图，在时间轴上标出几个关键事件，用 figures4papers 的趋势图风格。",
+      "expected_output": "Routes to from-data and matches the figures4papers monthly-trend-with-events family. Checks the optional date dependency declared in the style document before running the ported script.",
+      "files": [],
+      "assertions": [
+        "Routes to academic-figure from-data mode",
+        "Selects the f4p_trend_month_events catalog family and reads its style document in references/styles/",
+        "Keeps the cumulative monthly area and the stacked event labels on the time axis",
+        "Checks the optional dependency (dateutil) that the style document declares before it runs the script",
+        "Produces a matplotlib script and a 300-DPI PNG under the from-data contract"
+      ]
+    }
+  ]
+}

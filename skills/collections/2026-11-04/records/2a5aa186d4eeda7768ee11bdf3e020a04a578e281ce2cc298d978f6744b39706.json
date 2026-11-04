@@ -1,0 +1,36 @@
+{
+  "id": "iOfficeAI/OfficeCLI@c56512c8c7b76fe284f09940e4cd492470099d3e:skills/officecli-word-form/SKILL.md",
+  "repository": "iOfficeAI/OfficeCLI",
+  "source_url": "https://github.com/iOfficeAI/OfficeCLI/blob/c56512c8c7b76fe284f09940e4cd492470099d3e/skills/officecli-word-form/SKILL.md",
+  "source_path": "skills/officecli-word-form/SKILL.md",
+  "source_commit": "c56512c8c7b76fe284f09940e4cd492470099d3e",
+  "retrieved_at": "2026-11-04T19:59:44.777710+00:00",
+  "source_git_blob_sha": "b2fcabd493f6b778273056b39e68ac978b22a32f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 33029,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:academic cv:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "officecli-word-form",
+  "description": "Use this skill to create fillable Word forms (.docx) with real Content Controls (SDT) + legacy FormField checkboxes + MERGEFIELD mail-merge placeholders + document protection. Trigger on: 'fillable form', 'form fields', 'content controls', 'SDT', 'word form', 'fill in', 'only editable fields', 'protect document', 'onboarding form', 'HR intake', 'survey template', 'contract / SOW template', 'mail-merge template', 'compliance checklist', 'medical intake questionnaire'. Output is a single .docx where specific fields are editable and the rest is locked. This skill is INDEPENDENT, not a scene layer on docx — payload is `w:sdt` + `w:ffData` + `w:fldChar` + `documentProtection`, none of which docx base skill covers. Do NOT trigger for regular reports, letters, memos, academic papers, pitch decks, or any document with no user-fillable fields — route those to officecli-docx or its scene layers.",
+  "sha256": "6c6154954089d8b6363a7a49263c986c3795cd438092ff3b0aacf0b32017d039",
+  "candidate_categories": [
+    "outreach",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/iOfficeAI/OfficeCLI/c56512c8c7b7/skills/officecli-word-form/SKILL.md",
+  "resource_files": []
+}

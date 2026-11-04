@@ -4,21 +4,100 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/aaron-he-zhu/email-creative-builder/SKILL.md",
   "source_path": "skills/aaron-he-zhu/email-creative-builder/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:30:59.688627+00:00",
+  "retrieved_at": "2026-11-04T21:58:55.987008+00:00",
   "source_git_blob_sha": "495f93cca51a75b80efc033e2b5f99638f7c921a",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/deliver/send-experiment-designer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "CONNECTORS.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "SECURITY.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/deliver/send-experiment-designer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/humanizer-slop.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/send-benchmark.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/humanizer-slop.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/deliver/send-experiment-designer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/deliver/email-quality-auditor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "protocol/offer-claims-registry/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "influencer/report/landing-optimizer/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:59.688627+00:00",
+      "status": "metadata-only",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T20:48:03.137039+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "email-creative-builder",
-  "description": "Use when the user asks to \"write the email\", \"draft subject lines\", or \"build email creative",
+  "description": "Use when the user asks to \"write the email\", \"draft subject lines\", or \"build email creative\"; produces the pre-click unit — subject-line variants + preheader, body copy, one clear CTA, and a plain-text alt — message-matched to the destination page and claims-ledger-aware. Not for pre-scoring or ranking subject-line variants (spam/truncation/render pre-score) — use subject-line-lab; not for scoring the email or computing EQS — use email-quality-auditor; not for the multi-step flow — use email-sequence-designer; not for the A/B test plan — use send-experiment-designer. 邮件文案/主题行/邮件创意",
   "sha256": "47e01e24a87ebf2429a95d9667c9280cbbd93d76b07d84a342c1571a1c57c1f9",
   "candidate_categories": [
     "outreach",
@@ -32,9 +111,30 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/aaron-he-zhu/email-creative-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/aaron-he-zhu/email-creative-builder/references/email-creative-modes.md",
+      "sha256": "e17c1af09a2e460039028b35ee36e3a6ed17a7bb3017a2bfea761470ccfe148d",
+      "source_git_blob_sha": "a053767d91a18760a567b126ba1048673ca752d2",
+      "source_git_mode": "100644",
+      "bytes": 2978
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/email-creative-builder/references/subject-line-specs.md",
+      "sha256": "540b5675c4eb649dba21a993f5489785dc09d68317b71036c8b7eca6c77862f2",
+      "source_git_blob_sha": "eb3a89603825126240d84de61428488735109161",
+      "source_git_mode": "100644",
+      "bytes": 1906
+    },
+    {
+      "source_path": "skills/aaron-he-zhu/email-creative-builder/skill-report.json",
+      "sha256": "09569ba163f0c078bac52bfb2b7337690f65302a6bf7113296418d9de87a7fec",
+      "source_git_blob_sha": "b0b7cf44899b9bf27c78ffca12e8e0134a244af5",
+      "source_git_mode": "100644",
+      "bytes": 45734
+    }
+  ]
 }

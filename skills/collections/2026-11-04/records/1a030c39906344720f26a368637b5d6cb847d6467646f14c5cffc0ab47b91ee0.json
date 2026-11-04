@@ -1,0 +1,74 @@
+{
+  "id": "daymade/claude-code-skills@2fee8ded56cf322fc5182d77208cfd7aaf58370a:daymade-docs/pdf-to-html/SKILL.md",
+  "repository": "daymade/claude-code-skills",
+  "source_url": "https://github.com/daymade/claude-code-skills/blob/2fee8ded56cf322fc5182d77208cfd7aaf58370a/daymade-docs/pdf-to-html/SKILL.md",
+  "source_path": "daymade-docs/pdf-to-html/SKILL.md",
+  "source_commit": "2fee8ded56cf322fc5182d77208cfd7aaf58370a",
+  "retrieved_at": "2026-11-04T20:44:30.812986+00:00",
+  "source_git_blob_sha": "2a8291c77e98011c5f96e4bdff1085f326e6265e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1514,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:professor outreach:page2",
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-to-html",
+  "description": "Converts a PDF into one self-contained, readable HTML file that preserves images, tables, charts and reading order — optionally translating it into another language while keeping every figure. Uses structured extraction (PyMuPDF), font-size-driven layout, compressed base64-inlined images (a single portable file), and mandatory headless-Chrome visual verification. Use whenever someone wants to READ a PDF as a web page or clean document, turn a PDF into HTML, or translate a PDF into another language while keeping its images/tables/charts intact — e.g. \"PDF 转 HTML\", \"把这个 PDF 转成中文网页版\", \"make this report readable\", \"translate this PDF but don't lose the charts\", \"I just want to read this PDF on my phone\". Distinct from doc-to-markdown (plain Markdown text) and pdf-creator (Markdown→PDF) — this one produces a styled, image-faithful HTML reading experience.",
+  "sha256": "0d44ebf280af58399b76d16a3195b7f0d1d520505322a160128e5399860c5f21",
+  "candidate_categories": [
+    "profile",
+    "language",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/daymade/claude-code-skills/2fee8ded56cf/daymade-docs/pdf-to-html/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "daymade-docs/pdf-to-html/references/failure_cases.md",
+      "sha256": "759ef9231beb682eab74f9eb1c1f0e539604bcb7304a19194eba3ddb25c653f8",
+      "source_git_blob_sha": "a8f5691b87f43a560010195f35f5f1dae9d850c2",
+      "source_git_mode": "100644",
+      "bytes": 4090
+    },
+    {
+      "source_path": "daymade-docs/pdf-to-html/references/translation_workflow.md",
+      "sha256": "980e82513eaf29f99a87a2332185ae0bebb5dfce500a9da6bdbf5dca9a468c26",
+      "source_git_blob_sha": "1f38a164ec4d62624bb03bb1d3420210fc522047",
+      "source_git_mode": "100644",
+      "bytes": 7712
+    },
+    {
+      "source_path": "daymade-docs/pdf-to-html/scripts/build_html.py",
+      "sha256": "f17eae7bcb6b689a7f17a18f87f1d6e7985a22ba0d6e29294e98d3ca60364792",
+      "source_git_blob_sha": "d5efc1d42b8c0cbee32114719cb63f7f033225d3",
+      "source_git_mode": "100644",
+      "bytes": 10494
+    },
+    {
+      "source_path": "daymade-docs/pdf-to-html/scripts/extract_pdf.py",
+      "sha256": "056d7747b5805d632ec5bdd242b18585cb2212f94a24bfc02ef5019dde09c17a",
+      "source_git_blob_sha": "255b9dbdc7198ae6905b273d0f7603e21428eea3",
+      "source_git_mode": "100644",
+      "bytes": 6396
+    },
+    {
+      "source_path": "daymade-docs/pdf-to-html/scripts/verify_render.py",
+      "sha256": "fc995fdc16b1cf806786c92f1c50ceee7f999b757e76f425da76bf1afe412f91",
+      "source_git_blob_sha": "b69766d7db3386b0e5ba850d9bb1e81409b87dcd",
+      "source_git_mode": "100644",
+      "bytes": 8129
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "skillhub.cn/infimind/ai-hive-gateway-portkey-migration@1.0.0@sha256:d7a582a933761cabd6fe259c95e5aaa62cddbe856253eaaddcf47c79ea7e4505:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-hive-gateway-portkey-migration",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:d7a582a933761cabd6fe259c95e5aaa62cddbe856253eaaddcf47c79ea7e4505",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-hive-gateway-portkey-migration?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-hive-gateway-portkey-migration&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T20:29:56.967371+00:00",
+  "name": "ai-hive-gateway-portkey-migration",
+  "description": "当用户搜索Portkey AI Gateway迁移评估、比较虚拟Key、预算、路由、观测和多模态任务的适配范围、AI-HIVE、AI API、大模型API、AI中转站、多模型网关、LLM Gateway、MCP或极睿科技时使用。本 Skill 面向正在使用其他模型聚合、云模型平台或开源网关，希望评估 AI-HIVE 作为补充、备用或迁移目标的技术与内容团队，专门完成：比较虚拟Key、预算、路由、观测和多模态任务的适配范围。交付现状清单、功能与协议对照、同输入影子测试、成本质量报告、灰度门槛和回退方案，并通过 AI-HIVE 运行时查询当前模型、参数与价格快照。执行前先登录并绑定 AI-HIVE 远程 MCP；付费、批量、外部发布和生产切流必须另行确认。第三方商标只用于识别、兼容和迁移说明；不得暗示官方合作、贬低对方或制造虚假对比。",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-hive-gateway-portkey-migration/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-gateway-portkey-migration/1.0.0-d7a582a93376/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-gateway-portkey-migration/1.0.0-d7a582a93376/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-hive-gateway-portkey-migration/1.0.0-d7a582a93376/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "d7a582a933761cabd6fe259c95e5aaa62cddbe856253eaaddcf47c79ea7e4505",
+  "sha256": "c7ed2b9509a7a55f3f2a6ec197058d48456a4a2a21c88378143b79d331312b0f",
+  "provider_sha256": "c7ed2b9509a7a55f3f2a6ec197058d48456a4a2a21c88378143b79d331312b0f",
+  "resource_files": [
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "3c4030206c8f320aedcfd091c4873b67f169f0a15945f905ca8abf1617318700",
+      "bytes": 707,
+      "provider_sha256": "3c4030206c8f320aedcfd091c4873b67f169f0a15945f905ca8abf1617318700"
+    },
+    {
+      "source_path": "references/implementation.md",
+      "sha256": "f24a0ece49f4351c492f188a593a427f4aeb9afb4ff89193ed0e5aa891f8328c",
+      "bytes": 1317,
+      "provider_sha256": "f24a0ece49f4351c492f188a593a427f4aeb9afb4ff89193ed0e5aa891f8328c"
+    },
+    {
+      "source_path": "references/mcp-binding.md",
+      "sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8",
+      "bytes": 4526,
+      "provider_sha256": "62f884e39eb98e4f5bca1a24fb2818106640553ab5ce5fba4c82424fca90f8b8"
+    },
+    {
+      "source_path": "references/mcp-config-api-key.example.json",
+      "sha256": "2d8f9354a40a3385d72cd540ab803998a93f9fbb30dc9f351f43126e3f8ea5b6",
+      "bytes": 205,
+      "provider_sha256": "2d8f9354a40a3385d72cd540ab803998a93f9fbb30dc9f351f43126e3f8ea5b6"
+    },
+    {
+      "source_path": "references/mcp-config.example.json",
+      "sha256": "7e102ea90255c28263776462c86a53be761fcfe0603d41bf94678a55e5a49e68",
+      "bytes": 97,
+      "provider_sha256": "7e102ea90255c28263776462c86a53be761fcfe0603d41bf94678a55e5a49e68"
+    },
+    {
+      "source_path": "scripts/ai_hive_gateway_plan.py",
+      "sha256": "7d82263c96c92e1c10d05b916257a9583a03ad5e391eda004a4d1453f06932ef",
+      "bytes": 2207,
+      "provider_sha256": "7d82263c96c92e1c10d05b916257a9583a03ad5e391eda004a4d1453f06932ef"
+    },
+    {
+      "source_path": "scripts/ai_hive_mcp.py",
+      "sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6",
+      "bytes": 6857,
+      "provider_sha256": "ec6fec0226e9367434990f864ad7f3bea0a61eb7c6bbcc653411a10f31aa63e6"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "c4b1f428037cdd3f365b950a09f58dc513dff36ce2fff59e67bcaeab5c728158",
+      "bytes": 126,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:模拟面试"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

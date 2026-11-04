@@ -4,19 +4,64 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/SKILL.md",
   "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:53:36.468149+00:00",
+  "retrieved_at": "2026-11-04T21:05:04.936331+00:00",
   "source_git_blob_sha": "b62b46167245ef5401d2227fd693ad3ce4080801",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/skills-md/aaron-he-zhu/references/state-model.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/references/skill-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/references/runtime-invocation.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/references/state-model.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/references/registry-event-protocol.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/references/promotion-demotion-rules.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/references/consolidation-pass.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/references/update-triggers-integration.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/references/examples.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:53:36.468149+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "memory-management",
-  "description": "Use when the user asks to \"remember project context\", review saved findings, initialize runtime memory, archive",
+  "description": "Use when the user asks to \"remember project context\", review saved findings, initialize runtime memory, archive stale work, reconcile notes, or erase a subject; manages authorized HOT/WARM/COLD working memory across all disciplines while preserving registry event ownership and privacy controls. Not for changing canonical registry facts - route those through the owning registry. 项目记忆/跨会话",
   "sha256": "090170f1a2b964499b95dfe78e46a42942ec827abd48c581019cf0aaf49a3a85",
   "candidate_categories": [
     "profile"
@@ -27,9 +72,94 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/description_ar.txt",
+      "sha256": "2bcc26e7765268e8a95461e4bf241750ed14f3cad6bf368ba19bd54b6355ba2e",
+      "source_git_blob_sha": "7af17baf8cdfd46c31a1fd3416376446a9e4c81f",
+      "source_git_mode": "100644",
+      "bytes": 684
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/description_cn.txt",
+      "sha256": "9e3b296f6b4b8d754f2a729a7066f023a181a865493a62d36465614120d03fc6",
+      "source_git_blob_sha": "6243c1660e54af07587f9960e7d27e73a4db60d5",
+      "source_git_mode": "100644",
+      "bytes": 380
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/description_de.txt",
+      "sha256": "97fca3831443fda7dbbba59f7ebbb8060f4b86f6fc60bf90e84961a91bc628bd",
+      "source_git_blob_sha": "d17d239b59d5a68e52009ba4863dbbcaeb4996ff",
+      "source_git_mode": "100644",
+      "bytes": 536
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/description_en.txt",
+      "sha256": "aaa09d641b3594d1eb7328dcc00e5930d4dc5f2dd2ce480b73b80a8478d0e372",
+      "source_git_blob_sha": "bedf96d6642c098eca0f1da06b04b427818dee0c",
+      "source_git_mode": "100644",
+      "bytes": 404
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/description_es.txt",
+      "sha256": "c4b1b4b7b225dfd201e0393ceac149924692af026c5efdca137e4d47e7855c4b",
+      "source_git_blob_sha": "697be5e7822e8893b408356f411e25be88430392",
+      "source_git_mode": "100644",
+      "bytes": 514
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/description_fr.txt",
+      "sha256": "c628d8fca3329caf850e6794f15802857624c861a924a499072346f8fd9e61a8",
+      "source_git_blob_sha": "379126e952f5cc11905387061877c709452708e8",
+      "source_git_mode": "100644",
+      "bytes": 567
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/description_it.txt",
+      "sha256": "2a2b15a7b28cd2ebdb3f49eca708a0b25652d560a28b7a815801edfaaa1c197f",
+      "source_git_blob_sha": "da0882a3c40f787e6a124e3190dbd0998f8b1122",
+      "source_git_mode": "100644",
+      "bytes": 499
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/description_ja.txt",
+      "sha256": "37f3cdbce8e37b2621b8b519011e7c4b0a3895bdce4a3a01805303d4a966117a",
+      "source_git_blob_sha": "1fc3c66e66da51f083715a4a9a014de888386ea2",
+      "source_git_mode": "100644",
+      "bytes": 662
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/description_ko.txt",
+      "sha256": "2ac52ffd1d55c492240d797f70856cea60da6d4d9fd05b39ef847a0ac34d0463",
+      "source_git_blob_sha": "17570bf682bb7371cd3efd86cc4e89449119c640",
+      "source_git_mode": "100644",
+      "bytes": 506
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/description_ru.txt",
+      "sha256": "0a424533f579f6587db08f75f601f8ff7a70b8aa5e9eb88dd863dc5b66d2f960",
+      "source_git_blob_sha": "e26185d7dbda3db10ffb5ad410b21c6b5b24f0a9",
+      "source_git_mode": "100644",
+      "bytes": 893
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/description_tw.txt",
+      "sha256": "9cd479c83251816f054d83f3f04a0e7058588d01f057547ba76d0431d20412f0",
+      "source_git_blob_sha": "800cb606d8ef88fa29c313866062650139c2ef20",
+      "source_git_mode": "100644",
+      "bytes": 386
+    },
+    {
+      "source_path": "data/skills-md/aaron-he-zhu/aaron-marketing-skills/memory-management/stats.json",
+      "sha256": "055db95ce1aeffbb4d783a3b3f2859375ec7f17050ec75d493a4c6d080eb8a0d",
+      "source_git_blob_sha": "cad9f3dcaf8f951619bf43ebcf27d0738710e2dd",
+      "source_git_mode": "100644",
+      "bytes": 70
+    }
+  ]
 }

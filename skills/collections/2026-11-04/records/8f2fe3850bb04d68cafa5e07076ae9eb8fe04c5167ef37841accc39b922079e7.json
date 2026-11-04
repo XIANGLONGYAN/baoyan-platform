@@ -1,0 +1,60 @@
+{
+  "id": "daymade/claude-code-skills@2fee8ded56cf322fc5182d77208cfd7aaf58370a:scrapling-skill/SKILL.md",
+  "repository": "daymade/claude-code-skills",
+  "source_url": "https://github.com/daymade/claude-code-skills/blob/2fee8ded56cf322fc5182d77208cfd7aaf58370a/scrapling-skill/SKILL.md",
+  "source_path": "scrapling-skill/SKILL.md",
+  "source_commit": "2fee8ded56cf322fc5182d77208cfd7aaf58370a",
+  "retrieved_at": "2026-11-04T20:45:58.051669+00:00",
+  "source_git_blob_sha": "0815a300e18f562d198701ac0670756d9ef8e043",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1514,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:professor outreach:page2",
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scrapling-skill",
+  "description": "Install, troubleshoot, and use Scrapling CLI to extract HTML, Markdown, or text from webpages. Use this skill whenever the user mentions Scrapling, `uv tool install scrapling`, `scrapling extract`, WeChat/mp.weixin articles, browser-backed page fetching, or needs help deciding between static and dynamic extraction.",
+  "sha256": "771e141da785319b4251d5cc25ea480a43f336c4154eb9e5bc1cc7cadc9d575c",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/daymade/claude-code-skills/2fee8ded56cf/scrapling-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scrapling-skill/references/troubleshooting.md",
+      "sha256": "9abd7cfd77a3696d52b550edc1ff68c246b7c8e31e37ea70b047888ec818fd1c",
+      "source_git_blob_sha": "69fe3ce8a2a0b11f56f8d8d6e72df4439830ed9c",
+      "source_git_mode": "100644",
+      "bytes": 5535
+    },
+    {
+      "source_path": "scrapling-skill/scripts/diagnose_scrapling.py",
+      "sha256": "bd42b0374bfbdfd5d51b8d06fa300fc164dbf9b975f1567fc326aaa18771e0b7",
+      "source_git_blob_sha": "bd9e3aadc1139cc4a84e76013772cd5f0885281f",
+      "source_git_mode": "100755",
+      "bytes": 7210
+    },
+    {
+      "source_path": "scrapling-skill/tests/test_diagnose_scrapling.py",
+      "sha256": "e1c89f71bb847f9955314d768ba5f72b04f1ebf75d1ed91fc067e2aaf331318c",
+      "source_git_blob_sha": "c390da9e4e5380ab2c4041f87fc1c3e4a2c24819",
+      "source_git_mode": "100755",
+      "bytes": 19221
+    }
+  ]
+}

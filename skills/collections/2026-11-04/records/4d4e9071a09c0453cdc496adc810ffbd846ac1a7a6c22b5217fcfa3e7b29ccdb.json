@@ -1,0 +1,112 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/fractal-memory/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/fractal-memory/SKILL.md",
+  "source_path": "data/fractal-memory/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:14:23.965974+00:00",
+  "source_git_blob_sha": "52b5df322169b7e84e21b9c15e6c4f3b0ed500b6",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "fractal-memory",
+  "description": "Automated hierarchical memory compression system that prevents context overflow through daily→weekly→monthly→core compression. Use when you need (1) long-term memory management without manual curation, (2) token-efficient context loading with attention-optimized hierarchy, (3) preventing session bloat from accumulated history, (4) automated memory rollups via cron, or (5) migrating from flat daily files to structured memory. Activates for memory architecture questions, context overflow issues, or setting up persistent agent memory.",
+  "sha256": "ab69b4a8a69dcf7aa06c8497f51d7429d385112eedf2b958556a56bfb42d9a79",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/fractal-memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/fractal-memory/assets/heartbeat-state.json",
+      "sha256": "7f3836f9cbe7b4cbef2eba8b2bd99df2d1078cbcb7e98e50e6ec7687f9afcf4b",
+      "source_git_blob_sha": "1e35315296f58871e5a545c4d1ccbe5d8e113afe",
+      "source_git_mode": "100755",
+      "bytes": 35
+    },
+    {
+      "source_path": "data/fractal-memory/assets/rollup-state.json",
+      "sha256": "e9ef77045bdf4ebc2bcd859ac973f48e1bd65e31826db28c39206f61b5fc8bd0",
+      "source_git_blob_sha": "445c3828f99ab2483497e5d0d718a9f7dd5bf87b",
+      "source_git_mode": "100755",
+      "bytes": 152
+    },
+    {
+      "source_path": "data/fractal-memory/references/architecture.md",
+      "sha256": "286edee24308c4e0b7944f685c5c609cd92b4c86219a81e070c664361428f8cf",
+      "source_git_blob_sha": "2dd00d359f78d0655cebeb1fe482c13f2c6812fc",
+      "source_git_mode": "100755",
+      "bytes": 5379
+    },
+    {
+      "source_path": "data/fractal-memory/references/cron-setup.md",
+      "sha256": "9ee12e2b91b5148b7b44e68586ed21c35445e481735948d4a1fc3b3c6708bcb9",
+      "source_git_blob_sha": "cb6119306e92da066caf8cdc2f5eddff17c8e80b",
+      "source_git_mode": "100755",
+      "bytes": 3506
+    },
+    {
+      "source_path": "data/fractal-memory/references/migration-guide.md",
+      "sha256": "bffd2204fd9d1f90b8ef43e856aa829b219fb4162fff687937df8c754681345e",
+      "source_git_blob_sha": "33d681949527dc088fc6dfe89a9eb0ec175bf13d",
+      "source_git_mode": "100755",
+      "bytes": 4564
+    },
+    {
+      "source_path": "data/fractal-memory/scripts/append_to_daily.py",
+      "sha256": "bb83c050f7b99afc75fb87ce8c2b347306743af2956eef90c4ce2f9f539867d9",
+      "source_git_blob_sha": "5382081fa78b74382ee156b73a09f87fe6f57386",
+      "source_git_mode": "100755",
+      "bytes": 1528
+    },
+    {
+      "source_path": "data/fractal-memory/scripts/ensure_daily_log.py",
+      "sha256": "0db630ac144167594c6038473dd298a4a7af721662946fb76a054aac06ede9d0",
+      "source_git_blob_sha": "814128bc65f5daacc922d0a01ff15358e2023f8a",
+      "source_git_mode": "100755",
+      "bytes": 2792
+    },
+    {
+      "source_path": "data/fractal-memory/scripts/rollup-daily.py",
+      "sha256": "1481c0be893e8462aa811f103a64d62d5a128bc93ab02ec3f36e04ae471790e6",
+      "source_git_blob_sha": "3885add343fedbdd9d01b4f1a7ea04a85cda2fb6",
+      "source_git_mode": "100755",
+      "bytes": 7821
+    },
+    {
+      "source_path": "data/fractal-memory/scripts/rollup-monthly.py",
+      "sha256": "ff8c64ab7ae4a1685f97343a9ffdd2559e1a21fbf79533d9e60d046ee6761641",
+      "source_git_blob_sha": "c8416ba303c790122e7aff9387624e12a10bf6dd",
+      "source_git_mode": "100755",
+      "bytes": 4688
+    },
+    {
+      "source_path": "data/fractal-memory/scripts/rollup-weekly.py",
+      "sha256": "813df262f617a4cfa90e8490665ab9310c7c5cc3e9308a9b36ea8879ffec9cb4",
+      "source_git_blob_sha": "dcdd494de8d175a125b4d781d264ee3c4ece8bea",
+      "source_git_mode": "100755",
+      "bytes": 4950
+    },
+    {
+      "source_path": "data/fractal-memory/scripts/verify_memory_integrity.py",
+      "sha256": "11c7894a32976e54030fde7467365be740fdecf004f5e166621c14ec07541fc9",
+      "source_git_blob_sha": "f3399e7509326a18f9e19c40f1336d1506ccd5f5",
+      "source_git_mode": "100755",
+      "bytes": 7776
+    }
+  ]
+}

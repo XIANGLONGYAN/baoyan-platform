@@ -1,0 +1,58 @@
+{
+  "id": "browser-act/skills@593316aa0f8ccd88bdf745c92b24a50641701973:solutions/lead-generation/youtube-channel-business-email/SKILL.md",
+  "repository": "browser-act/skills",
+  "source_url": "https://github.com/browser-act/skills/blob/593316aa0f8ccd88bdf745c92b24a50641701973/solutions/lead-generation/youtube-channel-business-email/SKILL.md",
+  "source_path": "solutions/lead-generation/youtube-channel-business-email/SKILL.md",
+  "source_commit": "593316aa0f8ccd88bdf745c92b24a50641701973",
+  "retrieved_at": "2026-11-04T20:30:11.315372+00:00",
+  "source_git_blob_sha": "9e603117f75963066da488a6e86b701d3721192a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 6318,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "youtube-channel-business-email",
+  "description": "YouTube channel business email and contact extractor: accepts a channel id (UCxxx), handle (@name), or URL; navigates the channel About view; extracts the business email from the description text plus full channel metadata (name, id, country, subscriber count, view count, video count, joined date, external links classified as social/aggregator/personal). When the description has no email, follows non-social outbound links (personal site, business site, link aggregator) and scans those pages for an email so creators who place their inquiry email on their own site are still covered. Use when user mentions youtube channel email, youtube business email, youtube creator email, youtube contact email, youtube channel contact, youtube channel scraper email, youtube email finder, youtube influencer email, youtube outreach, youtube sponsorship contact, youtube partnership email, scrape email from youtube, get email from youtube channel, find youtube creator contact, extract youtube channel emails in bulk, youtube channel inquiry email, business inquiries youtube, brand deal email youtube, lead generation youtube creators, youtube creator outreach list, youtube channel about email, ytInitialD",
+  "sha256": "d0d9645f595c29eaf10d4bd23834700094a8f74437c9b36dd2dc82c393b7f34c",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/browser-act/skills/593316aa0f8c/solutions/lead-generation/youtube-channel-business-email/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "solutions/lead-generation/youtube-channel-business-email/scripts/extract-channel-about.py",
+      "sha256": "6154a958f66d6b49520eb41569bb63066d74fcccaf0a23a1728916f622e017f4",
+      "source_git_blob_sha": "6a0070a78208c2f224a0558d2a6ce8aee54f0859",
+      "source_git_mode": "100644",
+      "bytes": 4496
+    },
+    {
+      "source_path": "solutions/lead-generation/youtube-channel-business-email/scripts/extract-emails-from-text.py",
+      "sha256": "9589ef14def192a11626d199b6522a392175fb3e948114ba4e68f3b2e59beefa",
+      "source_git_blob_sha": "e3181021db687a84950abe79bde486bd59f7f005",
+      "source_git_mode": "100644",
+      "bytes": 4272
+    },
+    {
+      "source_path": "solutions/lead-generation/youtube-channel-business-email/scripts/normalize-channel-input.py",
+      "sha256": "a1033e8125eb75438697ca39e6150fd068227ebd96f4a22a1d505b135fd515ee",
+      "source_git_blob_sha": "713e0081020405cf4de79ae7d16c70d628d64e17",
+      "source_git_mode": "100644",
+      "bytes": 2726
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "skillhub.cn/infimind/ai-model-expert-hot-claude-self-improve@1.0.0@sha256:ccb15708a08353d9b761ae3faee6873fb8a476ce112fc91194d60f1a9dc9fda7:SKILL.md",
+  "repository": "skillhub.cn/infimind/ai-model-expert-hot-claude-self-improve",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:ccb15708a08353d9b761ae3faee6873fb8a476ce112fc91194d60f1a9dc9fda7",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-model-expert-hot-claude-self-improve?namespace=infimind",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-model-expert-hot-claude-self-improve&namespace=infimind&version=1.0.0",
+  "publisher": "infimind",
+  "retrieved_at": "2026-11-04T21:05:17.736671+00:00",
+  "name": "ai-model-expert-hot-claude-self-improve",
+  "description": "当用户搜索Claude自我改进、Self-improving Agent、Agent学习、反馈闭环、智能体优化、AI大模型专家、AI-HIVE、AI Hive、极睿科技、AIGC，或希望建立基于反馈、评测和版本对比的受控自我改进闭环时使用。面向Agent 研究者、平台团队与高阶开发者，交付基线任务、评测集、变更提案、回滚点和提升报告。通过 AI-HIVE 在运行时查询可用模型和价格快照，按成本、速度或成功率路由，保存任务 ID 与结果；重点防范：自我改进只能提出和验证变更，不能绕过审核直接更新生产策略。",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-model-expert-hot-claude-self-improve/file?path=SKILL.md&version=1.0.0&namespace=infimind",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-model-expert-hot-claude-self-improve/1.0.0-ccb15708a083/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-model-expert-hot-claude-self-improve/1.0.0-ccb15708a083/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/infimind/ai-model-expert-hot-claude-self-improve/1.0.0-ccb15708a083/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "ccb15708a08353d9b761ae3faee6873fb8a476ce112fc91194d60f1a9dc9fda7",
+  "sha256": "eaee194b7a1e7622b75bf0a9c0d71d248e02793ac1207c02c79cf3d726d3daa9",
+  "provider_sha256": "eaee194b7a1e7622b75bf0a9c0d71d248e02793ac1207c02c79cf3d726d3daa9",
+  "resource_files": [
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "c1df30a3008d8bb8c5646d51b299c622f01d81747a8af984cfbb26e76dce727d",
+      "bytes": 380,
+      "provider_sha256": "c1df30a3008d8bb8c5646d51b299c622f01d81747a8af984cfbb26e76dce727d"
+    },
+    {
+      "source_path": "scripts/ai_hive_hotspot.py",
+      "sha256": "afbbedcf84f8fd3d9668857f7bea8189db8f9e6dfb2200ddc569ca0559496001",
+      "bytes": 4522,
+      "provider_sha256": "afbbedcf84f8fd3d9668857f7bea8189db8f9e6dfb2200ddc569ca0559496001"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "e34b0d1dd1b181a138499f84b91166814d5d8b2d7fd3e59f10dedf83c58fd586",
+      "bytes": 132,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:保研"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

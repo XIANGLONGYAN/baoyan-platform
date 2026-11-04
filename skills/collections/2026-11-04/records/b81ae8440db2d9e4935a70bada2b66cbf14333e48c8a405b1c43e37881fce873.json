@@ -1,0 +1,97 @@
+{
+  "id": "r2ascension/skill_repo@96a518cef6ba2d85fd64a46a86e26a412106b4fc:skills/scientific-agent-skills/skills/exa-search/SKILL.md",
+  "repository": "r2ascension/skill_repo",
+  "source_url": "https://github.com/r2ascension/skill_repo/blob/96a518cef6ba2d85fd64a46a86e26a412106b4fc/skills/scientific-agent-skills/skills/exa-search/SKILL.md",
+  "source_path": "skills/scientific-agent-skills/skills/exa-search/SKILL.md",
+  "source_commit": "96a518cef6ba2d85fd64a46a86e26a412106b4fc",
+  "retrieved_at": "2026-11-04T19:23:42.098345+00:00",
+  "source_git_blob_sha": "2b23798725a2de35304f81927720e58e0c2c22e0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"personal statement\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page8",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page4"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/scientific-agent-skills/skills/exa-search/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "exa-search",
+  "description": "Web toolkit powered by Exa, tuned for scientific and technical content. Use this skill when the user needs to search the web or fetch/extract URL content. Covers: web search (semantic lookups, research, current info — with optional research-paper category and academic domain filtering) and URL extraction (fetching pages, articles, academic PDFs in batch). Use this skill for web-related tasks when the user wants high-quality search or scholarly filtering via category=research paper. Triggers on requests to search, look up, fetch a page, or extract an article.",
+  "sha256": "b001b42a0d5a325472de9e673ddee372f39dad1defacef6695fc091fa441c7e5",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/scientific-agent-skills/skills/exa-search/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/r2ascension/skill_repo/96a518cef6ba/skills/scientific-agent-skills/skills/exa-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/scientific-agent-skills/skills/exa-search/references/web-extract.md",
+      "sha256": "2695e614351f027e9152d034190c3ca56df5d268a8619984faa5b4765640ab7d",
+      "source_git_blob_sha": "30cd51b33ab0584586a4731f43598303d02fbcb4",
+      "source_git_mode": "100644",
+      "bytes": 2028
+    },
+    {
+      "source_path": "skills/scientific-agent-skills/skills/exa-search/references/web-search.md",
+      "sha256": "fb5d3e1087832b128e1e068f12a8ee04d4d0e8ca9db8eabfa086940ef50fca94",
+      "source_git_blob_sha": "6f991fef2a9d30868de9c42ca68d1a7cf37060d0",
+      "source_git_mode": "100644",
+      "bytes": 5366
+    },
+    {
+      "source_path": "skills/scientific-agent-skills/skills/exa-search/scripts/exa_extract.py",
+      "sha256": "1ae6c53dcca9e57dc854509c917617a82a890181da79e574c10bb003ad58ec8d",
+      "source_git_blob_sha": "56061e3ffa75d1fd7c5bd8195cda7b7c7b92c28c",
+      "source_git_mode": "100644",
+      "bytes": 3529
+    },
+    {
+      "source_path": "skills/scientific-agent-skills/skills/exa-search/scripts/exa_search.py",
+      "sha256": "97442b48dcce37e5935af3ebea537b5cea41db53f1886620f1abeb21197947b0",
+      "source_git_blob_sha": "84b54ff45c1a097066bc2a3163a6e8b4053a282b",
+      "source_git_mode": "100644",
+      "bytes": 5979
+    },
+    {
+      "source_path": "skills/scientific-agent-skills/skills/exa-search/tests/test_exa_search.py",
+      "sha256": "cbfd80f1ff14c7057b9467b06ad2523dac25e5023ee3a147ab89e886fa1178c5",
+      "source_git_blob_sha": "673a291ad08e75ad2cb6104a94eef5c4d44f6d22",
+      "source_git_mode": "100644",
+      "bytes": 8260
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "NVIDIA/OpenShell@dbc0517a3103a1361194262a70800cf30c8fc939:.agents/skills/create-security-advisory/SKILL.md",
+  "repository": "NVIDIA/OpenShell",
+  "source_url": "https://github.com/NVIDIA/OpenShell/blob/dbc0517a3103a1361194262a70800cf30c8fc939/.agents/skills/create-security-advisory/SKILL.md",
+  "source_path": ".agents/skills/create-security-advisory/SKILL.md",
+  "source_commit": "dbc0517a3103a1361194262a70800cf30c8fc939",
+  "retrieved_at": "2026-11-04T20:32:17.111259+00:00",
+  "source_git_blob_sha": "9e2671006a03639ece3af7072842ae38df9857a3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 21090,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:advisor selection:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "create-security-advisory",
+  "description": "Prepare structured OpenShell vulnerability reports and create authorized private GitHub security advisory drafts. Use when drafting a GHSA, turning a finding into an advisory, or organizing a report for security review.",
+  "sha256": "eaad5bf6ae44f68a3dbf996da3e7908c0edb61f96d380802e755faef4bc4e3c7",
+  "candidate_categories": [
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".agents/skills/review-security-issue/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/NVIDIA/OpenShell/dbc0517a3103/.agents/skills/create-security-advisory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/create-security-advisory/assets/advisory-template.md",
+      "sha256": "dc901841fd5b9eef3802f56e0b765a4c4881b8c1b75d927dc32797bd930e57a3",
+      "source_git_blob_sha": "ea50eacd7935a03928348791cfc444670bde6743",
+      "source_git_mode": "100644",
+      "bytes": 1846
+    },
+    {
+      "source_path": ".agents/skills/create-security-advisory/references/github.md",
+      "sha256": "f144361b4910bdc10fbbccc8a946d841534d058e96ec80908fe78ed072df8555",
+      "source_git_blob_sha": "f217a72b103942ee500a2e1311976d44ce0b92fd",
+      "source_git_mode": "100644",
+      "bytes": 3653
+    },
+    {
+      "source_path": ".github/VULNERABILITY_REPORT.yml",
+      "sha256": "78118173e9d54f889bc73f35a4168dba34e583ff497f2a626600696a3b786007",
+      "source_git_blob_sha": "409ab934e2bb1de3d0fbabf3891cf8e475a59fb6",
+      "source_git_mode": "100644",
+      "bytes": 3669
+    },
+    {
+      "source_path": "SECURITY.md",
+      "sha256": "36fbf1206646ad772f26305e4f1fb59c395d9b8895337e8d7ee68366af5254c6",
+      "source_git_blob_sha": "83116bb78d9eeeeb8f4bfab1ef75b1af270ee19e",
+      "source_git_mode": "100644",
+      "bytes": 3667
+    }
+  ]
+}

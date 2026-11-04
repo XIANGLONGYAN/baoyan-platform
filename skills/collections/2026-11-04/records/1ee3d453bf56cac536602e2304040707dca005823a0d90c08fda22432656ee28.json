@@ -4,17 +4,25 @@
   "source_url": "https://github.com/kngender5/hermes/blob/9a57353d3717eb68e206b5edd94bf656f87fbbce/skills/email/himalaya/SKILL.md",
   "source_path": "skills/email/himalaya/SKILL.md",
   "source_commit": "9a57353d3717eb68e206b5edd94bf656f87fbbce",
-  "retrieved_at": "2026-11-04T15:57:38.180662+00:00",
+  "retrieved_at": "2026-11-04T21:59:47.984784+00:00",
   "source_git_blob_sha": "79da4133f025e7b5fa82698b67c60fa726afbe56",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 0,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:planning:exam preparation"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:57:38.180662+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "himalaya",
   "description": "Himalaya CLI: IMAP/SMTP email from terminal.",
   "sha256": "4410c2e6fce5c2416201e855098cd0c181ce07feb44f8ac6cc6eb54fa8ed6d62",
@@ -27,9 +35,24 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/kngender5/hermes/9a57353d3717/skills/email/himalaya/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/email/himalaya/references/configuration.md",
+      "sha256": "ccd540fa964f843903b17400a5f45ef610a16f23fe1e0ca3e625f717fa951b89",
+      "source_git_blob_sha": "5ccba6cbc32113f75c0ab0fdb8cc8e58fb8d0fb5",
+      "source_git_mode": "100644",
+      "bytes": 5906
+    },
+    {
+      "source_path": "skills/email/himalaya/references/message-composition.md",
+      "sha256": "84d889972f5f4243d891405b83e67bddc7e835b2c4e434efd77fdc6bca9fe307",
+      "source_git_blob_sha": "2dbd7a99d481092b0c1217e2975585677cadae6f",
+      "source_git_mode": "100644",
+      "bytes": 3799
+    }
+  ]
 }

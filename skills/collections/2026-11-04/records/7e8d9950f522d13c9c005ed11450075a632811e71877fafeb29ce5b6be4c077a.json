@@ -4,19 +4,36 @@
   "source_url": "https://github.com/NeverSight/learn-skills.dev/blob/eddad1c237830b60006d57225d9ede8684734d6c/data/skills-md/acedatacloud/skills/google-search/SKILL.md",
   "source_path": "data/skills-md/acedatacloud/skills/google-search/SKILL.md",
   "source_commit": "eddad1c237830b60006d57225d9ede8684734d6c",
-  "retrieved_at": "2026-11-04T15:54:59.556080+00:00",
+  "retrieved_at": "2026-11-04T22:01:32.768731+00:00",
   "source_git_blob_sha": "d416d06e355c4285fe888a201950450921aa0b12",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 218,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:expansion-1:profile:document understanding"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/skills-md/acedatacloud/skills/_shared/authentication.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "data/skills-md/acedatacloud/skills/_shared/mcp-servers.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:54:59.556080+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "google-search",
-  "description": "Search the web using Google via AceDataCloud API. Use when searching for web pages, images, news",
+  "description": "Search the web using Google via AceDataCloud API. Use when searching for web pages, images, news, maps, local places, or videos. Supports localization, time filtering, and pagination. Returns structured results with titles, snippets, URLs, and rich data.",
   "sha256": "742db98f729431b3608993c857ea06efff751508f420fc25b9c2cec68ed569cc",
   "candidate_categories": [
     "information"
@@ -27,9 +44,94 @@
   "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/NeverSight/learn-skills.dev/eddad1c23783/data/skills-md/acedatacloud/skills/google-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/google-search/description_ar.txt",
+      "sha256": "641fadd0e52a1fbf6f9b6ec541383d7cf9bbf8d693944f5b4f74f4ab8a09f5cf",
+      "source_git_blob_sha": "639a122d0ef15f029b8ccc75da1c2890be7e1ca7",
+      "source_git_mode": "100644",
+      "bytes": 461
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/google-search/description_cn.txt",
+      "sha256": "75d1269f9c3a5e2f486c957b9a9f41964538a7378f6397e8ebadad4d9c733cfe",
+      "source_git_blob_sha": "9e233ef858cb99960b5f5d5ca81ee2014e24dffd",
+      "source_git_mode": "100644",
+      "bytes": 244
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/google-search/description_de.txt",
+      "sha256": "8fc7284de7c412aa7224c87a2eba35798fa9d16d0dc4a6136d8ea4a1be4d59ba",
+      "source_git_blob_sha": "4e4d4e5bae7b7f85e7cdd2a01d0f28912056569a",
+      "source_git_mode": "100644",
+      "bytes": 321
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/google-search/description_en.txt",
+      "sha256": "428b371afa0e1050c44a9906bdf3463e69521b44b16bea0bc3bb7b110b681d74",
+      "source_git_blob_sha": "764eef9c6551afde5ebcfd9b390b11ea8ca5b1a3",
+      "source_git_mode": "100644",
+      "bytes": 255
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/google-search/description_es.txt",
+      "sha256": "246675e337e095378852c9e2febc29a516d2766e3dffdb94338358bc493ec4dc",
+      "source_git_blob_sha": "537cc52200ad7c3504c341910567baa618ed9580",
+      "source_git_mode": "100644",
+      "bytes": 296
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/google-search/description_fr.txt",
+      "sha256": "a9e32a74033ab15178a90afefc7d2138f230f0313186cf08ff57ce41467777e7",
+      "source_git_blob_sha": "e048f3d1547d022b61729e84c12dc94d2d4bb699",
+      "source_git_mode": "100644",
+      "bytes": 358
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/google-search/description_it.txt",
+      "sha256": "66f8fc1564c36868778a01ee607abd48ec7676d92b2760f424e3509334521716",
+      "source_git_blob_sha": "1330b1678ba234c928c84f576926d81e3c70fd3c",
+      "source_git_mode": "100644",
+      "bytes": 297
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/google-search/description_ja.txt",
+      "sha256": "9414459eddc1786f49e34f66a07a0da7c93300710b7f773aca099738d029f83f",
+      "source_git_blob_sha": "79a887dd49d8d4390cddb2b2e44cdc3db8ff00ea",
+      "source_git_mode": "100644",
+      "bytes": 414
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/google-search/description_ko.txt",
+      "sha256": "707e18eb72f701026ae851c344fef5795f0629b7f57eeb5d5a73e667f800a964",
+      "source_git_blob_sha": "3787e06671dd5dd900c7bbe68686298263c4a8ee",
+      "source_git_mode": "100644",
+      "bytes": 337
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/google-search/description_ru.txt",
+      "sha256": "f2d9e98d26104254bec278e552f6e5bfcd0ea24f85d76edf8da22abc90730ca6",
+      "source_git_blob_sha": "bb41a293f49c2fd4a049b501bac4a2351c219fc1",
+      "source_git_mode": "100644",
+      "bytes": 590
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/google-search/description_tw.txt",
+      "sha256": "bcce4de6571679ee920b1514e3658e7b63a4f6cef224c83dc7b50393232b0ca6",
+      "source_git_blob_sha": "bce540c5f3b917d362ef71fc7e04ebd3a0c780d2",
+      "source_git_mode": "100644",
+      "bytes": 244
+    },
+    {
+      "source_path": "data/skills-md/acedatacloud/skills/google-search/stats.json",
+      "sha256": "3456bc24690bc54f613693786ea003268a7085caf0f472b8d0cced5d0760d8da",
+      "source_git_blob_sha": "effd920927023d83573a77eb67dbe041c821dc78",
+      "source_git_mode": "100644",
+      "bytes": 70
+    }
+  ]
 }

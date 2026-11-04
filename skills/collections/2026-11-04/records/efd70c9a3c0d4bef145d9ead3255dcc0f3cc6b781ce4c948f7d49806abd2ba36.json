@@ -1,0 +1,144 @@
+{
+  "id": "khoih-prog/skills@8ed31b437d83431543da83b5bb6643f31f347a55:skills/aitanjp/invoice-extractor/SKILL.md",
+  "repository": "khoih-prog/skills",
+  "source_url": "https://github.com/khoih-prog/skills/blob/8ed31b437d83431543da83b5bb6643f31f347a55/skills/aitanjp/invoice-extractor/SKILL.md",
+  "source_path": "skills/aitanjp/invoice-extractor/SKILL.md",
+  "source_commit": "8ed31b437d83431543da83b5bb6643f31f347a55",
+  "retrieved_at": "2026-11-04T20:43:24.984123+00:00",
+  "source_git_blob_sha": "dd8542b25a46ed8d28f893ab49abce821dd831c4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "invoice-extractor",
+  "description": "Extract invoice information from images and PDF files using Baidu OCR API, export to Excel. Supports single file, multiple files, or entire directory processing. Use when the user mentions invoices, invoice recognition, extracting invoice data, processing receipts, converting invoices to Excel, or batch processing invoice files.",
+  "sha256": "5c7cb7b2fb3477a2abfc507aaa496275a4af399a2d9cc2f1e7dc668a163f1eff",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/khoih-prog/skills/8ed31b437d83/skills/aitanjp/invoice-extractor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/_meta.json",
+      "sha256": "239a498be13641e36925a117bc1ece8518073db20570ae1618c75fad5205d1c1",
+      "source_git_blob_sha": "1cbf1bab0d0bf9b7525a3e18cc2c99af0ea116f1",
+      "source_git_mode": "100644",
+      "bytes": 289
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/config.template.txt",
+      "sha256": "2ad6e26b5a49acf0e7f7d5d2f38ccb0419c1d5a360ff923e8e8d6944ca43b796",
+      "source_git_blob_sha": "e3ba3db21fabc4794fa9dd017cfc10dc64499578",
+      "source_git_mode": "100644",
+      "bytes": 196
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/examples.md",
+      "sha256": "49dcc1109db2bb00e73598d8e29e20ac5cc6b22ddc21588824d0914d45744221",
+      "source_git_blob_sha": "504695f8985e7d969d1b4f23fe8b0794c9701e3f",
+      "source_git_mode": "100644",
+      "bytes": 10644
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/install.sh",
+      "sha256": "c8de26a201c90b9924fb7a208689291bd10d91c58a22994f9c2ff8d517324f47",
+      "source_git_blob_sha": "33d00e9bfef407a95bb0db71def0fde62497ead9",
+      "source_git_mode": "100644",
+      "bytes": 1208
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/requirements.txt",
+      "sha256": "b5500727ebcd50d5276cbdd45eb47404678d4306e4e1649de535451ee37a742a",
+      "source_git_blob_sha": "ac785e4d53cdba3bb0366f6503000a3a5527e9b7",
+      "source_git_mode": "100644",
+      "bytes": 83
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/scripts/batch_process.py",
+      "sha256": "9c0820ede37886216bef6127d6d6f4a0f86361925562a3c5a4051adebe5b1f53",
+      "source_git_blob_sha": "ea92c31ac6c6f7285fa9659d423ab8edfbd9fad7",
+      "source_git_mode": "100644",
+      "bytes": 3119
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/scripts/verify_export.py",
+      "sha256": "ff0da80b8ee26baea5729084576e3bb392f46427f65816df51b8e1bf399f8151",
+      "source_git_blob_sha": "a22954566482b881119cab5d0cae6cb66b5f9ed8",
+      "source_git_mode": "100644",
+      "bytes": 3766
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/setup.md",
+      "sha256": "2f9b03fb596d919486d8fd9763b9cdd94490f3e21d3cd11d6105c3fbdf8b575e",
+      "source_git_blob_sha": "5ae31fa575b2199d20af42a9b4f973bb7c1d6994",
+      "source_git_mode": "100644",
+      "bytes": 9171
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/src/baidu_ocr_extractor.py",
+      "sha256": "473639c3c789ccc643b16ebdb52bbecd66cea31f614b41f6ba30bf4ad536f70e",
+      "source_git_blob_sha": "d175a18665a8cc5b0fdd0fb699278eb796379e20",
+      "source_git_mode": "100644",
+      "bytes": 14154
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/src/config.py",
+      "sha256": "e1285136cc471c1342e6f21559a677229471aaa30a7eee933ad76614d3846bfb",
+      "source_git_blob_sha": "148bdcccd7e0d828d353c95e7b4026dd4cad32ac",
+      "source_git_mode": "100644",
+      "bytes": 3703
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/src/excel_exporter.py",
+      "sha256": "05c4567688dfdb95935c57e76cbfa249e3b1fa3aa10970cded8edec88b63f351",
+      "source_git_blob_sha": "06035a62dc02647c1bd63492a96aa16db99dea9d",
+      "source_git_mode": "100644",
+      "bytes": 11541
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/src/invoice_extractor.py",
+      "sha256": "fbd71f323759615ff7e77ca2f438477efa5045e315784f2154ba5485d9d3738f",
+      "source_git_blob_sha": "3612162b6b155c0d4e682192243a0d2d791deebd",
+      "source_git_mode": "100644",
+      "bytes": 22717
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/src/invoice_model.py",
+      "sha256": "7852e78b91c809816826f3ea4a37e8c7eabce5be5ac677314d5fb76e7097034b",
+      "source_git_blob_sha": "124bff7af7013efe2973450f228e3abb69605cf0",
+      "source_git_mode": "100644",
+      "bytes": 3587
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/src/main.py",
+      "sha256": "3a1b41dfc0eeb07ce482e415149b3de8610b78651fc37d8f5c764aff46d7ad79",
+      "source_git_blob_sha": "a57d7aca232b25a67a637d3bd2d5d40cc3fd93e4",
+      "source_git_mode": "100644",
+      "bytes": 3646
+    },
+    {
+      "source_path": "skills/aitanjp/invoice-extractor/src/main_baidu.py",
+      "sha256": "64e0a92d500195509e0dfe505687372e22cdaaf5d17c569cdc7f1b79671094eb",
+      "source_git_blob_sha": "e997ea4d2d0c8e627235cc7f3e54c8adaa2f3048",
+      "source_git_mode": "100644",
+      "bytes": 8893
+    }
+  ]
+}

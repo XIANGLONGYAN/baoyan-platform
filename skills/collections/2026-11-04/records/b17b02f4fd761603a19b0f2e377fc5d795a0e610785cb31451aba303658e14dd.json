@@ -4,21 +4,28 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/paperbanana/SKILL.md",
   "source_path": ".agent-skills/paperbanana/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:30:44.890544+00:00",
+  "retrieved_at": "2026-11-04T20:47:31.898664+00:00",
   "source_git_blob_sha": "85a5c0d02793e6690d8a68018edc2328fab3ef6f",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:44.890544+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "paperbanana",
-  "description": "Route academic-figure work into the lightest workable PaperBanana mode instead of jumping straight to a full",
+  "description": "Route academic-figure work into the lightest workable PaperBanana mode instead of jumping straight to a full multi-agent generation run. Use when the user needs publication-quality methodology diagrams, statistical plots, figure evaluation, polishing an existing figure, batch/sweep generation, or a full-paper figure package from text or PDF. Even if the user does not say \"paperbanana\" — also triggers on: academic figure, methodology diagram, publication figure, generate diagram from paper, statistical plot from CSV, figure evaluation, polish figure, NeurIPS/ICML figure, arxiv illustration, plan-then-refine diagram pipeline.",
   "sha256": "08b8ffb3507b540dbf8d48b61049cbc6f45230b311cfe8e8525f28705255b5fc",
   "candidate_categories": [
     "research",
@@ -30,9 +37,80 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/paperbanana/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/paperbanana/SKILL.toon",
+      "sha256": "252608534b695b77ad8c725cd8ec486720e88b80f210bf076d370cc29ec32a5b",
+      "source_git_blob_sha": "7b30e6a1f0bf6fe1e0e6516b9cdf0ba549847bd8",
+      "source_git_mode": "100644",
+      "bytes": 3376
+    },
+    {
+      "source_path": ".agent-skills/paperbanana/evals/evals.json",
+      "sha256": "d55fbfba2a5cb11ad3172d2246a37086713a2d4512b168e2a4c3c92a14e1e691",
+      "source_git_blob_sha": "9cdb3a730d0dabffed74caeb6581b05f0ded7a31",
+      "source_git_mode": "100644",
+      "bytes": 4063
+    },
+    {
+      "source_path": ".agent-skills/paperbanana/references/evaluation-and-venues.md",
+      "sha256": "8264ee76b8467e6b23fd853c7b7dc77fc2931f3e29a1877f77ba969c4ea7e3ba",
+      "source_git_blob_sha": "f567433f66c40c4f2bb75e827d66f9fe28b5769c",
+      "source_git_mode": "100644",
+      "bytes": 2675
+    },
+    {
+      "source_path": ".agent-skills/paperbanana/references/intake-and-route-outs.md",
+      "sha256": "60f1996a96d2699348cb86d93a8084eaf1b6241abc1aaa844c5cb38a14d29590",
+      "source_git_blob_sha": "e91e46191fe3165d575117e4591015e906184aee",
+      "source_git_mode": "100644",
+      "bytes": 2972
+    },
+    {
+      "source_path": ".agent-skills/paperbanana/references/modes-and-cli.md",
+      "sha256": "2b28072a1c01550bae39e7f5916b16c0f2b2f65e60738e091127cf4ee4a967ac",
+      "source_git_blob_sha": "0ce9c7f536e034b995dedaddf25792b4fbe2ddb5",
+      "source_git_mode": "100644",
+      "bytes": 5114
+    },
+    {
+      "source_path": ".agent-skills/paperbanana/references/pipeline-and-agents.md",
+      "sha256": "caf5d2c417bbd2cf8abaa6336c7817fc397e24ac87954bf5662a42fe5f504e97",
+      "source_git_blob_sha": "71eb88d62df8c539b9488d39f85084cde0382ba9",
+      "source_git_mode": "100644",
+      "bytes": 3058
+    },
+    {
+      "source_path": ".agent-skills/paperbanana/references/providers-and-config.md",
+      "sha256": "a4fd6bc9e11ebc2a733e333e699a928e3a90d34912ef18a4a2e9a039c270907a",
+      "source_git_blob_sha": "4f0446b919a5c1bfc95a5e648a3e549ccdf23666",
+      "source_git_mode": "100644",
+      "bytes": 3784
+    },
+    {
+      "source_path": ".agent-skills/paperbanana/scripts/install.sh",
+      "sha256": "560cb5168813855e3767557b42f7d3d8e997f553a28f21aa569cdf010c11a80b",
+      "source_git_blob_sha": "5e3ca87059853bee1ce3e08e7666efa651588c9b",
+      "source_git_mode": "100755",
+      "bytes": 1729
+    },
+    {
+      "source_path": ".agent-skills/paperbanana/scripts/run-mcp.sh",
+      "sha256": "37b0da4ae0469ccb10a5f6b1bdae470d822c8837ebe24098166b788b3f459252",
+      "source_git_blob_sha": "99a9b29b84eced191bcde48f72f4cd66ce8e4fd2",
+      "source_git_mode": "100755",
+      "bytes": 873
+    },
+    {
+      "source_path": ".agent-skills/paperbanana/scripts/run.sh",
+      "sha256": "e8a012b4cfebdf2acfbf62e16d8f2bdaa77ee4f1a0ccfba7a1d8a1697a1ce0e0",
+      "source_git_blob_sha": "cf9ac2c52da123d851d098912b8e72ef4051bc1e",
+      "source_git_mode": "100755",
+      "bytes": 1297
+    }
+  ]
 }

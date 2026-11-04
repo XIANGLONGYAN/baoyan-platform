@@ -1,0 +1,217 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/natural-language-planner/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/natural-language-planner/SKILL.md",
+  "source_path": "data/natural-language-planner/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:36:09.560685+00:00",
+  "source_git_blob_sha": "848d8a95feaecf292049ada8792b16ad3515c874",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "data/natural-language-planner/{rel_path}",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "natural-language-planner",
+  "description": "Natural language task and project management. Use when the user talks about things they need to do, projects they're working on, tasks, deadlines, or asks for a project overview / dashboard. Captures tasks from conversation, organises them into projects, tracks progress, and serves a local Kanban dashboard.",
+  "sha256": "857e84e2544a14a189ff1f2236c476b43691e3376386e9315df0e9c5f2f10400",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "data/natural-language-planner/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "data/natural-language-planner/LICENSE.txt",
+  "declared_skill_license": "Complete terms in LICENSE.txt",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/natural-language-planner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/natural-language-planner/ARCHITECTURE.md",
+      "sha256": "114b16ae116e61e24d8cc3953e85b3a42c38c657b0f006913007dea3c963876d",
+      "source_git_blob_sha": "0811d7f1838081b1f126fa5d6a588c27a28f2d0c",
+      "source_git_mode": "100755",
+      "bytes": 9219
+    },
+    {
+      "source_path": "data/natural-language-planner/LICENSE.txt",
+      "sha256": "e6a3f5f8e6bbb8b9ef640a75f1bf0c4857ce2efa5f8fc4dd34b07150d2f22fbd",
+      "source_git_blob_sha": "c8daf206e69389a749678ac8020fbd3b029bed2f",
+      "source_git_mode": "100755",
+      "bytes": 1115
+    },
+    {
+      "source_path": "data/natural-language-planner/README.md",
+      "sha256": "4d13b31e8fe06f21d3de3c551ca9ea373e47c5463f459bad548f6767c864ca69",
+      "source_git_blob_sha": "77e32074a9b5e52f8e6be8e4261309b348d1f1be",
+      "source_git_mode": "100755",
+      "bytes": 8531
+    },
+    {
+      "source_path": "data/natural-language-planner/examples/conversation_examples.md",
+      "sha256": "e87d830ce8a816008fcf657c5e3666f3be858e7015b8c57cde600b0774d77838",
+      "source_git_blob_sha": "9716b43c83bb943b16ad1fbe8f10ee7005b57bde",
+      "source_git_mode": "100755",
+      "bytes": 4309
+    },
+    {
+      "source_path": "data/natural-language-planner/examples/sample_project/README.md",
+      "sha256": "0d35def14ad6a04fcc7ec09c0b31ddce4749325255c7300df603af91481af8c7",
+      "source_git_blob_sha": "cc43444c5544d847aaf641183da7e544610faacf",
+      "source_git_mode": "100755",
+      "bytes": 521
+    },
+    {
+      "source_path": "data/natural-language-planner/examples/sample_project/tasks/task-001.md",
+      "sha256": "31d389f569d5fbeb541fa764cf6fbcda3a2c00b4f466dc0312a0ff66399098b5",
+      "source_git_blob_sha": "53825dde70522c385adc15d6736e05f723302577",
+      "source_git_mode": "100755",
+      "bytes": 692
+    },
+    {
+      "source_path": "data/natural-language-planner/examples/sample_project/tasks/task-002.md",
+      "sha256": "67cd451ce6611074564b426e844c91bc1a18fd5c462738dab341e1395399eb80",
+      "source_git_blob_sha": "2b790f9260edf11b06dd2a0e17cc2f3f3f6862cf",
+      "source_git_mode": "100755",
+      "bytes": 614
+    },
+    {
+      "source_path": "data/natural-language-planner/examples/sample_project/tasks/task-003.md",
+      "sha256": "b01228a6356e0ae4c6c2cda7a52b4771ecba4c03993b47b10e1805a5d4dde0f8",
+      "source_git_blob_sha": "1c05fc519e636bd3489daa83a6fb1c5b140ca823",
+      "source_git_mode": "100755",
+      "bytes": 559
+    },
+    {
+      "source_path": "data/natural-language-planner/scripts/__init__.py",
+      "sha256": "45ad4f5890320002fb68b21512b653151687511cc9f4d2af86e97e2ab2d07d20",
+      "source_git_blob_sha": "b45ea98b6bfe2e4dceb6fdc1dafd7e69d3a905ec",
+      "source_git_mode": "100755",
+      "bytes": 799
+    },
+    {
+      "source_path": "data/natural-language-planner/scripts/__main__.py",
+      "sha256": "18e15e051f30cbdd45da0641e1d63523b88de61de1542b6cf3eca2df0cdc16b0",
+      "source_git_blob_sha": "0c3b085dd042c07dde4f80990941ae4a465d885d",
+      "source_git_mode": "100755",
+      "bytes": 8973
+    },
+    {
+      "source_path": "data/natural-language-planner/scripts/config_manager.py",
+      "sha256": "807f90120164a6fe700cbf2966cd96d08692132d901b4d14b90f39453186a8ef",
+      "source_git_blob_sha": "79c1172bae623bde3e42ebe944ee8bab4987939e",
+      "source_git_mode": "100755",
+      "bytes": 7257
+    },
+    {
+      "source_path": "data/natural-language-planner/scripts/dashboard_server.py",
+      "sha256": "83eb2a186ba83f79dd6d09d3bdbcb84477c2fe934cca9fd1231e2d4f047f2612",
+      "source_git_blob_sha": "29f75fb4f880e444f30c0bd96ff8e689a153d59f",
+      "source_git_mode": "100755",
+      "bytes": 18145
+    },
+    {
+      "source_path": "data/natural-language-planner/scripts/export.py",
+      "sha256": "55baa567e7745c0daf9bfa915c4f29b9fa5b00eecf75fe8bb87a8c4671ffdd4e",
+      "source_git_blob_sha": "ce242ca05ccd3512a207b852db7f9c608c0b0515",
+      "source_git_mode": "100755",
+      "bytes": 8232
+    },
+    {
+      "source_path": "data/natural-language-planner/scripts/file_manager.py",
+      "sha256": "3856f50a7e01a7c60ee8c81808e77b71b3ba151653fbc236b367a2e61d78383c",
+      "source_git_blob_sha": "92b36a6b4782c97843ba9a313eabba6b8e4af3ed",
+      "source_git_mode": "100755",
+      "bytes": 30307
+    },
+    {
+      "source_path": "data/natural-language-planner/scripts/index_manager.py",
+      "sha256": "5d7205c36ccd0fce25a98f8d910009953cc9220526bd2a5e005e78b0891b28bf",
+      "source_git_blob_sha": "95edd856554384ffb622e22768b78df2be68302a",
+      "source_git_mode": "100755",
+      "bytes": 11283
+    },
+    {
+      "source_path": "data/natural-language-planner/scripts/tunnel.py",
+      "sha256": "28a3fc7f99f06e7dd61565af98df81f37c44fad4d4e4ae187ee50989d0dbbf8f",
+      "source_git_blob_sha": "497a9b97be2d536bb6b524ba93056fed73b9a552",
+      "source_git_mode": "100755",
+      "bytes": 8365
+    },
+    {
+      "source_path": "data/natural-language-planner/scripts/utils.py",
+      "sha256": "46d5e5b794e93602d2ca5b564bbaed91979b590225abbda25e59fb505c01bfc9",
+      "source_git_blob_sha": "134f74ef6923bd0ea7cd46ed3bd7e57e82344e43",
+      "source_git_mode": "100755",
+      "bytes": 7903
+    },
+    {
+      "source_path": "data/natural-language-planner/templates/dashboard/app.js",
+      "sha256": "87608b3f7650fd522e0f7eaea37a108cf02d7a3d84f026521c92334380f09497",
+      "source_git_blob_sha": "e87adb8eede961016250ac4acbace8c6609a15eb",
+      "source_git_mode": "100755",
+      "bytes": 35408
+    },
+    {
+      "source_path": "data/natural-language-planner/templates/dashboard/index.html",
+      "sha256": "2d51e66330bcceef54abeea84b3c41a4810bcfb9a6385762656ded91252e8e88",
+      "source_git_blob_sha": "8db9b1b9335f8aea7f9a7a37d7daadd1da71769d",
+      "source_git_mode": "100755",
+      "bytes": 9360
+    },
+    {
+      "source_path": "data/natural-language-planner/templates/dashboard/styles.css",
+      "sha256": "06226b9a51cdc6d97fc2679e55d8be4c651c2ab0a2ec97a3d03fe54b421b2a9f",
+      "source_git_blob_sha": "2fe929519ad17f384d4a485da805b38dc8fcc541",
+      "source_git_mode": "100755",
+      "bytes": 25148
+    },
+    {
+      "source_path": "data/natural-language-planner/templates/project_template.md",
+      "sha256": "5b3c7951fd84e177de27d227dc79341870021cc94429242da97057807e32498f",
+      "source_git_blob_sha": "4da50597c08f2a4594d9c2350665bb55a803781a",
+      "source_git_mode": "100755",
+      "bytes": 154
+    },
+    {
+      "source_path": "data/natural-language-planner/templates/task_template.md",
+      "sha256": "29e5c3d34e702459f2686db9dda8ea27fbcbafb0dbd17b95bf1daaae37872e2d",
+      "source_git_blob_sha": "2b3c25ba378f157f2d07af95c65cfdbb304fdb57",
+      "source_git_mode": "100755",
+      "bytes": 277
+    },
+    {
+      "source_path": "data/natural-language-planner/tests/test_config_manager.py",
+      "sha256": "cba7ba4a5657443a39821c65a07d150746bf3b48df62e6d1bfad3b3838ef79af",
+      "source_git_blob_sha": "83eb499ae6b518e1781fc8855908e88221be5267",
+      "source_git_mode": "100755",
+      "bytes": 3898
+    },
+    {
+      "source_path": "data/natural-language-planner/tests/test_file_manager.py",
+      "sha256": "3cf32f92ec7ecd24185eda5e4c0cc20ec0ade0dd5e89004bb2706593bbd6dc02",
+      "source_git_blob_sha": "735a9299ba82e3690e2099c67f108ab429e6c264",
+      "source_git_mode": "100755",
+      "bytes": 7811
+    },
+    {
+      "source_path": "data/natural-language-planner/tests/test_index_manager.py",
+      "sha256": "4b46d3e0a6262a286344acd91330d8c9101a4e381c6faa72aca9ebe7bc3a8c55",
+      "source_git_blob_sha": "c28614ee71ac3c661d310f8eba7c63e1eeecdbf0",
+      "source_git_mode": "100755",
+      "bytes": 5153
+    }
+  ]
+}

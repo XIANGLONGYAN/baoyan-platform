@@ -1,0 +1,63 @@
+{
+  "id": "Agents365-ai/365-skills@0a1679d1c9188656b104eddea9ae8d677920f13c:plugins/bangumi-frames/skills/bangumi-frames/SKILL.md",
+  "repository": "Agents365-ai/365-skills",
+  "source_url": "https://github.com/Agents365-ai/365-skills/blob/0a1679d1c9188656b104eddea9ae8d677920f13c/plugins/bangumi-frames/skills/bangumi-frames/SKILL.md",
+  "source_path": "plugins/bangumi-frames/skills/bangumi-frames/SKILL.md",
+  "source_commit": "0a1679d1c9188656b104eddea9ae8d677920f13c",
+  "retrieved_at": "2026-11-04T20:41:11.137224+00:00",
+  "source_git_blob_sha": "218b6f3ef03d6c5d6878938fd7b0082c9cbf93d0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 100,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "bangumi-frames",
+  "description": "Extract and organize frames from a Bilibili video (bangumi episode, UP upload, or a local file) into scenery shots and per-character image groups, using anime-specific person detection + CCIP character-identity embeddings. Two modes — cluster everyone, or pull out one (or several) named characters via reference folders. Use when the user wants to collect, extract, or organize anime frames/screenshots by character or by scenery from a Bilibili video. Read-only download for personal viewing/analysis; uploads nothing.",
+  "sha256": "99542645c4ac7bb9c69fe28a6290193b5c72e83eaa0016459bc8b8ecc0511862",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/bangumi-frames/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Agents365-ai/365-skills/0a1679d1c918/plugins/bangumi-frames/skills/bangumi-frames/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/bangumi-frames/skills/bangumi-frames/references/modes.md",
+      "sha256": "a20a56a0072bea2adac7ebb6acda6d2c0be2e36ea6fac712ce385297ab075c55",
+      "source_git_blob_sha": "1e42557ad2b51790fc2cf95dc206b5fb1d8224df",
+      "source_git_mode": "100644",
+      "bytes": 4597
+    },
+    {
+      "source_path": "plugins/bangumi-frames/skills/bangumi-frames/references/pipeline.md",
+      "sha256": "e5aa81a78a131378e727ab12f7a86ccff2b0ce5e71eb8e63965d05ec6783180f",
+      "source_git_blob_sha": "8afef023a4a89f22934b84b817bebb188a0afb15",
+      "source_git_mode": "100644",
+      "bytes": 6984
+    },
+    {
+      "source_path": "plugins/bangumi-frames/skills/bangumi-frames/scripts/bangumi_frames.py",
+      "sha256": "2babd728cc3231dd64a25ec8ab26aa7cd7d8dbc314479e0e4297283d93b2e968",
+      "source_git_blob_sha": "fc8fcae6fde15ec3af3ad404a9c5935e9e0e3ea4",
+      "source_git_mode": "100644",
+      "bytes": 37134
+    },
+    {
+      "source_path": "plugins/bangumi-frames/skills/bangumi-frames/scripts/remove_overlay.py",
+      "sha256": "6844ed8b0fee7a2678d441dc7a556570faced2d0c676753cca69d1fe70080b1f",
+      "source_git_blob_sha": "d30f8422b80b06d90786aa225aeef4a81338d819",
+      "source_git_mode": "100644",
+      "bytes": 5440
+    }
+  ]
+}

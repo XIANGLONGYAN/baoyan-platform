@@ -1,0 +1,49 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/miniflux-news/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/miniflux-news/SKILL.md",
+  "source_path": "data/miniflux-news/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:32:55.860933+00:00",
+  "source_git_blob_sha": "36cf5e581e829f92eb1f69ab7d2b16fc7247d7e8",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "miniflux-news",
+  "description": "Fetch and triage the latest unread RSS/news entries from a Miniflux instance via its REST API using an API token. Use when the user asks to get the latest Miniflux unread items, list recent entries with titles/links, or generate short summaries of specific Miniflux entries. Includes a bundled script to query Miniflux (/v1/entries and /v1/entries/{id}) using credentials from ~/.config/clawdbot/miniflux-news.json (or MINIFLUX_URL and MINIFLUX_TOKEN overrides).",
+  "sha256": "b42cafebf26192c15c2ad09b4b72ad1a24cd7ea9ffb19d45c874d1674c0d0fc4",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/miniflux-news/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/miniflux-news/references/miniflux-api-notes.md",
+      "sha256": "5728d18b09ca9ce8ddeb5895a477f965e0762337fe7526b985688462efdaa025",
+      "source_git_blob_sha": "4f571aa68893f65b6755b16ad5c86f9e3b804507",
+      "source_git_mode": "100755",
+      "bytes": 368
+    },
+    {
+      "source_path": "data/miniflux-news/scripts/miniflux.py",
+      "sha256": "4ee315130a22261bd58e001cb7e7f859430c50e669d16d4304a661404fb40626",
+      "source_git_blob_sha": "4f4fa3e279a22ef65e6df8d974c296ecaeb867e2",
+      "source_git_mode": "100755",
+      "bytes": 12493
+    }
+  ]
+}

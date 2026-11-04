@@ -1,0 +1,57 @@
+{
+  "id": "zts212653/clowder-ai@42017e0cea07e3e259e7fb183be70433f05e131c:cat-cafe-skills/receive-handoff-grounding/SKILL.md",
+  "repository": "zts212653/clowder-ai",
+  "source_url": "https://github.com/zts212653/clowder-ai/blob/42017e0cea07e3e259e7fb183be70433f05e131c/cat-cafe-skills/receive-handoff-grounding/SKILL.md",
+  "source_path": "cat-cafe-skills/receive-handoff-grounding/SKILL.md",
+  "source_commit": "42017e0cea07e3e259e7fb183be70433f05e131c",
+  "retrieved_at": "2026-11-04T20:16:58.317478+00:00",
+  "source_git_blob_sha": "579c9bc8b94d62a79f152a7b2643c79b93ed0a63",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3668,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:决策分析:page2",
+    "skillsmp:pagination-followup:论文阅读:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "receive-handoff-grounding",
+  "description": "接球前真相核验三问：claim → resolver → verdict (sourceTier T0/T1/T2 + actionFamily)， 防止把传球者当无审视真相源（F167 Phase O 第一性原理）。 Use when: 即将调 hold_ball / register_pr_tracking / register_issue_tracking / merge / takeover / 改 owner / 任何 irreversible action / 基于 \"operator signoff\" 或 \"你是 owner\" 类 claim 行动之前。 Not for: 纯阅读 cross_post（无 actionFamily 后续）；本 thread 日常 @mention 无副作用； implementation continuation（自检通过的下一步）。 Output: claim grounding verdict (verified/mismatch/insufficient) + 接球决策 (proceed / block / push back to source thread)。",
+  "sha256": "729ee234e31b90f5fd3760a7e1b14a02658ed839e4dbf9fbfcfe4edcdc19c7d6",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zts212653/clowder-ai/42017e0cea07/cat-cafe-skills/receive-handoff-grounding/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cat-cafe-skills/receive-handoff-grounding/refs/claim-schema.md",
+      "sha256": "5b5776ef9e3b058ab55461222bf351b24174735d1ceed0c3060fd775ebaefc9a",
+      "source_git_blob_sha": "fef90b6cf2bbfd203fc6eccfacba0efe1e347856",
+      "source_git_mode": "100644",
+      "bytes": 14469
+    },
+    {
+      "source_path": "cat-cafe-skills/receive-handoff-grounding/refs/dogfood-fixtures.md",
+      "sha256": "f4b82ec50103a1b1b6909820f77a82f3a6823ac6e14f380974d13108fdb7f20b",
+      "source_git_blob_sha": "6cefb3aa8f04d395afc22dff4205aa0b80f51d84",
+      "source_git_mode": "100644",
+      "bytes": 11384
+    },
+    {
+      "source_path": "cat-cafe-skills/receive-handoff-grounding/refs/resolver-catalog.md",
+      "sha256": "7f28d631e4cd96a8dafa43d1aa7869b306c7589e69f1524f33f5d6171df7ad35",
+      "source_git_blob_sha": "c62a1e7069029c81fb4e5a191223c2c407f44836",
+      "source_git_mode": "100644",
+      "bytes": 11540
+    }
+  ]
+}

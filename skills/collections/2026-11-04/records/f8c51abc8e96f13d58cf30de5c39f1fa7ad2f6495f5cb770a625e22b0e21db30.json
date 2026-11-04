@@ -1,0 +1,122 @@
+{
+  "id": "khoih-prog/skills@8ed31b437d83431543da83b5bb6643f31f347a55:skills/alexxxiong/web-fetcher/SKILL.md",
+  "repository": "khoih-prog/skills",
+  "source_url": "https://github.com/khoih-prog/skills/blob/8ed31b437d83431543da83b5bb6643f31f347a55/skills/alexxxiong/web-fetcher/SKILL.md",
+  "source_path": "skills/alexxxiong/web-fetcher/SKILL.md",
+  "source_commit": "8ed31b437d83431543da83b5bb6643f31f347a55",
+  "retrieved_at": "2026-11-04T20:46:27.799730+00:00",
+  "source_git_blob_sha": "a0fc2f53b1d67b89891227c8619eadb6b4837274",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "web-fetcher",
+  "description": "Smart web content fetcher - articles and videos from WeChat, Feishu, Bilibili, Zhihu, Toutiao, YouTube, etc. Triggers: '抓取文章', '下载网页', '保存文章', 'fetch URL', '下载视频', '抓取飞书文档', '抓取微信文章', '把这个链接内容保存下来', '下载B站视频', 'download video', 'scrape article'.",
+  "sha256": "444acce10e7131251af0dbea0108ae1f6a82faa2c46b3bd188eca0d93bb4bc5f",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Complete terms in LICENSE",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/khoih-prog/skills/8ed31b437d83/skills/alexxxiong/web-fetcher/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/alexxxiong/web-fetcher/README.md",
+      "sha256": "0ca090804cfd22ef362b17cb80bfb82ab1eaa6eeeb9dd9597aa2f684fc1b72cc",
+      "source_git_blob_sha": "5af7ea963439c617b8613b8571e2bedccf8679ba",
+      "source_git_mode": "100644",
+      "bytes": 3175
+    },
+    {
+      "source_path": "skills/alexxxiong/web-fetcher/_meta.json",
+      "sha256": "21ca37d8f82dbab9f22611248cfcb3e0f1744ab4251410a51395d0db7e835a89",
+      "source_git_blob_sha": "13bcc9af2fc3e82c616908af00cf1fa33a91d34e",
+      "source_git_mode": "100644",
+      "bytes": 278
+    },
+    {
+      "source_path": "skills/alexxxiong/web-fetcher/fetcher.py",
+      "sha256": "c5cc9a560e183e5a38d674d6c9e7a4226eb4abea184e1fb5516526088048dad7",
+      "source_git_blob_sha": "321cebab6eca069c1c890da4c5589bda25e99752",
+      "source_git_mode": "100644",
+      "bytes": 2558
+    },
+    {
+      "source_path": "skills/alexxxiong/web-fetcher/lib/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/alexxxiong/web-fetcher/lib/article.py",
+      "sha256": "01ebfc4cb50ad7c5170d126fc25fae24c1d9151ed9498928491f91829a2b49a8",
+      "source_git_blob_sha": "bcacc2b0b578d145d29cbf49ef881fd9373ddbb6",
+      "source_git_mode": "100644",
+      "bytes": 11220
+    },
+    {
+      "source_path": "skills/alexxxiong/web-fetcher/lib/feishu.py",
+      "sha256": "6464fec71bcd75431a23f92b1aa4fe5cc446d5c201d8db7a2e3b04ed334c6b44",
+      "source_git_blob_sha": "704116b053388ede13d87363ee5d44eca89be35b",
+      "source_git_mode": "100644",
+      "bytes": 6396
+    },
+    {
+      "source_path": "skills/alexxxiong/web-fetcher/lib/readability.js",
+      "sha256": "61521a78d29e60def9623a14ebcc5a54aff88c61fd11326d7c016478a4f23047",
+      "source_git_blob_sha": "b745aa01d8ea23e55c5c309c29262f6fa0a74a01",
+      "source_git_mode": "100644",
+      "bytes": 84033
+    },
+    {
+      "source_path": "skills/alexxxiong/web-fetcher/lib/router.py",
+      "sha256": "801a3ee42f46e7569dd936342a6dfc185a0ff293f3e23e6b3d15545c08b1521a",
+      "source_git_blob_sha": "4d98e8d3e11063e9250f8c229e4353871442a6fd",
+      "source_git_mode": "100644",
+      "bytes": 2814
+    },
+    {
+      "source_path": "skills/alexxxiong/web-fetcher/lib/utils.py",
+      "sha256": "1f95f507b0ceca9744d6891d4bf7d70555dbae80fc48d0c8875de7cda9432e6c",
+      "source_git_blob_sha": "2325addfb418bf425470c314dca689abd878c616",
+      "source_git_mode": "100644",
+      "bytes": 635
+    },
+    {
+      "source_path": "skills/alexxxiong/web-fetcher/lib/video.py",
+      "sha256": "a93f1cdd82189bc7d76f90f264c84156a03f542289b7e848d94ac785e685b5a1",
+      "source_git_blob_sha": "1f385eea936d78c3adec94d1f3f08ca2aed92bba",
+      "source_git_mode": "100644",
+      "bytes": 1756
+    },
+    {
+      "source_path": "skills/alexxxiong/web-fetcher/references/extending.md",
+      "sha256": "ec4aced15b03a174df6492ebc5a6b38d2768a3cb86468c98d474759e134bd02c",
+      "source_git_blob_sha": "92735fb469aadf133f6b81bd14dc1f2fa9d8d2f0",
+      "source_git_mode": "100644",
+      "bytes": 2681
+    },
+    {
+      "source_path": "skills/alexxxiong/web-fetcher/references/platforms.md",
+      "sha256": "c915e75605bd70e0e39a4b1d98f131bf4115cbc68831ee2a1bcdf2e0fa0300d9",
+      "source_git_blob_sha": "077e098d47f8165c8d11c181a4bd6c03e107423e",
+      "source_git_mode": "100644",
+      "bytes": 2835
+    }
+  ]
+}

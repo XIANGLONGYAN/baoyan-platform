@@ -1,0 +1,64 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/qmd-extended/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/qmd-extended/SKILL.md",
+  "source_path": "skills/qmd-extended/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T20:38:39.169540+00:00",
+  "source_git_blob_sha": "46b1c9d3ca6c09ba3a5fd11bfe67c0d61d2c63ee",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "qmd-extended",
+  "description": "Extended QMD knowledge base with multi-backend embedding (Google AI Studio / Ollama / local). Use when managing QMD embeddings, switching backends, testing embedding quality, re-indexing, or troubleshooting QMD vector search. Triggers on \"qmd embed\", \"embedding backend\", \"切换embedding\", \"embedding测试\", \"re-embed\", \"知识库embedding\", \"qmd扩展\". For general QMD queries and knowledge retrieval, use memory-router skill instead.",
+  "sha256": "42f212d2d206bbf9157d1cb774ac0f7dd025d4cb8b2f71c89c2d0a14b82b982d",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/qmd-extended/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/qmd-extended/references/backends.md",
+      "sha256": "b84caf004d3f7d9195a9ad3fc493d816c66f11943229d602888c8fd4a7c6e4ad",
+      "source_git_blob_sha": "dde64eb91f4fb92893183e8632cc67d1ab282d11",
+      "source_git_mode": "100644",
+      "bytes": 2615
+    },
+    {
+      "source_path": "skills/qmd-extended/scripts/embed-status.sh",
+      "sha256": "888e49c2a615bc8f2561eabf63aeb711e9385f15fb6acce5cc0fac354be51f54",
+      "source_git_blob_sha": "0ea8e74a0ddb990a62561c9a3ed41f2312911bc1",
+      "source_git_mode": "100755",
+      "bytes": 1822
+    },
+    {
+      "source_path": "skills/qmd-extended/scripts/embed-switch.sh",
+      "sha256": "fec48d19be11888acb7b79779b2c983471c2ceaa258ebf42624b04270b13def1",
+      "source_git_blob_sha": "568c064066c9b2ae6040bd467cd368e3bf8c10c6",
+      "source_git_mode": "100755",
+      "bytes": 1429
+    },
+    {
+      "source_path": "skills/qmd-extended/scripts/embed-test.sh",
+      "sha256": "9423bb81e139abe51497966ae983929b846950d2366d6ffcc6c9aa431ea90f42",
+      "source_git_blob_sha": "6d7d95b55858be8fab725add2de9a5bd7c5a8857",
+      "source_git_mode": "100755",
+      "bytes": 2667
+    }
+  ]
+}

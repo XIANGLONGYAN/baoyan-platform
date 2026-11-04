@@ -4,10 +4,10 @@
   "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba/skills/42-wanshuiyin-ARIS/skills/skills-codex-claude-review/research-refine/SKILL.md",
   "source_path": "skills/42-wanshuiyin-ARIS/skills/skills-codex-claude-review/research-refine/SKILL.md",
   "source_commit": "bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba",
-  "retrieved_at": "2026-11-04T15:43:49.575883+00:00",
+  "retrieved_at": "2026-11-04T20:15:31.492551+00:00",
   "source_git_blob_sha": "650ba3c04147167d371d930d7aa9991400b25ba0",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 4920,
   "discovery_origins": [
     "skillsmp:initial:documents:幻灯片",
@@ -15,7 +15,10 @@
     "skillsmp:initial:interview:模拟面试",
     "skillsmp:initial:outreach:professor outreach",
     "skillsmp:initial:planning:申请管理",
-    "skillsmp:initial:resume:学术简历"
+    "skillsmp:initial:resume:学术简历",
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:study plan:page2",
+    "skillsmp:pagination-followup:论文阅读:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -25,7 +28,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:43:49.575883+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "research-refine",
   "description": "Turn a vague research direction into a problem-anchored, elegant, frontier-aware, implementation-oriented method plan via iterative Claude review. Use when the user says \\\"refine my approach\\\", \\\"帮我细化方案\\\", \\\"decompose this problem\\\", \\\"打磨idea\\\", \\\"refine research plan\\\", \\\"细化研究方案\\\", or wants a concrete research method that stays simple, focused, and top-venue ready instead of a vague or overbuilt idea.",
   "sha256": "9cb8f40b527028e4dd71321f70f4a76e5e432dd140d4c7be582cc480ae8f2579",
@@ -39,6 +48,7 @@
   "license": "MIT",
   "source_license_path": "skills/42-wanshuiyin-ARIS/LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/brycewang-stanford/Auto-Empirical-Research-Skills/bfa0a6e5a843/skills/42-wanshuiyin-ARIS/skills/skills-codex-claude-review/research-refine/SKILL.md",
   "resource_files": [
     {
@@ -62,8 +72,5 @@
       "source_git_mode": "100644",
       "bytes": 4807
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

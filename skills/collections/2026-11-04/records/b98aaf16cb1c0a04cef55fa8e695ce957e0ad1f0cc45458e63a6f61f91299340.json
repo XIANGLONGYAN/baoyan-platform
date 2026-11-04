@@ -1,0 +1,286 @@
+{
+  "id": "XiaomiMiMo/MiMo-Code@10b03cf04fe43aae89638e90570779c1e1216c5a:packages/cli/src/skill/builtin/.bundle/research-paper-writing/SKILL.md",
+  "repository": "XiaomiMiMo/MiMo-Code",
+  "source_url": "https://github.com/XiaomiMiMo/MiMo-Code/blob/10b03cf04fe43aae89638e90570779c1e1216c5a/packages/cli/src/skill/builtin/.bundle/research-paper-writing/SKILL.md",
+  "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/SKILL.md",
+  "source_commit": "10b03cf04fe43aae89638e90570779c1e1216c5a",
+  "retrieved_at": "2026-11-04T20:01:00.785427+00:00",
+  "source_git_blob_sha": "0c8d4cc189165262523ea70a8b77004e75f57518",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13748,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:academic cv:page2",
+    "skillsmp:pagination-followup:english speaking:page2",
+    "skillsmp:pagination-followup:literature review:page2",
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-paper-writing",
+  "description": "Write, rewrite, and polish academic papers (ML/CV/NLP style). Use when the user drafts or revises Abstract, Introduction, Related Work, Method, Experiments, or Conclusion; asks \"does this flow / 这段通顺吗 / polish this paragraph\"; turns bullet points or a Chinese draft into publication-quality English; runs a pre-submission self-review or reviewer-style critique; fixes paper figures/tables/LaTeX formatting; or compiles/converts the paper to PDF (LaTeX build, 编译PDF, 转成PDF). Trigger on mentions of paper, draft, camera-ready, rebuttal-facing revision, CVPR/ICCV/NeurIPS/ICLR/ACL-style venues, or .tex files being edited for a paper.",
+  "sha256": "296435acea1fc90ee5c26ace8f30896335000e05163d726d09e7fa0140351341",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/XiaomiMiMo/MiMo-Code/10b03cf04fe4/packages/cli/src/skill/builtin/.bundle/research-paper-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/agents/openai.yaml",
+      "sha256": "acf173239174bbf499f33beffe5bc29ac9dc575260f34369fbacc139442dec3d",
+      "source_git_blob_sha": "a91f997b969b9b108c58d4c3a321d9d4a39f76c2",
+      "source_git_mode": "100644",
+      "bytes": 363
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/abstract.md",
+      "sha256": "e4430bdf1db95ff2615d14471a55aa9d51315cf6b4436671230d11d45980538c",
+      "source_git_blob_sha": "d6f5e114752b08236f6c6938b8d2438da0970c46",
+      "source_git_mode": "100644",
+      "bytes": 3420
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/conclusion.md",
+      "sha256": "64de66f24ceb42ff5cefb4498a8bd16f595661bbaa604d9cde6e743b39dab9c6",
+      "source_git_blob_sha": "60209f9f1442847724efa36c9465888fa148048f",
+      "source_git_mode": "100644",
+      "bytes": 1244
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/abstract/template-a.md",
+      "sha256": "c4cec6346be6d76350bfacea36c1abad5bce669e810f7facc2c884b664a8d83e",
+      "source_git_blob_sha": "8b58534065506402530f60e3d923f0bc85512110",
+      "source_git_mode": "100644",
+      "bytes": 950
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/abstract/template-b.md",
+      "sha256": "dc41e8d5206fca72dd41b2cd188ec447b7735b54c164b6da1785bd88c2e0b78d",
+      "source_git_blob_sha": "ae7ee9de59729d42e58c2de1abf857fa813771e1",
+      "source_git_mode": "100644",
+      "bytes": 3265
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/abstract/template-c.md",
+      "sha256": "4f6269a1b1ad47055eb4287cdd0410ea1d1d1198dbf02d74671f50d3fa0d1447",
+      "source_git_blob_sha": "3865325c919788b1168a7007e12f732d1efe42a2",
+      "source_git_mode": "100644",
+      "bytes": 1750
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/introduction/novel-task-challenge-decomposition.md",
+      "sha256": "5613ddd24911efde77aaf35a7ff883a9ef886b99b9863782aeec426282cd286c",
+      "source_git_blob_sha": "de159627ddec1f744b2d4343432f328800e9950f",
+      "source_git_mode": "100644",
+      "bytes": 1550
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/introduction/pipeline-not-recommended-abstract-only.md",
+      "sha256": "33ab449b0eadc7cc968c0ff4cddcc4538811d2abc2a0497ebca15c629da80cd2",
+      "source_git_blob_sha": "e508e53b2fec103d8c66cd203f9d67d5c59d9b7e",
+      "source_git_mode": "100644",
+      "bytes": 2976
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/introduction/pipeline-version-1-one-contribution-multi-advantages.md",
+      "sha256": "a39b95c76a19f7fd214048dd2e8861d825495662b9144529326abc4ab94c7f23",
+      "source_git_blob_sha": "a5ce72d8bfeb032717467552637e10f65e95e842",
+      "source_git_mode": "100644",
+      "bytes": 2039
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/introduction/pipeline-version-2-two-contributions.md",
+      "sha256": "fc6d13cfdd6e69b9bf7238e86f400e7d120d35c053718a56ae9faf442f0e86f1",
+      "source_git_blob_sha": "aeff8fc7c41ca690cbf9878b7bb0428db3473554",
+      "source_git_mode": "100644",
+      "bytes": 2049
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/introduction/pipeline-version-3-new-module-on-existing-pipeline.md",
+      "sha256": "71fe9465e12602517ca47a693572bd7db0c08b7cd046ae1c55ec88ba679e1d49",
+      "source_git_blob_sha": "becdcd05a8d1f0eb90a664e2e39343ea39a02f81",
+      "source_git_mode": "100644",
+      "bytes": 1514
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/introduction/pipeline-version-4-observation-driven.md",
+      "sha256": "f5e59e8c578cd3996870c3863ac1f2ce503fe74ec76c909a66a9cb9100020e70",
+      "source_git_blob_sha": "254a5b1e826794cdf18797a4a2c3ba39933b192e",
+      "source_git_mode": "100644",
+      "bytes": 1441
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/introduction/technical-challenge-version-1-existing-task.md",
+      "sha256": "470195180f159d7f240409c0685a927fea21c82ed7d7c766a03b76ed3765e276",
+      "source_git_blob_sha": "831dedb49b2d1c40ec5b86ae8722ac55165e9081",
+      "source_git_mode": "100644",
+      "bytes": 2690
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/introduction/technical-challenge-version-2-existing-task-insight-backed-by-traditional.md",
+      "sha256": "b90e9edf376f9dc2cac1fcbe9174b8878a090763dac08302a301c8b743301b1f",
+      "source_git_blob_sha": "3eb078e44a7bb27c1f8cf2e0681d1d9e1d610995",
+      "source_git_mode": "100644",
+      "bytes": 3848
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/introduction/technical-challenge-version-3-novel-task.md",
+      "sha256": "3b3b58cc0cffe2e1ae1e192b2344223924f9dfb880eeae3c955e09cd923269ef",
+      "source_git_blob_sha": "fde702ad3f8649fb6c7af4b4bde9c93760c56027",
+      "source_git_mode": "100644",
+      "bytes": 1629
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/introduction/version-1-task-then-application.md",
+      "sha256": "d9296f2f23e8589e068a06fd063d2b9291b30b630ffeac19f0cf0290fde52284",
+      "source_git_blob_sha": "75e91bfa9a154c42aa4b6119141e3e091b064364",
+      "source_git_mode": "100644",
+      "bytes": 727
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/introduction/version-2-application-first.md",
+      "sha256": "3f57603bd5fd56bc185a3d78f12edc43bd202e2593b01d1bda943f3745af7ea5",
+      "source_git_blob_sha": "9550e3a36ea910d490cd443cea4ac906919c99b4",
+      "source_git_mode": "100644",
+      "bytes": 405
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/introduction/version-3-general-to-specific-setting.md",
+      "sha256": "0afbf79dd9c47e65ec0d9debf08c701838b5398327a0864b8f8a0421ea786a2a",
+      "source_git_blob_sha": "b56dcb610ad763eb3092294b6c70c0fd7b3f6e80",
+      "source_git_mode": "100644",
+      "bytes": 847
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/introduction/version-4-open-with-challenge.md",
+      "sha256": "974379058c3d5448bbb95ad989b68564ede2dc7e262f4b9bb82820058ad098b1",
+      "source_git_blob_sha": "f310a238beb734daffebfb3a55ab6c283961bb4d",
+      "source_git_mode": "100644",
+      "bytes": 1753
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/method/example-of-the-three-elements.md",
+      "sha256": "c00e7b93d473d4f963da55bb3b160ef2ab0d61b5b0f000c88e68aebfb9acd43e",
+      "source_git_blob_sha": "82b25350a93386cd802691a86d9bddf1f8f2428e",
+      "source_git_mode": "100644",
+      "bytes": 7442
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/method/method-writing-common-issues-note.md",
+      "sha256": "265ca143a785401c29d754d022e761aca41cce7f17db316a3a12cf2e35b5bfa9",
+      "source_git_blob_sha": "f701c6c4b6f02e2ed4f7a57e3aa8e5f049dd19e8",
+      "source_git_mode": "100644",
+      "bytes": 355
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/method/module-design-instant-ngp.md",
+      "sha256": "8a70816c83daed1a81ec97e3336016c5d6031088c47d5775ebca2c3ed6f755a5",
+      "source_git_blob_sha": "2de3b13afe29630f9a6c46fb37d7b131543eb2b4",
+      "source_git_mode": "100644",
+      "bytes": 4558
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/method/module-motivation-patterns.md",
+      "sha256": "0d1476b9e31662ecd135eec0ec70bc959f91235622e874e2a1e12a5234d195ce",
+      "source_git_blob_sha": "d85d88fbe8dac360a98f0e655c52cff4719ace29",
+      "source_git_mode": "100644",
+      "bytes": 410
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/method/module-triad-neural-body.md",
+      "sha256": "eabc41af8b001bcab30bc8373bb44b798ab0a21d32045d01d6b672d49c1ed76f",
+      "source_git_blob_sha": "91b5dee3db8752fd7ba197ceddd28fc5f4b0ffcb",
+      "source_git_mode": "100644",
+      "bytes": 763
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/method/neural-body-annotated-figure-text.md",
+      "sha256": "f671d284186011497291fcec22dadd1dabe835f60fb97dc607cfa0246d08b6be",
+      "source_git_blob_sha": "249ed0b6e74a505c10d915d71841af717d3baeac",
+      "source_git_mode": "100644",
+      "bytes": 2845
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/method/overview-template.md",
+      "sha256": "3328ea5b1100e8068bfd94455486a5934d55a888bf0095df727eef9ec7eadf93",
+      "source_git_blob_sha": "ca9cbfe750568994a2ab9c5242818802586b2022",
+      "source_git_mode": "100644",
+      "bytes": 2054
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/method/pre-writing-questions.md",
+      "sha256": "b6466d5d6fbe8785a45a0b67134c9c08a0d8b3e14f2e17db2f2fe3a2053b3c69",
+      "source_git_blob_sha": "8a971c06de255bed689f9ee36b0ce38e500239af",
+      "source_git_mode": "100644",
+      "bytes": 479
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/examples/method/section-skeleton.md",
+      "sha256": "e437a48be1e608bed3200844e1033b8b9da900aa1e4512dccb80f778e6fe0590",
+      "source_git_blob_sha": "07eee76e9a1e182afb1ccfc121fa1864aaff9ffc",
+      "source_git_mode": "100644",
+      "bytes": 110
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/experiments.md",
+      "sha256": "c006493e48996121af46332af8a833b6607508773668ade35b374cb5081a8812",
+      "source_git_blob_sha": "5b42791ea13e32f3c6322ea4428662296ef387e7",
+      "source_git_mode": "100644",
+      "bytes": 4476
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/introduction.md",
+      "sha256": "8b498379c692ce055f38e162224fc049fd3f36a9de44223ae255796b88da5b3a",
+      "source_git_blob_sha": "309ec93e0c381ea3f579cd2748105819f3f9ef8e",
+      "source_git_mode": "100644",
+      "bytes": 14022
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/method.md",
+      "sha256": "13069a3bfbe5c2cc9c85ad32ec5e09c1d3699d2ddad6e10f926e6f5dfd4cf8a4",
+      "source_git_blob_sha": "3750339ba7665d438003f8ef398c73edae5b83ac",
+      "source_git_mode": "100644",
+      "bytes": 6106
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/paper-review.md",
+      "sha256": "7a46e0805a7048e66f9f2f91cbc13134eff1864bf0152d699c987df078051f20",
+      "source_git_blob_sha": "1b83e216c89c9b64ed48fbf767d26ff0b3cb4183",
+      "source_git_mode": "100644",
+      "bytes": 5428
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/paragraph-flow.md",
+      "sha256": "20a3eda8483c162e3925461fcd55a30af01e8244b087d42ef7fa7cdfa971f892",
+      "source_git_blob_sha": "96312f70916c26463ed0a7a8869227c461b31739",
+      "source_git_mode": "100644",
+      "bytes": 2175
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/pdf-export.md",
+      "sha256": "bb462e58e1b94fefd5cd8b47bf1eada7df3b59fbfc7c42c933cb59609fa143dc",
+      "source_git_blob_sha": "c17b91c4f164b4c6326c7ad5a01e5a20751fbd98",
+      "source_git_mode": "100644",
+      "bytes": 4140
+    },
+    {
+      "source_path": "packages/cli/src/skill/builtin/.bundle/research-paper-writing/references/related-work.md",
+      "sha256": "2b37fce3ae4ea604492689215e835d45f85cc39ed74e6f6132b2723bbe506e0d",
+      "source_git_blob_sha": "dff0c70908292e55782c8a76c087658b5a3f3f64",
+      "source_git_mode": "100644",
+      "bytes": 1283
+    }
+  ]
+}

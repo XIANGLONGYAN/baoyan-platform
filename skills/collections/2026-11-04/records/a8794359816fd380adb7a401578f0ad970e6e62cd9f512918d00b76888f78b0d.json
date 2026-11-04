@@ -1,0 +1,157 @@
+{
+  "id": "khoih-prog/skills@8ed31b437d83431543da83b5bb6643f31f347a55:skills/andyzwp/scholar-paper-downloader/SKILL.md",
+  "repository": "khoih-prog/skills",
+  "source_url": "https://github.com/khoih-prog/skills/blob/8ed31b437d83431543da83b5bb6643f31f347a55/skills/andyzwp/scholar-paper-downloader/SKILL.md",
+  "source_path": "skills/andyzwp/scholar-paper-downloader/SKILL.md",
+  "source_commit": "8ed31b437d83431543da83b5bb6643f31f347a55",
+  "retrieved_at": "2026-11-04T22:02:06.010012+00:00",
+  "source_git_blob_sha": "121fe3ff6a5d86e79538caa92d685802767d3e5e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scholar-paper-downloader",
+  "description": "学术文献PDF批量下载工具,支持从多个学术网站(arXiv、PubMed、PMC、Semantic Scholar等)搜索和下载论文, 自动提取元数据、生成索引列表。优先从官方免费渠道下载,付费文献提供手动下载指引。",
+  "sha256": "d4c7dd5c38cb559afb1f00b047388f69bdd3733ed2795dfbb4333ec547eb32c0",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/khoih-prog/skills/8ed31b437d83/skills/andyzwp/scholar-paper-downloader/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/_meta.json",
+      "sha256": "141404a35b0eba67bdacec3200c4062fbe714aa15dad0c71580f1173fa6045e3",
+      "source_git_blob_sha": "9b9a33334ff5bd66b4d1c054b2fd577b0684df26",
+      "source_git_mode": "100644",
+      "bytes": 301
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/references/arxiv_api_guide.md",
+      "sha256": "f6e3ebe07263e14d9788c17fb0d9bb858717b2daafa7115394590d4e28e81915",
+      "source_git_blob_sha": "fdffea7c88ab516e551b32dfcfcd6de43686b1c2",
+      "source_git_mode": "100644",
+      "bytes": 3182
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/references/best_practices.md",
+      "sha256": "ee6c3a43f610cb49277682a4233a79cca02ea9cb500c0f1b98a9eae7f935e490",
+      "source_git_blob_sha": "f68ef2a802a11ef8e9f52722452da97420239f1a",
+      "source_git_mode": "100644",
+      "bytes": 3820
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/references/manual_download_guide.md",
+      "sha256": "ba838a20173fbfdc5401ea9fb5f0fe2481a001e0345e21edebbd8a048dc48476",
+      "source_git_blob_sha": "9c4307a65ba713d6d09c0ed106dc7b82892db0e9",
+      "source_git_mode": "100644",
+      "bytes": 6545
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/references/respsearch_guide.md",
+      "sha256": "98e000535048b2006aa229e5441e70982b6d78c78fab46116d1963a39c18a779",
+      "source_git_blob_sha": "e3805d4eadb950c1db2ea09a26add599ccf076b0",
+      "source_git_mode": "100644",
+      "bytes": 3304
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/scripts/__init__.py",
+      "sha256": "66e43bbd99d037054f6e580e1f2b806e340f7453b5819d080cc9ac3220c856ff",
+      "source_git_blob_sha": "24f7600d36a8f1f2281b4c465236a17ad5e959db",
+      "source_git_mode": "100644",
+      "bytes": 57
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/scripts/batch_downloader.py",
+      "sha256": "0ba99063d8cb5ab8d9656d2b870bb7e841bcc7baf023e18812d5954073a71459",
+      "source_git_blob_sha": "8bbf2d697c57572b12a9499704cb02de1d45b1ee",
+      "source_git_mode": "100644",
+      "bytes": 7137
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/scripts/config.py",
+      "sha256": "0847925861d75e01f2ba29bc7bc4f5a6e8b5d72701f3fbe0667b5b62fbfe12f1",
+      "source_git_blob_sha": "a82ba17ea8696a519fab87bc2434fb95bf0eb8de",
+      "source_git_mode": "100644",
+      "bytes": 4233
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/scripts/doi_query.py",
+      "sha256": "e8dee6c06bd7faaf641669dd752b15dc3a8d3ca9f83dfdcb43fafd1b6fd8c0fa",
+      "source_git_blob_sha": "688bfc4cc6c9bb6e417abee7bc5617f867e4c9d8",
+      "source_git_mode": "100644",
+      "bytes": 2729
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/scripts/enhanced_downloader.py",
+      "sha256": "7cbf7201b95331418636b919ad165938007a138f6e6d533ff8d09d4ee7213511",
+      "source_git_blob_sha": "78a7d76b5e19fc1d4dd7312f043c7ca9cb321a5c",
+      "source_git_mode": "100644",
+      "bytes": 14312
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/scripts/file_manager.py",
+      "sha256": "5369f0799511a00c6c5da6d5df471a1bef3bcbb75abe15ae512a505aeea95fa7",
+      "source_git_blob_sha": "a863c57060f4de5371f08dd981771050171d0aeb",
+      "source_git_mode": "100644",
+      "bytes": 6542
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/scripts/index_generator.py",
+      "sha256": "9e6104c4b0d169fb28b52ecccd7467a175e5c66dce6817c389950b5a9a1de813",
+      "source_git_blob_sha": "88d3a226bcc1a569292624e749e91d7be12b79f9",
+      "source_git_mode": "100644",
+      "bytes": 7479
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/scripts/metadata_extractor.py",
+      "sha256": "83ddb5b23958078171518d21de4ab9ebb2a00e5eada1af3a3ecc8d83549df9eb",
+      "source_git_blob_sha": "cf95b396d8d1eb7ce19dd69d31acac211bc3e8c9",
+      "source_git_mode": "100644",
+      "bytes": 5711
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/scripts/paper_search.py",
+      "sha256": "f3d664b8d8ab2ad3d7b363beba9535f2e0728707670e73d63bc13aa1b1cc9487",
+      "source_git_blob_sha": "1088a9988b969ab16dc3f44c8362ce1b8b42e167",
+      "source_git_mode": "100644",
+      "bytes": 9189
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/scripts/pdf_downloader.py",
+      "sha256": "acd8ad90da9ed3d825e699c7f1eccbd81766e15f0cfa51ad8ec0ac7252ff5740",
+      "source_git_blob_sha": "9915e70cd86049acc499109c8ab0a59d4cd03c35",
+      "source_git_mode": "100644",
+      "bytes": 8694
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/scripts/pubmed_downloader.py",
+      "sha256": "487d23df4394207b1aab168d1d9d2377936024705169a076a5e7e260b600289d",
+      "source_git_blob_sha": "47507d0e668175c17ee0c9a7861f177111fa84d8",
+      "source_git_mode": "100644",
+      "bytes": 7753
+    },
+    {
+      "source_path": "skills/andyzwp/scholar-paper-downloader/scripts/requirements.txt",
+      "sha256": "f29c20e469347bee4f9609a0db2f23188bbc32a5390c29b00e5a9abacf5002ad",
+      "source_git_blob_sha": "ba2012d2fab47798cf366ee94d2578104922ab9a",
+      "source_git_mode": "100644",
+      "bytes": 454
+    }
+  ]
+}

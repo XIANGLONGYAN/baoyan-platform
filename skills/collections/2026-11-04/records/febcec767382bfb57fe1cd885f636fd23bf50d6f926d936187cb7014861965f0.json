@@ -1,0 +1,68 @@
+{
+  "id": "huytran1120/vie-agentic-skills@82ab22bd228a654a7eaa218686ba3da87d277db3:skills/claude-monitor/SKILL.md",
+  "repository": "huytran1120/vie-agentic-skills",
+  "source_url": "https://github.com/huytran1120/vie-agentic-skills/blob/82ab22bd228a654a7eaa218686ba3da87d277db3/skills/claude-monitor/SKILL.md",
+  "source_path": "skills/claude-monitor/SKILL.md",
+  "source_commit": "82ab22bd228a654a7eaa218686ba3da87d277db3",
+  "retrieved_at": "2026-11-04T20:46:00.092422+00:00",
+  "source_git_blob_sha": "62c159eac8dcfb2dff4bf8ffcaa51557ef05ea2a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 50,
+  "discovery_origins": [
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..4607:page1",
+    "github-code-size-partition:\"document extraction\" filename:SKILL.md size:3072..6143:page1",
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:12288..24575:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page1",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..18431:page2",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:12288..24575:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "claude-monitor",
+  "description": "Monitor de performance do Claude Code e sistema local. Diagnostica lentidao, mede CPU/RAM/disco, verifica API latency e gera relatorios de saude do sistema.",
+  "sha256": "1241e490a9933aeba67c12644cac6156cab8882e7d3611b7ee9aea2149916518",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/huytran1120/vie-agentic-skills/82ab22bd228a/skills/claude-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/claude-monitor/scripts/api_bench.py",
+      "sha256": "eeff2d86ba064743841afea4d7e872641bc9f7c070dd39c162e8abe4f57a4ab7",
+      "source_git_blob_sha": "71c2c76d0573cf0b722992ea85594bb298ca412d",
+      "source_git_mode": "100644",
+      "bytes": 8017
+    },
+    {
+      "source_path": "skills/claude-monitor/scripts/config.py",
+      "sha256": "d7c1ee0c5c32822a52a510b227c0a534f9657b54bf2031eb8cebfd5942cd93f2",
+      "source_git_blob_sha": "1919a7fa12410141e3b2a7cba43bb10e7a184967",
+      "source_git_mode": "100644",
+      "bytes": 1565
+    },
+    {
+      "source_path": "skills/claude-monitor/scripts/health_check.py",
+      "sha256": "38c9083a0d5d8c724818af02c3d17adf133081d54f3ad2164796797589853218",
+      "source_git_blob_sha": "1398442090bd4640d3da9a8f07865683dec8200c",
+      "source_git_mode": "100644",
+      "bytes": 12792
+    },
+    {
+      "source_path": "skills/claude-monitor/scripts/monitor.py",
+      "sha256": "66a16c36cea76f9e97a9cfe3489e9c7d895a051c22ce404616c15e46af8e5d48",
+      "source_git_blob_sha": "fa2591776d38b45858ad12ee2c956e4f604ad7e8",
+      "source_git_mode": "100644",
+      "bytes": 11343
+    }
+  ]
+}

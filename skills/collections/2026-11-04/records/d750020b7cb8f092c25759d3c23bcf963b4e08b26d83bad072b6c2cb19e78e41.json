@@ -1,0 +1,155 @@
+{
+  "id": "jpmsilva1/ai-research-ecosystem@5ec1cc0b32d0c27cfdb8267655ba19c31e02ff6a:skills/academic-code-replicator/SKILL.md",
+  "repository": "jpmsilva1/ai-research-ecosystem",
+  "source_url": "https://github.com/jpmsilva1/ai-research-ecosystem/blob/5ec1cc0b32d0c27cfdb8267655ba19c31e02ff6a/skills/academic-code-replicator/SKILL.md",
+  "source_path": "skills/academic-code-replicator/SKILL.md",
+  "source_commit": "5ec1cc0b32d0c27cfdb8267655ba19c31e02ff6a",
+  "retrieved_at": "2026-11-04T20:01:58.270072+00:00",
+  "source_git_blob_sha": "b955b2413e30aa3848330f435b64190e2db3468d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "academic-code-replicator",
+  "description": "Full-lifecycle skill for replicating experiments from academic papers. Guides the agent through understanding the original codebase, constructing isolated environments, making safe platform-compatibility adaptations, executing on available hardware, and producing a documented comparison against paper-reported results. Use this skill whenever the user says things like: \"replicate this paper\", \"reproduce this experiment\", \"make this old code run\", \"run this paper's code\", \"I'm trying to get this GitHub repo from a paper working\", \"help me replicate these results\", \"this code is from 2019 and won't install\", \"I need to reproduce Table X from this paper\", or any variation of scientific code replication. PROACTIVELY trigger even if the user just says \"help me run this paper's experiments\" without explicitly mentioning replication.",
+  "sha256": "91fc4265731c77d7425e8c1e6ab1ef81b78debfc9d294ca059240261911b53dd",
+  "candidate_categories": [
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/jpmsilva1/ai-research-ecosystem/5ec1cc0b32d0/skills/academic-code-replicator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/academic-code-replicator/evals/evals.json",
+      "sha256": "70a1b5ef341703b1b583040d03c4f3d5a90c2ed76a4f74d171a6d40ff48755e6",
+      "source_git_blob_sha": "ac5559533f15c932c538db5d618246afe308acf3",
+      "source_git_mode": "100644",
+      "bytes": 1812
+    },
+    {
+      "source_path": "skills/academic-code-replicator/examples/test-cases.md",
+      "sha256": "f22e78812600f4cca59a868fabed60c6e7f1b9d2da027e6bff708958e48a64c2",
+      "source_git_blob_sha": "2d7d56ffb4fd40896894ae47e28bdacb171b31c1",
+      "source_git_mode": "100644",
+      "bytes": 2311
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/context-detection.md",
+      "sha256": "506dffabc94808d645ad01545c12329fe5a0b9d2c71a59326c39793efe57f184",
+      "source_git_blob_sha": "7ca84661a910437ee869bc00e525a5e755db345d",
+      "source_git_mode": "100644",
+      "bytes": 2283
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/lang-julia.md",
+      "sha256": "6b92bc1b85600e7bbe975d867a61ccd561c87346c14322767fb3c954bbaf4263",
+      "source_git_blob_sha": "e02d0b44e2ee46395609f9e5b1ab0e8e042e68e2",
+      "source_git_mode": "100644",
+      "bytes": 918
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/lang-other.md",
+      "sha256": "ed5cad26cdb77a0ea460dda319c6217f9e519d9c3815475460913d9ed089752c",
+      "source_git_blob_sha": "8bca5a7b23402451ccee0ef8fd7438bd882996af",
+      "source_git_mode": "100644",
+      "bytes": 1484
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/lang-python.md",
+      "sha256": "81466d2a98a04becb39245441905f9cbf576dfa42c7f36630af3a0bcbd034ed8",
+      "source_git_blob_sha": "595a6672fe2849e37514557bb43dc67fe2462cbd",
+      "source_git_mode": "100644",
+      "bytes": 1602
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/lang-r.md",
+      "sha256": "572af8d3638d9414e50b5339e0bd81ae19953aa4a07dff6d79f849089d8c4709",
+      "source_git_blob_sha": "c599b44d984fd9e56b40b0cac779ec464c58194c",
+      "source_git_mode": "100644",
+      "bytes": 1395
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/phase-1-ingestion.md",
+      "sha256": "9a74d31cfe5e94791edfbec28f38a4cd31b99860cc80d63c104265cb9e024927",
+      "source_git_blob_sha": "9287f241c1a7146ca655470edad46af43126a7d6",
+      "source_git_mode": "100644",
+      "bytes": 4585
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/phase-2-environment.md",
+      "sha256": "885f5370addeaa06ad922ded5df957e8484a5f41ef9ada6a6b2e88b65d40a3d5",
+      "source_git_blob_sha": "a0f3d7f602653f1f27c559067d008aba1cf65070",
+      "source_git_mode": "100644",
+      "bytes": 6019
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/phase-3-adaptation.md",
+      "sha256": "6ec585d5015d7d0e0278390733b6678ee6534b90f867cd0b4b840e2554adb2e0",
+      "source_git_blob_sha": "a8bb892794b73b42fcf42c2e33a6bfd6a0edde31",
+      "source_git_mode": "100644",
+      "bytes": 3232
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/phase-4-execution.md",
+      "sha256": "c62f1776f455c105a039e6a5c39ac943a4290a11999875cb38886e1677ab65d6",
+      "source_git_blob_sha": "5a789dcf5534a77a8edf0395ddf0b3266cd53aee",
+      "source_git_mode": "100644",
+      "bytes": 2867
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/phase-5-validation.md",
+      "sha256": "5ed6fc19b481bdb4f064eb67d9a2460f8330e8c723f597f02cd8e0a712f3e515",
+      "source_git_blob_sha": "bdba62d20541c65493352d7493e8b217145c9e52",
+      "source_git_mode": "100644",
+      "bytes": 4208
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/platform-apple-silicon.md",
+      "sha256": "dd00d729ee41d0b70958ada2e1035d251a35ae08ea6ca0b780749b706a6e0294",
+      "source_git_blob_sha": "c5202042515b7e41ebd946aa4e24c9be258ffe97",
+      "source_git_mode": "100644",
+      "bytes": 1196
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/platform-cluster.md",
+      "sha256": "122013b9dec94a6b0b09de8d795bfc3a4bb56f0a1c8530190e57d0e5710d8bd6",
+      "source_git_blob_sha": "e6206eccaf9127d6cbe048a34d81e36c12303f92",
+      "source_git_mode": "100644",
+      "bytes": 1894
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/platform-linux.md",
+      "sha256": "16e895beef4c3893296d8d6b7125e90e4790394b6f5e5d426d1a8f8a6309b0fa",
+      "source_git_blob_sha": "5d3d1417cf148dc2e6039c216dc5414b80e98fac",
+      "source_git_mode": "100644",
+      "bytes": 1037
+    },
+    {
+      "source_path": "skills/academic-code-replicator/references/platform-windows.md",
+      "sha256": "b55b1ae0eab6ab53cee1ec4e508ec41996c2c1d7ab74a2b0effe6d8f34904889",
+      "source_git_blob_sha": "3dcb55c687f89144966f3ecfc8611beee51b71f8",
+      "source_git_mode": "100644",
+      "bytes": 1581
+    },
+    {
+      "source_path": "skills/academic-code-replicator/scripts/audit_repo.sh",
+      "sha256": "8f7a4ef1870c68e6497f4f9a405f050346f8b21fca2997ddcfcd4f047df8b2f4",
+      "source_git_blob_sha": "3e11a4979febf7d351c7272adb7628714d169011",
+      "source_git_mode": "100755",
+      "bytes": 1577
+    }
+  ]
+}

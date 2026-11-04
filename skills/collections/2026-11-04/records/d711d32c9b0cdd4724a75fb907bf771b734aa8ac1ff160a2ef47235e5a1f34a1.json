@@ -4,10 +4,10 @@
   "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/Anthropic/claude-code/skills/chrome-browser/SKILL.md",
   "source_path": "Anthropic/claude-code/skills/chrome-browser/SKILL.md",
   "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
-  "retrieved_at": "2026-11-04T15:30:08.655958+00:00",
+  "retrieved_at": "2026-11-04T20:10:02.239184+00:00",
   "source_git_blob_sha": "8d4169a8bcf8a531188d04847263932d752be4f0",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 70752,
   "discovery_origins": [
     "skillsmp:initial:decision:offer comparison",
@@ -16,12 +16,20 @@
     "skillsmp:initial:interview:mock interview",
     "skillsmp:initial:profile:resume extraction",
     "skillsmp:initial:research:literature review",
-    "skillsmp:initial:resume:academic cv"
+    "skillsmp:initial:resume:academic cv",
+    "skillsmp:pagination-followup:research proposal:page2",
+    "skillsmp:pagination-followup:website monitor:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:30:08.655958+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "chrome-browser",
   "description": "Read this skill before the first step that uses Claude in Chrome, the browser extension whose",
   "sha256": "c8b0afeee246f333529be3c73c49efaf7d9d10a46d8948b4b736cc758cb4e885",
@@ -34,9 +42,7 @@
   "license": "custom-review-required",
   "source_license_path": "Anthropic/claude-code/skills/chrome-browser/LICENSE.txt",
   "declared_skill_license": "Proprietary. LICENSE.txt has complete terms",
+  "license_evidence": "bundled-source-license",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

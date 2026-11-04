@@ -1,0 +1,105 @@
+{
+  "id": "boshi-xixixi/TraeSkill@9cf38e632bdfb9d91a965140ffcbdac8e45659b1:.trae/Skills/.agents/skills/acquire-codebase-knowledge/SKILL.md",
+  "repository": "boshi-xixixi/TraeSkill",
+  "source_url": "https://github.com/boshi-xixixi/TraeSkill/blob/9cf38e632bdfb9d91a965140ffcbdac8e45659b1/.trae/Skills/.agents/skills/acquire-codebase-knowledge/SKILL.md",
+  "source_path": ".trae/Skills/.agents/skills/acquire-codebase-knowledge/SKILL.md",
+  "source_commit": "9cf38e632bdfb9d91a965140ffcbdac8e45659b1",
+  "retrieved_at": "2026-11-04T21:59:06.835949+00:00",
+  "source_git_blob_sha": "b449afdb7081ee37e679405d12432fe757fbb1dd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 281,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "acquire-codebase-knowledge",
+  "description": "Use this skill when the user explicitly asks to map, document, or onboard into an existing codebase. Trigger for prompts like \"map this codebase\", \"document this architecture\", \"onboard me to this repo\", or \"create codebase docs\". Do not trigger for routine feature implementation, bug fixes, or narrow code edits unless the user asks for repository-level discovery.",
+  "sha256": "7ca01711e1615171b26ce9e2729bedf041348d7fd0f24bc04e0d400dc93e41b9",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/boshi-xixixi/TraeSkill/9cf38e632bdf/.trae/Skills/.agents/skills/acquire-codebase-knowledge/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".trae/Skills/.agents/skills/acquire-codebase-knowledge/assets/templates/ARCHITECTURE.md",
+      "sha256": "3b7a958d153c037a6fc19e35e7e9792650d747491340d83ba831714b6ca02b6c",
+      "source_git_blob_sha": "26f575e2bb0599b9a66741b08e767104c038d833",
+      "source_git_mode": "100644",
+      "bytes": 1207
+    },
+    {
+      "source_path": ".trae/Skills/.agents/skills/acquire-codebase-knowledge/assets/templates/CONCERNS.md",
+      "sha256": "d714bef20a5ed8fee1ab5e01041abd18f1d95b93d455e82b371031a6675b6430",
+      "source_git_blob_sha": "d41e13ab33523fefa5fb00c2081cd5993cd45af5",
+      "source_git_mode": "100644",
+      "bytes": 1711
+    },
+    {
+      "source_path": ".trae/Skills/.agents/skills/acquire-codebase-knowledge/assets/templates/CONVENTIONS.md",
+      "sha256": "c20c1dca3226992b785229b4ba2c08caada775bd0e26a85f1185d0600b6f2a37",
+      "source_git_blob_sha": "5a29453cfec3f826b2f39d9ec2759b152f0495ba",
+      "source_git_mode": "100644",
+      "bytes": 1354
+    },
+    {
+      "source_path": ".trae/Skills/.agents/skills/acquire-codebase-knowledge/assets/templates/INTEGRATIONS.md",
+      "sha256": "60930c9b9aecf63e9c1c19a597bfaba6cab5f44d687e2c751cf034ffe962af25",
+      "source_git_blob_sha": "f62039ff89558888142bedb7332920f3ba765a9e",
+      "source_git_mode": "100644",
+      "bytes": 1332
+    },
+    {
+      "source_path": ".trae/Skills/.agents/skills/acquire-codebase-knowledge/assets/templates/STACK.md",
+      "sha256": "0faf167cb857c14f4f8fbdbebf58727440d80c275fa483dedd7a08e2ac3ebe12",
+      "source_git_blob_sha": "2520677c373a2c6c8f998f8978097071591dff41",
+      "source_git_mode": "100644",
+      "bytes": 1324
+    },
+    {
+      "source_path": ".trae/Skills/.agents/skills/acquire-codebase-knowledge/assets/templates/STRUCTURE.md",
+      "sha256": "29a5a387c894135c41c74a1b3e629ece88707c0a56aa9e4153ec9682f5c0c373",
+      "source_git_blob_sha": "89e9c28f8c2601ea34f33d12bfbc7a2ce2a72427",
+      "source_git_mode": "100644",
+      "bytes": 1114
+    },
+    {
+      "source_path": ".trae/Skills/.agents/skills/acquire-codebase-knowledge/assets/templates/TESTING.md",
+      "sha256": "941a0f400441660a5fb9a28f43318f4a13f1a1c79e8cfac03cdf893cd6c3db85",
+      "source_git_blob_sha": "8e0e7028e67c52b35d394dc76dbfe425b8fcc132",
+      "source_git_mode": "100644",
+      "bytes": 1369
+    },
+    {
+      "source_path": ".trae/Skills/.agents/skills/acquire-codebase-knowledge/references/inquiry-checkpoints.md",
+      "sha256": "d06d9de9b30ebfe73a8f1034bfc1f2c4b68e45bd8425d56df8e4d48f06673dce",
+      "source_git_blob_sha": "02430e76f5fd9a340562f1b29c252ebd93dddd3e",
+      "source_git_mode": "100644",
+      "bytes": 4161
+    },
+    {
+      "source_path": ".trae/Skills/.agents/skills/acquire-codebase-knowledge/references/stack-detection.md",
+      "sha256": "9baaaaadbebdfd53099875a9f4920d2fcb236efe040655a2d43217a6a31a4c9f",
+      "source_git_blob_sha": "01ccfd7db7c38d6b7b7eeab9317230d938e1f894",
+      "source_git_mode": "100644",
+      "bytes": 5653
+    },
+    {
+      "source_path": ".trae/Skills/.agents/skills/acquire-codebase-knowledge/scripts/scan.py",
+      "sha256": "193d5b9f73a71d6ecc2f39f13f33d96be49d675abe83f5857ddbdc4ae21b7bd9",
+      "source_git_blob_sha": "15e17a28b812ff414469a7bc7a3181c90f848ce8",
+      "source_git_mode": "100644",
+      "bytes": 23720
+    }
+  ]
+}

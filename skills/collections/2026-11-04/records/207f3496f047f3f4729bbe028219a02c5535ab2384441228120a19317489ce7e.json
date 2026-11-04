@@ -1,0 +1,151 @@
+{
+  "id": "khoih-prog/skills@8ed31b437d83431543da83b5bb6643f31f347a55:skills/2813223285/meeting-notes-skill/SKILL.md",
+  "repository": "khoih-prog/skills",
+  "source_url": "https://github.com/khoih-prog/skills/blob/8ed31b437d83431543da83b5bb6643f31f347a55/skills/2813223285/meeting-notes-skill/SKILL.md",
+  "source_path": "skills/2813223285/meeting-notes-skill/SKILL.md",
+  "source_commit": "8ed31b437d83431543da83b5bb6643f31f347a55",
+  "retrieved_at": "2026-11-04T20:22:13.967129+00:00",
+  "source_git_blob_sha": "7844a4bf1f587368e1b53a60fe56f8c5dbbf243c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "meeting-notes-skill",
+  "description": "会议纪要与会议播报生成技能。用于处理会议录音或转写文本，执行发言人区分、口语降噪、议题重构、双钻结构整理，并输出执行摘要、核心决议、Markdown待办表格、TTS播报稿和会议思维导图（HTML/SVG/XMind）。支持双向语音能力：录音转文本（ASR）与文本转录音（TTS）。用户提到“会议纪要”“录音转文字”“文字转语音”“action items”“会后总结”“决议整理”“语音简报/会议播客”“思维导图/脑图”时使用。",
+  "sha256": "24d988f0b470bfeca578b7743d6edaf70086868dd0aff4f8a15ba6dd2bd5dbd5",
+  "candidate_categories": [
+    "profile",
+    "language",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/khoih-prog/skills/8ed31b437d83/skills/2813223285/meeting-notes-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/_meta.json",
+      "sha256": "50922db74d27182de7049d103c6d282e9869feb3b8f9c1ed7180327f9c72bda1",
+      "source_git_blob_sha": "cb5c28196f7630ee5741b34ce43924b3f16036b9",
+      "source_git_mode": "100644",
+      "bytes": 471
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/agents/openai.yaml",
+      "sha256": "4ea1b87a415622ff837d18cbed6f09bf09d3c0c210de6e026d54cdef8b56f348",
+      "source_git_blob_sha": "51fd703c0e3b8eba3e352690145b3ccd6b66a34a",
+      "source_git_mode": "100644",
+      "bytes": 1621
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/references/output-template.md",
+      "sha256": "1066d338ef30f570db8b0594119eddfbfc2bea7a6f43bb341d80e334501a5d18",
+      "source_git_blob_sha": "5bc109804dc07c6875501acdde6d067cdb71f7db",
+      "source_git_mode": "100644",
+      "bytes": 1589
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/references/quality-gate-checklist.md",
+      "sha256": "be89af7a2cfee81d5c15190d0bbfc3e41ee507641264e72aee414a6bafbe3cbf",
+      "source_git_blob_sha": "614e8b9075522775ef4933fe9882265bc5d64643",
+      "source_git_mode": "100644",
+      "bytes": 1410
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/scripts/asr_self_check.py",
+      "sha256": "09eba44de572a55b2bb53e42fe6886bfd077771e79e6194a27ba1fef34085784",
+      "source_git_blob_sha": "fe2b65f3e83bf032ee4c03b479fd694647c3127f",
+      "source_git_mode": "100644",
+      "bytes": 8881
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/scripts/asr_self_check.sh",
+      "sha256": "c335495f709e1965a48c80e4635c179e12eb9b9f7c521f662b1fa829429964f2",
+      "source_git_blob_sha": "c1025917d69c9d76e56fa714d7565f52869cfce3",
+      "source_git_mode": "100644",
+      "bytes": 146
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/scripts/audio_bridge.py",
+      "sha256": "a916828c9cac709d415fcf8f6254cb62ad15dd4d05861d1e8cc7e368291bfdee",
+      "source_git_blob_sha": "1ee212106d8434d8c66175ba55537a91f3539ae3",
+      "source_git_mode": "100644",
+      "bytes": 42081
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/scripts/bootstrap_macos.sh",
+      "sha256": "b5ffae99c7c0260eca1a3fb98e3a8c0be7607e84ada591dd5b3efa3d2a4ef3b4",
+      "source_git_blob_sha": "8479971a95bbae42e5b40628ac1d9c517b3c1ffc",
+      "source_git_mode": "100644",
+      "bytes": 2397
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/scripts/builtin_asr.swift",
+      "sha256": "423bf8508b3f2513375c58cce237cb235a7adc84bdd69ceb6535f825131de5cf",
+      "source_git_blob_sha": "1b5139d452f8256128c5e70e7d24161c6a5d41a9",
+      "source_git_mode": "100644",
+      "bytes": 2511
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/scripts/doctor.sh",
+      "sha256": "a2922ad02255480973ae921e0d3a90bfc4906956a1a59a62d5d0f5659782f0c4",
+      "source_git_blob_sha": "99fe471498d3af316dc25069b687a635f373b671",
+      "source_git_mode": "100644",
+      "bytes": 4297
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/scripts/generate_meeting_bundle.py",
+      "sha256": "94883fdd7469bea59c83d76e1934bfbe526c9a0eb06450abaa7e86037f2bd4f2",
+      "source_git_blob_sha": "b3be990d46c7ad01a652c1ea3ae8f9808bb811cb",
+      "source_git_mode": "100644",
+      "bytes": 8530
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/scripts/generate_meeting_mindmap.py",
+      "sha256": "327cc45a9b0f7f687618fbaee79884a8e1fb3087b4c768bc192ac8a22bfb4bdd",
+      "source_git_blob_sha": "4e206e9cec8f26198892641a2bfaaa9b095d73c2",
+      "source_git_mode": "100644",
+      "bytes": 11018
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/scripts/generate_tts_brief.sh",
+      "sha256": "7443022f71e5e1d060bfae3ca4edf0600850f58aee2257838875d5dd8cf798fe",
+      "source_git_blob_sha": "22a1ad6ec467f964ca9cdf5026c680044a10a60a",
+      "source_git_mode": "100644",
+      "bytes": 1751
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/scripts/postprocess_audio.sh",
+      "sha256": "2e355bca628a30c24ee40241020705540df459b6a6702090c07b928cdf9b1889",
+      "source_git_blob_sha": "a52f9c7fb120161c0fb2dbaf9cd40fda3e82ed5e",
+      "source_git_mode": "100644",
+      "bytes": 1309
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/scripts/validate_action_items.py",
+      "sha256": "df5e000ad3769691d1255dbdb72e318f80fe157ae83e45ec2a6ee481f938929b",
+      "source_git_blob_sha": "638c085416d5b45a118ac357fda82beb6e833817",
+      "source_git_mode": "100644",
+      "bytes": 3194
+    },
+    {
+      "source_path": "skills/2813223285/meeting-notes-skill/scripts/vendor/generate_mindmap_clawhub.py",
+      "sha256": "a1885d69417b0f630c4c8eb49c83a88ff0b56137af84c0e7b704583b98a52a51",
+      "source_git_blob_sha": "862cfc4a203b05313c4c9ebc7fb6d676a7a4016d",
+      "source_git_mode": "100644",
+      "bytes": 134143
+    }
+  ]
+}

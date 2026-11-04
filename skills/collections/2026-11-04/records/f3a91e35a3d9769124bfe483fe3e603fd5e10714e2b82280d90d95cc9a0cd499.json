@@ -4,22 +4,25 @@
   "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/browser-automation-v2/SKILL.md",
   "source_path": "data/browser-automation-v2/SKILL.md",
   "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
-  "retrieved_at": "2026-11-04T17:40:35.756083+00:00",
+  "retrieved_at": "2026-11-04T19:57:53.890824+00:00",
   "source_git_blob_sha": "14e2bcfd07c92a15621393eaa9193400e98a1200",
   "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 18,
   "discovery_origins": [
-    "skills.sh:expansion-1:interview:interview feedback"
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:pagination-followup:导师:page2"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "data/browser-automation-v2/browser-manager.v2.js",
-      "reason": "source_curl_exit_28"
+      "retrieved_at": "2026-11-04T17:40:35.756083+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "Browser Automation v2",
   "description": "Enterprise-grade browser automation for OpenClaw with robust",
   "sha256": "4cbfd75e1e9f9f636b5089c91916ad136965af394d2a12bf9770737fd6b62d88",
@@ -32,8 +35,16 @@
   "license": "MIT",
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
   "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/browser-automation-v2/SKILL.md",
   "resource_files": [
+    {
+      "source_path": "data/browser-automation-v2/browser-manager.v2.js",
+      "sha256": "6fa85234aa3f6edd1782fb1152aed8ee1caab9cd8a343bbddda9e83f5151376c",
+      "source_git_blob_sha": "96ba0fa8665033b5634b23b0de9a733387db1b3a",
+      "source_git_mode": "100755",
+      "bytes": 9665
+    },
     {
       "source_path": "data/browser-automation-v2/fetch-summary.js",
       "sha256": "fa74b122462986114657dc5ec84956fe23b9dab90c6855e94b098b6b39bb5e2e",
@@ -62,8 +73,5 @@
       "source_git_mode": "100755",
       "bytes": 1944
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

@@ -338,6 +338,13 @@ def classify(path, description="", all_domain=False):
     # Only the actual unit name and its own description carry scope evidence.
     unit = PurePosixPath(path).parent.name if PurePosixPath(path).name.lower() == "skill.md" else PurePosixPath(path).name
     target = unit.lower() + " " + description.lower()
+    # Writing application materials differs from writing framework code. Keep
+    # acquired originals, but do not turn a code-only title into a student task
+    # merely because it contains the word "writing".
+    code_title = re.search(r"^writing[-_](?:kea[-_]logics|unit[-_]tests|integration[-_]tests|react[-_]components|database[-_]migrations)(?:[-_]|$)", unit, re.I)
+    student_context = re.search(r"保研|推免|学生|简历|面试|admission|academic|student|interview|resume", description, re.I)
+    if code_title and not student_context:
+        return []
     result = [name for name, pattern in CATEGORIES.items() if re.search(pattern, target, re.I)]
     if all_domain and not result:
         result = ["resume"] if "resume" in target else ["mentor", "application_writing"]

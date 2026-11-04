@@ -1,0 +1,65 @@
+{
+  "id": "khoih-prog/skills@8ed31b437d83431543da83b5bb6643f31f347a55:skills/963029755/cloud-ecs-bcc-comparison/SKILL.md",
+  "repository": "khoih-prog/skills",
+  "source_url": "https://github.com/khoih-prog/skills/blob/8ed31b437d83431543da83b5bb6643f31f347a55/skills/963029755/cloud-ecs-bcc-comparison/SKILL.md",
+  "source_path": "skills/963029755/cloud-ecs-bcc-comparison/SKILL.md",
+  "source_commit": "8ed31b437d83431543da83b5bb6643f31f347a55",
+  "retrieved_at": "2026-11-04T20:29:49.850135+00:00",
+  "source_git_blob_sha": "9858a3735495ea954b23b6d5a43207fe524f7a91",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 fork:true filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/963029755/alicloud_ecs_price-1.0.0/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/963029755/baidu-bcc-price-1.0.1/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/963029755/对比关系SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "cloud-ecs-bcc-comparison",
+  "description": "阿里云ECS与百度智能云BCC云主机规格智能对标询价工具。 用户输入CPU核数、内存大小、磁盘规格（类型/容量）、带宽类型及大小、地域等参数， 自动匹配计算型/通用型/内存型实例族的对应规格，并输出两家云厂商的预付费1个月价格。 支持Skill文档外规格的智能匹配（按处理器主频/睿频/CPU/内存推断）， 若阿里云对应实例售罄则降代处理并说明。严禁输出非预付费1个月以外的价格。",
+  "sha256": "0903fa10c0fbc9f56fc52ae8ae6663070de592a404f3c0b069dd631a1ff97615",
+  "candidate_categories": [
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/khoih-prog/skills/8ed31b437d83/skills/963029755/cloud-ecs-bcc-comparison/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/963029755/cloud-ecs-bcc-comparison/_meta.json",
+      "sha256": "2ef623e3d67ae46b52576be7c79dcb1d1dd09ff61922f3180d64723bb9838cf4",
+      "source_git_blob_sha": "02301a2e42667ca0a2da97aea86cee104fc7c153",
+      "source_git_mode": "100644",
+      "bytes": 303
+    },
+    {
+      "source_path": "skills/963029755/cloud-ecs-bcc-comparison/scripts/compare_price.py",
+      "sha256": "a3286a611ebbaea580e73fb515b8297c45c95d566e9649f14a468c79310b956b",
+      "source_git_blob_sha": "0874ccd2584c9e332d9a6839debafa1b5b1e3d10",
+      "source_git_mode": "100644",
+      "bytes": 36433
+    }
+  ]
+}

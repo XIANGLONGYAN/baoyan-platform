@@ -1,0 +1,100 @@
+{
+  "id": "little3tar/paper-anti-aigc@22c268fc3e94717dcfcf4ff8ea73f7047c3ffc2d:skills/engineering-paper-humanizer/SKILL.md",
+  "repository": "little3tar/paper-anti-aigc",
+  "source_url": "https://github.com/little3tar/paper-anti-aigc/blob/22c268fc3e94717dcfcf4ff8ea73f7047c3ffc2d/skills/engineering-paper-humanizer/SKILL.md",
+  "source_path": "skills/engineering-paper-humanizer/SKILL.md",
+  "source_commit": "22c268fc3e94717dcfcf4ff8ea73f7047c3ffc2d",
+  "retrieved_at": "2026-11-04T19:55:41.748642+00:00",
+  "source_git_blob_sha": "2f186ae8090a9d1791a19ddfc3d8ca2ad362ae91",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 20,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "engineering-paper-humanizer",
+  "description": "用于中文工程类论文正文润色与去 AI 味。用户要求润色/改写论文段落/改一下表述/调整措辞、优化表述、 改得自然一点、降低 AI 痕迹/模板化套话、处理中文引号破折号括号、 humanize thesis prose、academic Chinese polishing 时使用。 适用于 LaTeX/Markdown/plain text 正文；用户直接粘贴文本时自动独立模式。 不处理引用位置/LaTeX 命令/Markdown 格式（交给 academic-format-cleaner）； 不处理证据补全/文献检索/参数来源（交给 reference-integrity-auditor 或 chapter-writer）。",
+  "sha256": "bdbb614f277ac9cd95455c1a823916804a4837a8f69509182983eb43570cc625",
+  "candidate_categories": [
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/little3tar/paper-anti-aigc/22c268fc3e94/skills/engineering-paper-humanizer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/engineering-paper-humanizer/agents/openai.yaml",
+      "sha256": "557d112aa9d786e3bc16d55280935b6660d520ff9f181612c040005521c0748e",
+      "source_git_blob_sha": "2d8f235d312c062491ff419e99731081ff8c6966",
+      "source_git_mode": "100644",
+      "bytes": 245
+    },
+    {
+      "source_path": "skills/engineering-paper-humanizer/references/optional-checks.md",
+      "sha256": "56eb2937034533a03ceef09b7d2aaece76d0f327bc69661f01423e2b477af86d",
+      "source_git_blob_sha": "e84303d083029b1a38102829ce323fd137b6f8d0",
+      "source_git_mode": "100644",
+      "bytes": 1853
+    },
+    {
+      "source_path": "skills/engineering-paper-humanizer/references/punctuation-guide.md",
+      "sha256": "64b379e7a7ca81b6d21638276629383080435b057aef32876ad1303e8ba5edd1",
+      "source_git_blob_sha": "f0cc828cfc032995dd5a9f8acab0688e8a28578f",
+      "source_git_mode": "100644",
+      "bytes": 3554
+    },
+    {
+      "source_path": "skills/engineering-paper-humanizer/references/rewrite-guide.md",
+      "sha256": "04565d121da4b0410eb124964ad426b59be1c6b16a68bc338d6e2b474b737fff",
+      "source_git_blob_sha": "47d13590e5a0c2fd3b679a0afece9e1f44bdada0",
+      "source_git_mode": "100644",
+      "bytes": 34911
+    },
+    {
+      "source_path": "skills/engineering-paper-humanizer/scripts/_shared.py",
+      "sha256": "dcce4694b183cbce6dbad5d6cafdc5240959832a986b62540af8ccf63cfb84c4",
+      "source_git_blob_sha": "d7c323a9e663a26108178b1422feee972f667aa2",
+      "source_git_mode": "100644",
+      "bytes": 16668
+    },
+    {
+      "source_path": "skills/engineering-paper-humanizer/scripts/check_text.py",
+      "sha256": "9e63076f15661369ddd8c619bd8dc2180a7aef22db0b73dd4be666853cf54274",
+      "source_git_blob_sha": "6861b113f371929caf32e020545d9ec3f3a92a09",
+      "source_git_mode": "100644",
+      "bytes": 33702
+    },
+    {
+      "source_path": "skills/engineering-paper-humanizer/scripts/generate_dict.py",
+      "sha256": "66a79dd19a19db653cbb6b5ac862714f2409d15cab35bd384851a15a902e0539",
+      "source_git_blob_sha": "b2f161c4185f3a54318a5d774abda9b8c77ba653",
+      "source_git_mode": "100644",
+      "bytes": 1714
+    },
+    {
+      "source_path": "skills/engineering-paper-humanizer/scripts/git_snapshot.py",
+      "sha256": "89b6571ad77cd8581ac268e0fb4abb742cc3276bfab26e87286fa790e3780dbd",
+      "source_git_blob_sha": "4e596ae95f67ffdfe7eb6c5da2baeea46898b837",
+      "source_git_mode": "100644",
+      "bytes": 14673
+    },
+    {
+      "source_path": "skills/engineering-paper-humanizer/scripts/text_rules.json",
+      "sha256": "ce1838842bef74b8be43ebd342faa6d4ffa7eb011b3e3fa544d36cba465355f7",
+      "source_git_blob_sha": "975231e0665e36c4a0069949e44d5971fbfd2b72",
+      "source_git_mode": "100644",
+      "bytes": 41594
+    }
+  ]
+}

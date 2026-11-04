@@ -1,0 +1,80 @@
+{
+  "id": "ZJU-REAL/HugAgentOS@00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c:src/backend/extensions/skills/marketplace/pdf-batch-processing-tool/SKILL.md",
+  "repository": "ZJU-REAL/HugAgentOS",
+  "source_url": "https://github.com/ZJU-REAL/HugAgentOS/blob/00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c/src/backend/extensions/skills/marketplace/pdf-batch-processing-tool/SKILL.md",
+  "source_path": "src/backend/extensions/skills/marketplace/pdf-batch-processing-tool/SKILL.md",
+  "source_commit": "00cac9a9e87ba1545303a62c2cd0bd4a2ba6a94c",
+  "retrieved_at": "2026-11-04T20:09:05.685694+00:00",
+  "source_git_blob_sha": "cb758708276b273fe8cf8338fb69bc9920afd672",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 628,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:幻灯片:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-batch-processing-tool",
+  "description": "Batch process PDF files - merge multiple PDFs, split PDF into multiple files, rotate pages, extract text, extract images, compress PDFs. Use when you need to process multiple PDF files in bulk.",
+  "sha256": "1e221001015456b97db0bf041449a15ca5aab24d448ddbadbed40a7f29717192",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/HugAgentOS/00cac9a9e87b/src/backend/extensions/skills/marketplace/pdf-batch-processing-tool/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/pdf-batch-processing-tool/marketplace.json",
+      "sha256": "f1c4c3edb2dc955ab6d62ab5374a977d126d0c29e3c22ed0a6c7abfd8be2fdac",
+      "source_git_blob_sha": "63d01482a81272710f3c4118b13fbf30c5e1952e",
+      "source_git_mode": "100644",
+      "bytes": 660
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/pdf-batch-processing-tool/requirements.txt",
+      "sha256": "4ee92c22f8b40a3a81d5dde674dbbe2e785853d220a05d43855b10f7379a1896",
+      "source_git_blob_sha": "a7b13d89a3bd63337d54f721cebd1f23ef25b8ec",
+      "source_git_mode": "100644",
+      "bytes": 28
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/pdf-batch-processing-tool/scripts/extract_text.py",
+      "sha256": "7a699956781847d5fe3adde98fa54c3953fcdc7a6e53d6e60a164101671686f6",
+      "source_git_blob_sha": "20863653340701b0690aeedd9f2e69c60d8e8e0a",
+      "source_git_mode": "100644",
+      "bytes": 2673
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/pdf-batch-processing-tool/scripts/merge_pdfs.py",
+      "sha256": "c087897fab92480f930fbdbc4d7c13cf5ffd4279490dbf8f93c71da0866587ea",
+      "source_git_blob_sha": "68afccbd7cc60217cfdc85afdacef40e07d36d36",
+      "source_git_mode": "100644",
+      "bytes": 1750
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/pdf-batch-processing-tool/scripts/rotate_pdf.py",
+      "sha256": "5f1a22d709e6d53e8c1d5c08aa07400f1c863ba79a046e3ee2a11aa35f4eda18",
+      "source_git_blob_sha": "79edfee3ae3245f651e39b08b4495fbd40296b98",
+      "source_git_mode": "100644",
+      "bytes": 2098
+    },
+    {
+      "source_path": "src/backend/extensions/skills/marketplace/pdf-batch-processing-tool/scripts/split_pdfs.py",
+      "sha256": "7c04bb852bb82b7c3dc639de063333c8e2609eb2bcdca35acd16461cf093c235",
+      "source_git_blob_sha": "dc518c54e56a803e645c18725594d941dffeb60b",
+      "source_git_mode": "100644",
+      "bytes": 3493
+    }
+  ]
+}

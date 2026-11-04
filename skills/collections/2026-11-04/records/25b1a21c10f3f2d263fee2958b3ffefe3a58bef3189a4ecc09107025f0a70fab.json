@@ -1,0 +1,134 @@
+{
+  "id": "wangjs-jacky/jacky-skills@b2abb50254f895c03271f6ea7516c6582dbfb95e:plugins/learning-tools/youtube-study-note/SKILL.md",
+  "repository": "wangjs-jacky/jacky-skills",
+  "source_url": "https://github.com/wangjs-jacky/jacky-skills/blob/b2abb50254f895c03271f6ea7516c6582dbfb95e/plugins/learning-tools/youtube-study-note/SKILL.md",
+  "source_path": "plugins/learning-tools/youtube-study-note/SKILL.md",
+  "source_commit": "b2abb50254f895c03271f6ea7516c6582dbfb95e",
+  "retrieved_at": "2026-11-04T19:57:24.833502+00:00",
+  "source_git_blob_sha": "9fae57105dc751e1fa98497c24a0862991aad26a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 15,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "youtube-study-note",
+  "description": "Analyze YouTube or local videos for private learning notes: transcript-first summarization, timestamped evidence, authorized keyframe extraction with yt-dlp/ffmpeg, adversarial viewpoint analysis, and original local hand-drawn explainer visuals. Trigger when user asks to summarize, study, extract notes, capture key frames, critique viewpoints, or create visual learning reports from a video.",
+  "sha256": "fd31fdbbb70267ffef4ca448428a0a85135feb4a16361b0e1c1b1188514d57c9",
+  "candidate_categories": [
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/wangjs-jacky/jacky-skills/b2abb50254f8/plugins/learning-tools/youtube-study-note/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/.gitignore",
+      "sha256": "a9b8becab4d52258bc8ae177362ebe138fec4076dfbdde0aca9c4dc990f0d8a4",
+      "source_git_blob_sha": "36822861af0041677a8c861aa9b75210f7d04412",
+      "source_git_mode": "100644",
+      "bytes": 105
+    },
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/agents/openai.yaml",
+      "sha256": "8b441691479301af3a8a6881e7a2f3afcf608b444740a5a16c1d44afce714189",
+      "source_git_blob_sha": "1054376c5eb08e0691a732360b3647ad697591ed",
+      "source_git_mode": "100644",
+      "bytes": 489
+    },
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/assets/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/package.json",
+      "sha256": "f020eaff7b08535bb20b3fda4656a1270506714b86ed24f9d40d682ec77f8fbc",
+      "source_git_blob_sha": "c7f4a3a4cbcd14c8951546f5c5358e24828c9105",
+      "source_git_mode": "100644",
+      "bytes": 439
+    },
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/references/boundaries.md",
+      "sha256": "c6aae279455f618eb78d211e6f229f5e2b34d43154702d62b4543134247ba486",
+      "source_git_blob_sha": "81372ed3f736b3a78e46a94afdc850cfbceab924",
+      "source_git_mode": "100644",
+      "bytes": 960
+    },
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/references/prompts.md",
+      "sha256": "2dffdedfb3fd716c58e435c79221ffccb9f408d645c9baf5f04b43aff2a3adf4",
+      "source_git_blob_sha": "39ee3e2e3c71a852b69db3eef2494cdfeb944cdf",
+      "source_git_mode": "100644",
+      "bytes": 1588
+    },
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/references/schemas.md",
+      "sha256": "aaf5e8d75850e6f1bf3debc4c5b87e1c09f997e059d10fdeb0b12ebacbf757da",
+      "source_git_blob_sha": "903a9b05adec5fcc231ce0f0f2ae0924a241194f",
+      "source_git_mode": "100644",
+      "bytes": 4445
+    },
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/references/video-patterns/README.md",
+      "sha256": "5641e53712f0d62ce8f4ab3fd571cd7444cc00108f342dbc755f0560e8d554fe",
+      "source_git_blob_sha": "b4248507a7ec8b40cd339cb96c6f4b574769b3f1",
+      "source_git_mode": "100644",
+      "bytes": 511
+    },
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/requirements.txt",
+      "sha256": "cfb518c8ff20851d03384b25f3808a52712e81265c254a93a10c6b3630f1585d",
+      "source_git_blob_sha": "757de591ab4aedc56d92e44e7f92edcb2a8667c4",
+      "source_git_mode": "100644",
+      "bytes": 50
+    },
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/scripts/check-deps.mjs",
+      "sha256": "3e10b832856546042ecb69fe4fe23474a209609befcf6c1450ee1adb162dfc21",
+      "source_git_blob_sha": "e707d421c222d9a3d995067da18242ab55388dc9",
+      "source_git_mode": "100755",
+      "bytes": 3662
+    },
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/scripts/video_tool.py",
+      "sha256": "de974f707146ac3ff109d82f2834b1a72d50be4b2827b5c05eba458cadf6bb50",
+      "source_git_blob_sha": "0b44514379f96b80c273bbf311e08957a8340fc8",
+      "source_git_mode": "100755",
+      "bytes": 162908
+    },
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/templates/report.md",
+      "sha256": "3aa7b0f467851b95ab62810d3129c0903fb467ce92803ad4b8d7526be83722c7",
+      "source_git_blob_sha": "a33ce9e79ddaff746b3a96ff8177c95309d9a5f4",
+      "source_git_mode": "100644",
+      "bytes": 350
+    },
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/tests/fixtures/transcript.json",
+      "sha256": "4a84f8c266a6a65a2286b0eec4653dc77a2c80de569ab0e43504563e34cfceab",
+      "source_git_blob_sha": "b623f68af3ee3c4829d17e6547e6482ae034ed9d",
+      "source_git_mode": "100644",
+      "bytes": 593
+    },
+    {
+      "source_path": "plugins/learning-tools/youtube-study-note/tests/test_video_tool.py",
+      "sha256": "0299a1a872750efff8b18343b6d3f28b70354593b8b8aa356c6d4f132dadc95c",
+      "source_git_blob_sha": "6d5c94cd97bec69c8bb2f55cf132a00beb84134d",
+      "source_git_mode": "100644",
+      "bytes": 17736
+    }
+  ]
+}

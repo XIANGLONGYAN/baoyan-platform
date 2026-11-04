@@ -4,21 +4,28 @@
   "source_url": "https://github.com/akillness/jeo-skills/blob/3f9fea12e63928cc960a068cea741b14d0538c62/.agent-skills/survey/SKILL.md",
   "source_path": ".agent-skills/survey/SKILL.md",
   "source_commit": "3f9fea12e63928cc960a068cea741b14d0538c62",
-  "retrieved_at": "2026-11-04T18:30:53.520801+00:00",
+  "retrieved_at": "2026-11-04T20:44:20.867496+00:00",
   "source_git_blob_sha": "511bca5b467cfce909a370d43a1fd013c3a9ce71",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 52,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:30:53.520801+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "survey",
-  "description": "Run a bounded cross-platform landscape scan before planning or implementation. Use when the real job is",
+  "description": "Run a bounded cross-platform landscape scan before planning or implementation. Use when the real job is researching what exists, how people work around it, which solutions repeat, or how platform/tooling patterns map before deciding what to build. Produce reusable `.survey/{slug}/` artifacts, validate the artifact contract, and route planning or execution outward only after the survey is done.",
   "sha256": "2fb51cc22cdc78f7527fa0260daa33a11cb5ad1f1ef48777e5636acc53d76784",
   "candidate_categories": [
     "information",
@@ -31,9 +38,66 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/akillness/jeo-skills/3f9fea12e639/.agent-skills/survey/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agent-skills/survey/SKILL.toon",
+      "sha256": "4f33d591ac8f2cea7da756f3e528eaa43e1bf06a4a864ff45c37765ee0865d9a",
+      "source_git_blob_sha": "d159126df4a55c10498ace72f437bdda60430b72",
+      "source_git_mode": "100644",
+      "bytes": 6374
+    },
+    {
+      "source_path": ".agent-skills/survey/evals/evals.json",
+      "sha256": "38e8c6f111ad9683e39eb0a4f927cecc398f76ce45e0b979944c0167446aa418",
+      "source_git_blob_sha": "89a3f15ae4a32ad0bf408e9fd13ccac038cd4d81",
+      "source_git_mode": "100644",
+      "bytes": 15571
+    },
+    {
+      "source_path": ".agent-skills/survey/references/evidence-recovery-ladder.md",
+      "sha256": "65373cb89bf5aa81c5e997cda899ef37f2d3423f4e3c9659a0d1b50ceeb46958",
+      "source_git_blob_sha": "5440be1409f476ecae146316d9183843099cd755",
+      "source_git_mode": "100644",
+      "bytes": 5944
+    },
+    {
+      "source_path": ".agent-skills/survey/references/gh-search-empty-lane-recovery-playbook.md",
+      "sha256": "cf2bf71eef70d4dd18822fd80ad4246ecbf001d1f134f860d793d791e5aa0faf",
+      "source_git_blob_sha": "edadc02dbc9011c82daac7659c8e074f19d488f0",
+      "source_git_mode": "100644",
+      "bytes": 1244
+    },
+    {
+      "source_path": ".agent-skills/survey/references/keyword-sweep-and-relevance-rescue.md",
+      "sha256": "73eb7c0479d5299b856811a760f05ff310559b8a889974b51231411c9fe930a6",
+      "source_git_blob_sha": "aeb729a80fbfafbc9bf3affe2907b4e962593890",
+      "source_git_mode": "100644",
+      "bytes": 11024
+    },
+    {
+      "source_path": ".agent-skills/survey/references/output-templates-and-validator.md",
+      "sha256": "78ddb429f466fc1a7a2db8df0cdbf4edad7b2afa5bc82f647d57184589280976",
+      "source_git_blob_sha": "1fce8de9e3af5f1a7555a1d3dd92b21f40055760",
+      "source_git_mode": "100644",
+      "bytes": 3552
+    },
+    {
+      "source_path": ".agent-skills/survey/references/platform-adapter-and-artifact-contract.md",
+      "sha256": "45b74aa9499eff151b2da22629f4cb9773c943f3772ae788ff672cf62ae870a8",
+      "source_git_blob_sha": "c437523c26f2ddf9d765d3a084d815c78a172326",
+      "source_git_mode": "100644",
+      "bytes": 4653
+    },
+    {
+      "source_path": ".agent-skills/survey/scripts/validate_survey_artifacts.py",
+      "sha256": "832e1cd25cda4b5e794038f25912b6524830934fb6421738ab6bc56baf8e3599",
+      "source_git_blob_sha": "03205261ed1332d8bf9dea1835ef47b9bc5bf70a",
+      "source_git_mode": "100755",
+      "bytes": 3797
+    }
+  ]
 }

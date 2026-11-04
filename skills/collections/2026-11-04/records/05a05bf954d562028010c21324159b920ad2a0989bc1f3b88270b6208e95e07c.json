@@ -1,0 +1,185 @@
+{
+  "id": "skillhub.cn/user_b356629c/ai-usage-weekly-review@1.0.0@sha256:3664166e86533c870827531d5ff3284316932ebc1187d83c3ec1cab58b1b9319:SKILL.md",
+  "repository": "skillhub.cn/user_b356629c/ai-usage-weekly-review",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:3664166e86533c870827531d5ff3284316932ebc1187d83c3ec1cab58b1b9319",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/ai-usage-weekly-review?namespace=user_b356629c",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=ai-usage-weekly-review&namespace=user_b356629c&version=1.0.0",
+  "publisher": "user_b356629c",
+  "retrieved_at": "2026-11-04T21:38:55.927011+00:00",
+  "name": "ai-weekly-review",
+  "description": "扫描上一周 AI 工具的实际使用情况，产出一份 11 页 PPT 周报。数据源两端：本地 Agent（会话数、提问轮次、工具调用、Token、自动化运行状态）与飞书（妙搭应用更新、应用 ERROR 日志、妙记、云文档）。固定分析口径：救火占比 =（排障类+分析类调用）÷ 总调用；L1–L5 成熟度必须分「个人能力级 / 组织落地级」双主体定位；五维能力（场景覆盖·使用深度·自建能力·自动化运行·组织复制）0–100 自评。11 页结构：封面/核心结论/用量总览/会话明细/场景分布/飞书侧/成熟度定位/五维能力/学习方向/拓展方向/30-60-90 行动路线。内置 5 个已验证脚本（init_report.sh / collect_wb.py / collect_lark.sh / parse_lark.py / analyze.py）与一页纸 SOP.md。触发：每周一定时自动化；用户说「AI 使用周报」「上周 AI 总结」「扫描 AI 使用情况」「AI 应用水平评估」「我这 AI 水平什么 level」。不触发：单次要某个数据点的临时查询；与 AI 使用统计无关的任务。",
+  "candidate_categories": [
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/ai-usage-weekly-review/file?path=SKILL.md&version=1.0.0&namespace=user_b356629c",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/user_b356629c/ai-usage-weekly-review/1.0.0-3664166e8653/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/user_b356629c/ai-usage-weekly-review/1.0.0-3664166e8653/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/user_b356629c/ai-usage-weekly-review/1.0.0-3664166e8653/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "3664166e86533c870827531d5ff3284316932ebc1187d83c3ec1cab58b1b9319",
+  "sha256": "6f7763ce93213492bda1cf70cee52da5f9259b265385a1052276494199b713bc",
+  "provider_sha256": "6f7763ce93213492bda1cf70cee52da5f9259b265385a1052276494199b713bc",
+  "resource_files": [
+    {
+      "source_path": "CONFIG.md",
+      "sha256": "67ac8ab2625541037548e7497542d1cd21d7e0e144be1519af336f3d7f85f399",
+      "bytes": 2972,
+      "provider_sha256": "67ac8ab2625541037548e7497542d1cd21d7e0e144be1519af336f3d7f85f399"
+    },
+    {
+      "source_path": "SOP.md",
+      "sha256": "4c5f5d0ece09e92cf1555af736bd4344fc1f19a528b6e02cc73ba57288875e7e",
+      "bytes": 3294,
+      "provider_sha256": "4c5f5d0ece09e92cf1555af736bd4344fc1f19a528b6e02cc73ba57288875e7e"
+    },
+    {
+      "source_path": "references/analysis-playbook.md",
+      "sha256": "b2a3683ef6129e255df322dc84e1bb4d864fa148ae27ba5c0ead54c0f7750ae6",
+      "bytes": 3385,
+      "provider_sha256": "b2a3683ef6129e255df322dc84e1bb4d864fa148ae27ba5c0ead54c0f7750ae6"
+    },
+    {
+      "source_path": "references/data-sources.md",
+      "sha256": "c08ea6f4eca5fca3036a8adedc9b6d9f5aa1cb03fab59d09f7a38403eae0fc2c",
+      "bytes": 7360,
+      "provider_sha256": "c08ea6f4eca5fca3036a8adedc9b6d9f5aa1cb03fab59d09f7a38403eae0fc2c"
+    },
+    {
+      "source_path": "scripts/analyze.py",
+      "sha256": "6c93e8c984b39983517f2203f310027b53a57716bcb5a652bfab199673e4a91e",
+      "bytes": 4960,
+      "provider_sha256": "6c93e8c984b39983517f2203f310027b53a57716bcb5a652bfab199673e4a91e"
+    },
+    {
+      "source_path": "scripts/collect_lark.py",
+      "sha256": "a4d98ed975973ac1a8328b348dbb8666a513623698c7fb18ab7f641f15a9ef9a",
+      "bytes": 9065,
+      "provider_sha256": "a4d98ed975973ac1a8328b348dbb8666a513623698c7fb18ab7f641f15a9ef9a"
+    },
+    {
+      "source_path": "scripts/collect_lark.sh",
+      "sha256": "aba5c251cc17c4a40c8ddce7248c1f29e8853a4118f756c0c529dbc1460988c3",
+      "bytes": 3103,
+      "provider_sha256": "aba5c251cc17c4a40c8ddce7248c1f29e8853a4118f756c0c529dbc1460988c3"
+    },
+    {
+      "source_path": "scripts/collect_wb.py",
+      "sha256": "7b9d55d1d776e5c50be257152952a7a2b4199772a469665652e0b56b6e6fe752",
+      "bytes": 14186,
+      "provider_sha256": "7b9d55d1d776e5c50be257152952a7a2b4199772a469665652e0b56b6e6fe752"
+    },
+    {
+      "source_path": "scripts/init_report.sh",
+      "sha256": "d918ffbb9b74de51f33d7a414e0c127944f4903ff8198d979ca4b6ee31f99e78",
+      "bytes": 1892,
+      "provider_sha256": "d918ffbb9b74de51f33d7a414e0c127944f4903ff8198d979ca4b6ee31f99e78"
+    },
+    {
+      "source_path": "scripts/parse_lark.py",
+      "sha256": "f567c65df97bba40f15bde685941aec1ded94401e385eb87597e3ecc320e5797",
+      "bytes": 8822,
+      "provider_sha256": "f567c65df97bba40f15bde685941aec1ded94401e385eb87597e3ecc320e5797"
+    },
+    {
+      "source_path": "templates/DESIGN.md",
+      "sha256": "638de31dcf196226ca8ed3f5775369c7bc3db8b0f81cc3f4986db1f2e911ded8",
+      "bytes": 2863,
+      "provider_sha256": "638de31dcf196226ca8ed3f5775369c7bc3db8b0f81cc3f4986db1f2e911ded8"
+    },
+    {
+      "source_path": "templates/STORY.md",
+      "sha256": "2977c207dc88d8aa40bf6a90f353f6181873ea8f9d9087ef29c86b72e8d709f5",
+      "bytes": 2113,
+      "provider_sha256": "2977c207dc88d8aa40bf6a90f353f6181873ea8f9d9087ef29c86b72e8d709f5"
+    },
+    {
+      "source_path": "templates/slides/01.slide.md",
+      "sha256": "905cc6fd980aebe6dc08370405880603cbfc12d3e7773133effd33faf6788c44",
+      "bytes": 2277,
+      "provider_sha256": "905cc6fd980aebe6dc08370405880603cbfc12d3e7773133effd33faf6788c44"
+    },
+    {
+      "source_path": "templates/slides/02.slide.md",
+      "sha256": "96c368a0c3d837ebdc62d86906ba644c3f2116120e199640d2421012c751b338",
+      "bytes": 3703,
+      "provider_sha256": "96c368a0c3d837ebdc62d86906ba644c3f2116120e199640d2421012c751b338"
+    },
+    {
+      "source_path": "templates/slides/03.slide.md",
+      "sha256": "cf8db185a5cd5fa7e7eb4c8fd9a096f6cc3396654ebd6405749333277477f126",
+      "bytes": 5674,
+      "provider_sha256": "cf8db185a5cd5fa7e7eb4c8fd9a096f6cc3396654ebd6405749333277477f126"
+    },
+    {
+      "source_path": "templates/slides/04.slide.md",
+      "sha256": "58f58882bff1f933f94144dbca87408d379f430b1040d21706f808afc62f4c35",
+      "bytes": 10387,
+      "provider_sha256": "58f58882bff1f933f94144dbca87408d379f430b1040d21706f808afc62f4c35"
+    },
+    {
+      "source_path": "templates/slides/05.slide.md",
+      "sha256": "62822fdc6612362bda052cce078f9220b23c039bb0ea486e8acfb3234de010ff",
+      "bytes": 4207,
+      "provider_sha256": "62822fdc6612362bda052cce078f9220b23c039bb0ea486e8acfb3234de010ff"
+    },
+    {
+      "source_path": "templates/slides/06.slide.md",
+      "sha256": "1aeedb70ae909f88947b737345bf8c8c6e8acc06c6f70c1ab91cebee91c4d199",
+      "bytes": 6115,
+      "provider_sha256": "1aeedb70ae909f88947b737345bf8c8c6e8acc06c6f70c1ab91cebee91c4d199"
+    },
+    {
+      "source_path": "templates/slides/07.slide.md",
+      "sha256": "19e9c3b3b1c6a00c4a0494550ae366a3b09f973758f7f647ad8a9ab2d82594a5",
+      "bytes": 8804,
+      "provider_sha256": "19e9c3b3b1c6a00c4a0494550ae366a3b09f973758f7f647ad8a9ab2d82594a5"
+    },
+    {
+      "source_path": "templates/slides/08.slide.md",
+      "sha256": "aeebf9854d86fcd4a59aebd9868db4054335233f6498d6d74dfd09e6547aaff9",
+      "bytes": 5425,
+      "provider_sha256": "aeebf9854d86fcd4a59aebd9868db4054335233f6498d6d74dfd09e6547aaff9"
+    },
+    {
+      "source_path": "templates/slides/09.slide.md",
+      "sha256": "69b55e9b495f5eaecb0fa147d85d96411a4688a81168dd0aeb5888b4b7ad12d2",
+      "bytes": 5634,
+      "provider_sha256": "69b55e9b495f5eaecb0fa147d85d96411a4688a81168dd0aeb5888b4b7ad12d2"
+    },
+    {
+      "source_path": "templates/slides/10.slide.md",
+      "sha256": "a328ca3affdacb6d17c47c5f9ae2ac9e19ae933b4db51749d52d10a2794ea8e7",
+      "bytes": 5531,
+      "provider_sha256": "a328ca3affdacb6d17c47c5f9ae2ac9e19ae933b4db51749d52d10a2794ea8e7"
+    },
+    {
+      "source_path": "templates/slides/11.slide.md",
+      "sha256": "58e1e9f4431c6ba6c6903cca0ac80937625ce82ba3c7fcc6497dc86b0c37194e",
+      "bytes": 6533,
+      "provider_sha256": "58e1e9f4431c6ba6c6903cca0ac80937625ce82ba3c7fcc6497dc86b0c37194e"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "d16888a8e434256b48b43d5f76c279ffaa00bac41794bb93c69e3ec7c7f937fb",
+      "bytes": 115,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:PPT"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

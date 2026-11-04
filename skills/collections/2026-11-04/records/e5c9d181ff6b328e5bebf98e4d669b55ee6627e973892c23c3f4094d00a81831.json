@@ -1,0 +1,34 @@
+{
+  "id": "activepieces/activepieces@7272b4953a87f973065069599d9b9f2ea1c12785:.agents/skills/profile-app-cpu/SKILL.md",
+  "repository": "activepieces/activepieces",
+  "source_url": "https://github.com/activepieces/activepieces/blob/7272b4953a87f973065069599d9b9f2ea1c12785/.agents/skills/profile-app-cpu/SKILL.md",
+  "source_path": ".agents/skills/profile-app-cpu/SKILL.md",
+  "source_commit": "7272b4953a87f973065069599d9b9f2ea1c12785",
+  "retrieved_at": "2026-11-04T20:31:53.828970+00:00",
+  "source_git_blob_sha": "1344789eaecd3bf0d449caa55252f60f2f47fba3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 25371,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:advisor selection:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "profile-app-cpu",
+  "description": "Find what is burning CPU in a live app container without restarting it: separate the JS thread from GC and libuv, open the V8 inspector in place with SIGUSR1, take a CPU profile over CDP, and aggregate it back to the function that owns the time. Use when containers sit at their CPU cap, healthchecks time out with nothing crashed, or a self-hoster reports the app 'unhealthy' but the process is alive.",
+  "sha256": "80f4a4103f90c6f2027cf8a607ccadb34c66e0b6853f81686551a41eb3fe6a5f",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/activepieces/activepieces/7272b4953a87/.agents/skills/profile-app-cpu/SKILL.md",
+  "resource_files": []
+}

@@ -1,0 +1,126 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/email-resend/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/email-resend/SKILL.md",
+  "source_path": "data/email-resend/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:08:01.297217+00:00",
+  "source_git_blob_sha": "0d731372ca6e81c63f60e7fe5f3282678444f492",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "email-resend",
+  "description": "Send and receive emails using the Resend API. Use for: (1) sending emails directly via Resend API, (2) receiving email notifications via cron, (3) drafting replies with proper threading, (4) downloading attachments from inbound emails.",
+  "sha256": "b053d2de1397953bd5f5bf71e75d0e6ed6af2f64e87588cc7b477c5c57a8e9f0",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/email-resend/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/email-resend/README.md",
+      "sha256": "d0335897f8074f275ee7bf9ff6ee8b50371a055dcd70622318afd772be12dddc",
+      "source_git_blob_sha": "156445f4068a805ffbcbd4e60786d6bb1b507a48",
+      "source_git_mode": "100755",
+      "bytes": 1739
+    },
+    {
+      "source_path": "data/email-resend/cron-prompts/email-inbound.md",
+      "sha256": "e1b104e857006245348e32b8aacd0dbb1f90099c37b64142554fb3e22d37d79e",
+      "source_git_blob_sha": "156b0e60293cfa5e76d7ddd2984607663e8de83e",
+      "source_git_mode": "100755",
+      "bytes": 2442
+    },
+    {
+      "source_path": "data/email-resend/docs/custody-chain.md",
+      "sha256": "7b1745544f1767c1cdb3d6b65e092e50ece0c246fcfd0c39c56c5a5ac260c4a3",
+      "source_git_blob_sha": "35d0a71d6b1378b019c43dce5c8929d575cfcad5",
+      "source_git_mode": "100755",
+      "bytes": 1696
+    },
+    {
+      "source_path": "data/email-resend/scripts/configure-cron.py",
+      "sha256": "72f70c8c65aa5e0a1a56c07a978d70c17a56705394a75d6c483a80148caac9dd",
+      "source_git_blob_sha": "b6cda59d0f0f1fd377520970f309f47bea2747fc",
+      "source_git_mode": "100755",
+      "bytes": 6111
+    },
+    {
+      "source_path": "data/email-resend/scripts/download_attachment.py",
+      "sha256": "3ddbd3579b6154269be042ef3bc4806c8176f82ef51ce1f14e1b369c7f7c3c51",
+      "source_git_blob_sha": "96b77298284ba9c9c499d8c54dd8f92190da072b",
+      "source_git_mode": "100755",
+      "bytes": 3450
+    },
+    {
+      "source_path": "data/email-resend/scripts/draft-reply.py",
+      "sha256": "931a29a5fc57a25b1311d803ec73fa0afd0f32d1b28ccc9a3b7c11f10820fee6",
+      "source_git_blob_sha": "c050b669869781de6ec9a7099761f7d783ea5444",
+      "source_git_mode": "100755",
+      "bytes": 14165
+    },
+    {
+      "source_path": "data/email-resend/scripts/inbound.py",
+      "sha256": "d88c0d49b5342d0d33941ebd8dad7ab56e8a78555a8b13d9399155612bf6fae7",
+      "source_git_blob_sha": "2cddedcde4d85a5d8b1a75a4040acd815edf61bb",
+      "source_git_mode": "100755",
+      "bytes": 12211
+    },
+    {
+      "source_path": "data/email-resend/scripts/outbound.py",
+      "sha256": "8442858c4fc3096bf7d7c0a019aedc9d9dcf4f5e0fb2d4b3dedfe15e7b7632ae",
+      "source_git_blob_sha": "76c1789d8111b00fbff77a0dc350ec9344013a20",
+      "source_git_mode": "100755",
+      "bytes": 9929
+    },
+    {
+      "source_path": "data/email-resend/scripts/preferences.py",
+      "sha256": "4391af4b8ec17b1553f4ed12c86e54ea40b4eea6e013990ea36a18a0441357b7",
+      "source_git_blob_sha": "414babacbcc10937a7f9a4eb6a133e241cada74f",
+      "source_git_mode": "100755",
+      "bytes": 2170
+    },
+    {
+      "source_path": "data/email-resend/tests/run_tests.py",
+      "sha256": "66acd8ff3a52cf79ec24525983a3dc096d4012ccec6b4552c08f3da6a12acfbd",
+      "source_git_blob_sha": "f1e65607c25aabe61fe81377b1457e746603cc53",
+      "source_git_mode": "100755",
+      "bytes": 338
+    },
+    {
+      "source_path": "data/email-resend/tests/test_attachments.py",
+      "sha256": "2fbc1f2c2044f9d2ef47be0159db3abe7dff387834e79ace99ca22ffdbe2e847",
+      "source_git_blob_sha": "d8a555a40e094f66560da137daa5805c55a3d60d",
+      "source_git_mode": "100755",
+      "bytes": 5235
+    },
+    {
+      "source_path": "data/email-resend/tests/test_inbound.py",
+      "sha256": "fe867ebe46f70855d5772d78ca4aefa50a8a8897e221c3d36952b6a755dc5fde",
+      "source_git_blob_sha": "8aaa7d2b430be302345f3c77793e5f648935ee9b",
+      "source_git_mode": "100755",
+      "bytes": 26256
+    },
+    {
+      "source_path": "data/email-resend/tests/test_threading.py",
+      "sha256": "64c4c6f81f6aefcdcff82a56ffa8bc8a2dc3a5af9a222abaa1f99d0fae015253",
+      "source_git_blob_sha": "3b0d3308322ad5e4f6d61cea89b22dd69dbf266a",
+      "source_git_mode": "100755",
+      "bytes": 4138
+    }
+  ]
+}

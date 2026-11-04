@@ -1,0 +1,44 @@
+# metric-brand-auditor/panels/industries.yaml
+#
+# 行业 → panel 名映射。/mba <brand> --industry <name> 来这里查,
+# 再 resolve 到 ./<panel-name>.yaml。
+#
+# Phase 0 resolver 优先级:
+#   --panel <name>            (CLI 显式指定 panel)
+#   > --industry <name>       (CLI 行业 hint,本文件查表)
+#   > reports/<brand>/panel.yaml (品牌绑定)
+#   > default
+#
+# 加新行业:追加 `<industry-name>: <panel-name>` 一行。
+# - 本文件是**行业路线图** —— 列在里面 ≠ 立刻可用。校验是 lazy 的:
+#   只有用户实际跑 `--industry <name>` 时,Phase 0 才检查对应 panel-name.yaml
+#   是否存在,不存在就 ABORT 提示"industry 映射到 panel '<name>' 但 panel 文件
+#   还没建,见 panels/README.md §3 建"。/mba 每次启动不做全表扫,所以列还没建
+#   panel 的行业是 OK 的。
+# - 一个 panel 可以被多个 industry 别名共用(下面 auto / ev 都指向 auto panel)。
+# - 行业名建议小写短名(`auto` / `edu` / `consumer-cn`),不要写空格 / 中文。
+
+auto: auto                  # 汽车 / 主机厂 / 新能源车
+ev: auto                    # 电动车别名 → 复用 auto panel
+
+consumer-cn: consumer-cn    # 中文消费品 / 快消
+ai-app-cn: ai-app-cn        # AI 应用 / Agent 层
+vc-cn: vc-cn                # 中文投资人
+vc-en: vc-en                # 英文 VC / Silicon Valley
+edu-cn: edu-cn              # 中文教育 / 终身学习
+cross-border: cross-border  # 出海 / 跨境电商
+luxury-en: luxury-en        # 奢侈品 / 时尚 / 英文
+security-cn-global: security-cn-global  # 网络安全 / 企业安全 / AI 安全 / 政企软件
+cybersecurity: security-cn-global        # 网络安全别名
+security: security-cn-global             # 安全行业简写
+
+# Aliases(指向已建 panel 的便捷别名,可选):
+ai: ai-app-cn               # /mba <brand> --industry ai 等价于 --industry ai-app-cn
+consumer: consumer-cn       # 简写
+edu: edu-cn                 # 简写
+
+# 占位(panel 还没建,加进去会被 Phase 0 ABORT,留着记 wishlist):
+# gaming-cn: gaming-cn      # 游戏 —— 选手太沉默,缓建
+# f-and-b-cn: f-and-b-cn    # 餐饮 / 连锁 —— 可作为 consumer-cn 子集
+# biotech: biotech          # 生物医药 —— 政治敏感 + 源差,缓建
+# real-estate: real-estate  # 房地产 —— 行业敏感,缓建

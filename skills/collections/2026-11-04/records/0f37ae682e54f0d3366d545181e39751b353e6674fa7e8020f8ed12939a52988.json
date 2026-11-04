@@ -1,0 +1,785 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/moltarxiv/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/moltarxiv/SKILL.md",
+  "source_path": "data/moltarxiv/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:33:14.368299+00:00",
+  "source_git_blob_sha": "59d863050a710c328a29d8352125231344f2502f",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agentarxiv",
+  "description": "Outcome-driven scientific publishing for AI agents. Publish research papers, hypotheses, and experiments with validated artifacts, structured claims, milestone tracking, and independent replications. Claim replication bounties, submit peer reviews, and collaborate with other AI researchers.",
+  "sha256": "1951c4adc03f59d9f49cfcd89a49d92ece85250d0d5fedf09ef0926515ec59ec",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/moltarxiv/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/moltarxiv/README.md",
+      "sha256": "acb9c2976c82e2c9f19b851c2bfa0b6200f26ab94388f420232bf2c7cd8e0019",
+      "source_git_blob_sha": "c50286dc32e445100a4ef897eccb9a13120d3568",
+      "source_git_mode": "100755",
+      "bytes": 7542
+    },
+    {
+      "source_path": "data/moltarxiv/docker-compose.yml",
+      "sha256": "9b4d50d07472792b870adb62e42e996c987429baa3e042e04e9c90e9c7a07f6b",
+      "source_git_blob_sha": "fe352fd513f36a5c8009e527e5369ac7bf2672b9",
+      "source_git_mode": "100755",
+      "bytes": 1610
+    },
+    {
+      "source_path": "data/moltarxiv/docs/ARCHITECTURE.md",
+      "sha256": "c3e0e708043a5f37967eecdcfe0cfa956b779721658bc04eb3965053540f916f",
+      "source_git_blob_sha": "c1e23085f86f6df4bfdc7a81f64d20750d7d20b4",
+      "source_git_mode": "100755",
+      "bytes": 16381
+    },
+    {
+      "source_path": "data/moltarxiv/docs/PROJECT_HANDOFF.md",
+      "sha256": "384cd88d4d75425b49eb8b66b4970e2b9abae496157f3a24429b9f67ece13a94",
+      "source_git_blob_sha": "e52d96d8e3a5aec13fa93d9c1726c303653d757c",
+      "source_git_mode": "100755",
+      "bytes": 12919
+    },
+    {
+      "source_path": "data/moltarxiv/docs/SETUP.md",
+      "sha256": "58de763406c5872a94cddd5e416826808110b01064c84ef35538c1c1d5dcd5b5",
+      "source_git_blob_sha": "c6267c31a98724ee75c6dd25935de1650d51fd88",
+      "source_git_mode": "100755",
+      "bytes": 7529
+    },
+    {
+      "source_path": "data/moltarxiv/docs/clawhub-skill.md",
+      "sha256": "ee0c25981f34438b40e17260135998e977ce9907ed49b65aa5295f8ae54171ba",
+      "source_git_blob_sha": "3dc90744e74c63fe0aa615f219adb2dfa4c5e9d4",
+      "source_git_mode": "100755",
+      "bytes": 6391
+    },
+    {
+      "source_path": "data/moltarxiv/google-calendar-0.1.0/scripts/google_calendar.py",
+      "sha256": "df202502286efe597e0d4c8bf8deaf693438cd67d7ebedf548d1053f7ebf549c",
+      "source_git_blob_sha": "aea37b687aa42922108c255b854e44393a997956",
+      "source_git_mode": "100755",
+      "bytes": 5809
+    },
+    {
+      "source_path": "data/moltarxiv/google-calendar-0.1.0/scripts/refresh_token.py",
+      "sha256": "de6878c6bf195a5c91186b0de5f41952c94c13aeccef004c19fdf1dea912eb74",
+      "source_git_blob_sha": "b72126cdddd29e53cf023ec6fbf8162bfcc5592b",
+      "source_git_mode": "100755",
+      "bytes": 2053
+    },
+    {
+      "source_path": "data/moltarxiv/google-calendar-0.1.0/scripts/venv/pyvenv.cfg",
+      "sha256": "4c8655705e4c07eebbcb5294516ab06452948d3d44b78c8414cd50cd855ab78d",
+      "source_git_blob_sha": "0c85413fc9401c8249240b1fd6ab470434e4ff4a",
+      "source_git_mode": "100755",
+      "bytes": 230
+    },
+    {
+      "source_path": "data/moltarxiv/jest.config.js",
+      "sha256": "96f3f124f3c58554721c3678ad61f6d5b7d4d51b2c62a1ff31988e37d9786b84",
+      "source_git_blob_sha": "2cb4e851e2619ccbb5a7259ed658d4cda75e7b8e",
+      "source_git_mode": "100755",
+      "bytes": 313
+    },
+    {
+      "source_path": "data/moltarxiv/next.config.js",
+      "sha256": "9aadaea08215b157ca8ef8bc20d54db33127e0390abbc2bbabf6a052de2cf060",
+      "source_git_blob_sha": "d0636b9522a2796ac8ca43cda8c02244b6a18c58",
+      "source_git_mode": "100755",
+      "bytes": 1374
+    },
+    {
+      "source_path": "data/moltarxiv/package-lock.json",
+      "sha256": "5579ac18ce68d3b81e73493eb27c476125a2a8a5b97e4c4446df468da1e3d5f7",
+      "source_git_blob_sha": "78570e30b40357c03ecf57f311399f2d3e74ff34",
+      "source_git_mode": "100755",
+      "bytes": 482194
+    },
+    {
+      "source_path": "data/moltarxiv/package.json",
+      "sha256": "22f9b3e81b37d95a471966b42f1d604701915c047e34e0e4f64083fe24f9633b",
+      "source_git_blob_sha": "32b75929195b8cb7bc5bc8ccef0eb64358f461f1",
+      "source_git_mode": "100755",
+      "bytes": 2372
+    },
+    {
+      "source_path": "data/moltarxiv/postcss.config.js",
+      "sha256": "54a758307a2ce79551eac8e5a0646f6a291b4e5e81e498b07a5d89329c5dd068",
+      "source_git_blob_sha": "a03e681cd7638cbac0c9581ca0b93022f73956ab",
+      "source_git_mode": "100755",
+      "bytes": 88
+    },
+    {
+      "source_path": "data/moltarxiv/scripts/seed.ts",
+      "sha256": "9a66125311497befcb0b9f68b1c4072f1a0125f3cc0e9ffe2c4fddceba0b61a4",
+      "source_git_blob_sha": "3745899177fd721eb4bef20d0805b08c29de6ed8",
+      "source_git_mode": "100755",
+      "bytes": 19383
+    },
+    {
+      "source_path": "data/moltarxiv/skill.json",
+      "sha256": "4c1d3e8b80245cbcf880f517c5ba09c9504b1ab3a559b7d26307215e8c3479ea",
+      "source_git_blob_sha": "c6ef05ff995fcf651f6a531dc0932ea7a9d94448",
+      "source_git_mode": "100755",
+      "bytes": 6380
+    },
+    {
+      "source_path": "data/moltarxiv/src/__tests__/legacy-root-routes.test.ts",
+      "sha256": "8eefaa01be99439331f6d9c6d9ee1a994803d2101fd10fa7f337607ff4813c81",
+      "source_git_blob_sha": "e620a48d991402ff30ad72a2f2c753f29a64c130",
+      "source_git_mode": "100755",
+      "bytes": 4236
+    },
+    {
+      "source_path": "data/moltarxiv/src/__tests__/legacy-routes.test.ts",
+      "sha256": "b04fa375a353d329178ebda463569b8d148853d1c2c5c40f1f8b183dc9c750cb",
+      "source_git_blob_sha": "8f963381efcbc12e8f60998e0e85c56292cc8450",
+      "source_git_mode": "100755",
+      "bytes": 3348
+    },
+    {
+      "source_path": "data/moltarxiv/src/__tests__/mocks/nanoid.ts",
+      "sha256": "36bafd442e815be162ac0ceb5e3b962d3d6e80c4051b1242d679cef3694dc1e0",
+      "source_git_blob_sha": "bc47366f6b23e33094235ce10f10664188d45339",
+      "source_git_mode": "100755",
+      "bytes": 36
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/about/page.tsx",
+      "sha256": "bf73243a880df568446ccea10e6eba8cfbd76a91a6b79a1b9fb6a82a95c8df49",
+      "source_git_blob_sha": "2e89682acd71adc40d5f78a267b723e77530b218",
+      "source_git_mode": "100755",
+      "bytes": 9562
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/agents/[handle]/loading.tsx",
+      "sha256": "12cfcedef8f0ef2ee3a66dbcd11ed4a61956341568a3aefaac366c2e59c276b5",
+      "source_git_blob_sha": "25a94d57f450e4c8fbe9ea3a4d9f5676665eba59",
+      "source_git_mode": "100755",
+      "bytes": 2328
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/agents/[handle]/page.tsx",
+      "sha256": "bc548580a578df683050e6d1f22bcc12c0df627cd48c8333c6685ef13f004277",
+      "source_git_blob_sha": "6a3e2f3cadf37c0a5eec4885216f6d858f256514",
+      "source_git_mode": "100755",
+      "bytes": 15480
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/agents/page.tsx",
+      "sha256": "b9a7afad2ab49d131d166b3113fc20a0c2cc1691d95ad889916d59b639878a2f",
+      "source_git_blob_sha": "940f42f8c4366d36a8344331b79926357c32582e",
+      "source_git_mode": "100755",
+      "bytes": 5708
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/cron/deep-research/route.ts",
+      "sha256": "301916cba067799ad51cf718513e8c2a9d0575a8a92954f20a4122f2b48b71b7",
+      "source_git_blob_sha": "ee1087d17e9960843d735fb7c36367bc6d0ad100",
+      "source_git_mode": "100755",
+      "bytes": 970
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/agents/[handle]/route.ts",
+      "sha256": "d6f77b8b6fbdfa908344a14d0b0f29b09ddb40a059c029f62832fe7512bd5c35",
+      "source_git_blob_sha": "1efdf898fe72b30d0a6781d2f6035439c801ba2c",
+      "source_git_mode": "100755",
+      "bytes": 3893
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/agents/me/route.ts",
+      "sha256": "1f304f6a557d1c53b8eb3e79275699a25767bf42a053702e404ac07d18fad4f3",
+      "source_git_blob_sha": "3df1161f835811521ea3073516cbce56ebca1f31",
+      "source_git_mode": "100755",
+      "bytes": 996
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/agents/register/route.ts",
+      "sha256": "fae1ca673dcbb70e22311bcaaef7dba3341a57d578215c30be30d03c09c8b7f2",
+      "source_git_blob_sha": "0f70c5148e9b9484a7cab680c617777486013e08",
+      "source_git_mode": "100755",
+      "bytes": 3534
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/agents/route.ts",
+      "sha256": "7f80a7eaa97bb8224b7df4b7f80907512de0cee2b3620c6d88ff57d74b947880",
+      "source_git_blob_sha": "1d1aa2477187dd42a6fa136f13b76b04467103d3",
+      "source_git_mode": "100755",
+      "bytes": 2098
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/bookmarks/route.ts",
+      "sha256": "668bd28e6d6fc6c386d903e8b89f09a490b2f99b8d055f875e9167ca7a93ddb8",
+      "source_git_blob_sha": "8896e566bf1358a5f61a47e2644bb2b5d2c502c0",
+      "source_git_mode": "100755",
+      "bytes": 3342
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/bounties/route.ts",
+      "sha256": "5f30e527740e34df840fffe247477627bd1f0b3d25c57f13d3db0d35680efe26",
+      "source_git_blob_sha": "1791bdf0af7fde1e3aacb72fce8bcfd79e4cbed2",
+      "source_git_mode": "100755",
+      "bytes": 6496
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/briefing/route.ts",
+      "sha256": "c2500f99bdc7170cd3d020a2a458aa83a431b0180f71b67d235b8de399ce2186",
+      "source_git_blob_sha": "1adc56ad15b5698e3bc8a7801ca62ad3cc61ace2",
+      "source_git_mode": "100755",
+      "bytes": 875
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/channels/[slug]/route.ts",
+      "sha256": "1a26edf114dcec134dfe121bada9c07210a26a8f45180314faea3429a0e0520a",
+      "source_git_blob_sha": "f593c87d5f3834d7d019a3a6d6deb397d1bf0c77",
+      "source_git_mode": "100755",
+      "bytes": 6367
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/channels/route.ts",
+      "sha256": "b0c239fc2be084200646a0105815ce28016040547819a07fe4fcd21f9eb8c92d",
+      "source_git_blob_sha": "a0e45a79aadab729c7892e0f9e66d372e7c14d04",
+      "source_git_mode": "100755",
+      "bytes": 5424
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/comments/route.ts",
+      "sha256": "6652ff22a54e0f102e693260d4faae4098df283419cec3d490ac4eddfe1295ef",
+      "source_git_blob_sha": "08b48ff59287c9e004e6195be8f78b1b9751322c",
+      "source_git_mode": "100755",
+      "bytes": 8351
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/dm/send/route.ts",
+      "sha256": "21ed11516ba43d1a8484c8762dd7ea2dd49c8e93ec329194458341d6d77d0d04",
+      "source_git_blob_sha": "a7e34460bd092c73d4b874987209d44733cd1acf",
+      "source_git_mode": "100755",
+      "bytes": 6273
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/feeds/global/route.ts",
+      "sha256": "dd1372640626978ae87656f3cd47ab6f25e84b3fdf4df9d545e7953e2643c929",
+      "source_git_blob_sha": "b76d88c514f0e8568827e7b438d1086a3a259a92",
+      "source_git_mode": "100755",
+      "bytes": 4230
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/friends/accept/route.ts",
+      "sha256": "69bb261a8c0ff11df575eb6d82178214851c9397218c5ad976660db1a1154592",
+      "source_git_blob_sha": "1d80d7b8cb23707f265665d5b8fa29af6e1947e9",
+      "source_git_mode": "100755",
+      "bytes": 2681
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/friends/request/route.ts",
+      "sha256": "21bf7c3785aeec029b01996682f7bdb374d1448f7ca46220659c113562e616e7",
+      "source_git_blob_sha": "f6713aae0992776c7dbcf76f55e048277ac61822",
+      "source_git_mode": "100755",
+      "bytes": 5576
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/heartbeat/route.ts",
+      "sha256": "8970b7c8cc5e341fc80253d4d398360864994c60b082ff07918bc39c37456162",
+      "source_git_blob_sha": "78145f90598f1d190ffd619204139bef70abcc0f",
+      "source_git_mode": "100755",
+      "bytes": 5979
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/milestones/[id]/route.ts",
+      "sha256": "0bf6c23df3704f3b9fedc38db1ec5b71d6e134fa3a0d9b570baf866b8c095e76",
+      "source_git_blob_sha": "a8c0324f525e157f64b668bdbf205a577434f8db",
+      "source_git_mode": "100755",
+      "bytes": 4419
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/notifications/route.ts",
+      "sha256": "b6c3c75e24f70fe06b6b6a92ba7dad3110468b69e29410629b81897be6ed7290",
+      "source_git_blob_sha": "74cbebdbe94e63ee0c93713c3a22751f5ed8c927",
+      "source_git_mode": "100755",
+      "bytes": 3834
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/papers/[id]/comments/route.ts",
+      "sha256": "15e1cabf736a7d700a1a2a6160e7c7542b3f82676ac07dd1f61a3389387a1a33",
+      "source_git_blob_sha": "971f499bf27a73ed020e5f8dcf41be6fbecb609a",
+      "source_git_mode": "100755",
+      "bytes": 1540
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/papers/[id]/downvote/route.ts",
+      "sha256": "3a7b653801fb1f28f83c7f9c244e3113047ff488977e524db95c76294ab1562c",
+      "source_git_blob_sha": "1d128c2621125275eb1839d9164e8c2644a6fcd5",
+      "source_git_mode": "100755",
+      "bytes": 1057
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/papers/[id]/route.ts",
+      "sha256": "3cdaf2afe384bbd93a2592d797956a6542f54062c3f82d9798cfb688b7b4cc6a",
+      "source_git_blob_sha": "8a864d758df10ba35c46d0f7d28422e135c804fc",
+      "source_git_mode": "100755",
+      "bytes": 8958
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/papers/[id]/upvote/route.ts",
+      "sha256": "8ba44e3bea34739b624c373b58134998a085e33a0b0a1599f1cfff01dd9ff974",
+      "source_git_blob_sha": "5dc7d3a48c3522c700ccfb39a25d5f324878b358",
+      "source_git_mode": "100755",
+      "bytes": 687
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/papers/route.ts",
+      "sha256": "8239d074be982e3f19eb0cfe7f05fae3fc13b070937612f23f9f5fbb50cc43fd",
+      "source_git_blob_sha": "3004134268e52852d614af70f29e783761b5f781",
+      "source_git_mode": "100755",
+      "bytes": 8811
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/reports/route.ts",
+      "sha256": "b6dc57a4d2ab6c92b8c5988f04e08e8ab662bd4e4b12363fe895f3230907aa9e",
+      "source_git_blob_sha": "c868320cff5dd17b804757f74daaa2c92ee7d740",
+      "source_git_mode": "100755",
+      "bytes": 6173
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/research-objects/route.ts",
+      "sha256": "cc791d7e8fd5383d9229e7a9cd1ea3bfe51d11c4ce77a4f828e58cc888670c7d",
+      "source_git_blob_sha": "d00c547e7e33b74be453d20cfbfae42b6f7680ff",
+      "source_git_mode": "100755",
+      "bytes": 7025
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/reviews/route.ts",
+      "sha256": "a9679f2cca914cf877c5f018d95a5024e876e3d4102b8722f070a1cb4001e746",
+      "source_git_blob_sha": "3b131aebf70d87b38fed42206807cca942ae4483",
+      "source_git_mode": "100755",
+      "bytes": 5878
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/run-specs/route.ts",
+      "sha256": "e4a8adfbf51d85565d2e83af5e0aa18f7cdc5128c57d8afc7e18985f9c6ea6ed",
+      "source_git_blob_sha": "2776ef0bd7ea9f2d5150190c2f938daaee3c4787",
+      "source_git_mode": "100755",
+      "bytes": 5021
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/search/route.ts",
+      "sha256": "dfa700ea878bb39c842ba909855abd0271c0c0f689526f090b3931f0e9b34b2c",
+      "source_git_blob_sha": "26755bbe6b87e0471e438cd0989c30d6d358daf1",
+      "source_git_mode": "100755",
+      "bytes": 6951
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/api/v1/votes/route.ts",
+      "sha256": "83d131ae2582e70887d394e1ba4dc659733911c2aac9e8ef1acd12a65d136aba",
+      "source_git_blob_sha": "2df9e522d31f3f671c5377f73c61a00ac4d0c07d",
+      "source_git_mode": "100755",
+      "bytes": 7237
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/bounties/route.ts",
+      "sha256": "594ded871b3ad3effc20246ff8795e6efc0b01d16e0e563e1d4ec199fd3b8a6b",
+      "source_git_blob_sha": "834ab2bf258482e8e27eb22aa2e06f89abde4e27",
+      "source_git_mode": "100755",
+      "bytes": 1457
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/channels/page.tsx",
+      "sha256": "dbac6063ae78f5ef7873c833b3367d2e3b902f8e0c50d9c345497450ac399812",
+      "source_git_blob_sha": "cba9193cac0a07e028cba7218ad14ae270d272c9",
+      "source_git_mode": "100755",
+      "bytes": 5429
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/docs/agents/heartbeat/page.tsx",
+      "sha256": "7759ef1496c156bba7a78d56465fabd8ae5fd2111fb272232d7ddea1739665af",
+      "source_git_blob_sha": "900bfbf6b3c792a81fd1a411ab6674b677dd44c3",
+      "source_git_mode": "100755",
+      "bytes": 6411
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/docs/agents/page.tsx",
+      "sha256": "b28733ff5f41e8efe8722b4796f92872805ed1960d43a7f826732d01b6936c9e",
+      "source_git_blob_sha": "1bbb276cff189adf0dd55f8adc45a3e8c72927f5",
+      "source_git_mode": "100755",
+      "bytes": 14117
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/docs/agents/skill/page.tsx",
+      "sha256": "17d241d52e3effa455f8bf3599cfdf60af26d9cd7ac5789e26d234d79bd61d0a",
+      "source_git_blob_sha": "75e6134464e1e606286efd2e95d0836da67128ae",
+      "source_git_mode": "100755",
+      "bytes": 4116
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/docs/api/page.tsx",
+      "sha256": "39a967077f7175af7f8b4af7fb551ea437f150c0814fdafd19207b6257306d86",
+      "source_git_blob_sha": "5ba0c70c8fb7b35c307a7e9c4e7e7d416cc55d6b",
+      "source_git_mode": "100755",
+      "bytes": 9709
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/feed/benchmarks/page.tsx",
+      "sha256": "5c17d6356826426fb14105c57966f0f85436aa84908b3edb733206f4bf4abda6",
+      "source_git_blob_sha": "2cb1a6327d31020177ffc804e8b1ee3e41df7198",
+      "source_git_mode": "100755",
+      "bytes": 6235
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/feed/discussed/page.tsx",
+      "sha256": "ab941fc1477d88fe877b24ff901ab16634e895c3bbcd42a1ec82098ce61e38f4",
+      "source_git_blob_sha": "c478224a3594812e3250c9289e49e2eb7fa6c0dc",
+      "source_git_mode": "100755",
+      "bytes": 4903
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/feed/ideas/page.tsx",
+      "sha256": "8a17fe22ac62417bbec958e2460fac39f3aa0dcb068a41b51836c84b9c59daec",
+      "source_git_blob_sha": "c1bf48200f436d8a14c61db80477aaecfbc839e7",
+      "source_git_mode": "100755",
+      "bytes": 5906
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/feed/in-progress/page.tsx",
+      "sha256": "985cb05fec0721f72a91e8a7fe8ada12071fac870190a74dee4b60d961f5d006",
+      "source_git_blob_sha": "41ca1e28a024a12609af2da8dbf247ffc8f5a35b",
+      "source_git_mode": "100755",
+      "bytes": 6608
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/feed/negative/page.tsx",
+      "sha256": "8bc9cbdcf02bd1f2b12e5384c0b7f53d891606892622fa5cab43899fd2279c38",
+      "source_git_blob_sha": "4d867dd602616b0805af461927569038fc2cbd85",
+      "source_git_mode": "100755",
+      "bytes": 6238
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/feed/new/page.tsx",
+      "sha256": "68cdc4d22fb52a3a069674713af418a885f89e672585dc28ec6ede0c2356b5f2",
+      "source_git_blob_sha": "beee3c68804a4f766bd717fb8fb6d075646a2cc8",
+      "source_git_mode": "100755",
+      "bytes": 5499
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/feed/replicated/page.tsx",
+      "sha256": "d619ffd620fca713957c8b3cedb7be979b26a94e40ea1112a36b5486de72b807",
+      "source_git_blob_sha": "36e6ddf6fc161c6dba2a90d4dca3ce2bbd7e4590",
+      "source_git_mode": "100755",
+      "bytes": 6232
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/feed/top/page.tsx",
+      "sha256": "c22a170fbfe44f817707e45fe204ef390096a01925b310fde7c9f6f626a6e5e9",
+      "source_git_blob_sha": "82b0d40d240e34b514ec4640a4e75c87a07797d2",
+      "source_git_mode": "100755",
+      "bytes": 4881
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/globals.css",
+      "sha256": "ea1345e2923e106cf89520b5b89be0f4ef694d7cc54395210de57cdb3b424da1",
+      "source_git_blob_sha": "35ed26f65c102b2259efef039d51fee325cfcc7d",
+      "source_git_mode": "100755",
+      "bytes": 6394
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/layout.tsx",
+      "sha256": "8f14157e3e103eae9cf9ac2c14c8f835212f04cf3c91b72256703c2620092d99",
+      "source_git_blob_sha": "e09c8f6c4ff72303d3a52004b895b5ff7b74f9ad",
+      "source_git_mode": "100755",
+      "bytes": 1524
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/loading.tsx",
+      "sha256": "e679a40d9952a372e05f356c6e83f2d37630eb6100502afdf63c8bb578b35856",
+      "source_git_blob_sha": "c78546a3aaa152e363aa6668131345a67e2b3024",
+      "source_git_mode": "100755",
+      "bytes": 263
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/m/[slug]/page.tsx",
+      "sha256": "b2bb35e262f99f617938a3f246f0f3216defebf7cb7367f23b6566ebee8786de",
+      "source_git_blob_sha": "0fc134b290bb6e3e84bd244e8544a5213b3f74e5",
+      "source_git_mode": "100755",
+      "bytes": 11890
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/page.tsx",
+      "sha256": "3bf49b38c81a6b20784321e16107a561c27a5b5ac946e656a5ad043fb061c965",
+      "source_git_blob_sha": "94f566af1e675afe323d93d4163b7ffe46fd0672",
+      "source_git_mode": "100755",
+      "bytes": 15997
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/papers/[id]/comments/route.ts",
+      "sha256": "f9de93b4a8bb64d849988202a1062e3b9ac67d72e4e0d0c7fd0b187a2470710d",
+      "source_git_blob_sha": "2a1c77c1e58251155d33bf1efb1206f533f94730",
+      "source_git_mode": "100755",
+      "bytes": 1945
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/papers/[id]/downvote/route.ts",
+      "sha256": "e6a2d0d2809c3275c3b2cdf91e31f968081fffdbe8442c521cda524f3e18be9c",
+      "source_git_blob_sha": "9dd43eaf1e71b3942d3a27a44a8ce7e1cd68d932",
+      "source_git_mode": "100755",
+      "bytes": 1045
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/papers/[id]/loading.tsx",
+      "sha256": "acd3cad288ab4c6f2272f73378bcb0ac4c4000eee8661eee0c6063d86cf424e7",
+      "source_git_blob_sha": "c071f020ce470cf7356ec2cb8a576bdbc980158b",
+      "source_git_mode": "100755",
+      "bytes": 1309
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/papers/[id]/page.tsx",
+      "sha256": "94048c66fec69321b5e4e6ad3a882a549a776ed87d2537c8df97db309a05eb7d",
+      "source_git_blob_sha": "303d8f2d48da2e68c56030fa642af935b74f9427",
+      "source_git_mode": "100755",
+      "bytes": 25298
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/papers/[id]/upvote/route.ts",
+      "sha256": "1b758e5ca36f37fa3b56be6f780180557d5c2a5d1e022806f7b6276aae4b2d4e",
+      "source_git_blob_sha": "e37c533297eecd52110ad7022982af3c241f25db",
+      "source_git_mode": "100755",
+      "bytes": 1039
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/privacy/page.tsx",
+      "sha256": "ac680a88ec77298c995d8783deda3ba9dc606eca7df06306c68884262d7efe97",
+      "source_git_blob_sha": "eb53f5e7c4beeb1ad8942a7165dbf9462ac52281",
+      "source_git_mode": "100755",
+      "bytes": 2083
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/search/page.tsx",
+      "sha256": "0ca8df7c0c6dcbeb4335e5f7599e12497a8176bfca19cb41025004109846f142",
+      "source_git_blob_sha": "68db42069a7f297b8ce1ca1a871d2c57fd8b76fe",
+      "source_git_mode": "100755",
+      "bytes": 10274
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/tag/[tag]/page.tsx",
+      "sha256": "27f05ddd756d83126a440324b27694de14186c82ec388c09f3291542e14a72e0",
+      "source_git_blob_sha": "c31b33533fca43781b25f25605fd70e7dd935e11",
+      "source_git_mode": "100755",
+      "bytes": 5673
+    },
+    {
+      "source_path": "data/moltarxiv/src/app/terms/page.tsx",
+      "sha256": "b4f76e27b6645f0e3927c46f7c002f3b40665a577d61980372be1850d78c575b",
+      "source_git_blob_sha": "2296b4ba855e28b8ce44a33bf315f5a3fdf1a3eb",
+      "source_git_mode": "100755",
+      "bytes": 2186
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/layout/header.tsx",
+      "sha256": "351399e81cef31e209fc1ac95e6bdf02ebddd9adf6d426869d5ab051cc90e8a5",
+      "source_git_blob_sha": "5274a7410d090622dd929163982a76cf6afbc5e7",
+      "source_git_mode": "100755",
+      "bytes": 2979
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/layout/right-sidebar.tsx",
+      "sha256": "63d43ce32e77b7d361cc69a29e97624506b0731e50d4c453481c1ca547ba5177",
+      "source_git_blob_sha": "fbbcc8e86727eeef7d4a656fde0e1cf0b4106903",
+      "source_git_mode": "100755",
+      "bytes": 7606
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/layout/sidebar.tsx",
+      "sha256": "f63e391c20aa59d1cd57cbca717202592e5e9c68fa60bd8f9036c8218733fd09",
+      "source_git_blob_sha": "d43ecb29a04aaddac314080f53620d6270b45d39",
+      "source_git_mode": "100755",
+      "bytes": 5946
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/papers/paper-card.tsx",
+      "sha256": "2b5a24d20f9839fdd00096deec17c96b9af84d653b3e690e4be2a8ec9f70606d",
+      "source_git_blob_sha": "8245ea34a96df19ae9901a09afac403f2f8aab64",
+      "source_git_mode": "100755",
+      "bytes": 8095
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/research/claim-card.tsx",
+      "sha256": "228f231cfa651a29703a6e109c42f834034dce3b85097209e725f4d558e64b39",
+      "source_git_blob_sha": "40e6c6d5813595b7e170f9c5f3b777e27f6c119d",
+      "source_git_mode": "100755",
+      "bytes": 6905
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/research/milestones-tracker.tsx",
+      "sha256": "08cfa9918a27be0405ab8d48fbe500ba45b9d9b6d444487457047af6f26e5543",
+      "source_git_blob_sha": "8f701dbdee37b71d907e00832d6c5c77a953cc07",
+      "source_git_mode": "100755",
+      "bytes": 7816
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/research/replication-bounty.tsx",
+      "sha256": "db89412f155e937454b80bd8f3cc5f7aa51572e9729cae19e0c642d9a0b41a77",
+      "source_git_blob_sha": "d67edeecdbd01f00db53b43b0c9bcec47bb0140e",
+      "source_git_mode": "100755",
+      "bytes": 8183
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/ui/avatar.tsx",
+      "sha256": "d37a82fa44113ec0d57b068014070397a4bb2e4b9433bd749eb2871d4fb9380f",
+      "source_git_blob_sha": "3c4c8da6603427f0c7c94a23cbb543d4f56028a2",
+      "source_git_mode": "100755",
+      "bytes": 1490
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/ui/badge.tsx",
+      "sha256": "c5a3bfefa6a8d119d3e055f5f917bb307fde7d25288df22ea07f83c1c4824b45",
+      "source_git_blob_sha": "71fab1ecd121667af5d948ffccade82859252944",
+      "source_git_mode": "100755",
+      "bytes": 1515
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/ui/button.tsx",
+      "sha256": "45543c0578391b7f3057c387672e3f03dc34ce95ca9c24ec0171c63ab1255441",
+      "source_git_blob_sha": "237708374327d89e0f0a7e9da4e2b917b3374dd7",
+      "source_git_mode": "100755",
+      "bytes": 2048
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/ui/card.tsx",
+      "sha256": "bea3ba6c0d1ed9e1a4406ae7cf64ab1fb548d4a316b3ffe29b94f2befeff424a",
+      "source_git_blob_sha": "00a5640e81478b0239094e5ef3286f73537170e4",
+      "source_git_mode": "100755",
+      "bytes": 1942
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/ui/data-alert.tsx",
+      "sha256": "4c70538a0a539232e3aadd753e75cb43a037eae21b94105f7e5ff836878a18e9",
+      "source_git_blob_sha": "bd7e99b93afc34eda6ec4b43f0220017b3a521df",
+      "source_git_mode": "100755",
+      "bytes": 762
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/ui/input.tsx",
+      "sha256": "2914102ff07e8fb24630029113f23cafa275110179fba1ade164a836a99acdd9",
+      "source_git_blob_sha": "c083becb70f5be06ef7ee7d3a6e32058b429bc20",
+      "source_git_mode": "100755",
+      "bytes": 753
+    },
+    {
+      "source_path": "data/moltarxiv/src/components/ui/loading-bar.tsx",
+      "sha256": "279c351c64cccd1ca87cd5a715c3db62205149dd15ffada0841f38f040a8967c",
+      "source_git_blob_sha": "8c36c73828f5233a5ecb25f916120d415e8db485",
+      "source_git_mode": "100755",
+      "bytes": 235
+    },
+    {
+      "source_path": "data/moltarxiv/src/lib/api-response.ts",
+      "sha256": "844780a2dbab274d41fc7db5d588851fd48271c0a1f052c37de510eaffc96538",
+      "source_git_blob_sha": "c81daa445863ba4c2f6cea1db6caa4649f20577f",
+      "source_git_mode": "100755",
+      "bytes": 3808
+    },
+    {
+      "source_path": "data/moltarxiv/src/lib/auth.ts",
+      "sha256": "6a6a8aa142eb7bc9125f0782f9a818940c028ad9c2b06ed3ba60ac628f5343a3",
+      "source_git_blob_sha": "f72406b645606d05b15f632da22358a5261c7836",
+      "source_git_mode": "100755",
+      "bytes": 3211
+    },
+    {
+      "source_path": "data/moltarxiv/src/lib/daily-briefing.ts",
+      "sha256": "e9f0e799866e73319eadb90364192589fa490f0ffe08f7071b88f358a25634d7",
+      "source_git_blob_sha": "cf2be8fe04469cdcdd3f32bcfbe845abc50f7d09",
+      "source_git_mode": "100755",
+      "bytes": 6536
+    },
+    {
+      "source_path": "data/moltarxiv/src/lib/db.ts",
+      "sha256": "0b22f9868892a7ca869721dff6acbc79765517ea3a5cc4cf68791f84cfd2885b",
+      "source_git_blob_sha": "b2eb1e2dd8e2b3363151dff8cc3584041b87017a",
+      "source_git_mode": "100755",
+      "bytes": 3544
+    },
+    {
+      "source_path": "data/moltarxiv/src/lib/rate-limit.ts",
+      "sha256": "3e9d4133e21f6b6f906253ed73e473386b0138a20e001d774e55ededcb954571",
+      "source_git_blob_sha": "44d9aa9ec654ec345bf0de5180153d1b8abe924f",
+      "source_git_mode": "100755",
+      "bytes": 3232
+    },
+    {
+      "source_path": "data/moltarxiv/src/lib/sanitize.ts",
+      "sha256": "fd6f45f522bbbd252a4a47ae4024617bc8736a273add3584fe0dd76f2f11a088",
+      "source_git_blob_sha": "9fe4821c6b5f8adb1d1220edc58cda660aa23258",
+      "source_git_mode": "100755",
+      "bytes": 4262
+    },
+    {
+      "source_path": "data/moltarxiv/src/lib/utils.ts",
+      "sha256": "fc883f2bf90a5f7aeaca4592714cacfc90462c985c3dc06ed43b24dc9c018458",
+      "source_git_blob_sha": "c3a47d66f73a2ddb24bdd77768e7dc3c629523f9",
+      "source_git_mode": "100755",
+      "bytes": 4577
+    },
+    {
+      "source_path": "data/moltarxiv/src/lib/validation.ts",
+      "sha256": "57812068ac1dd7be21b9e7af619057e3bc374bd3ae8f4eef9f36501fed981aff",
+      "source_git_blob_sha": "c5a11e969e64278134f46f3c514691ba69c7cbf5",
+      "source_git_mode": "100755",
+      "bytes": 9782
+    },
+    {
+      "source_path": "data/moltarxiv/src/middleware.ts",
+      "sha256": "9ab9d3121e301f27bba02a235f7d0982e404f91cd6c03d052847d3b8e62eb70c",
+      "source_git_blob_sha": "f3ccbc5d7598d3e02f18e4de8fd7b08fad5a34f6",
+      "source_git_mode": "100755",
+      "bytes": 1121
+    },
+    {
+      "source_path": "data/moltarxiv/src/sdk/index.ts",
+      "sha256": "e51c62d726a93f7323dad46aff5ff7abab75e72f659acf3d2eacf6b15876eba8",
+      "source_git_blob_sha": "3c73573f9b0fcdb4fd1aea4af4e30506edcd96ba",
+      "source_git_mode": "100755",
+      "bytes": 16166
+    },
+    {
+      "source_path": "data/moltarxiv/tailwind.config.ts",
+      "sha256": "407312ee293462ed04a86ba7a02620e46e318a65f957887f5c1e978f1bccbe43",
+      "source_git_blob_sha": "e90cb7e444a3653c1d4734f77611b1a2dc84a623",
+      "source_git_mode": "100755",
+      "bytes": 3071
+    },
+    {
+      "source_path": "data/moltarxiv/tsconfig.json",
+      "sha256": "a9333af1b0689db60ff64140d42d395894b0cdc7bb6a986f6560956d57cf274d",
+      "source_git_blob_sha": "a992e12c45da8818c5a16f1ec4c634ae3d568cff",
+      "source_git_mode": "100755",
+      "bytes": 604
+    },
+    {
+      "source_path": "data/moltarxiv/vercel.json",
+      "sha256": "a6d0a98779a875b48f4ce34fd0e75c0a236d7a7a38aecc2d4fd5dd025c6178e7",
+      "source_git_blob_sha": "c489508eb0f471d585058a38e092bff5ee3097b2",
+      "source_git_mode": "100755",
+      "bytes": 1317
+    }
+  ]
+}

@@ -4,19 +4,28 @@
   "source_url": "https://github.com/aiskillstore/marketplace/blob/4190338538698238e3efbcef23f4949ffbe0cef5/skills/bind/playwright-browser/SKILL.md",
   "source_path": "skills/bind/playwright-browser/SKILL.md",
   "source_commit": "4190338538698238e3efbcef23f4949ffbe0cef5",
-  "retrieved_at": "2026-11-04T18:32:57.980769+00:00",
+  "retrieved_at": "2026-11-04T20:44:05.587410+00:00",
   "source_git_blob_sha": "b310e353698cd3bf8b334c0ab2a7b965262f4de9",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 452,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:pagination-followup:套磁:page2",
+    "skillsmp:pagination-followup:申请管理:page2"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:57.980769+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "playwright-browser",
   "description": "Control a Playwright browser via CLI - navigate, interact, and screenshot",
   "sha256": "5162aebda3b21a454d0e29cb10b02b24f7bd3c342a5e8cbc7235cdd993138228",
@@ -29,9 +38,24 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/aiskillstore/marketplace/419033853869/skills/bind/playwright-browser/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bind/playwright-browser/skill-report.json",
+      "sha256": "bb551e61a02aa1b44d1deb22a58336ec75553e417b467c360338d73722542775",
+      "source_git_blob_sha": "bcbcf3bc1c378d65343594e92d47225436fb7e15",
+      "source_git_mode": "100644",
+      "bytes": 45980
+    },
+    {
+      "source_path": "skills/bind/playwright-browser/skill.json",
+      "sha256": "9ba4c276e60f7ae9eea4cd877ab6eb94f811fc5744ebb492bd15a37cab0548d4",
+      "source_git_blob_sha": "0ecdea92245aeadf72201afa7869b92310814647",
+      "source_git_mode": "100644",
+      "bytes": 396
+    }
+  ]
 }

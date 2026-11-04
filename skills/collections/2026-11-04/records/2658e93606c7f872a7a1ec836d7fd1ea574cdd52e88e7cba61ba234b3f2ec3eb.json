@@ -1,0 +1,134 @@
+{
+  "id": "nearthink/agent-skills@a6db1bdf02bd4f50f6ef16f27296856081e29acc:skills/deskclaw-docx/SKILL.md",
+  "repository": "nearthink/agent-skills",
+  "source_url": "https://github.com/nearthink/agent-skills/blob/a6db1bdf02bd4f50f6ef16f27296856081e29acc/skills/deskclaw-docx/SKILL.md",
+  "source_path": "skills/deskclaw-docx/SKILL.md",
+  "source_commit": "a6db1bdf02bd4f50f6ef16f27296856081e29acc",
+  "retrieved_at": "2026-11-04T19:59:17.295370+00:00",
+  "source_git_blob_sha": "ce93eb5b7ccec985e0843be3c1479c1740692300",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:0..6143:page5"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "docx",
+  "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.",
+  "sha256": "a092840b065418b2b6c380c445cd918312dfd170105469371f9b34a0670a5687",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/nearthink/agent-skills/a6db1bdf02bd/skills/deskclaw-docx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/deskclaw-docx/.skillshub-meta.json",
+      "sha256": "df2afa6ee03fde77a8f208622364f0bffaa43268930be87cefb74ef02a1386c8",
+      "source_git_blob_sha": "97ad4e38ac5e7adbf6cdb045360a420601f1a62a",
+      "source_git_mode": "100644",
+      "bytes": 141
+    },
+    {
+      "source_path": "skills/deskclaw-docx/scripts/core/__init__.py",
+      "sha256": "2bd78f73fb2a68225cbeb4bb7fe0d1c933a8d542173c3a34a9410129d31ddb7a",
+      "source_git_blob_sha": "9e80bdb350322349c213a4f678a1ed5e406eeb23",
+      "source_git_mode": "100644",
+      "bytes": 3907
+    },
+    {
+      "source_path": "skills/deskclaw-docx/scripts/core/comments.py",
+      "sha256": "e3f15f778624af0c723853f1bda7118007e995c721afe4f21915b949c4fcdc86",
+      "source_git_blob_sha": "d39a8cf981dee293e2db59c0a24a76e3b95c1859",
+      "source_git_mode": "100644",
+      "bytes": 12014
+    },
+    {
+      "source_path": "skills/deskclaw-docx/scripts/core/content.py",
+      "sha256": "c671ea4c834d2a5d6845b9d7454f3009fc7afea2cde46e272f28ee0a595862b5",
+      "source_git_blob_sha": "9818676612b26afc9c145a5fc5513d525524cbb0",
+      "source_git_mode": "100644",
+      "bytes": 24234
+    },
+    {
+      "source_path": "skills/deskclaw-docx/scripts/core/document.py",
+      "sha256": "fd53f8a1e3b7890bcb01385e9ca3868558c6f13821779a9d2d32d5d32c246d64",
+      "source_git_blob_sha": "5a6d5752ed5f757d8133dd522ece61a24d8c8dbc",
+      "source_git_mode": "100644",
+      "bytes": 30881
+    },
+    {
+      "source_path": "skills/deskclaw-docx/scripts/core/formatting.py",
+      "sha256": "adef528c8bacabf189fb7f7fb69913740b6d867d7239f44d0174160a2038f597",
+      "source_git_blob_sha": "231f48ffbab12cb5b089bca64090765ba32d9c5e",
+      "source_git_mode": "100644",
+      "bytes": 17956
+    },
+    {
+      "source_path": "skills/deskclaw-docx/scripts/core/protection.py",
+      "sha256": "bbb4bc0dd05a711e4b94d3f53c979208c2f4f0bc02d0251176934fdd557e845b",
+      "source_git_blob_sha": "87b284ceb9c7a0234eebcd846aec67f223df9af5",
+      "source_git_mode": "100644",
+      "bytes": 1666
+    },
+    {
+      "source_path": "skills/deskclaw-docx/scripts/tests/conftest.py",
+      "sha256": "766cb1199cfeafa2cc9a0c5d147d3c54208944babd529c0ed5d496938153a1cd",
+      "source_git_blob_sha": "b67363eb03d90142ea605ba1b5bf9a2981612c02",
+      "source_git_mode": "100644",
+      "bytes": 2277
+    },
+    {
+      "source_path": "skills/deskclaw-docx/scripts/tests/test_cli.py",
+      "sha256": "ec9e512bec91109a19c7e9399bfa25f0b6f9e30a3445818d77f4f7745212663d",
+      "source_git_blob_sha": "c9509d7fff423a5cf68bae2c00c1b83c9e723ef4",
+      "source_git_mode": "100644",
+      "bytes": 3551
+    },
+    {
+      "source_path": "skills/deskclaw-docx/scripts/tests/test_comments.py",
+      "sha256": "2d00da879cbeb32fbb2f65a47edaed4ebe6b59e4967dfd05f6182772632ca90a",
+      "source_git_blob_sha": "d00bf470f69f7e7f171ebe9035e5fac148e04983",
+      "source_git_mode": "100644",
+      "bytes": 2771
+    },
+    {
+      "source_path": "skills/deskclaw-docx/scripts/tests/test_content.py",
+      "sha256": "0b2d73fd79b27494f64b28a6a7b082df0b60a2422020322388d6001e26935d88",
+      "source_git_blob_sha": "fa6a7af1a361ab596189762de7eed424dd696027",
+      "source_git_mode": "100644",
+      "bytes": 6665
+    },
+    {
+      "source_path": "skills/deskclaw-docx/scripts/tests/test_document.py",
+      "sha256": "a76e3ed3e463e23066b03f365928686dc760ef10dfa8270ec23fc4e44c15dd11",
+      "source_git_blob_sha": "bddf70efd2782a0540512c475dbbe2a2b18fd1e6",
+      "source_git_mode": "100644",
+      "bytes": 7784
+    },
+    {
+      "source_path": "skills/deskclaw-docx/scripts/tests/test_formatting.py",
+      "sha256": "e89434cf8709bf7906e31a5d5518622393a058466c3e87b1a11064bf7faf3b73",
+      "source_git_blob_sha": "7db03feba6de764c19901131c47e85b5baf18450",
+      "source_git_mode": "100644",
+      "bytes": 2783
+    },
+    {
+      "source_path": "skills/deskclaw-docx/scripts/word_tool.py",
+      "sha256": "a9a5bcfec9e32282df665f8178de0d37dbbd08bb55c2b60cbde4ba3ef7645bbf",
+      "source_git_blob_sha": "57f49aa10410531e5fe0a771fea0d5503c6a79af",
+      "source_git_mode": "100644",
+      "bytes": 39400
+    }
+  ]
+}

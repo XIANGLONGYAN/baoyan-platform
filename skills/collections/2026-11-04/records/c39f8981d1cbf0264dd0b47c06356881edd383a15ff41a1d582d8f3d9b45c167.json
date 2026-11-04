@@ -1,0 +1,81 @@
+{
+  "id": "QuZhan51496/paper2anything@72bf82dfe7bc8c170d64ed30086e178ddad50210:paper2wechat/SKILL.md",
+  "repository": "QuZhan51496/paper2anything",
+  "source_url": "https://github.com/QuZhan51496/paper2anything/blob/72bf82dfe7bc8c170d64ed30086e178ddad50210/paper2wechat/SKILL.md",
+  "source_path": "paper2wechat/SKILL.md",
+  "source_commit": "72bf82dfe7bc8c170d64ed30086e178ddad50210",
+  "retrieved_at": "2026-11-04T20:07:24.283824+00:00",
+  "source_git_blob_sha": "66a69f2277f8780f0a0d271fb94b35dc26f912da",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 473,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:推免:page2"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "paper2wechat/figures/<图片名",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "paper2wechat/figures/<name",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "paper2wechat",
+  "description": "把学术论文 PDF 转成微信公众号深度解读推文（长文 + 配图 + 封面）。你主导设计的协调式：机械活（MinerU 解析 PDF、生成封面、md2wechat 发布草稿箱）交给 scripts/ 下的小工具，论文理解、文章结构、长文撰写由你亲自完成并在关键点与用户确认。当用户说“论文转公众号”、“paper2wechat”、“把论文写成公众号文章”、“论文转微信推文”、“PDF 转公众号”时触发。",
+  "sha256": "a6d4383fc7ac849ff45dbdec11bd8385509c3a7a23866ce238b1881d7b9d3a61",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/QuZhan51496/paper2anything/72bf82dfe7bc/paper2wechat/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "paper2wechat/scripts/_env.py",
+      "sha256": "e08ca877bfd5be852e3c92f0d8d0dd98468136dc39a657853897a08f0b5f5c4c",
+      "source_git_blob_sha": "150b066f0bcc510a7f9d04df738a73260070de6a",
+      "source_git_mode": "100644",
+      "bytes": 478
+    },
+    {
+      "source_path": "paper2wechat/scripts/cover.py",
+      "sha256": "00491f42436d328f1abb62eeaf905715b22dc2770313b1d919be2a36a124cb1a",
+      "source_git_blob_sha": "35300f8f0bac7354fe2ecd38e4e1bf0d078ada39",
+      "source_git_mode": "100644",
+      "bytes": 15849
+    },
+    {
+      "source_path": "paper2wechat/scripts/parse_pdf.py",
+      "sha256": "95531aa89007c3f4f1f87957c44cff97e257dff6b935ef7fe78b1649fa695e07",
+      "source_git_blob_sha": "61813b3ffe1e6a623b2aed4a1e29340059d87de4",
+      "source_git_mode": "100644",
+      "bytes": 24684
+    },
+    {
+      "source_path": "paper2wechat/scripts/publish.py",
+      "sha256": "5f1ea2fe882b9b41000ed2387adb1a9ae0eeb1c07a3f01ed9b16712710cc8304",
+      "source_git_blob_sha": "e74927d336b95978ff32b39ecf4811e44ec0c4bc",
+      "source_git_mode": "100644",
+      "bytes": 11221
+    },
+    {
+      "source_path": "paper2wechat/scripts/utils.py",
+      "sha256": "6a2e6998be3a21e16712cd21b01aa57dbb05ce2745910ad50f20da87395ffe82",
+      "source_git_blob_sha": "da698c3a79b4a51c366f19cf9fb1c23fda713dc0",
+      "source_git_mode": "100644",
+      "bytes": 3341
+    }
+  ]
+}

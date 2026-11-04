@@ -4,21 +4,29 @@
   "source_url": "https://github.com/agentscope-ai/QwenPaw/blob/f56c672c0aaa0bc1cc43934e79c1f01a4c18541e/src/qwenpaw/agents/skills/pdf-en/SKILL.md",
   "source_path": "src/qwenpaw/agents/skills/pdf-en/SKILL.md",
   "source_commit": "f56c672c0aaa0bc1cc43934e79c1f01a4c18541e",
-  "retrieved_at": "2026-11-04T15:47:58.814712+00:00",
+  "retrieved_at": "2026-11-04T20:43:15.793720+00:00",
   "source_git_blob_sha": "025f1860b83ff2c7548201071796bbc648d72ae8",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 37346,
   "discovery_origins": [
     "skillsmp:initial:application_writing:个人陈述",
     "skillsmp:initial:decision:决策分析",
     "skillsmp:initial:documents:幻灯片",
-    "skillsmp:initial:profile:个人知识库"
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:pagination-followup:pdf:page2",
+    "skillsmp:pagination-followup:resume extraction:page2"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:47:58.814712+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "pdf",
   "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading",
   "sha256": "8a16567cb358122e368e582dfdefb8f35c8200d43b4f563daeab1e5b6ad0b52e",
@@ -33,9 +41,7 @@
   "license": "custom-review-required",
   "source_license_path": "src/qwenpaw/agents/skills/pdf-en/LICENSE.txt",
   "declared_skill_license": "Proprietary. LICENSE.txt has complete terms",
+  "license_evidence": "bundled-source-license",
   "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "description_is_short_metadata_excerpt": true
 }

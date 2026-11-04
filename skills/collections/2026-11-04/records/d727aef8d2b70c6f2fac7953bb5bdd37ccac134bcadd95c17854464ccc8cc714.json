@@ -1,0 +1,68 @@
+{
+  "id": "staruhub/ClaudeSkills@66e02d23642f0c63ccb07b46a88104eade402d44:skills/Geek-skills-mineru-pdf-parser/SKILL.md",
+  "repository": "staruhub/ClaudeSkills",
+  "source_url": "https://github.com/staruhub/ClaudeSkills/blob/66e02d23642f0c63ccb07b46a88104eade402d44/skills/Geek-skills-mineru-pdf-parser/SKILL.md",
+  "source_path": "skills/Geek-skills-mineru-pdf-parser/SKILL.md",
+  "source_commit": "66e02d23642f0c63ccb07b46a88104eade402d44",
+  "retrieved_at": "2026-11-04T20:05:36.510590+00:00",
+  "source_git_blob_sha": "89aa4b359bb767a05bcc3007dd9f6c96f81d167d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 733,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:个人知识库:page2",
+    "skillsmp:pagination-followup:个人陈述:page2",
+    "skillsmp:pagination-followup:学术简历:page2",
+    "skillsmp:pagination-followup:推免:page2",
+    "skillsmp:pagination-followup:模拟面试:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mineru-pdf-parser",
+  "description": "用 MinerU 将复杂PDF文档转换为LLM友好的Markdown/JSON格式。适用于：(1) PDF转Markdown/JSON，(2) 提取PDF中的文本、表格、公式、图像，(3) 解析学术论文、技术文档、商业报告，(4) 为RAG应用准备文档数据，(5) 批量处理PDF。触发关键词：\"PDF解析\"、\"PDF转Markdown\"、\"提取PDF表格/公式\"、\"MinerU\"、\"parse PDF\"等。不用于：PDF的阅读/填表/签名/拆分合并（用宿主pdf工具）、Word/PPT等非PDF格式解析、只需读几页内容的场景（直接读即可，不必转换）。",
+  "sha256": "392d75e031d7880c7c1750ca83af46a90e5d14ac234cf70b283981ea4fdc6e24",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/staruhub/ClaudeSkills/66e02d23642f/skills/Geek-skills-mineru-pdf-parser/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/Geek-skills-mineru-pdf-parser/references/api_reference.md",
+      "sha256": "43afb9d47cd56057b666beabb6877b2e2615a361369c34cf470c2b3e31d67957",
+      "source_git_blob_sha": "0559b1416e7314fefef40b2a5a1e72066562282b",
+      "source_git_mode": "100644",
+      "bytes": 3076
+    },
+    {
+      "source_path": "skills/Geek-skills-mineru-pdf-parser/references/best_practices.md",
+      "sha256": "205520502b6667d9ae701ed6c7ce95a272218284daeb89578ab9f116c13d96fa",
+      "source_git_blob_sha": "68b1c794ad04f69304fbb69ad3c2096071d4c951",
+      "source_git_mode": "100644",
+      "bytes": 5680
+    },
+    {
+      "source_path": "skills/Geek-skills-mineru-pdf-parser/references/output_formats.md",
+      "sha256": "4b1916916f3ca1edee914287ce3efed385e011f578a315c29fe3825c70a5667e",
+      "source_git_blob_sha": "5eaedc4155515347cf59a719c8c8c5be169954fa",
+      "source_git_mode": "100644",
+      "bytes": 3202
+    },
+    {
+      "source_path": "skills/Geek-skills-mineru-pdf-parser/scripts/mineru_parse.py",
+      "sha256": "bae5cf1bfe03e21eec2723df275558d1a2b5504c8a7c2826c0cfd539973d8e55",
+      "source_git_blob_sha": "8b6cf505a894400b8b8d9e2585741ce904541986",
+      "source_git_mode": "100644",
+      "bytes": 8367
+    }
+  ]
+}

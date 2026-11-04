@@ -1,0 +1,109 @@
+{
+  "id": "vitalikpestov/Skills-Catalog@fbfb242f793fdf040f3a1a6b100896c188c228c8:_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/SKILL.md",
+  "repository": "vitalikpestov/Skills-Catalog",
+  "source_url": "https://github.com/vitalikpestov/Skills-Catalog/blob/fbfb242f793fdf040f3a1a6b100896c188c228c8/_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/SKILL.md",
+  "source_path": "_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/SKILL.md",
+  "source_commit": "fbfb242f793fdf040f3a1a6b100896c188c228c8",
+  "retrieved_at": "2026-11-04T20:35:31.190203+00:00",
+  "source_git_blob_sha": "dada870104d1f7854b9303e96e47e5c455aacf7b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:24576..49151:page4",
+    "github-code-size-partition:\"research proposal\" filename:SKILL.md size:24576..49151:page5",
+    "github-code-size-partition:\"study plan\" filename:SKILL.md size:0..6143:page6"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "planning-with-files",
+  "description": "Implements Manus-style file-based planning to organize and track progress on complex tasks. Creates task_plan.md, findings.md, and progress.md. Use when asked to plan out, break down, or organize a multi-step project, research task, or any work requiring 5+ tool calls. Supports automatic session recovery after /clear.",
+  "sha256": "94682e126abf5248558e69302ddcc3088ac4ab4ee8ba0f6ec8004dbb9062958f",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "_AI-Automation/planning-with-files/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/vitalikpestov/Skills-Catalog/fbfb242f793f/_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/examples.md",
+      "sha256": "450355fac69e0fac93453b6c7383c8fb9ba3470662f6c8291080028f73ce00dc",
+      "source_git_blob_sha": "f228f8edc277f4a360a4ffe7b919be3d8591f1b9",
+      "source_git_mode": "100644",
+      "bytes": 4518
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/reference.md",
+      "sha256": "f8b4edf7037a19cc4119f8cdc11dcda511da2d949328786202e0434d6044b830",
+      "source_git_blob_sha": "1380fbb8be36b35b51458c4ae4c3869c8e8194b7",
+      "source_git_mode": "100644",
+      "bytes": 8066
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/scripts/check-complete.ps1",
+      "sha256": "dc4cf6f1aee375d6b184973f93f087d00ec928f45f6b5e5fb26a7634e264fb54",
+      "source_git_blob_sha": "d6f5975fb4a10d2b184d6178d8909940dbe83105",
+      "source_git_mode": "100644",
+      "bytes": 1678
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/scripts/check-complete.sh",
+      "sha256": "37af870e43579bd0b41ba17131e6f4b5690e5c9b05a5da55c3886eb89190a8fc",
+      "source_git_blob_sha": "dbfea3e4269b57c1b3c5eff07f3257536c9e2c98",
+      "source_git_mode": "100644",
+      "bytes": 1618
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/scripts/init-session.ps1",
+      "sha256": "474db481a8eb8e9f56779e54595f55051a904158feca88ca5702619b9ec5dbeb",
+      "source_git_blob_sha": "eeef1498c4d274182dd197da7b733b40dbda7183",
+      "source_git_mode": "100644",
+      "bytes": 2431
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/scripts/init-session.sh",
+      "sha256": "1be722d7471cc1dd58ffd136af2f2e91136559a5acd10929ec507c20a10fc895",
+      "source_git_blob_sha": "1c60de88e6aea6b6f58b320f099073441c1204eb",
+      "source_git_mode": "100644",
+      "bytes": 2254
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/scripts/session-catchup.py",
+      "sha256": "bc432f8e1caac47e7e2f19063efc48f351b88e5c7bc0059b86a1ad39a6a1a4de",
+      "source_git_blob_sha": "b35158dc4260ec71c24ab0f1a83a59958e85332c",
+      "source_git_mode": "100644",
+      "bytes": 21583
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/templates/findings.md",
+      "sha256": "b5e64d73704daefa8492356d2c2c67ffeb78d79d448b316c0a0debc9226ad785",
+      "source_git_blob_sha": "056536d9f1bb3d538cd9b034bce767a888569b4f",
+      "source_git_mode": "100644",
+      "bytes": 3561
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/templates/progress.md",
+      "sha256": "a2366167ed178bc4a3c1d72ec6c5f6ea9e38aed67c6f3dd2c1a8cbdb4cde76b6",
+      "source_git_blob_sha": "dba9af9172be334c5dee175961f6b4a18eeaa46f",
+      "source_git_mode": "100644",
+      "bytes": 4001
+    },
+    {
+      "source_path": "_AI-Automation/planning-with-files/.opencode/skills/planning-with-files/templates/task_plan.md",
+      "sha256": "03ab63b35434c8cf2375000762bb1f360db2e9b3a825810d0aee311bad5f49aa",
+      "source_git_blob_sha": "cc858964fef25f0320e3944c016ddcd6b2fdca4b",
+      "source_git_mode": "100644",
+      "bytes": 4613
+    }
+  ]
+}

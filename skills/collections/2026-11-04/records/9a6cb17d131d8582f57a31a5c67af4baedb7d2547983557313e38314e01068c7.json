@@ -1,0 +1,133 @@
+{
+  "id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/image-gen/skills/image-compression/SKILL.md",
+  "repository": "aaronbassett/agent-foundry",
+  "source_url": "https://github.com/aaronbassett/agent-foundry/blob/1a7df0c93e548847e0942113013abe6b363ffd54/plugins/image-gen/skills/image-compression/SKILL.md",
+  "source_path": "plugins/image-gen/skills/image-compression/SKILL.md",
+  "source_commit": "1a7df0c93e548847e0942113013abe6b363ffd54",
+  "retrieved_at": "2026-11-04T20:27:13.389015+00:00",
+  "source_git_blob_sha": "f98056510becfdf6ed754ae9ca1efbcf73ad4a95",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "image-compression",
+  "description": "This skill should be used when the user asks to \"compress an image\", \"optimize images\", \"reduce image file size\", \"make images smaller\", \"convert to WebP\", \"convert to AVIF\", \"optimize images for the web\", \"create a srcset\", \"responsive images\", \"compress a GIF\", \"shrink a GIF\", \"batch compress a folder\", \"losslessly compress images\", or wants to compare compression levels and preview before/after results. Uses caesiumclt, rimage, and gifsicle. Triggers include: \"compress\", \"optimize image\", \"WebP\", \"AVIF\", \"srcset\", \"lossless\", \"reduce file size\", \"image too big\", \"gifsicle\".",
+  "sha256": "fb179eeecb4a1a510188ffed05ef9f915f95faffb2d67eb19f8a03e6dc0bc3be",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aaronbassett/agent-foundry/1a7df0c93e54/plugins/image-gen/skills/image-compression/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/assets/compare-template.html",
+      "sha256": "eb0d0d61404ec3c9ef839564ce613403f1a3fcbdb174d6986af9af89b707a7c1",
+      "source_git_blob_sha": "52967c076a1387d77d3a767e199d987665ff4e3d",
+      "source_git_mode": "100644",
+      "bytes": 19777
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/references/batch-jobs.md",
+      "sha256": "4c6626b8d2cea252ee3318a9e52a697e595fb00fa7ea610853af2cb8d725745b",
+      "source_git_blob_sha": "98373ab4757a69024791f39aa7e0b1ef98350a08",
+      "source_git_mode": "100644",
+      "bytes": 4756
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/references/caesiumclt.md",
+      "sha256": "00e14fc01055f8911fd7dfea2db021e5e3e5ede965f423baa0067a7f2bf51ea4",
+      "source_git_blob_sha": "e6e938b000e99848b2056cf5973ee1cf32d34056",
+      "source_git_mode": "100644",
+      "bytes": 4220
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/references/gif-modernization.md",
+      "sha256": "bff9091500b91da80771d7b8bd853aae43471c3f8301a7d81120efe3e384a11a",
+      "source_git_blob_sha": "2d576702f311a1deb8afa33b4a9edfb8344aff3c",
+      "source_git_mode": "100644",
+      "bytes": 8060
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/references/gifsicle.md",
+      "sha256": "2e883d76f18157f308fffdf967b18be484417c701a18286147edce4ed26c23e1",
+      "source_git_blob_sha": "0b8014835fb86281e832a986b72db5520151c6c9",
+      "source_git_mode": "100644",
+      "bytes": 3827
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/references/preview.md",
+      "sha256": "ca37b58c6bb19846133e979d8dc2ec1a667776bf6b79a0cd05bb16dac846c13e",
+      "source_git_blob_sha": "0f109daea538838419e69ffde3741c69c11975d9",
+      "source_git_mode": "100644",
+      "bytes": 4778
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/references/rimage.md",
+      "sha256": "4d5c07b6463d00f7359e6f166361e8d59f192b14e52cec033554e48c4a9c0ac6",
+      "source_git_blob_sha": "eae57c197bd54136fc326fbae218a18cbf284613",
+      "source_git_mode": "100644",
+      "bytes": 4621
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/references/tool-selection.md",
+      "sha256": "74586bc64c967e1f659ba836be191e03557a02fabf694535e6e5c5d42f36f2f5",
+      "source_git_blob_sha": "27db8afa45bb40c7be1dcec3da07e79ed205d827",
+      "source_git_mode": "100644",
+      "bytes": 4076
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/references/web-optimization.md",
+      "sha256": "bd11a4ee8be547ae43fcedad349875212bafed24e393ec00e1691f4d460e7f42",
+      "source_git_blob_sha": "7545ee46c56d8d60fedf47285794f70cc6e2bfcf",
+      "source_git_mode": "100644",
+      "bytes": 6157
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/scripts/build_preview.py",
+      "sha256": "073ae6ba349aa347876ce0b940c04d91e6a6d9fc4246d7f322e452291a8264f3",
+      "source_git_blob_sha": "0d8dfa440d696674e1f2bffaf0a3b63328712454",
+      "source_git_mode": "100755",
+      "bytes": 5032
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/scripts/check-tools.sh",
+      "sha256": "2f955ad6b11be8e8fada495b5b7c1cd1b15c14adb884d714515653151648b128",
+      "source_git_blob_sha": "72ac06a0a2f78a5ecdd15a5d2f0bcc135b9bd185",
+      "source_git_mode": "100755",
+      "bytes": 4436
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/scripts/preview_server.py",
+      "sha256": "ed7f4af718c3bf94d02d7c8c181d32cbbf586889e15a34d09776bebdd818f0d7",
+      "source_git_blob_sha": "bf7dcbe1b5efba8de8cd9739027275385ef2a6e5",
+      "source_git_mode": "100755",
+      "bytes": 3889
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/scripts/start-preview.sh",
+      "sha256": "de05305c7516ae83f55c2b218396829f95b0763556590bd6088fc370338cd7b3",
+      "source_git_blob_sha": "4673226db52f44cf88dcf23d93397abf0d58e2de",
+      "source_git_mode": "100755",
+      "bytes": 2035
+    },
+    {
+      "source_path": "plugins/image-gen/skills/image-compression/scripts/stop-preview.sh",
+      "sha256": "b9a46b019361d46025f4bea487040a1d11747dc276bcbd3dc85faaed467ec095",
+      "source_git_blob_sha": "fe4ca66fc1b4b1d98780caf6de9d8546707e9875",
+      "source_git_mode": "100755",
+      "bytes": 1411
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/memory-pipeline/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/memory-pipeline/SKILL.md",
+  "source_path": "data/memory-pipeline/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:30:51.861525+00:00",
+  "source_git_blob_sha": "a1db3aa50afa26f310439938a42b62e08cdb5789",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "memory-pipeline",
+  "description": "Complete agent memory + performance system. Extracts structured facts, builds knowledge graphs, generates briefings, and enforces execution discipline via pre-game routines, tool policies, result compression, and after-action reviews. Includes external knowledge ingestion (ChatGPT exports, etc.) into searchable memory. Use when working on memory management, briefing generation, knowledge consolidation, external data ingestion, agent consistency, or improving execution quality across sessions.",
+  "sha256": "3112bf56808fd66aa4798303ce612bdfe743b45ff742f9dc252c24069ca88cab",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/memory-pipeline/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/memory-pipeline/openclaw.plugin.json",
+      "sha256": "a68e6521c8d591a993e9901ab0e1ae48ab77237f3d4f7c2c33e253079d2ec4fe",
+      "source_git_blob_sha": "c5741a3fc65973c5f6bcbfb09ffe3a5b35a1a211",
+      "source_git_mode": "100755",
+      "bytes": 1913
+    },
+    {
+      "source_path": "data/memory-pipeline/references/setup.md",
+      "sha256": "ce6edc8f52790d80fa383d13345962e669e4290510a4381d9b21172d97209bff",
+      "source_git_blob_sha": "0796130794a37d25de3bc4ab1ad9d1434f9f2469",
+      "source_git_mode": "100755",
+      "bytes": 11399
+    },
+    {
+      "source_path": "data/memory-pipeline/scripts/ingest-chatgpt.py",
+      "sha256": "9b31ec81b9f8ba9cda50820ea0233a2fcd68203b8089dd31f871f455f0e9a9db",
+      "source_git_blob_sha": "34f78010ebe668096fb776f08f8607fd0f1347e5",
+      "source_git_mode": "100755",
+      "bytes": 8848
+    },
+    {
+      "source_path": "data/memory-pipeline/scripts/memory-briefing.py",
+      "sha256": "ede9543b5c5d6f3d7b405ab755b267a450811b1ab41b82c5fc80ac6e3632f9a2",
+      "source_git_blob_sha": "b99345df9e6c340ef1c87d0508fae92a31ebf923",
+      "source_git_mode": "100755",
+      "bytes": 13331
+    },
+    {
+      "source_path": "data/memory-pipeline/scripts/memory-extract.py",
+      "sha256": "3c40d56d9ced602cf303e0c89221c7a81f340048caa9d43c6b6e6744b9b8b2b5",
+      "source_git_blob_sha": "89ecb33e5f474ba0f3265fc8ad67deefaaf37eca",
+      "source_git_mode": "100755",
+      "bytes": 16068
+    },
+    {
+      "source_path": "data/memory-pipeline/scripts/memory-link.py",
+      "sha256": "f97d7712bb08c1858fcc5b8ee13f31f631274e3ed0d75fbf198ca22b4e092fb5",
+      "source_git_blob_sha": "398139411ca407dd28891d09fe029577017d0dfa",
+      "source_git_mode": "100755",
+      "bytes": 14203
+    },
+    {
+      "source_path": "data/memory-pipeline/scripts/setup.sh",
+      "sha256": "daffe00d11980943c35d8515290f735675d6673dc255e969492250b16d0e5827",
+      "source_git_blob_sha": "8b3c79baafb0ddc6f81b9850cdc8974837038fda",
+      "source_git_mode": "100755",
+      "bytes": 7275
+    },
+    {
+      "source_path": "data/memory-pipeline/src/briefing.ts",
+      "sha256": "28176d236f986e2f694c9abb6f1408ceeb60dbf23628f6b6f978ac12aedc5bd2",
+      "source_git_blob_sha": "f2680086e81222d5d11c24cef62c653674592736",
+      "source_git_mode": "100755",
+      "bytes": 671
+    },
+    {
+      "source_path": "data/memory-pipeline/src/compress.ts",
+      "sha256": "215457edb6f29542f5125c63ef94726a8617c966b36218c9d74b9aec0efebe0f",
+      "source_git_blob_sha": "97b98d377a0e58c38ad2288e2b4b8eca964f89c5",
+      "source_git_mode": "100755",
+      "bytes": 559
+    },
+    {
+      "source_path": "data/memory-pipeline/src/index.ts",
+      "sha256": "ae2d07ce26c5a170ea2fbd284830f6811a4d8a9577b8cdf15e2b5ea1a806c25a",
+      "source_git_blob_sha": "e66afbfdb473f6b7dde9b64bca3ed9c1b9ce1f11",
+      "source_git_mode": "100755",
+      "bytes": 2611
+    },
+    {
+      "source_path": "data/memory-pipeline/src/memory.ts",
+      "sha256": "eda70879f78421fd32d4ea1620cebdfa423c524f3bccd162f056d600e06d6e5b",
+      "source_git_blob_sha": "b2158bcce0621ecf1faca6b8c37af27f5958ede7",
+      "source_git_mode": "100755",
+      "bytes": 1703
+    }
+  ]
+}

@@ -4,18 +4,25 @@
   "source_url": "https://github.com/ahang1598/doubao-workbuddy-qwenwork-skills/blob/1427bcba23a8d16b6ee04e8b176f8eede45a131b/workbuddy/official_experts/external_plugins/scientific-skills/gget/SKILL.md",
   "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/gget/SKILL.md",
   "source_commit": "1427bcba23a8d16b6ee04e8b176f8eede45a131b",
-  "retrieved_at": "2026-11-04T16:37:40.906091+00:00",
+  "retrieved_at": "2026-11-04T21:57:42.970564+00:00",
   "source_git_blob_sha": "f28a3f1d79b1bcfe2d92cb3874197534b926bf4f",
   "source_git_mode": "100755",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 92,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:37:40.906091+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "gget",
   "description": "",
   "sha256": "e9c08f1ec3aea127114690838fe1eb4b8fb41745b4feea0eb9aa544e3dd56a5c",
@@ -23,13 +30,55 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "BSD-2-Clause",
   "source_license_path": null,
   "declared_skill_license": "BSD-2-Clause license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "unmapped-candidate-retained",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "BSD-2-Clause",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/BSD-2-Clause.html",
+  "path": "skills/collections/2026-11-04/sources/ahang1598/doubao-workbuddy-qwenwork-skills/1427bcba23a8/workbuddy/official_experts/external_plugins/scientific-skills/gget/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/gget/references/database_info.md",
+      "sha256": "d0122e55ca5a24e2242f1eb00740a0e782a545524ad5adb131f1ddff606fc341",
+      "source_git_blob_sha": "54bc48afae84ea3a0a347d599d5434f1a67db335",
+      "source_git_mode": "100755",
+      "bytes": 10210
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/gget/references/module_reference.md",
+      "sha256": "8894ffa9a7d07930329d4fbd247588c1891426d2652542ce7fb5dd990e3405bb",
+      "source_git_blob_sha": "9f466d3351a4b117e67bacb479e446d3575709b9",
+      "source_git_mode": "100755",
+      "bytes": 17562
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/gget/references/workflows.md",
+      "sha256": "b1b597fef2c8ac7e21285d4c7ef8f405619eb07dfd1e1244de581f0d0f8699af",
+      "source_git_blob_sha": "487fc625f4c7112462061443ecdbfcb764385c54",
+      "source_git_mode": "100755",
+      "bytes": 25756
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/gget/scripts/batch_sequence_analysis.py",
+      "sha256": "0efcc34152ced46b0dda46d01ac95439b4f3a30fa0a2c08944ed783d7828e2c7",
+      "source_git_blob_sha": "a64a085609fd6689ba945d4e22b49e7105091379",
+      "source_git_mode": "100755",
+      "bytes": 5978
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/gget/scripts/enrichment_pipeline.py",
+      "sha256": "172578543891484aefa5aeb21c82d4f8de4757f214d956bfb88cfbbfb03ffcbf",
+      "source_git_blob_sha": "c88a5058f82cd047288179c28eca2eae69bd5285",
+      "source_git_mode": "100755",
+      "bytes": 7201
+    },
+    {
+      "source_path": "workbuddy/official_experts/external_plugins/scientific-skills/gget/scripts/gene_analysis.py",
+      "sha256": "050ede8a2bb17e45d9bc47e437152755e53f0d45eaa1a17ea26f3c879e476932",
+      "source_git_blob_sha": "bed474fbdb4ba3ee189c73b52c274e7d6b2dffc0",
+      "source_git_mode": "100755",
+      "bytes": 5778
+    }
+  ]
 }

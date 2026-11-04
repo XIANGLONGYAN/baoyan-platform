@@ -1,0 +1,119 @@
+{
+  "id": "mxyhi/ok-skills@91108cf5c608edd1f00a8c5ac635f16504e08a35:browser-trace/SKILL.md",
+  "repository": "mxyhi/ok-skills",
+  "source_url": "https://github.com/mxyhi/ok-skills/blob/91108cf5c608edd1f00a8c5ac635f16504e08a35/browser-trace/SKILL.md",
+  "source_path": "browser-trace/SKILL.md",
+  "source_commit": "91108cf5c608edd1f00a8c5ac635f16504e08a35",
+  "retrieved_at": "2026-11-04T20:22:08.017404+00:00",
+  "source_git_blob_sha": "0fd691e0264205a16fcacd4def45cf6ff9e57918",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 509,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:幻灯片:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "browser-trace",
+  "description": "Capture a full DevTools-protocol trace of any browser automation — CDP firehose, screenshots, and DOM dumps — then bisect the stream into per-page searchable buckets. Use when the user wants to debug a failed run, audit network/console/DOM activity, attach a trace to an in-progress session, or feed structured per-page summaries back into an agent loop so its next iteration learns from the last one.",
+  "sha256": "4d286999b87be21a4c85112aa8fd654b08c8ed9c4159a25328b34eceab4d3a3b",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "browser-trace/LICENSE.txt",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/mxyhi/ok-skills/91108cf5c608/browser-trace/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "browser-trace/EXAMPLES.md",
+      "sha256": "fba479f81d196cd2621280bc6a9c298bfc0338b12c42a8e66b34811c39d96705",
+      "source_git_blob_sha": "a1710364e3020c3cbbe849373c25b305257cff96",
+      "source_git_mode": "100644",
+      "bytes": 8622
+    },
+    {
+      "source_path": "browser-trace/LICENSE.txt",
+      "sha256": "a7f98ba58237657d1f06d32903af0e4ef28a757eed4f0cd01c72191e4220083c",
+      "source_git_blob_sha": "f2f439741a263d46773bd2cf7f120ce494b5c719",
+      "source_git_mode": "100644",
+      "bytes": 1074
+    },
+    {
+      "source_path": "browser-trace/REFERENCE.md",
+      "sha256": "ffa8c9f0695ef6581d3e306512bd52d05ba04820e8a573a9acbed104aab102bd",
+      "source_git_blob_sha": "ae4c886ab75d88bd17476d329456b698de721796",
+      "source_git_mode": "100644",
+      "bytes": 20610
+    },
+    {
+      "source_path": "browser-trace/package.json",
+      "sha256": "4769b69d68730bffefbee22cb24e0725b76543ab3ebcc4f9ab028740da96aa0e",
+      "source_git_blob_sha": "566b63c81074913556ecede5d39e39a6d7bf34a4",
+      "source_git_mode": "100644",
+      "bytes": 91
+    },
+    {
+      "source_path": "browser-trace/scripts/bb-capture.mjs",
+      "sha256": "8fab9f55e70e08696c387a96e8634d5003b9e9ab17c844c144287b85db2356a3",
+      "source_git_blob_sha": "f03ddf5095ce5cf6dfc202d39b603a94136a72db",
+      "source_git_mode": "100755",
+      "bytes": 3810
+    },
+    {
+      "source_path": "browser-trace/scripts/bb-finalize.mjs",
+      "sha256": "38fc05e2174e5d644e673d7c502563236629383c1d416f57762e1edfbeb97edb",
+      "source_git_blob_sha": "7c1c15b0650e82a47e880c4ae0f71790a1c8ea1b",
+      "source_git_mode": "100755",
+      "bytes": 3247
+    },
+    {
+      "source_path": "browser-trace/scripts/bisect-cdp.mjs",
+      "sha256": "4be8ac469aadea797d38357fccadeefbb7c44c2c542f6fa0ee82bb709d176d91",
+      "source_git_blob_sha": "33ed7fe993761493b13afffbd33d3d73687bedd0",
+      "source_git_mode": "100755",
+      "bytes": 7833
+    },
+    {
+      "source_path": "browser-trace/scripts/lib.mjs",
+      "sha256": "c623c5a6e06ef9fa4e7b914481a0f1c2dddd10fccdba992ceeb5fbe004b5e395",
+      "source_git_blob_sha": "d817996d089322a176c0ee554dc08e81e63a048e",
+      "source_git_mode": "100755",
+      "bytes": 4304
+    },
+    {
+      "source_path": "browser-trace/scripts/query.mjs",
+      "sha256": "ac695ebf6f562cafef99e9bfa4da2f7abdcf815dddd0322fb4c4a94d618ed5f5",
+      "source_git_blob_sha": "2d671d0c81713510eaf20e4083232e854c69927a",
+      "source_git_mode": "100755",
+      "bytes": 8809
+    },
+    {
+      "source_path": "browser-trace/scripts/snapshot-loop.mjs",
+      "sha256": "b8dc7d0e2f8405173d80e5b909b23f85f15066f48198c98cbda98076607a7401",
+      "source_git_blob_sha": "62c7611f71bead3efa7661c145af1eb7014f05b5",
+      "source_git_mode": "100755",
+      "bytes": 2622
+    },
+    {
+      "source_path": "browser-trace/scripts/start-capture.mjs",
+      "sha256": "88ef13543c64b3a29124a92d84bac194b4f1687cadbe7b2350d3ed9e8c60bd4c",
+      "source_git_blob_sha": "ab10185406527aa9ef1a9c576d1bf7a83c506f88",
+      "source_git_mode": "100755",
+      "bytes": 2954
+    },
+    {
+      "source_path": "browser-trace/scripts/stop-capture.mjs",
+      "sha256": "05f5ae3a9c84e6117ce41efb478ea94d7de0fa7f4bdc052a769d6ad1ba6c3dcb",
+      "source_git_blob_sha": "67dbf86936f46836800a102cd85fb10f9d2ba707",
+      "source_git_mode": "100755",
+      "bytes": 1526
+    }
+  ]
+}

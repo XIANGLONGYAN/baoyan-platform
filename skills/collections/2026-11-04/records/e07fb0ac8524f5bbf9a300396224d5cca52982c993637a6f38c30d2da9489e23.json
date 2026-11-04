@@ -1,0 +1,56 @@
+{
+  "id": "aipoch/open-science@495361a2b1103170a8240ef59d4b8ff93529c17f:resources/skills/esmfold2/SKILL.md",
+  "repository": "aipoch/open-science",
+  "source_url": "https://github.com/aipoch/open-science/blob/495361a2b1103170a8240ef59d4b8ff93529c17f/resources/skills/esmfold2/SKILL.md",
+  "source_path": "resources/skills/esmfold2/SKILL.md",
+  "source_commit": "495361a2b1103170a8240ef59d4b8ff93529c17f",
+  "retrieved_at": "2026-11-04T21:57:35.180998+00:00",
+  "source_git_blob_sha": "4d23cd9d53126d7f4196a08d2260af95356ce34a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 5451,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "esmfold2",
+  "description": "Biohub ESMFold2 / ESMFold2-Fast all-atom co-folding (Candido et al. 2026, github.com/Biohub/esm). Single-sequence and MSA modes; protein, DNA, RNA, ligand (CCD/SMILES), modified residues. FoldBench Ab-Ag 50-55%, PPI 70-77% DockQ-pass. Also covers the ESMC-{300M,600M,6B} protein language models from the same release: masked-LM logits, hidden states, mutation scoring, contact prediction, and the SAE interpretability head. MIT-licensed weights on HuggingFace org `biohub`. Use this skill when: (1) Predicting complex structures with single-sequence input, (2) Validating designed binders with ESMFold2-Fast, (3) Running ESMFold2 with MSA input, (4) Getting ESMC embeddings or per-residue mutation scores, (5) Choosing kernel backend and sampling-step settings for paper-faithful throughput.",
+  "sha256": "f5bdaff9ffdc2c0a4a66c1f4d7613f919ffeafa0da84e0a5ba9adb40d1191307",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aipoch/open-science/495361a2b110/resources/skills/esmfold2/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "resources/skills/esmfold2/.catalog_stamp",
+      "sha256": "6b4f4a453e289bdd74fadc95afa2dfbb031cf6a976459b71501b55eed519814d",
+      "source_git_blob_sha": "267b449ac7af5326abcb1f5a532eb50b0e31d377",
+      "source_git_mode": "100644",
+      "bytes": 13
+    },
+    {
+      "source_path": "resources/skills/esmfold2/references/design-hook.md",
+      "sha256": "f100def8706fcadd5ffba599137b910ed7b2896b23e46473f81c414f5335f75a",
+      "source_git_blob_sha": "ca62195e36391e6a56027bd6ad275995bb920883",
+      "source_git_mode": "100644",
+      "bytes": 1452
+    },
+    {
+      "source_path": "resources/skills/esmfold2/references/esmc.md",
+      "sha256": "62ce8706e7493a537af64e1550c6203d36e2c29a36a46fc2d3afc1b87681abce",
+      "source_git_blob_sha": "4a22c35bd6bf9394b766e407ecac4cabec02bfbd",
+      "source_git_mode": "100644",
+      "bytes": 3052
+    }
+  ]
+}

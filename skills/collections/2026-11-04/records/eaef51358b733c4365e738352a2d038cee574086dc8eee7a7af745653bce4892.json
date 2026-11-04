@@ -1,0 +1,70 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/limesurvey-openclaw-skill/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/limesurvey-openclaw-skill/SKILL.md",
+  "source_path": "data/limesurvey-openclaw-skill/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:25:00.121081+00:00",
+  "source_git_blob_sha": "b9f5b72933d217ed32ae2e324bfc5396c60738f8",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "limesurvey",
+  "description": "Automate LimeSurvey operations via RemoteControl 2 API. Use when: (1) managing surveys, questions, groups, or participants, (2) exporting responses or statistics, (3) sending invitations or reminders, (4) importing surveys or questions, (5) batch operations on survey data. Supports JSON-RPC API with full CRUD operations for surveys, participants, responses, questions, and groups. **REQUIRED ENVIRONMENT VARIABLES:** LIMESURVEY_URL (your RemoteControl endpoint), LIMESURVEY_USER, LIMESURVEY_PASSWORD (use least-privilege service account, never full admin credentials).",
+  "sha256": "374875306594e82cfb599791af2afc7a266f31e9a56db2203b4ec32bf851aeef",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/limesurvey-openclaw-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/limesurvey-openclaw-skill/README.md",
+      "sha256": "28e1703d481d6f67fcd8ecd4e6b04d9bde03356ae243a70a5e92311485d61240",
+      "source_git_blob_sha": "ae71daacfa8689338aac3e2750f822357404d770",
+      "source_git_mode": "100755",
+      "bytes": 7164
+    },
+    {
+      "source_path": "data/limesurvey-openclaw-skill/references/api_reference.md",
+      "sha256": "efad2fe608d58a868b559b2d3d7c41292a8ff7930da485925cb2ddb255851ae5",
+      "source_git_blob_sha": "6b9122d3b3536638b9c0d18d214a5b83f8c49aeb",
+      "source_git_mode": "100755",
+      "bytes": 9290
+    },
+    {
+      "source_path": "data/limesurvey-openclaw-skill/references/examples.md",
+      "sha256": "8c2fd8248c7f5318cbe7db95b4646771c789bed0efc79a91d935060e8fc7d0f4",
+      "source_git_blob_sha": "1cd26fde357c7971d7ca15df4e497bb6b8bc75a3",
+      "source_git_mode": "100755",
+      "bytes": 12056
+    },
+    {
+      "source_path": "data/limesurvey-openclaw-skill/scripts/limesurvey.py",
+      "sha256": "1138e069818d1889ea2926617e0a25ba1c3e6e3c1f2f177fe68c36736edb64c3",
+      "source_git_blob_sha": "bb14c9106ff2b4cacba5b2e54e83137c3ba1b115",
+      "source_git_mode": "100755",
+      "bytes": 10314
+    },
+    {
+      "source_path": "data/limesurvey-openclaw-skill/scripts/limesurvey_client.py",
+      "sha256": "8c445bbfb330de4e28295ed0d478a2650e754fc0d5380bea35a8b36367a31e1b",
+      "source_git_blob_sha": "30a7012a7aa460e19cfd44fe432720d6814237e2",
+      "source_git_mode": "100755",
+      "bytes": 5142
+    }
+  ]
+}

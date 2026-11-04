@@ -1,0 +1,98 @@
+{
+  "id": "riba2534/feishu-cli@a7bb5c905064062576080382e0bc4cc339871c53:skills/feishu-cli-storage/SKILL.md",
+  "repository": "riba2534/feishu-cli",
+  "source_url": "https://github.com/riba2534/feishu-cli/blob/a7bb5c905064062576080382e0bc4cc339871c53/skills/feishu-cli-storage/SKILL.md",
+  "source_path": "skills/feishu-cli-storage/SKILL.md",
+  "source_commit": "a7bb5c905064062576080382e0bc4cc339871c53",
+  "retrieved_at": "2026-11-04T20:17:17.349367+00:00",
+  "source_git_blob_sha": "af281079e6df1aaafdfcb50c18890ec7094f256c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1438,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:幻灯片:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "feishu-cli-storage",
+  "description": "飞书云空间：Drive 上传下载（大文件分块、断点续传、覆盖为新版本）、DOCX/XLSX 等二进制导入与异步导出任务、目录镜像 push/pull、链接与 token 类型解析、重命名、上传文件的版本历史与恢复、基础 file/media 操作、Wiki 知识空间与节点结构（创建、移动、复制、删除）及成员、文档评论与回复（含表格/幻灯片局部评论）、协作者/公开链接/分享密码/转移所有权/权限申请与密级标签。用户提到云盘、文件夹、上传下载、导入 Office 文件、知识库目录、评论、共享或权限时使用。不用于：读取或改写文档/Wiki 正文和云盘原生 .md 文件（feishu-cli-docs）、会议录制与妙记（feishu-cli-meetings）、搜索文档（feishu-cli-platform）。",
+  "sha256": "cecbcec84005bc1393ee61bffcd29d0e930a33e580d118f611e776c1659b8d9f",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/riba2534/feishu-cli/a7bb5c905064/skills/feishu-cli-storage/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/feishu-cli-platform/references/workflows/auth/references/agent-contract.md",
+      "sha256": "c1d07d4407fe378666b9a3942efb0fb7f10d084217e1f0f92dc0d8d42f6e9cfa",
+      "source_git_blob_sha": "4df7bbe15f0225c31763f87a82793f93073efa63",
+      "source_git_mode": "100644",
+      "bytes": 7507
+    },
+    {
+      "source_path": "skills/feishu-cli-platform/references/workflows/auth/references/identity.md",
+      "sha256": "1fe579cabc81203dbca3dcf0f8632a6e3860dec4479b5f6c831a1d9be1dc7eba",
+      "source_git_blob_sha": "fd6088bbdd8db0e806b893d54dbf4d609de819e9",
+      "source_git_mode": "100644",
+      "bytes": 8383
+    },
+    {
+      "source_path": "skills/feishu-cli-storage/evals/evals.json",
+      "sha256": "672b75fccf70167d8c3f3e086b615c16af79b99874e2911e794cf52a8b1256cf",
+      "source_git_blob_sha": "f16fc75c5b8b5b742efae714e196f0262dbaf90e",
+      "source_git_mode": "100644",
+      "bytes": 5207
+    },
+    {
+      "source_path": "skills/feishu-cli-storage/references/workflows/comment/workflow.md",
+      "sha256": "5ce0d2241531ce1b812eddfb5ef251f36b0fcd9fe75fb098dee2e67a6266e411",
+      "source_git_blob_sha": "1ba5fc847b9c58d57b2aebcb44f96fe56afcc76c",
+      "source_git_mode": "100644",
+      "bytes": 8377
+    },
+    {
+      "source_path": "skills/feishu-cli-storage/references/workflows/drive/workflow.md",
+      "sha256": "9b0fe3a1579936ef55f57e46a5c77bd1427f5680021232dfb07cc190d8761727",
+      "source_git_blob_sha": "bbb04c956ff053e3a1ba49f830180cf161c876ed",
+      "source_git_mode": "100644",
+      "bytes": 24357
+    },
+    {
+      "source_path": "skills/feishu-cli-storage/references/workflows/file-media/workflow.md",
+      "sha256": "9c6ed8fe4453d29121326757c899a7bca9c79d6824602c5611e8d9e4512213f2",
+      "source_git_blob_sha": "0692f5de843862448c2299e50ee867c5ef57e4db",
+      "source_git_mode": "100644",
+      "bytes": 8219
+    },
+    {
+      "source_path": "skills/feishu-cli-storage/references/workflows/perm/references/add_permission.md",
+      "sha256": "b7dbe3fcd1363bc47ebf787264239514f479e9296a8bbaee5764165d2a121373",
+      "source_git_blob_sha": "680006670e398186520120c8161d9eba8fd771bd",
+      "source_git_mode": "100644",
+      "bytes": 1609
+    },
+    {
+      "source_path": "skills/feishu-cli-storage/references/workflows/perm/workflow.md",
+      "sha256": "90ae4d7ca8d943edf1a46f4a232ecee09ccc8c1673f0dc4d95630729ea1c273b",
+      "source_git_blob_sha": "033c446da23ec804c2bba534ef78bd38c0aef764",
+      "source_git_mode": "100644",
+      "bytes": 16099
+    },
+    {
+      "source_path": "skills/feishu-cli-storage/references/workflows/wiki/workflow.md",
+      "sha256": "491d6f41d72b042af5dbd6773791d560cf70ca84bf14e016e151b21f372f1d29",
+      "source_git_blob_sha": "9bf9149433d25a56a0513f8f0ab999a6f81a5547",
+      "source_git_mode": "100644",
+      "bytes": 9640
+    }
+  ]
+}

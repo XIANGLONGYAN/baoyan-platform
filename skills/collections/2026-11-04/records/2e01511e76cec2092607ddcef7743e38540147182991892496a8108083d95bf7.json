@@ -1,0 +1,42 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/mrc-monitor/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/mrc-monitor/SKILL.md",
+  "source_path": "data/mrc-monitor/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:34:58.339023+00:00",
+  "source_git_blob_sha": "5a00f824f11a73c43b6933b9d21f6f9eb43a2097",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mrc-monitor",
+  "description": "Real-time token monitoring for MRC canteen order system. Monitors Firebase Firestore for token status and notifies when orders are ready. Use when user sends commands like \"mrc 73\", \"token 97\", or \"monitor 42\" to monitor one or multiple canteen tokens. Handles multiple tokens simultaneously, sends independent notifications per token, and auto-exits when all tokens are ready.",
+  "sha256": "6a5f585c17e4905eb677cb5d7e9052fb94fbc2b3e8ea27b8621d21d304e19258",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/mrc-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/mrc-monitor/scripts/monitor.py",
+      "sha256": "c8eea7e46c0905f9b44dc9a07cbae5057f9e6fd0065c72cc020bdf6fcc5ed15f",
+      "source_git_blob_sha": "d467db566a04c9616ab9f014a3c8e9c8bd47291a",
+      "source_git_mode": "100755",
+      "bytes": 7308
+    }
+  ]
+}

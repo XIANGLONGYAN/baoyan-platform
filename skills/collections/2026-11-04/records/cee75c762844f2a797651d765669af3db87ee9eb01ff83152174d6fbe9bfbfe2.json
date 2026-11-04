@@ -4,22 +4,34 @@
   "source_url": "https://github.com/jwynia/agent-skills/blob/e02ec7e226a6e4f8419fd3b88a1d8e472d421b32/skills/general/document-processing/analysis/ebook-analysis/SKILL.md",
   "source_path": "skills/general/document-processing/analysis/ebook-analysis/SKILL.md",
   "source_commit": "e02ec7e226a6e4f8419fd3b88a1d8e472d421b32",
-  "retrieved_at": "2026-11-04T16:19:03.943350+00:00",
+  "retrieved_at": "2026-11-04T21:58:15.223197+00:00",
   "source_git_blob_sha": "31582bb1e8178bc5a08c105057a20f66eb4233c5",
   "source_git_mode": "100644",
-  "snapshot_policy_version": "2026-11-04-v2",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 180,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:DOCX",
     "skills.sh:initial:information:web research",
     "skills.sh:initial:language:translation"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
-  "missing_resources": [],
-  "prior_attempts": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/general/document-processing/analysis/type/other-entity.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:19:03.943350+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "ebook-analysis",
-  "description": "Parse ebooks, extract concepts and entities with citation traceability, classify by type/layer, and synthesize across",
+  "description": "Parse ebooks, extract concepts and entities with citation traceability, classify by type/layer, and synthesize across book collections.",
   "sha256": "6d9166cc71b481586c58d7921f1272d0b05804b0e205be66542b4d25e68eb704",
   "candidate_categories": [
     "profile",
@@ -31,9 +43,157 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/jwynia/agent-skills/e02ec7e226a6/skills/general/document-processing/analysis/ebook-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/data/tag-mapping-rules.json",
+      "sha256": "caf56abe23a9dab31ce955a6644805b2a608261e693beb5b65412f2191603e28",
+      "source_git_blob_sha": "3986a2fe4b1781656fea9956901913dc4c566352",
+      "source_git_mode": "100644",
+      "bytes": 7376
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/data/theme-vocabulary.json",
+      "sha256": "8f67ad704f8b2848f5ae7c59c8539d09e1a4785bba20402d5b6a459e6ea65b93",
+      "source_git_blob_sha": "ca530a2fec5115b3d6b6716820839c22387b9a1f",
+      "source_git_mode": "100644",
+      "bytes": 4263
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/references/abstraction-layers.md",
+      "sha256": "9e05b543cefa6a41507dc6b0554f1c6454efdc459d4a82f1a0285c9ea555bcf2",
+      "source_git_blob_sha": "af0363f5f288c2e36dddc0bb8f405ae0fa4a0ae1",
+      "source_git_mode": "100644",
+      "bytes": 7382
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/references/concept-types.md",
+      "sha256": "47fd4bf6191469cf4a7f31436706203c41266ddd467e88e9c4d2974e646d5015",
+      "source_git_blob_sha": "e03ac68a023afec3e21cccee6cecd32a7dabc6b5",
+      "source_git_mode": "100644",
+      "bytes": 6425
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/references/functional-axes.md",
+      "sha256": "566d4ffebb250467aacd4586d6e6f6b6c176e7ba81c4e2ce20b2d800c87dd980",
+      "source_git_blob_sha": "0e1a1cbc6bdc7c8c83370226f31d9c01452ca4d0",
+      "source_git_mode": "100644",
+      "bytes": 10138
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/references/relationship-types.md",
+      "sha256": "ae2b7032f97c454098844e15396da3c2878b254125a9f0300d652e666c0fc0f2",
+      "source_git_blob_sha": "0d282d043913810a770c604ca67a1e7b43bb7346",
+      "source_git_mode": "100644",
+      "bytes": 7668
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/scripts/bc-assemble-index.ts",
+      "sha256": "2cbc5f6d2afcfbf5dcbc45f2dd682981525b20e0b48f2633390be0dc13133dc5",
+      "source_git_blob_sha": "6ad176178ac7ea0f1b73e2457cd4f9c607a32020",
+      "source_git_mode": "100644",
+      "bytes": 4392
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/scripts/bc-classify-untagged.ts",
+      "sha256": "d097c85a738309aec10dbf46e2e72393bbe8dbfd43be88656e1edb656fcf4e08",
+      "source_git_blob_sha": "4d3c798fbd8701023c24db2610c994e2a67758b2",
+      "source_git_mode": "100644",
+      "bytes": 8374
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/scripts/bc-list-books.ts",
+      "sha256": "ec410249b2d932565967f1170e35defd0d5b584af2f62bce8c39c3abfeb656f4",
+      "source_git_blob_sha": "b185758dc1e10983be2ab010cb4e5a4f17e0c22b",
+      "source_git_mode": "100644",
+      "bytes": 5651
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/scripts/bc-map-tags.ts",
+      "sha256": "09f439a64d5953919440e2bf635ad2547dc1ec2989880e52beda4489b8b5e9b5",
+      "source_git_blob_sha": "89a264e1a189df05d5834cd80f2ffcfe0800097f",
+      "source_git_mode": "100644",
+      "bytes": 8113
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/scripts/bulk-preprocess.ts",
+      "sha256": "c08b134b3bc62420634397f3a3d1c46088a0bebf40de2419ca601e6fb8129d27",
+      "source_git_blob_sha": "4b8f71b744732e183cc0e5a37338dcccf3b52ff9",
+      "source_git_mode": "100644",
+      "bytes": 14694
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/scripts/calibre-db.ts",
+      "sha256": "bdbe689bac143d3522d65f45bb0456f2bc223c73e841eabffc747240c5c70360",
+      "source_git_blob_sha": "036e20261a4f7e626134ebb8ac4b960086430078",
+      "source_git_mode": "100644",
+      "bytes": 9496
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/scripts/ea-classify.ts",
+      "sha256": "c9949a26a2b35b6f4d8c2421de1cfd1c45c09f13d529345d18355a42af0d5399",
+      "source_git_blob_sha": "9d8deb321b4693ee25f9930770ef494228f1d797",
+      "source_git_mode": "100644",
+      "bytes": 12098
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/scripts/ea-extract.ts",
+      "sha256": "2b6e475c4b3995a6332788c317ad77eb2205c2026b91ae9b69e7016105ac778c",
+      "source_git_blob_sha": "c46e4c3993a31f10a82979293c1c8c582e413b33",
+      "source_git_mode": "100644",
+      "bytes": 10929
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/scripts/ea-link.ts",
+      "sha256": "5307f2c66effe23cb121263897c1ceb470861b0d8e6592f9530fe125f14e7f96",
+      "source_git_blob_sha": "9b8e87ed9e01605218ce0f4a7a8641637e762484",
+      "source_git_mode": "100644",
+      "bytes": 13559
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/scripts/ea-parse.ts",
+      "sha256": "6401264278626fcfddbc810c2c16122b0d2cd11de32aa696373a01a6b5136c81",
+      "source_git_blob_sha": "fd3b96a620089316f5da4a5e49f5d3b287775fdb",
+      "source_git_mode": "100644",
+      "bytes": 13566
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/scripts/ea-validate.ts",
+      "sha256": "c7a1015911c1d6b73b2df30f4bcd5c95cdd33fe45829463d01138a259b621e4a",
+      "source_git_blob_sha": "b0e5ded41d397c8d250fd4722fa3d34ab4c3accc",
+      "source_git_mode": "100644",
+      "bytes": 14261
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/scripts/kb-generate-index.ts",
+      "sha256": "9354e38b3a9e12f8122b07e6c1ef4e02a95355dbb935dda70a868f0262fed6a5",
+      "source_git_blob_sha": "ad1b32b85ec0a922043b3d4f48470fd0dfa44ff6",
+      "source_git_mode": "100644",
+      "bytes": 4921
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/scripts/kb-resolve-entity.ts",
+      "sha256": "9c35db997fee18cd6e28c29f7bb4f122ed03132947b36a49b379ec4cc0b015e1",
+      "source_git_blob_sha": "79831e4225089f79f23792c060ed1e73ef5a7670",
+      "source_git_mode": "100644",
+      "bytes": 5968
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/templates/analysis-report.md",
+      "sha256": "ca915352b1074bab1c0dbc062e3308e75c9eb1beb5a43fd8b779fdd5e0c5e1ba",
+      "source_git_blob_sha": "b4bf9e750d536c71617fce4d7c1665f0ab547690",
+      "source_git_mode": "100644",
+      "bytes": 3217
+    },
+    {
+      "source_path": "skills/general/document-processing/analysis/ebook-analysis/templates/concept-record.json",
+      "sha256": "4b65ea2193acda3d58f73194fb844f24a241105180d0e9c8518ad805fe2f7107",
+      "source_git_blob_sha": "917be840bb683bd2824dadbe565a2c383bbec0c7",
+      "source_git_mode": "100644",
+      "bytes": 7612
+    }
+  ]
 }

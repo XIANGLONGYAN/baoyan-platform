@@ -1,0 +1,56 @@
+{
+  "id": "google/adk-recipes@1e5ed1a5713b739ff8ba58b39454c02bf8bad118:.agents/skills/extract-python-environment-variables/SKILL.md",
+  "repository": "google/adk-recipes",
+  "source_url": "https://github.com/google/adk-recipes/blob/1e5ed1a5713b739ff8ba58b39454c02bf8bad118/.agents/skills/extract-python-environment-variables/SKILL.md",
+  "source_path": ".agents/skills/extract-python-environment-variables/SKILL.md",
+  "source_commit": "1e5ed1a5713b739ff8ba58b39454c02bf8bad118",
+  "retrieved_at": "2026-11-04T20:28:27.874399+00:00",
+  "source_git_blob_sha": "efdc6774dc89c14a842a414f59d5f4115b2253fc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 10577,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "extract-python-environment-variables",
+  "description": "Scans a Python recipe to find every place an environment variable is accessed — including `os.environ.setdefault(\"V\", \"d\")`, whose \"d\" would otherwise be a hidden default a user editing .env.example has no way to discover — then ensures all variables are declared in `.env.example`, that `load_dotenv()` is bootstrapped in the package `__init__.py`, and that `python-dotenv>=1.0.0` is listed in `pyproject.toml`. When a new entry is added to `.env.example`, the extracted default from source is written as the value (with a `# extracted-by:extract-env-vars` marker and provenance comment); values that look like stubs (`\"my-project-id\"`, `\"changeme\"`, `\"<...>\"`) are downgraded to the TODO placeholder but the source string is preserved in the marker comment. Also detects hardcoded model-name string literals (e.g. `\"gemini-3.5-flash\"` in `agent.py`) and rewrites them to an `os.getenv(...)` call. The variable name is derived from the assignment target when it names a model (`DEFAULT_EMBEDDING_MODEL` → `EMBEDDING_MODEL`), else `MODEL_NAME` (single model) or `MODEL_NAME_GENERATED_1` / `MODEL_NAME_GENERATED_2`, … (multiple models). Normally no fallback default is written into the Python source; ",
+  "sha256": "c4b411a9420c082c183910994cb14fc38f206ed4bd85625f63ebdfbe120122d6",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/google/adk-recipes/1e5ed1a5713b/.agents/skills/extract-python-environment-variables/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/extract-python-environment-variables/scripts/extract_env_vars.py",
+      "sha256": "050e4aa1d6fd083fc29e3672b6fde4c33c4d8829507d75d120301011f4a41d57",
+      "source_git_blob_sha": "3dc4451aec805164fb09e4ef31696122e17c4950",
+      "source_git_mode": "100644",
+      "bytes": 102141
+    },
+    {
+      "source_path": ".agents/skills/extract-python-environment-variables/tests/conftest.py",
+      "sha256": "97c097c8f924064bf767160b3f5aadb673e799101197ac98ad64741fd527a333",
+      "source_git_blob_sha": "2d55a0f3c1f09dd69c93ac7c9804f29564e16534",
+      "source_git_mode": "100644",
+      "bytes": 919
+    },
+    {
+      "source_path": ".agents/skills/extract-python-environment-variables/tests/test_extract_env_vars.py",
+      "sha256": "ae406939f325e395765434a4361e52a4ae411e4a17d8cad3153e6efb8a7c303e",
+      "source_git_blob_sha": "55abc5cd26d3c064e5575ca6782937002643d0b9",
+      "source_git_mode": "100644",
+      "bytes": 120324
+    }
+  ]
+}

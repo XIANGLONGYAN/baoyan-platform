@@ -4,13 +4,17 @@
   "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/student-tutor/SKILL.md",
   "source_path": "skills/student-tutor/SKILL.md",
   "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
-  "retrieved_at": "2026-11-04T16:39:11.943638+00:00",
+  "retrieved_at": "2026-11-04T20:00:53.397443+00:00",
   "source_git_blob_sha": "61c5af4fda83d891877185ccb3c816842f09f3c9",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 8604,
   "discovery_origins": [
-    "scope-expansion:existing-frontmatter"
+    "scope-expansion:existing-frontmatter",
+    "skillsmp:pagination-followup:academic cv:page2",
+    "skillsmp:pagination-followup:advisor selection:page2",
+    "skillsmp:pagination-followup:english speaking:page2",
+    "skillsmp:pagination-followup:决策分析:page2"
   ],
   "automatic_execution": false,
   "status": "partial",
@@ -20,7 +24,13 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:39:11.943638+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "student-tutor",
   "description": "给学生用其所在年级听得懂的语言通俗讲解题目，并生成举一反三练习。当用户给出年级 + 题目（文字或图片）希望得到讲解、辅导、\"讲到孩子能听懂\"、出同类练习题时使用。覆盖小学到高中的数学、物理、化学、语文、英语、生物等学科。输出为当前项目 markdown/ 目录下的两个 Markdown 文件：讲解文件与配套练习文件。",
   "sha256": "d45737a78c4b9c71d952f056f323a4043c9ecdac5839daebeb4dfb54bfd3ce4c",
@@ -58,8 +68,5 @@
       "source_git_mode": "100644",
       "bytes": 4556
     }
-  ],
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  ]
 }

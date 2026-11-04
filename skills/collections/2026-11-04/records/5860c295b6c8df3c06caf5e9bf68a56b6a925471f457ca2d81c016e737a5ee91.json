@@ -1,0 +1,204 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/memory-tools/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/memory-tools/SKILL.md",
+  "source_path": "data/memory-tools/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T20:31:45.302935+00:00",
+  "source_git_blob_sha": "c74a8f4a78be93ae9b25850a5aa3fdc00d497d67",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:导师:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "memory-tools",
+  "description": "Agent-controlled memory plugin for OpenClaw with confidence scoring, decay, and semantic search. The agent decides WHEN to store/retrieve memories — no auto-capture noise. v2 uses file-based storage with optional QMD search (no external APIs required).",
+  "sha256": "465d1994b63de2cab4f343dcfe86e319771d0efbfa0a1f742797fc1144a1f496",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/memory-tools/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/memory-tools/CLAUDE.md",
+      "sha256": "15c2ff851012c0b15e2de1088d367e47019b94c5e2bef3bc4dd084f56db8e672",
+      "source_git_blob_sha": "eb71b2ff146bca9501facc86b86ffa9dbd16ebf5",
+      "source_git_mode": "100755",
+      "bytes": 2205
+    },
+    {
+      "source_path": "data/memory-tools/README.md",
+      "sha256": "b037a9bdbbd0ff57a73f29410878e54023020f777b153fda6e3c145d64602dd0",
+      "source_git_blob_sha": "3cd55056019b7bb82bba858007457d55b3e2afde",
+      "source_git_mode": "100755",
+      "bytes": 13913
+    },
+    {
+      "source_path": "data/memory-tools/clawdbot.plugin.json",
+      "sha256": "55a033e2a11ea9407a105e4b3281795b6d019ca28c8283201f85537368f8c6d3",
+      "source_git_blob_sha": "440487b9551ec275c60b8db8252ab4317ee369ee",
+      "source_git_mode": "100755",
+      "bytes": 1477
+    },
+    {
+      "source_path": "data/memory-tools/openclaw.plugin.json",
+      "sha256": "d8e678923fe487ebca7c938c9201cbe62aee9d6719701d07bc4d698bea6aa745",
+      "source_git_blob_sha": "aba72afdac193b19fe45185236908a83e92c19d9",
+      "source_git_mode": "100755",
+      "bytes": 1477
+    },
+    {
+      "source_path": "data/memory-tools/package-lock.json",
+      "sha256": "61bbf4abbc247e37e5b1a77ce95265ea89873ef2e6a5070d552b59cf77caade9",
+      "source_git_blob_sha": "660abca5e8a51bd3f867a6ae7fe7ff4b65802efc",
+      "source_git_mode": "100755",
+      "bytes": 33574
+    },
+    {
+      "source_path": "data/memory-tools/package.json",
+      "sha256": "1bad0621e5b2ca3b2db3bf2fc68498c2f35f285ef81c413e3ab9f62608e9230c",
+      "source_git_blob_sha": "d32ddc677646b94861cff8f6261abaf23a2806c1",
+      "source_git_mode": "100755",
+      "bytes": 1472
+    },
+    {
+      "source_path": "data/memory-tools/scripts/verify-release.mjs",
+      "sha256": "79a3f6a45751e586a23ae0ba492c8a38ecee04c2bb0be770b9e279b169eacabb",
+      "source_git_blob_sha": "22a115e9802957a9d2964bd0514b94ff9f4102b7",
+      "source_git_mode": "100755",
+      "bytes": 1252
+    },
+    {
+      "source_path": "data/memory-tools/src/config.ts",
+      "sha256": "8932c0ba5f001a9420548ab34576a350531da23c8214cbcea1f96ccf49b5d3e0",
+      "source_git_blob_sha": "f440731eead42941b4381e1454f680ef5ea767e6",
+      "source_git_mode": "100755",
+      "bytes": 2122
+    },
+    {
+      "source_path": "data/memory-tools/src/file-manager.ts",
+      "sha256": "1c4d5675e23d22b11429f51def29d9c0a7f5d6f5cd0f02849f49e7601ad0763d",
+      "source_git_blob_sha": "a8ba9493b32da7b1c3165b7f8ef520c04a9130b3",
+      "source_git_mode": "100755",
+      "bytes": 12964
+    },
+    {
+      "source_path": "data/memory-tools/src/index.ts",
+      "sha256": "80b05d48bacff5dfe142f7bf9126086cb1c5c565283b5fcb0710f56ee617f7c1",
+      "source_git_blob_sha": "65f5a203a37855a6a59a835bba05f6c8b8eb7884",
+      "source_git_mode": "100755",
+      "bytes": 12512
+    },
+    {
+      "source_path": "data/memory-tools/src/migration.ts",
+      "sha256": "3a08873c83212039afa786fa2707043a5ffdd50dc7958796497882c164898514",
+      "source_git_blob_sha": "d54207e6d141900d0f09837d06c866e1628716be",
+      "source_git_mode": "100755",
+      "bytes": 12237
+    },
+    {
+      "source_path": "data/memory-tools/src/plugin-types.ts",
+      "sha256": "45e57cbb2f36669fd8e2fa9ebdc7054c4d2354b9d309468bb066e830dbf7b6d4",
+      "source_git_blob_sha": "38dc4bdb8d99bdad5faf6c2803e8c2959c28e59c",
+      "source_git_mode": "100755",
+      "bytes": 1495
+    },
+    {
+      "source_path": "data/memory-tools/src/qmd.ts",
+      "sha256": "d9e383fcf94ec66d220d84a91ad852dc29bb3ec4d505d079ff9223ff0d432fd3",
+      "source_git_blob_sha": "b6d55b70363ca3e5a3feecb2c1f25476feb13130",
+      "source_git_mode": "100755",
+      "bytes": 11572
+    },
+    {
+      "source_path": "data/memory-tools/src/store.test.ts",
+      "sha256": "d7164d7bb67bd4b3949090efff50888afc6a97487a01162cf1c39b99b1516724",
+      "source_git_blob_sha": "a5a3f5732202dba4240ecea59d8c0e0f427bf3b7",
+      "source_git_mode": "100755",
+      "bytes": 10800
+    },
+    {
+      "source_path": "data/memory-tools/src/store.ts",
+      "sha256": "aaa6e288b4fbf60f49ebd353560db8834959165ac91e071ecb09d4a08f223cd0",
+      "source_git_blob_sha": "b76d815c819f9310f52afd6c7d76ed1d0a5a4c26",
+      "source_git_mode": "100755",
+      "bytes": 8778
+    },
+    {
+      "source_path": "data/memory-tools/src/tools.test.ts",
+      "sha256": "35a08ffc124abf29868a84bdc3e8f7ff938f329d8fbf9cec33b0cef4075f9e10",
+      "source_git_blob_sha": "a752fe3c605f51576d84681a6a3017cb513cec25",
+      "source_git_mode": "100755",
+      "bytes": 7237
+    },
+    {
+      "source_path": "data/memory-tools/src/tools.ts",
+      "sha256": "bc081dcab0495fbb5aac123f71f18094e5e3451547a6bb2942a1f7180cf36564",
+      "source_git_blob_sha": "79065703fe040e3f4918d1b48e16f0c8a2efc026",
+      "source_git_mode": "100755",
+      "bytes": 21830
+    },
+    {
+      "source_path": "data/memory-tools/src/types.ts",
+      "sha256": "6fc9e4a11eb52ac027cad70c6abc5c9b291737a5eb68995640c17ddf6ad14e54",
+      "source_git_blob_sha": "7345c893a602e765b9dc49b7456eb9692f6aeb92",
+      "source_git_mode": "100755",
+      "bytes": 2474
+    },
+    {
+      "source_path": "data/memory-tools/test/docker/docker-compose.yml",
+      "sha256": "6e962c9241c1098ccaaba589509ec2a5bc8d9d4722e8c537b378144744c6535c",
+      "source_git_blob_sha": "8d0417ea274fa7f454cc847108e40bfca13ce043",
+      "source_git_mode": "100755",
+      "bytes": 314
+    },
+    {
+      "source_path": "data/memory-tools/test/docker/run-tests.sh",
+      "sha256": "44ecfb879a0a4a247c85a484e461eafd930d502a51533f5d1b2b88226e68c8d2",
+      "source_git_blob_sha": "49fd8d1f10db7efff4dfe41c8133f11ad80133d2",
+      "source_git_mode": "100755",
+      "bytes": 446
+    },
+    {
+      "source_path": "data/memory-tools/test/docker/seed-v1-data.js",
+      "sha256": "a5af65e264c3decae9492c3be035ead51ae5841163112e91f9099c8d42a4797e",
+      "source_git_blob_sha": "49cb24999edb3280c67505690b153b8466846726",
+      "source_git_mode": "100755",
+      "bytes": 4268
+    },
+    {
+      "source_path": "data/memory-tools/test/docker/test-migration.sh",
+      "sha256": "a4a01fe1d8eb32ec4f1edf34bde01f4800ab071b204a5c5dca1001f775e1307b",
+      "source_git_blob_sha": "3e06e60bea6ac676e66a4aae23fa6bcb9691da77",
+      "source_git_mode": "100755",
+      "bytes": 4981
+    },
+    {
+      "source_path": "data/memory-tools/tsconfig.json",
+      "sha256": "d4d2129f8ac155d22397ba0841a41f1efca4315068589fca70843431cc69163e",
+      "source_git_blob_sha": "089e77dc5566f9117227f5cd49f22b87cf43e46a",
+      "source_git_mode": "100755",
+      "bytes": 562
+    },
+    {
+      "source_path": "data/memory-tools/vitest.config.ts",
+      "sha256": "9c12daeed5dcd095adf3065d763083e913be285555e83b71d818f9d49c481e4e",
+      "source_git_blob_sha": "5cd03e65c73fc151f625dc2797c9a91ddea335b4",
+      "source_git_mode": "100755",
+      "bytes": 424
+    }
+  ]
+}

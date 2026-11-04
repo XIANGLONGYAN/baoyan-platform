@@ -1,0 +1,93 @@
+{
+  "id": "danielmiessler/LifeOS@b7efec97d8c3885feee285bee468c35602fb0606:LifeOS/install/skills/Calibrate/SKILL.md",
+  "repository": "danielmiessler/LifeOS",
+  "source_url": "https://github.com/danielmiessler/LifeOS/blob/b7efec97d8c3885feee285bee468c35602fb0606/LifeOS/install/skills/Calibrate/SKILL.md",
+  "source_path": "LifeOS/install/skills/Calibrate/SKILL.md",
+  "source_commit": "b7efec97d8c3885feee285bee468c35602fb0606",
+  "retrieved_at": "2026-11-04T19:59:04.572482+00:00",
+  "source_git_blob_sha": "2a4d8be09713722c526fb4e15c7277f3d5832229",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 19696,
+  "discovery_origins": [
+    "skillsmp:pagination-followup:academic cv:page2",
+    "skillsmp:pagination-followup:offer comparison:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "Calibrate",
+  "description": "Calibrates any eval against the principal's own taste: takes a task in plain words, finds the eval suites and targets that cover it and offers them as options, then shows N real outputs (images or text, default 16, any count like 4, 24 or 64) on a local review page, collects a 0–10 score per output plus optional typed notes, measures how well the judge agrees, distills a taste profile the judge reads from then on, and rescores to prove the change. USE WHEN calibrate, calibrate 16, calibrate 64, calibrate social posts, calibrate the art judge, calibrate this eval, show me outputs to rate, rate these images, teach the eval what I like, tune the eval to my taste, what does the judge get wrong about my taste, calibration session. NOT FOR measuring a suite's judge against existing labels without a session (Assay Calibrate), recording one verdict on one delivered artifact (ArtDirection Calibrate), or producing the artifacts themselves (Art).",
+  "sha256": "51a3c3b46cebff5d7b8a4a05d3902c181513711598bdf784130b0ea0a90e2852",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/danielmiessler/LifeOS/b7efec97d8c3/LifeOS/install/skills/Calibrate/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LifeOS/install/skills/Calibrate/Intents/AddTarget.md",
+      "sha256": "5cc66a4fb7b1af90d088c7d9b5699c4782c135a069f8eda856d4761c6c41b726",
+      "source_git_blob_sha": "771d0c753f8f57bdde4731e872d80e1106206a5c",
+      "source_git_mode": "100644",
+      "bytes": 2426
+    },
+    {
+      "source_path": "LifeOS/install/skills/Calibrate/Intents/Distill.md",
+      "sha256": "5a9c8a6ff585887fcd864c181dd901ab991691fb478bebfab3f38743e0b639f0",
+      "source_git_blob_sha": "c036361abcc1f8cfbfb454a1a16d2ddd8d225539",
+      "source_git_mode": "100644",
+      "bytes": 1930
+    },
+    {
+      "source_path": "LifeOS/install/skills/Calibrate/Intents/Report.md",
+      "sha256": "3f52198ab051475d147055617133344a9b592824ead88f3c36f50671205ea647",
+      "source_git_blob_sha": "7c392e6a4bce3c9fc7ed2c93f6945bdb0599a5d2",
+      "source_git_mode": "100644",
+      "bytes": 1609
+    },
+    {
+      "source_path": "LifeOS/install/skills/Calibrate/Intents/Run.md",
+      "sha256": "4a0ff493878462294eec3a6cebba5684bec6bc8d046057c2793d3509461cffff",
+      "source_git_blob_sha": "eb9e07fd657d548ec320511a2f476fdc3c7dee04",
+      "source_git_mode": "100644",
+      "bytes": 5319
+    },
+    {
+      "source_path": "LifeOS/install/skills/Calibrate/Setup.md",
+      "sha256": "0c4d2feb5e3cfcd3575bb0edfd96c791d121ddef8ce6fb525ad348d590a17fec",
+      "source_git_blob_sha": "e7fc0675694795411924339578f1ba5e8ed10cbe",
+      "source_git_mode": "100644",
+      "bytes": 1902
+    },
+    {
+      "source_path": "LifeOS/install/skills/Calibrate/Tools/Calibrate.help.md",
+      "sha256": "19a33cfe6b5805f038645d7fc8c1cf154ccf8c7b98850207582290830751d342",
+      "source_git_blob_sha": "3ec2e25556eae0e855925a0e30d24d3d27bf793c",
+      "source_git_mode": "100644",
+      "bytes": 3814
+    },
+    {
+      "source_path": "LifeOS/install/skills/Calibrate/Tools/Calibrate.ts",
+      "sha256": "65fc908fdc30cc22e7a3a596ee7ad7d8d0f211bdd1c3e8c4b1c68239c652340d",
+      "source_git_blob_sha": "056951b9bb2f8fdaf5ff0b25b91d30b254791098",
+      "source_git_mode": "100644",
+      "bytes": 58522
+    },
+    {
+      "source_path": "LifeOS/install/skills/Calibrate/Tools/ReviewPage.ts",
+      "sha256": "637e7f62fee543ed5f38f38f40a7633b99e09a1e048c5fa4c59771b054c04b1d",
+      "source_git_blob_sha": "b5855052aee0922179622c74a58fde12011a2659",
+      "source_git_mode": "100644",
+      "bytes": 11783
+    }
+  ]
+}

@@ -4,20 +4,27 @@
   "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/histolab/SKILL.md",
   "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/histolab/SKILL.md",
   "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
-  "retrieved_at": "2026-11-04T18:32:44.742125+00:00",
+  "retrieved_at": "2026-11-04T21:40:11.177410+00:00",
   "source_git_blob_sha": "8bcd4732fcedcc66fc863b8611452ac40e9ed79b",
   "source_git_mode": "100644",
   "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 416,
   "discovery_origins": [
-    "github-code:initial:保研:public-only"
+    "github-code:initial:保研:public-only",
+    "license-evidence-review:explicit-skill-frontmatter"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T18:32:44.742125+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "histolab",
-  "description": "Lightweight WSI tile extraction and preprocessing. Use for basic slide processing tissue detection, tile extraction, stain",
+  "description": "Lightweight WSI tile extraction and preprocessing. Use for basic slide processing tissue detection, tile extraction, stain normalization for H&E images. Best for simple pipelines, dataset preparation, quick tile-based analysis. For advanced spatial proteomics, multiplexed imaging, or deep learning pipelines use pathml.",
   "sha256": "e25c276841b9f3dee638cc60fa7774d7b0509f5273e735e89d0785e31df72ac8",
   "candidate_categories": [
     "profile",
@@ -27,13 +34,48 @@
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
-  "license": null,
+  "license": "Apache-2.0",
   "source_license_path": null,
   "declared_skill_license": "Apache-2.0 license",
-  "license_evidence": "unconfirmed",
-  "snapshot_limit": "license_requires_review",
-  "description_is_short_metadata_excerpt": true,
-  "scope_label_version": "unit-name-and-description-v3",
-  "scope_relation": "task-mapped-candidate",
-  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+  "normalized_skill_license": "Apache-2.0",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/Apache-2.0.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/plugins/codebuddy-plugins-official/external_plugins/scientific-skills/histolab/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/histolab/references/filters_preprocessing.md",
+      "sha256": "c58c264996dd7e993b1cd945c20681ebff266f6b5c13f08d72a625d32ee79979",
+      "source_git_blob_sha": "a57f4b0e0d4d21b5a1689fa0a6759bbdd1a18b50",
+      "source_git_mode": "100644",
+      "bytes": 12700
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/histolab/references/slide_management.md",
+      "sha256": "d883d0f81de79afc30065c2ecd59b61e8306be422374fe13f6f5f069a254e2dd",
+      "source_git_blob_sha": "ee25a8d397b41fdce8435d41f2f0bf4ce9d6e8c0",
+      "source_git_mode": "100644",
+      "bytes": 4701
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/histolab/references/tile_extraction.md",
+      "sha256": "b2d978234b4ee675e7400bf79786a39ce605683123e138c41a6ca990d5edd712",
+      "source_git_blob_sha": "2524a1d9441341acc6c12a35fd625dd8ab1879da",
+      "source_git_mode": "100644",
+      "bytes": 11297
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/histolab/references/tissue_masks.md",
+      "sha256": "b454bf69cab4aad7cb09fbce81578be8e46ef7f599621b0a5263ca329fbed2aa",
+      "source_git_blob_sha": "635729acefdd8e1933dc266d7722ccd459d8a667",
+      "source_git_mode": "100644",
+      "bytes": 7232
+    },
+    {
+      "source_path": "plugins/codebuddy-plugins-official/external_plugins/scientific-skills/histolab/references/visualization.md",
+      "sha256": "77b27b0dccd288c9d5426cc4bfcf94f067473924ed690e47e5d36b851bb8a8d0",
+      "source_git_blob_sha": "0ff443ad9acc71d8b01794e5a6183898674b8b7f",
+      "source_git_mode": "100644",
+      "bytes": 13970
+    }
+  ]
 }

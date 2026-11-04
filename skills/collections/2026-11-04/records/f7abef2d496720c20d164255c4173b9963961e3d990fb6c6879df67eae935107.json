@@ -1,0 +1,182 @@
+{
+  "id": "aaronbassett/agent-foundry@1a7df0c93e548847e0942113013abe6b363ffd54:plugins/devs/skills/rust-core/SKILL.md",
+  "repository": "aaronbassett/agent-foundry",
+  "source_url": "https://github.com/aaronbassett/agent-foundry/blob/1a7df0c93e548847e0942113013abe6b363ffd54/plugins/devs/skills/rust-core/SKILL.md",
+  "source_path": "plugins/devs/skills/rust-core/SKILL.md",
+  "source_commit": "1a7df0c93e548847e0942113013abe6b363ffd54",
+  "retrieved_at": "2026-11-04T20:26:20.531781+00:00",
+  "source_git_blob_sha": "97884d3f6385a25ee8c301d12631f01e506ad1ae",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "devs:rust-core",
+  "description": "Use when writing, debugging, reviewing, or architecting Rust code — compiler or borrow-checker errors, async/tokio work, error handling (thiserror/anyhow), testing and benchmarking, performance tuning, web services (axum/actix-web), CLI/TUI tools (clap/ratatui), Tauri desktop apps, AI/LLM API integration, Cargo workspace and dependency management, or scaffolding a new Rust project. Contains verified references, scaffolding scripts, and lint/rustfmt/deny config templates.",
+  "sha256": "cdd26c48be3461261ca9031e967d99c6b0bca1e1963110a75553282e829b754d",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/aaronbassett/agent-foundry/1a7df0c93e54/plugins/devs/skills/rust-core/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/devs/skills/rust-core/assets/configs/clippy.toml",
+      "sha256": "8900961ba48716f4d97e2d0bf437f626bd1b0681871f9766258348b4748b6bfa",
+      "source_git_blob_sha": "5847721643a5c2bc74e9878e7d010191a6c54ad4",
+      "source_git_mode": "100644",
+      "bytes": 517
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/assets/configs/deny.toml",
+      "sha256": "f0bcbb64311b0e9bc79c9d6d62c4d129dd849b18ef51fc9c01fb7b0c9e470254",
+      "source_git_blob_sha": "a1ade7e249aa9df7bcc9b5bf676d84aa2cd821a1",
+      "source_git_mode": "100644",
+      "bytes": 1184
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/assets/configs/lints.toml",
+      "sha256": "c0eebc473142757a09843c342ce66953bb889df8081584722b5be73b4aa32ffd",
+      "source_git_blob_sha": "5e3b2b6353406562b3cefb427c6d923b550cddd5",
+      "source_git_mode": "100644",
+      "bytes": 747
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/assets/configs/rustfmt.toml",
+      "sha256": "b7ebcdbd867385c6f60047394cd1455e3a0c53a754b2186a92c3f6b7182238a6",
+      "source_git_blob_sha": "96c7f247af4e02bab1fbf9c3a67346bae6359db9",
+      "source_git_mode": "100644",
+      "bytes": 257
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/ai-llm.md",
+      "sha256": "b32a97f2246a284c6b96d447f80a4b7ed70daeb94753bb003597204fe1f451ed",
+      "source_git_blob_sha": "278cc3b98c9d2861a8edf4e9332721cc85191e33",
+      "source_git_mode": "100644",
+      "bytes": 7306
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/async-patterns.md",
+      "sha256": "9f5e78789f77c360e29f6a711b411d49e74aa02b28b95e03a0c5a7163da0d858",
+      "source_git_blob_sha": "874e41e8f7add181cc156e477a4cc89bb7ca5555",
+      "source_git_mode": "100644",
+      "bytes": 6800
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/cli-tui.md",
+      "sha256": "7aa6cd2db79f5585849e76b1236b4337c5872bb222736f2afd773d196a5c649b",
+      "source_git_blob_sha": "4b4bd6798fa0202da3552a069ca5b38142a4e0a4",
+      "source_git_mode": "100644",
+      "bytes": 5451
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/common-errors.md",
+      "sha256": "e62e6b9e1e728836c640c406d92a3a5d685f994faa4662a0277e8c8f280cf3bf",
+      "source_git_blob_sha": "ffa838c67ff3a5f3b24ef4c586f204730a8c88e2",
+      "source_git_mode": "100644",
+      "bytes": 3792
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/crates-core.md",
+      "sha256": "a8d49ea9b257f9af01b4456fb567e85108346cb77a4db0d41174bb038155b258",
+      "source_git_blob_sha": "c8bfd45518c2da7ca02410d9773af0d6739deff9",
+      "source_git_mode": "100644",
+      "bytes": 3197
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/dependencies.md",
+      "sha256": "d8421ef6c793e55c8cfa67fd392feec3750fba8739627aff5d976fb86d327185",
+      "source_git_blob_sha": "62a1347bed21432423d973ab2cc52ca80641bed8",
+      "source_git_mode": "100644",
+      "bytes": 4214
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/desktop-tauri.md",
+      "sha256": "1ca62e5d8184d8df7bb1381d7ce2f480bafa974649278800b3f012f6739a71f5",
+      "source_git_blob_sha": "38e0d50ae6d54c658337d609bb77eb5cea78bd56",
+      "source_git_mode": "100644",
+      "bytes": 5917
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/error-handling.md",
+      "sha256": "eaa9381a98da3ecdd33b346b2117cac46122c6ceb14383941137eb963420fee1",
+      "source_git_blob_sha": "b1b53d5383742a0f8585969f4ab6af6a3cd20e3d",
+      "source_git_mode": "100644",
+      "bytes": 4251
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/logging-observability.md",
+      "sha256": "c7191897a03c7e57520cbd721f5fa2d1b5cced2203252303614de21bb4b2fe26",
+      "source_git_blob_sha": "96dc92940075dbb9b7165b983d0d662f9b2e8376",
+      "source_git_mode": "100644",
+      "bytes": 5958
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/patterns.md",
+      "sha256": "b69367a987424d834af8b217d5127f039a79f0b623da05088525bd6796b4ebd1",
+      "source_git_blob_sha": "5a8248e5b1e45b73ab7e771ecd7e8d489da78407",
+      "source_git_mode": "100644",
+      "bytes": 8111
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/performance.md",
+      "sha256": "d268d7dcbdd6199afc9c9ceede0227924ee6b8022902c54477f9ef69fa755cf0",
+      "source_git_blob_sha": "d09fa0aac8943f315bc208f52d3f18db1a015e77",
+      "source_git_mode": "100644",
+      "bytes": 3088
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/project-structure.md",
+      "sha256": "99107a1292a57fb499588e2e38be5aa259d9d066a7702c60a22ee8fad62a67a5",
+      "source_git_blob_sha": "fe736a33ec2901b17ac793204ec34f46f6f9952a",
+      "source_git_mode": "100644",
+      "bytes": 4162
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/testing.md",
+      "sha256": "144cf6e8a583eb42510af62a9c7771f4097aba455d4fe7930429c652d8a073ed",
+      "source_git_blob_sha": "1c60a08eae5691b88a61af947d12cdc9697a0d4a",
+      "source_git_mode": "100644",
+      "bytes": 4783
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/references/web-frameworks.md",
+      "sha256": "938b3d539aa03db966a045a6143cccbafc2ce21167672a9b29a458df29822664",
+      "source_git_blob_sha": "958d810cfc7726a70be9f8a0fcd6ed632723ca26",
+      "source_git_mode": "100644",
+      "bytes": 6759
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/scripts/audit_dependencies.sh",
+      "sha256": "506138788a1aeedb9c8f5a2db0d9aae7f7c76d0a95bd4d8eab2b0951fd4fae4c",
+      "source_git_blob_sha": "cb293a0fd9cc93c78809a356270c7b83ea65e02d",
+      "source_git_mode": "100755",
+      "bytes": 1676
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/scripts/init_rust_project.sh",
+      "sha256": "0b0bb525b38be145cd1bfd6d502c2dccfe8cc6e7ea6867f525c44a17fd49a4f5",
+      "source_git_blob_sha": "d1926b0284bd6f4dfbb08750d6b56a90e4712f23",
+      "source_git_mode": "100755",
+      "bytes": 2781
+    },
+    {
+      "source_path": "plugins/devs/skills/rust-core/scripts/setup_logging.sh",
+      "sha256": "08d91f801834d83409c7ddd33ec677a6e6441b422d610934bab5a864182b2ef1",
+      "source_git_blob_sha": "a9248bfc665fe11ef94fea5095c74c32c055d782",
+      "source_git_mode": "100755",
+      "bytes": 1385
+    }
+  ]
+}
