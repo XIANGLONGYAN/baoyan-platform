@@ -47,3 +47,5 @@
 - 保研Skill库见skills/README.md及catalog.json。upstream是未启用的第三方参考快照；现有运行Skill仍归业务模块。收集、适配、接入、真实验收分别记录。
 - 用户计划早中晚主动对齐，其余时间在其设置的Goal下推进；没有新设定时通知。目标按可验收批次定义，保持项目记忆，不把收集数量等同交付数量。
 - 既有DeepSeek API按必要测试使用，用户未设日费用上限；不用反复询问key或要求先填预算，余额不足再对齐。
+
+当前晚间Goal已变更为广泛收集现成SKILL.md（含可迁移通用能力），重复保留；见docs/skill-collection-goal.md及project-state最新停点。不能把Prompt/README/工作流重写为Skill凑数，也不沿旧roadmap在本轮启动文字面试。低热度等只作标签，不在发现阶段淘汰相关来源。
