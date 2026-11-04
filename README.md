@@ -83,6 +83,9 @@ uv run --project backend --extra api --extra model --frozen pytest
 
 ## 架构与设计文档
 
+- [保研 Skill 库](skills/README.md)：已有业务Skill索引、外部原文快照及候选。
+- [竞品功能覆盖台账](docs/feature-coverage.md)：第一批39项功能、参考来源与待开发交付。
+
 - [小红书 v0.1 决策记录](docs/adr/0002-xhs-research-v01.md)
 - [接口说明](docs/contracts.md)
 - [迭代路线和验收顺序](docs/roadmap.md)
