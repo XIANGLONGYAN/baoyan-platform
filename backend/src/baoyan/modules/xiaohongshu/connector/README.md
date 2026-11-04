@@ -6,7 +6,7 @@
 
 ## 复用与边界
 
-- 采集服务复用 [xpzouying/xiaohongshu-mcp v2.5.5](https://github.com/xpzouying/xiaohongshu-mcp/tree/v2.5.5)。发布文件的SHA256和源码提交记录在 `upstream.json`；下载的程序及登录状态放入Git忽略目录。
+- 采集服务复用 [xpzouying/xiaohongshu-mcp v2.7.0](https://github.com/xpzouying/xiaohongshu-mcp/tree/v2.7.0)。发布文件的SHA256和源码提交记录在 `upstream.json`；下载的程序及登录状态放入Git忽略目录。
 - MCP传输复用官方Python SDK 2.2.0，不自行实现JSON-RPC、SSE或网页爬取。
 - 示例复用OpenAI Python SDK 3.24.0的Chat Completions/function calling。模型和API地址由调用方配置，不硬编码供应商或型号。
 - 模型获得 `xhs_check_login`、`xhs_search`、`xhs_read_note`。二维码登录是本地操作入口，不在模型工具列表中。
@@ -127,11 +127,14 @@ python3 scripts/xhs_service.py stop
 
 ## 参考
 
-- [锁定版本的MCP工具声明](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.5.5/mcp_server.go)
-- [锁定版本的输出处理](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.5.5/mcp_handlers.go)
+- [锁定版本的MCP工具声明](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.0/mcp_server.go)
+- [锁定版本的输出处理](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.0/mcp_handlers.go)
 - [官方Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk)
 - [OpenAI function calling文档](https://developers.openai.com/api/docs/guides/function-calling)
 
 ## 可选的Codex内测引擎
 
 设置MODEL_PROVIDER=codex并配置可执行的CODEX_BINARY后，可沿用相同Python工具循环，不必提供模型API Key。Codex本身只输出文本或结构化工具提议，真实调用仍由本连接器的读取允许列表处理；运行机器需由操作者先完成CLI登录。服务部署、权限限制和当前云端验收范围见[模块说明](../README.md)。API方式保持兼容。
+
+
+2026-11-04锁定版本由v2.5.5升级为官方v2.7.0，保留同一账号、鉴权和私有监听地址。旧版在真实HTTPS验收中两次搜索60秒超时，即使登录检查成功；HTTP诊断可取得国内搜索页。v2.7.0改为等待本次搜索响应和结果状态，避免旧版DOM稳定等待及旧页面结果问题，见[发布说明](https://github.com/xpzouying/xiaohongshu-mcp/releases/tag/v2.7.0)和[搜索实现](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.0/xiaohongshu/search.go)。升级程序按官方release digest校验；真实效果仍需联合验收，不将版本升级本身当成采集成功。

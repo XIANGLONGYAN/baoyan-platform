@@ -6,20 +6,20 @@
 
 团队内测入口为 https://yanluai.cn，注册关闭、邮件停用；真实用户用本人已设置的密码登录，不重置其密码或复制其会话。main是唯一发布入口，功能分支经PR检查后合并。PR #3仍是未确认的路线讨论稿，不混入功能发布。
 
-2026-11-04从远端同步发现同事已合并PR #4至#9，个人档案与导师工作台已上线。当前feat/xhs-online正在整合最新main（caa1fc3），保留其代码、工作流、私有Node运行时和配置。公网health本轮核对仍为b57cd96；此前文档中的2bad185已不是现有线上版本。
+2026-11-04从远端同步发现同事已合并PR #4至#9，个人档案与导师工作台已上线。已在feat/xhs-online整合最新main（caa1fc3），保留其代码、工作流、私有Node运行时和配置。小红书功能PR #10已合并为57538da，Actions run41831501263的verify/publish及个人档案真实回归全部成功；公网health已核对57538da。本机已同步main。
 
 小红书关键词采集在2026-11-03已通过真实公网HTTPS闭环：合成账号登录→API→队列→worker→香港MCP→搜索/一篇正文→历史保存，状态succeeded。用户已明确授权本机扫码后的本项目小红书登录状态同步至其香港采集器；香港实际logged_in、搜索和正文读取通过。无需重复扫码，先实查登录状态。Cookie存在不等于登录有效。
 
-2026-11-04用户提供DeepSeek API并授权配置。服务器已通过官方https://api.deepseek.com的models和chat/completions验证，均HTTP200，实际可用模型含deepseek-flash/deepseek-v4-pro。本轮选择deepseek-flash，MODEL_THINKING=disabled以先验证有界工具流程。密钥仅存私密配置，不记录于文档或Git。当前配置安装、功能PR发布和两个真实模型闭环尚待完成，不能据连接成功就宣称智能调研可用。
+2026-11-04用户提供DeepSeek API并授权配置。服务器已通过官方https://api.deepseek.com的models和chat/completions验证，均HTTP200，实际可用模型含deepseek-flash/deepseek-v4-pro。本轮选择deepseek-flash，MODEL_THINKING=disabled以先验证有界工具流程。密钥仅存私密配置，不记录于文档或Git。私密配置已原子安装，MODEL_PROVIDER=api，采集开关1，web/worker/MCP/mentor均active；原DEEPSEEK_*和其他配置逐项校验保留，临时密钥上传文件已删除。总结与自主调研正在真实HTTPS验收，不能据连接成功就宣称完整闭环可用。
 
-已实现prepare-xhs和私有systemd服务、可选Codex适配与安装、MCP关闭阶段错误归一、DeepSeek思考模式设置及工具轮次推理上下文兼容。合并同事更新前后端280项、前端API/类型/构建通过；合并后的完整检查待重跑。
+已实现prepare-xhs和私有systemd服务、可选Codex适配与安装、MCP关闭阶段错误归一、DeepSeek思考模式设置及工具轮次推理上下文兼容。整合后本机完整后端313项、前端API/类型/构建和导师Node3项通过，PR及main流水线同样成功。
 
 可选Codex本机真实调用通过，服务器原生CLI0.166.0已安装。服务器device-auth返回403，本机隔离device-auth轮询亦失败，未获得新服务器授权，未读取/复制桌面auth.json；现用DeepSeek推进，不再等待Codex授权，也不复用过期设备码。Codex仅允许关闭注册的可信团队内测，应用侧额外工具禁用，真实小红书执行仍受Python允许列表和预算控制。
 
 ## 当前待办
 
-1. 完成最新main整合、运行完整后端/前端/导师Node检查；创建并attach小红书功能PR，经检查后合并main自动发布。
-2. 原子安装服务器私密MODEL_*配置，保留DEEPSEEK_*、账号密钥和同事功能配置；重启后验证关键词总结、自然语言调研、有效引用及历史保存。
+1. PR #10已attach、合并并发布。旧v2.5.5两次真实任务在search_feeds等待60秒超时，登录检查仍logged_in、国内搜索页HTTP200且含初始数据；不是DeepSeek认证失败。官方v2.7.0已修复搜索就绪/响应竞态，已核对发布源码和官方digest，将香港二进制私密备份后升级，健康检查通过。固定版本/提交/双平台摘要已更新到upstream.json，修复分支fix/xhs-search-ready，66项连接器/目录检查通过；新版本真实总结验收进行中，尚未创建修复PR。
+2. 验证关键词总结、自然语言调研、有效引用及历史保存；模型配置安装结果在私有var/deployment/deepseek-config-result-20261104.json，变更前备份20261104T124548Z-aa7ffb48。
 3. 当前验收合成账号和任务由忽略的var/deployment/xhs-web-qa-state-20261103.json精确记录。测试后只清理该账号、其会话/任务/设置链接，保留真实用户和同事验收记录；更新备份。
 4. 图片OCR/视觉、评论研究、持续订阅和逐用户小红书绑定仍未实现。真实模型连通不等于跨学科研究质量已评测。
 
