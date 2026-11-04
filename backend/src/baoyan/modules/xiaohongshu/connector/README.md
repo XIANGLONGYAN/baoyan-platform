@@ -137,4 +137,4 @@ python3 scripts/xhs_service.py stop
 设置MODEL_PROVIDER=codex并配置可执行的CODEX_BINARY后，可沿用相同Python工具循环，不必提供模型API Key。Codex本身只输出文本或结构化工具提议，真实调用仍由本连接器的读取允许列表处理；运行机器需由操作者先完成CLI登录。服务部署、权限限制和当前云端验收范围见[模块说明](../README.md)。API方式保持兼容。
 
 
-2026-11-04锁定版本由v2.5.5升级为官方v2.7.0，保留同一账号、鉴权和私有监听地址。旧版在真实HTTPS验收中两次搜索60秒超时，即使登录检查成功；HTTP诊断可取得国内搜索页。v2.7.0改为等待本次搜索响应和结果状态，避免旧版DOM稳定等待及旧页面结果问题，见[发布说明](https://github.com/xpzouying/xiaohongshu-mcp/releases/tag/v2.7.0)和[搜索实现](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.0/xiaohongshu/search.go)。升级程序按官方release digest校验；真实效果仍需联合验收，不将版本升级本身当成采集成功。
+2026-11-04锁定版本由v2.5.5升级为官方v2.7.0，保留同一账号、鉴权和私有监听地址。旧版在真实HTTPS验收中两次搜索60秒超时，即使登录检查成功；HTTP诊断可取得国内搜索页。v2.7.0改为等待本次搜索响应和结果状态，避免旧版DOM稳定等待及旧页面结果问题，见[发布说明](https://github.com/xpzouying/xiaohongshu-mcp/releases/tag/v2.7.0)和[搜索实现](https://github.com/xpzouying/xiaohongshu-mcp/blob/v2.7.0/xiaohongshu/search.go)。升级程序按官方release digest校验；升级后的真实HTTPS关键词总结与自主调研已分别验收通过，各取得1篇正文及带出处回答；不将版本升级本身当成采集成功。

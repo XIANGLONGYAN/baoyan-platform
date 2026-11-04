@@ -332,4 +332,4 @@ MODEL_THINKING=disabled
 
 MODEL_THINKING留空时不发送thinking字段；enabled/disabled仅适用于支持该字段的模型服务。DeepSeek当前默认思考开启，本轮先显式关闭，以减少内测等待；适配保留私有工具轮次所需reasoning_content，但不会将其作为网页回答返回。官方接口见[调用说明](https://api-docs.deepseek.com/)与[工具调用](https://api-docs.deepseek.com/guides/tool_calls/)。
 
-香港服务器已验证models与基础chat请求HTTP200；真实关键词总结和自主调研完成情况以[项目状态](../../../../../docs/project-state.md)为准。Codex为可选适配，本轮不依赖其服务器登录。API配置不影响同事模块现有独立DEEPSEEK_*配置；发布与密钥更新均保留用户数据库及登录会话。
+香港服务器已验证models与基础chat请求HTTP200；升级v2.7.0后，真实HTTPS关键词总结与自主调研均succeeded，各读取1篇正文、生成有效来源回答并保存历史，均无警告。关键词总结使用1轮模型，自主调研使用4轮。后续运行状态以[项目状态](../../../../../docs/project-state.md)为准。Codex为可选适配，本轮不依赖其服务器登录。API配置不影响同事模块现有独立DEEPSEEK_*配置；发布与密钥更新均保留用户数据库及登录会话。
