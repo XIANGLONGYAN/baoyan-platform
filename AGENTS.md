@@ -1,6 +1,6 @@
 # 开发规则
 
-本项目已实现网页工作台、账号/个人资料和首个小红书模块。2026-10-29 香港团队内测站 https://yanluai.cn 已上线并验证自动发布，关闭注册；2026-11-03小红书关键词采集已通过真实HTTPS验收，个人档案与导师模块已由同事接入main；11月4日DeepSeek整理接入中，最新验证范围见project-state。2026-11-01已将完整版本通过PR #2合入main，后续功能经PR检查后合并main发布，已集成旧分支已备份清理；协作见CONTRIBUTING.md。接续项目先读 docs/project-state.md 的“上下文恢复检查点”、docs/product-context.md、README.md，再读 docs/architecture.md 并核对实际分支/代码。用户明确要求业务模块数量、名称和边界暂不固定；历史候选目录和 docs/proposals 中的旧方案不得视为必须实现的模块清单。已实现能力以当前代码、README 及有日期的验证记录为准，历史架构汇报不代表最新状态。
+本项目已实现网页工作台、账号/个人资料和首个小红书模块。2026-10-29 香港团队内测站 https://yanluai.cn 已上线并验证自动发布，关闭注册；2026-11-03小红书关键词采集已通过真实HTTPS验收，个人档案与导师模块已由同事接入main；11月4日DeepSeek总结与自主调研已通过真实HTTPS小样本验收，采集器固定v2.7.0，最新验证范围见project-state。2026-11-01已将完整版本通过PR #2合入main，后续功能经PR检查后合并main发布，已集成旧分支已备份清理；协作见CONTRIBUTING.md。接续项目先读 docs/project-state.md 的“上下文恢复检查点”、docs/product-context.md、README.md，再读 docs/architecture.md 并核对实际分支/代码。用户明确要求业务模块数量、名称和边界暂不固定；历史候选目录和 docs/proposals 中的旧方案不得视为必须实现的模块清单。已实现能力以当前代码、README 及有日期的验证记录为准，历史架构汇报不代表最新状态。
 
 ## 当前方向
 
