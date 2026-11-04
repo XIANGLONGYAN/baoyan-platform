@@ -1,4 +1,4 @@
-"""Thin, read-only adapter for xpzouying/xiaohongshu-mcp v2.5.5.
+"""Thin, read-only adapter for xpzouying/xiaohongshu-mcp v2.7.0.
 
 Uses the official MCP SDK for transport and negotiation. No crawling, cookie
 extraction, business prompts, posting, or custom MCP implementation lives here.
